@@ -73,6 +73,13 @@ _HOSTS: dict[str, tuple[str, str, str]] = {
         "https://git.ryujinx.app/api/v1",
         "https://git.ryujinx.app",
     ),
+    # ES-DE develops here. Its GitLab project is a read-only mirror whose
+    # releases API answers 403.
+    "git.es-de.org": (
+        "forgejo",
+        "https://git.es-de.org/api/v1",
+        "https://git.es-de.org",
+    ),
 }
 
 

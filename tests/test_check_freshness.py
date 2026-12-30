@@ -559,6 +559,34 @@ class RomFolderPins(unittest.TestCase):
         doc = load_sources(sources_dir(REPO_ROOT / "platforms"))["misterfpga"]
         self.assertEqual(watched_sources(doc), ["main", "dist"])
 
+    def test_a_forge_that_refuses_one_pin_leaves_the_other_rows(self):
+        """ES-DE's GitLab mirror answered 403 on its releases once the
+        project moved to its own forge: the exception left check_freshness
+        without a single row."""
+        def refused(repo: upstream.Repo, _cache: str) -> None:
+            if repo.slug == "x/y":
+                raise forgehttp.UpstreamError("https://forge/x/y/releases: HTTP 403")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._tree(tmp, "https://github.com/o/r/tree/" + "a" * 40,
+                              "    commit: " + "a" * 40 + "\n")
+            (root / "romfolders" / "_sources" / "third.yml").write_text(
+                "sources:\n  os:\n    repo: https://github.com/p/q\n    commit: " + "d" * 40 + "\n")
+            with mock.patch.object(upstream, "commit_date", return_value="2026-10-01T00:00:00"), \
+                    mock.patch.object(upstream, "latest_release", side_effect=refused), \
+                    mock.patch.object(upstream, "resolve_head", return_value="d" * 40):
+                rows = {f.subject: f for f in check_romfolders(root, "", False)}
+        self.assertEqual((rows["other"].status, rows["other"].detail),
+                         (UNKNOWN, "https://forge/x/y/releases: HTTP 403"))
+        self.assertEqual(rows["third"].status, OK)
+
+    def test_the_committed_setups_name_a_forge_the_cache_can_ask(self):
+        """A source on a host core.upstream does not know is never compared."""
+        unknown = [f"{setup}:{key}" for setup, doc in load_sources(sources_dir(REPO_ROOT / "platforms")).items()
+                   for key in watched_sources(doc)
+                   if upstream.parse_repo(str(doc["sources"][key].get("repo") or "")) is None]
+        self.assertEqual(unknown, [])
+
 
 class CatalogParsingTests(unittest.TestCase):
     def test_game_catalogs_are_watched(self):

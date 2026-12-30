@@ -6,7 +6,7 @@ sources:
     repo: "https://github.com/dragoonDorise/EmuDeck"
     commit: dddb30229adbbd54d5ff7283cfd70e11c4322c26
   esde:
-    repo: "https://gitlab.com/es-de/emulationstation-de"
+    repo: "https://git.es-de.org/application/es-de-frontend"
     commit: 50e4b600ae533d772bae3ff880d11a09b05dbe84
     tag: v3.5.0
     note: EmuDeck installs the newest ES-DE release at run time. The list is read at this tag

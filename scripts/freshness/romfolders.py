@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from core import forgehttp
 from core import upstream
 from core import upstreamtree
 from model.registry import load_platform_registry
@@ -87,7 +88,10 @@ def _romfolder_pin(
         return Finding("romfolders", subject, SKIPPED, local=pin, detail="offline")
     if repo is None or not commit:
         return Finding("romfolders", subject, UNKNOWN, local=pin, detail="no forge to ask")
-    return _romfolder_upstream(setup, subject, repo, source, revision, cache_dir)
+    try:
+        return _romfolder_upstream(setup, subject, repo, source, revision, cache_dir)
+    except forgehttp.UpstreamError as exc:
+        return Finding("romfolders", subject, UNKNOWN, local=pin, detail=str(exc))
 
 
 def _romfolder_upstream(
