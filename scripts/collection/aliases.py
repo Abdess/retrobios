@@ -27,6 +27,7 @@ class _AliasBook:
 
     files: dict
     md5_to_sha1: dict[str, str]
+    sha256_to_sha1: dict[str, str]
     name_to_sha1: dict[str, str]
     # The contents held under each name, every copy counted.
     holders: dict[str, set[str]]
@@ -49,9 +50,12 @@ class _AliasBook:
 def _alias_book(files: dict, copies: dict | None) -> _AliasBook:
     """Index the scanned files by md5, name and folded name."""
     md5_to_sha1 = {}
+    sha256_to_sha1 = {}
     name_to_sha1 = {}
     for sha1, entry in files.items():
         md5_to_sha1[entry["md5"]] = sha1
+        if entry.get("sha256"):
+            sha256_to_sha1[entry["sha256"]] = sha1
         name_to_sha1[entry["name"]] = sha1
     # The contents held under each name, every copy counted and not only the
     # primary: which copy of identical bytes is primary follows path order.
@@ -87,7 +91,9 @@ def _alias_book(files: dict, copies: dict | None) -> _AliasBook:
     named_primaries = {
         entry["name"] for entry in files.values() if "/.variants/" not in entry["path"]
     }
-    return _AliasBook(files, md5_to_sha1, name_to_sha1, holders, families, named_primaries)
+    return _AliasBook(
+        files, md5_to_sha1, sha256_to_sha1, name_to_sha1, holders, families, named_primaries
+    )
 
 
 def _platform_aliases(book: _AliasBook, entries: list[dict]) -> None:
@@ -134,6 +140,11 @@ def _profile_entry_aliases(
         book.md5_to_sha1[value]
         for value in hash_values(file_entry.get("md5"))
         if value in book.md5_to_sha1
+    }
+    matched |= {
+        book.sha256_to_sha1[value]
+        for value in hash_values(file_entry.get("sha256"))
+        if value in book.sha256_to_sha1
     }
     if matched:
         # Proven by content, the profile's own name designates
@@ -200,6 +211,11 @@ KNOWN_ALIAS_GROUPS = [
     ["NDS_Bios9.bin", "bios9.bin", "nds9.bin", "nds_bios_arm9.bin"],
     ["NDS_Lite_Firmware.bin", "nds_firmware.bin"],
     ["dsi_sd_card.bin", "nds_sd_card.bin"],
+    # PlayStation Vita. Sony serves the font package as PSP2UPDAT.PUP, the
+    # name the collection keeps. RetroBat installs the fonts from
+    # PSP2UPDAT_FONT.PUP (vita3k.Generator.cs:563), its PSP2UPDAT.PUP being
+    # the system firmware.
+    ["PSP2UPDAT.PUP", "PSP2UPDAT_FONT.PUP"],
     # MSX
     ["MSX.ROM", "MSX.rom", "Machines/Shared Roms/MSX.rom"],
     # NEC PC-98

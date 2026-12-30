@@ -79,6 +79,36 @@ class NoNetworkInTheBuild(unittest.TestCase):
         )
         self.assertEqual([a["name"] for a in aliases.get("s1", [])], ["writer.rom"])
 
+    def test_sha256_proves_the_content_too(self):
+        """mesence names dsp1b.rom by sha256 alone: the copy held as
+        SNES_dsp1b.rom answered neither name."""
+        aliases = collect_all_aliases(
+            {"s1": {"name": "SNES_dsp1b.rom", "path": "bios/SNES_dsp1b.rom", "md5": "m",
+                    "sha256": "d789"}},
+            Declarations(profile_entries=[[{"name": "dsp1b.rom", "sha256": "D789"}]]),
+        )
+        self.assertEqual([a["name"] for a in aliases.get("s1", [])], ["dsp1b.rom"])
+
+    def test_sha256_of_other_content_names_nothing(self):
+        aliases = collect_all_aliases(
+            {"s1": {"name": "SNES_dsp1b.rom", "path": "bios/SNES_dsp1b.rom", "md5": "m",
+                    "sha256": "d789"}},
+            Declarations(profile_entries=[[{"name": "dsp1b.rom", "sha256": "0000"}]]),
+        )
+        self.assertEqual(aliases, {})
+
+
+class VitaFontPackageNames(unittest.TestCase):
+    def test_the_font_package_answers_the_name_retrobat_installs(self):
+        """RetroBat asked for PSP2UPDAT_FONT.PUP beside the font package the
+        collection holds as PSP2UPDAT.PUP, and got nothing."""
+        aliases = collect_all_aliases(
+            {"s1": {"name": "PSP2UPDAT.PUP", "path": "bios/Sony/Vita/PSP2UPDAT.PUP", "md5": "m"}},
+            Declarations(),
+        )
+        self.assertIn("PSP2UPDAT_FONT.PUP", [a["name"] for a in aliases["s1"]])
+
+
 class AcceptedRevisionLists(unittest.TestCase):
     def test_a_list_of_sha1_names_every_held_revision(self):
         """A profile accepting several revisions writes sha1 as a list."""

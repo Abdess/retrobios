@@ -154,6 +154,40 @@ def proven_name_index(
     return result
 
 
+# A destination whose file is not the one its bare name is held under,
+# mapped to the name the collection holds that file under.
+PLACED_NAMES = {
+    # Sony serves the PS Vita system firmware, the font package and the
+    # preinstalled package under one name, PSP2UPDAT.PUP, and the collection
+    # keeps the font package under it. In vita3k/ the name is the system
+    # firmware: RetroBat installs vs0 from bios/vita3k/PSP2UPDAT.PUP
+    # (emulatorLauncher vita3k.Generator.cs:563), and the libretro core takes
+    # for it any .pup there whose name holds neither preinst nor font
+    # (vita3k/libretro/libretro_installer.cpp:271-278).
+    "vita3k/PSP2UPDAT.PUP": "PSVUPDAT.PUP",
+}
+
+
+def place_names(indexes: dict, files: dict, placed: dict[str, str]) -> None:
+    """Point each placed destination at the one primary held under its name.
+
+    A file the collection holds at the destination keeps it, and a name that
+    no primary or several primaries carry places nothing.
+    """
+    by_path_suffix = indexes["by_path_suffix"]
+    for tail, held_name in placed.items():
+        if tail in by_path_suffix:
+            continue
+        holders = [
+            sha1 for sha1 in indexes["by_name"].get(held_name, [])
+            if sha1 in files
+            and files[sha1]["name"] == held_name
+            and "/.variants/" not in files[sha1]["path"]
+        ]
+        if len(holders) == 1:
+            by_path_suffix[tail] = holders
+
+
 def database_indexes(
     files: dict,
     aliases: dict,
@@ -162,6 +196,7 @@ def database_indexes(
 ) -> dict:
     """Every index database.json publishes over the scanned files and their aliases."""
     indexes = build_indexes(files, aliases)
+    place_names(indexes, files, PLACED_NAMES)
     indexes["by_shadowed_alias"] = shadowed_alias_index(shadowed, indexes["by_name"])
     indexes["by_proven_name"] = proven_name_index(files, indexes, declarations)
     return indexes
