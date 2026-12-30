@@ -144,6 +144,12 @@
     ],
     "transform": "odd words, byte-swapped"
   },
+  "33777c133c76436a55ada7041eedb0ce76991984": {
+    "from": [
+      "bios/Arcade/MAME/.variants/spectrum_opus.zip.389e7c72/24.ic8"
+    ],
+    "transform": "mirrored twice"
+  },
   "3622111f486d0e137022523657394befa92bde44": {
     "from": [
       "bios/Commodore/PET/vice/PET/basic-2.901465-01-02.bin"
@@ -164,8 +170,8 @@
   },
   "3ac4b9ae895c45630d10cfc9079f5dcbce5eb48e": {
     "from": [
-      "bios/Arcade/Arcade/pet_superpet.zip/901898-03.u19",
-      "bios/Arcade/Arcade/pet_superpet.zip/901898-04.u20"
+      "bios/Arcade/Arcade/.variants/pet_superpet.zip.069fea8d/901898-03.u19",
+      "bios/Arcade/Arcade/.variants/pet_superpet.zip.069fea8d/901898-04.u20"
     ],
     "transform": "concatenated"
   },
@@ -265,6 +271,12 @@
     ],
     "transform": "odd words, byte-swapped"
   },
+  "603ba1e5967ca6298ff598ced18b28439fbc027f": {
+    "from": [
+      "bios/Arcade/MAME/.variants/spectrum_opus.zip.389e7c72/gamma.bin"
+    ],
+    "transform": "second half"
+  },
   "6763a2258ec493f7408cf663110dae9a17803ad1": {
     "from": [
       "bios/Commodore/Amiga/amiga-os-310-a3000.rom"
@@ -357,12 +369,6 @@
     ],
     "transform": "even words, byte-swapped"
   },
-  "ba28754a3cc31a4ca579829ed4310c313409cf5d": {
-    "from": [
-      "bios/Other/speccy/MF1.ROM"
-    ],
-    "transform": "second half"
-  },
   "c05c9c52d014c66f9019152b3f2a2adc2c678794": {
     "from": [
       "bios/Commodore/Amiga/KS ROM v1.4 (A3000).rom"
@@ -407,8 +413,8 @@
   },
   "dcd18397dd2a691118aaacf2b087d08e3782f81a": {
     "from": [
-      "bios/Arcade/Arcade/pet_superpet.zip/901898-01.u17",
-      "bios/Arcade/Arcade/pet_superpet.zip/901898-02.u18"
+      "bios/Arcade/Arcade/.variants/pet_superpet.zip.069fea8d/901898-01.u17",
+      "bios/Arcade/Arcade/.variants/pet_superpet.zip.069fea8d/901898-02.u18"
     ],
     "transform": "concatenated"
   },
@@ -435,6 +441,12 @@
       "bios/Microsoft/MSX/MSX2R2.ROM"
     ],
     "transform": "second half"
+  },
+  "f27bb2ba0f4c7b9e8c6b997eefe5a21ebec80c71": {
+    "from": [
+      "bios/Arcade/MAME/.variants/spectrum_opus.zip.389e7c72/gamma.bin"
+    ],
+    "transform": "first half"
   },
   "f5d604d89daedb47a1abe4b0aa41ea762829e71e": {
     "from": [

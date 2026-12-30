@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-24T10:38:35Z",
-  "total_files": 22235,
-  "total_size": 17680589143,
+  "generated_at": "2026-12-30T19:30:46Z",
+  "total_files": 22238,
+  "total_size": 17680619863,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -1044,6 +1044,16 @@
       "crc32": "f6b267e3",
       "adler32": "266bfd44"
     },
+    "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6": {
+      "path": "bios/Apple/Apple II/.variants/apple2p.rom.383867e1",
+      "name": "apple2p.rom",
+      "size": 20480,
+      "sha1": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
+      "md5": "383867e17204ed3e85afbb9086edaec5",
+      "sha256": "92c4bef609920842ea472d21b661a0d35dbda6cd90963b8b734a205e22d84108",
+      "crc32": "abebfa09",
+      "adler32": "7016e399"
+    },
     "de8aa285dcac88b1cc80ec9128b092833f5174b6": {
       "path": "bios/Apple/Apple II/341-0057.bin",
       "name": "341-0057.bin",
@@ -1481,15 +1491,15 @@
       "crc32": "ba210588",
       "adler32": "8c397035"
     },
-    "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6": {
+    "57892a4a92982928d24077c1c400fbee94d06dda": {
       "path": "bios/Apple/Apple II/apple2p.rom",
       "name": "apple2p.rom",
       "size": 20480,
-      "sha1": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
-      "md5": "383867e17204ed3e85afbb9086edaec5",
-      "sha256": "92c4bef609920842ea472d21b661a0d35dbda6cd90963b8b734a205e22d84108",
-      "crc32": "abebfa09",
-      "adler32": "7016e399"
+      "sha1": "57892a4a92982928d24077c1c400fbee94d06dda",
+      "md5": "2deb4f578f1f0f1fa95399df15989842",
+      "sha256": "a0598e897da1497d0da39e3296953ebc173de80490900734f12742195636d145",
+      "crc32": "4081a79e",
+      "adler32": "6fdfe37b"
     },
     "e8c40d3a44a41a9b6b5dd3a993d7057b3bfb4086": {
       "path": "bios/Apple/Apple II/apple2p.zip",
@@ -1631,6 +1641,16 @@
       "crc32": "1e994e17",
       "adler32": "97e9f02e"
     },
+    "b4f7b14b8b12053420b10a44084ceabdb1498a26": {
+      "path": "bios/Apple/Apple II/ssi263a.bin",
+      "name": "ssi263a.bin",
+      "size": 2048,
+      "sha1": "b4f7b14b8b12053420b10a44084ceabdb1498a26",
+      "md5": "e2ef288d2071d18bbd3778c6a91302d7",
+      "sha256": "9c3bba73319e1ed3652c85dac19874df04cbb72e62fdd63d6cbd7b34ff81f941",
+      "crc32": "cc0a72ee",
+      "adler32": "0125827e"
+    },
     "60f434f5325899d7ea257a6e56e6f53eae65146a": {
       "path": "bios/Apple/Apple II/thunderclock_u9_v1.3.bin",
       "name": "thunderclock_u9_v1.3.bin",
@@ -1640,6 +1660,16 @@
       "sha256": "ecca793179427fdd193373080bf23e49a95743bd7b5e0b218c747663938b6c03",
       "crc32": "1b99c4e3",
       "adler32": "c938c5a9"
+    },
+    "69f3dee914027eb2fa6eda512f8f5c649ad4c227": {
+      "path": "bios/Apple/Apple II/unidisk.bin",
+      "name": "unidisk.bin",
+      "size": 8192,
+      "sha1": "69f3dee914027eb2fa6eda512f8f5c649ad4c227",
+      "md5": "d2e2425861915ae94ab2a80993f9961f",
+      "sha256": "9f9f9160938f0b69c6f532f9acf194e3b48de8b195b6b47faad8423d6c1e3cce",
+      "crc32": "819b265d",
+      "adler32": "15cb7011"
     },
     "3517fa9e7a39573f1cb159b3161d6939dec199ba": {
       "path": "bios/Apple/Apple II/videx_ultraterm_chs_7859.bin",
@@ -227995,6 +228025,7 @@
       "e6d453d8738e6df4f73df8c8051df3e8": "7060de104046736529c1e8a687a0dd7b84f8c51b",
       "ca86796676d3de0607661677b86a3ac7": "69cff7f1ccbd3cddb7ae887c90ca00781fd42860",
       "e43302d686bafe6007a1175bc7d562ae": "af2fce0d7349c0afc15b4293e53d048fbd605b11",
+      "383867e17204ed3e85afbb9086edaec5": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
       "fe7d1ac0d56f37d52dcd6057a960cb3f": "de8aa285dcac88b1cc80ec9128b092833f5174b6",
       "5e3aa2e0e5d70d762f1d92f11a4347ac": "59c8e8c88bac5c31ada1306b412edfcf5912a720",
       "309a21f2ed932d43e35f53edf3cddcc3": "440c3f84176c7b9f542da0b6ddf4fb13ec326c46",
@@ -228038,7 +228069,7 @@
       "ba89edf2729a28a17cd9e0f7a0ac9a39": "bc32bc0e8902946663998f56aea52be597d9e361",
       "8f7ee14ccca8ae3dd8c759497af3f09b": "799e2fc90d6bfd8cb74e331e04d5afd36f2f21a1",
       "2a68f049d44e326574b95c0ec638c1ca": "78008be557f643e956a106121bcc182c0fb9ea6d",
-      "383867e17204ed3e85afbb9086edaec5": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
+      "2deb4f578f1f0f1fa95399df15989842": "57892a4a92982928d24077c1c400fbee94d06dda",
       "d3bef2755267a941f264fb5b288e3076": "e8c40d3a44a41a9b6b5dd3a993d7057b3bfb4086",
       "1ef37813af1840d5e21170ecefa882e6": "71d633be864b6084362e85108a4e600cbe6e44fe",
       "c8d302ee593b57f4407e5f63751c01ab": "6ecfb6b145256d4787a943da8ef267303df562d6",
@@ -228053,7 +228084,9 @@
       "1518752ba8444b950b76f14163cbb6a1": "3a2baa6648efe4456d3ec3721216e57c64f7acfc",
       "22563ab338024dac7b03510371d49c57": "3a9d881a8a8d30f55b9719aceebbcf717f829d6f",
       "a434738170b38589261bf93f3027a528": "6e823a1fa40ed37eeddcef23f5df24da2ea1463e",
+      "e2ef288d2071d18bbd3778c6a91302d7": "b4f7b14b8b12053420b10a44084ceabdb1498a26",
       "138b1f7e30953fcaa58fcbf562c15001": "60f434f5325899d7ea257a6e56e6f53eae65146a",
+      "d2e2425861915ae94ab2a80993f9961f": "69f3dee914027eb2fa6eda512f8f5c649ad4c227",
       "1d77cc5edd8ea1330745efbb9bb4c902": "3517fa9e7a39573f1cb159b3161d6939dec199ba",
       "62d0d85ac6102b2a1c656dea0f8017b6": "94ff75199232a9b613585c22f88470f73fb7dd09",
       "77af6fccb42d2b19e03bdc054dacd763": "092e3eda4644d4f465809864a7f023ac7d1d1542",
@@ -250414,6 +250447,10 @@
         "af2fce0d7349c0afc15b4293e53d048fbd605b11",
         "799e2fc90d6bfd8cb74e331e04d5afd36f2f21a1"
       ],
+      "apple2p.rom": [
+        "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
+        "57892a4a92982928d24077c1c400fbee94d06dda"
+      ],
       "341-0057.bin": [
         "de8aa285dcac88b1cc80ec9128b092833f5174b6"
       ],
@@ -250534,9 +250571,6 @@
       "apple2o.rom": [
         "78008be557f643e956a106121bcc182c0fb9ea6d"
       ],
-      "apple2p.rom": [
-        "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6"
-      ],
       "apple2p.zip": [
         "e8c40d3a44a41a9b6b5dd3a993d7057b3bfb4086"
       ],
@@ -250579,8 +250613,14 @@
       "slinky_341-0344a.bin": [
         "6e823a1fa40ed37eeddcef23f5df24da2ea1463e"
       ],
+      "ssi263a.bin": [
+        "b4f7b14b8b12053420b10a44084ceabdb1498a26"
+      ],
       "thunderclock_u9_v1.3.bin": [
         "60f434f5325899d7ea257a6e56e6f53eae65146a"
+      ],
+      "unidisk.bin": [
+        "69f3dee914027eb2fa6eda512f8f5c649ad4c227"
       ],
       "videx_ultraterm_chs_7859.bin": [
         "3517fa9e7a39573f1cb159b3161d6939dec199ba"
@@ -312153,6 +312193,9 @@
       "341-0358-A.bin": [
         "59c8e8c88bac5c31ada1306b412edfcf5912a720"
       ],
+      "341-0437-a.bin": [
+        "451c85c46b92e6ad2ad930f055ccf0fe3049936d"
+      ],
       "Move arm.wav": [
         "3e03cfef6a327adf9e2c09dd329a4c5b8e0aac52"
       ],
@@ -312906,6 +312949,7 @@
       "b081df66": "7060de104046736529c1e8a687a0dd7b84f8c51b",
       "f59a1325": "69cff7f1ccbd3cddb7ae887c90ca00781fd42860",
       "f6b267e3": "af2fce0d7349c0afc15b4293e53d048fbd605b11",
+      "abebfa09": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
       "0a6b084b": "de8aa285dcac88b1cc80ec9128b092833f5174b6",
       "63819dcb": "59c8e8c88bac5c31ada1306b412edfcf5912a720",
       "c73ff25b": "440c3f84176c7b9f542da0b6ddf4fb13ec326c46",
@@ -312949,7 +312993,7 @@
       "de7ddf29": "bc32bc0e8902946663998f56aea52be597d9e361",
       "4f923a35": "799e2fc90d6bfd8cb74e331e04d5afd36f2f21a1",
       "ba210588": "78008be557f643e956a106121bcc182c0fb9ea6d",
-      "abebfa09": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
+      "4081a79e": "57892a4a92982928d24077c1c400fbee94d06dda",
       "665cd50f": "e8c40d3a44a41a9b6b5dd3a993d7057b3bfb4086",
       "1d461000": "71d633be864b6084362e85108a4e600cbe6e44fe",
       "a2cdb6bd": "6ecfb6b145256d4787a943da8ef267303df562d6",
@@ -312964,7 +313008,9 @@
       "94067f16": "3a2baa6648efe4456d3ec3721216e57c64f7acfc",
       "0bcd1e8e": "3a9d881a8a8d30f55b9719aceebbcf717f829d6f",
       "1e994e17": "6e823a1fa40ed37eeddcef23f5df24da2ea1463e",
+      "cc0a72ee": "b4f7b14b8b12053420b10a44084ceabdb1498a26",
       "1b99c4e3": "60f434f5325899d7ea257a6e56e6f53eae65146a",
+      "819b265d": "69f3dee914027eb2fa6eda512f8f5c649ad4c227",
       "ebe8f333": "3517fa9e7a39573f1cb159b3161d6939dec199ba",
       "3fb4e90a": "94ff75199232a9b613585c22f88470f73fb7dd09",
       "b71e05e0": "092e3eda4644d4f465809864a7f023ac7d1d1542",
@@ -335142,6 +335188,7 @@
       "0d54ff735c060c55d54b8a22d0112af78a6465ce9c9aae4a865d207e5c8ff1e7": "7060de104046736529c1e8a687a0dd7b84f8c51b",
       "96f77c9fcf7285442dfbcddaa4fd1179820136bde65e8deecb4d41da3daa557f": "69cff7f1ccbd3cddb7ae887c90ca00781fd42860",
       "eddce4a9f9f6e73ffed06c5aede6fbcdaa01dda5568b81f90d865858a3d7d9bc": "af2fce0d7349c0afc15b4293e53d048fbd605b11",
+      "92c4bef609920842ea472d21b661a0d35dbda6cd90963b8b734a205e22d84108": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
       "634e91bae5938820da79183984c03aa06075cbd5701d480debcc4f6d70620001": "de8aa285dcac88b1cc80ec9128b092833f5174b6",
       "ce785b913b9fcec6db0fab89b2d94f07fcd07664a822531dcbba3a5ca70ca3bf": "59c8e8c88bac5c31ada1306b412edfcf5912a720",
       "084587835c1d2c92f5708a9745fdd43ba32136fcdb861a12ee7d690de22dc172": "440c3f84176c7b9f542da0b6ddf4fb13ec326c46",
@@ -335185,7 +335232,7 @@
       "01398a51b3aa16c40bb3d5df43494316cc12eebb87871712cecc396e1beb2df8": "bc32bc0e8902946663998f56aea52be597d9e361",
       "c2137ea284c104c44e01747888033bd79a1e5de136fef74d7f5b2f1e5b5bb6fc": "799e2fc90d6bfd8cb74e331e04d5afd36f2f21a1",
       "68d9db6bb4c305d40c3fa89fa0f2d7b7f71516a9431e3138859f23bc5bddb2d1": "78008be557f643e956a106121bcc182c0fb9ea6d",
-      "92c4bef609920842ea472d21b661a0d35dbda6cd90963b8b734a205e22d84108": "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6",
+      "a0598e897da1497d0da39e3296953ebc173de80490900734f12742195636d145": "57892a4a92982928d24077c1c400fbee94d06dda",
       "f9df91af0aecb75edb7401a5cc47c87f57e82360f0acc1a8474b28aedaa60087": "e8c40d3a44a41a9b6b5dd3a993d7057b3bfb4086",
       "ee9841257e923e1d6be9cd366d2d98d12db9647c9cb1cfe3ce5d631f588cdeca": "71d633be864b6084362e85108a4e600cbe6e44fe",
       "1e303244535c4f00f2c6758ab4c9416414e5228639921a5b1b3277ccea529bf3": "6ecfb6b145256d4787a943da8ef267303df562d6",
@@ -335200,7 +335247,9 @@
       "66480812edad5f6bd70349949cf8bd8fbafee2dc8bf396541d4e78bac2629ec0": "3a2baa6648efe4456d3ec3721216e57c64f7acfc",
       "7f8e50c0e8a409991264201f9300f109b872b68e09c43f3e6c26af35fd8b89af": "3a9d881a8a8d30f55b9719aceebbcf717f829d6f",
       "2b9beab16f64cda027ef8f2a048e54f3cb8f8016eafdc98d7be500c6a90ccc9c": "6e823a1fa40ed37eeddcef23f5df24da2ea1463e",
+      "9c3bba73319e1ed3652c85dac19874df04cbb72e62fdd63d6cbd7b34ff81f941": "b4f7b14b8b12053420b10a44084ceabdb1498a26",
       "ecca793179427fdd193373080bf23e49a95743bd7b5e0b218c747663938b6c03": "60f434f5325899d7ea257a6e56e6f53eae65146a",
+      "9f9f9160938f0b69c6f532f9acf194e3b48de8b195b6b47faad8423d6c1e3cce": "69f3dee914027eb2fa6eda512f8f5c649ad4c227",
       "d9c3108abb2a21a3807deb992af62c963891f18938f1da945e536f82e4676651": "3517fa9e7a39573f1cb159b3161d6939dec199ba",
       "cbbfd3d07be729795d2b5a2bcdb1f1daf01af945f2f80430a5666bb7f0fedcd0": "94ff75199232a9b613585c22f88470f73fb7dd09",
       "cb17d747d3370723df02504f94bcf72aae9ef6d7419dc1e2edeb2cccfedf4024": "092e3eda4644d4f465809864a7f023ac7d1d1542",
@@ -357919,6 +357968,15 @@
       ".variants/apple2gs.zip.e43302d6": [
         "af2fce0d7349c0afc15b4293e53d048fbd605b11"
       ],
+      "Apple/Apple II/.variants/apple2p.rom.383867e1": [
+        "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6"
+      ],
+      "Apple II/.variants/apple2p.rom.383867e1": [
+        "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6"
+      ],
+      ".variants/apple2p.rom.383867e1": [
+        "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6"
+      ],
       "Apple/Apple II/341-0057.bin": [
         "de8aa285dcac88b1cc80ec9128b092833f5174b6"
       ],
@@ -358187,10 +358245,10 @@
         "78008be557f643e956a106121bcc182c0fb9ea6d"
       ],
       "Apple/Apple II/apple2p.rom": [
-        "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6"
+        "57892a4a92982928d24077c1c400fbee94d06dda"
       ],
       "Apple II/apple2p.rom": [
-        "29a53f3bb158b160433369e8e4a1d7cd5bf68ac6"
+        "57892a4a92982928d24077c1c400fbee94d06dda"
       ],
       "Apple/Apple II/apple2p.zip": [
         "e8c40d3a44a41a9b6b5dd3a993d7057b3bfb4086"
@@ -358276,11 +358334,23 @@
       "Apple II/slinky_341-0344a.bin": [
         "6e823a1fa40ed37eeddcef23f5df24da2ea1463e"
       ],
+      "Apple/Apple II/ssi263a.bin": [
+        "b4f7b14b8b12053420b10a44084ceabdb1498a26"
+      ],
+      "Apple II/ssi263a.bin": [
+        "b4f7b14b8b12053420b10a44084ceabdb1498a26"
+      ],
       "Apple/Apple II/thunderclock_u9_v1.3.bin": [
         "60f434f5325899d7ea257a6e56e6f53eae65146a"
       ],
       "Apple II/thunderclock_u9_v1.3.bin": [
         "60f434f5325899d7ea257a6e56e6f53eae65146a"
+      ],
+      "Apple/Apple II/unidisk.bin": [
+        "69f3dee914027eb2fa6eda512f8f5c649ad4c227"
+      ],
+      "Apple II/unidisk.bin": [
+        "69f3dee914027eb2fa6eda512f8f5c649ad4c227"
       ],
       "Apple/Apple II/videx_ultraterm_chs_7859.bin": [
         "3517fa9e7a39573f1cb159b3161d6939dec199ba"
