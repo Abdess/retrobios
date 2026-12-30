@@ -22,8 +22,6 @@ Slugs are IGDB-style platform identifiers.
 
 from __future__ import annotations
 
-import re
-
 from .base_scraper import (
     BaseScraper,
     BiosRequirement,
@@ -32,6 +30,7 @@ from .base_scraper import (
     json_object,
     systems_from_requirements,
 )
+from .romm_cores import CORES_PATH, core_maps
 
 PLATFORM_NAME = "romm"
 
@@ -42,41 +41,16 @@ SOURCE_URL = (
     "/backend/models/fixtures/known_bios_files.json"
 )
 
-# The player's core table. _EJS_CORES_MAP is what EmulatorJS 4.2.3 runs, and
-# _EJS_NIGHTLY_CORES_MAP adds the nightly cores RomM merges in when netplay is
-# enabled (getSupportedEJSCores). Both are cores RomM can launch, so the pack
-# carries what either needs: azahar, bsnes and genesis_plus_gx_wide exist only
-# in the nightly map.
-CORES_URL = (
-    "https://raw.githubusercontent.com/rommapp/romm/{tag}"
-    "/frontend/src/utils/index.ts"
-)
-CORE_MAPS = ("_EJS_CORES_MAP", "_EJS_NIGHTLY_CORES_MAP")
+# Both tables name cores RomM can launch, so the pack carries what either
+# needs: azahar, bsnes and genesis_plus_gx_wide exist only in the nightly one.
+CORES_URL = "https://raw.githubusercontent.com/rommapp/romm/{tag}/" + CORES_PATH
 
 
 def parse_player_cores(source: str) -> list[str]:
-    """Every core named by the player's core maps, sorted.
-
-    A map missing from the file, or one naming no core, means the source has
-    changed shape: that raises instead of publishing a shorter list.
-    """
-    cores: set[str] = set()
-    for name in CORE_MAPS:
-        match = re.search(
-            rf"const {name}\b[^=]*=\s*\{{(.*?)^\}}", source, re.S | re.M
-        )
-        if match is None:
-            raise RuntimeError(f"{name} not found in the RomM player source")
-        found = set(re.findall(r"\[([^\]]*)\]", match.group(1)))
-        named = {
-            core
-            for values in found
-            for core in re.findall(r'"([A-Za-z0-9_]+)"', values)
-        }
-        if not named:
-            raise RuntimeError(f"{name} names no core")
-        cores |= named
-    return sorted(cores)
+    """Every core named by the player's core tables, sorted."""
+    return sorted(
+        {core for table in core_maps(source).values() for cores, _ in table.values() for core in cores}
+    )
 
 # IGDB slug -> retrobios system ID
 SLUG_MAP: dict[str, str] = {

@@ -87,7 +87,8 @@ def parse_device_cores(
 
 _INSTALL_BODY_RE = re.compile(r"^makeinstall_target\(\)\s*\{\n(.*?)^\}", re.M | re.S)
 _COPY_RE = re.compile(r"\bcp\s+(.*?)\s+\$\{?INSTALL\}?/usr/lib/libretro(?:/(\S*))?")
-_CORE_FILE_RE = re.compile(r"([\w+.-]+)_libretro\.(?:so\b|\{[^}]*\bso\b[^}]*\})")
+# hakux-lr copies hakux-lr_libretro.* from a release tarball: the .so and its .info.
+_CORE_FILE_RE = re.compile(r"([\w+.-]+)_libretro\.(?:so\b|\*|\{[^}]*\bso\b[^}]*\})")
 _TEST_RE = re.compile(r'\[\s*"\$\{(\w+)\}"\s*=\s*"([^"]*)"\s*\]')
 
 

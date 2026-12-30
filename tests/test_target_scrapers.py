@@ -576,6 +576,9 @@ class RocknixPerDevice(unittest.TestCase):
                    "    cp -a mednafen_psx_libretro.so ${INSTALL}/usr/lib/libretro/beetle_psx_libretro.so\n"
                    "    cp -a fake08_libretro.{so,info} $INSTALL/usr/lib/libretro\n}\n")
         self.assertEqual(installed_cores(renamed, "aarch64", True), ["beetle_psx", "fake08"])
+        globbed = ("makeinstall_target() {\n  mkdir -p ${INSTALL}/usr/lib/libretro\n"
+                   "  cp -p ${PKG_BUILD}/lib/libretro/hakux-lr_libretro.* ${INSTALL}/usr/lib/libretro\n}\n")
+        self.assertEqual(installed_cores(globbed, "aarch64", True), ["hakux-lr"])
         pcsx = ("makeinstall_target() {\n"
                 "    case ${TARGET_ARCH} in\n"
                 "      aarch64|x86_64) cp -a ../pcsx_rearmed_libretro.so ${INSTALL}/usr/lib/libretro ;;\n"

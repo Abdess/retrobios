@@ -53,7 +53,7 @@
     "games/readme.txt": ""
   },
   "romm": {
-    "index.ts": "const _EJS_CORES_MAP: Record<string, string[]> = {\n  \"3do\": [\"opera\"],\n  arcade: [\n    \"mame2003_plus\",\n    \"fbneo\",\n  ],\n};\n\nconst _EJS_NIGHTLY_CORES_MAP: Record<string, string[]> = {\n  \"3ds\": [\"azahar\"],\n};\n",
+    "emulatorjs_cores.py": "from typing import Final\n\nEJS_CORES_BY_PLATFORM: Final[dict[str, list[str]]] = {\n    \"3do\": [\"opera\"],\n    \"arcade\": [\n        \"mame2003_plus\",\n        \"fbneo\",\n    ],\n}\n\nEJS_NIGHTLY_CORES_BY_PLATFORM: Final[dict[str, list[str]]] = {\n    \"3ds\": [\"azahar\"],\n}\n",
     "known_bios_files.json": "{\"3do:panafz1.bin\": {}, \"64dd:IPL.n64\": {}}\n"
   },
   "bizhawk": {

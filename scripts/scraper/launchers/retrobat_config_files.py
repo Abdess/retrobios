@@ -394,7 +394,8 @@ def jzintv(sources: dict[str, Source]) -> list[Record]:
         r'if \(SystemConfig\.getOptBoolean\("(\w+)"\)\)\s*\{', "ECS option", 0, ecs.start()
     )
     commands = src.find(
-        r'string commandFile = rom\.Replace\(Path\.GetExtension\(rom\), "([^"]+)"\);\s*'
+        r"string commandFile = (?:rom\.Replace\(Path\.GetExtension\(rom\)|Path\.ChangeExtension\(rom),"
+        r' "([^"]+)"\);\s*'
         r'if \(!File\.Exists\(commandFile\)\)\s*commandFile = Path\.Combine\(AppConfig\.GetFullPath\("(\w+)"\),\s*"([^"]+)", "([^"]+)"\);\s*'
         r"if \(File\.Exists\(commandFile\)\)",
         "command file lookup",

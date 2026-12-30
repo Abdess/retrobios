@@ -446,18 +446,20 @@ class RommRunsTheCoresItsPlayerNames(unittest.TestCase):
     genesis_plus_gx_wide out of the RomM pack, though RomM launches them."""
 
     SOURCE = """
-const _EJS_CORES_MAP: Record<string, string[]> = {
-  "3do": ["opera"],
-  arcade: [
-    "mame2003_plus",
-    "fbneo",
-  ],
-} as const;
+from typing import Final
 
-const _EJS_NIGHTLY_CORES_MAP: Record<string, string[]> = {
-  "3ds": ["azahar"],
-  snes: ["snes9x", "bsnes"],
-};
+EJS_CORES_BY_PLATFORM: Final[dict[str, list[str]]] = {
+    "3do": ["opera"],
+    "arcade": [
+        "mame2003_plus",
+        "fbneo",
+    ],
+}
+
+EJS_NIGHTLY_CORES_BY_PLATFORM: Final[dict[str, list[str]]] = {
+    "3ds": ["azahar"],
+    "snes": ["snes9x", "bsnes"],
+}
 """
 
     def test_both_maps_are_read(self):
@@ -471,9 +473,23 @@ const _EJS_NIGHTLY_CORES_MAP: Record<string, string[]> = {
     def test_a_missing_map_raises(self):
         from scripts.scraper.romm_scraper import parse_player_cores
 
-        source = self.SOURCE.replace("_EJS_NIGHTLY_CORES_MAP", "_RENAMED")
+        source = self.SOURCE.replace("EJS_NIGHTLY_CORES_BY_PLATFORM", "RENAMED")
         with self.assertRaises(RuntimeError):
             parse_player_cores(source)
+
+    def test_a_table_that_is_not_a_literal_raises(self):
+        from scripts.scraper.romm_scraper import parse_player_cores
+
+        source = self.SOURCE.replace('["azahar"]', "NIGHTLY_3DS")
+        with self.assertRaises(RuntimeError):
+            parse_player_cores(source)
+
+    def test_each_entry_keeps_its_order_and_its_line(self):
+        from scripts.scraper.romm_cores import NIGHTLY_MAP, STABLE_MAP, core_maps
+
+        maps = core_maps(self.SOURCE)
+        self.assertEqual(maps[STABLE_MAP]["arcade"], (["mame2003_plus", "fbneo"], 6))
+        self.assertEqual(maps[NIGHTLY_MAP]["snes"], (["snes9x", "bsnes"], 14))
 
     def test_the_platform_file_carries_the_nightly_cores(self):
         from model.platforms import load_platform_config

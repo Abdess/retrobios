@@ -204,10 +204,11 @@ class ParserTests(unittest.TestCase):
         self.assertIsNone(rows["SNES"]["arcade"])
 
     def test_romm_reads_multiline_arrays_and_bios_only_slugs(self) -> None:
-        rows = by_folder(parse_romm(spec("romm", cores_map="index.ts",
+        rows = by_folder(parse_romm(spec("romm", cores_map="emulatorjs_cores.py",
                                          bios_fixture="known_bios_files.json"), self.fetcher))
         self.assertEqual(sorted(rows), ["3do", "3ds", "64dd", "arcade"])
         self.assertEqual(rows["arcade"]["core"], "mame2003_plus")
+        self.assertEqual(rows["arcade"]["source_ref"], "romm emulatorjs_cores.py:5")
         self.assertIn("nightly", rows["3ds"]["note"])
         self.assertNotIn("core", rows["64dd"])
 

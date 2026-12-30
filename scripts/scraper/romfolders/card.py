@@ -33,6 +33,7 @@ from pathlib import PurePosixPath
 
 from model.romfolders import format_ref
 
+from ..romm_cores import NIGHTLY_MAP, STABLE_MAP, core_maps
 from . import Fetcher, SourceError, register
 
 _LIBRETRO = re.compile(r"([A-Za-z0-9_+.\-${}]+?)_libretro\.so")
@@ -531,35 +532,12 @@ def parse_mister(spec: dict, fetcher: Fetcher) -> list[dict]:
 def parse_romm(spec: dict, fetcher: Fetcher) -> list[dict]:
     params = spec["params"]
     key = params["source"]
-    text = fetcher.text(key, params["cores_map"])
-    lines = text.splitlines()
-    maps: dict[str, dict[str, tuple[list[str], int]]] = {}
-    block = None
-    entry = None
-    for number, line in enumerate(lines, 1):
-        start = re.match(r"const (_EJS_(?:NIGHTLY_)?CORES_MAP)\b", line)
-        if start:
-            block = start.group(1)
-            continue
-        if block and line.startswith("}"):
-            block = None
-            continue
-        if not block:
-            continue
-        head = re.match(r'\s+"?([\w-]+)"?:\s*\[(.*)$', line)
-        if head:
-            entry = (head.group(1), number)
-            maps.setdefault(block, {})[entry[0]] = (re.findall(r'"([\w-]+)"', head.group(2)), number)
-            if "]" in head.group(2):
-                entry = None
-        elif entry:
-            maps[block][entry[0]][0].extend(re.findall(r'"([\w-]+)"', line))
-            if "]" in line:
-                entry = None
-    stable = maps.get("_EJS_CORES_MAP", {})
-    nightly = maps.get("_EJS_NIGHTLY_CORES_MAP", {})
-    if not stable:
-        raise SourceError(f"{params['cores_map']}: _EJS_CORES_MAP not found")
+    module = fetcher.text(key, params["cores_map"])
+    try:
+        maps = core_maps(module)
+    except RuntimeError as exc:
+        raise SourceError(f"{params['cores_map']}: {exc}") from exc
+    stable, nightly = maps[STABLE_MAP], maps[NIGHTLY_MAP]
     bios = json.loads(fetcher.text(key, params["bios_fixture"]))
     bios_slugs = {name.split(":", 1)[0] for name in bios}
     rows = []

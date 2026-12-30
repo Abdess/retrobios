@@ -433,6 +433,18 @@ class FilesNeededTogether(unittest.TestCase):
             "warning '[WARN] ecs.bin not found in bios folder!', -s0 passed",
         )
 
+    def test_jzintv_command_file_named_by_change_extension(self):
+        source = JZINTV.replace(
+            'rom.Replace(Path.GetExtension(rom), ".commands")',
+            'Path.ChangeExtension(rom, ".commands")',
+        )
+        self.assertNotEqual(source, JZINTV)
+        _, ecs = jzintv(_sources(**{f"{GENERATORS}/Jzintv.Generator.cs": source}))
+        self.assertEqual(
+            ecs["depends_on_option"],
+            "jzintv_useECS on, no <rom>.commands and no roms/intellivision/default.commands",
+        )
+
 
 XEMU_SAVES = """
     public override ProcessStartInfo Generate(string system, string emulator, string core, string rom)
