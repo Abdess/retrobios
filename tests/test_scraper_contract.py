@@ -1168,14 +1168,29 @@ class OneNativeIdOneSystem(unittest.TestCase):
 
     # A platform system no profile names gets no core extra and answers no
     # --system. Named here: Batocera's family folds Naomi and Atomiswave into
-    # one system the profiles keep apart, and MiSTer cores nothing profiles.
-    # EmuELEC lists Duke Nukem 2's data for RigelEngine, which no profile
-    # describes yet.
+    # one system the profiles keep apart, System.dat files five Wenquxing
+    # models under one system the profile keeps apart as well, RetroBat's
+    # Studio II is a MAME machine without a BIOS set, and MiSTer runs cores
+    # nothing profiles. EmuELEC lists Duke Nukem 2's data for RigelEngine,
+    # which no profile describes yet.
     UNMATCHED = {
-        "*": {"sega-dreamcast-arcade"},
+        "*": {"sega-dreamcast-arcade", "wenquxing"},
         "emuelec": {"RigelEngine"},
-        "misterfpga": {"gameking", "interact", "marty", "studio-ii", "superacan",
-                       "videobrain"},
+        "retrobat": {"rca-studio-ii"},
+        "misterfpga": {
+            "apple-macintosh-iici", "apple-macintosh-iicx", "apple-macintosh-iisi",
+            "apple-macintosh-iivx", "apple-macintosh-lc", "apple-macintosh-lc-475",
+            "apple-macintosh-portable", "apple-macintosh-quadra-800",
+            "apple-macintosh-se-30", "apple-macintosh-twiggy", "apple-pippin",
+            "apple-power-macintosh", "be-bebox", "dec-alphastation-200",
+            "dynalogic-hyperion", "gameking", "hitachi-basic-master-level-3",
+            "hp-9000-385", "hp-9000-425", "hp-9000-715", "ibm-rs-6000-7248", "interact",
+            "memotech-mtx512", "micronique-hector", "myarc-geneve-9640", "next",
+            "next-color", "osborne-1", "rca-cosmac-vip", "rca-studio-ii",
+            "silicon-graphics-indy", "silicon-graphics-iris-4d", "sony-smc-777", "sun-2",
+            "sun-3", "sun-sparcstation", "toshiba-pasopia-7", "videobrain",
+            "vtech-laser-500", "yamaha-dx7",
+        },
     }
 
     def test_every_platform_system_meets_a_profile_system(self):
@@ -1213,6 +1228,54 @@ class OneNativeIdOneSystem(unittest.TestCase):
                 data = yaml.safe_load((REPO_ROOT / "platforms" / f"{platform}.yml").read_text())
                 ids = {norm_system_id(s) for s in data["systems"]}
                 self.assertEqual(wanted & ids & machines, wanted)
+
+
+class FoldedSystemTakesNoFolderName(unittest.TestCase):
+    """RetroBat files five Amiga folders under one system: it was named
+    Amiga CD32, the last one read, and the arcade system PSX Arcade."""
+
+    def test_one_folder_names_its_system(self):
+        from scraper import retrobat_scraper
+
+        names = retrobat_scraper.system_display_names({
+            "3do": {"name": "3DO"},
+            "amiga500": {"name": "Amiga 500"},
+            "amigacd32": {"name": "Amiga CD32"},
+            "unnamed": {},
+        })
+        self.assertEqual(names, {"3do": "3DO"})
+
+
+class SystemDatSystemsHaveAnId(unittest.TestCase):
+    """System.dat v1.20.0 added sixteen systems the scraper had no id for:
+    lowercased with dashes for spaces, "Atari - Jaguar" was written as
+    atari---jaguar and "Tiger - Game.com" as tiger---game.com."""
+
+    DAT = (
+        'clrmamepro (\n\tname "System"\n\tversion "1"\n)\n\n'
+        'game (\n\tname "System"\n\tcomment "System"\n\n'
+        '\tcomment "{system}"\n'
+        "\trom ( name boot.bin size 4 crc 00000000 md5 d41d8cd98f00b204e9800998ecf8427e"
+        " sha1 da39a3ee5e6b4b0d3255bfef95601890afd80709 )\n)\n"
+    )
+
+    def _systems(self, system: str) -> set[str]:
+        scraper = libretro_scraper.Scraper(url="https://x/System.dat")
+        with mock.patch.object(scraper, "_fetch_raw", return_value=self.DAT.format(system=system)):
+            return {requirement.system for requirement in scraper.fetch_requirements()}
+
+    def test_a_listed_system_takes_its_id(self):
+        self.assertEqual(self._systems("Atari - Jaguar"), {"atari-jaguar"})
+        self.assertEqual(self._systems("Tiger - Game.com"), {"tiger-game-com"})
+
+    def test_an_unlisted_system_stops_the_scrape(self):
+        with self.assertRaises(ValueError) as raised:
+            self._systems("Brand - New Machine")
+        self.assertIn("Brand - New Machine", str(raised.exception))
+
+    def test_no_id_carries_a_run_of_dashes(self):
+        junk = [slug for slug in libretro_scraper.SYSTEM_SLUG_MAP.values() if "--" in slug]
+        self.assertEqual(junk, [])
 
 
 class HashScraperRefusesAnEmptyRead(unittest.TestCase):

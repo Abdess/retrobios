@@ -77,18 +77,41 @@ def fetch_launchers(rev: str) -> list[dict]:
 
 # RetroBat's system keys are Batocera's (its emulatorlauncher reads the same
 # batocera-systems.json format): psx, nds and atari800 met no profile system
-# until the two shared one map.
+# until the two shared one map. Its board folders (fbneo, gaelco, psxarcade)
+# hold arcade sets, and its two-screen DS folder the DS files.
 SYSTEM_SLUG_MAP = {
     **BATOCERA_SLUGS,
     "amiga4000": "commodore-amiga",
     "arcadia": "emerson-arcadia-2001",
+    "cps2": "capcom-cps2",
     "ecwolf": "wolfenstein3d",
+    "fbneo": "arcade",
+    "gaelco": "arcade",
+    "model1": "sega-model1",
+    "psxarcade": "arcade",
     "namco2x6": "namco-system246",
+    "namco3xx": "namco-system357",
+    "ndsmultiplayer": "nintendo-ds",
+    "studio2": "rca-studio-ii",
     "ps2": "sony-playstation-2",
     "ps3": "sony-playstation-3",
     "psvita": "sony-playstation-vita",
     "gsplus": "apple-iigs",
 }
+
+
+def system_display_names(source_data: dict) -> dict[str, str]:
+    """The name RetroBat gives each system that one of its folders fills.
+
+    A system several folders fold into takes none: each file keeps its own
+    folder's name (`native_name`).
+    """
+    named: dict[str, list[str]] = {}
+    for sys_key, sys_data in source_data.items():
+        if isinstance(sys_data, dict):
+            slug = SYSTEM_SLUG_MAP.get(sys_key, sys_key)
+            named.setdefault(slug, []).append(sys_data.get("name", ""))
+    return {slug: names[0] for slug, names in named.items() if len(names) == 1 and names[0]}
 
 
 class Scraper(BaseScraper):
@@ -180,14 +203,7 @@ class Scraper(BaseScraper):
         """Generate a platform YAML config dict from scraped data."""
         requirements = self.fetch_requirements()
 
-        source_data = self._fetch_json()
-        display_names: dict[str, str] = {}
-        for sys_key, sys_data in source_data.items():
-            if isinstance(sys_data, dict):
-                dname = sys_data.get("name", "")
-                if dname:
-                    slug = SYSTEM_SLUG_MAP.get(sys_key, sys_key)
-                    display_names[slug] = dname
+        display_names = system_display_names(self._fetch_json())
 
         systems = systems_from_requirements(
             requirements,

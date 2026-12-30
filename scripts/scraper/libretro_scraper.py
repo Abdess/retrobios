@@ -43,9 +43,12 @@ SYSTEM_SLUG_MAP = {
     "Atari - 400-800": "atari-400-800",
     "Atari - 5200": "atari-5200",
     "Atari - 7800": "atari-7800",
+    "Atari - Jaguar": "atari-jaguar",
     "Atari - Lynx": "atari-lynx",
     "Atari - ST": "atari-st",
+    "BBK - Electronic Dictionary": "bbk-longman-4980",
     "Coleco - ColecoVision": "coleco-colecovision",
+    "Commander X16": "commanderx16",
     "Commodore - Amiga": "commodore-amiga",
     "Commodore - C128": "commodore-c128",
     "Dinothawr": "dinothawr",
@@ -54,12 +57,17 @@ SYSTEM_SLUG_MAP = {
     "Elektronika - BK-0010/BK-0011(M)": "elektronika-bk",
     "Enterprise - 64/128": "enterprise-64-128",
     "Fairchild Channel F": "fairchild-channel-f",
+    "Fujitsu - FM Towns": "fmtowns",
+    "Funtech - Super A'Can": "supracan",
+    "Galaksija": "galaksija",
     "Id Software - Doom": "doom",
+    "Id Software - Doom 3": "doom3",
     "J2ME": "j2me",
     "MacII": "apple-macintosh-ii",
     "Magnavox - Odyssey2": "magnavox-odyssey2",
     "Mattel - Intellivision": "mattel-intellivision",
     "Microsoft - MSX": "microsoft-msx",
+    "Microsoft - Xbox": "microsoft-xbox",
     "NEC - PC Engine - TurboGrafx 16 - SuperGrafx": "nec-pc-engine",
     "NEC - PC-8801": "nec-pc-88",
     "NEC - PC-98": "nec-pc-98",
@@ -78,10 +86,14 @@ SYSTEM_SLUG_MAP = {
     "Nintendo - SuFami Turbo": "nintendo-sufami-turbo",
     "Nintendo - Super Game Boy": "nintendo-sgb",
     "Nintendo - Super Nintendo Entertainment System": "nintendo-snes",
+    "Nokia - N-Gage": "ngage",
+    "Palm OS": "palm-os",
     "Philips - CD-i": "philips-cdi",
     "Phillips - Videopac+": "philips-videopac",
+    "Pioneer - LaserActive": "laseractive",
     "SNK - NeoGeo CD": "snk-neogeo-cd",
     "ScummVM": "scummvm",
+    "Sega - 32X": "sega-32x",
     "Sega - Dreamcast": "sega-dreamcast",
     "Sega - Dreamcast-based Arcade": "sega-dreamcast-arcade",
     "Sega - Game Gear": "sega-game-gear",
@@ -94,9 +106,16 @@ SYSTEM_SLUG_MAP = {
     "Sinclair - ZX Spectrum": "sinclair-zx-spectrum",
     "Sony - PlayStation": "sony-playstation",
     "Sony - PlayStation 2": "sony-playstation-2",
+    "Sony - PlayStation 3": "sony-playstation-3",
     "Sony - PlayStation Portable": "sony-psp",
+    "Sony - PlayStation Vita": "sony-playstation-vita",
+    "Sony - PocketStation": "sony-pocketstation",
     "Texas Instruments TI-83": "ti-83",
+    "Tiger - Game.com": "tiger-game-com",
+    "VM Labs - NUON": "vm-labs-nuon",
     "Videoton - TV Computer": "videoton-tvc",
+    "Vircon32": "vircon32",
+    "Wenquxing": "wenquxing",
     "Wolfenstein 3D": "wolfenstein-3d",
 }
 
@@ -126,13 +145,16 @@ class Scraper(BaseScraper):
             raise ValueError("System.dat format validation failed")
 
         roms = parse_dat(raw)
+        unlisted = sorted({rom.system for rom in roms} - set(SYSTEM_SLUG_MAP))
+        if unlisted:
+            raise ValueError(
+                "System.dat names systems SYSTEM_SLUG_MAP has no id for: " + ", ".join(unlisted)
+            )
         requirements = []
 
         for rom in roms:
             native_system = rom.system
-            system_slug = SYSTEM_SLUG_MAP.get(
-                native_system, native_system.lower().replace(" ", "-")
-            )
+            system_slug = SYSTEM_SLUG_MAP[native_system]
 
             destination = rom.name
             name = rom.name.split("/")[-1] if "/" in rom.name else rom.name

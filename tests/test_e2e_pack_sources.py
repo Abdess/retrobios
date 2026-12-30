@@ -904,11 +904,29 @@ class TestE2EMister(E2EFixture):
         self.assertEqual(
             systems["3do"]["docs"], "https://github.com/MiSTer-devel/3DO_MiSTer"
         )
-        # No MiSTer-devel repository exists for the Game.com core
-        self.assertNotIn("docs", systems["tiger-game-com"])
+        self.assertEqual(
+            systems["tiger-game-com"]["docs"], "https://github.com/MiSTer-devel/GameCom_MiSTer"
+        )
         entry = systems["3do"]["files"][0]
         self.assertTrue(entry["required"])
         self.assertEqual(entry["md5"], "f47264dd47fe30f73ab3c010015c155b")
+
+    def test_224b_mister_folder_without_an_id_stops_the_scrape(self):
+        """The BiosDB of 2026-12-28 added 47 core folders: each took its
+        lowercased folder name for an id (macii, hp9k385, sunsparcstation),
+        which no profile and no console section spells."""
+        import json
+
+        from scraper.misterfpga_scraper import Scraper
+
+        db = json.loads(json.dumps(self.MISTER_DB))
+        db["files"]["games/BrandNew/boot.rom"] = {"hash": "0" * 32, "size": 16}
+        db["files"]["games/Other-New/boot.rom"] = {"hash": "1" * 32, "size": 16}
+        scraper = Scraper(url="https://example.test/bios_db.json.zip")
+        scraper._raw_data = json.dumps(db)
+        with self.assertRaises(ValueError) as raised:
+            scraper.fetch_requirements()
+        self.assertIn("BrandNew, Other-New", str(raised.exception))
 
     def test_225_mister_docs_targets_are_unique_per_system(self):
         """Every mapped system resolves to a distinct retrobios system ID."""
