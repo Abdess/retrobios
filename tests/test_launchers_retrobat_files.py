@@ -258,15 +258,17 @@ DOSBOX = """
 TSUGARU = """
     public override ProcessStartInfo Generate(string system, string rom)
     {
-        string biosPath = null;
+        string path = AppConfig.GetFullPath("tsugaru");
 
-        if (Directory.Exists(Path.Combine(AppConfig.GetFullPath("bios"), "fmtowns")))
-            biosPath = Path.Combine(AppConfig.GetFullPath("bios"), "fmtowns");
-        if (!File.Exists(Path.Combine(biosPath, "FMT_SYS.ROM")))
-            biosPath = Path.Combine(AppConfig.GetFullPath("bios"), "fmtownsux");
-        if (!File.Exists(Path.Combine(biosPath, "FMT_SYS.ROM")))
-            biosPath = Path.Combine(path, "roms");
-        if (!File.Exists(Path.Combine(biosPath, "FMT_SYS.ROM")))
+        string biosRoot = AppConfig.GetFullPath("bios");
+        string biosPath = new string[]
+        {
+            Path.Combine(biosRoot, "fmtowns"),
+            Path.Combine(biosRoot, "geartowns", "fmtowns"),
+            Path.Combine(path, "roms")
+        }.FirstOrDefault(p => File.Exists(Path.Combine(p, "FMT_SYS.ROM")));
+
+        if (biosPath == null)
         {
             SimpleLogger.Instance.Info("[TsugaruGenerator] Bios path not found");
             return null;
@@ -646,11 +648,23 @@ class HelpersAndCopies(unittest.TestCase):
         [record] = tsugaru(_sources(**{f"{GENERATORS}/Tsugaru.Generator.cs": TSUGARU}))
         self.assertEqual(record["names"], ["FMT_SYS.ROM"])
         self.assertEqual(
-            record["search_dir"], "bios/fmtowns, then bios/fmtownsux, then <emulator>/roms"
+            record["search_dir"],
+            "bios/fmtowns, then bios/geartowns/fmtowns, then <emulator>/roms",
         )
         self.assertEqual(
             record["fails_when_missing"], "info '[TsugaruGenerator] Bios path not found', no launch"
         )
+        self.assertEqual(
+            record["passes_to"],
+            "command line: first argument <folder found>, -CMOS <folder found>/CMOS.DAT",
+        )
+        self.assertNotIn("depends_on_option", record)
+        self.assertEqual(record["source_ref"], f"{GENERATORS}/Tsugaru.Generator.cs:5-21")
+
+    def test_tsugaru_folder_it_cannot_name_is_refused(self):
+        unnamed = TSUGARU.replace('Path.Combine(path, "roms")', "FolderOf(rom)")
+        with self.assertRaises(LauncherPatternMissing):
+            tsugaru(_sources(**{f"{GENERATORS}/Tsugaru.Generator.cs": unnamed}))
 
     def test_commented_code_is_not_read(self):
         [record] = eka2l1(_sources(**{f"{GENERATORS}/Eka2l1.Generator.cs": EKA2L1}))
@@ -768,6 +782,13 @@ PICO8 = """
 """
 
 
+# emulatorLauncher after 8.4 says why it stops instead of returning nothing.
+PICO8_THROWS = PICO8.replace(
+    "            return null;",
+    '            throw new ApplicationException("PICO-8 is not included with RetroBat.");',
+)
+
+
 class ProgramsRunFromEmulatorFolders(unittest.TestCase):
     def test_pico8_runs_its_binary_from_its_emulator_folder(self):
         (record,) = pico8(_sources(**{f"{GENERATORS}/Pico8.Generator.cs": PICO8}))
@@ -777,6 +798,25 @@ class ProgramsRunFromEmulatorFolders(unittest.TestCase):
             ("pico8", "fixed_name", ["pico8.exe"], '<AppConfig.GetFullPath("pico8")>', "exec",
              f"{GENERATORS}/Pico8.Generator.cs:3-7, 11-12"),
         )
+
+    def test_pico8_absent_binary_returns_no_process(self):
+        (record,) = pico8(_sources(**{f"{GENERATORS}/Pico8.Generator.cs": PICO8}))
+        self.assertEqual(
+            record["fails_when_missing"], "returns no process when the binary is absent"
+        )
+
+    def test_pico8_absent_binary_is_an_error_since_8_4(self):
+        (record,) = pico8(_sources(**{f"{GENERATORS}/Pico8.Generator.cs": PICO8_THROWS}))
+        self.assertEqual(
+            (record["names"], record["fails_when_missing"], record["source_ref"]),
+            (["pico8.exe"], "ApplicationException 'PICO-8 is not included with RetroBat.'",
+             f"{GENERATORS}/Pico8.Generator.cs:3-7, 11-12"),
+        )
+
+    def test_pico8_unguarded_binary_is_refused(self):
+        unguarded = PICO8.replace("        if (!File.Exists(exe))\n            return null;\n", "")
+        with self.assertRaises(LauncherPatternMissing):
+            pico8(_sources(**{f"{GENERATORS}/Pico8.Generator.cs": unguarded}))
 
 
 class EveryBiosReferenceIsRead(unittest.TestCase):

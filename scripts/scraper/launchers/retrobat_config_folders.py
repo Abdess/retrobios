@@ -108,32 +108,25 @@ def capsimg(sources: dict[str, Source]) -> list[Record]:
 
 
 def tsugaru(sources: dict[str, Source]) -> list[Record]:
-    """The FM Towns ROM folder, chosen by where FMT_SYS.ROM is."""
+    """The FM Towns ROM folder: the first of a list that holds FMT_SYS.ROM."""
     src = sources[f"{GENERATORS}/Tsugaru.Generator.cs"]
     code = _code(src)
-    first = src.find(
-        rf'if \(Directory\.Exists\((Path\.Combine\({BIOS_ROOT}, "[^"]+"\))\)\)\s*(\w+) = \1;',
+    chosen = src.find(
+        r"string (\w+) = new string\[\]\s*\{([^}]*)\}\.FirstOrDefault\("
+        r'\s*(\w+) => File\.Exists\(Path\.Combine\(\3, "([^"]+)"\)\)\);',
         "first FM Towns folder",
     )
-    var = first.group(2)
-    method = _method_of(src, first.start())
-    unset = src.find(rf"string {var} = null;", f"{var} declaration", method[0], first.start())
-    folders = [render(src, first.group(1), method[0], first.start())]
-    names, end = set(), first.end()
-    step = re.compile(
-        rf'\s*if \(!File\.Exists\(Path\.Combine\({var}, "([^"]+)"\)\)\)\s*{var} = ([^;]+);'
-    )
-    while more := step.match(code, end):
-        names.add(more.group(1))
-        folders.append(render(src, more.group(2), method[0], more.start()))
-        end = more.end()
-    final = re.compile(
-        rf'\s*if \(!File\.Exists\(Path\.Combine\({var}, "([^"]+)"\)\)\)\s*\{{'
-    ).match(code, end)
-    if final is None or any(folder is None for folder in folders):
-        raise LauncherPatternMissing(src.path, "FMT_SYS.ROM folder chain")
-    names.add(final.group(1))
-    block = src.block_at(final.end() - 1)
+    var, listed, _, name = chosen.groups()
+    method = _method_of(src, chosen.start())
+    folders = [
+        render(src, part, method[0], chosen.start())
+        for part in _split_top(listed, ",")
+        if part.strip()
+    ]
+    absent = re.compile(rf"\s*if \({var} == null\)\s*\{{").match(code, chosen.end())
+    if absent is None or not folders or any(folder is None for folder in folders):
+        raise LauncherPatternMissing(src.path, f"{name} folder list")
+    block = src.block_at(absent.end() - 1)
     info = re.search(r'Info\("([^"]+)"\);\s*return null;', code[block[0] : block[1]])
     cmos = src.find(
         rf'commandArray\.Add\({var}\);\s*commandArray\.Add\("(-\w+)"\);\s*'
@@ -142,16 +135,15 @@ def tsugaru(sources: dict[str, Source]) -> list[Record]:
         block[1],
         method[1],
     )
-    if info is None or len(names) != 1:
-        raise LauncherPatternMissing(src.path, "FMT_SYS.ROM missing branch")
+    if info is None:
+        raise LauncherPatternMissing(src.path, f"{name} missing branch")
+    declared = sorted({span for folder in folders if folder for span in folder[1]})
     record = launcher_record(
         "tsugaru",
         "standalone",
         "passes_path",
-        sorted(names),
-        path_parts(
-            src, src.lines(unset.start(), unset.end()), src.lines(first.start(), cmos.end())
-        ),
+        [name],
+        path_parts(src, *declared, src.lines(chosen.start(), cmos.end())),
         case_insensitive=True,
         search_dir=", then ".join(folder[0] for folder in folders if folder),
         passes_to=(
@@ -159,10 +151,6 @@ def tsugaru(sources: dict[str, Source]) -> list[Record]:
             f" {cmos.group(1)} <folder found>/{cmos.group(2)}"
         ),
         fails_when_missing=f"info '{info.group(1)}', no launch",
-        depends_on_option=(
-            f"{folders[0][0] if folders[0] else ''} is a directory"
-            f" ({var} stays null otherwise when {final.group(1)} is checked)"
-        ),
     )
     return covered_records(src, [record])
 

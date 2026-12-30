@@ -85,6 +85,43 @@ def ares(sources: dict[str, Source]) -> list[Record]:
     return records
 
 
+_FIRMWARE_COPY = re.compile(
+    r"!File\.Exists\((targetFirmware\w*)\)[^\n]*\n\s*(?:try \{ )?"
+    r"File\.Copy\((sourceFirmware\w*), \1\);"
+)
+_FIRMWARE_VALUE = r'("[^"]+"|\w+)\);'
+_NAME_LOOP = re.compile(r"foreach \(string (\w+) in new string\[\] \{([^}]*)\}\)")
+
+
+def _firmware_copies(body: str) -> tuple[list[str], list[str]]:
+    """The bios names a Firmware block copies, and the names they land under.
+
+    A source is a quoted name, or the variable of a loop over quoted names
+    copied under that same variable. Nothing is returned when a source has no
+    guarded copy or its two sides do not pair.
+    """
+    by_source = {source: target for target, source in _FIRMWARE_COPY.findall(body)}
+    targets = dict(
+        re.findall(
+            rf"string (targetFirmware\w*) = Path\.Combine\(targetFirmwarePath, {_FIRMWARE_VALUE}",
+            body,
+        )
+    )
+    listed = {var: re.findall(r'"([^"]+)"', names) for var, names in _NAME_LOOP.findall(body)}
+    names: list[str] = []
+    destinations: list[str] = []
+    for var, value in re.findall(
+        rf"string (sourceFirmware\w*) = Path\.Combine\({BIOS}, {_FIRMWARE_VALUE}", body
+    ):
+        target = targets.get(by_source.get(var, ""), "")
+        quoted = value.startswith('"') and target.startswith('"')
+        if not quoted and (value != target or value not in listed):
+            return [], []
+        names += [value[1:-1]] if quoted else listed[value]
+        destinations += [target[1:-1]] if quoted else listed[value]
+    return names, destinations
+
+
 def mesen(sources: dict[str, Source]) -> list[Record]:
     """Files copied from bios into Mesen's Firmware folder, renamed on the way."""
     src = sources[f"{GENERATORS}/Mesen.Generator.cs"]
@@ -93,27 +130,11 @@ def mesen(sources: dict[str, Source]) -> list[Record]:
         r'string targetFirmwarePath = Path\.Combine\(\w+, "Firmware"\);', "Firmware folder"
     ):
         block = src.enclosing(folder.start())
-        body = src.text[block[0] : block[1]]
-        targets = dict(
-            re.findall(
-                r'string (targetFirmware\d+) = Path\.Combine\(targetFirmwarePath, "([^"]+)"\);',
-                body,
-            )
-        )
-        pairs = re.findall(
-            rf'string (sourceFirmware\d+) = Path\.Combine\({BIOS}, "([^"]+)"\);', body
-        )
-        copies = re.findall(
-            r"!File\.Exists\((targetFirmware\d+)\)[^\n]*\n\s*File\.Copy\((sourceFirmware\d+), \1\);",
-            body,
-        )
-        if not pairs or len(copies) != len(pairs):
+        names, destinations = _firmware_copies(src.text[block[0] : block[1]])
+        if not names:
             raise LauncherPatternMissing(
                 src.path, f"guarded File.Copy at line {src.line(folder.start())}"
             )
-        by_source = {source: target for target, source in copies}
-        names = [name for _, name in pairs]
-        destinations = [targets[by_source[var]] for var, _ in pairs]
         try:
             fails: str | bool = _throw_message(src, folder.start(), block[1])[0]
         except LauncherPatternMissing:

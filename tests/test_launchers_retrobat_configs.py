@@ -61,6 +61,68 @@ MESEN = """
     }
 """
 
+# emulatorLauncher after 8.4: one firmware with no number, a pair named by a
+# suffix, and a list copied in a loop under its own names.
+MESEN_PLAIN = """
+    private void ConfigureNes(JObject section, string mesenSystem, string system, string path)
+    {
+        string targetFirmwarePath = Path.Combine(path, "Firmware");
+        string targetFirmware = Path.Combine(targetFirmwarePath, "disksys.rom");
+        string sourceFirmware = Path.Combine(AppConfig.GetFullPath("bios"), "disksys.rom");
+
+        if (File.Exists(sourceFirmware) && !File.Exists(targetFirmware) && Directory.Exists(targetFirmwarePath))
+            File.Copy(sourceFirmware, targetFirmware);
+    }
+"""
+
+MESEN_SUFFIXED = """
+    private void ConfigurePCEngine(JObject section, string mesenSystem, string system, string path)
+    {
+        string targetFirmwarePath = Path.Combine(path, "Firmware");
+        string targetFirmware1 = Path.Combine(targetFirmwarePath, "[BIOS] Super CD-ROM System (Japan) (v3.0).pce");
+        string sourceFirmware1 = Path.Combine(AppConfig.GetFullPath("bios"), "syscard3.pce");
+
+        string targetFirmwareGE = Path.Combine(targetFirmwarePath, "[BIOS] Games Express CD Card (Japan).pce");
+        string sourceFirmwareGE = Path.Combine(AppConfig.GetFullPath("bios"), "gexpress.pce");
+
+        if (File.Exists(sourceFirmwareGE) && !File.Exists(targetFirmwareGE) && Directory.Exists(targetFirmwarePath))
+            File.Copy(sourceFirmwareGE, targetFirmwareGE);
+        if (File.Exists(sourceFirmware1) && !File.Exists(targetFirmware1) && Directory.Exists(targetFirmwarePath))
+            File.Copy(sourceFirmware1, targetFirmware1);
+
+        if (!File.Exists(targetFirmware1))
+            throw new ApplicationException("PCE CD firmware is missing (syscard3.pce)");
+    }
+"""
+
+MESEN_LOOP = """
+    private void ConfigureSnes(JObject section, string mesenSystem, string system, string path)
+    {
+        string targetFirmwarePath = Path.Combine(path, "Firmware");
+
+        foreach (string firmware in new string[] { "dsp1.rom", "dsp1b.rom", "st018.rom" })
+        {
+            string sourceFirmware = Path.Combine(AppConfig.GetFullPath("bios"), firmware);
+            string targetFirmware = Path.Combine(targetFirmwarePath, firmware);
+            if (File.Exists(sourceFirmware) && !File.Exists(targetFirmware) && Directory.Exists(targetFirmwarePath))
+                try { File.Copy(sourceFirmware, targetFirmware); } catch { }
+        }
+    }
+"""
+
+MESEN_UNCOPIED = """
+    private void ConfigureGba(JObject section, string mesenSystem, string system, string path)
+    {
+        string targetFirmwarePath = Path.Combine(path, "Firmware");
+        string targetFirmware1 = Path.Combine(targetFirmwarePath, "gba_bios.bin");
+        string sourceFirmware1 = Path.Combine(AppConfig.GetFullPath("bios"), "gba_bios.bin");
+        string sourceFirmware2 = Path.Combine(AppConfig.GetFullPath("bios"), "gba_bios_2.bin");
+
+        if (File.Exists(sourceFirmware1) && !File.Exists(targetFirmware1) && Directory.Exists(targetFirmwarePath))
+            File.Copy(sourceFirmware1, targetFirmware1);
+    }
+"""
+
 AMIBERRY = """
     private static readonly Dictionary<string, AmigaModel> _models = new Dictionary<string, AmigaModel>()
     {
@@ -383,6 +445,38 @@ class NamesInLauncherOrder(unittest.TestCase):
             "ApplicationException 'Colecovision firmware is missing (colecovision.rom)'",
         )
         self.assertEqual(record["source_ref"], f"{GENERATORS}/Mesen.Generator.cs:1-13")
+
+    def test_mesen_copy_without_a_number(self):
+        [record] = mesen(_sources(**{f"{GENERATORS}/Mesen.Generator.cs": MESEN_PLAIN}))
+        self.assertEqual(record["names"], ["disksys.rom"])
+        self.assertEqual(record["passes_to"], "<mesen>/Firmware/disksys.rom")
+        self.assertIs(record["fails_when_missing"], False)
+
+    def test_mesen_copies_named_by_a_suffix(self):
+        [record] = mesen(_sources(**{f"{GENERATORS}/Mesen.Generator.cs": MESEN_SUFFIXED}))
+        self.assertEqual(record["names"], ["syscard3.pce", "gexpress.pce"])
+        self.assertEqual(
+            record["passes_to"],
+            "<mesen>/Firmware/[BIOS] Super CD-ROM System (Japan) (v3.0).pce, "
+            "<mesen>/Firmware/[BIOS] Games Express CD Card (Japan).pce",
+        )
+        self.assertEqual(
+            record["fails_when_missing"],
+            "ApplicationException 'PCE CD firmware is missing (syscard3.pce)'",
+        )
+
+    def test_mesen_list_copied_in_a_loop_keeps_each_name(self):
+        [record] = mesen(_sources(**{f"{GENERATORS}/Mesen.Generator.cs": MESEN_LOOP}))
+        self.assertEqual(record["names"], ["dsp1.rom", "dsp1b.rom", "st018.rom"])
+        self.assertEqual(
+            record["passes_to"],
+            "<mesen>/Firmware/dsp1.rom, <mesen>/Firmware/dsp1b.rom, <mesen>/Firmware/st018.rom",
+        )
+        self.assertIs(record["fails_when_missing"], False)
+
+    def test_mesen_source_never_copied_is_refused(self):
+        with self.assertRaises(LauncherPatternMissing):
+            mesen(_sources(**{f"{GENERATORS}/Mesen.Generator.cs": MESEN_UNCOPIED}))
 
     def test_amiberry_identical_lists_are_one_record(self):
         records = amiberry(_sources(**{f"{GENERATORS}/Amiberry.Generator.cs": AMIBERRY}))

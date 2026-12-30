@@ -115,14 +115,14 @@ SLUG_MAP: dict[str, str] = {
 
 # Slugs whose player runs the same core as another slug and reads firmware
 # from its own folder. RomM keys the fixture by tg16 only, but its player maps
-# both tg16 and turbografx-cd to mednafen_pce (frontend/src/utils/index.ts:481-482)
+# both tg16 and turbografx-cd to mednafen_pce (backend/utils/emulatorjs_cores.py:84-85)
 # and lists firmware per platform folder (backend/handler/filesystem/
 # firmware_handler.py get_firmware_fs_structure), so a CD library without the
 # system cards under its own slug cannot boot a disc.
 #
 # Mirrors are per file, not per core: a slug sharing a core with another reads
 # only the firmware that core needs for its own system. The Neo Geo slugs run
-# fbneo, as arcade does (index.ts:410-418), and fbneo boots every Neo Geo
+# fbneo, as arcade does (emulatorjs_cores.py:10-21), and fbneo boots every Neo Geo
 # game from neogeo.zip, but the fixture gives it to arcade alone. None mirrors
 # every file of the slug.
 FIRMWARE_MIRRORS: dict[str, dict[str, tuple[str, ...] | None]] = {

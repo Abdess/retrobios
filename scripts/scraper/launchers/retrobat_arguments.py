@@ -13,6 +13,7 @@ from .csharp_source import (
     _code,
     _method_of,
     _statement_start,
+    _throw_message,
     _unescape,
     source_ref,
 )
@@ -318,7 +319,14 @@ def pico8(sources: dict[str, Source]) -> list[Record]:
     exe = src.find(
         r'string exe = Path\.Combine\(path, "([^"]+)"\);', "binary path", folder.end()
     )
-    check = src.find(r"if \(!File\.Exists\(exe\)\)\s*return null;", "binary check", exe.end())
+    check = src.find(
+        r"if \(!File\.Exists\(exe\)\)\s*(return null;|throw new ApplicationException\()",
+        "binary check",
+        exe.end(),
+    )
+    fails = "returns no process when the binary is absent"
+    if check.group(1) != "return null;":
+        fails = _throw_message(src, check.start(), check.end())[0]
     run = src.find(r"FileName = exe,\s*WorkingDirectory = path,", "binary run", check.end())
     return [
         launcher_record(
@@ -339,6 +347,6 @@ def pico8(sources: dict[str, Source]) -> list[Record]:
             case_insensitive=True,
             search_dir=f"<AppConfig.GetFullPath(\"{folder.group(1)}\")>",
             passes_to="exec",
-            fails_when_missing="returns no process when the binary is absent",
+            fails_when_missing=fails,
         )
     ]
