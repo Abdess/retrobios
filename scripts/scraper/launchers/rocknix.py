@@ -369,13 +369,13 @@ def mednafen(tree: RepoTree) -> list[Launcher]:
 
 
 def yabasanshiro(tree: RepoTree) -> list[Launcher]:
-    package = f"{STANDALONE}/yabasanshiro-sa"
-    script = Script(
-        f"{package}/scripts/start_yabasanshiro.sh",
-        tree.read(f"{package}/scripts/start_yabasanshiro.sh"),
-    )
+    # The pirrypirrypirry fork took the place of yabasanshiro-sa in 20261202.
+    path = f"{STANDALONE}/yabasanshiro-pirry-sa/scripts/start_yabasanshiro-pirry.sh"
+    script = Script(path, tree.read(path))
     option_line, option = script.find(r"=\$\(get_setting (\w+) ", "BIOS option")
-    test_line, test = script.find(r'if \[ "\$\w+" = (\w+) \]', "BIOS option test", option_line)
+    test_line, test = script.find(
+        r'^\s*if .*\[ "\$\w+" = (\w+) \]', "BIOS option test", option_line
+    )
     loop = next((lp for lp in script.loops() if lp.start > test_line), None)
     if loop is None:
         raise script.missing("loop over BIOS names")

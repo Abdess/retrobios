@@ -195,8 +195,9 @@ MEDNAFEN_SH = text(
 YABASANSHIRO_SH = text(
     """
     BIOS=""
-    USE_BIOS=$(get_setting use_hlebios "${PLATFORM}" "${GAME}")
-    if [ "$USE_BIOS" = 1 ]
+    USE_HLEBIOS=$(get_setting use_hlebios "${PLATFORM}" "${GAME}")
+
+    if [ -n "$USE_HLEBIOS" ] && [ "$USE_HLEBIOS" = 0 ]
     then
       for BIOS in saturn_bios.bin sega_101.bin mpr-17933.bin mpr-18811-mx.ic1 mpr-19367-mx.ic1 stvbios.zip
       do
@@ -510,7 +511,9 @@ class NamesTheConfigsFix(unittest.TestCase):
 
 class SearchedNames(unittest.TestCase):
     def tree(self, script: str) -> RepoTree:
-        return rocknix_tree({f"{SA}/yabasanshiro-sa/scripts/start_yabasanshiro.sh": script})
+        return rocknix_tree(
+            {f"{SA}/yabasanshiro-pirry-sa/scripts/start_yabasanshiro-pirry.sh": script}
+        )
 
     def test_yabasanshiro_tries_its_names_in_order(self):
         (record,) = [r.entry() for r in rl.yabasanshiro(self.tree(YABASANSHIRO_SH))]
@@ -527,10 +530,11 @@ class SearchedNames(unittest.TestCase):
             ],
         )
         self.assertEqual(record["passes_to"], "yabasanshiro -b <first path found>")
-        self.assertEqual(record["depends_on_option"], "use_hlebios = 1 (game, then platform)")
+        self.assertEqual(record["depends_on_option"], "use_hlebios = 0 (game, then platform)")
         self.assertIs(record["case_insensitive"], False)
         self.assertEqual(
-            record["source_ref"], f"{SA}/yabasanshiro-sa/scripts/start_yabasanshiro.sh:2-13"
+            record["source_ref"],
+            f"{SA}/yabasanshiro-pirry-sa/scripts/start_yabasanshiro-pirry.sh:2-14",
         )
 
     def test_a_search_no_longer_written_as_a_loop_raises(self):
