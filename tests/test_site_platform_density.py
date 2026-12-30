@@ -301,7 +301,10 @@ BEFORE_WEIGHT = {
     # The Accessibility page joined the Setup tab, one sidebar entry on every
     # page, and the variants took their md5 name: 1,398,473 bytes on the site
     # deployed from 3effc4a04.
-    "batocera": (13, 18_854, 1_398_473),
+    # Starlight 0.43 draws the three theme icons inside each of the two theme
+    # menus, where 0.42 kept one shared template: 879 bytes a page, 1,409,900
+    # bytes on the built site of 2026-12-30.
+    "batocera": (13, 18_854, 1_409_900),
     # AmberELEC's MSX files cite the fMSX ROM loader since 2026-11-11 (fMSX
     # named 82 times instead of 28, the same 295 files): the section moved
     # to a part page of its own, 2 pages, 7,160 elements and 545,681 bytes
@@ -317,7 +320,10 @@ BEFORE_WEIGHT = {
     # The Accessibility page joined the Setup tab, one sidebar entry on every
     # page, and the variants took their md5 name: 546,713 bytes on the site
     # deployed from 3effc4a04.
-    "amberelec": (2, 7_928, 546_713),
+    # Starlight 0.43: 879 bytes a page for the theme icons, and 28 on a page
+    # with tabs, whose restore script is indented one level deeper: 548,499
+    # bytes on the built site of 2026-12-30.
+    "amberelec": (2, 7_928, 548_499),
     # RomM's PS2 page names scph10000.bin, the label LRPS2 reads through
     # RetroDECK's pcsx2_bios option, beside SCPH-10000.bin since 2026-11-13:
     # 572,528 bytes on the built site of that day. The "Wanted files" link
@@ -328,7 +334,9 @@ BEFORE_WEIGHT = {
     # The Accessibility page joined the Setup tab, one sidebar entry on every
     # page, and the variants took their md5 name: 572,964 bytes on the site
     # deployed from 3effc4a04.
-    "romm": (2, 9_561, 572_964),
+    # Starlight 0.43, 879 bytes a page for the theme icons: 574,722 bytes on
+    # the built site of 2026-12-30.
+    "romm": (2, 9_561, 574_722),
     # RetroArch's MSX files cite the fMSX ROM loader and its ScummVM files
     # the readers of each data file since 2026-11-11 (46,737 and 9,275 bytes
     # more): 1,433,702 bytes on the built site of 964875572. Its PS2 page
@@ -341,7 +349,10 @@ BEFORE_WEIGHT = {
     # The Accessibility page joined the Setup tab, one sidebar entry on every
     # page, and the variants took their md5 name: 1,436,151 bytes on the site
     # deployed from 3effc4a04.
-    "retroarch": (14, 21_503, 1_436_151),
+    # Starlight 0.43, 879 bytes a page for the theme icons and 28 for the tabs
+    # script of the platform page: 1,447,606 bytes on the built site of
+    # 2026-12-30.
+    "retroarch": (14, 21_503, 1_447_606),
 }
 
 

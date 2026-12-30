@@ -66,6 +66,9 @@ export default defineConfig({
 	site: SITE,
 	base: BASE,
 	trailingSlash: 'always',
+	// Starlight forced this strategy until 0.43 and the site's styles are written
+	// against it: a scoped rule weighs nothing, so retrobios.css overrides it.
+	scopedStyleStrategy: 'where',
 	redirects: readRedirects(),
 	markdown: {
 		processor: satteri({
