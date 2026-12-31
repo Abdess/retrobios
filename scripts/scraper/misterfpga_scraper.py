@@ -119,6 +119,7 @@ SYSTEM_MAP = {
     "NEOGEO": ("snk-neogeo", "Neo Geo AES / MVS", "NeoGeo_MiSTer"),
     "NES": ("nintendo-nes", "NES / Famicom Disk System", "NES_MiSTer"),
     "NGPC": ("ngpc", "Neo Geo Pocket Color", "NGPC_MiSTer"),
+    "ngage": ("ngage", "Nokia N-Gage", "NGage_MiSTer"),
     "NUON": ("vm-labs-nuon", "VM Labs NUON", ""),
     "NeXT": ("next", "NeXT Computer", "NeXT_MiSTer"),
     "NeXT-Color": ("next-color", "NeXT Color", "NeXT-Color_MiSTer"),

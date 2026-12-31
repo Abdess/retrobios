@@ -388,7 +388,7 @@ def yabasanshiro(tree: RepoTree) -> list[Launcher]:
     break_line, _ = script.find(r"^\s*break\b", "break on the first found", flag_line, loop.end)
     return [
         Launcher(
-            emulator="yabasanshiro",
+            emulator="yabasanshiro-pirry",
             build="standalone",
             kind="names_searched",
             names=loop.items,

@@ -517,6 +517,8 @@ class SearchedNames(unittest.TestCase):
 
     def test_yabasanshiro_tries_its_names_in_order(self):
         (record,) = [r.entry() for r in rl.yabasanshiro(self.tree(YABASANSHIRO_SH))]
+        # The script starts the fork, which has a profile of its own.
+        self.assertEqual(record["emulator"], "yabasanshiro-pirry")
         self.assertEqual(record["kind"], "names_searched")
         self.assertEqual(
             record["names"],

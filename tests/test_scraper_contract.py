@@ -273,8 +273,12 @@ class AnEmptyRecalboxListingStopsTheTargets(unittest.TestCase):
             return b"[]"
 
         scraper = targets.Scraper()
+        defconfig = "BR2_aarch64=y\nBR2_PACKAGE_RECALBOX_TARGET_RPI4_64=y\n"
+        # The defconfig is read through the targets module's own fetch: left
+        # alone, the test asked GitLab for it and failed on a 429.
         with mock.patch.object(scraper, "pinned_revision", lambda _name: "10.1.1"), \
                 mock.patch.object(recalbox_scraper, "fetch_bytes", fetch), \
+                mock.patch.object(targets, "fetch_text", lambda _url: defconfig), \
                 self.assertRaisesRegex(RuntimeError, "no Recalbox system"):
             scraper.fetch_targets()
 
