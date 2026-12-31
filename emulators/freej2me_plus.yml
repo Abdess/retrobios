@@ -3,8 +3,8 @@ type: libretro
 core_classification: enhanced_fork
 source: "https://github.com/TASEmulators/freej2me-plus"
 upstream: "https://github.com/hex007/freej2me"
-profiled_date: "2026-10-04"
-source_commit: "869a16b28ffd366722f419f8bac4a7cfe60d69a3"
+profiled_date: "2026-12-31"
+source_commit: "95dc6ece8b8acffd165504e7cc08bc36e90dd3b6"
 upstream_commit: "8b9bc8a19baf26e3d92f88934a64a32f1cbc2795"
 core_version: "1.53"
 version_basis:
@@ -22,28 +22,43 @@ notes: |
   Fork of FreeJ2ME adding phone-specific APIs (Siemens, Nokia, Motorola,
   KDDI, SKT, DoJa, JBlend, Mascot Capsule V3, M3G), KJX loading and more
   core options. The native core is a C bridge: retro_init reads the system
-  directory, checks that freej2me_plus-lr.jar exists there and spawns
+  directory, picks a Java executable and a freej2me_plus-lr.jar, spawns
   java -jar with the file encoding and the screen size as arguments, then
-  drives the Java process over pipes. Windows launches javaw through
-  CreateProcess with the system directory as starting directory, while Linux and
-  macOS fork, chdir() into it and execvp() java. A Java runtime must be on
-  the host PATH, and the start failure message asks for Java 6 or newer. The
-  jar is built by ant from build.xml, which writes the libretro variant as
-  freej2me_plus-lr.jar.
+  drives the Java process over pipes. Windows goes through CreateProcess
+  with the system directory as starting directory, while Linux and macOS
+  fork, chdir() into it and execvp() the command. The jar is built by ant
+  from build.xml, which writes the libretro variant as freej2me_plus-lr.jar.
   ref: src/libretro/freej2me_libretro.c:39-46,
-       src/libretro/freej2me_libretro.c:875-904,
-       src/libretro/freej2me_libretro.c:1567-1593,
-       src/libretro/freej2me_libretro.c:1690-1699,
-       src/libretro/freej2me_libretro.h:80,
-       build.xml:86-99
+       src/libretro/freej2me_libretro.c:856-928,
+       src/libretro/freej2me_libretro.c:1606-1622,
+       src/libretro/freej2me_libretro.c:1719-1728,
+       build.xml:87-100
 
-  Only existence is tested. When the jar is absent the core posts the
-  SYSTEM_NOT_FOUND message and returns from retro_init before any process is
-  created, so nothing loads. The message text still names freej2me-lr.jar,
-  the file the original core opens. This core opens freej2me_plus-lr.jar.
-  ref: src/libretro/freej2me_libretro.c:340-347,
-       src/libretro/freej2me_libretro.c:867-873,
-       src/libretro/freej2me_libretro.h:73-79
+  bundled_jre_find runs first. It looks in the system directory for
+  freej2me_plus_libretro_runtime_<platform>, a .zip on Windows and a .tar.gz
+  elsewhere, and unpacks it with the tar command of the host into
+  freej2me_plus_libretro_runtime/<platform>/. A .source file there keeps the
+  size and date of the archive, so it is unpacked again only when it
+  changes. Without an archive, a runtime unpacked by hand in the same
+  directory is used when it holds bin/java, or bin/javaw.exe on Windows. The
+  core then starts that executable and the freej2me_plus-lr.jar beside it in
+  bin/, and never opens the jar at the system root.
+  The platform names compiled in are windows-arm64, windows-x64,
+  windows-x86, macos-arm64, macos-x64, linux-arm64, linux-x64, linux-x86,
+  linux-arm and linux-other. The project builds five of them.
+  ref: src/libretro/bundled_jre.c:48-78,
+       src/libretro/bundled_jre.c:207-292,
+       src/libretro/freej2me_libretro.c:867-891,
+       build.xml:118-171,
+       .github/workflows/libretro.yml:54-63
+
+  With no runtime the core takes java, or javaw on Windows, from the host
+  PATH and the jar at the system root. Only existence is tested. When that
+  jar is absent the core posts the SYSTEM_NOT_FOUND message and returns from
+  retro_init before any process is created, so nothing loads.
+  ref: src/libretro/freej2me_libretro.c:293-300,
+       src/libretro/freej2me_libretro.c:892-917,
+       src/libretro/freej2me_libretro.h:156-164
 
   Every relative path the jar opens resolves against the system directory,
   since the Java process starts there. freej2me_system/ is created on first
@@ -51,45 +66,90 @@ notes: |
   overridden by the core options the bridge sends), FreeJ2ME.log, and the
   SiemensData/ and XceData/ directories that the Siemens and XCE file APIs
   write to. FreeJ2MEDumps/KDDI/ receives the jar and jad extracted from a
-  .kjx. Saves go to <save_dir>/freej2me/ (rms/<suite>/, the suite name with
-  any of \/:*?"<>| replaced by an underscore, and config/<suite>/game.conf),
-  falling back to the system directory when the frontend has no save
-  directory.
-  ref: src/org/recompile/freej2me/Config.java:47-48,
-       src/org/recompile/freej2me/Config.java:188-208,
-       src/org/recompile/mobile/Mobile.java:119-121,
-       src/org/recompile/mobile/Mobile.java:133,
-       src/libretro/freej2me_libretro.c:937-945,
-       src/org/recompile/freej2me/Libretro.java:201-205,
-       src/javax/microedition/rms/RecordStore.java:111-112, 1134
+  .kjx. Saves go to <save_dir>/freej2me/, as rms/<suite>/ and
+  config/<suite>/game.conf, falling back to the system directory when the
+  frontend has no save directory. <suite> is the hash of the suite name
+  followed by its base64 form, and a directory under the plain name is
+  renamed to it.
+  ref: src/org/recompile/freej2me/Config.java:50-51,
+       src/org/recompile/freej2me/Config.java:331-356,
+       src/org/recompile/freej2me/Config.java:488-506,
+       src/org/recompile/mobile/Mobile.java:154-156,
+       src/org/recompile/mobile/Mobile.java:168,
+       src/libretro/freej2me_libretro.c:961-975,
+       src/org/recompile/freej2me/Libretro.java:213-218,
+       src/javax/microedition/rms/RecordStore.java:1116-1125,
+       src/javax/microedition/rms/RecordStore.java:1164-1185
 
   Two files are user supplied and optional. With the freej2me_midifont core
-  option on, Manager.checkCustomMidi loads the first .sf2 or .gm listed in
+  option on, Manager loads the first .sf2 or .gm listed in
   freej2me_system/customMIDI/ as the MIDI soundbank. Off, or with the
   directory empty, the JVM default soundbank is used. With freej2me_textfont
   on, PlatformFont loads the first .ttf, .otf or .ttc in
   freej2me_system/customFont/. Off, the AWT SansSerif, Monospaced and Dialog
   faces are used. Both directories are created with a placeholder file when
   missing, and neither file has a fixed name.
-  ref: src/libretro/freej2me_libretro.c:465-470,
-       src/libretro/freej2me_libretro.c:481-486,
-       src/org/recompile/freej2me/Libretro.java:240,
-       src/org/recompile/freej2me/Libretro.java:254,
-       src/org/recompile/mobile/Mobile.java:1048-1056,
-       src/javax/microedition/media/Manager.java:56,
-       src/javax/microedition/media/Manager.java:330-353,
+  ref: src/libretro/freej2me_libretro.c:427-432,
+       src/libretro/freej2me_libretro.c:443-448,
+       src/org/recompile/freej2me/Libretro.java:253,
+       src/org/recompile/freej2me/Libretro.java:267,
+       src/org/recompile/mobile/Mobile.java:632-640,
+       src/javax/microedition/media/Manager.java:54,
+       src/javax/microedition/media/Manager.java:285-325,
        src/org/recompile/mobile/PlatformFont.java:63,
-       src/org/recompile/mobile/PlatformFont.java:133-154
+       src/org/recompile/mobile/PlatformFont.java:127-157
 
 files:
   - name: "freej2me_plus-lr.jar"
     system: j2me
     path: "freej2me_plus-lr.jar"
     required: true
+    size: 1540016
+    sha1: "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9"
     validation: [existence]
     description: "FreeJ2ME-Plus libretro Java application"
-    note: "Java program the native core launches with java -jar from the system directory root. Built by ant from build.xml at the pinned revision. The code reads no size and no hash."
-    source_ref: "source src/libretro/freej2me_libretro.c:39-46 (freej2meapp), source src/libretro/freej2me_libretro.c:860-876 (GET_SYSTEM_DIRECTORY, freej2me_present, SYSTEM_NOT_FOUND_MSG), source src/libretro/freej2me_libretro.c:340-347 (access F_OK), upstream src/libretro/freej2me_libretro.c:893-904 (java -jar argv), source build.xml:86-99 (destfile)"
+    note: "Java program the native core launches with java -jar from the system directory root when no bundled runtime is found. Built by ant from build.xml at the pinned revision. The code reads no size and no hash. Size and sha1 are those of the jar the project's own build of the pinned revision publishes, in freej2me_plus-nightly.zip of its nightlies release. Core and jar pass options by position, so a jar of another revision reads some of them as their neighbours."
+    source_ref: "source src/libretro/freej2me_libretro.c:39-46 (freej2meapp), source src/libretro/freej2me_libretro.c:892-917 (freej2me_present, SYSTEM_NOT_FOUND_MSG, java from PATH), source src/libretro/freej2me_libretro.c:293-300 (access F_OK), source src/libretro/freej2me_libretro.c:919-928 (java -jar argv), source build.xml:87-100 (destfile)"
+
+  - name: "freej2me_plus_libretro_runtime_linux-arm64.tar.gz"
+    system: j2me
+    path: "freej2me_plus_libretro_runtime_linux-arm64.tar.gz"
+    required: false
+    description: "Java runtime and application for Linux on ARM64"
+    note: "jlink image of java.base and java.desktop with freej2me_plus-lr.jar in bin/. Read by the linux-arm64 build of the core only. The code reads no hash. Without it the core starts java from PATH with the jar at the system root."
+    source_ref: "source src/libretro/bundled_jre.c:67 (RUNTIME_PLATFORM), source src/libretro/bundled_jre.c:216 (archive path), source src/libretro/freej2me_libretro.c:867-891 (runtime and jar), source build.xml:118-171 (contents)"
+
+  - name: "freej2me_plus_libretro_runtime_linux-x64.tar.gz"
+    system: j2me
+    path: "freej2me_plus_libretro_runtime_linux-x64.tar.gz"
+    required: false
+    description: "Java runtime and application for Linux on x86_64"
+    note: "jlink image of java.base and java.desktop with freej2me_plus-lr.jar in bin/. Read by the linux-x64 build of the core only. The code reads no hash. Without it the core starts java from PATH with the jar at the system root."
+    source_ref: "source src/libretro/bundled_jre.c:69 (RUNTIME_PLATFORM), source src/libretro/bundled_jre.c:216 (archive path), source src/libretro/freej2me_libretro.c:867-891 (runtime and jar), source build.xml:118-171 (contents)"
+
+  - name: "freej2me_plus_libretro_runtime_macos-arm64.tar.gz"
+    system: j2me
+    path: "freej2me_plus_libretro_runtime_macos-arm64.tar.gz"
+    required: false
+    description: "Java runtime and application for macOS on Apple silicon"
+    note: "jlink image of java.base and java.desktop with freej2me_plus-lr.jar in bin/. Read by the macos-arm64 build of the core only. The code reads no hash. Without it the core starts java from PATH with the jar at the system root."
+    source_ref: "source src/libretro/bundled_jre.c:60 (RUNTIME_PLATFORM), source src/libretro/bundled_jre.c:216 (archive path), source src/libretro/freej2me_libretro.c:867-891 (runtime and jar), source build.xml:118-171 (contents)"
+
+  - name: "freej2me_plus_libretro_runtime_macos-x64.tar.gz"
+    system: j2me
+    path: "freej2me_plus_libretro_runtime_macos-x64.tar.gz"
+    required: false
+    description: "Java runtime and application for macOS on Intel"
+    note: "jlink image of java.base and java.desktop with freej2me_plus-lr.jar in bin/. Read by the macos-x64 build of the core only. The code reads no hash. Without it the core starts java from PATH with the jar at the system root."
+    source_ref: "source src/libretro/bundled_jre.c:62 (RUNTIME_PLATFORM), source src/libretro/bundled_jre.c:216 (archive path), source src/libretro/freej2me_libretro.c:867-891 (runtime and jar), source build.xml:118-171 (contents)"
+
+  - name: "freej2me_plus_libretro_runtime_windows-x64.zip"
+    system: j2me
+    path: "freej2me_plus_libretro_runtime_windows-x64.zip"
+    required: false
+    description: "Java runtime and application for Windows on x86_64"
+    note: "jlink image of java.base and java.desktop with freej2me_plus-lr.jar in bin/. Read by the windows-x64 build of the core only. The code reads no hash. Without it the core starts java from PATH with the jar at the system root."
+    source_ref: "source src/libretro/bundled_jre.c:53 (RUNTIME_PLATFORM), source src/libretro/bundled_jre.c:216 (archive path), source src/libretro/freej2me_libretro.c:867-891 (runtime and jar), source build.xml:118-171 (contents)"
 
   - name: "<soundfont>.sf2"
     system: j2me
@@ -99,7 +159,7 @@ files:
     category: game_data
     description: "MIDI soundbank for J2ME audio"
     note: "First .sf2 or .gm in the directory listing, loaded through MidiSystem.getSoundbank when the freej2me_midifont option is on. A rejected file is logged and the JVM default soundbank stays."
-    source_ref: "source src/javax/microedition/media/Manager.java:56, source src/javax/microedition/media/Manager.java:330-353, source src/org/recompile/mobile/Mobile.java:1048-1050"
+    source_ref: "source src/javax/microedition/media/Manager.java:54, source src/javax/microedition/media/Manager.java:296-319, source src/org/recompile/mobile/Mobile.java:632-634"
 
   - name: "<font>.ttf"
     system: j2me
@@ -109,4 +169,4 @@ files:
     category: game_data
     description: "TrueType font for J2ME text"
     note: "First .ttf, .otf or .ttc in the directory listing, loaded through Font.createFont when the freej2me_textfont option is on. A rejected file is logged and the AWT faces stay."
-    source_ref: "source src/org/recompile/mobile/PlatformFont.java:63, source src/org/recompile/mobile/PlatformFont.java:133-154, source src/org/recompile/mobile/Mobile.java:1054-1056"
+    source_ref: "source src/org/recompile/mobile/PlatformFont.java:63, source src/org/recompile/mobile/PlatformFont.java:139-161, source src/org/recompile/mobile/Mobile.java:638-640"

@@ -4,10 +4,10 @@ core_classification: community_fork
 source: "https://github.com/shinovon/KEmulator"
 upstream: "https://github.com/shinovon/KEmulator"
 author: "shinovon"
-profiled_date: "2026-08-11"
-source_commit: "4dfdfe31243c9bdbcffa987101e27421618e79e8"
-prose_written_at: "1ab219907cfcac0e6313d1b6ccba13ad74015d08"
-core_version: "2.22"
+profiled_date: "2026-12-31"
+source_commit: "812bca25547d704de63d8996e28bab829bfd8b25"
+prose_written_at: "812bca25547d704de63d8996e28bab829bfd8b25"
+core_version: "2.22.2"
 version_basis:
   kind: file
   path: "src/main/emulator/Emulator.java"
@@ -24,7 +24,9 @@ verification: existence
 notes: |
   MIDP/CLDC runtime running on the host JVM, developed from decompiled KEmulator
   1.0.3. MIDlet bytecode executes against the javax.microedition classes compiled
-  into the application, so no device firmware is read.
+  into the application, so no device firmware is read. An application descriptor
+  of the DoJa profile stops with a message, the profile being removed.
+  ref: src/main/emulator/Emulator.java:716-721
 
   Yamaha SMAF audio is the one thing the user supplies. MMFPlayer.initialize()
   probes the directory holding the executable for a hardware emulator library in
@@ -33,40 +35,63 @@ notes: |
   and MA-7 libraries raise the chip generation: MA-5 adds 32 PCM channels, MA-7
   adds DSP effects and is the only mode where supportsAudioTracks() is true,
   which the MEXA phrase audio track API reads to size its track array.
-  ref: src/media/emulator/media/mmf/MMFPlayer.java:11-40,
-       src/media/emulator/media/mmf/MaDll.java:862-864,
+  ref: src/media/emulator/media/mmf/MMFPlayer.java:11-42,
+       src/media/emulator/media/mmf/MaDll.java:866-868,
        src/media/emulator/media/mmf/PhrasePlayerImpl.java:20-26
 
-  The probe is 32-bit Windows only. isX64() returns before any file is touched,
-  so the x64 build loads none of these. The MIDI-through-MA path passes
-  notMmf=true, which skips the MA-7 branch and leaves MA-5 or MA-3.
-  ref: src/media/emulator/media/mmf/MMFPlayer.java:15-17,
-       src/media/javax/microedition/media/PlayerImpl.java:206-211,
-       win/src/main/emulator/EmulatorPlatform.java:9-11,
-       x64/src/main/emulator/EmulatorPlatform.java:9-11
+  The probe is 32-bit Windows only. isMultiplatform() returns before any file is
+  touched, so the multi-platform build, KEmulator nnx64, loads none of these.
+  The MIDI-through-MA path passes notMmf=true, which skips the MA-7 branch and
+  leaves MA-5 or MA-3.
+  ref: src/media/emulator/media/mmf/MMFPlayer.java:12-17,
+       src/media/javax/microedition/media/PlayerImpl.java:206-212,
+       win/src/main/emulator/EmulatorPlatform.java:9-15,
+       x64/src/main/emulator/EmulatorPlatform.java:9-15
 
   Every caller degrades when the probe fails. PlayerImpl.midi() breaks out of the
-  ma block and falls back to MidiSystem. PlayerImpl.mmf(), SmafPlayer, AudioClip
-  and PhrasePlayerImpl each throw and lose SMAF audio alone. Only the file's
+  ma block and falls back to MidiSystem. PlayerImpl.mmf() throws or keeps no
+  sequence, SmafPlayer returns, AudioClip records the failure and
+  PhrasePlayerImpl opens as a stub, so SMAF audio alone is lost. Only the file's
   existence is tested, then the path goes to Native.load, so the code reads no
   size and no hash.
-  ref: src/media/javax/microedition/media/PlayerImpl.java:212-249,
+  ref: src/media/javax/microedition/media/PlayerImpl.java:212-265,
        src/oem/com/jblend/media/smaf/SmafPlayer.java:91,
-       src/oem/com/samsung/util/AudioClip.java:61,
+       src/oem/com/samsung/util/AudioClip.java:60,
+       src/media/emulator/media/mmf/PhrasePlayerImpl.java:31-37,
        src/media/emulator/media/mmf/MaDll.java:181-190
 
-  The 3D and Mascot Capsule backends default to their OpenGL implementations, so
-  the two shipped native libraries below load only when the user selects the
-  SWERVE M3G engine or the Mascot Capsule DLL engine.
+  The 3D and Mascot Capsule backends are jars added to the class path at startup,
+  picked by the g3d and micro3d settings. Both default to the OpenGL
+  implementation, so the native libraries below load only when the user selects
+  the SWERVE M3G engine or the Mascot Capsule DLL engine. The multi-platform
+  build forces LWJGL, holds its M3G classes in KEmulator.jar and offers the
+  OpenGL and software Mascot Capsule engines.
   ref: src/main/emulator/Settings.java:20-21,
-       win/src/main/emulator/EmulatorPlatform.java:41-80
+       src/main/emulator/Emulator.java:635-638,
+       win/src/main/emulator/EmulatorPlatform.java:49-89,
+       x64/src/main/emulator/EmulatorPlatform.java:49-84
+
+  The multi-platform build also adds the SWT and LWJGL jars named after the host
+  system and architecture, swt-custom.jar taking the place of the SWT one when it
+  exists. They are the desktop toolkit of the application and feed no MIDlet.
+  ref: x64/src/main/emulator/EmulatorPlatform.java:86-174
 
   Two settings hold user-chosen paths with no fixed filename. SoundfontPath takes
   any .sf2 or .dls and is empty by default, leaving useCustomSoundfont() false and
   the JVM default soundbank in place. VlcDir points at a VLC installation that
-  vlcj scans for libvlc.
+  vlcj scans for libvlc, along with the two default VideoLAN directories on
+  Windows. Video playback and camera capture both go through it.
   ref: src/media/emulator/media/EmulatorMIDI.java:26-36,
-       src/main/emulator/ui/swt/Property.java:1863-1904
+       src/main/emulator/ui/swt/Property.java:1836-1927,
+       src/media/javax/microedition/media/Manager.java:83-86,
+       src/media/javax/microedition/media/Manager.java:499-549
+
+  A MIDlet that asks for the Nokia or Series 60 face gets the host font of that
+  name, or the JVM default face.
+  ref: src/main/emulator/graphics2D/awt/FontAWT.java:18-42
+
+  The hashes of the bundled files are those of the v2.22.2 release packages,
+  where the text files carry CRLF line ends.
 
 files:
   - name: M7_EmuSmw7.dll
@@ -91,7 +116,7 @@ files:
     validation: [existence]
     description: "Yamaha MA-5 SMAF sequencer library"
     note: "Second branch of the probe, taken when the MA-7 pair is absent or the caller passed notMmf and M5_EmuHw.dll sits beside it. Selects MODE_MA5, whose init walks a 1024-byte allocation to an address ending in 0x81 before calling MaSound_EmuInitialize."
-    source_ref: "src/media/emulator/media/mmf/MMFPlayer.java:24-27, src/media/emulator/media/mmf/MaDll.java:184, src/media/emulator/media/mmf/MaDll.java:231-241"
+    source_ref: "src/media/emulator/media/mmf/MMFPlayer.java:24-27, src/media/emulator/media/mmf/MaDll.java:184, src/media/emulator/media/mmf/MaDll.java:235-245"
 
   - name: M5_EmuHw.dll
     system: j2me
@@ -111,7 +136,7 @@ files:
     validation: [existence]
     description: "Yamaha MA-3 SMAF emulator"
     note: "Last branch of the probe and the only one satisfied by a single file. Selects MODE_MA3, whose init calls MaSound_Initialize directly. Present in a stock install, so .mmf playback needs nothing from the user on the 32-bit Windows build."
-    source_ref: "src/media/emulator/media/mmf/MMFPlayer.java:28-30, src/media/emulator/media/mmf/MaDll.java:182, src/media/emulator/media/mmf/MaDll.java:227-230"
+    source_ref: "src/media/emulator/media/mmf/MMFPlayer.java:28-30, src/media/emulator/media/mmf/MaDll.java:182, src/media/emulator/media/mmf/MaDll.java:231-234"
 
   - name: jsr184client.dll
     system: j2me
@@ -122,8 +147,8 @@ files:
     sha1: ed9a60d56ddcc91514b033c16f2062638c3e6eeb
     validation: [existence]
     description: "SWERVE M3G native engine"
-    note: "Loaded from the executable's directory by the static initializers of the SWERVE javax.microedition.m3g classes, with a System.loadLibrary fallback on the library path. Reached only when the 3D engine setting is SWERVE, the LWJGL engine being the default."
-    source_ref: "m3g_swerve/src/javax/microedition/m3g/Graphics3D.java:275, m3g_swerve/src/javax/microedition/m3g/Loader.java:378, src/main/emulator/i.java:6-14"
+    note: "Loaded from the executable's directory by the static initializers of the SWERVE javax.microedition.m3g classes, with a System.loadLibrary fallback on the library path. Reached only when the 3D engine setting is SWERVE."
+    source_ref: "m3g_swerve/src/javax/microedition/m3g/Graphics3D.java:275, m3g_swerve/src/javax/microedition/m3g/Loader.java:378, win/src/main/emulator/EmulatorPlatform.java:28-35"
 
   - name: java_micro3d_v3_32.dll
     system: j2me
@@ -134,8 +159,8 @@ files:
     sha1: b1d6aef4559bb46af27eebda50fe06e0de659966
     validation: [existence]
     description: "Mascot Capsule V3 JNI bridge"
-    note: "System.loadLibrary from the static initializers of the com.mascotcapsule.micro3d.v3 classes, reached only when the Mascot Capsule engine setting is DLL. Its import table names micro3d_v3_32.dll."
-    source_ref: "micro3d_dll/src/com/mascotcapsule/micro3d/v3/Figure.java:162-165, micro3d_dll/src/com/mascotcapsule/micro3d/v3/Graphics3D.java:279"
+    note: "Loaded from the executable's directory by the static initializers of the com.mascotcapsule.micro3d.v3 classes, with a System.loadLibrary fallback, reached only when the Mascot Capsule engine setting is DLL. Its import table names micro3d_v3_32.dll."
+    source_ref: "micro3d_dll/src/com/mascotcapsule/micro3d/v3/Figure.java:163-166, micro3d_dll/src/com/mascotcapsule/micro3d/v3/Graphics3D.java:280, win/src/main/emulator/EmulatorPlatform.java:28-35"
 
   - name: micro3d_v3_32.dll
     system: j2me
@@ -147,35 +172,11 @@ files:
     validation: [existence]
     description: "Mascot Capsule V3 renderer"
     note: "Pulled in by the Windows loader when java_micro3d_v3_32.dll loads. No Java code names it."
-    source_ref: "micro3d_dll/src/com/mascotcapsule/micro3d/v3/Figure.java:163"
-
-  - name: s60snr.ttf
-    size: 442068
-    sha1: f077ba595d9a01218ef1d4fa6730d1cb6edf61ae
-    system: j2me
-    required: false
-    bundled: true
-    category: game_data
-    validation: [existence]
-    description: "Series 60 typeface"
-    note: "Read from /res inside the jar the first time a FontAWT is built for the Series 60 face, then cached and derived per style and size."
-    source_ref: "src/main/emulator/graphics2D/awt/FontAWT.java:20-28"
-
-  - name: Nokia.ttf
-    size: 3022720
-    sha1: d808da42aa5ba6a9b5333703e48bd0ec03fbcd90
-    system: j2me
-    required: false
-    bundled: true
-    category: game_data
-    validation: [existence]
-    description: "Nokia typeface"
-    note: "Read from /res inside the jar the first time a FontAWT is built for the Nokia face."
-    source_ref: "src/main/emulator/graphics2D/awt/FontAWT.java:29-37"
+    source_ref: "micro3d_dll/src/com/mascotcapsule/micro3d/v3/Figure.java:164"
 
   - name: presets.xml
-    size: 19938
-    sha1: 88b2affba2dfef410dc7e460a249f1cb0c34d3fb
+    size: 20182
+    sha1: 34827f04ec88e87451a9946ce315aa1e65ee4188
     system: j2me
     required: false
     bundled: true
@@ -183,16 +184,283 @@ files:
     validation: [existence]
     description: "Device presets: screen sizes, key maps, platform identities"
     note: "Devices.load reads the PresetsPath setting, /res/presets.xml by default, as a jar resource and falls back to a disk read when the resource is absent, which is how a user-supplied preset file is picked up."
-    source_ref: "src/main/emulator/Settings.java:131, src/main/emulator/Devices.java:25-50, src/main/emulator/Emulator.java:644"
+    source_ref: "src/main/emulator/Settings.java:132, src/main/emulator/Devices.java:25-50, src/main/emulator/Emulator.java:644"
 
   - name: en.txt
-    size: 12394
-    sha1: e62cb71098c6c255064b439b95242df5bb2b0001
+    path: "lang/en.txt"
+    size: 12571
+    sha1: 5e81189621cc90d7f0ab17362a1b19f4f0819514
     system: j2me
     required: false
     bundled: true
     category: game_data
     validation: [existence]
     description: "UI strings, English"
-    note: "Read from the lang directory next to the executable at startup and kept as the fallback bundle, and the language setting names a sibling in the same directory. Every lookup that misses both bundles falls back to the string built into the call site."
-    source_ref: "src/main/emulator/UILocale.java:11-48"
+    note: "Read from the lang directory next to the executable at startup and kept as the fallback bundle. Every lookup that misses both bundles falls back to the string built into the call site."
+    source_ref: "src/main/emulator/UILocale.java:11-49"
+
+  - name: es.txt
+    path: "lang/es.txt"
+    size: 14147
+    sha1: 201173e555bb9a73fbe82a3afe1d2e383d1f0439
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "UI strings, Spanish"
+    note: "Read at startup when the UILanguage setting is es. The English bundle takes over when the file cannot be read."
+    source_ref: "src/main/emulator/UILocale.java:17-24, src/main/emulator/ui/swt/Property.java:434"
+
+  - name: pt-BR.txt
+    path: "lang/pt-BR.txt"
+    size: 13773
+    sha1: 58a7818331aa8afef5d2cb78a10d4872dcdca253
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "UI strings, Brazilian Portuguese"
+    note: "Read at startup when the UILanguage setting is pt-BR. The English bundle takes over when the file cannot be read."
+    source_ref: "src/main/emulator/UILocale.java:17-24, src/main/emulator/ui/swt/Property.java:434"
+
+  - name: ru.txt
+    path: "lang/ru.txt"
+    size: 16053
+    sha1: b31654c3a42506535604fb21505d7ea217ecd1b4
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "UI strings, Russian"
+    note: "Read at startup when the UILanguage setting is ru. The English bundle takes over when the file cannot be read."
+    source_ref: "src/main/emulator/UILocale.java:17-24, src/main/emulator/ui/swt/Property.java:434"
+
+  - name: uk.txt
+    path: "lang/uk.txt"
+    size: 16976
+    sha1: fe16703d8e260f17ebeb32c99caff998e5dda919
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "UI strings, Ukrainian"
+    note: "Read at startup when the UILanguage setting is uk. The English bundle takes over when the file cannot be read."
+    source_ref: "src/main/emulator/UILocale.java:17-24, src/main/emulator/ui/swt/Property.java:434"
+
+  - name: zh-CN.txt
+    path: "lang/zh-CN.txt"
+    size: 13771
+    sha1: 42d41cdb276e40573f8f217823ad38ded62599e9
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "UI strings, Simplified Chinese"
+    note: "Read at startup when the UILanguage setting is zh-CN. The English bundle takes over when the file cannot be read."
+    source_ref: "src/main/emulator/UILocale.java:17-24, src/main/emulator/ui/swt/Property.java:434"
+
+  - name: zh-TW.txt
+    path: "lang/zh-TW.txt"
+    size: 13028
+    sha1: 4a2dca5c2ecb08d3242c51260a793442c28d1e08
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "UI strings, Traditional Chinese"
+    note: "Read at startup when the UILanguage setting is zh-TW. The English bundle takes over when the file cannot be read."
+    source_ref: "src/main/emulator/UILocale.java:17-24, src/main/emulator/ui/swt/Property.java:434"
+
+  - name: m3g_lwjgl.jar
+    size: 88884
+    sha1: 391fe29052e952a1025e11fcee03dc2b0409b92b
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "JSR-184 M3G engine on OpenGL"
+    note: "Added to the class path of the 32-bit Windows build at startup unless the 3D engine setting is SWERVE."
+    source_ref: "win/src/main/emulator/EmulatorPlatform.java:66, win/src/main/emulator/EmulatorPlatform.java:99-105"
+
+  - name: m3g_swerve.jar
+    size: 47290
+    sha1: 1abcf361ee67d8bbd8d8a06f68660780dbe80bfb
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "JSR-184 M3G engine on the SWERVE library"
+    note: "Added to the class path of the 32-bit Windows build when the 3D engine setting is SWERVE. Its classes load jsr184client.dll."
+    source_ref: "win/src/main/emulator/EmulatorPlatform.java:66, win/src/main/emulator/EmulatorPlatform.java:99-105"
+
+  - name: micro3d_gl.jar
+    size: 19258
+    sha1: ff5468d4bc03af0bf2f7fba103f31fe19224733e
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Mascot Capsule V3 engine on OpenGL"
+    note: "Default Mascot Capsule engine of both builds, added to the class path at startup."
+    source_ref: "win/src/main/emulator/EmulatorPlatform.java:86, x64/src/main/emulator/EmulatorPlatform.java:81"
+
+  - name: micro3d_sw.jar
+    size: 88650
+    sha1: 49259115846dd81a1840a17310f01adcd16abe13
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Mascot Capsule V3 software engine"
+    note: "Added to the class path at startup when the Mascot Capsule engine setting is software."
+    source_ref: "win/src/main/emulator/EmulatorPlatform.java:86, x64/src/main/emulator/EmulatorPlatform.java:81"
+
+  - name: micro3d_dll.jar
+    size: 20560
+    sha1: aa74ca5cd584c807bb41468751fc7fa814e5157f
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Mascot Capsule V3 engine on the native renderer"
+    note: "Added to the class path of the 32-bit Windows build when the Mascot Capsule engine setting is DLL. Its classes load java_micro3d_v3_32.dll."
+    source_ref: "win/src/main/emulator/EmulatorPlatform.java:86"
+
+  - name: color.vsh
+    path: "shaders/color.vsh"
+    size: 511
+    sha1: 132742247e2bf567429efc41d3ee434969936de6
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Vertex shader for untextured Mascot Capsule geometry"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:163, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: color.fsh
+    path: "shaders/color.fsh"
+    size: 893
+    sha1: 23a17d712b8a73f93226d2e49d3f2bcbfc247ba9
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Fragment shader for untextured Mascot Capsule geometry"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:164, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: simple.vsh
+    path: "shaders/simple.vsh"
+    size: 163
+    sha1: b9c35fd4b41aadde7f473dde53dcc8035768d46b
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Vertex shader for the Mascot Capsule background blit"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:229, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: simple.fsh
+    path: "shaders/simple.fsh"
+    size: 126
+    sha1: a4825aa82e041d051660bb855787330924217dda
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Fragment shader for the Mascot Capsule background blit"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:230, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: tex.vsh
+    path: "shaders/tex.vsh"
+    size: 708
+    sha1: e2b1b5b6f1228b506c60e98328200161e29e518c
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Vertex shader for textured Mascot Capsule geometry"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:246, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: tex.fsh
+    path: "shaders/tex.fsh"
+    size: 1119
+    sha1: 34d89120264d3e963ee124732490dacd1d82ca63
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Fragment shader for textured Mascot Capsule geometry"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:247, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: sprite.vsh
+    path: "shaders/sprite.vsh"
+    size: 279
+    sha1: f91e4f6d2a5c079cfa02d61b0c78f420917537d9
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Vertex shader for Mascot Capsule sprites"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:326, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: sprite.fsh
+    path: "shaders/sprite.fsh"
+    size: 271
+    sha1: a417034149f0d30c00349bc0d4b4ff11ceff3e22
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Fragment shader for Mascot Capsule sprites"
+    note: "Read from /shaders inside the jar when the OpenGL Mascot Capsule renderer builds its four programs."
+    source_ref: "src/3d/ru/woesss/j2me/micro3d/Program.java:327, src/3d/ru/woesss/j2me/micro3d/Program.java:62-72"
+
+  - name: sfd.ser
+    size: 2075
+    sha1: 7d923f55f7c9d02dfecbe0b99c1191b6c1698f5d
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "Synthesis window of the MP3 decoder"
+    note: "Serialized float array read from the jar when the first MPEG synthesis filter is built. A failure ends the class initialization and MP3 playback with it."
+    source_ref: "src/media/emulator/javazoom/jl/decoder/SynthesisFilter.java:75, src/media/emulator/javazoom/jl/decoder/SynthesisFilter.java:1616-1628"
+
+  - name: sensorsimulator.jar
+    size: 66026
+    sha1: da69652c95d3d122786f3dc3482dc958a38a6f38
+    system: j2me
+    required: false
+    bundled: true
+    category: game_data
+    validation: [existence]
+    description: "JSR-256 sensor simulator"
+    note: "Started as a separate Java process from the sensor menu entry when it exists next to the executable."
+    source_ref: "src/main/emulator/ui/swt/EmulatorScreen.java:1715-1729"

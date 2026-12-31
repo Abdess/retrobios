@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:14:01Z",
-  "total_files": 23070,
-  "total_size": 17973774011,
+  "generated_at": "2026-12-31T11:20:57Z",
+  "total_files": 23071,
+  "total_size": 17975314027,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -127843,6 +127843,16 @@
       "crc32": "5a79e0e1",
       "adler32": "81e6479b"
     },
+    "a3ae578e02fef51016d26664069f02e0d676891a": {
+      "path": "bios/Java/J2ME/.variants/freej2me_plus-lr.jar.09f67f38",
+      "name": "freej2me_plus-lr.jar",
+      "size": 1219093,
+      "sha1": "a3ae578e02fef51016d26664069f02e0d676891a",
+      "md5": "09f67f38fd7c8da7a46e9fced6bf6e3f",
+      "sha256": "997c6e7cd4d1da5f424f8d46d8fcfdfd638acb483fa94d96f50d75c8b94d9eb2",
+      "crc32": "420bd413",
+      "adler32": "24dd8959"
+    },
     "7c4cd0a5451eedeac9b328f48408dbc312198ccf": {
       "path": "bios/Java/J2ME/SquirrelJME/squirreljme-0.3.0-fast.jar",
       "name": "squirreljme-0.3.0-fast.jar",
@@ -127913,15 +127923,15 @@
       "crc32": "ffb98ffa",
       "adler32": "a6471ce2"
     },
-    "a3ae578e02fef51016d26664069f02e0d676891a": {
+    "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9": {
       "path": "bios/Java/J2ME/freej2me_plus-lr.jar",
       "name": "freej2me_plus-lr.jar",
-      "size": 1219093,
-      "sha1": "a3ae578e02fef51016d26664069f02e0d676891a",
-      "md5": "09f67f38fd7c8da7a46e9fced6bf6e3f",
-      "sha256": "997c6e7cd4d1da5f424f8d46d8fcfdfd638acb483fa94d96f50d75c8b94d9eb2",
-      "crc32": "420bd413",
-      "adler32": "24dd8959"
+      "size": 1540016,
+      "sha1": "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9",
+      "md5": "c7fad17135d4b3d0f36dd61c0dc99b2e",
+      "sha256": "c9499608876e26f2906c8ca3eefea2972cf4f0984166d08c4b59c98f87c431a8",
+      "crc32": "3b887fc7",
+      "adler32": "570bc576"
     },
     "d49e71637d0356ec1f3d1407b6b2ff32ab998fa9": {
       "path": "bios/Java/J2ME/squirreljme-javase.jar",
@@ -248948,6 +248958,7 @@
       "b5bd2bea4cf904d54bddad36222aa92f": "672d02e6876a859f69b9cb2891700a0f8bd1a318",
       "5e3764ea4dc04a97453e76ea26602396": "109958e814bca9ad56fd123bcffad0db23d22cba",
       "a6f31483d1da4558cc19025e21f95c1d": "eea6d4c69717af589ea36501e00fcb32ac91a5ac",
+      "09f67f38fd7c8da7a46e9fced6bf6e3f": "a3ae578e02fef51016d26664069f02e0d676891a",
       "88faa8ecbb95833b1d9c5187c64f56fd": "7c4cd0a5451eedeac9b328f48408dbc312198ccf",
       "ff4ff249d7d0c19c93523a7340cae26a": "b411c128bfd8411f339a49bbcb1c9e97189c2161",
       "87a92ab27bdb864242c8c1acbab6d673": "3a23de6999b94fc088bdd9c9e4a73781a1d42233",
@@ -248955,7 +248966,7 @@
       "ccd92e7156ce2f0ce14c88ffb68a16eb": "fb231192894e2fd17a5799fbbdf86a4696951bce",
       "4da74084fc1b1bd3d776ed8d3ee648de": "78f1f41d55efc6b8d81e99c1d9d75248b3f83dc2",
       "29a92d0867da2917275b7c6c805d256f": "7d738042268e4ffd0aae8e85e05dd28bce761d1f",
-      "09f67f38fd7c8da7a46e9fced6bf6e3f": "a3ae578e02fef51016d26664069f02e0d676891a",
+      "c7fad17135d4b3d0f36dd61c0dc99b2e": "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9",
       "d36f149116250913fd1554ab9a5ebae3": "d49e71637d0356ec1f3d1407b6b2ff32ab998fa9",
       "cf849d4b36cd8b7782de7887d318182a": "6933bbe1fc29f58581a7f64f859f756db9ef78a7",
       "8e98b0c8e5c96c191a8b2a9d29d0454b": "8a2ddc37df2366d4e205e9904cd8bac22db2afd5",
@@ -292163,6 +292174,10 @@
         "eea6d4c69717af589ea36501e00fcb32ac91a5ac",
         "fb231192894e2fd17a5799fbbdf86a4696951bce"
       ],
+      "freej2me_plus-lr.jar": [
+        "a3ae578e02fef51016d26664069f02e0d676891a",
+        "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9"
+      ],
       "squirreljme-0.3.0-fast.jar": [
         "7c4cd0a5451eedeac9b328f48408dbc312198ccf"
       ],
@@ -292180,9 +292195,6 @@
       ],
       "freej2me.jar": [
         "7d738042268e4ffd0aae8e85e05dd28bce761d1f"
-      ],
-      "freej2me_plus-lr.jar": [
-        "a3ae578e02fef51016d26664069f02e0d676891a"
       ],
       "squirreljme-javase.jar": [
         "d49e71637d0356ec1f3d1407b6b2ff32ab998fa9"
@@ -337563,6 +337575,7 @@
       "a79b7d3f": "672d02e6876a859f69b9cb2891700a0f8bd1a318",
       "4ff5e76a": "109958e814bca9ad56fd123bcffad0db23d22cba",
       "5a79e0e1": "eea6d4c69717af589ea36501e00fcb32ac91a5ac",
+      "420bd413": "a3ae578e02fef51016d26664069f02e0d676891a",
       "a7ff1fd4": "7c4cd0a5451eedeac9b328f48408dbc312198ccf",
       "649c60fc": "b411c128bfd8411f339a49bbcb1c9e97189c2161",
       "663bfce2": "3a23de6999b94fc088bdd9c9e4a73781a1d42233",
@@ -337570,7 +337583,7 @@
       "96a1babf": "fb231192894e2fd17a5799fbbdf86a4696951bce",
       "5cca0f35": "78f1f41d55efc6b8d81e99c1d9d75248b3f83dc2",
       "ffb98ffa": "7d738042268e4ffd0aae8e85e05dd28bce761d1f",
-      "420bd413": "a3ae578e02fef51016d26664069f02e0d676891a",
+      "3b887fc7": "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9",
       "1bd22497": "d49e71637d0356ec1f3d1407b6b2ff32ab998fa9",
       "c3e532d3": "6933bbe1fc29f58581a7f64f859f756db9ef78a7",
       "1690ba5c": "8a2ddc37df2366d4e205e9904cd8bac22db2afd5",
@@ -360634,6 +360647,7 @@
       "ace152182c70b9a7ae6f911bddbc239566220a287ab5419cab260d5af739bf16": "672d02e6876a859f69b9cb2891700a0f8bd1a318",
       "f04d7e412cc1ac018a4b63750413401f1b13b8789c1597aaebe89a77004d1598": "109958e814bca9ad56fd123bcffad0db23d22cba",
       "358992e0b71b5b6a370c5f07b6fbd050fda3cb1fde7256bf818f1bbe20245dd4": "eea6d4c69717af589ea36501e00fcb32ac91a5ac",
+      "997c6e7cd4d1da5f424f8d46d8fcfdfd638acb483fa94d96f50d75c8b94d9eb2": "a3ae578e02fef51016d26664069f02e0d676891a",
       "9c828fe883923374a15fc9cd708555688c5d9b9beeeaf6d16aceff0669c57502": "7c4cd0a5451eedeac9b328f48408dbc312198ccf",
       "a377398e6a62326c3d7b412f8a01ee769250e31402e82e453da6a5244f001ba4": "b411c128bfd8411f339a49bbcb1c9e97189c2161",
       "433aea9d2f418dc1ac7e8e9f7181ff37fb502822438898d09a12998deb2e152a": "3a23de6999b94fc088bdd9c9e4a73781a1d42233",
@@ -360641,7 +360655,7 @@
       "a90e9d39067a6423b34b032c530504b723158035fcdc7044ee0e7d293d2a8495": "fb231192894e2fd17a5799fbbdf86a4696951bce",
       "75091873c418c97c39dd6794bd515faf51accfdb2a96a82cf05785c193352fb6": "78f1f41d55efc6b8d81e99c1d9d75248b3f83dc2",
       "6bccf17dde2aa43842fcc539497b4d30299be01851aee2e84b9ed997c077341f": "7d738042268e4ffd0aae8e85e05dd28bce761d1f",
-      "997c6e7cd4d1da5f424f8d46d8fcfdfd638acb483fa94d96f50d75c8b94d9eb2": "a3ae578e02fef51016d26664069f02e0d676891a",
+      "c9499608876e26f2906c8ca3eefea2972cf4f0984166d08c4b59c98f87c431a8": "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9",
       "b432b2162f0fda46ba2b81956400699e96b89e2fc3203ed091af22bd09d5fd32": "d49e71637d0356ec1f3d1407b6b2ff32ab998fa9",
       "f2ec50b5b6e8ae154d72912ecc9958b08cbcd5b9c287a972192ab4e47b9fcd89": "6933bbe1fc29f58581a7f64f859f756db9ef78a7",
       "5349560b6f2526a49aa3a2751f3287897fbfd53fb14f685ed661bd1242a3a1ee": "8a2ddc37df2366d4e205e9904cd8bac22db2afd5",
@@ -529783,6 +529797,15 @@
       ".variants/freej2me-lr.jar.a6f31483": [
         "eea6d4c69717af589ea36501e00fcb32ac91a5ac"
       ],
+      "Java/J2ME/.variants/freej2me_plus-lr.jar.09f67f38": [
+        "a3ae578e02fef51016d26664069f02e0d676891a"
+      ],
+      "J2ME/.variants/freej2me_plus-lr.jar.09f67f38": [
+        "a3ae578e02fef51016d26664069f02e0d676891a"
+      ],
+      ".variants/freej2me_plus-lr.jar.09f67f38": [
+        "a3ae578e02fef51016d26664069f02e0d676891a"
+      ],
       "Java/J2ME/SquirrelJME/squirreljme-0.3.0-fast.jar": [
         "7c4cd0a5451eedeac9b328f48408dbc312198ccf"
       ],
@@ -529838,10 +529861,10 @@
         "7d738042268e4ffd0aae8e85e05dd28bce761d1f"
       ],
       "Java/J2ME/freej2me_plus-lr.jar": [
-        "a3ae578e02fef51016d26664069f02e0d676891a"
+        "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9"
       ],
       "J2ME/freej2me_plus-lr.jar": [
-        "a3ae578e02fef51016d26664069f02e0d676891a"
+        "bf80ef57c6e5ece6e2be5b8bee7d834efa6af2c9"
       ],
       "Java/J2ME/squirreljme-javase.jar": [
         "d49e71637d0356ec1f3d1407b6b2ff32ab998fa9"

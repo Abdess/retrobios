@@ -4,13 +4,13 @@ core_classification: community_fork
 source: "https://github.com/nikita36078/J2ME-Loader"
 upstream: "https://github.com/nikita36078/J2ME-Loader"
 author: "Nikita Shakarun"
-profiled_date: "2026-10-23"
-source_commit: "76383ebf348b5d477256fc884dfc55f053b45a86"
-core_version: "1.8.2"
+profiled_date: "2026-12-31"
+source_commit: "4c6da8438d9226973820b3de902f35efc225d952"
+core_version: "1.9.1"
 version_basis:
   kind: file
-  path: "app/build.gradle"
-  pattern: 'versionName\s+"([^"]+)'
+  path: "app/build.gradle.kts"
+  pattern: 'versionName\s+=\s+"([^"]+)'
 display_name: "Mobile - J2ME (J2ME Loader)"
 cores:
   - j2me-loader
@@ -36,29 +36,38 @@ notes: |
   fs/e, all written by the app, plus shaders/ and soundbanks/, created empty when
   the directory is initialized and read from. fs/c and fs/e are the JSR-75
   drives, data/ is RMS storage, converted/ holds converted.dex and res.jar per
-  MIDlet. The config screen has a file list for shaders/ and soundbanks/ that
-  copies the files the user picks into that directory under their display name.
-  ref: app/src/main/java/ru/playsoftware/j2meloader/config/ConfigFilesActivity.java:76-83,
-       app/src/main/java/ru/playsoftware/j2meloader/config/ConfigFilesActivity.java:129-141,
+  MIDlet. Each launch also creates private/ and cache/ under data/<app>/, and
+  Pictures/ and Music/ on the fs/e drive. The config screen has a file list for
+  shaders/ and soundbanks/ that copies the files the user picks into that
+  directory under their display name.
+  ref: app/src/main/java/ru/playsoftware/j2meloader/config/ConfigFilesActivity.java:79-86,
+       app/src/main/java/ru/playsoftware/j2meloader/config/ConfigFilesActivity.java:151-163,
        app/src/main/java/ru/playsoftware/j2meloader/config/Config.java:47-61,
        app/src/main/java/ru/playsoftware/j2meloader/config/Config.java:159-165,
-       app/src/main/java/ru/playsoftware/j2meloader/util/FileUtils.java:213-228
+       app/src/main/java/ru/playsoftware/j2meloader/util/FileUtils.java:213-228,
+       app/src/main/java/javax/microedition/shell/MicroLoader.java:114-122
 
   The shader and property assets are read through ContextHolder.getAssetAsString,
   which rethrows an IOException as RuntimeException instead of degrading, so an
   absent asset ends the code path that reads it. Roboto-Regular.ttf goes through
   Typeface.createFromAsset.
-  ref: app/src/main/java/javax/microedition/util/ContextHolder.java:178-193
+  ref: app/src/main/java/javax/microedition/util/ContextHolder.java:186-200
 
   MIDI playback goes to the Android synthesizer unless a sound bank is selected
   per MIDlet. Manager's static initializer then tries the EAS and the
   TinySoundFont plugins with that bank and falls back to the Android synthesizer
   with a toast when neither accepts it.
-  ref: app/src/main/java/javax/microedition/media/Manager.java:138-140,
+  ref: app/src/main/java/javax/microedition/media/Manager.java:197-199,
        app/src/main/java/ru/woesss/j2me/mmapi/synth/SynthPluginFactory.java:36-54
 
+  ADPCM media is converted to PCM with the ffmpeg-kit dependency, whose
+  libraries ship in the package. A failure there is logged and the original
+  file is played.
+  ref: app/src/main/java/javax/microedition/media/InternalDataSource.java:67-95,
+       app/build.gradle.kts:231
+
   The package carries every native library for arm64-v8a, armeabi-v7a, x86 and
-  x86_64. The hashes below are those of the x86_64 build, version 1.8.2-dev-1973,
+  x86_64. The hashes below are those of the x86_64 build, version 1.9.1-dev-2058,
   the continuous release built from source_commit.
 
 files:
@@ -72,19 +81,19 @@ files:
     category: game_data
     description: "Typeface for the virtual keyboard and overlays"
     note: "Built into a Typeface at CanvasWrapper construction, which is a field initializer of Canvas and therefore runs for every MIDlet that opens one. Drives the key captions, the soft bar and the FPS counter."
-    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/CanvasWrapper.java:37, app/src/main/java/javax/microedition/lcdui/Canvas.java:141, app/src/main/java/javax/microedition/lcdui/keyboard/VirtualKeyboard.java:908, app/src/main/java/javax/microedition/lcdui/overlay/FpsCounter.java:48"
+    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/CanvasWrapper.java:37, app/src/main/java/javax/microedition/lcdui/Canvas.java:140, app/src/main/java/javax/microedition/lcdui/keyboard/VirtualKeyboard.java:908, app/src/main/java/javax/microedition/lcdui/overlay/FpsCounter.java:48"
 
   - name: system.props
     system: j2me
     required: true
     bundled: true
-    size: 949
-    sha1: "402e03cdd612250de7863e9984b2b6ebac54de72"
-    md5: "34cb4519624e7b504fb0bbc1b3e613c1"
+    size: 1060
+    sha1: "57dfbfaecd340b1a8bbd251b240045573336cefd"
+    md5: "8a139f13219ab8b8dfa8171acd84fe7a"
     category: game_data
     description: "Default microedition system properties"
     note: "Read from assets/defaults when a profile is created and again when the config screen or updateSystemProperties fills the field. Each line becomes a System.setProperty pair at MIDlet startup, carrying microedition.configuration, microedition.platform, the JSR version strings and the vendor identity values."
-    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ProfileModel.java:201, app/src/main/java/ru/playsoftware/j2meloader/config/ProfilesManager.java:185, app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:680, app/src/main/java/javax/microedition/shell/MicroLoader.java:249-256"
+    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ProfileModel.java:207, app/src/main/java/ru/playsoftware/j2meloader/config/ProfilesManager.java:185, app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:720, app/src/main/java/javax/microedition/shell/MicroLoader.java:260-267"
 
   - name: simple.vsh
     system: j2me
@@ -96,7 +105,7 @@ files:
     category: game_data
     description: "Vertex shader for the screen blitter"
     note: "Compiled when the GL surface is created and no user shader is selected. Graphics mode 1 is the default, so this is the standard display path. Also compiled as the Simple program of the Mascot Capsule renderer."
-    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:34, app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:58, app/src/main/java/javax/microedition/lcdui/Canvas.java:795, app/src/main/java/ru/playsoftware/j2meloader/config/ProfileModel.java:183, app/src/main/java/ru/woesss/j2me/micro3d/Program.java:216"
+    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:34, app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:58, app/src/main/java/javax/microedition/lcdui/Canvas.java:843, app/src/main/java/ru/playsoftware/j2meloader/config/ProfileModel.java:189, app/src/main/java/ru/woesss/j2me/micro3d/Program.java:216"
 
   - name: simple.fsh
     system: j2me
@@ -198,9 +207,9 @@ files:
     system: j2me
     required: true
     bundled: true
-    size: 417496
-    sha1: "a9f584627b3c000c936749f6c88db5187e1cdd4f"
-    md5: "c19559b2fcf1ab091d7455b4c54fbafd"
+    size: 417856
+    sha1: "ef2c5db43001ace19952b77d86e4d0d60848cdd6"
+    md5: "3c3991843597083324cb252f602b8e11"
     category: game_data
     description: "JSR-184 M3G engine"
     note: "Named by System.loadLibrary(\"javam3g\") outside any catch, the first time the toolkit reports the UI thread available. Built by ndkBuild from the m3g sources against GLES 1.1."
@@ -235,8 +244,8 @@ files:
     required: false
     bundled: true
     size: 16192
-    sha1: "87d66343f9cf456a7b686a46872bd52d5b9345df"
-    md5: "847aaf47b6d0c565c72cd9d2ee63bd8a"
+    sha1: "a21d1b10fd59cb73f17a6f379d03a76474e47c80"
+    md5: "22cc38eba4599ab664cfd8faf33c0df9"
     category: game_data
     description: "Shared player and listener code of the synthesizer plugins"
     note: "Named by both synthesizer classes ahead of their own libraries. Same fallback as liboboe.so."
@@ -247,8 +256,8 @@ files:
     required: false
     bundled: true
     size: 607376
-    sha1: "2bf1bdc26d3efb8a07d01aab0f86e091245944a0"
-    md5: "af8a1d656161c368cf2671ab9720a30d"
+    sha1: "7f0e1b90f6d46e869d4efc1f92ce3ca1fd1f3781"
+    md5: "36c857e4d534f4ae61aafd9258ebf3e0"
     category: game_data
     description: "Sonivox EAS synthesizer"
     note: "Loaded from the static initializer of LibEAS when a sound bank is selected. Links the sonivox wavetable engine statically and reads the bank as a DLS collection. A failure leaves the TinySoundFont plugin or the Android synthesizer."
@@ -259,8 +268,8 @@ files:
     required: false
     bundled: true
     size: 60392
-    sha1: "55cded2de92eaf2ca3ca9ca5701d05536b5c4582"
-    md5: "c90296619ea218b83e246f62046400e9"
+    sha1: "b4c036118a86a8cdf66677bd6847fb45b6668cc5"
+    md5: "7739da28f66fb2d9086e4f97911a26e3"
     category: game_data
     description: "TinySoundFont synthesizer"
     note: "Loaded from the static initializer of LibTSF when a sound bank is selected. Reads the bank as a SoundFont and plays standard MIDI files and tones. A failure leaves the EAS plugin or the Android synthesizer."
@@ -286,7 +295,7 @@ files:
     category: game_data
     description: "DLS sound bank for MIDI playback"
     note: "The config screen lists every regular file in the sound banks directory with no extension filter, and the selected name is kept as a path when the file exists. EAS_LoadDLSCollection reads it with the header search flag off. A rejected file throws and the plugin is skipped."
-    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:315-339, app/src/main/java/javax/microedition/shell/MicroLoader.java:285-288, app/src/main/cpp/mmapi_eas/eas_player.cpp:112-126, app/src/main/cpp/mmapi_eas/eas_player_jni.cpp:16-28"
+    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:329-359, app/src/main/java/javax/microedition/shell/MicroLoader.java:299-302, app/src/main/cpp/mmapi_eas/eas_player.cpp:112-126, app/src/main/cpp/mmapi_eas/eas_player_jni.cpp:16-28"
 
   - name: "<soundbank>.sf2"
     path: "soundbanks/<soundbank>.sf2"
@@ -296,7 +305,7 @@ files:
     category: game_data
     description: "SoundFont sound bank for MIDI playback"
     note: "Same selection path as the DLS bank. tsf_load_filename parses it, and a null result throws IllegalArgumentException so the plugin is skipped."
-    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:315-339, app/src/main/cpp/mmapi_tsf/tsf_player.cpp:87-94, app/src/main/cpp/mmapi_tsf/tsf_player_jni.cpp:15-27"
+    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:329-359, app/src/main/cpp/mmapi_tsf/tsf_player.cpp:87-94, app/src/main/cpp/mmapi_tsf/tsf_player_jni.cpp:15-27"
 
   - name: "<shader>.ini"
     path: "shaders/<shader>.ini"
@@ -306,7 +315,7 @@ files:
     category: game_data
     description: "Shader descriptor read from the emulator directory"
     note: "The config screen creates the shaders directory, lists every file ending in .ini and parses it as sections opened by a bracketed name, keeping the entries that name both a Vertex and a Fragment file. Name, Author, OutputResolution, Upscaling and four SettingName/SettingDefaultValue/SettingMinValue/SettingMaxValue/SettingStep groups are also read, which is the PPSSPP post-processing descriptor format."
-    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:406-437, app/src/main/java/ru/playsoftware/j2meloader/config/ShaderInfo.java:101-206, app/src/main/java/ru/playsoftware/j2meloader/util/FileUtils.java:203-211"
+    source_ref: "app/src/main/java/ru/playsoftware/j2meloader/config/ConfigActivity.java:444-478, app/src/main/java/ru/playsoftware/j2meloader/config/ShaderInfo.java:101-206, app/src/main/java/ru/playsoftware/j2meloader/util/FileUtils.java:203-211"
 
   - name: "<shader>.vsh"
     path: "shaders/<shader>.vsh"
@@ -316,7 +325,7 @@ files:
     category: game_data
     description: "Vertex shader named by a descriptor"
     note: "Read whole from the shaders directory when the selected filter names it, then compiled in place of the built-in blitter. An unreadable file yields an empty string, the program fails to build and the bundled default is used after a toast."
-    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:45-57, app/src/main/java/javax/microedition/shell/MicroLoader.java:272-276, app/src/main/java/ru/playsoftware/j2meloader/util/FileUtils.java:203-211"
+    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:45-57, app/src/main/java/javax/microedition/shell/MicroLoader.java:284-288, app/src/main/java/ru/playsoftware/j2meloader/util/FileUtils.java:203-211"
 
   - name: "<shader>.fsh"
     path: "shaders/<shader>.fsh"
@@ -326,4 +335,4 @@ files:
     category: game_data
     description: "Fragment shader named by a descriptor"
     note: "Paired with the vertex file of the same descriptor. Four float uniforms from the descriptor settings are pushed to it at surface creation."
-    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:45-57, app/src/main/java/javax/microedition/lcdui/Canvas.java:804-806"
+    source_ref: "app/src/main/java/javax/microedition/lcdui/graphics/ShaderProgram.java:45-57, app/src/main/java/javax/microedition/lcdui/Canvas.java:852-854"
