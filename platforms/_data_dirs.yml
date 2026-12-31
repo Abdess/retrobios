@@ -91,7 +91,7 @@ data_directories:
     local_cache: data/bluemsx
     description: "blueMSX Databases + Machines configs"
 
-  # ref: pcsx2/libretro/main.cpp (system/pcsx2/)
+  # ref: pcsx2/libretro/main.c (system/pcsx2/)
   # Installed (emulators/lrps2.yml installed_on):
   #   batocera  libretro-ps2/libretro-ps2.mk:37-39
   #   lakka     packages/lakka/libretro_cores/lrps2/package.mk:33-34
