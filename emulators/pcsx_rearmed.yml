@@ -3,9 +3,9 @@ type: libretro
 core_classification: embedded_hle
 source: "https://github.com/libretro/pcsx_rearmed"
 upstream: "https://github.com/notaz/pcsx_rearmed"
-profiled_date: "2026-03-25"
-source_commit: "c8816799b50388e61cfe237fe2cdbb7d8175f20a"
-upstream_commit: "8b6c163575e6ce9a0537553e0d4ed4225315955e"
+profiled_date: "2026-12-31"
+source_commit: "e18c57469424764a191275868fa292da5899cb42"
+upstream_commit: "017d2fef8b789db8b46e30f3bedd99495fdc37c9"
 core_version: "r26"
 version_basis:
   kind: file
@@ -14,16 +14,43 @@ version_basis:
 display_name: "Sony - PlayStation (PCSX ReARMed)"
 cores: [pcsx_rearmed, pcsx_rearmed_neon, pcsx_rearmed_interpreter, "pcsx_rearmed_32b", "pcsx_rearmed_rumble", "pcsx_rearmed32"]
 systems: [sony-playstation]
-notes: >
-  HLE BIOS built-in: core option pcsx_rearmed_bios = "HLE" bypasses real BIOS entirely.
-  Default is "auto" which searches system dir for listed filenames, then scans all files.
-  Region detection reads bytes at offset 0x7ff51: " E" = EU, " J" = JP, else US.
-  Three CRC32 hardcoded as JP override: 0x18D0F7D8, 0x3B601FC8, 0x3539DEF6 (psxonpsp, scph1000).
-  BIOS validity check: byte pattern at offset 1 (\x00\x08\x3c\x3f) or string "PS compatible" at 0x12c
-  (frontend/libretro.c:3632, 3646-3651): a file failing it is skipped, hence validation [size, signature].
-  Files named "unirom" (case-insensitive) are explicitly skipped.
-  Region fallback: if the matching-region BIOS is missing, any available region BIOS is used over HLE.
-  Three region slots: US (index 0), JP (index 1), EU (index 2) stored in Config.Bios[].
+notes: |
+  HLE BIOS built in: the core option pcsx_rearmed_bios = "HLE" bypasses real
+  BIOS files entirely.
+  ref: frontend/libretro.c:4029-4047, 4065-4084
+
+  The core scans the system directory once, not its subfolders, for BIOS
+  files: 512 KB or 4 MB, with the bytes 00 08 3c 3f at offset 1 or the string
+  "PS compatible" at 0x12c. Names starting with a dot are left out. Every file
+  found is offered as a value of pcsx_rearmed_bios. The list is sorted with
+  scph5500, scph5501, scph5502, psxonpsp660, scph101, scph7001 and scph1001
+  first, matched without regard to case, then by name.
+  ref: frontend/libretro.c:3781-3813, 3815-3852, 3855-3875, 3877-3913
+
+  The option defaults to "auto": each of the three region slots takes the
+  first file of the sorted list that fits it. Only 512 KB files qualify there,
+  and a name containing "unirom" is skipped. The region is read out of the
+  image at 0x7ff51: " E" is EU, " J" is JP, anything else US. Three CRC32
+  values are taken as JP whatever these bytes say: 0x18D0F7D8, 0x3B601FC8,
+  0x3539DEF6.
+  ref: frontend/libretro.c:3634-3692, 4086-4113
+
+  A file picked by name in the option serves every region, 4 MB files
+  included. Only its first 512 KB are read. A pick that is no longer in the
+  directory falls back to "auto".
+  ref: frontend/libretro.c:4041-4046, 4074-4075, libpcsxcore/psxmem.c:310-330
+
+  At boot the disc region names the slot. When it is empty any other filled
+  slot is used before HLE.
+  ref: libpcsxcore/psxmem.c:304-332
+
+  The Vita build scans no directory and opens the seven names above with a
+  .bin extension.
+  ref: frontend/libretro.c:3879-3887
+
+  cheatpops.db, a cwcheat list, is read from the working directory of the
+  frontend when a disc is loaded, and is optional.
+  ref: frontend/libretro.c:2214, frontend/main.c:309-318, 395-398
 
 files:
   # -- Region: Japan (PSX_REGION_JP = 1) --
@@ -35,8 +62,8 @@ files:
     required: false
     hle_fallback: true
     validation: ["size", "signature"]
-    source_ref: "source frontend/libretro.c:3864-3867 (listed_bios[0])"
-    note: "Preferred JP BIOS, searched first by exact filename."
+    source_ref: "source frontend/libretro.c:3696 (listed_bios[0]), source frontend/libretro.c:3781-3813 (bios_probe)"
+    note: "First of the recommended names, taken for the JP slot before any other file."
 
   # -- Region: North America (PSX_REGION_US = 0) --
 
@@ -47,8 +74,8 @@ files:
     required: false
     hle_fallback: true
     validation: ["size", "signature"]
-    source_ref: "source frontend/libretro.c:3864-3867 (listed_bios[1])"
-    note: "Preferred US BIOS, searched first by exact filename. The US slot is the detector's default: a disc takes it for both America licence strings and for any licence that is neither \"Inc.\" (JP) nor \"Euro pe\" (EU), and content without a disc boots it too (libpcsxcore/misc.c:422-453, frontend/libretro.c:2167-2171)."
+    source_ref: "source frontend/libretro.c:3696 (listed_bios[1]), source frontend/libretro.c:3781-3813 (bios_probe)"
+    note: "Second of the recommended names, taken for the US slot before any other file. The US slot is the detector's default: a disc takes it for both America licence strings and for any licence that is neither \"Inc.\" (JP) nor \"Euro pe\" (EU), and content without a disc boots it too (libpcsxcore/misc.c:422-454, frontend/libretro.c:2195-2199)."
     evidence:
       hle_fallback: ["2026-10-27-82bf6de00b8a", "2026-10-27-1d4eb1daebe5"]
       validation: ["2026-10-27-1d4eb1daebe5", "2026-10-27-b43c5feca378"]
@@ -62,10 +89,10 @@ files:
     required: false
     hle_fallback: true
     validation: ["size", "signature"]
-    source_ref: "source frontend/libretro.c:3864-3867 (listed_bios[2])"
-    note: "Preferred EU BIOS, searched first by exact filename."
+    source_ref: "source frontend/libretro.c:3696 (listed_bios[2]), source frontend/libretro.c:3781-3813 (bios_probe)"
+    note: "Third of the recommended names, taken for the EU slot before any other file."
 
-  # -- Fallback BIOS filenames (searched in order after scph550x) --
+  # -- Other recommended names, ranked in this order after scph550x --
 
   - name: "psxonpsp660.bin"
     description: "PSP embedded PS1 BIOS, filed as the Japanese BIOS"
@@ -74,8 +101,8 @@ files:
     required: false
     hle_fallback: true
     validation: ["size", "signature"]
-    source_ref: "source frontend/libretro.c:3864-3867 (listed_bios[3]), source frontend/libretro.c:3654-3669 (try_use_bios region guess)"
-    note: "The core reads the region out of the image: bytes 0x7ff51 are ' J' in this dump, so it takes the JP slot (' E' takes EU, anything else US), one image per slot, first found kept. The disc licence picks the slot at boot (Config.Bios[Config.PsxRegion]), and a US or EU disc only reaches this file when its own slot is empty. Must be 512 KB."
+    source_ref: "source frontend/libretro.c:3697 (listed_bios[3]), source frontend/libretro.c:3781-3813 (bios_probe), source frontend/libretro.c:3671-3687 (try_use_bios region guess)"
+    note: "The core reads the region out of the image: bytes 0x7ff51 are ' J' in this dump, so it takes the JP slot (' E' takes EU, anything else US), one image per slot, the first of the sorted list kept. The disc licence picks the slot at boot (Config.Bios[Config.PsxRegion]), and a US or EU disc only reaches this file when its own slot is empty. Automatic selection takes a 512 KB file only."
 
   - name: "scph101.bin"
     description: "SCPH-101 (v4.4 03-24-00 A) - PSone US"
@@ -84,7 +111,7 @@ files:
     required: false
     hle_fallback: true
     validation: ["size", "signature"]
-    source_ref: "source frontend/libretro.c:3864-3867 (listed_bios[4])"
+    source_ref: "source frontend/libretro.c:3697 (listed_bios[4]), source frontend/libretro.c:3781-3813 (bios_probe)"
     note: "PSone slim model."
     evidence:
       hle_fallback: ["2026-10-27-82bf6de00b8a", "2026-10-27-1d4eb1daebe5"]
@@ -97,7 +124,7 @@ files:
     required: false
     hle_fallback: true
     validation: ["size", "signature"]
-    source_ref: "source frontend/libretro.c:3864-3867 (listed_bios[5])"
+    source_ref: "source frontend/libretro.c:3697 (listed_bios[5]), source frontend/libretro.c:3781-3813 (bios_probe)"
     evidence:
       hle_fallback: ["2026-10-27-82bf6de00b8a", "2026-10-27-1d4eb1daebe5"]
       validation: ["2026-10-27-1d4eb1daebe5", "2026-10-27-1a14651aeda0"]
@@ -109,15 +136,13 @@ files:
     required: false
     hle_fallback: true
     validation: ["size", "signature"]
-    source_ref: "source frontend/libretro.c:3864-3867 (listed_bios[6])"
-    note: "Original US model. Last in the explicit filename search list."
+    source_ref: "source frontend/libretro.c:3697 (listed_bios[6]), source frontend/libretro.c:3781-3813 (bios_probe)"
+    note: "Original US model. Last of the recommended names."
     evidence:
       hle_fallback: ["2026-10-27-82bf6de00b8a", "2026-10-27-1d4eb1daebe5"]
       validation: ["2026-10-27-1d4eb1daebe5", "2026-10-27-ba3e1259ac73"]
 
-  # -- Dynamic scan fallback --
-  # After exhausting listed_bios[], the core calls find_any_bios() which scans
-  # the entire system directory via opendir/readdir. Any 512 KB file passing the
-  # validity check (magic bytes or "PS compatible" string) is accepted and assigned
-  # to the detected region slot. This means scph1000.bin, scph3000.bin, scph7002.bin,
-  # scph7502.bin, etc. all work without being explicitly listed.
+  # -- Other names --
+  # Any other 512 KB file that passes the header check fills the slot of its
+  # region when no recommended name has: scph1000.bin, scph3000.bin,
+  # scph7002.bin, scph7502.bin and so on need no entry of their own.

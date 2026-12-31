@@ -3,51 +3,56 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/swanstation"
 upstream: "https://github.com/stenzek/duckstation"
-profiled_date: "2026-03-25"
-source_commit: "631f0fb31b809e0f889d7c551fe695788e39c1d3"
-prose_written_at: "631f0fb31b809e0f889d7c551fe695788e39c1d3"
-upstream_commit: "526b4a128827ecaef037134095cd95f431b52d06"
+profiled_date: "2026-12-31"
+source_commit: "b3ba8349cb284da25ee05404818bfc533711fa47"
+prose_written_at: "b3ba8349cb284da25ee05404818bfc533711fa47"
+upstream_commit: "51041e47f70123eda41d999701f5651830a0a95e"
+upstream_frozen: "The last DuckStation commit in the history of the core, of 11 January 2022. Later DuckStation commits are not in the port."
 core_version: "1.0.0"
 version_basis:
   kind: file
-  path: "src/libretro/libretro_host_interface.cpp"
+  path: "src/libretro/libretro_host_interface.c"
   pattern: 'library_version\s*=\s*"([0-9][^" ]*)'
 display_name: "Sony - PlayStation (SwanStation)"
 cores: [swanstation]
 found_by: content
 systems: [sony-playstation]
 notes: |
-  Fork of DuckStation maintained by the libretro community after stenzek removed
-  libretro support. Frozen at an early DuckStation state.
+  Fork of DuckStation maintained by libretro, its core rewritten in C.
 
   Boot loads a BIOS image. When none is found a built-in OpenBIOS copy
-  (dep/openbios) boots instead.
-  ref: src/core/system.cpp:650,678-682
+  (dep/openbios) boots instead. It is a zstd frame compiled into the core.
+  ref: src/core/system.c:600, 608-617
 
   The BIOS option of the console region names a file, scph5500.bin,
-  scph5501.bin and scph5502.bin by default, opened by that name with a size
-  check only. When it is missing or of another size the core scans system_dir
-  for files of known sizes and keeps one whose md5 the table knows.
-  ref: src/core/host_interface.cpp:100-133, src/libretro/libretro_core_options.h:96-137
-  ref: src/core/host_interface.cpp:136-194 (FindBIOSImageInDirectory)
+  scph5501.bin and scph5502.bin by default, psxonpsp660.bin, ps1_rom.bin or
+  openbios.bin by choice, opened by that name with a size check only. When it
+  is missing or of another size the core scans system_dir, not its
+  subfolders, for files of the known sizes and keeps the first one that is in
+  the md5 table or carries "OpenBIOS" at offset 0x78 and whose region is the
+  console's or Auto. Failing that, the first such file of another region is
+  used. A file neither test knows is skipped.
+  ref: src/libretro/libretro_host_interface.c:297-320, src/libretro/libretro_core_options.h:96-137
+  ref: src/core/bios.c:145-155, 157-201
   Accepts PS1 (512 KB), PS2 (4 MB), and PS3 (0x3E66F0) BIOS images.
-  Only the first 512 KB are loaded (src/core/bios.cpp:84, Image(BIOS_SIZE)).
-  ref: src/core/bios.h:9 (BIOS_SIZE=0x80000, BIOS_SIZE_PS2=0x400000, BIOS_SIZE_PS3=0x3E66F0)
+  Only the first 512 KB are loaded.
+  ref: src/core/bios.c:111-125, src/core/bios.h:14, 17-18
 
   27 known BIOS entries identified by MD5 hash.
-  ref: src/core/bios.cpp:28-71 (s_image_infos)
-  Each entry has: description, region, hash, patch_compatible flag.
+  ref: src/core/bios.c:27-109
+  Each entry has: description, region, patch_compatible flag, hash.
 
   The console region picks the image, Auto by default. NTSC-U answers the
   "Sony Computer Entertainment Amer  ica" licence string, a SCUS or SLUS
   executable, a disc whose region the detector cannot read, an image that
   fails to open and a boot without content.
-  ref: src/core/system.cpp:193-209, 401-456, 592-645
-  ref: src/core/host_interface.cpp:100-183 (FindBIOSImageInDirectory keeps a region match)
-  ref: src/libretro/libretro_core_options.h:82-95 (swanstation_Console_Region, default Auto)
+  ref: src/core/system.c:143-154, 299-353, 579-595
+  ref: src/libretro/libretro_core_options.h:82-95
 
-  Upstream DuckStation has evolved significantly (105 entries, PS2 BIOS, OpenBIOS,
-  priority system). SwanStation is frozen at the fork point.
+  With the VRAM write replacement option on, vram-write-<hash> images (png,
+  jpg, tga, bmp) are read from swanstation/textures/<game code>/ under
+  system_dir. The hash is that of the VRAM data an image stands for.
+  ref: src/core/texture_replacements.c:92-105, 217-234, src/libretro/libretro_host_interface.c:271-295
 
 files:
   - name: "scph5500.bin"
@@ -59,9 +64,9 @@ files:
     md5: "8dd7d5296a650fac7319bce665a6a53c"
     size: 524288
     validation: ["size"]
-    source_ref: "source src/core/bios.cpp:49, source src/core/bios.cpp:82-105, source src/core/host_interface.cpp:100-133, source src/libretro/libretro_core_options.h:96-109"
+    source_ref: "source src/core/bios.c:61-63, source src/core/bios.c:111-125, source src/libretro/libretro_host_interface.c:297-320, source src/libretro/libretro_core_options.h:96-109"
     aliases: []
-    note: "Default of swanstation_BIOS_PathNTSCJ, opened by this name with a size check only (512 KB, 4 MB or the PS3 size). The md5 table identifies files in the directory scan, which runs only when the named file is missing or of another size (host_interface.cpp:136-193). A file whose md5 the table lacks still boots, without the Fast Boot patch (bios.cpp:142-146, system.cpp:689, 711)."
+    note: "Default of swanstation_BIOS_PathNTSCJ, opened by this name with a size check only (512 KB, 4 MB or the PS3 size). The md5 table identifies files in the directory scan, which runs only when the named file is missing or of another size (libretro_host_interface.c:311-319). A file under this name whose md5 the table lacks still boots, without the Fast Boot patch unless it is an OpenBIOS (bios.c:255-271, system.c:650-655)."
 
   - name: "scph5501.bin"
     found_by: "name"
@@ -72,12 +77,12 @@ files:
     md5: "490f666e1afb15b7362b406ed1cea246"
     size: 524288
     validation: ["size"]
-    source_ref: "source src/core/bios.cpp:50-51, source src/core/bios.cpp:82-105, source src/core/host_interface.cpp:100-133, source src/libretro/libretro_core_options.h:110-123"
+    source_ref: "source src/core/bios.c:64-66, source src/core/bios.c:111-125, source src/libretro/libretro_host_interface.c:297-320, source src/libretro/libretro_core_options.h:110-123"
     aliases: []
     evidence:
       hle_fallback: ["2026-10-27-ba53cd101c61", "2026-10-27-f9363c9e87f6"]
       validation: ["2026-10-27-f9363c9e87f6", "2026-10-27-97e674b2e56e"]
-    note: "Default of swanstation_BIOS_PathNTSCU, opened by this name with a size check only (512 KB, 4 MB or the PS3 size). The md5 table identifies files in the directory scan, which runs only when the named file is missing or of another size (host_interface.cpp:136-193). A file whose md5 the table lacks still boots, without the Fast Boot patch (bios.cpp:142-146, system.cpp:689, 711)."
+    note: "Default of swanstation_BIOS_PathNTSCU, opened by this name with a size check only (512 KB, 4 MB or the PS3 size). The md5 table identifies files in the directory scan, which runs only when the named file is missing or of another size (libretro_host_interface.c:311-319). A file under this name whose md5 the table lacks still boots, without the Fast Boot patch unless it is an OpenBIOS (bios.c:255-271, system.c:650-655)."
 
   - name: "scph5502.bin"
     found_by: "name"
@@ -88,38 +93,42 @@ files:
     md5: "32736f17079d0b2b7024407c39bd3050"
     size: 524288
     validation: ["size"]
-    source_ref: "source src/core/bios.cpp:52-53, source src/core/bios.cpp:82-105, source src/core/host_interface.cpp:100-133, source src/libretro/libretro_core_options.h:124-137"
+    source_ref: "source src/core/bios.c:67-69, source src/core/bios.c:111-125, source src/libretro/libretro_host_interface.c:297-320, source src/libretro/libretro_core_options.h:124-137"
     aliases: []
-    note: "Default of swanstation_BIOS_PathPAL, opened by this name with a size check only (512 KB, 4 MB or the PS3 size). The md5 table identifies files in the directory scan, which runs only when the named file is missing or of another size (host_interface.cpp:136-193). A file whose md5 the table lacks still boots, without the Fast Boot patch (bios.cpp:142-146, system.cpp:689, 711)."
+    note: "Default of swanstation_BIOS_PathPAL, opened by this name with a size check only (512 KB, 4 MB or the PS3 size). The md5 table identifies files in the directory scan, which runs only when the named file is missing or of another size (libretro_host_interface.c:311-319). A file under this name whose md5 the table lacks still boots, without the Fast Boot patch unless it is an OpenBIOS (bios.c:255-271, system.c:650-655)."
 
   - name: "psxonpsp660.bin"
+    found_by: "name"
     description: "PSP, SCPH-1000R (v4.5 05-25-00 J)"
     region: [world]
     required: false
     hle_fallback: true
     md5: "c53ca5908936d412331790f4426c6c33"
     size: 524288
-    validation: [size, md5]
-    source_ref: "source src/core/bios.cpp:66-67"
+    validation: [size]
+    note: "PSP choice of the three region BIOS options, opened by this name with a size check only. Under any other choice the directory scan can still pick it, by its md5, for every region."
+    source_ref: "source src/core/bios.c:97-99, source src/libretro/libretro_core_options.h:104, source src/libretro/libretro_core_options.h:118, source src/libretro/libretro_core_options.h:132, source src/core/bios.c:111-125, source src/libretro/libretro_host_interface.c:297-320"
     aliases: []
     evidence:
       hle_fallback: ["2026-10-27-ba53cd101c61"]
 
   - name: "ps1_rom.bin"
+    found_by: "name"
     description: "PS3 embedded PS1 BIOS (v5.0 06-23-03 A)"
     region: [world]
     required: false
     hle_fallback: true
     md5: "81bbe60ba7a3d1cea1d48c14cbcc647b"
     size: [524288, 4194304, 4089584]
-    validation: [size, md5]
-    note: "Accepts PS1 (512KB), PS2 (4MB), and PS3 (0x3E66F0) sizes. Only first 512KB used."
-    source_ref: "source src/core/bios.h:9, source src/core/bios.cpp:71, source src/core/bios.cpp:81-90"
+    validation: [size]
+    note: "PS3 choice of the three region BIOS options, opened by this name with a size check only. Accepts PS1 (512KB), PS2 (4MB), and PS3 (0x3E66F0) sizes. Only first 512KB used. Its md5 is the second PS3 entry of the table, read by the directory scan."
+    source_ref: "source src/core/bios.c:106-108, source src/libretro/libretro_core_options.h:105, source src/libretro/libretro_core_options.h:119, source src/libretro/libretro_core_options.h:133, source src/core/bios.c:111-125, source src/libretro/libretro_host_interface.c:297-320"
     aliases: []
     evidence:
       hle_fallback: ["2026-10-27-ba53cd101c61"]
 
   - name: "ps1_rom.bin"
+    found_by: "name"
     description: "PS3 embedded PS1 BIOS (v5.0 06-23-03 A), whole 0x3E66F0 image"
     region: [world]
     required: false
@@ -128,7 +137,7 @@ files:
     size: 4089584
     validation: [size]
     note: "Only the first 512 KB are read and hashed. Their md5 c02a6fbb1b27359f84e92fae8bc21316 is the first PS3 entry of the table."
-    source_ref: "source src/core/bios.h:9, source src/core/bios.cpp:70, source src/core/bios.cpp:82-99, source src/core/bios.cpp:129"
+    source_ref: "source src/core/bios.h:18, source src/core/bios.c:103-105, source src/core/bios.c:127-143, source src/libretro/libretro_core_options.h:105, source src/libretro/libretro_core_options.h:119, source src/libretro/libretro_core_options.h:133, source src/core/bios.c:111-125, source src/libretro/libretro_host_interface.c:297-320"
     aliases: []
 
   - name: "openbios.bin"
@@ -139,6 +148,6 @@ files:
     hle_fallback: true
     size: [524288, 4194304, 4089584]
     validation: [size]
-    note: "OpenBIOS choice of the three region BIOS options, opened from the system directory by this name with a size check only. When the file is absent or of another size the directory scan runs, and with no image found the built-in OpenBIOS copy boots (system.cpp:678-682)."
-    source_ref: "source src/libretro/libretro_core_options.h:106, source src/libretro/libretro_core_options.h:120, source src/libretro/libretro_core_options.h:134, source src/core/host_interface.cpp:100-133, source src/core/bios.cpp:82-105, source src/core/system.cpp:678-682"
+    note: "OpenBIOS choice of the three region BIOS options, opened from the system directory by this name with a size check only. When the file is absent or of another size the directory scan runs, and with no image found the built-in OpenBIOS copy boots (system.c:608-617)."
+    source_ref: "source src/libretro/libretro_core_options.h:106, source src/libretro/libretro_core_options.h:120, source src/libretro/libretro_core_options.h:134, source src/libretro/libretro_host_interface.c:297-320, source src/core/bios.c:111-125, source src/core/system.c:608-617"
     aliases: []
