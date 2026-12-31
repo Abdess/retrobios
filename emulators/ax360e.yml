@@ -4,8 +4,8 @@ core_classification: community_fork
 source: "https://github.com/aenu1/ax360e"
 source_branch: main
 upstream: "https://github.com/xenia-canary/xenia-canary"
-profiled_date: "2026-08-11"
-source_commit: "1df063dfabd363bd082cff8501c8c78ee35851d4"
+profiled_date: "2026-12-31"
+source_commit: "7563c4092e818504851e2b47278c62c44a25ba6b"
 upstream_commit: "2372a54105d9d598ab5bc7ba94a72ef1bea4b271"
 upstream_frozen: "The xenia-canary tree vendored under app/src/main/cpp/xenia-canary is canary_experimental at this commit, synced by aX360e commit da26e89."
 core_version: null
@@ -18,6 +18,17 @@ systems:
   - microsoft-xbox-360
 mode: standalone
 
+data_root:
+  android:
+    path: "Android/data/aenu.ax360e/files"
+    source_ref: "source app/src/main/java/aenu/ax360e/Application.java:14-16, source app/src/main/java/aenu/ax360e/Application.java:51-57, source app/build.gradle.bak:10"
+    note: "Android/data/aenu.ax360e.free/files for the free edition. Everything sits in its ax360e folder, the storage root."
+
+outside_data_root:
+  - files: ["ax360e/driver/"]
+    note: "the custom driver directory sits in the application's internal storage, where a library can be mapped executable"
+    source_ref: "source app/src/main/java/aenu/ax360e/Application.java:17-25"
+
 notes: |
   Xbox 360 emulator for Android, distributed on Google Play as aenu.ax360e and
   aenu.ax360e.free. Xenia Canary is vendored whole under
@@ -26,11 +37,11 @@ notes: |
   OpenSLES audio systems, an Android input driver, and disc image, disc archive,
   STFS and XEX devices backed by the Storage Access Framework.
   ref: app/src/main/cpp/version.h:4-5,
-       app/src/main/cpp/CMakeLists.txt:39-77,
-       app/src/main/cpp/ax360e_emu.cpp:616
+       app/src/main/cpp/CMakeLists.txt:49-92,
+       app/src/main/cpp/ax360e_emu.cpp:789
 
-  The version is read from the commit subjects, which carry it: 1.18 is the head
-  of main, 1.17 the drop before it. The repository has no tags, and the only
+  The version is read from the commit subjects, which carry it: 1.22 is the head
+  of main, 1.21 the drop before it. The repository has no tags, and the only
   gradle file committed is app/build.gradle.bak, which still declares versionName
   0.14 and is renamed and completed with the signing block at build time.
   ref: ax360e/README.md, app/build.gradle.bak:13-14
@@ -41,39 +52,46 @@ notes: |
   turn when an image is read, the 0x19 key pair the profile blob is encrypted with, and the
   key vault map XeKeysGetKey answers from. There is no NAND, flash or keyvault
   path.
-  ref: app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:317-322,
+  ref: app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:331-336,
        app/src/main/cpp/xenia-canary/src/xenia/cpu/xex_module.cc:54-65,
-       app/src/main/cpp/xenia-canary/src/xenia/cpu/xex_module.cc:998-1010,
+       app/src/main/cpp/xenia-canary/src/xenia/cpu/xex_module.cc:1018-1030,
        app/src/main/cpp/xenia-canary/src/xenia/kernel/util/crypto_utils.cc:20-31,
        app/src/main/cpp/xenia-canary/src/xenia/kernel/xboxkrnl/xboxkrnl_crypt.cc:169-173
 
   The storage root is the external files directory of the package and is passed
   as a launch argument beside the config path and the log path. Content, cache,
-  patches and plugins hang off it, the global configuration is
-  xenia-canary.config.toml, and per title overrides live in
+  patches, plugins, cheats, font and savestate hang off it, the global
+  configuration is xenia-canary.config.toml, and per title overrides live in
   custom_config/<title_id>.config.toml. The custom driver directory sits in
   internal storage instead, because the external filesystem cannot carry an
   executable mapping.
-  ref: app/src/main/java/aenu/ax360e/Application.java:14-53,
-       app/src/main/java/aenu/ax360e/EmulatorActivity.java:164-170,
-       app/src/main/cpp/ax360e_emu.cpp:274-317
+  ref: app/src/main/java/aenu/ax360e/Application.java:14-57,
+       app/src/main/java/aenu/ax360e/EmulatorActivity.java:184-190,
+       app/src/main/cpp/ax360e_emu.cpp:421-464
 
   ES-DE starts the emulator with the aenu.intent.action.AX360E action and a
   game_uri extra. The native side dispatches on the name the descriptor resolves
   to: .xex, .iso and .zar each go to their own loader, and anything else is taken
   for an STFS container and launched beside a sibling directory named after the
   file with .data appended.
-  ref: app/src/main/AndroidManifest.xml:57-59,
-       app/src/main/cpp/ax360e_emu.cpp:555-576
+  ref: app/src/main/AndroidManifest.xml:58-60,
+       app/src/main/cpp/ax360e_emu.cpp:728-749
 
   A default profile ships with the application. Its Account blob is extracted
   from the assets on first run under XUID E0300000A360E000, and the shipped
   configuration logs that XUID into slot 0. Further profiles are created by the
   emulator itself, which writes the blob it encrypts.
-  ref: app/src/main/java/aenu/ax360e/Application.java:30-34,
-       app/src/main/java/aenu/ax360e/Application.java:92-96,
-       app/src/main/assets/config/default_config.toml:371,
+  ref: app/src/main/java/aenu/ax360e/Application.java:34-38,
+       app/src/main/java/aenu/ax360e/Application.java:96-100,
+       app/src/main/assets/config/default_config.toml:399,
        app/src/main/cpp/xenia-canary/src/xenia/kernel/xam/profile_manager.cc:546-602
+
+  Written by the application and read back: xenia-canary.config.toml,
+  custom_config/, virtual_control_config.json, and savestate/, where the slot
+  files are named after the slot and a hash of the game URI.
+  ref: app/src/main/java/aenu/ax360e/Application.java:39-50,
+       app/src/main/java/aenu/ax360e/Application.java:63-65,
+       app/src/main/java/aenu/ax360e/EmulatorActivity.java:561-571
 
   477 game patches ship inside the APK. The patch database reads the patches
   directory only, so a bundled patch reaches the emulator once the user opens the
@@ -81,41 +99,53 @@ notes: |
   the same name.
   ref: ax360e/app/src/main/assets/game-patches,
        app/src/main/cpp/xenia-canary/src/xenia/patcher/patch_db.cc:30-56,
-       app/src/main/java/aenu/ax360e/Emulator.java:133-163,
-       app/src/main/java/aenu/ax360e/MainActivity.java:509-518
+       app/src/main/java/aenu/ax360e/Emulator.java:177-207,
+       app/src/main/java/aenu/ax360e/MainActivity.java:680-689
 
 files:
-  - name: "<driver>.zip"
+  - name: "driver/"
+    type: directory
+    path: "ax360e/driver/"
     required: false
     config_key: "Vulkan|vulkan_lib_path"
     unsourceable: "third-party Vulkan driver built for one GPU family, not an emulator artefact"
-    description: "Replacement Vulkan driver package"
+    description: "Replacement Vulkan drivers, one folder per driver"
     note: >-
-      Imported through a picker that keeps only names ending in .zip. The archive
+      Filled through a picker that keeps only names ending in .zip. The archive
       is read whole, meta.json names the library to keep, and a single .so is
       taken instead when no meta.json is present. The .so files and meta.json are
-      unpacked into a directory named after the archive, in internal storage. The
-      configured path is read before the instance is created and opened through
-      adrenotools when it exists, otherwise the system libvulkan.so is used. The
-      setting is greyed out on devices without /dev/kgsl-3d0.
-    source_ref: "source app/src/main/java/aenu/ax360e/EmulatorSettings.java:732-736, source app/src/main/java/aenu/ax360e/Utils.java:165-230, source app/src/main/cpp/xenia-canary/src/xenia/ui/vulkan/vulkan_instance.cc:34, source app/src/main/cpp/xenia-canary/src/xenia/ui/vulkan/vulkan_instance.cc:71-91, source app/src/main/java/aenu/emulator/Emulator.java:116-122"
+      unpacked into a folder named after the archive. The configured path is read
+      before the instance is created. A library whose name holds panvk or
+      panfrost is opened directly as a Mesa driver, after the other .so files of
+      its folder, and any other through adrenotools. Without a configured
+      library, or when a Mesa driver fails to open, the system libvulkan.so is
+      used. The setting is greyed out on devices without /dev/kgsl-3d0 or
+      /dev/mali0.
+    source_ref: "source app/src/main/java/aenu/ax360e/EmulatorSettings.java:824-828, source app/src/main/java/aenu/ax360e/Utils.java:165-230, source app/src/main/cpp/xenia-canary/src/xenia/ui/vulkan/vulkan_instance.cc:36, source app/src/main/cpp/xenia-canary/src/xenia/ui/vulkan/vulkan_instance.cc:73-118, source app/src/main/cpp/xe_vk_mesa_icd.cpp:24-54, source app/src/main/cpp/xe_vk_mesa_icd.cpp:65-133, source app/src/main/java/aenu/emulator/Emulator.java:116-124"
 
-  - name: "<font>.ttf"
+  - name: "font/"
+    type: directory
+    path: "ax360e/font/"
     required: false
     config_key: "UI|custom_font_path"
-    unsourceable: "any TrueType face the user picks, with no name or version the code expects"
-    description: "Replacement face for the overlay text"
+    unsourceable: "any TrueType or OpenType face the user picks, with no name or version the code expects"
+    description: "Replacement faces for the overlay text"
     note: >-
-      Loaded first when the configured path exists, over the Basic Latin, Latin
-      Supplement, Extended Latin, Greek, Cyrillic, punctuation, superscript,
-      letterlike and number form ranges. A face that fails to build is cleared and
-      the embedded ProggyTiny is used instead, so the absence is covered.
-    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:43-45, source app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:356-395, source app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:528-535"
+      The setting lists the .ttf, .ttc and .otf files of the folder and copies a
+      picked file into it. The face is loaded first, over the Latin, Greek,
+      Cyrillic and symbol ranges plus the kana, CJK ideographs and Hangul it
+      holds, with groups given up when the atlas would grow too large. A file
+      that cannot be opened or parsed leaves the embedded ProggyTiny in use, so
+      the absence is covered.
+    source_ref: "source app/src/main/java/aenu/ax360e/Application.java:26-29, source app/src/main/java/aenu/ax360e/EmulatorSettings.java:50-55, source app/src/main/java/aenu/ax360e/EmulatorSettings.java:664-698, source app/src/main/java/aenu/ax360e/Utils.java:239-264, source app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:55-57, source app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:382-629, source app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:762-779"
 
-  - name: "<title_id> - <title>.patch.toml"
+  - name: "patches/"
+    type: directory
+    path: "ax360e/patches/"
     required: false
     bundled: true
-    description: "Memory patch set for one title"
+    config_key: "General|apply_patches"
+    description: "Memory patch sets, one <title_id> - <title>.patch.toml per title"
     note: >-
       Read from the patches directory under the storage root, keeping names that
       open with eight hexadecimal digits and close with .patch.toml. The title id
@@ -123,37 +153,44 @@ files:
       without them, and each entry of the patch array is applied only when its
       is_enabled flag is set and the module hash matches. Patching is on by
       default.
-    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/patcher/patch_db.cc:17-18, source app/src/main/cpp/xenia-canary/src/xenia/patcher/patch_db.cc:30-98, source app/src/main/cpp/xenia-canary/src/xenia/patcher/patch_db.h:121-122, source app/src/main/cpp/xenia-canary/src/xenia/patcher/patcher.cc:22-35, source app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:309"
+    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/patcher/patch_db.cc:17-18, source app/src/main/cpp/xenia-canary/src/xenia/patcher/patch_db.cc:30-98, source app/src/main/cpp/xenia-canary/src/xenia/patcher/patch_db.h:121-122, source app/src/main/cpp/xenia-canary/src/xenia/patcher/patcher.cc:22-35, source app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:323"
 
-  - name: plugins.toml
+  - name: "cheats/"
+    type: directory
+    path: "ax360e/cheats/"
+    required: false
+    unsourceable: "written by the emulator from the cheats the user enters, one file per title"
+    description: "Cheat lists, one <TITLE_ID>.toml per title"
+    note: >-
+      Read when a title starts, under its id in eight hexadecimal digits. Each
+      entry of the cheat array gives a name, a guest address, a value type, a
+      value, and enabled and frozen flags. A file that does not parse is renamed
+      with .bad appended.
+    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:369, source app/src/main/cpp/xenia-canary/src/xenia/cheat_engine.cc:650-656, source app/src/main/cpp/xenia-canary/src/xenia/cheat_engine.cc:1187-1189, source app/src/main/cpp/xenia-canary/src/xenia/cheat_engine.cc:1238-1299"
+
+  - name: "plugins/"
+    type: directory
+    path: "ax360e/plugins/"
     required: false
     config_key: "General|allow_plugins"
-    unsourceable: "per-title manifest written by whoever authors the mod, with no distributed form"
-    description: "Plugin manifest for one title"
+    unsourceable: "homebrew modules and their manifest, built for one title and distributed with the mod they belong to"
+    description: "Plugin modules, one <TITLE_ID> folder per title"
     note: >-
-      Read from plugins/<TITLE_ID>/ under the storage root, where the directory
-      name is eight hexadecimal digits. Each entry of the plugin array needs a
-      hash node, and an entry without one is skipped. Plugin loading is off by
-      default, so nothing under plugins is scanned until it is turned on.
-    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/patcher/plugin_loader.cc:16-21, source app/src/main/cpp/xenia-canary/src/xenia/patcher/plugin_loader.cc:40-127, source app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:325-326"
-
-  - name: "<plugin>.xex"
-    required: false
-    unsourceable: "homebrew module built for one title, distributed with the mod it belongs to"
-    description: "Plugin module named by a plugin manifest"
-    note: >-
-      The title directory is mounted as the plugins device and each enabled entry
-      whose hash matches the running module is loaded as a user module on its own
-      thread. A directory that cannot be mounted is a fatal error.
-    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/patcher/plugin_loader.cc:173-253, source app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:1971-1974"
+      plugins/<TITLE_ID>/plugins.toml lists the plugins of a title, the directory
+      name being eight hexadecimal digits. Each entry of the plugin array needs a
+      hash node, and an entry without one is skipped. The title directory is
+      mounted as the plugins device and each enabled .xex whose hash matches the
+      running module is loaded as a user module on its own thread. A directory
+      that cannot be mounted is a fatal error. Plugin loading is off by default,
+      so nothing under plugins is scanned until it is turned on.
+    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/patcher/plugin_loader.cc:16-21, source app/src/main/cpp/xenia-canary/src/xenia/patcher/plugin_loader.cc:40-127, source app/src/main/cpp/xenia-canary/src/xenia/patcher/plugin_loader.cc:173-253, source app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:339-340, source app/src/main/cpp/xenia-canary/src/xenia/emulator.cc:4233-4236"
 
   - name: Account
     size: 404
     sha1: 99fc2a4d8107c36ee3075c9cff24872d2a98e37a
     required: false
     bundled: true
-    load_from: content_dir
-    path: "content/<XUID>/FFFE07D1/00010000/<XUID>/Account"
+    path: "ax360e/content/E0300000A360E000/FFFE07D1/00010000/E0300000A360E000/Account"
     description: "Encrypted profile account blob"
     note: >-
       Opened from the mounted profile when a XUID is logged in, and decrypted with
@@ -161,7 +198,7 @@ files:
       bytes carry. The application extracts the one it ships for XUID
       E0300000A360E000 on first run, and the emulator writes its own when a
       profile is created.
-    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/kernel/xam/profile_manager.cc:201-243, source app/src/main/cpp/xenia-canary/src/xenia/kernel/xam/profile_manager.cc:40-68, source app/src/main/java/aenu/ax360e/Application.java:30-34, source app/src/main/java/aenu/ax360e/Application.java:92-96"
+    source_ref: "source app/src/main/cpp/xenia-canary/src/xenia/kernel/xam/profile_manager.cc:201-243, source app/src/main/cpp/xenia-canary/src/xenia/kernel/xam/profile_manager.cc:40-68, source app/src/main/java/aenu/ax360e/Application.java:34-38, source app/src/main/java/aenu/ax360e/Application.java:96-100"
 
 exclusion_note: >
   Six file loads present in the vendored tree are not reached by this build and
@@ -178,11 +215,11 @@ exclusion_note: >
   librenderdoc.so is opened with RTLD_NOLOAD, which returns a handle only when
   the library is already mapped and never reads the file.
   ref: app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_guest_notification.cc:49-60,
-       app/src/main/cpp/emulator_ax360e.cpp:359,
-       app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:397-428,
-       app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:430-514,
+       app/src/main/cpp/emulator_ax360e.cpp:402,
+       app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:631-662,
+       app/src/main/cpp/xenia-canary/src/xenia/ui/imgui_drawer.cc:664-748,
        app/src/main/cpp/xenia-canary/src/xenia/base/platform.h:34-37,
-       app/src/main/cpp/CMakeLists.txt:94-134,
+       app/src/main/cpp/CMakeLists.txt:109-149,
        app/src/main/cpp/xenia-canary/src/xenia/app/xenia_main.cc:491,
        app/src/main/cpp/xenia-canary/src/xenia/ui/vulkan/spirv_tools_context.cc:28-37,
        app/src/main/cpp/xenia-canary/src/xenia/ui/renderdoc_api.cc:35-48

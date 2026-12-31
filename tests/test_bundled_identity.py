@@ -6,7 +6,7 @@ each resolved by its bare name to whatever shared it: the patched ROM at the
 original's slot, the Wii U disc keys at the 3DS key slot, the OpenGL shader
 at the Vulkan one. An entry with a hash resolves by content first.
 
-134 bundled entries still carry neither a hash nor `unsourceable:`. The
+133 bundled entries still carry neither a hash nor `unsourceable:`. The
 count per profile may only fall, and the table records each fall: a new
 entry is written with the hash of the file the emulator ships.
 """
@@ -29,7 +29,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 UNIDENTIFIED = {
     "abuse": 3,
     "armsx2": 28,
-    "ax360e": 1,
     "cdogs": 16,
     "citra-mmj": 3,
     "drastic": 5,

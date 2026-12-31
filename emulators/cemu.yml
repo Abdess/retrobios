@@ -5,10 +5,11 @@ source: "https://git.libretro.com/libretro/cemu-libretro"
 source_mirror: "https://github.com/WizzardSK/cemu-libretro"
 upstream: "https://github.com/cemu-project/Cemu"
 logo: "https://raw.githubusercontent.com/cemu-project/Cemu/main/dist/linux/info.cemu.Cemu.png"
-profiled_date: "2026-10-23"
-source_commit: "91fb753ab8f8fcd35a6ae16ecdb1a750a9240d6b"
-upstream_commit: "3b1031612eb21302a8032e2f7a6db31549bd269b"
-core_version: "2.6-372-g29f2f1fa"
+profiled_date: "2026-12-31"
+source_commit: "36993c08bc45b10f6b09147a55e6259024c95085"
+upstream_commit: "b487cb70ed96cf6a3b5385d1aeff6ea41eaa3f63"
+upstream_frozen: "The last upstream commit merged into the port, the one its library_version names. Later Cemu commits are not in the core."
+core_version: "2.6-411-gb487cb70"
 version_basis:
   kind: file
   path: "src/libretro/CemuLibretro.cpp"
@@ -27,7 +28,7 @@ data_directories:
   - ref: cemu-gameprofiles
     destination: "Cemu/gameProfiles/default"
     mode: libretro
-    source_ref: "source src/Cafe/GameProfile/GameProfile.cpp:181-195, source src/libretro/CemuLibretro.cpp:2162-2170"
+    source_ref: "source src/Cafe/GameProfile/GameProfile.cpp:181-195, source src/libretro/CemuLibretro.cpp:2203-2211"
   - ref: cemu-graphic-packs
     installed_on: [retrobat]
     destination: "Cemu/graphicPacks/downloadedGraphicPacks"
@@ -51,7 +52,7 @@ data_root:
 outside_data_root:
   - files: ["resources/sharedFonts/"]
     note: "the shared fonts are read from the data path, beside the program, not from the user data path"
-    source_ref: "source src/Cafe/CafeSystem.cpp:292, source src/Cafe/CafeSystem.cpp:329-334"
+    source_ref: "source src/Cafe/CafeSystem.cpp:293, source src/Cafe/CafeSystem.cpp:330-335"
 
 notes: |
   Wii U emulator. The libretro core is a fork of the Cemu tree with the wx
@@ -59,12 +60,12 @@ notes: |
   src/libretro/. The upstream_commit above is the last merge base. The
   repository builds the core and nothing else, as a bare shared object, for
   linux x86_64 and aarch64, windows x86_64, osx x86_64 and arm64, android
-  arm64-v8a and x86_64, webos aarch64, ios arm64 and tvos arm64. Nothing that
-  the standalone distribution carries next to the executable (resources/,
-  gameProfiles/default/) comes with the core. The community graphic packs,
-  which standalone downloads, are compiled into it.
-  ref: CMakeLists.txt:4-7, src/CMakeLists.txt:75-90,
-       .gitlab-ci.yml:123, 129, 152, 410, 431, 436, 444, 474, 560, 579
+  arm64-v8a and x86_64, webos aarch64, ios arm64, tvos arm64 and Switch 2
+  aarch64. Nothing that the standalone distribution carries next to the
+  executable (resources/, gameProfiles/default/) comes with the core. The
+  community graphic packs, which standalone downloads, are compiled into it.
+  ref: CMakeLists.txt:4-7, src/CMakeLists.txt:77-92,
+       .gitlab-ci.yml:127, 133, 156, 414, 435, 440, 448, 478, 564, 583, 606
 
   Path model. Cemu resolves every file through four roots: the user data
   path (keys.txt, otp.bin, seeprom.bin, cafeLibs/, graphicPacks/,
@@ -83,9 +84,9 @@ notes: |
   directory for the MLC (load_from), and standalone_path: is relative to the
   Cemu user data directory, which holds the MLC by default (load_from
   data_dir). The core reports library_name "Cemu"
-  (src/libretro/CemuLibretro.cpp:4173).
-  ref: src/libretro/CemuLibretro.cpp:2110-2170,
-       src/libretro/CemuLibretro.cpp:4083-4091,
+  (src/libretro/CemuLibretro.cpp:5040).
+  ref: src/libretro/CemuLibretro.cpp:2151-2211,
+       src/libretro/CemuLibretro.cpp:4950-4958,
        src/gui/wxgui/CemuApp.cpp:89-124, src/gui/wxgui/CemuApp.cpp:126-172,
        src/config/ActiveSettings.cpp:295-321, src/config/CemuConfig.cpp:25-26
 
@@ -101,7 +102,7 @@ notes: |
   directories are not encrypted with a disc key and load without the file.
   ref: src/Cafe/Filesystem/FST/KeyCache.cpp:65-137,
        src/Cafe/Filesystem/FST/FST.cpp:192-239,
-       src/libretro/CemuLibretro.cpp:6094-6142
+       src/libretro/CemuLibretro.cpp:6961-7009
 
   Shared fonts. LoadSharedData runs at every title start and looks for the
   four fonts of title 0005001b-10042400 in the MLC first, then under
@@ -115,8 +116,8 @@ notes: |
   of the source tree are Noto Sans CJK Medium faces under the console names,
   not dumps: the standalone distribution ships them, the libretro core does
   not and looks under <system_dir>/Cemu/resources/sharedFonts/.
-  ref: src/Cafe/CafeSystem.cpp:286-365, src/Cafe/CafeSystem.cpp:907-911,
-       src/Cafe/OS/libs/coreinit/coreinit.cpp:137-184,
+  ref: src/Cafe/CafeSystem.cpp:287-366, src/Cafe/CafeSystem.cpp:905-909,
+       src/Cafe/OS/libs/coreinit/coreinit.cpp:138-185,
        src/resource/CafeDefaultFont.cpp:2562-2569
 
   Online files. iosuCrypto_init reads otp.bin and seeprom.bin from the user
@@ -130,8 +131,8 @@ notes: |
   only enabled when every file of the table is present. For the libretro
   core these live in the save directory, not the system directory.
   ref: src/Cafe/IOSU/legacy/iosu_crypto.cpp:303-330,
-       src/Cafe/IOSU/legacy/iosu_crypto.cpp:463-606,
-       src/Cafe/IOSU/legacy/iosu_crypto.cpp:608-655,
+       src/Cafe/IOSU/legacy/iosu_crypto.cpp:464-607,
+       src/Cafe/IOSU/legacy/iosu_crypto.cpp:609-656,
        src/config/ActiveSettings.cpp:50-55, src/Cafe/Account/Account.cpp:422-458
 
   cafeLibs. When a title depends on a module, the loader first looks for
@@ -143,8 +144,8 @@ notes: |
   swkbd.rpl and erreula.rpl on the presence of their data packs in the MLC
   (swkbd.pack of title 0005001b-1004f000, erreula.pack of 0005001b-10051000),
   falling back to the built-in applets when the pack is absent.
-  ref: src/Cafe/OS/RPL/rpl.cpp:1929-1939, src/Cafe/OS/RPL/rpl.cpp:1971-1991,
-       src/Cafe/OS/RPL/rpl.cpp:2142-2154, src/config/ActiveSettings.cpp:57-60,
+  ref: src/Cafe/OS/RPL/rpl.cpp:1933-1943, src/Cafe/OS/RPL/rpl.cpp:1975-1995,
+       src/Cafe/OS/RPL/rpl.cpp:2146-2158, src/config/ActiveSettings.cpp:57-60,
        src/Cafe/OS/libs/snd_user/snd_user.cpp:1220-1227
 
   Data directories. A title's game profile is read from gameProfiles/<title
@@ -169,13 +170,28 @@ notes: |
        src/gui/wxgui/DownloadGraphicPacksWindow.cpp:131-133,
        src/gui/wxgui/DownloadGraphicPacksWindow.cpp:234, 238,
        src/libretro/embed_graphic_packs.cmake:8-54,
-       src/libretro/LibretroGraphicPacks.cpp:30-103,
-       src/libretro/CemuLibretro.cpp:6355,
-       src/libretro/CemuLibretro.cpp:3541-3582,
-       src/libretro/CemuLibretro.cpp:3895-3905,
+       src/libretro/LibretroGraphicPacks.cpp:30-121,
+       src/libretro/CemuLibretro.cpp:7236,
+       src/libretro/CemuLibretro.cpp:4315-4356,
+       src/libretro/CemuLibretro.cpp:4669-4679,
        src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:21-31,
-       src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:124-125,
+       src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:125-126,
        src/Cafe/OS/libs/nn_olv/nn_olv_InitializeTypes.cpp:242-248
+
+  Amiibo. The libretro core lists NTAG215 dumps in its core options: files
+  ending in .bin of 532 to 572 bytes. It looks in the start directory set for
+  the frontend's file browser, <system_dir>/Cemu/amiibo, each folder listed in
+  <system_dir>/Cemu/amiibo_paths.txt, and folders named amiibo or amiibos
+  beside the game, under $HOME, or on Android storage volumes. The game writes
+  its data back into the dump. A dump that cannot be written is copied to
+  <system_dir>/Cemu/amiibo_saves/ first, and amiibo_last.txt keeps the last one
+  tapped per title. The amiibo keys are compiled in both builds. Standalone Cemu opens a
+  dump from a file dialog and has no folder for them.
+  ref: src/libretro/CemuLibretro.cpp:2729-2744,
+       src/libretro/CemuLibretro.cpp:2746-2860,
+       src/libretro/CemuLibretro.cpp:2879-2891,
+       src/libretro/CemuLibretro.cpp:3131-3160,
+       src/Cafe/OS/libs/nn_nfp/AmiiboCrypto.h:164-168
 
   Generated, not collected: settings.xml (standalone only), network_services.xml
   (custom service URLs, read when present), controllerProfiles/,
@@ -188,11 +204,11 @@ notes: |
   The core writes account_name.txt under <system_dir>/Cemu with a
   "<persistent id> = <name>" line per account and names the accounts from
   it when a title starts.
-  ref: src/main.cpp:127-142, src/config/NetworkSettings.cpp:10-14,
+  ref: src/main.cpp:133-148, src/config/NetworkSettings.cpp:10-14,
        src/gui/wxgui/CemuApp.cpp:590-620,
-       src/libretro/CemuLibretro.cpp:2072-2108,
-       src/libretro/CemuLibretro.cpp:4108-4114,
-       src/libretro/CemuLibretro.cpp:4906-4918,
+       src/libretro/CemuLibretro.cpp:2113-2149,
+       src/libretro/CemuLibretro.cpp:4975-4981,
+       src/libretro/CemuLibretro.cpp:5773-5785,
        src/Cafe/HW/Latte/Core/LatteShaderCache.cpp:232
 
 files:
@@ -206,7 +222,7 @@ files:
       or .wux image, with a 16-byte <image>.key beside the image as the last
       resort. Created with a template when absent. The libretro core
       refuses to load an encrypted image whose key is not in it.
-    source_ref: "source src/Cafe/Filesystem/FST/KeyCache.cpp:65-137, upstream src/Cafe/Filesystem/FST/FST.cpp:192-239, source src/libretro/CemuLibretro.cpp:6094-6142"
+    source_ref: "source src/Cafe/Filesystem/FST/KeyCache.cpp:65-137, upstream src/Cafe/Filesystem/FST/FST.cpp:192-239, source src/libretro/CemuLibretro.cpp:6961-7009"
 
   - name: otp.bin
     path: Cemu/otp.bin
@@ -219,7 +235,7 @@ files:
       Read into the OTP mirror at init. Any other size is rejected and
       online mode stays off. Its keys decrypt the client certificate keys
       and sign the device certificate.
-    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:553-577, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:619-626"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:554-578, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:620-627"
 
   - name: seeprom.bin
     path: Cemu/seeprom.bin
@@ -231,7 +247,20 @@ files:
     note: >-
       Read into the SEEPROM mirror at init. Any other size is rejected and
       online mode stays off.
-    source_ref: "upstream src/Cafe/IOSU/legacy/iosu_crypto.cpp:580-601, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:627-632"
+    source_ref: "upstream src/Cafe/IOSU/legacy/iosu_crypto.cpp:580-601, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:628-633"
+
+  - name: "amiibo/"
+    type: directory
+    path: Cemu/amiibo/
+    mode: libretro
+    required: false
+    unsourceable: "dumps of the user's own amiibo figures, which the games write their data back into"
+    description: "Amiibo tag dumps, NTAG215 .bin files"
+    note: >-
+      Created empty by the core. Its .bin files of 532 to 572 bytes are listed in
+      the core options, subfolders included, and the one picked is put on the
+      GamePad's NFC reader.
+    source_ref: "source src/libretro/CemuLibretro.cpp:2729-2732, source src/libretro/CemuLibretro.cpp:2804-2807, source src/libretro/CemuLibretro.cpp:2879-2891"
 
   # Shared fonts, title 0005001b-10042400. Two slots per font: the console
   # dump in the MLC, read first, and the replacement Cemu ships in
@@ -247,7 +276,7 @@ files:
       The four fonts are loaded as a set: one missing in both locations
       drops the whole set to shareddata.bin, then to the placeholder font
       compiled into the binary.
-    source_ref: "source src/Cafe/CafeSystem.cpp:292, source src/Cafe/CafeSystem.cpp:300-356"
+    source_ref: "source src/Cafe/CafeSystem.cpp:293, source src/Cafe/CafeSystem.cpp:301-357"
 
   - name: CafeKr.ttf
     path: Cemu/mlc01/sys/title/0005001b/10042400/content/CafeKr.ttf
@@ -256,7 +285,7 @@ files:
     required: false
     hle_fallback: true
     description: "Shared font, Korean, console dump"
-    source_ref: "source src/Cafe/CafeSystem.cpp:293, source src/Cafe/CafeSystem.cpp:300-356"
+    source_ref: "source src/Cafe/CafeSystem.cpp:294, source src/Cafe/CafeSystem.cpp:301-357"
 
   - name: CafeStd.ttf
     path: Cemu/mlc01/sys/title/0005001b/10042400/content/CafeStd.ttf
@@ -265,7 +294,7 @@ files:
     required: false
     hle_fallback: true
     description: "Shared font, standard Latin and Japanese, console dump"
-    source_ref: "source src/Cafe/CafeSystem.cpp:294, source src/Cafe/CafeSystem.cpp:300-356"
+    source_ref: "source src/Cafe/CafeSystem.cpp:295, source src/Cafe/CafeSystem.cpp:301-357"
 
   - name: CafeTw.ttf
     path: Cemu/mlc01/sys/title/0005001b/10042400/content/CafeTw.ttf
@@ -274,7 +303,7 @@ files:
     required: false
     hle_fallback: true
     description: "Shared font, Traditional Chinese, console dump"
-    source_ref: "source src/Cafe/CafeSystem.cpp:295, source src/Cafe/CafeSystem.cpp:300-356"
+    source_ref: "source src/Cafe/CafeSystem.cpp:296, source src/Cafe/CafeSystem.cpp:301-357"
 
   - name: CafeCn.ttf
     path: Cemu/resources/sharedFonts/CafeCn.ttf
@@ -288,7 +317,7 @@ files:
     note: >-
       Read only when the MLC copy is absent. The libretro core ships without
       it and looks under <system_dir>/Cemu/resources/sharedFonts/.
-    source_ref: "source src/Cafe/CafeSystem.cpp:292, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeCn.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:293, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeCn.ttf"
 
   - name: CafeCn.ttf
     not_bundled_on: [retrodeck]
@@ -304,7 +333,7 @@ files:
     note: >-
       Shipped in resources/sharedFonts/ of the 2.6 Windows and Linux zips, read
       only when the MLC copy is absent.
-    source_ref: "source src/Cafe/CafeSystem.cpp:292, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeCn.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:293, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeCn.ttf"
 
   - name: CafeKr.ttf
     path: Cemu/resources/sharedFonts/CafeKr.ttf
@@ -318,7 +347,7 @@ files:
     note: >-
       Read only when the MLC copy is absent. The libretro core ships without
       it and looks under <system_dir>/Cemu/resources/sharedFonts/.
-    source_ref: "source src/Cafe/CafeSystem.cpp:293, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeKr.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:294, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeKr.ttf"
 
   - name: CafeKr.ttf
     not_bundled_on: [retrodeck]
@@ -334,7 +363,7 @@ files:
     note: >-
       Shipped in resources/sharedFonts/ of the 2.6 Windows and Linux zips, read
       only when the MLC copy is absent.
-    source_ref: "source src/Cafe/CafeSystem.cpp:293, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeKr.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:294, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeKr.ttf"
 
   - name: CafeStd.ttf
     path: Cemu/resources/sharedFonts/CafeStd.ttf
@@ -348,7 +377,7 @@ files:
     note: >-
       Read only when the MLC copy is absent. The libretro core ships without
       it and looks under <system_dir>/Cemu/resources/sharedFonts/.
-    source_ref: "source src/Cafe/CafeSystem.cpp:294, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeStd.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:295, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeStd.ttf"
 
   - name: CafeStd.ttf
     not_bundled_on: [retrodeck]
@@ -364,7 +393,7 @@ files:
     note: >-
       Shipped in resources/sharedFonts/ of the 2.6 Windows and Linux zips, read
       only when the MLC copy is absent.
-    source_ref: "source src/Cafe/CafeSystem.cpp:294, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeStd.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:295, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeStd.ttf"
 
   - name: CafeTw.ttf
     path: Cemu/resources/sharedFonts/CafeTw.ttf
@@ -378,7 +407,7 @@ files:
     note: >-
       Read only when the MLC copy is absent. The libretro core ships without
       it and looks under <system_dir>/Cemu/resources/sharedFonts/.
-    source_ref: "source src/Cafe/CafeSystem.cpp:295, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeTw.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:296, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeTw.ttf"
 
   - name: CafeTw.ttf
     not_bundled_on: [retrodeck]
@@ -394,7 +423,7 @@ files:
     note: >-
       Shipped in resources/sharedFonts/ of the 2.6 Windows and Linux zips, read
       only when the MLC copy is absent.
-    source_ref: "source src/Cafe/CafeSystem.cpp:295, source src/Cafe/CafeSystem.cpp:329-334, source bin/resources/sharedFonts/CafeTw.ttf"
+    source_ref: "source src/Cafe/CafeSystem.cpp:296, source src/Cafe/CafeSystem.cpp:330-335, source bin/resources/sharedFonts/CafeTw.ttf"
 
   - name: shareddata.bin
     path: Cemu/shareddata.bin
@@ -411,7 +440,7 @@ files:
       CafeCn.ttf, CafeKr.ttf, CafeStd.ttf and CafeTw.ttf, byte-identical to
       the console dumps of title 0005001b-10042400 above, and every other byte
       is zero.
-    source_ref: "upstream src/Cafe/CafeSystem.cpp:269-292, source src/Cafe/CafeSystem.cpp:357-365"
+    source_ref: "upstream src/Cafe/CafeSystem.cpp:269-292, source src/Cafe/CafeSystem.cpp:358-366"
 
   - name: snd_user.rpl
     path: Cemu/cafeLibs/snd_user.rpl
@@ -424,7 +453,7 @@ files:
       depends on snd_user, unless the game profile turns shared libraries
       off. Named by the code as the module to dump when a title uses an
       audio effect the built-in one does not implement.
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1971-1991, source src/Cafe/OS/RPL/rpl.cpp:2142-2154, source src/Cafe/OS/libs/snd_user/snd_user.cpp:1220-1227"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1975-1995, source src/Cafe/OS/RPL/rpl.cpp:2146-2158, source src/Cafe/OS/libs/snd_user/snd_user.cpp:1220-1227"
 
   - name: snduser2.rpl
     path: Cemu/cafeLibs/snduser2.rpl
@@ -434,7 +463,7 @@ files:
     description: "Cafe OS sound library, second generation"
     note: >-
       Same mechanism as snd_user.rpl, for titles that depend on snduser2.
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1971-1991, source src/Cafe/OS/RPL/rpl.cpp:2142-2154, source src/Cafe/OS/libs/snd_user/snd_user.cpp:1220-1227"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1975-1995, source src/Cafe/OS/RPL/rpl.cpp:2146-2158, source src/Cafe/OS/libs/snd_user/snd_user.cpp:1220-1227"
 
   - name: swkbd.rpl
     path: Cemu/cafeLibs/swkbd.rpl
@@ -445,7 +474,7 @@ files:
     note: >-
       Loaded from cafeLibs/ only when swkbd.pack is present in the MLC.
       Otherwise the built-in keyboard is used and the file is ignored.
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1929-1933, source src/Cafe/OS/RPL/rpl.cpp:1978-1988"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1933-1937, source src/Cafe/OS/RPL/rpl.cpp:1982-1992"
 
   - name: erreula.rpl
     path: Cemu/cafeLibs/erreula.rpl
@@ -456,7 +485,7 @@ files:
     note: >-
       Loaded from cafeLibs/ only when erreula.pack is present in the MLC.
       Otherwise the built-in error viewer is used and the file is ignored.
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1935-1939, upstream src/Cafe/OS/RPL/rpl.cpp:1978-1988"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1939-1943, upstream src/Cafe/OS/RPL/rpl.cpp:1978-1988"
 
   - name: swkbd.pack
     path: Cemu/mlc01/sys/title/0005001b/1004f000/content/00/swkbd/swkbd.pack
@@ -467,7 +496,7 @@ files:
     note: >-
       Its presence in the MLC is what lets a swkbd.rpl from cafeLibs/ be
       used, and the applet then reads it through the Cafe filesystem.
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1929-1933"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1933-1937"
 
   - name: erreula.pack
     path: Cemu/mlc01/sys/title/0005001b/10051000/content/00/erreula/erreula.pack
@@ -478,7 +507,7 @@ files:
     note: >-
       Its presence in the MLC is what lets an erreula.rpl from cafeLibs/ be
       used, and the applet then reads it through the Cafe filesystem.
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1935-1939"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1939-1943"
 
   - name: OfflineDB.zar
     path: Cemu/resources/miiverse/OfflineDB.zar
@@ -492,7 +521,7 @@ files:
       PostList_WindWakerHD.xml, memo/<post id> and image/<post id>.jpg for
       the three Wind Waker HD title ids and nothing for any other title.
       Without it the post list is empty.
-    source_ref: "source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:21-31, source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:67-72, source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:114-135, source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:186-197, source src/Cafe/OS/libs/nn_olv/nn_olv_InitializeTypes.cpp:242-248"
+    source_ref: "source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:21-31, source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:68-73, source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:115-136, source src/Cafe/OS/libs/nn_olv/nn_olv_OfflineDB.cpp:187-198, source src/Cafe/OS/libs/nn_olv/nn_olv_InitializeTypes.cpp:242-248"
 
   # Client certificates, title 0005001b-10054000. Each pair is read from the
   # MLC and the .aes key is decrypted with the OTP key at offset 0x120.
@@ -864,35 +893,35 @@ firmware_titles:
     content: ["CafeCn.ttf", "CafeKr.ttf", "CafeStd.ttf", "CafeTw.ttf"]
     required: false
     note: "Read from the MLC before the resources/sharedFonts/ copy of the data path."
-    source_ref: "source src/Cafe/CafeSystem.cpp:286-296"
+    source_ref: "source src/Cafe/CafeSystem.cpp:287-297"
 
   - id: "0005001b-10054000"
     name: "SSL certificates"
     content: ["ccerts/", "scerts/"]
     required: false
     note: "Every file of the certificate table must be present for online mode, with a valid otp.bin and seeprom.bin."
-    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:463-521, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:535"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:464-522, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:536"
 
   - id: "0005001b-1004f000"
     name: "Software keyboard applet"
     content: ["content/00/swkbd/swkbd.pack"]
     required: false
     note: "Presence of the pack lets a dumped swkbd.rpl in cafeLibs/ replace the built-in keyboard."
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1929-1933"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1933-1937"
 
   - id: "0005001b-10051000"
     name: "Error viewer applet"
     content: ["content/00/erreula/erreula.pack"]
     required: false
     note: "Presence of the pack lets a dumped erreula.rpl in cafeLibs/ replace the built-in error viewer."
-    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1935-1939"
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1939-1943"
 
   - id: "0005001b-1005c000"
     name: "Language and country lists"
     content: ["language.txt", "country.txt"]
     required: false
     note: "Written when absent, by the wx frontend on first run and by the libretro core at init."
-    source_ref: "upstream src/gui/wxgui/CemuApp.cpp:590-620, source src/libretro/CemuLibretro.cpp:2072-2108"
+    source_ref: "upstream src/gui/wxgui/CemuApp.cpp:590-620, source src/libretro/CemuLibretro.cpp:2113-2149"
 
 mlc_structure:
   - "mlc01/sys/title/0005001b/10042400/content/"
