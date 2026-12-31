@@ -3,8 +3,9 @@ type: libretro
 core_classification: game_engine
 source: "https://github.com/libretro/tyrquake"
 upstream: "http://disenchant.net/tyrquake/"
-profiled_date: "2026-03-25"
-source_commit: "67db338ff4d27fdbcead61d4e54938d758ae62cb"
+profiled_date: "2026-12-31"
+source_commit: "7be8862f5b3ebb4923ae847d506817f318602237"
+prose_written_at: "7be8862f5b3ebb4923ae847d506817f318602237"
 core_version: "v0.62"
 version_basis:
   kind: file
@@ -13,46 +14,89 @@ version_basis:
   format: "v{1}"
 display_name: "Quake (TyrQuake)"
 cores: [tyrquake]
-systems: [quake]
-notes: >
-  Quake engine source port by Kevin Shanahan (Tyrann). Plays Quake (id1), mission
-  packs Scourge of Armagon (hipnotic) and Dissolution of Eternity (rogue), the Quoth
-  mod, and custom mods. Content is a PAK file. When its path contains id1,
-  hipnotic, rogue or quoth, the parent of the PAK's directory becomes basedir and
-  the matching -rogue, -hipnotic or -quoth switch is set. Any other directory is
-  passed as -game <dir> with its parent as basedir (common/libretro.c:1313-1325,
-  common/libretro.c:1331, common/libretro.c:1363-1390). COM_InitFilesystem always
-  adds basedir/id1 first, then rogue, hipnotic or quoth, then the -game directory
-  (common/common.c:1717-1734), so every game reads id1/pak0.pak beside its own
-  folder. COM_AddGameDirectory opens pak0.pak, pak1.pak and so on, lowercase then
-  uppercase, and stops at the first index that opens neither
-  (common/common.c:1668-1686). gfx.wad, gfx/palette.lmp and gfx/colormap.lmp come
-  from those PAKs and a missing one stops the engine with Sys_Error
-  (common/host.c:711-712, common/host.c:728-760, common/wad.c:78-81).
-  gfx/pop.lmp, present only in the registered id1/pak1.pak, sets the registered
-  cvar (common/common.c:938-953). The PAK directory is compared to the id1/pak0.pak
+systems: [quake, hexen2, halflife, gearbox, bshift]
+notes: |
+  Quake engine source port by Kevin Shanahan (Tyrann). It plays Quake (id1), the
+  mission packs Scourge of Armagon (hipnotic) and Dissolution of Eternity (rogue),
+  the Quoth mod and custom mods, Hexen II with Portal of Praevus, and Half-Life,
+  Opposing Force and Blue Shift.
+
+  Builds: Hexen II and the MIDI player are left out for ps3, sncps3, psl1ght,
+  xenon, ngc, wii, wiiu, psp1, ctr, vita, gcw0, miyoo and the two Xbox MSVC
+  targets (Makefile.common:82-89). Half-Life is left out for the same targets and
+  for emscripten, rpi1 and Windows MSVC 2003 and 2005 (Makefile.common:71-80).
+
+  Content is a .pak, .bsp, .iso or .cue file (common/libretro.c:652). The name of
+  the directory the PAK lies in picks the game: data1 passes -hexen2, portals
+  passes -portals, a name containing rogue, hipnotic or quoth passes the matching
+  switch, id1 passes nothing, and the parent directory becomes basedir
+  (common/libretro.c:1573-1603, common/libretro.c:1645-1664). Any other directory
+  is passed as -game <dir> with its parent as basedir
+  (common/libretro.c:1665-1686). A .bsp starts that level of the game its maps
+  directory lies in (common/libretro.c:1476-1490).
+
+  COM_InitFilesystem adds basedir/id1 first, or basedir/data1 for Hexen II, then
+  portals, rogue, hipnotic or quoth, then the -game directory
+  (common/common.c:2107-2140). COM_AddGameDirectory opens pak0.pak, pak1.pak and
+  so on, lowercase then uppercase, and stops at the first index that opens
+  neither. For Hexen II it goes on to index 9, so portals/pak3.pak opens alone
+  (common/common.c:2034-2054). The PAK directory is compared to the id1/pak0.pak
   file count and CRC, but com_modified is never read, so any PAK is accepted
-  (common/common.c:1580-1593). The core never calls
-  RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY. Background music is streamed from
-  music/trackNN.<ext> in each game directory, ogg, opus, mp3, flac, wav, it, s3m,
-  xm or mod, when present (common/bgmusic.c:35, common/bgmusic.c:63-71,
-  common/bgmusic.c:314-338).
+  (common/common.c:1859-1879).
+
+  Quake and Hexen II take gfx.wad, gfx/palette.lmp and gfx/colormap.lmp from those
+  directories and PAKs, and a missing one stops the load (common/host.c:785-786,
+  common/host.c:802-823, common/wad.c:82-86). gfx/pop.lmp, present only in the
+  registered id1/pak1.pak, sets the registered cvar (common/common.c:953-962).
+  Hexen II sets it when maps/village1.bsp exists, which the demo lacks
+  (common/common.c:946-952).
+
+  A directory that holds liblist.gam is a Half-Life directory
+  (common/common.c:2014-2016). For a game other than valve, basedir/valve is
+  mounted below it when both hold a liblist.gam (common/common.c:2135-2138). With
+  a game library in dlls, or without Quake's palette, the menus, palette and
+  console are generated and no Quake file is read (common/standin.c:452-458,
+  common/standin.c:340-374). The library is the 32-bit Windows DLL that the
+  gamedll line of liblist.gam names, dlls/hl.dll by default, run in an i386
+  interpreter (common/hl_game.c:645-689, common/hl_game.c:709-733).
+
+  A .iso or .cue image is mounted as a directory: its ISO 9660 files, what the
+  Wise or LHA setup program on it packs, and the audio tracks of the .cue sheet as
+  music/trackNN.wav. Its game is found by id1/pak0.pak, valve/liblist.gam,
+  portals/pak3.pak or data1/pak0.pak (common/libretro.c:1363-1393). A disc that
+  lacks valve/pak0.pak or data1/pak0.pak takes them from the directory beside the
+  image, or from another image there (common/libretro.c:1396-1421).
+
+  Music is read from music/trackNN.<ext> in each game directory, ogg, mp3, flac
+  or wav (common/bgmusic.c:69-73, common/bgmusic.c:383-400), the opus and module
+  decoders being off in the Makefile (Makefile:11-19). Half-Life tracks 2 to 28
+  are otherwise looked up as media/Half-LifeNN.mp3, media/ProsperoNN.mp3 and
+  media/SuspenseNN.mp3 (common/bgmusic.c:365-380). Hexen II plays the track, or
+  else the tune its level names, from music/ or as a MIDI file from midi/
+  (common/h2_client.c:174-186).
+
+groups:
+  game-data:
+    required: true
+  soundfont:
+    required: false
 
 files:
+  # ---- Quake ----
   - name: "pak0.pak"
+    group: game-data
     category: game_data
     system: quake
     path: "id1/pak0.pak"
-    required: true
-    source_ref: "common/common.c:1668-1686, common/common.c:1718, common/host.c:711-712, common/libretro.c:1313-1331"
-    note: "Shareware and registered Quake data, one file in both releases. Read for every game, mission packs and mods included."
+    source_ref: "common/common.c:2034-2054, common/common.c:2112, common/host.c:785-786, common/libretro.c:1589-1603"
+    note: "Shareware and registered Quake data, one file in both releases. Read for every Quake game, mission packs and mods included."
 
   - name: "pak1.pak"
     category: game_data
     system: quake
     path: "id1/pak1.pak"
     required: false
-    source_ref: "common/common.c:1668-1686, common/common.c:938-953"
+    source_ref: "common/common.c:2034-2054, common/common.c:953-962"
     note: "Registered episodes 2 to 4. Read only after pak0.pak opens."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
@@ -61,8 +105,8 @@ files:
     system: quake
     path: "hipnotic/pak0.pak"
     required: false
-    source_ref: "common/common.c:1722-1723, common/libretro.c:1368-1371"
-    note: "Scourge of Armagon data. Loaded when the content path contains hipnotic."
+    source_ref: "common/common.c:2118-2119, common/libretro.c:1655-1659"
+    note: "Scourge of Armagon data. Loaded when the content directory name contains hipnotic."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: "pak0.pak"
@@ -70,8 +114,8 @@ files:
     system: quake
     path: "rogue/pak0.pak"
     required: false
-    source_ref: "common/common.c:1720-1721, common/libretro.c:1363-1366"
-    note: "Dissolution of Eternity data. Loaded when the content path contains rogue."
+    source_ref: "common/common.c:2116-2117, common/libretro.c:1650-1654"
+    note: "Dissolution of Eternity data. Loaded when the content directory name contains rogue."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: "pak0.pak"
@@ -81,8 +125,8 @@ files:
     required: false
     size: 48226771
     sha1: be18095be10b1c45afb0f51cfaa7341fae639d0f
-    source_ref: "common/common.c:1017-1020, common/common.c:1724-1725, common/libretro.c:1373-1376"
-    note: "Quoth 2.2 data. Loaded when the content path contains quoth, with the Scourge of Armagon HUD."
+    source_ref: "common/common.c:1027-1030, common/common.c:2120-2121, common/libretro.c:1660-1664"
+    note: "Quoth 2.2 data. Loaded when the content directory name contains quoth, with the Scourge of Armagon HUD."
 
   - name: "pak1.pak"
     category: game_data
@@ -91,7 +135,7 @@ files:
     required: false
     size: 84961704
     sha1: a14f1351e38c9df3eb03ef7e47f7aae9c29b8df2
-    source_ref: "common/common.c:1668-1686, common/common.c:1724-1725"
+    source_ref: "common/common.c:2034-2054, common/common.c:2120-2121"
     note: "Quoth 2.2 data, read after quoth/pak0.pak."
 
   - name: "pak2.pak"
@@ -101,5 +145,255 @@ files:
     required: false
     size: 8021749
     sha1: c022a1062e9f8f99d8071c2fde297458499d302e
-    source_ref: "common/common.c:1668-1686, common/common.c:1724-1725"
+    source_ref: "common/common.c:2034-2054, common/common.c:2120-2121"
     note: "Quoth 2.2 data, read after quoth/pak1.pak opens."
+
+  # ---- Hexen II ----
+
+  - name: "pak0.pak"
+    group: game-data
+    category: game_data
+    system: hexen2
+    path: "data1/pak0.pak"
+    source_ref: "common/common.c:2034-2054, common/common.c:2112, common/libretro.c:1385-1386"
+    note: "Read for Hexen II and for Portal of Praevus. The three-level demo has its own pak0.pak, accepted the same way."
+    unsourceable: "Hexen II data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak1.pak"
+    category: game_data
+    system: hexen2
+    path: "data1/pak1.pak"
+    required: false
+    source_ref: "common/common.c:2034-2054, common/common.c:946-952"
+    note: "Retail data, absent from the demo."
+    unsourceable: "Hexen II data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "strings.txt"
+    category: game_data
+    system: hexen2
+    path: "data1/strings.txt"
+    required: false
+    source_ref: "common/h2_main.c:369-377"
+    note: "Message texts, loose beside the packs or inside pak0.pak. A Hexen II level does not start without one."
+
+  - name: "progs.dat"
+    category: game_data
+    system: hexen2
+    path: "data1/progs.dat"
+    required: false
+    source_ref: "common/h2_progs.c:2266-2292"
+    note: "Game program, loose beside the packs or inside them."
+
+  - name: "progs2.dat"
+    category: game_data
+    system: hexen2
+    path: "data1/progs2.dat"
+    required: false
+    source_ref: "common/h2_progs.c:2266-2292"
+    note: "Second game program, opened for the levels maplist.txt gives it to."
+
+  - name: "hexen.rc"
+    category: game_data
+    system: hexen2
+    path: "data1/hexen.rc"
+    required: false
+    source_ref: "common/host.c:874-881"
+    note: "Start script. Without it the core runs default.cfg, config.cfg and autoexec.cfg itself."
+
+  - name: "default.cfg"
+    category: game_data
+    system: hexen2
+    path: "data1/default.cfg"
+    required: false
+    source_ref: "common/host.c:874-881"
+    note: "Default bindings and settings, run by hexen.rc or in its place."
+    unsourceable: "Hexen II data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak3.pak"
+    category: game_data
+    system: hexen2
+    path: "portals/pak3.pak"
+    required: false
+    source_ref: "common/common.c:2034-2054, common/common.c:2113-2114, common/libretro.c:1380-1384"
+    note: "Portal of Praevus data, mounted over data1."
+    unsourceable: "Hexen II data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "strings.txt"
+    category: game_data
+    system: hexen2
+    path: "portals/strings.txt"
+    required: false
+    source_ref: "common/h2_main.c:369-377"
+    note: "Message texts of Portal of Praevus."
+
+  - name: "progs.dat"
+    category: game_data
+    system: hexen2
+    path: "portals/progs.dat"
+    required: false
+    source_ref: "common/h2_progs.c:2266-2292"
+    note: "Game program of Portal of Praevus, one for all its levels."
+
+  - name: "hexen.rc"
+    category: game_data
+    system: hexen2
+    path: "portals/hexen.rc"
+    required: false
+    source_ref: "common/host.c:874-881"
+
+  - name: "default.cfg"
+    category: game_data
+    system: hexen2
+    path: "portals/default.cfg"
+    required: false
+    source_ref: "common/host.c:874-881"
+    unsourceable: "Hexen II data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "puzzles.txt"
+    category: game_data
+    system: hexen2
+    path: "portals/puzzles.txt"
+    required: false
+    source_ref: "common/h2_hud.c:360"
+    note: "Names of the puzzle pieces, loose or inside the packs."
+
+  - name: "infolist.txt"
+    category: game_data
+    system: hexen2
+    path: "portals/infolist.txt"
+    required: false
+    source_ref: "common/h2_hud.c:361"
+    note: "Objectives of Portal of Praevus."
+
+  # ---- SoundFont for the Hexen II MIDI tunes, in search order ----
+
+  - name: "soundfont.sf2"
+    group: soundfont
+    system: hexen2
+    path: "data1/midi/soundfont.sf2"
+    priority: 1
+    hle_fallback: true
+    source_ref: "common/snd_midi.c:208-211"
+    note: "Read through the game search path. The core plays its own instruments when no SoundFont is found."
+
+  - name: "GeneralUser-GS.sf2"
+    group: soundfont
+    system: hexen2
+    path: "GeneralUser-GS.sf2"
+    description: "General MIDI SoundFont (any .sf2 accepted)"
+    priority: 2
+    hle_fallback: true
+    source_ref: "common/snd_midi.c:212-237, common/libretro.c:484-489, common/snd_midi.c:422-433"
+    note: "Any .sf2 file in the system directory is taken, the first by name."
+
+  # ---- Half-Life ----
+
+  - name: "liblist.gam"
+    group: game-data
+    category: game_data
+    system: halflife
+    path: "valve/liblist.gam"
+    source_ref: "common/common.c:2014-2016, common/common.c:1159-1187, common/hl_game.c:645-672"
+    note: "Marks the directory as Half-Life, and gives the first level and the game library."
+
+  - name: "pak0.pak"
+    category: game_data
+    system: halflife
+    path: "valve/pak0.pak"
+    required: false
+    source_ref: "common/common.c:2034-2054"
+    note: "Half-Life game data. Loose files in valve/ are read as well."
+    unsourceable: "The pak0.pak of the free demo (79150544 bytes, maps hldemo1 to hldemo3 and the hazard course) is not the archive of the retail releases."
+
+  - name: "hl.dll"
+    category: game_data
+    system: halflife
+    path: "valve/dlls/hl.dll"
+    required: false
+    source_ref: "common/hl_game.c:645-689, common/hl_game.c:709-733, common/hl_game.c:770-776"
+    note: "Game library for 32-bit Windows, run in an interpreter on every host. Without one a level is played with the rules of Quake."
+
+  - name: "halflife.wad"
+    category: game_data
+    system: halflife
+    path: "valve/halflife.wad"
+    required: false
+    source_ref: "common/halflife.c:120-147, common/halflife.c:219-227"
+    note: "Level textures. Each level names its own list of archives, and this one is opened when none of them is."
+
+  - name: "decals.wad"
+    category: game_data
+    system: halflife
+    path: "valve/decals.wad"
+    required: false
+    source_ref: "common/hl_decal.c:60-74"
+    note: "Marks on walls. Without it none are drawn."
+
+  - name: "gfx.wad"
+    category: game_data
+    system: halflife
+    path: "valve/gfx.wad"
+    required: false
+    source_ref: "common/hl_font.c:193-218"
+    note: "Menu and console lettering. Without it the core uses its own letters."
+
+  - name: "cached.wad"
+    category: game_data
+    system: halflife
+    path: "valve/cached.wad"
+    required: false
+    source_ref: "common/standin.c:218-253"
+    note: "Console background picture. Without it the background is plain."
+
+  # ---- Opposing Force ----
+
+  - name: "liblist.gam"
+    category: game_data
+    system: gearbox
+    path: "gearbox/liblist.gam"
+    required: false
+    source_ref: "common/common.c:2014-2016, common/common.c:1159-1187"
+    note: "Mounted over valve/, which has to hold its own liblist.gam."
+
+  - name: "pak0.pak"
+    category: game_data
+    system: gearbox
+    path: "gearbox/pak0.pak"
+    required: false
+    source_ref: "common/common.c:2034-2054"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "opfor.dll"
+    category: game_data
+    system: gearbox
+    path: "gearbox/dlls/opfor.dll"
+    required: false
+    source_ref: "common/hl_game.c:645-689"
+    note: "Game library, named by the gamedll line of gearbox/liblist.gam."
+
+  # ---- Blue Shift ----
+
+  - name: "liblist.gam"
+    category: game_data
+    system: bshift
+    path: "bshift/liblist.gam"
+    required: false
+    source_ref: "common/common.c:2014-2016, common/common.c:1159-1187"
+    note: "Mounted over valve/ when that directory is present."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak0.pak"
+    category: game_data
+    system: bshift
+    path: "bshift/pak0.pak"
+    required: false
+    source_ref: "common/common.c:2034-2054"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "hl.dll"
+    category: game_data
+    system: bshift
+    path: "bshift/dlls/hl.dll"
+    required: false
+    source_ref: "common/hl_game.c:645-689"
+    note: "Game library, hl.dll unless the gamedll line of bshift/liblist.gam names another."

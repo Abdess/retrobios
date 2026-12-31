@@ -3,8 +3,9 @@ type: libretro
 core_classification: game_engine
 source: "https://github.com/libretro/libretro-prboom"
 upstream: "http://prboom.sourceforge.net/"
-profiled_date: "2026-10-23"
-source_commit: "4849268e7342494193f2bbf2d0128a751cf58da7"
+profiled_date: "2026-12-31"
+source_commit: "43840ce4463119480afcc69bffec6e1383decf12"
+prose_written_at: "43840ce4463119480afcc69bffec6e1383decf12"
 core_version: "v2.5.0"
 version_basis:
   kind: file
@@ -12,43 +13,73 @@ version_basis:
   pattern: 'info->library_version\s+=\s+"([^"]+)'
 display_name: "Doom (PrBoom)"
 cores: [prboom]
-systems: [doom, heretic]
+systems: [doom, heretic, hexen]
 
 notes: |
   PrBoom is a Doom source port based on MBF (Marine's Best Friend), itself
   derived from Boom. The libretro port plays Doom, Doom II, Final Doom,
-  FreeDoom, Heretic, and custom WADs/PWADs.
+  FreeDoom, Heretic, Hexen, and custom WADs/PWADs. The game is told from the
+  lumps of the IWAD, never from a hash (src/d_main.c:1041-1150).
 
   prboom.wad, the engine data WAD (font glyphs, palette, colormaps,
   sine/tangent tables, gamma tables, menu graphics), is compiled into the
   core from src/prboom_wad_data.h, 143312 bytes, the same bytes as the
   prboom.wad at the repository root (md5 72ae1b47820fcc93cc0df9c428d0face).
-  D_DoomMainSetup adds it as an embedded WAD after the IWAD and never opens
-  prboom.wad on disk (src/d_main.c:1449-1465).
+  D_DoomMainSetup adds it as an embedded WAD after the IWAD, with a link.wad
+  that holds one menu graphic, and never opens either on disk
+  (src/d_main.c:1593-1621).
 
-  Content is a .wad, .iwad, .pwad, .lmp, .m3u, .pk3, .ipk3 or .zip file
-  (libretro/libretro.c:1029). An IWAD is passed as -iwad and needs nothing
-  else (libretro/libretro.c:2621-2625). A PWAD with map markers, or a PK3,
-  is paired with an IWAD of the matching generation searched next to the
-  content, then in system/prboom/, then in system/ (find_iwad_for_kind,
-  libretro/libretro.c:2202-2266, 2647-2693, 2733-2754). A PK3 also loads
-  gzdoom.pk3, or else zdoom.pk3, from the same places before the mod
-  (find_base_resource, libretro/libretro.c:2274-2305, 2756-2790). When no
-  IWAD is paired, FindIWADFile tries the standard_iwads list through
-  I_FindFile and the core stops with "IWAD not found" if none is found
-  (src/d_main.c:146-158, src/d_main.c:1020-1038, src/d_main.c:1123-1124).
-  File names are matched case-insensitively (libretro/libretro.c:787-836).
+  Content is a .wad, .iwad, .pwad, .lmp, .m3u, .pk3, .ipk3, .zip, .7z, .rar,
+  .iso, .img, .cue or .ccd file, and archives reach the core unextracted
+  (libretro/libretro.c:1130-1136). An IWAD is passed as -iwad and needs
+  nothing else (libretro/libretro.c:3144-3148). A disc image or an archive is
+  searched for the IWAD it holds (libretro/libretro.c:3086-3143). A PWAD with
+  map markers, or a PK3, is paired with an IWAD of the matching generation
+  searched next to the content, then in system/prboom/, then in system/, then
+  on the discs and archives beside the content (find_iwad_for_kind,
+  libretro/libretro.c:2645-2709, 3170-3215, 3266-3307). A PK3 also loads
+  gzdoom.pk3, or else zdoom.pk3, from the same folders before the mod
+  (find_base_resource, libretro/libretro.c:2717-2748, 3295-3305). A PWAD with
+  its own PLAYPAL lump runs as a standalone game when no IWAD is found
+  (libretro/libretro.c:3216-3229). When no IWAD is paired, FindIWADFile tries
+  the standard_iwads list through I_FindFile and the core stops with "IWAD
+  not found" if none is found (src/d_main.c:159-172, src/d_main.c:1168-1186,
+  src/d_main.c:1271-1272). File names are matched case-insensitively
+  (libretro/libretro.c:825-847, 878-943).
 
-  I_FindFile search order (libretro/libretro.c:4332-4413). A name that is
+  I_FindFile search order (libretro/libretro.c:5878-5961). A name that is
   absolute or contains a folder separator is first tried as given:
   1. WAD directory (same folder as the loaded content)
   2. system/prboom/ subdirectory
   3. system/ directory directly
   4. Parent folders of the WAD directory (recursive, if enabled)
 
-  A baseconfig is read from <content>.prboom.cfg beside the content, else
-  prboom.cfg through I_FindFile (libretro/libretro.c:2594-2599,
-  libretro/libretro.c:2811-2816).
+  A DeHackEd patch named after the content, .deh or .bex, is loaded from the
+  content folder (libretro/libretro.c:3338-3345). A baseconfig is read from
+  <content>.prboom.cfg beside the content, else prboom.cfg through I_FindFile
+  (libretro/libretro.c:3072-3077, 3347-3352). It can name up to eight more
+  WADs and two DeHackEd patches to load (src/m_misc.c:223-232,
+  src/d_main.c:1779-1793, src/d_main.c:1865-1879).
+
+  Music is synthesised by an OPL emulation by default. The midi_player setting
+  selects a Roland SC-55 (2) or SC-88 (3) emulation that runs the firmware of
+  the unit, and OPL plays when no ROM set is complete (src/m_misc.c:315-317,
+  libretro/libretro_sound.c:1437-1456). The ROMs are found by hash whatever
+  their names, in the content folder, system/prboom/ and system/, and one
+  level down in folders whose name contains sc55, sc-55, sc88, sc-88, roland,
+  nuked, 88emu or gearmulator (src/sc55player.c:745-821,
+  libretro/libretro.c:5855-5876). The first complete set of the list is used
+  (src/sc55player.c:886-916, 1189-1218). Failing that, the SC-55 player opens
+  rom1.bin, rom2.bin, rom_sm.bin, waverom1.bin and waverom2.bin, then
+  sc55_rom1.bin, sc55_rom2.bin, sc55_waverom1.bin, sc55_waverom2.bin and
+  sc55_waverom3.bin, by name and unchecked (src/sc55player.c:836-866). The
+  FluidSynth player and its SoundFont are compiled only with WANT_FLUIDSYNTH,
+  0 by default (Makefile:3, 777-778).
+
+  A song of the IWAD is replaced by an audio file found through I_FindFile
+  under the name the config gives it, by default the lump name with .mp3
+  (e1m1.mp3, runnin.mp3) (src/s_sound.c:971-986, src/m_misc.c:717-888,
+  src/m_misc.c:313-314). These are the user's own recordings.
 
 files:
   # ---- Doom 1 generation, in search order ----
@@ -56,32 +87,32 @@ files:
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2204-2206, libretro/libretro.c:2250-2261, src/d_main.c:153"
+    source_ref: "libretro/libretro.c:2647-2649, libretro/libretro.c:2693-2704, src/d_main.c:166"
     note: "Registered or Ultimate Doom. Paired with a Doom 1 PWAD."
 
   - name: "doomu.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2204-2206, src/d_main.c:154"
+    source_ref: "libretro/libretro.c:2647-2649, src/d_main.c:167"
 
   - name: "freedoom1.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2204-2206, src/d_main.c:155"
+    source_ref: "libretro/libretro.c:2647-2649, src/d_main.c:168"
 
   - name: "freedoom.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2204-2206, src/d_main.c:156"
+    source_ref: "libretro/libretro.c:2647-2649, src/d_main.c:169"
 
   - name: "doom1.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2204-2206, src/d_main.c:157"
+    source_ref: "libretro/libretro.c:2647-2649, src/d_main.c:170"
     note: "Shareware Doom."
 
   # ---- Doom 2 generation, in search order ----
@@ -89,73 +120,722 @@ files:
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2207-2209, libretro/libretro.c:2250-2261, src/d_main.c:149"
+    source_ref: "libretro/libretro.c:2650-2652, libretro/libretro.c:2693-2704, src/d_main.c:162"
     note: "Paired with a Doom II PWAD or a PK3, and tried first when the PWAD's maps are not recognised."
 
   - name: "doom2f.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2207-2209, src/d_main.c:148, src/d_main.c:1106-1107"
+    source_ref: "libretro/libretro.c:2650-2652, src/d_main.c:161, src/d_main.c:1254-1255"
     note: "French Doom II. The name selects the French language."
 
   - name: "plutonia.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2207-2209, src/d_main.c:150, src/d_main.c:1110-1111"
+    source_ref: "libretro/libretro.c:2650-2652, src/d_main.c:163, src/d_main.c:1258-1259"
 
   - name: "tnt.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2207-2209, src/d_main.c:151, src/d_main.c:1108-1109"
+    source_ref: "libretro/libretro.c:2650-2652, src/d_main.c:164, src/d_main.c:1256-1257"
 
   - name: "freedoom2.wad"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2207-2209, src/d_main.c:152"
+    source_ref: "libretro/libretro.c:2650-2652, src/d_main.c:165"
 
   # ---- Heretic ----
   - name: "heretic.wad"
     category: game_data
     system: heretic
     required: false
-    source_ref: "libretro/libretro.c:2214-2216, libretro/libretro.c:2250-2261, libretro/libretro.c:2667-2679"
+    source_ref: "libretro/libretro.c:2657-2659, libretro/libretro.c:2693-2704, libretro/libretro.c:3191-3202"
     note: "Paired only with a PWAD recognised as a Heretic add-on, never with a Doom one."
 
   - name: "heretic1.wad"
     category: game_data
     system: heretic
     required: false
-    source_ref: "libretro/libretro.c:2214-2216"
+    source_ref: "libretro/libretro.c:2657-2659"
     note: "Shareware Heretic."
 
   - name: "blasphem.wad"
     category: game_data
     system: heretic
     required: false
-    source_ref: "libretro/libretro.c:2214-2216"
+    source_ref: "libretro/libretro.c:2657-2659"
 
   # ---- ZDoom base resources for PK3 content ----
   - name: "gzdoom.pk3"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2274-2305, libretro/libretro.c:2756-2790"
+    source_ref: "libretro/libretro.c:2717-2748, libretro/libretro.c:3295-3305, libretro/libretro.c:3044-3049"
     note: "Loaded before a PK3 mod so the stock ZDoom assets it names resolve."
 
   - name: "zdoom.pk3"
     category: game_data
     system: doom
     required: false
-    source_ref: "libretro/libretro.c:2274-2305, libretro/libretro.c:2756-2790"
+    source_ref: "libretro/libretro.c:2717-2748, libretro/libretro.c:3295-3305, libretro/libretro.c:3044-3049"
     note: "Loaded before a PK3 mod when gzdoom.pk3 is not found."
 
   - name: "prboom.cfg"
     system: doom
     required: false
     unsourceable: "user settings in PrBoom's config format, with no canonical contents"
-    source_ref: "libretro/libretro.c:2594-2599, libretro/libretro.c:2811-2816, libretro/libretro.c:4332-4413"
+    source_ref: "libretro/libretro.c:3072-3077, libretro/libretro.c:3347-3352, libretro/libretro.c:5878-5961"
     note: "Passed as -baseconfig when no <content>.prboom.cfg sits beside the content."
+
+  # ---- Roland SC-55 ROM sets, midi_player 2 ----
+
+  - name: "rom1.bin"
+    found_by: content
+    path: "prboom/sc55/rom1.bin"
+    description: "SC-55mkII v1.01 and SC-55ST v1.01, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "8a1eb33c7599b746c0c50283e4349a1bb1773b5c0ec0e9661219bf6c067d2042"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:490, src/sc55player.c:886-916"
+    note: "Also opened under this name through I_FindFile when no listed set is complete (src/sc55player.c:838-863)."
+
+  - name: "rom2.bin"
+    found_by: content
+    path: "prboom/sc55/rom2.bin"
+    description: "SC-55mkII v1.01, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    sha256: "a4c9fd821059054c7e7681d61f49ce6f42ed2fe407a7ec1ba0dfdc9722582ce0"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:491, src/sc55player.c:886-916"
+    note: "Also opened under this name through I_FindFile when no listed set is complete (src/sc55player.c:838-863)."
+
+  - name: "rom_sm.bin"
+    found_by: content
+    path: "prboom/sc55/rom_sm.bin"
+    description: "SC-55mkII and SC-55ST, sub-MCU ROM"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 4096
+    sha256: "b0b5f865a403f7308b4be8d0ed3ba2ed1c22db881b8a8326769dea222f6431d8"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:492, src/sc55player.c:886-916"
+    note: "Also opened under this name through I_FindFile when no listed set is complete (src/sc55player.c:838-863)."
+
+  - name: "waverom1.bin"
+    found_by: content
+    path: "prboom/sc55/waverom1.bin"
+    description: "SC-55mkII, SC-55ST and SCB-55, wave ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 2097152
+    sha256: "c6429e21b9b3a02fbd68ef0b2053668433bee0bccd537a71841bc70b8874243b"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:493, src/sc55player.c:886-916"
+    note: "Also opened under this name through I_FindFile when no listed set is complete (src/sc55player.c:838-863)."
+
+  - name: "waverom2.bin"
+    found_by: content
+    path: "prboom/sc55/waverom2.bin"
+    description: "SC-55mkII and SC-55ST wave ROM 2, CM-300, SCB-55 and RLP-3237 wave ROM 3"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    sha256: "5b753f6cef4cfc7fcafe1430fecbb94a739b874e55356246a46abe24097ee491"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:494, src/sc55player.c:886-916"
+    note: "Also opened under this name through I_FindFile when no listed set is complete (src/sc55player.c:838-863)."
+
+  - name: "rom2_ctf_1.bin"
+    found_by: content
+    path: "prboom/sc55/rom2_ctf_1.bin"
+    description: "SC-55mkII v1.01, program ROM 2, first CTF-patched image listed"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    sha256: "64f8c9daf1021cf86ea4ddf03a29b81b5ea0c18e74f462833023436388bb9dc4"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:498, src/sc55player.c:886-916"
+
+  - name: "rom2_ctf_2.bin"
+    found_by: content
+    path: "prboom/sc55/rom2_ctf_2.bin"
+    description: "SC-55mkII v1.01, program ROM 2, second CTF-patched image listed"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    sha256: "14d14778caf46ffa9e3d608aa8e9c1a60c32bd4a536c26af3b2e1d81784c60f9"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:505, src/sc55player.c:886-916"
+
+  - name: "rom2_ctf_3.bin"
+    found_by: content
+    path: "prboom/sc55/rom2_ctf_3.bin"
+    description: "SC-55mkII v1.01, program ROM 2, third CTF-patched image listed"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    sha256: "10b3f09485a74bb014f1a940d5c67f380c7979b62891d540d788154c83f17430"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:512, src/sc55player.c:886-916"
+
+  - name: "rom2_ctf_4.bin"
+    found_by: content
+    path: "prboom/sc55/rom2_ctf_4.bin"
+    description: "SC-55mkII v1.01, program ROM 2, fourth CTF-patched image listed"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    sha256: "a2c720be1ab9115930d27f821a413c0366b7bf0c4ddfe0dadc5086136a1a4345"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:519, src/sc55player.c:886-916"
+
+  - name: "rom2_ctf_5.bin"
+    found_by: content
+    path: "prboom/sc55/rom2_ctf_5.bin"
+    description: "SC-55mkII v1.01, program ROM 2, fifth CTF-patched image listed"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    sha256: "16cec615da10089beffe6de5129ba8ba33fa1bf017a5e6b78ad1d6d15cf4708e"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:526, src/sc55player.c:886-916"
+
+  - name: "rom2_ctf_6.bin"
+    found_by: content
+    path: "prboom/sc55/rom2_ctf_6.bin"
+    description: "SC-55mkII v1.01, program ROM 2, sixth CTF-patched image listed"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    sha256: "c22bf7d34a3406530924d750b007bbdb470f3216c65086edb6e53023383ee907"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:533, src/sc55player.c:886-916"
+
+  - name: "rom2_st.bin"
+    found_by: content
+    path: "prboom/sc55/rom2_st.bin"
+    description: "SC-55ST v1.01, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "03517ac0a3b1ad8b69a1a4ee045e0c21da0170027bd1ba1bd3cf72cd017bbe6a"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:540, src/sc55player.c:886-916"
+
+  - name: "sc55_rom1_v1.21.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom1_v1.21.bin"
+    description: "SC-55 v1.20 and v1.21, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "7e1bacd1d7c62ed66e465ba05597dcd60dfc13fc23de0287fdbce6cf906c6544"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:560, src/sc55player.c:886-916"
+
+  - name: "sc55_rom2_v1.21.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom2_v1.21.bin"
+    description: "SC-55 v1.21, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "effc6132d68f7e300aaef915ccdd08aba93606c22d23e580daf9ea6617913af1"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:568, src/sc55player.c:886-916"
+
+  - name: "sc55_rom2_v1.20.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom2_v1.20.bin"
+    description: "SC-55 v1.20, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "22ce6ca59e6332143b335525e81fab501ea6fccce4b7e2f3bfc2cc8bf6612ff6"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:561, src/sc55player.c:886-916"
+
+  - name: "sc55_rom1_v1.00.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom1_v1.00.bin"
+    description: "SC-55 v1.00, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "b4ecf44bc0520322b0d114d397951d3bf92ca6fa51d0d27b2407df58a6be2efe"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:546, src/sc55player.c:886-916"
+
+  - name: "sc55_rom2_v1.00.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom2_v1.00.bin"
+    description: "SC-55 v1.00, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "014e2e21ea30de7a1e4f1cdea14dd9a719960535e257a9e40e98dbb1a5870226"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:547, src/sc55player.c:886-916"
+
+  - name: "sc55_rom1_v1.10.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom1_v1.10.bin"
+    description: "SC-55 v1.10, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "2fe88ec39f3ef4b1de8cdf74527419467975c47f7aacfcd07605e01d54bd89b5"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:553, src/sc55player.c:886-916"
+
+  - name: "sc55_rom2_v1.10.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom2_v1.10.bin"
+    description: "SC-55 v1.10, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "ec064d6c4fc70ec990911089d966043cb819fba0e26e6f6afdd0a05e5301b91b"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:554, src/sc55player.c:886-916"
+
+  - name: "sc55_rom1_v2.00.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom1_v2.00.bin"
+    description: "SC-55 v2.00 and SC-155, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "24a65c97cdbaa847d6f59193523ce63c73394b4b693a6517ee79441f2fb8a3ee"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:574, src/sc55player.c:886-916"
+
+  - name: "sc55_rom2_v2.00.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_rom2_v2.00.bin"
+    description: "SC-55 v2.00, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "f5dac35d450ab986570a209dff3816eec75cee669e161f54b51224b467dd0bcc"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:575, src/sc55player.c:886-916"
+
+  - name: "sc55_waverom1.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_waverom1.bin"
+    description: "SC-55 and SC-155, wave ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    sha256: "5655509a531804f97ea2d7ef05b8fec20ebf46216b389a84c44169257a4d2007"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:549, src/sc55player.c:886-916"
+
+  - name: "sc55_waverom2.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_waverom2.bin"
+    description: "SC-55 and SC-155, wave ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    sha256: "c655b159792d999b90df9e4fa782cf56411ba1eaa0bb3ac2bdaf09e1391006b1"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:550, src/sc55player.c:886-916"
+
+  - name: "sc55_waverom3.bin"
+    found_by: content
+    path: "prboom/sc55/sc55_waverom3.bin"
+    description: "SC-55 and SC-155, wave ROM 3"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    sha256: "334b2d16be3c2362210fdbec1c866ad58badeb0f84fd9bf5d0ac599baf077cc2"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:551, src/sc55player.c:886-916"
+
+  - name: "sc155_rom2.bin"
+    found_by: content
+    path: "prboom/sc55/sc155_rom2.bin"
+    description: "SC-155 v1.00, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "ceb7b9d3d9d264efe5dc3ba992b94f3be35eb6d0451abc574b6f6b5dc3db237b"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:582, src/sc55player.c:886-916"
+
+  - name: "cm300_rom1_v1.20.bin"
+    found_by: content
+    path: "prboom/sc55/cm300_rom1_v1.20.bin"
+    description: "CM-300 and SCC-1 v1.10 and v1.20, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "72ed35481efbf25b3c492b83183655d17a3b266ecb30ffbc6dc977e6a8d261b2"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:588, src/sc55player.c:886-916"
+
+  - name: "cm300_rom2_v1.10.bin"
+    found_by: content
+    path: "prboom/sc55/cm300_rom2_v1.10.bin"
+    description: "CM-300 and SCC-1 v1.10, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "0283d32e6993a0265710c4206463deb937b0c3a4819b69f471a0eca5865719f9"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:589, src/sc55player.c:886-916"
+
+  - name: "cm300_rom2_v1.20.bin"
+    found_by: content
+    path: "prboom/sc55/cm300_rom2_v1.20.bin"
+    description: "CM-300 and SCC-1 v1.20, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "fef1acb1969525d66238be5e7811108919b07a4df5fbab656ad084966373483f"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:596, src/sc55player.c:886-916"
+
+  - name: "cm300_rom1_v1.30.bin"
+    found_by: content
+    path: "prboom/sc55/cm300_rom1_v1.30.bin"
+    description: "CM-300 and SCC-1 v1.30, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "9ec66abb5231b6c6f46f48b33d5412703041037d69a6803626ac402f25552af2"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:602, src/sc55player.c:886-916"
+
+  - name: "cm300_rom2_v1.30.bin"
+    found_by: content
+    path: "prboom/sc55/cm300_rom2_v1.30.bin"
+    description: "CM-300 and SCC-1 v1.30, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "f89442734fdebacae87c7707c01b2d7fdbf5940abae738987aee912d34b5882e"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:603, src/sc55player.c:886-916"
+
+  - name: "cm300_waverom1.bin"
+    found_by: content
+    path: "prboom/sc55/cm300_waverom1.bin"
+    description: "CM-300 and SCC-1, wave ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    sha256: "40c093cbfb4441a5c884e623f882a80b96b2527f9fd431e074398d206c0f073d"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:591, src/sc55player.c:886-916"
+
+  - name: "cm300_waverom2.bin"
+    found_by: content
+    path: "prboom/sc55/cm300_waverom2.bin"
+    description: "CM-300 and SCC-1, wave ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    sha256: "9bbbcac747bd6f7a2693f4ef10633db8ab626f17d3d9c47c83c3839d4dd2f613"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:592, src/sc55player.c:886-916"
+
+  - name: "scb55_rom1.bin"
+    found_by: content
+    path: "prboom/sc55/scb55_rom1.bin"
+    description: "SCB-55 v2.00 and RLP-3237 v2.01, program ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 32768
+    sha256: "00df835d3f97fc8b0059db63f36d608eec2bfd1f51ad54eb5af52c868c1111b1"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:609, src/sc55player.c:886-916"
+
+  - name: "scb55_rom2.bin"
+    found_by: content
+    path: "prboom/sc55/scb55_rom2.bin"
+    description: "SCB-55 v2.00, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 262144
+    sha256: "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:610, src/sc55player.c:886-916"
+
+  - name: "rlp3237_rom2.bin"
+    found_by: content
+    path: "prboom/sc55/rlp3237_rom2.bin"
+    description: "RLP-3237 v2.01, program ROM 2"
+    system: doom
+    required: false
+    hle_fallback: true
+    sha256: "e0a3d6d9b05e82374a0d289901273ce560ce1ead86459c75f844158b32d204a9"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:617, src/sc55player.c:886-916"
+
+  - name: "rlp3237_waverom1.bin"
+    found_by: content
+    path: "prboom/sc55/rlp3237_waverom1.bin"
+    description: "RLP-3237, wave ROM 1"
+    system: doom
+    required: false
+    hle_fallback: true
+    sha256: "dae2a8bc0fd3bcaf3f5e3ab6c4c6fd30e2663bf26ca17afe52924874c0afc4e2"
+    validation: [sha256]
+    source_ref: "src/sc55player.c:619, src/sc55player.c:886-916"
+
+  # ---- Roland SC-88 family ROM sets, midi_player 3 ----
+
+  - name: "sc88pro_control.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_control.bin"
+    description: "SC-88Pro, control ROM (the code labels it 1.02)"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    md5: "9d4c2f123b4451d8ee75c3b982760f28"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:993, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+    note: "Hashed in the byte order of the CPU, a byte-swapped dump is put in that order first (src/sc55player.c:1099-1105)."
+
+  - name: "sc88pro_control_scgs.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_control_scgs.bin"
+    description: "SC-88Pro (SC-GS A '96), control ROM"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    md5: "784b3ea762b5f96cabdceb33d121d5e4"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:995, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+    note: "Hashed in the byte order of the CPU, a byte-swapped dump is put in that order first (src/sc55player.c:1099-1105)."
+
+  - name: "vegspro_control.bin"
+    found_by: content
+    path: "prboom/sc88/vegspro_control.bin"
+    description: "VE-GS Pro, control ROM"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 1048576
+    md5: "f836d9491075c28c1c0587d4876cec65"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:997, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+    note: "Hashed in the byte order of the CPU, a byte-swapped dump is put in that order first (src/sc55player.c:1099-1105)."
+
+  - name: "sc88pro_r01567167.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_r01567167.bin"
+    description: "SC-88Pro and VE-GS Pro, wave ROM R01567167"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 8388608
+    md5: "bd33b20bb5e8f51e436e141f81a75c14"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:982, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+
+  - name: "sc88pro_r01567178.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_r01567178.bin"
+    description: "SC-88Pro and VE-GS Pro, wave ROM R01567178"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 8388608
+    md5: "125ea2056dc208f04a141b3dcdffdb1b"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:983, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+
+  - name: "sc88pro_r01233667.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_r01233667.bin"
+    description: "SC-88Pro and VE-GS Pro, wave ROM R01233667"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 4194304
+    md5: "48c3887c9a2a574b907242640fa0a320"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:984, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+
+  - name: "sc88pro_r01567167_1.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_r01567167_1.bin"
+    description: "First half of R01567167, joined with the second when the whole is absent"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 4194304
+    md5: "decc8a499b69e68ee8b121d73410c36b"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:1015, src/sc55player.c:1139-1170, src/sc88.c:9262-9276"
+
+  - name: "sc88pro_r01567167_2.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_r01567167_2.bin"
+    description: "Second half of R01567167"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 4194304
+    md5: "69933f0a2a3f6f4ab53932f40ba63f74"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:1015, src/sc55player.c:1139-1170, src/sc88.c:9262-9276"
+
+  - name: "sc88pro_r01567178_1.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_r01567178_1.bin"
+    description: "First half of R01567178, joined with the second when the whole is absent"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 4194304
+    md5: "bda725bd1cf8c3911f906314ca162bed"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:1016, src/sc55player.c:1139-1170, src/sc88.c:9262-9276"
+
+  - name: "sc88pro_r01567178_2.bin"
+    found_by: content
+    path: "prboom/sc88/sc88pro_r01567178_2.bin"
+    description: "Second half of R01567178"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 4194304
+    md5: "94e94038993600555b738e8ccc24d8b8"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:1016, src/sc55player.c:1139-1170, src/sc88.c:9262-9276"
+
+  - name: "sc88vl_control.bin"
+    found_by: content
+    path: "prboom/sc88/sc88vl_control.bin"
+    description: "SC-88VL 1.04, control ROM"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    md5: "25e016e93c8a44ba3c35584462b56d72"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:999, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+    note: "Hashed in the byte order of the CPU, a byte-swapped dump is put in that order first (src/sc55player.c:1099-1105)."
+
+  - name: "sc88_control.bin"
+    found_by: content
+    path: "prboom/sc88/sc88_control.bin"
+    description: "SC-88, control ROM (the code labels it 1.01)"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    md5: "0ac771782ea58a53af590ebdf140d517"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:1001, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+    note: "Hashed in the byte order of the CPU, a byte-swapped dump is put in that order first (src/sc55player.c:1099-1105)."
+
+  - name: "sc88_control_v1.02.bin"
+    found_by: content
+    path: "prboom/sc88/sc88_control_v1.02.bin"
+    description: "SC-88 v1.0.2 (HN27C4096H), control ROM"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 524288
+    md5: "680a25ccfe193393c4b2d43ff78bfc10"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:1005, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+    note: "Hashed in the byte order of the CPU, a byte-swapped dump is put in that order first (src/sc55player.c:1099-1105)."
+
+  - name: "sc88_ic325.bin"
+    found_by: content
+    path: "prboom/sc88/sc88_ic325.bin"
+    description: "SC-88 and SC-88VL, wave ROM IC325"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 2097152
+    md5: "6a92b7de3ac7b8205d29ec4497644beb"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:978, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+
+  - name: "sc88_ic326.bin"
+    found_by: content
+    path: "prboom/sc88/sc88_ic326.bin"
+    description: "SC-88 and SC-88VL, wave ROM IC326"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 2097152
+    md5: "d98f4b255d3a7dc830d92c71c25ce2eb"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:979, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+
+  - name: "sc88_ic327.bin"
+    found_by: content
+    path: "prboom/sc88/sc88_ic327.bin"
+    description: "SC-88 and SC-88VL, wave ROM IC327"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 2097152
+    md5: "c05b103d4db110b3962431173cc72967"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:980, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"
+
+  - name: "sc88_ic328.bin"
+    found_by: content
+    path: "prboom/sc88/sc88_ic328.bin"
+    description: "SC-88 and SC-88VL, wave ROM IC328"
+    system: doom
+    required: false
+    hle_fallback: true
+    size: 2097152
+    md5: "bccc26c34cac0d5509e8efb645043b5b"
+    validation: [size, md5]
+    source_ref: "src/sc55player.c:981, src/sc55player.c:1189-1217, src/sc88.c:9262-9276"

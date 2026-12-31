@@ -3,8 +3,9 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/FWGS/xash3d-fwgs"
 upstream: "https://github.com/FWGS/xash3d-fwgs"
-profiled_date: "2026-10-04"
-source_commit: "27092af50d912432887faa43a1cccddfae569b2d"
+profiled_date: "2026-12-31"
+source_commit: "c4107169adb3839c4b97c767042887ead6743268"
+prose_written_at: "c4107169adb3839c4b97c767042887ead6743268"
 core_version: "0.21"
 version_basis:
   kind: file
@@ -17,40 +18,69 @@ systems: [halflife, cstrike, czero, czeror, dmc, gearbox, bshift, ricochet, tfc]
 notes: |
   GoldSrc / Half-Life 1 engine reimplementation by Flying With Gauss.
   Game directories are discovered at startup: FS_CheckForXashGameDir
-  (filesystem/gameinfo.c:611-634) walks each sub-folder of the base path
-  and keeps the ones that contain gameinfo.txt or liblist.gam.
-  FS_ParseGenericGameInfo (filesystem/gameinfo.c:231-430) reads the mod
-  descriptor out of either file: `basedir` names the fallback game
-  (chained one level, e.g. czeror -> czero -> cstrike -> valve, see
-  filesystem/searchpath.c:327), `fallback_dir` names a second fallback,
-  and `game` / `gamename` carry the human-readable title.
+  (filesystem/gameinfo.c:614-631) keeps each sub-folder of the base path
+  that contains gameinfo.txt or liblist.gam. FS_ParseGenericGameInfo
+  (filesystem/gameinfo.c:223-507) reads the mod descriptor out of either
+  file: `basedir` (gameinfo.txt only) and `fallback_dir` each name a folder
+  mounted below the game (filesystem/searchpath.c:461-468), and `game` / `title` carry the
+  human-readable title. The base folder of a base folder is not mounted: the
+  two tests before the recursive call stop on any differing name
+  (filesystem/searchpath.c:333-358).
 
   Each supported mod's data is a Valve-style game folder with a game
   descriptor, maps/, models/, sound/, overviews/ and any number of .pak
   archives. FS_AddGameDirectory mounts every .pak of the folder, then
   every .pk3, .pk3dir and .wad, each kind in sorted name order and each
   above the previous one, then the folder itself on top, so loose files
-  win over packed ones (filesystem/searchpath.c:188-224). No archive name
-  is required. The engine does not hash any file: the pak header is the
-  only sanity check (filesystem/pak.c:98-157). liblist.gam ships inside each
-  retail mod and is also written out by the engine as gameinfo.txt the
-  first time it imports a Valve folder (filesystem/gameinfo.c:538-544).
+  win over packed ones (filesystem/searchpath.c:48-74, 189-233). The .wad
+  files inside a .pak or .pk3 are mounted with it
+  (filesystem/searchpath.c:138-165). No archive name is required. The engine
+  does not hash any file: the pak header is the only sanity check
+  (filesystem/pak.c:98-157). liblist.gam ships inside each retail mod. It is
+  converted to gameinfo.txt only where an older gameinfo.txt already exists
+  (filesystem/gameinfo.c:672-683).
+
+  The folders <game>_hd, <game>_addon, <game>_lv, <game>_<language> and
+  <game>_downloads are mounted the same way when the matching option is on,
+  and <game>/custom always is (filesystem/searchpath.c:381-424).
 
   A Quake-engine game dir is recognised separately by
-  FS_CheckForQuakeGameDir (filesystem/gameinfo.c:578-603), which looks
-  for pak0.pak + progs.dat / quake.rc, so Xash3D FWGS can run Quake 1 total
-  conversions this way.
+  FS_CheckForQuakeGameDir (filesystem/gameinfo.c:576-605), which looks
+  for progs.dat or quake.rc, loose or in pak0.pak, so Xash3D FWGS can run
+  Quake 1 total conversions this way.
+
+  Two files stop the engine when no mounted folder or archive has them:
+  gfx/conchars, a lump of gfx.wad, at startup
+  (engine/common/host.c:1171-1173), and delta.lst when a level starts
+  (engine/common/net_encode.c:851-856, engine/server/sv_init.c:950).
+
+  The client library is looked for in cl_dlls/, the game library where the
+  gamedll lines of the descriptor say, dlls/hl by default
+  (engine/common/lib_common.c:131-142, 151-199, filesystem/gameinfo.c:207-210).
+  The libraries of the retail games are x86 builds, loaded by an x86 engine
+  only, and any other build needs libraries compiled for it, under a name
+  with the architecture (engine/common/host.c:893-922). Options -dll,
+  -clientlib and -menulib name them elsewhere
+  (engine/common/filesystem_engine.c:414-421): Batocera passes its own builds
+  of the Half-Life SDK this way
+  (batocera-launch emulators/xash3d_fwgs/emulator.py:98-110).
+
+  extras.pk3 (menu pictures, fonts for other character sets, controller
+  mappings, touch and gamepad presets) and the menu library are built and
+  installed with the engine (3rdparty/extras/wscript:65-77). The pack is
+  mounted from valve/ like any other, or from the paths in
+  XASH3D_EXTRAS_PAK1 and XASH3D_EXTRAS_PAK2 (filesystem/searchpath.c:453-459).
 
   Below are the folders Half-Life retail / official addon releases
   install under the Steam install root. The descriptor is what makes the
-  engine detect a folder (filesystem/gameinfo.c:614-630), and the pak entries
+  engine detect a folder (filesystem/gameinfo.c:614-631), and the pak entries
   name the archives the retail releases ship. Map / model / sound trees
   that live beside them are too open-ended to enumerate and are counted
   as part of the same game data.
 
 files:
   # ================================================================
-  # Half-Life (valve/), base game, chained parent of every HL1 mod
+  # Half-Life (valve/), base game
   # ================================================================
 
   - name: "liblist.gam"
@@ -58,15 +88,15 @@ files:
     system: halflife
     path: "valve/liblist.gam"
     required: true
-    source_ref: "filesystem/gameinfo.c:617 (gamedir probe), 538-544 (liblist.gam -> gameinfo.txt conversion), 695 (parser)"
-    note: "Game descriptor shipped with retail Half-Life. Engine converts it to gameinfo.txt on first run."
+    source_ref: "filesystem/gameinfo.c:617 (gamedir probe), 672-683 (liblist.gam -> gameinfo.txt conversion), 695-703 (parser)"
+    note: "Game descriptor shipped with retail Half-Life. Read directly, and converted to gameinfo.txt when an older gameinfo.txt sits beside it."
 
   - name: "pak0.pak"
     category: game_data
     system: halflife
     path: "valve/pak0.pak"
     required: false
-    source_ref: "filesystem/searchpath.c:188-224, filesystem/pak.c:98-157"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     note: "Half-Life game data packed in one archive, as the CD and WON releases install it. The engine mounts whatever .pak the folder holds and requires none: the Steam depot ships valve/ as loose files with no .pak, and the game runs from those."
     unsourceable: "The WON Linux dedicated servers 1.0.0.9 to 3.1.1.1 carry a server-only valve/pak0.pak (65022757, 47500556 or 33772308 bytes, at most 1035 entries: multiplayer maps, models, sounds, sprites and skies, with no single-player map, gfx/shell or sound/vox), not the client archive of the CD and WON releases."
 
@@ -75,9 +105,106 @@ files:
     system: halflife
     path: "valve/pak1.pak"
     required: false
-    source_ref: "filesystem/searchpath.c:188-224, filesystem/pak.c:98-157"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     note: "Mounted above pak0.pak when present, as any second .pak of the folder would be. The only valve/pak1.pak released is the one the Blue Shift High Definition Pack installer writes (7839196 bytes, 99 entries: HD models, sounds and sprites for Half-Life). Steam ships no .pak in valve/."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "gfx.wad"
+    category: game_data
+    system: halflife
+    path: "valve/gfx.wad"
+    required: true
+    source_ref: "engine/common/host.c:1171-1173, engine/client/cl_scrn.c:722, engine/client/cl_scrn.c:735-739"
+    note: "Holds the gfx/conchars lump, the one resource the engine does not start without, and the font of the HUD."
+
+  - name: "delta.lst"
+    category: game_data
+    system: halflife
+    path: "valve/delta.lst"
+    required: true
+    source_ref: "engine/common/net_encode.c:27, engine/common/net_encode.c:851-856, engine/server/sv_init.c:950"
+    note: "Network field table. The engine stops when a level starts without it. A mod folder can hold its own."
+
+  - name: "halflife.wad"
+    category: game_data
+    system: halflife
+    path: "valve/halflife.wad"
+    required: false
+    source_ref: "engine/common/mod_bmodel.c:2296-2328, engine/common/mod_bmodel.c:2871-2890"
+    note: "Level textures. Each level names the .wad files it takes textures from, and one that is absent is skipped."
+
+  - name: "decals.wad"
+    category: game_data
+    system: halflife
+    path: "valve/decals.wad"
+    required: false
+    source_ref: "engine/common/host.c:463-473"
+    note: "Marks on walls. Without it none are registered."
+
+  - name: "fonts.wad"
+    category: game_data
+    system: halflife
+    path: "valve/fonts.wad"
+    required: false
+    source_ref: "engine/client/console.c:688-710"
+    note: "Console fonts fonts/font0 to fonts/font2. The fixed font of gfx.wad replaces them."
+
+  - name: "cached.wad"
+    category: game_data
+    system: halflife
+    path: "valve/cached.wad"
+    required: false
+    source_ref: "engine/common/imagelib/img_utils.c:106, filesystem/searchpath.c:189-233"
+    note: "Menu pictures, mounted with every .wad of the folder."
+
+  - name: "titles.txt"
+    category: game_data
+    system: halflife
+    path: "valve/titles.txt"
+    required: false
+    source_ref: "engine/client/dll_int/cl_game.c:580-595, engine/client/dll_int/cl_game.c:4162"
+    note: "On-screen messages and chapter titles."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "valve.rc"
+    category: game_data
+    system: halflife
+    path: "valve/valve.rc"
+    required: false
+    source_ref: "engine/common/host.c:1310-1322"
+    note: "Startup script. Without it only config.cfg is run."
+
+  - name: "hl.dll"
+    category: game_data
+    system: halflife
+    path: "valve/dlls/hl.dll"
+    required: false
+    source_ref: "engine/common/lib_common.c:151-199, filesystem/gameinfo.c:207-210, engine/server/sv_init.c:748-757"
+    note: "Game library for 32-bit Windows."
+
+  - name: "hl.so"
+    category: game_data
+    system: halflife
+    path: "valve/dlls/hl.so"
+    required: false
+    source_ref: "engine/common/lib_common.c:151-199, filesystem/gameinfo.c:207-210, engine/server/sv_init.c:748-757"
+    note: "Game library for 32-bit Linux."
+
+  - name: "client.dll"
+    category: game_data
+    system: halflife
+    path: "valve/cl_dlls/client.dll"
+    required: false
+    source_ref: "engine/common/lib_common.c:131-142, engine/client/cl_main.c:4304-4314"
+    note: "Client library for 32-bit Windows. The engine stops when it finds no client library for its own architecture."
+
+  - name: "client.so"
+    category: game_data
+    system: halflife
+    path: "valve/cl_dlls/client.so"
+    required: false
+    source_ref: "engine/common/lib_common.c:131-142, engine/client/cl_main.c:4304-4314"
+    note: "Client library for 32-bit Linux."
 
   # ================================================================
   # Counter-Strike 1.6 (cstrike/)
@@ -88,7 +215,7 @@ files:
     system: cstrike
     path: "cstrike/liblist.gam"
     required: true
-    source_ref: "filesystem/gameinfo.c:617, filesystem/searchpath.c:327 (cstrike -> valve chain)"
+    source_ref: "filesystem/gameinfo.c:617, filesystem/searchpath.c:461-468"
     note: "Declares fallback_dir \"valve\". Counter-Strike 1.6 retail descriptor."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
@@ -97,7 +224,7 @@ files:
     system: cstrike
     path: "cstrike/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     note: "Loose files (maps/, sprites/, sound/, models/) are the usual retail layout, and a bundled pak0.pak is optional."
     unsourceable: "The Linux dedicated servers hlds_l 1.1.2.0 and hlds_l_11262003 ship cstrike/ as loose files with no .pak."
 
@@ -110,7 +237,7 @@ files:
     system: czero
     path: "czero/liblist.gam"
     required: true
-    source_ref: "filesystem/searchpath.c:327 (czero -> cstrike -> valve chain)"
+    source_ref: "filesystem/gameinfo.c:617, filesystem/searchpath.c:461-468"
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: "pak0.pak"
@@ -118,7 +245,7 @@ files:
     system: czero
     path: "czero/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   # ================================================================
@@ -130,7 +257,7 @@ files:
     system: czeror
     path: "czeror/liblist.gam"
     required: true
-    source_ref: "filesystem/searchpath.c:327 (czeror -> czero -> cstrike -> valve chain)"
+    source_ref: "filesystem/gameinfo.c:617, filesystem/searchpath.c:461-468"
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: "pak0.pak"
@@ -138,7 +265,7 @@ files:
     system: czeror
     path: "czeror/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   # ================================================================
@@ -157,7 +284,7 @@ files:
     system: dmc
     path: "dmc/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     unsourceable: "The Linux dedicated servers that carry dmc/ (hlds_l 3.1.1.1 and 1.1.2.0) ship it as loose files with no .pak, and none of the WON patches checked carries a dmc/pak0.pak."
 
   # ================================================================
@@ -177,7 +304,7 @@ files:
     system: gearbox
     path: "gearbox/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     unsourceable: "The free 1.1.0.8 WON patch ofo1108.exe installs a gearbox/pak0.pak of 83750141 bytes (sha1 aefbe228c010ade60e73d1ddf1f9b2878090b596) holding 514 entries with the 25 multiplayer maps and none of the of0a0 to of7a single-player maps, and the free Linux server opfor_linux.tar.gz carries a 529-entry multiplayer-only pak of 74390909 bytes, so neither is the client archive of the retail release."
 
   # ================================================================
@@ -198,7 +325,7 @@ files:
     system: bshift
     path: "bshift/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   # ================================================================
@@ -217,7 +344,7 @@ files:
     system: ricochet
     path: "ricochet/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"
     unsourceable: "The Linux dedicated servers that carry ricochet/ (hlds_l 3.1.1.1 and 1.1.2.0) ship it as loose files with no .pak, and none of the WON patches checked carries a ricochet/pak0.pak."
 
   # ================================================================
@@ -236,4 +363,4 @@ files:
     system: tfc
     path: "tfc/pak0.pak"
     required: false
-    source_ref: "filesystem/pak.c"
+    source_ref: "filesystem/searchpath.c:189-233, filesystem/pak.c:98-157"

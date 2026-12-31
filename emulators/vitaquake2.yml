@@ -3,9 +3,9 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/libretro/vitaquake2"
 upstream: "https://github.com/Rinnegatamante/vitaQuakeII"
-profiled_date: "2026-03-25"
-source_commit: "4b333fe18e8816974f04432af01f87654ae16e21"
-prose_written_at: "4b333fe18e8816974f04432af01f87654ae16e21"
+profiled_date: "2026-12-31"
+source_commit: "8cd7f0ee756b70398001b47c6c5f2a388a0f20c4"
+prose_written_at: "8cd7f0ee756b70398001b47c6c5f2a388a0f20c4"
 core_version: "2.3"
 version_basis:
   kind: file
@@ -13,26 +13,181 @@ version_basis:
   pattern: '^#define\s+VERSION\s+([0-9.]+)'
 display_name: "Quake II (vitaQuake 2)"
 cores: [vitaquake2, vitaquake2-rogue, vitaquake2-xatrix, vitaquake2-zaero]
-systems: [quake2]
+systems: [quake2, xatrix, rogue, ctf, heretic2, soldier-of-fortune]
 verification: existence
-notes: >
-  Quake II engine source port. Four separate cores are built from the same codebase
-  via the basegame make variable: vitaquake2 (base game, baseq2), vitaquake2-rogue
-  (Ground Zero expansion, compiled with -DROGUE), vitaquake2-xatrix (The Reckoning,
-  compiled with -DXATRIX), and vitaquake2-zaero (Zaero mod, compiled with -DZAERO).
-  Each core validates that the content path contains its expected game directory name
-  (libretro/libretro.c:2173-2185,2284) and refuses to load mismatched content. The core
-  accepts .pak extensions (retro_get_system_info sets valid_extensions = "pak").
-  Content is loaded from the PAK file path - the parent of the game subdirectory
-  becomes basedir (libretro/libretro.c:2317-2320), then FS_InitFilesystem (qcommon/files.c:871)
-  adds baseq2/ and loads pak0.pak through pak9.pak sequentially from each game
-  directory. For expansion cores, retro_run passes "+set game rogue|xatrix|zaero"
-  (libretro/libretro.c:2461-2468) so the engine loads both baseq2/ and the expansion
-  directory. PAK0_CHECKSUM 0x40e614e0 (qcommon/files.c:30) matches the retail pak0.pak
-  but is only used for directory CRC validation, not as a load gate.
-  PAK files are game data (maps, textures, models, sounds) from the retail game,
-  not engine firmware. No files are required in the RetroArch system directory.
-  The core needs no BIOS or firmware. Optional CD music in OGG format can be
-  placed in a music/ subdirectory alongside the PAK files.
+notes: |
+  Quake II engine source port. One core holds the game code of Quake II, The
+  Reckoning (xatrix), Ground Zero (rogue), Zaero (zaero) and Capture the Flag (ctf),
+  and plays Heretic II and Soldier of Fortune from their own data
+  (libretro/libretro.c:1468-1478, Makefile.common:260). The vitaquake2-rogue,
+  vitaquake2-xatrix and vitaquake2-zaero cores were earlier builds of the same source,
+  one per expansion.
 
-files: []
+  Content is a .pak file, a disc image or an archive (libretro/libretro.c:2765-2774).
+  The directory of the opened PAK names the game: baseq2, rogue, xatrix, zaero, ctf or
+  base. In base, a file whose name starts with htic2 is Heretic II and any other is
+  Soldier of Fortune (libretro/libretro.c:1484-1502). A path that names none of them
+  is refused (libretro/libretro.c:3055-3060). The parent of that directory becomes
+  basedir (libretro/libretro.c:3062-3065).
+
+  FS_InitFilesystem mounts basedir/baseq2 for every game, then the save directory, then
+  the directory passed as +set game (qcommon/files.c:1100-1130,
+  libretro/libretro.c:3294-3319). In each one FS_AddGameDirectory opens pak0.pak to
+  pak9.pak, then Htic2-0.pak to Htic2-9.pak, and skips the numbers that are absent
+  (qcommon/files.c:766-800). A PAK is refused on a bad header or directory only
+  (qcommon/files.c:640-669). PAK0_CHECKSUM (qcommon/files.c:30) is read nowhere.
+
+  Files outside the PAKs are read from the same directories, after the PAKs of that
+  directory (qcommon/files.c:351-387).
+
+  A disc image or an archive is mounted as a directory. The game is found by its first
+  PAK, in the open, in an InstallShield cabinet or in a tar archive
+  (libretro/disc.c:1542-1551, libretro/disc.c:2342-2344, libretro/disc.c:2421). A
+  directory of the game beside the image is read before it, and a disc that has only an
+  expansion takes baseq2 from there (libretro/disc.c:2626-2630).
+
+  Music is read from music/ in the directory of the opened PAK, as NN.ogg, trackNN.ogg,
+  NN.wav or trackNN.wav (libretro/libretro.c:2990-2991,
+  libretro/libretro_cdaudio.c:135-160). No file is read from the system directory.
+
+groups:
+  game-data:
+    required: true
+
+files:
+  # ---- Quake II ----
+
+  - name: "pak0.pak"
+    group: game-data
+    category: game_data
+    system: quake2
+    path: "baseq2/pak0.pak"
+    source_ref: "qcommon/files.c:766-779, qcommon/files.c:1114-1117"
+    note: "Read for Quake II and for every expansion. The demo and the retail file are both accepted."
+
+  - name: "pak1.pak"
+    category: game_data
+    system: quake2
+    path: "baseq2/pak1.pak"
+    required: false
+    source_ref: "qcommon/files.c:766-779"
+    note: "Shipped by the 3.20 point release."
+
+  - name: "pak2.pak"
+    category: game_data
+    system: quake2
+    path: "baseq2/pak2.pak"
+    required: false
+    source_ref: "qcommon/files.c:766-779"
+    note: "Shipped by the 3.20 point release."
+
+  - name: "video/"
+    type: directory
+    category: game_data
+    system: quake2
+    path: "baseq2/video/"
+    required: false
+    source_ref: "client/cl_cin.c:866-874"
+    note: "Films in .cin format. One that is absent is skipped."
+
+  - name: "players/"
+    type: directory
+    category: game_data
+    system: quake2
+    path: "baseq2/players/"
+    required: false
+    source_ref: "client/menu.c:3885-3900"
+    note: "Player models and skins beside the PAKs, listed in the player setup menu."
+
+  # ---- Expansions, played over baseq2 ----
+
+  - name: "pak0.pak"
+    category: game_data
+    system: xatrix
+    path: "xatrix/pak0.pak"
+    required: false
+    source_ref: "qcommon/files.c:766-779, libretro/libretro.c:1470-1473"
+    note: "The Reckoning data."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak0.pak"
+    category: game_data
+    system: rogue
+    path: "rogue/pak0.pak"
+    required: false
+    source_ref: "qcommon/files.c:766-779, libretro/libretro.c:1470-1473"
+    note: "Ground Zero data."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak0.pak"
+    category: game_data
+    system: quake2
+    path: "zaero/pak0.pak"
+    required: false
+    source_ref: "qcommon/files.c:766-779, libretro/libretro.c:1470-1473"
+    note: "Zaero data."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak0.pak"
+    category: game_data
+    system: ctf
+    path: "ctf/pak0.pak"
+    required: false
+    source_ref: "qcommon/files.c:766-779, libretro/libretro.c:1470-1473"
+    note: "Three Wave Capture the Flag data, shipped by the 3.20 point release."
+
+  # ---- Heretic II ----
+
+  - name: "Htic2-0.pak"
+    group: game-data
+    category: game_data
+    system: heretic2
+    path: "base/Htic2-0.pak"
+    source_ref: "qcommon/files.c:781-800, libretro/libretro.c:1493-1502"
+    note: "Heretic II data. The name is tried as written here, in small letters and in capitals."
+
+  - name: "Htic2-1.pak"
+    category: game_data
+    system: heretic2
+    path: "base/Htic2-1.pak"
+    required: false
+    source_ref: "qcommon/files.c:781-800"
+    note: "Read after Htic2-0.pak."
+
+  - name: "Default.cfg"
+    category: game_data
+    system: heretic2
+    path: "base/Default.cfg"
+    required: false
+    source_ref: "qcommon/common.c:1561, qcommon/files.c:279-312"
+    note: "Default bindings and settings, beside the PAKs. Matched whatever its capitals."
+    unsourceable: "Heretic II data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "video/"
+    type: directory
+    category: game_data
+    system: heretic2
+    path: "base/video/"
+    required: false
+    source_ref: "server/sv_init.c:539-576, client/cl_cin.c:866-884"
+    note: "Films in .smk format, such as Intro.smk. One that is absent is skipped."
+
+  # ---- Soldier of Fortune ----
+
+  - name: "pak0.pak"
+    group: game-data
+    category: game_data
+    system: soldier-of-fortune
+    path: "base/pak0.pak"
+    source_ref: "qcommon/files.c:766-779, libretro/libretro.c:1493-1502, libretro/disc.c:1546"
+    note: "Soldier of Fortune data."
+    unsourceable: "Soldier of Fortune data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak1.pak"
+    category: game_data
+    system: soldier-of-fortune
+    path: "base/pak1.pak"
+    required: false
+    source_ref: "qcommon/files.c:766-779"
+    note: "Read after pak0.pak, as is any number up to pak9.pak."
+    unsourceable: "Soldier of Fortune data the collection does not hold, and a same-named file of another game must not stand in"

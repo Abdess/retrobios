@@ -3,10 +3,10 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/Novum/vkQuake"
 upstream: "https://sourceforge.net/projects/quakespasm/"
-profiled_date: "2026-10-23"
-source_commit: "308ff19d881c2eab7e5e4a21b98847847525eef9"
-prose_written_at: "308ff19d881c2eab7e5e4a21b98847847525eef9"
-core_version: "1.37.1"
+profiled_date: "2026-12-31"
+source_commit: "191892a98e5a958be28c3d8c5194b3e89733178e"
+prose_written_at: "191892a98e5a958be28c3d8c5194b3e89733178e"
+core_version: "1.38.1"
 version_basis:
   kind: file
   path: "Quake/quakever.h"
@@ -17,47 +17,58 @@ cores: ["vkquake"]
 systems: [quake]
 
 notes: |
-  Vulkan Quake engine derived from QuakeSpasm. VKQUAKE_VERSION 1.37,
-  VKQUAKE_VER_PATCH 1 (Quake/quakever.h:37-41). GAMENAME = "id1"
+  Vulkan Quake engine derived from QuakeSpasm. VKQUAKE_VERSION 1.38,
+  VKQUAKE_VER_PATCH 1 (Quake/quakever.h:37-39). GAMENAME = "id1"
   (Quake/quakedef.h:36).
 
   COM_InitFilesystem takes the base directory from -basedir, otherwise
-  host_parms->basedir (Quake/common.c:3877-3881). Without -basedir, when
+  host_parms->basedir (Quake/core/common.c:3407-3411). Without -basedir, when
   that directory holds neither id1/pak0.pak nor QuakeEX.kpf, it looks for a
   Steam, GOG or Epic Games Store install of Quake or of the rerelease
-  (Quake/common.c:3888-3895, 3159-3171). COM_AddGameDirectory
-  opens <basedir>/<dir>/pak0.pak, pak1.pak, ... and stops at the first
-  index that does not open (Quake/common.c:2882-2886). Right after
-  id1/pak0.pak it mounts vkquake.pak, built from Misc/vq_pak and embedded
-  in the binary (Quake/common.c:2898-2923). It carries default.cfg, menu
-  pictures, a console background, crosshair images and entity fixes, no
-  gfx.wad and no palette (Misc/vq_pak/vq_pak_contents.txt).
+  (Quake/core/common.c:3419-3425, Quake/core/common.c:2689-2701).
+  COM_AddGameDirectoryRoot opens <basedir>/<dir>/pak0.pak, pak1.pak, ... and
+  stops at the first index that does not open (Quake/core/common.c:2483-2513).
+  Right after id1/pak0.pak it mounts vkquake.pak, built from Misc/vq_pak and
+  embedded in the binary (Quake/core/common.c:2443-2459,
+  Quake/core/common.c:2500-2509). It carries default.cfg, menu pictures, a
+  console background, crosshair images and entity fixes, no gfx.wad and no
+  palette (Misc/vq_pak/vq_pak_contents.txt).
 
-  gfx.wad and gfx/colormap.lmp come from id1/pak0.pak, and without either the
-  engine stops with Sys_Error (Quake/wad.c:80-87, Quake/host.c:1416-1418).
-  gfx/pop.lmp, present only in the registered id1/pak1.pak, sets the
-  registered cvar (Quake/common.c:2023-2049).
+  gfx.wad, gfx/colormap.lmp and gfx/palette.lmp come from id1/pak0.pak, and
+  without any of them the engine stops with Sys_Error
+  (Quake/content/wad.c:80-87, Quake/host/host.c:1506-1508,
+  Quake/renderer/texmgr.c:619-625). gfx/pop.lmp, present only in the registered
+  id1/pak1.pak, sets the registered cvar (Quake/core/common.c:1533-1559).
 
   COM_LoadPackFile compares the file count (339) and the CRC of the pak
   directory against id1/pak0.pak v1.00, v1.01 and v1.06
-  (Quake/common.c:58-61, 2773-2786). A mismatch only sets com_modified,
-  the file is still mounted. With com_modified set and no gfx/pop.lmp the
-  engine stops (Quake/common.c:2029-2035), so -game, -hipnotic and -rogue,
-  whose paks differ from id1/pak0.pak, need the registered id1/pak1.pak.
+  (Quake/core/common.c:58-61, Quake/core/common.c:2358-2371). A mismatch only
+  sets com_modified, the file is still mounted. With com_modified set and no
+  gfx/pop.lmp the engine stops (Quake/core/common.c:1539-1545), so -game,
+  -hipnotic, -rogue and -quoth, whose paks differ from id1/pak0.pak, need the
+  registered id1/pak1.pak.
 
-  -rogue and -hipnotic add rogue/ and hipnotic/ after id1/
-  (Quake/common.c:3948-3951). Batocera 43.1 runs
-  `vkquake -basedir /userdata/roms/quake` and adds -hipnotic or -rogue
-  from the ROM name (configgen generators/vkquake/vkquakeGenerator.py).
+  -rogue, -hipnotic and -quoth add rogue/, hipnotic/ and quoth/ after id1/
+  (Quake/core/common.c:3478-3483). Batocera 44 runs
+  `vkquake -basedir /userdata/roms/quake` and adds -hipnotic for a ROM name
+  with "scourge" and -rogue for one with "dissolution"
+  (batocera.linux python-src/batocera-launch/batocera_launch/emulators/vkquake.py).
 
   Background music is streamed from <game>/music/trackNN.<ext>, ogg, opus,
-  flac, mp3 and wav, when present (Quake/bgmusic.c:29, 321).
+  flac, mp3 and wav, when present (Quake/sound/bgmusic.c:29,
+  Quake/sound/bgmusic.c:321).
 
   Localized strings for the 2021 rerelease content are read from
   localization/loc_<language>.txt, falling back to loc_english.txt, first
   through the search path, then as a loose file in the base directory, then
-  inside <basedir>/QuakeEX.kpf (Quake/common.c:4300-4302, 4322-4326,
-  4612-4619).
+  inside <basedir>/QuakeEX.kpf (Quake/core/common.c:3830-3832,
+  Quake/core/common.c:3852-3856, Quake/core/common.c:4142-4149).
+
+  The Mods menu names each game directory from the addons.json of a base
+  directory, the download catalog of the official client, then from the
+  mapdb.json of the rerelease (Quake/content/lists.c:779-809). Particle scripts and
+  effectinfo.txt are read from the game directories when a mod carries them
+  (Quake/renderer/particles_fte.c:3580-3582, Quake/core/common.c:3706).
 
 files:
   - name: "pak0.pak"
@@ -65,7 +76,7 @@ files:
     system: quake
     path: "id1/pak0.pak"
     required: true
-    source_ref: "Quake/common.c:2882-2886 (pak%i.pak loop), Quake/common.c:3937 (id1 by default), Quake/wad.c:80-87 (gfx.wad fatal)"
+    source_ref: "Quake/core/common.c:2483-2513 (pak%i.pak loop), Quake/core/common.c:3467 (id1 by default), Quake/content/wad.c:80-87 (gfx.wad fatal)"
     note: "Shareware and registered Quake data, one file in both releases. Directory CRC compared to v1.00, v1.01, v1.06, but a mismatch does not refuse the file."
 
   - name: "pak1.pak"
@@ -73,8 +84,8 @@ files:
     system: quake
     path: "id1/pak1.pak"
     required: false
-    source_ref: "Quake/common.c:2882-2886 (pak%i.pak loop), Quake/common.c:2023-2035 (gfx/pop.lmp, registered check)"
-    note: "Registered episodes 2 to 4. Read only after pak0.pak opens. Needed by -hipnotic, -rogue and -game."
+    source_ref: "Quake/core/common.c:2483-2513 (pak%i.pak loop), Quake/core/common.c:1533-1545 (gfx/pop.lmp, registered check)"
+    note: "Registered episodes 2 to 4. Read only after pak0.pak opens. Needed by -hipnotic, -rogue, -quoth and -game."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: "pak0.pak"
@@ -82,7 +93,7 @@ files:
     system: quake
     path: "hipnotic/pak0.pak"
     required: false
-    source_ref: "Quake/common.c:3950-3951 (-hipnotic), Quake/common.c:2882-2886 (pak%i.pak loop)"
+    source_ref: "Quake/core/common.c:3480-3481 (-hipnotic), Quake/core/common.c:2483-2513 (pak%i.pak loop)"
     note: "Scourge of Armagon data. Loaded with -hipnotic."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
@@ -91,15 +102,39 @@ files:
     system: quake
     path: "rogue/pak0.pak"
     required: false
-    source_ref: "Quake/common.c:3948-3949 (-rogue), Quake/common.c:2882-2886 (pak%i.pak loop)"
+    source_ref: "Quake/core/common.c:3478-3479 (-rogue), Quake/core/common.c:2483-2513 (pak%i.pak loop)"
     note: "Dissolution of Eternity data. Loaded with -rogue."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: "pak0.pak"
+    category: game_data
+    system: quake
+    path: "quoth/pak0.pak"
+    required: false
+    source_ref: "Quake/core/common.c:3482-3483 (-quoth), Quake/core/common.c:2483-2513 (pak%i.pak loop)"
+    note: "Quoth data, file 1 of 3 in version 2.2. Loaded with -quoth."
+
+  - name: "pak1.pak"
+    category: game_data
+    system: quake
+    path: "quoth/pak1.pak"
+    required: false
+    source_ref: "Quake/core/common.c:3482-3483 (-quoth), Quake/core/common.c:2483-2513 (pak%i.pak loop)"
+    note: "Quoth data, file 2 of 3 in version 2.2. Loaded with -quoth."
+
+  - name: "pak2.pak"
+    category: game_data
+    system: quake
+    path: "quoth/pak2.pak"
+    required: false
+    source_ref: "Quake/core/common.c:3482-3483 (-quoth), Quake/core/common.c:2483-2513 (pak%i.pak loop)"
+    note: "Quoth data, file 3 of 3 in version 2.2. Loaded with -quoth."
 
   - name: "QuakeEX.kpf"
     category: game_data
     system: quake
     path: "QuakeEX.kpf"
     required: false
-    source_ref: "Quake/common.c:4322-4326 (localization fallback), Quake/common.c:3159-3171 (rerelease data directory test)"
+    source_ref: "Quake/core/common.c:3852-3856 (localization fallback), Quake/core/common.c:2689-2701 (rerelease data directory test)"
     note: "Zip archive of the 2021 rerelease. Opened only for localization/loc_<language>.txt when no loose copy is found, and tested by the store detection to tell a rerelease folder."
     unsourceable: "retail data the collection does not hold"
