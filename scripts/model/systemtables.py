@@ -58,14 +58,8 @@ SYSTEM_NAMES: dict[str, str] = {
     "bbk-5980": "BBK 5980",
     "bbk-6988": "BBK 6988",
     "bbk-9188": "BBK 9188",
-    "bbk-9288": "BBK 9288",
-    "bbk-9288s": "BBK 9288S",
     "bbk-9388": "BBK 9388",
-    "bbk-9588": "BBK 9588",
-    "bbk-9688": "BBK 9688",
     "bbk-a100": "BBK A100",
-    "bbk-t800": "BBK T800",
-    "bbk-t900": "BBK T900",
     "bbk-longman-4980": "BBK Longman A4980",
     "bbk-longman-4988": "BBK Longman A4988",
     "bennugd": "BennuGD games",
@@ -570,6 +564,7 @@ SYSTEM_PARENTS: dict[str, tuple[str, str]] = {
     # Systems whose files sit in the folder of the program that reads them,
     # the only section listing them. DOS and ScummVM also read the Roland
     # MT-32 ROMs, which their own sections do not hold.
+    "apple-ios": ("Other", "touchhle"),
     "bbc-master-128": ("Other", "beebem"),
     "bbc-master-et": ("Other", "beebem"),
     "cave-story": ("Other", "NXEngine"),
