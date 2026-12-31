@@ -194,13 +194,6 @@
     ],
     "transform": "second half"
   },
-  "42e7909e0198701102ec19b1bf66c240dd3fa8b3": {
-    "from": [
-      "bios/Arcade/MAME/manager.zip/01",
-      "bios/Arcade/MAME/manager.zip/23"
-    ],
-    "transform": "concatenated"
-  },
   "42fbed3453d1f11ccbde89a9826f2d1175cca5cc": {
     "from": [
       "bios/Commodore/Amiga/kick39106.A4000"
