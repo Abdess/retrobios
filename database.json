@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T10:59:12Z",
-  "total_files": 23065,
-  "total_size": 17937264417,
+  "generated_at": "2026-12-31T11:06:38Z",
+  "total_files": 23067,
+  "total_size": 17937856401,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -227210,6 +227210,26 @@
       "crc32": "76b28f83",
       "adler32": "3eaa2aa8"
     },
+    "581cea232c296c7bd76f3101c3ae1bffdf5abf08": {
+      "path": "bios/Sega/Model 3/supermodel/Assets/p1crosshair.bmp",
+      "name": "p1crosshair.bmp",
+      "size": 295992,
+      "sha1": "581cea232c296c7bd76f3101c3ae1bffdf5abf08",
+      "md5": "9012018f50f707c1707009346eb5d18b",
+      "sha256": "60920f5a98f37f1e0348df0bda0430e20327bea86bced7024f72f4ffddafc930",
+      "crc32": "f78e0257",
+      "adler32": "6b45271f"
+    },
+    "13c5e692c7acf2ec8243ac421d58fdf69c6c2370": {
+      "path": "bios/Sega/Model 3/supermodel/Assets/p2crosshair.bmp",
+      "name": "p2crosshair.bmp",
+      "size": 295992,
+      "sha1": "13c5e692c7acf2ec8243ac421d58fdf69c6c2370",
+      "md5": "866dbf59a0e2d849de2365e1c953cc97",
+      "sha256": "3dcc570b7728cfbff314a6305c9c0f933c5fa82153c6d50c3b1e780c3615f33e",
+      "crc32": "9befb7a1",
+      "adler32": "49c11b91"
+    },
     "12de390be2595ad17015310085eaec57ad2b953f": {
       "path": "bios/Sega/SC-3000/.variants/sc3000.zip.48e8821f",
       "name": "sc3000.zip",
@@ -258637,6 +258657,8 @@
       "312d87a97c2ddefbf2452df0a3791e03": "e21c396bf7eb540ede7b7c76dd44c0fea8a6d630",
       "6eeb3e30200e14aa28f958b8d34c2ded": "5c86508cb337b604eecb9b881b4fc111d826f604",
       "ddb4e23db15dda67539eee24de23de4b": "b44ed959fe2948a03d81b98e67ca32f2b4c37e78",
+      "9012018f50f707c1707009346eb5d18b": "581cea232c296c7bd76f3101c3ae1bffdf5abf08",
+      "866dbf59a0e2d849de2365e1c953cc97": "13c5e692c7acf2ec8243ac421d58fdf69c6c2370",
       "48e8821fb9087ab60a2a3b1465ee5124": "12de390be2595ad17015310085eaec57ad2b953f",
       "cba9c69675bb921aa07050fd2a2dbecb": "6d7c64dd60dee4a33061d3d3a7c2ed190d895cdb",
       "52adbcbef759756a5b97cafda75b922c": "c983bfa2f4c6d077e70e6ff9c7ed59b72368e355",
@@ -314848,6 +314870,12 @@
         "5c86508cb337b604eecb9b881b4fc111d826f604",
         "b44ed959fe2948a03d81b98e67ca32f2b4c37e78"
       ],
+      "p1crosshair.bmp": [
+        "581cea232c296c7bd76f3101c3ae1bffdf5abf08"
+      ],
+      "p2crosshair.bmp": [
+        "13c5e692c7acf2ec8243ac421d58fdf69c6c2370"
+      ],
       "sc3000.zip": [
         "12de390be2595ad17015310085eaec57ad2b953f",
         "c983bfa2f4c6d077e70e6ff9c7ed59b72368e355"
@@ -347232,6 +347260,8 @@
       "4e53269d": "e21c396bf7eb540ede7b7c76dd44c0fea8a6d630",
       "f5efea3c": "5c86508cb337b604eecb9b881b4fc111d826f604",
       "76b28f83": "b44ed959fe2948a03d81b98e67ca32f2b4c37e78",
+      "f78e0257": "581cea232c296c7bd76f3101c3ae1bffdf5abf08",
+      "9befb7a1": "13c5e692c7acf2ec8243ac421d58fdf69c6c2370",
       "62fb7d82": "12de390be2595ad17015310085eaec57ad2b953f",
       "c5a67b95": "6d7c64dd60dee4a33061d3d3a7c2ed190d895cdb",
       "48decddc": "c983bfa2f4c6d077e70e6ff9c7ed59b72368e355",
@@ -370299,6 +370329,8 @@
       "0dc8e68cd5ef7f83e581a1d454791d781cc8c7f8d7461e343700b9522ff6e16b": "e21c396bf7eb540ede7b7c76dd44c0fea8a6d630",
       "02d517cdedf2c98a78b5fb0034f974608308090fd88dd01314bed84d695a1eba": "5c86508cb337b604eecb9b881b4fc111d826f604",
       "cf7555ca86e8640ee5bbb8e0c0897b073fc86647a93eda10b05065227610478c": "b44ed959fe2948a03d81b98e67ca32f2b4c37e78",
+      "60920f5a98f37f1e0348df0bda0430e20327bea86bced7024f72f4ffddafc930": "581cea232c296c7bd76f3101c3ae1bffdf5abf08",
+      "3dcc570b7728cfbff314a6305c9c0f933c5fa82153c6d50c3b1e780c3615f33e": "13c5e692c7acf2ec8243ac421d58fdf69c6c2370",
       "942ca934f6d43bc81677d3355cf8c795322661c8784b58e78d62951b6a033c2b": "12de390be2595ad17015310085eaec57ad2b953f",
       "ab259b6b9be3a422aed5424af388f41f546cb9485210bdeea697a71916ce3d14": "6d7c64dd60dee4a33061d3d3a7c2ed190d895cdb",
       "258b08eafabed889970445adadcc483f91c31205e8c9a75dfa2efceab2f1c43f": "c983bfa2f4c6d077e70e6ff9c7ed59b72368e355",
@@ -654311,6 +654343,30 @@
       "Config/Music.xml": [
         "b44ed959fe2948a03d81b98e67ca32f2b4c37e78"
       ],
+      "Sega/Model 3/supermodel/Assets/p1crosshair.bmp": [
+        "581cea232c296c7bd76f3101c3ae1bffdf5abf08"
+      ],
+      "Model 3/supermodel/Assets/p1crosshair.bmp": [
+        "581cea232c296c7bd76f3101c3ae1bffdf5abf08"
+      ],
+      "supermodel/Assets/p1crosshair.bmp": [
+        "581cea232c296c7bd76f3101c3ae1bffdf5abf08"
+      ],
+      "Assets/p1crosshair.bmp": [
+        "581cea232c296c7bd76f3101c3ae1bffdf5abf08"
+      ],
+      "Sega/Model 3/supermodel/Assets/p2crosshair.bmp": [
+        "13c5e692c7acf2ec8243ac421d58fdf69c6c2370"
+      ],
+      "Model 3/supermodel/Assets/p2crosshair.bmp": [
+        "13c5e692c7acf2ec8243ac421d58fdf69c6c2370"
+      ],
+      "supermodel/Assets/p2crosshair.bmp": [
+        "13c5e692c7acf2ec8243ac421d58fdf69c6c2370"
+      ],
+      "Assets/p2crosshair.bmp": [
+        "13c5e692c7acf2ec8243ac421d58fdf69c6c2370"
+      ],
       "Sega/SC-3000/.variants/sc3000.zip.48e8821f": [
         "12de390be2595ad17015310085eaec57ad2b953f"
       ],
@@ -696692,6 +696748,33 @@
       ],
       "boot0.rom": [
         "af643900fea84234e08b616a6d27f03f0a61db96"
+      ],
+      "ctrl_cm32l_1_00.rom": [
+        "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
+      ],
+      "ctrl_mt32_1_04.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "ctrl_mt32_1_05.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "ctrl_mt32_1_06.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "ctrl_mt32_2_03.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "ctrl_mt32_2_04.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "ctrl_mt32_2_06.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "ctrl_mt32_2_07.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "ctrl_mt32_bluer.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
       ],
       "d8000.rom": [
         "0877ffb4b4d1c18283468be3579b72ed8c22e3ac"
