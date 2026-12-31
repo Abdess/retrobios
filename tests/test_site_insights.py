@@ -322,6 +322,15 @@ class GoatCounterExport(unittest.TestCase):
                 mock.patch.object(insights.forgehttp, "_sleep"):
             self.assertEqual(insights._get_json("https://x/api"), {"ok": 1})
 
+    def test_a_refused_source_is_left_out_not_fatal(self) -> None:
+        """GoatCounter answered 404 to an export: the run ended on it and
+        what Search Console had given was lost."""
+        refusal = urllib.error.HTTPError("https://x/api", 404, "Not Found", email.message.Message(),
+                                         io.BytesIO(b""))
+        with mock.patch.object(insights.urllib.request, "urlopen", side_effect=refusal), \
+                self.assertRaisesRegex(insights.SourceUnavailable, "x answered 404 Not Found"):
+            insights._get_json("https://x/api")
+
     def test_github_headers_come_from_the_forge_helper(self) -> None:
         seen: list[dict[str, str]] = []
 

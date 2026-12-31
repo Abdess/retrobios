@@ -89,7 +89,10 @@ def _open(request: urllib.request.Request) -> tuple[int, bytes]:
         return forgehttp.open_retrying(request, lambda response: (response.status, response.read()), 60)
     except (urllib.error.HTTPError, forgehttp.RateLimitError) as error:
         if isinstance(error, urllib.error.HTTPError) and error.code != 429:
-            raise
+            # A refusal of one source left the report unwritten: GoatCounter
+            # answered 404 to an export and Search Console's reading was lost.
+            raise SourceUnavailable(f"{urllib.parse.urlsplit(request.full_url).hostname} "
+                                    f"answered {error.code} {error.reason}") from error
         headers = error.headers if isinstance(error, urllib.error.HTTPError) else None
         wait = forgehttp.requested_wait(headers)
         delay = f" for {wait:.0f} s" if wait is not None else ""
