@@ -24,6 +24,10 @@ CODE_READS = {
     # BIOS folder of the data directory, the PCSX2 layout it carries
     # (aethersx2 profile notes, AetherSX2-release MacOS/AetherSX2).
     "aethersx2": {"bios/"},
+    # Bios folder under DataRoot, "bios" by default (pcsx2/Pcsx2Config.cpp:2509,
+    # 2534). Batocera's patch opens patches.zip there as well
+    # (package/batocera/emulators/armsx2/006-patches-in-bios-folder.patch:7-8).
+    "armsx2-2.7.2": {"bios/"},
     # BIOS_FOLDER under gui_data_folder() (src/core/fds.c:305, src/core/cheat.c:105).
     "punes": {"bios/"},
     # KeysDir "system" under BaseDirPath

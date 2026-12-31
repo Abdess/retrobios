@@ -1537,7 +1537,6 @@ files:
   - name: "OAK OTI-037 BIOS"
     path: "pcem/roms/oti037/bios.bin"
     required: false
-    unsourceable: "video BIOS the collection does not hold, and a same-named ROM of another board must not stand in"
     note: "OAK OTI-037 video BIOS."
     source_ref: "source src/video/vid_oti037.c:186, src/video/vid_oti037.c:188"
 
@@ -1574,7 +1573,6 @@ files:
   - name: "Trident TVGA9000B BIOS"
     path: "pcem/roms/tvga9000b/BIOS.BIN"
     required: false
-    unsourceable: "video BIOS the collection does not hold, and a same-named ROM of another board must not stand in"
     note: "Trident TVGA9000B video BIOS."
     source_ref: "source src/video/vid_tvga.c:373, src/video/vid_tvga.c:376"
 
@@ -2474,7 +2472,6 @@ files:
   - name: "Itautec Infoway Multimidia flash"
     path: "pcem/roms/infowaym/flash.bin"
     required: false
-    unsourceable: "board flash the collection does not hold, and a same-named flash of another machine must not stand in"
     note: >
       Flash contents of the Itautec Infoway Multimidia board. It holds the
       BIOS logo and the core writes it back on exit.
