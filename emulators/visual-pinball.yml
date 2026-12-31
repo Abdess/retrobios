@@ -3,10 +3,10 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/vpinball/vpinball"
 upstream: "https://github.com/vpinball/vpinball"
-profiled_date: "2026-10-27"
-source_commit: "375b2d0a30d8f574489abb9ffd592b055522e8e6"
-prose_written_at: "375b2d0a30d8f574489abb9ffd592b055522e8e6"
-core_version: "10.8.1"
+profiled_date: "2026-12-31"
+source_commit: "36d0ac1ab5a093f50f62c1acc082d6099fa3d3f6"
+prose_written_at: "36d0ac1ab5a093f50f62c1acc082d6099fa3d3f6"
+core_version: "10.9.0"
 version_basis:
   kind: file
   path: "src/core/vpversion.h"
@@ -23,26 +23,32 @@ mode: standalone
 notes: |
   Pinball table simulator. The table is the content: .vpx and .vpt files are
   OLE Compound Documents holding the geometry, textures, sounds and a VBScript
-  program, read through POLE (src/parts/pintable.cpp:1550-1553), and a .vpz
+  program, read through POLE (src/parts/pintable.cpp:1656-1659), and a .vpz
   pack, a zip or a plain folder of JSON part files, is read through the JSON
-  serializer instead (src/parts/pintable.cpp:1459,
-  src/utils/JSONSerializer.cpp:1244-1250). Every build other than the Windows
-  editor compiles the shared source set with __STANDALONE__ and links
-  libwinevbs, Wine's VBScript engine with its COM and ATL headers, beside SDL3,
-  SDL3_ttf, FreeImage, hidapi, opusfile with opus and ogg, libspatialaudio and
-  libmysofa with zlib (make/CMakeLists_app.txt:579-604,655-668, make/CMakeLists_sources.txt:854-860).
+  serializer instead (src/parts/pintable.cpp:1560,
+  src/utils/JSONSerializer.cpp:1562-1568). Every build other than the Windows
+  editor compiles the shared source set with __STANDALONE__, the Windows
+  player included, and links libwinevbs, Wine's VBScript engine with its COM
+  and ATL headers, beside SDL3, SDL3_ttf, FreeImage, opusfile with opus and
+  ogg, libspatialaudio and libmysofa with zlib, and FFmpeg, which decodes the
+  media of the frontend and of the PUP packs
+  (make/CMakeLists_app.txt:81-99,185-189,234-239,693-699,750-767,
+  make/CMakeLists_sources.txt:988-994).
   AlphaDMD, AltSound, B2S, BAM (Windows only), DMDUtil, DOF, FlexDMD,
   HelloScript, HelloWorld, Inspector, Nixie, PinMAME, PUP, RemoteControl, Serum,
   UpscaleDMD, VNI and WMP are plugins staged in plugins/ next to the binary, ../PlugIns on macOS
   (make/CMakeLists_plugins.txt:21-25,55-72). The player scans that folder, then
   plugins/ under the preferences folder when it exists, the first plugin found
   for an id winning, and loads every subfolder whose plugin.cfg names a
-  library for the running platform (src/core/player.cpp:198-199,
-  src/core/FileLocator.cpp:214-220, src/core/FileLocator.cpp:230-236,
-  plugins/plugins/MsgPluginManager.cpp:425-436).
+  library for the running platform (src/core/player.cpp:263-264,
+  src/core/FileLocator.cpp:256-262, src/core/FileLocator.cpp:272-278,
+  plugins/plugins/MsgPluginManager.cpp:427-438).
+  Started without a command, the player opens its own frontend, which lists the
+  tables found under the folders of the TableFolders setting
+  (src/core/AppCommands.cpp:328-347,1130, src/ui/live/frontend/FrontendUI.cpp:293-299).
   ES-DE finds VPinballX_BGFX or VPinballX_GL and
-  runs `<binary> -play <rom>`, Batocera builds the standalone tree at
-  3ec37c7f9a into /usr/bin/vpinball and runs `VPinballX_GL -PrefPath <dir> -Ini
+  runs `<binary> -play <rom>`, Batocera 44 builds the BGFX player at
+  68afa2a905 into /usr/bin/vpinball and runs `VPinballX_BGFX -PrefPath <dir> -Ini
   <dir>/VPinballX.ini -Play <rom>`, RetroBat drives the Windows build with its
   registered VPinMAME COM server.
 
@@ -53,88 +59,101 @@ notes: |
   everything in the application folder, which is the legacy Windows 9x
   behaviour. Which one applies is decided by where VPinballX.ini is found: in
   the preferences folder gives AppPrefData, else beside the executable gives
-  AppOnly, else AppPrefData (src/core/FileLocator.h:12-26,67,73-76,
-  src/core/FileLocator.cpp:201-212). The preferences folder is the SDL
+  AppOnly, else AppPrefData (src/core/FileLocator.h:12-26,77,83-86,
+  src/core/FileLocator.cpp:205-216). The preferences folder is the SDL
   preference path for VPinballX with a major.minor subfolder
-  (src/core/FileLocator.cpp:52-59). Batocera's 001-default-path.patch
-  redirects the PinMAME root from $HOME/.pinmame to <prefpath>/pinmame.
+  (src/core/FileLocator.cpp:52-59). When that subfolder is first created, the
+  content of the previous version's folder is copied into it, unless a
+  VPinballX.ini beside the executable, without a version or with this one,
+  keeps the AppOnly layout (src/core/FileLocator.cpp:71-128).
 
   Table scripts pull their libraries through SearchScript, which walks ten
   locations in order, each case-insensitively: the table's own folder, then
   user/ and scripts/ beside it, then the installation folder with user/,
   scripts/ and tables/ under it, then the preferences folder with user/ and
-  scripts/ under it (src/core/FileLocator.cpp:414-447,
-  src/core/ScriptGlobalTable.cpp:396-425). The
-  scripts/ directory the build ships carries the 73 .vbs files tables include
+  scripts/ under it (src/core/FileLocator.cpp:456-489,
+  src/core/ScriptGlobalTable.cpp:443-474). The
+  scripts/ directory the build ships carries the 74 .vbs files tables include
   by name, core.vbs and controller.vbs beside the per-manufacturer machine
   scripts (WPC.vbs, sam.vbs, s11.vbs, zac.vbs and the rest), copied from
-  src/scripts (make/CMakeLists_app.txt:684-688). The Windows editor's
+  src/scripts (make/CMakeLists_app.txt:783-787). The Windows editor's
   completion parser asks for core.vbs through the same search without a table,
   so in the seven installation and preferences locations, and shows a warning
-  box when none holds it (src/ui/win/codeview.cpp:2053-2061,
-  src/core/FileLocator.cpp:252-259).
+  box when none holds it (src/ui/win/codeview.cpp:2080-2088,
+  src/core/FileLocator.cpp:294-301). The live editor's script panel reads
+  core.vbs and the libraries the table includes the same way
+  (src/ui/live/editor/script/ScriptApi.cpp:155-167,191-203).
   Table scripts also read four directory properties. UserDirectory is the
   table's user folder, created on demand, TablesDirectory the system documents
   folder or the installation folder when SDL reports none, MusicDirectory the
   table's music folder with an optional subfolder, ScriptsDirectory scripts/
   under the installation folder. MusicDirectory falls back to the folders
   10.8 searched, listed under table music below. Each fails when its
-  directory does not exist (src/core/ScriptGlobalTable.cpp:120-148, 427-480,
-  src/core/FileLocator.cpp:265-273).
-  In AppPrefData mode user/, music/, cache/<table name>/ and autosave/ sit
+  directory does not exist (src/core/ScriptGlobalTable.cpp:121-149, 476-529,
+  src/core/FileLocator.cpp:307-315).
+  In AppPrefData mode user/, music/, cache/<table file name>/ and autosave/ sit
   beside the table. A folder missing there on a read is looked up the AppOnly
   way, where user/ hangs off the installation folder, the cache sits under
-  Cache/<table name> in the preferences folder and music/ is tried under the
+  Cache/<table title> in the preferences folder and music/ is tried under the
   installation folder, the table folder, then the preferences folder
-  (src/core/FileLocator.cpp:281-412).
+  (src/core/FileLocator.cpp:323-454).
 
   The rest of the install tree is read the same way and ships with the binary:
   assets/ holds BallEnv.exr, AODither.webp and EnvMap.webp, the first two
-  loaded with no fallback (src/renderer/Renderer.cpp:165-177),
-  the bumper and kicker textures (src/parts/bumper.cpp:150,162,171,186,
-  src/parts/kicker.cpp:200-241), the segment display textures, each with a
-  <name>-cov.png coverage atlas loaded beside it and dropped when its width is
-  not twice the texture's (src/renderer/Renderer.cpp:968-983,1068-1111),
+  loaded with no fallback (src/renderer/Renderer.cpp:176-197,347),
+  the bumper and kicker textures (src/parts/bumper.cpp:441,453,462,477,
+  src/parts/kicker.cpp:205-246), the segment display textures, each with a
+  <name>-cov.webp coverage atlas loaded beside it and dropped when its width is
+  not twice the texture's (src/renderer/Renderer.cpp:1026-1042,1246-1289),
   TableSizes.csv, the table size
-  database (src/core/TableDB.cpp:16), vpinball.png for the window icon
-  (src/renderer/Window.cpp:287), LiberationSans-Regular.ttf, the font textboxes
+  database (src/core/TableDB.cpp:16), vpinball.webp for the window icon
+  (src/renderer/Window.cpp:579), vpinball-logo1.webp to vpinball-logo4.webp,
+  one of which the loading screen shows (src/ui/LoadingScreen.cpp:201-208),
+  input/, the controller pictures of the in game menu with a .layout file
+  each that places their labels
+  (src/ui/live/ingameui/DeviceLayouts.cpp:290-299,378-385), frontend/, the
+  themes base and vertical-carousel of the frontend, whose layout-*.yaml is
+  picked by aspect ratio (src/ui/live/frontend/FrontendTheme.cpp:361-404),
+  library/, the default part library of the live editor, shipped empty
+  (src/ui/live/editor/PartLibraryPanel.cpp:354-372,430-460),
+  LiberationSans-Regular.ttf, the font textboxes
   and decals fall back to when neither the table folder, as
   <FontName>-<Style>.ttf, nor the table file carries the font, nor on builds
   with the Windows SDK an installed font matches
   (src/renderer/TextRenderer.cpp:125-198), and which PUP adds after the fonts
-  of a pack's FONTS folder (plugins/pup/PUPManager.cpp:476-483),
+  of a pack's FONTS folder (plugins/pup/PUPManager.cpp:509-516),
   fabian-hrir.sofa, listed below, the editor/ part icons
-  (src/ui/live/EditorUI.cpp:1934-1965) and four starter tables, the
+  (src/ui/live/EditorUI.cpp:2576-2612) and four starter tables, the
   .vpz folder packs blankTable.vpz, exampleTable.vpz, lightSeqTable.vpz and
   strippedTable.vpz: the live editor loads blankTable.vpz when started without a table or when
   the requested one fails to load, and its New Table menu loads any of the
-  four (src/core/AppCommands.cpp:302-308, src/ui/live/EditorUI.cpp:439-458).
-  OpenGL builds also get shaders-10.8.1/, the .glfx and .fxh sources parsed at
-  runtime (src/core/FileLocator.cpp:237, src/renderer/Shader.cpp:1648-1649,2052-2055,
-  make/CMakeLists_app.txt:690-700), and the directory is not copied for the BGFX
+  four (src/core/AppCommands.cpp:301-309, src/ui/live/EditorUI.cpp:685-704).
+  OpenGL builds also get shaders-10.9.0/, the .glfx and .fxh sources parsed at
+  runtime (src/core/FileLocator.cpp:279, src/renderer/Shader.cpp:1690-1691,2094-2097,
+  make/CMakeLists_app.txt:789-799), and the directory is not copied for the BGFX
   renderer. Four plugins carry resources of their own: plugins/flexdmd/assets/
   holds the bitmap fonts UltraDMD asks for by resource name, the
   FlexDMD.Resources. prefix being stripped before the lookup
-  (plugins/flexdmd/UltraDMD.cpp:20-24,32-34,
-  plugins/flexdmd/resources/AssetManager.cpp:103-109,262-282),
-  plugins/nixie/layouts/ the default .nix layouts and the glass textures they
-  name (plugins/nixie/NixiePlugin.cpp:96-110, plugins/nixie/Nixie.cpp:45-65,104-129),
+  (plugins/flexdmd/UltraDMD.cpp:217-221,229-231,
+  plugins/flexdmd/resources/AssetManager.cpp:103-109,283-303),
+  plugins/nixie/layouts/ the default .nix layouts and glass textures
+  (plugins/nixie/NixiePlugin.cpp:97-110, plugins/nixie/Nixie.cpp:46-65,104-129),
   plugins/inspector/assets/ the pages of the inspector's web server
-  (plugins/inspector/InspectorPlugin.cpp:618-626), and plugins/pinmame/ the
+  (plugins/inspector/InspectorPlugin.cpp:628-636), and plugins/pinmame/ the
   memmaps/ and gamedefs/ trees the platform scripts fetch from
-  tomlogic/pinball-memory-maps at f0c4220 and vpinball/pinmame-game-defs at
-  3ae4115 (make/CMakeLists_plugin_PinMAME.txt:115-122, platforms/config.sh:11-13,
-  platforms/linux-x64/external.sh:271-277,757-760).
+  tomlogic/pinball-memory-maps at 62075eb and vpinball/pinmame-game-defs at
+  47f78fe (make/CMakeLists_plugin_PinMAME.txt:116-123, platforms/config.sh:12-13,
+  platforms/linux-x64/external.sh:273-279,808-811).
 
   Two parts of that tree ship without a reader on the desktop targets.
   docs/Changelog.txt is read by the About dialog
   (src/ui/win/dialogs/AboutDialog.cpp:34), which only the Windows editor
   build reaches, the editor being compiled out of every __STANDALONE__ build
-  (src/core/stdafx.h:36-40, src/core/AppCommands.cpp:14-18,
-  make/CMakeLists_app.txt:78-80), and assets/web/, vpx.html with its scripts
+  (src/core/stdafx.h:36-40, src/core/AppCommands.cpp:15-19,
+  make/CMakeLists_app.txt:95-98), and assets/web/, vpx.html with its scripts
   and style sheets, is served by the web server that only the iOS and Android
   library build compiles (lib/src/WebServer.cpp:92-99,
-  make/CMakeLists_sources.txt:862-870, make/CMakeLists_app.txt:730).
+  make/CMakeLists_sources.txt:996-1004, make/CMakeLists_app.txt:837).
 
   PinMAME is where the emulation happens. Tables that recreate a real solid
   state machine hand a ROM name to the controller, which resolves its root as
@@ -142,28 +161,28 @@ notes: |
   PinMAMEPath setting, else $HOME/.pinmame on Linux and macOS, <prefpath>/pinmame
   on iOS and Android, and the registered Visual PinMAME install folder with its
   registry folder settings on Windows
-  (plugins/pinmame/PinMAMEPlugin.cpp:237,295-315,458-530). libpinmame then hangs
+  (plugins/pinmame/PinMAMEPlugin.cpp:237,294-315,458-530). libpinmame then hangs
   roms, nvram, samples, cfg, hi, inp, memcard and sta off that root
-  (pinmame src/libpinmame/libpinmame.cpp:88-94,1326-1331) and reads alias.txt
+  (pinmame src/libpinmame/libpinmame.cpp:86-95,356-363,1481-1485) and reads alias.txt
   from it, a list that renames a requested game before the driver lookup
-  (pinmame src/libpinmame/libpinmame.cpp:366-399,405-408). A memmaps folder,
+  (pinmame src/libpinmame/libpinmame.cpp:369-405,411-414). A memmaps folder,
   beside roms/ in the table's pinmame folder, under the PinMAMEPath setting or
   shipped in the plugin folder, is scanned for an index.json that maps the ROM
   name to an NVRAM memory map, loaded with the platforms/<platform>.json it
   names, and a gamedefs folder found the same way supplies
   catalog/pinmame.json, which maps the driver to a game definition naming the
   machine's inputs and outputs (plugins/pinmame/PinMAMEPlugin.cpp:466-493,
-  plugins/pinmame/Controller.cpp:196-296).
+  plugins/pinmame/Controller.cpp:212-312).
 
   A ROM set is one zip per machine, and every ROM is looked up in the game's
-  zip first, then up its parent chain (pinmame src/common.c:1379-1386).
+  zip first, then up its parent chain (pinmame src/common.c:1406-1418).
   PinMAME carries neither GAME_IS_BIOS_ROOT nor ROM_SYSTEM_BIOS. What it has
-  are nine container sets flagged NOT_A_DRIVER, gts1, gts1s, gts80, gts80s,
-  gts80a, gts80as, allied, gp_110 and recel, each the parent of its family's
+  are ten container sets flagged NOT_A_DRIVER, gts1, gts1s, gts80, gts80s,
+  gts80a, gts80as, allied, gp_110, recel and pinheck, each the parent of its family's
   games and holding the family's system ROMs. A game declares its system ROMs
   in its own set as well, so they are read from the game zip when it carries
   them and from the container zip otherwise. The Allied Leisure and Game Plan
-  110 games declare nothing else. The nine are listed below.
+  110 games declare nothing else. The ten are listed below.
 
   Two shared data files sit outside that ROM content and are listed below as
   well. Two more that the MAME lineage would suggest are unreachable here. The
@@ -173,20 +192,20 @@ notes: |
   (pinmame src/common.c:276), the two files that register that option live in
   src/windows/config.c and src/unix/sound.c and neither is in the libpinmame
   source list, and PinmameSetConfig zeroes the whole options struct
-  (pinmame src/libpinmame/libpinmame.cpp:1317). Independently, SAMPLESINTERFACE
+  (pinmame src/libpinmame/libpinmame.cpp:1471). Independently, SAMPLESINTERFACE
   is defined in the PinMAME tree (pinmame src/wpc/wpcsam.h:23) and no driver
   references it. history.dat and mameinfo.dat (pinmame src/datafile.c:619-623,
   649-653) are read only by displayhistory, a page of the MAME on-screen menu
   (pinmame src/usrintrf.c:2846-2851), and by the listing path in
   pinmame src/info.c:820 which libpinmame never calls. VPX passes NULL for
   fn_IsKeyPressed, the thirteenth member of PinmameConfig
-  (plugins/pinmame/PinMAMEPlugin.cpp:432-448, pinmame src/libpinmame/libpinmame.h:483-499),
+  (plugins/pinmame/PinMAMEPlugin.cpp:432-449, pinmame src/libpinmame/libpinmame.h:484-500),
   so osd_is_key_pressed always answers 0
-  (pinmame src/libpinmame/libpinmame.cpp:584-590) and the menu cannot be opened.
+  (pinmame src/libpinmame/libpinmame.cpp:712-718) and the menu cannot be opened.
 
-  The pinmame observations were read at 20a1d01ab83c5f5571bf0304ae45971bf6220a27,
-  the revision the build scripts fetch (platforms/config.sh:11-13), and the libdof
-  ones at 5c54ef784ddc31738a9b2a422380f170bd63121b (platforms/config.sh:20).
+  The pinmame observations were read at 8efd9658d640837e756115aedb728dd23c7f1444,
+  the revision the build scripts fetch (platforms/config.sh:11), and the libdof
+  ones at 6af7570852ad5842a42c2d190c4bffc9bd072a4e (platforms/config.sh:19-20).
 
 files:
 
@@ -196,7 +215,7 @@ files:
     category: bios_zip
     required: false
     description: "Gottlieb System 1 system ROMs"
-    source_ref: "pinmame src/wpc/gts1games.c:15-22,33-34, pinmame src/wpc/gts1.h:229-233, pinmame src/common.c:1379-1386, pinmame src/fileio.c:1039-1052"
+    source_ref: "pinmame src/wpc/gts1games.c:15-22,33-34, pinmame src/wpc/gts1.h:229-233, pinmame src/common.c:1406-1418, pinmame src/fileio.c:1061-1074"
     note: >-
       Container set, parent of every System 1 game. The path is the layout
       beside a table, and roms/ sits the same way under the PinMAMEPath setting or
@@ -312,7 +331,7 @@ files:
     category: bios_zip
     required: false
     description: "Allied Leisure system ROMs"
-    source_ref: "pinmame src/wpc/allied.c:872-879"
+    source_ref: "pinmame src/wpc/allied.c:880-887"
     note: >-
       Container set, parent of the Allied Leisure games. Those games declare
       these three ROMs and no other, so each one runs from its own zip or from
@@ -370,12 +389,30 @@ files:
         crc32: "39a70611"
         sha1: "8545e168a5f256150bcff12d1e6d8efffd08c3cd"
 
+  - name: pinheck.zip
+    path: "pinmame/roms/pinheck.zip"
+    system: vpinball
+    category: bios_zip
+    required: false
+    description: "PinHeck system, Parallax Propeller mask ROM"
+    source_ref: "pinmame src/wpc/pinheckgames.c:21-24, pinmame src/wpc/pinheck.h:45-48,68-70"
+    note: >-
+      Container set, parent of the Spooky Pinball games: America's Most
+      Haunted, Domino's Spectacular Pinball Adventure, Rob Zombie's Spookshow
+      International and The Jetsons. Each declares the same ROM beside its own
+      program files.
+    contents:
+      - name: p8x32a.rom
+        size: 32768
+        crc32: "f99b3070"
+        sha1: "b7b4fdf4f096db7d18bda6355725cb42ae4a9378"
+
   - name: hiscore.dat
     system: vpinball
     category: game_data
     required: false
     description: "MAME high score memory map database, read once per machine start"
-    source_ref: "pinmame src/hiscore.c:18, 223-230, pinmame src/cpuexec.c:332-334, 393, 1782, src/core/player.cpp:503-505"
+    source_ref: "pinmame src/hiscore.c:18, 223-230, pinmame src/cpuexec.c:333-335, 394, 1826, src/core/GameSession.cpp:167-169"
     note: >-
       hs_open is called unconditionally at the top of cpu_run for every PinMAME
       machine, and the whole body sits behind `if (f)`, so an absent file is a
@@ -383,15 +420,15 @@ files:
       the player sets to the table's own folder: libpinmame sets paths for eight
       file types and FILETYPE_HIGHSCORE_DB is not among them, and the option
       table that would supply a default is linked only by the Windows COM build
-      (pinmame src/libpinmame/libpinmame.cpp:88-94,1326-1331,
-      pinmame src/libpinmame/fileio.c:147, pinmame src/win32com/VPinMAMEConfig.cpp:128).
+      (pinmame src/libpinmame/libpinmame.cpp:86-95,1481-1485,
+      pinmame src/libpinmame/fileio.c:147-165, pinmame src/win32com/VPinMAMEConfig.cpp:128).
 
   - name: cheat.dat
     system: vpinball
     category: game_data
     required: false
     description: "MAME cheat database, read when the PinMAME plugin's Cheat setting is on"
-    source_ref: "pinmame src/cheat.c:8434, 8602-8614, pinmame src/mame.c:595-601, pinmame src/libpinmame/libpinmame.cpp:1390-1393, plugins/pinmame/PinMAMEPlugin.cpp:238, plugins/pinmame/PinMAMEPlugin.cpp:550, plugins/pinmame/Controller.cpp:175"
+    source_ref: "pinmame src/cheat.c:8434, 8602-8614, pinmame src/mame.c:595-601, pinmame src/libpinmame/libpinmame.cpp:1544-1547, plugins/pinmame/PinMAMEPlugin.cpp:238, plugins/pinmame/PinMAMEPlugin.cpp:550, plugins/pinmame/Controller.cpp:209"
     note: >-
       Off by default: PinmameSetConfig zeroes options, and the plugin's Cheat
       setting, false unless the user changes it, is handed to PinmameSetCheat
@@ -408,7 +445,7 @@ files:
     sha1: "5bf46cfb6472b81f4aa7fb2c87bc79afc23109d7"
     md5: "b98b60a050e3c2edfa7a59863c625c61"
     description: "FABIAN full-sphere HRIR set, the HRTF of the binaural spatial audio renderer"
-    source_ref: "src/audio/SpatialAudio.cpp:49-56, 344-361, make/CMakeLists_app.txt:684-688"
+    source_ref: "src/audio/SpatialAudio.cpp:49-56, 346-363, make/CMakeLists_app.txt:783-787"
     note: >-
       Read from assets/ under the installation folder when libspatialaudio is
       built with libmysofa, which every build script does. The headphone and VR
@@ -423,13 +460,14 @@ files:
     system: vpinball
     required: false
     bundled: true
-    description: "Nixie default score display layouts, twelve .nix files and the four glass textures they name"
-    source_ref: "plugins/nixie/NixiePlugin.cpp:96-110, plugins/nixie/Nixie.cpp:45-65,104-129, make/CMakeLists_plugin_Nixie.txt:92-95"
+    description: "Nixie default score display layouts, twelve .nix files and nine glass textures"
+    source_ref: "plugins/nixie/NixiePlugin.cpp:96-110, plugins/nixie/Nixie.cpp:46-65,104-129, make/CMakeLists_plugin_Nixie.txt:86-89"
     note: >-
-      Copied from plugins/nixie/layouts in vpinball at e4a79a5. It is the last
+      Copied from plugins/nixie/layouts in vpinball. It is the last
       source each Nixie window falls back to, after the table's own .nix and
       the LayoutFolder setting. Every .nix file in the folder is parsed, and
-      glass images are read relative to the layout that names them. Without
+      glass images are read relative to the layout that names them. The
+      twelve name Glass-Dirty-1.webp and none of the other eight. Without
       the folder the windows get no default layout.
 
   - name: "plugins/pinmame/memmaps/"
@@ -439,10 +477,10 @@ files:
     required: false
     bundled: true
     description: "NVRAM memory maps, index.json with the maps/ and platforms/ files it names"
-    source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:486-493, plugins/pinmame/Controller.cpp:196-254, make/CMakeLists_plugin_PinMAME.txt:115-122, platforms/config.sh:12, platforms/linux-x64/external.sh:271-273, 757-758"
+    source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:486-493, plugins/pinmame/Controller.cpp:212-270, make/CMakeLists_plugin_PinMAME.txt:116-123, platforms/config.sh:12, platforms/linux-x64/external.sh:273-275, 808-809"
     note: >-
       From tomlogic/pinball-memory-maps at
-      f0c422099f0b50b69bfdf6d071a6653a8b25a6fd, which every platform script
+      62075eb72c6a6fbf158f9dc0b2e181a27417acd4, which every platform script
       fetches and copies as index.json, maps/ and platforms/. The plugin falls
       back to this folder when neither the table's pinmame folder nor the
       PinMAMEPath setting holds a memmaps folder. Without one no memory map is
@@ -455,10 +493,10 @@ files:
     required: false
     bundled: true
     description: "PinMAME game definitions, catalog/pinmame.json, the machines/ files it names and the controllers/ files those reference"
-    source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:486-493, plugins/pinmame/Controller.cpp:256-296, make/CMakeLists_plugin_PinMAME.txt:115-122, platforms/config.sh:13, platforms/linux-x64/external.sh:275-277, 759-760"
+    source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:486-493, plugins/pinmame/Controller.cpp:272-312, make/CMakeLists_plugin_PinMAME.txt:116-123, platforms/config.sh:13, platforms/linux-x64/external.sh:277-279, 810-811"
     note: >-
       From vpinball/pinmame-game-defs at
-      3ae4115314e6a555380f750336487db96d213d06, which every platform script
+      47f78fea24a3a8750984c1126454708956d3bf55, which every platform script
       fetches and copies as catalog/, machines/ and controllers/. The plugin
       falls back to this folder the same way as memmaps. Without
       catalog/pinmame.json PinMAME receives an empty game definition and the
@@ -470,31 +508,41 @@ analysis:
       Copied into the build output next to the executable and installed as one
       unit by every distribution, so they arrive with the emulator rather than
       being sourced separately.
-    source_ref: "make/CMakeLists_app.txt:684-688"
+    source_ref: "make/CMakeLists_app.txt:783-787"
     entries:
       - what: "scripts/, the .vbs library tables include"
-        source_ref: "src/core/FileLocator.cpp:414-447, src/core/ScriptGlobalTable.cpp:396-425, src/ui/win/codeview.cpp:2053-2061"
+        source_ref: "src/core/FileLocator.cpp:456-489, src/core/ScriptGlobalTable.cpp:443-474, src/ui/win/codeview.cpp:2080-2088, src/ui/live/editor/script/ScriptApi.cpp:155-167, src/ui/live/editor/script/ScriptApi.cpp:191-203"
       - what: "assets/, textures, segment display maps, TableSizes.csv, the window icon, the fallback font, the editor icons"
-        source_ref: "src/renderer/Renderer.cpp:165-177, src/renderer/Renderer.cpp:968-983, src/renderer/Renderer.cpp:1068-1111, src/parts/bumper.cpp:150, 162, src/parts/bumper.cpp:171, src/parts/bumper.cpp:186, src/parts/kicker.cpp:200-241, src/core/TableDB.cpp:16, src/renderer/Window.cpp:287, src/renderer/TextRenderer.cpp:186-187, plugins/pup/PUPManager.cpp:480-482, src/ui/live/EditorUI.cpp:1934-1965"
+        source_ref: "src/renderer/Renderer.cpp:176-197, src/renderer/Renderer.cpp:347, src/renderer/Renderer.cpp:1026-1042, src/renderer/Renderer.cpp:1246-1289, src/parts/bumper.cpp:441, src/parts/bumper.cpp:453, src/parts/bumper.cpp:462, src/parts/bumper.cpp:477, src/parts/kicker.cpp:205-246, src/core/TableDB.cpp:16, src/renderer/Window.cpp:579, src/renderer/TextRenderer.cpp:186-187, plugins/pup/PUPManager.cpp:513-515, src/ui/live/EditorUI.cpp:2576-2612"
       - what: "assets/blankTable.vpz, exampleTable.vpz, lightSeqTable.vpz, strippedTable.vpz, folder packs of JSON part files"
-        source_ref: "src/core/AppCommands.cpp:302-308, src/ui/live/EditorUI.cpp:439-458"
+        source_ref: "src/core/AppCommands.cpp:301-309, src/ui/live/EditorUI.cpp:685-704"
         note: "The live editor's default table and its four New Table templates."
-      - what: "shaders-10.8.1/, .glfx and .fxh parsed at runtime by the OpenGL renderer"
-        source_ref: "src/core/FileLocator.cpp:237, src/renderer/Shader.cpp:1807-1808, src/renderer/Shader.cpp:2211-2214, make/CMakeLists_app.txt:690-700"
+      - what: "assets/vpinball-logo1.webp to vpinball-logo4.webp, the loading screen logos"
+        source_ref: "src/ui/LoadingScreen.cpp:201-208"
+      - what: "assets/input/, arcade2tv-xr, gamepad, keyboard, mouse and vr-controller as .webp with a .layout beside each"
+        source_ref: "src/ui/live/ingameui/DeviceLayouts.cpp:290-299, src/ui/live/ingameui/DeviceLayouts.cpp:378-385"
+        note: "A missing .layout leaves the positions compiled into the player."
+      - what: "assets/frontend/, the themes base and vertical-carousel"
+        source_ref: "src/ui/live/frontend/FrontendTheme.cpp:361-404, src/ui/live/frontend/FrontendUI.cpp:2193-2204"
+        note: "base is used when the Theme setting names no theme found."
+      - what: "assets/library/, the default part library folder, shipped empty"
+        source_ref: "src/ui/live/editor/PartLibraryPanel.cpp:354-372, src/ui/live/editor/PartLibraryPanel.cpp:430-460"
+      - what: "shaders-10.9.0/, .glfx and .fxh parsed at runtime by the OpenGL renderer"
+        source_ref: "src/core/FileLocator.cpp:279, src/renderer/Shader.cpp:1690-1691, src/renderer/Shader.cpp:2094-2097, make/CMakeLists_app.txt:789-799"
       - what: "plugins/<name>/plugin.cfg, the descriptor naming each plugin's library"
-        source_ref: "src/core/player.cpp:198, plugins/plugins/MsgPluginManager.cpp:425-436"
+        source_ref: "src/core/player.cpp:263-264, plugins/plugins/MsgPluginManager.cpp:427-438"
       - what: "plugins/flexdmd/assets/, the bitmap fonts UltraDMD names as FlexDMD.Resources.*"
-        source_ref: "plugins/flexdmd/UltraDMD.cpp:20-24,32-34, plugins/flexdmd/resources/AssetManager.cpp:103-109,262-282, make/CMakeLists_plugin_FlexDMD.txt:179-182"
-      - what: "plugins/nixie/layouts/, the default .nix score display layouts and their glass textures"
-        source_ref: "plugins/nixie/NixiePlugin.cpp:96-110, plugins/nixie/Nixie.cpp:45-65,104-129, make/CMakeLists_plugin_Nixie.txt:92-95"
+        source_ref: "plugins/flexdmd/UltraDMD.cpp:217-221,229-231, plugins/flexdmd/resources/AssetManager.cpp:103-109,283-303, make/CMakeLists_plugin_FlexDMD.txt:169-172"
+      - what: "plugins/nixie/layouts/, the default .nix score display layouts and glass textures"
+        source_ref: "plugins/nixie/NixiePlugin.cpp:96-110, plugins/nixie/Nixie.cpp:46-65,104-129, make/CMakeLists_plugin_Nixie.txt:86-89"
         note: >-
           The last source each of the backglass, score view and topper windows
           falls back to. Every .nix file in the folder is parsed, and a file is
           kept only when it parses completely.
       - what: "plugins/inspector/assets/, the inspector web pages"
-        source_ref: "plugins/inspector/InspectorPlugin.cpp:618-626, make/CMakeLists_plugin_Inspector.txt:96"
+        source_ref: "plugins/inspector/InspectorPlugin.cpp:628-636, make/CMakeLists_plugin_Inspector.txt:90"
       - what: "plugins/pinmame/memmaps/ and plugins/pinmame/gamedefs/, the NVRAM memory maps and game definitions"
-        source_ref: "make/CMakeLists_plugin_PinMAME.txt:115-122, plugins/pinmame/PinMAMEPlugin.cpp:486-493, platforms/config.sh:11-13, platforms/linux-x64/external.sh:271-277, 757-760"
+        source_ref: "make/CMakeLists_plugin_PinMAME.txt:116-123, plugins/pinmame/PinMAMEPlugin.cpp:486-493, platforms/config.sh:11-13, platforms/linux-x64/external.sh:273-279, 808-811"
         note: >-
           Copied only when the platform script has fetched them into
           third-party/: index.json, maps/ and platforms/ from
@@ -506,70 +554,82 @@ analysis:
     note: "Copied into the build output but unreachable in the desktop standalone binary"
     entries:
       - what: "docs/Changelog.txt"
-        source_ref: "src/ui/win/dialogs/AboutDialog.cpp:34, src/core/stdafx.h:36-40, src/core/AppCommands.cpp:14-18, make/CMakeLists_app.txt:687"
+        source_ref: "src/ui/win/dialogs/AboutDialog.cpp:34, src/core/stdafx.h:36-40, src/core/AppCommands.cpp:15-19, make/CMakeLists_app.txt:786"
         note: "The About dialog belongs to the Windows editor, compiled out of every standalone build."
       - what: "assets/web/, vpx.html and the files it pulls"
-        source_ref: "lib/src/WebServer.cpp:92-99, make/CMakeLists_sources.txt:862-870"
+        source_ref: "lib/src/WebServer.cpp:92-99, make/CMakeLists_sources.txt:996-1004"
         note: "The web server is compiled into the iOS and Android library build only."
+      - what: "plugins/pinmame/whatsnew.txt, the PinMAME change log"
+        source_ref: "make/CMakeLists_plugin_PinMAME.txt:110-114"
 
   user_supplied_paths:
     note: "Per table, keyed on the table folder or the ROM name"
     entries:
       - what: "PinMAME ROM sets, <pinmame root>/roms/<romname>.zip"
-        source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:458-530, pinmame src/libpinmame/libpinmame.cpp:89, 1326-1328"
+        source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:458-530, pinmame src/libpinmame/libpinmame.cpp:90, 356-363"
         note: >-
           One zip per machine. The root is the pinmame folder beside the table
           when it holds roms/, else the PinMAMEPath setting, else $HOME/.pinmame
           on Linux and macOS and <prefpath>/pinmame on iOS and Android.
-          Batocera patches the Linux fallback to <prefpath>/pinmame. On Windows
+          On Windows
           the last resort is the registered Visual PinMAME install folder, whose
           rompath, nvram, samples, cfg and hiscore registry settings replace
           the default subfolders.
       - what: "PinMAME game aliases, <pinmame root>/alias.txt"
-        source_ref: "pinmame src/libpinmame/libpinmame.cpp:366-399,405-408"
+        source_ref: "pinmame src/libpinmame/libpinmame.cpp:369-405,411-414"
         note: "Optional. Each line pairs a requested game name with the ROM set loaded in its place."
       - what: "NVRAM memory maps, memmaps/index.json and the map files it names"
-        source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:469, plugins/pinmame/PinMAMEPlugin.cpp:480-481, plugins/pinmame/PinMAMEPlugin.cpp:489-490, plugins/pinmame/Controller.cpp:196-254"
+        source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:469, plugins/pinmame/PinMAMEPlugin.cpp:480-481, plugins/pinmame/PinMAMEPlugin.cpp:489-490, plugins/pinmame/Controller.cpp:212-270"
         note: >-
           Optional. index.json maps the ROM name to a map file, whose
           _metadata.platform names the platforms/<platform>.json loaded with it.
       - what: "game definitions, gamedefs/catalog/pinmame.json and the definition it names"
-        source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:470, plugins/pinmame/PinMAMEPlugin.cpp:482-483, plugins/pinmame/PinMAMEPlugin.cpp:491-492, plugins/pinmame/Controller.cpp:256-296"
+        source_ref: "plugins/pinmame/PinMAMEPlugin.cpp:470, plugins/pinmame/PinMAMEPlugin.cpp:482-483, plugins/pinmame/PinMAMEPlugin.cpp:491-492, plugins/pinmame/Controller.cpp:272-312"
         note: "Optional. The catalog's drivers array maps the ROM name to a definition file under gamedefs/."
       - what: "backglass, <table basename>.directb2s, else <table folder name>.directb2s"
-        source_ref: "plugins/b2s/B2SServer.cpp:321-327, plugins/b2s/B2SServer.cpp:450-467, plugins/b2s/B2SServer.cpp:491-495, plugins/b2s/B2SPlugin.cpp:76"
+        source_ref: "plugins/b2s/B2SServer.cpp:323-329, plugins/b2s/B2SServer.cpp:452-469, plugins/b2s/B2SServer.cpp:493-497, plugins/b2s/B2SPlugin.cpp:76"
         note: >-
           Looked up in the table folder, or in the WorkingDir a table script
           sets. Edits made in the plugin's backglass editor are written back to
           the file through a temporary file renamed over it
-          (plugins/b2s/B2SServer.cpp:111-113).
-      - what: "Serum colorizations, <table folder>/serum/<rom>/<rom>.cROMc or .cRZ, else the SerumPath setting"
-        source_ref: "plugins/serum/serum.cpp:51,743-787"
-        note: "A namespace folder may sit above the ROM folder, and PinMAME games are also looked up in <table folder>/pinmame/altcolor."
+          (plugins/b2s/B2SServer.cpp:113-115).
+      - what: "Serum colorizations, <table folder>/serum/<rom>/<rom>.cROMc, else the SerumPath setting"
+        source_ref: "plugins/serum/serum.cpp:54,740-793"
+        note: >-
+          A namespace folder may sit above the ROM folder, and PinMAME games
+          are also looked up in <table folder>/pinmame/altcolor. A <rom>.cRZ or
+          <rom>.cROM found there is not loaded, only named in the log.
       - what: "VNI colorizations, <table folder>/vni/<rom>/<rom>.pal with an optional .vni, else the VniPath setting"
-        source_ref: "plugins/vni/vni.cpp:39,326-376"
+        source_ref: "plugins/vni/vni.cpp:39,329-379"
         note: "pin2dmd.pal and pin2dmd.vni are accepted in the same folder, and PinMAME games are also looked up in <table folder>/pinmame/altcolor."
       - what: "alternative sound packages, <table folder>/altsound/<rom>, else <table folder>/pinmame/altsound/<rom>, else the plugin's Folder setting"
-        source_ref: "plugins/altsound/AltSoundPlugin.cpp:28,114-151"
+        source_ref: "plugins/altsound/AltSoundPlugin.cpp:30,162-199"
         note: "The library appends altsound/<rom> to the parent of the folder found, so that folder must be named altsound with this exact case."
       - what: "PUP video packs, <table folder>/pupvideos/<rom>, else pupvideos/ under the PUPFolder setting"
-        source_ref: "plugins/pup/PUPManager.cpp:132-160, plugins/pup/PUPPlugin.cpp:64, plugins/pup/PUPPlugin.cpp:295-306"
-        note: "A namespace folder may sit above the ROM folder."
+        source_ref: "plugins/pup/PUPManager.cpp:152-180, plugins/pup/PUPPlugin.cpp:63, plugins/pup/PUPPlugin.cpp:319-330, plugins/pup/PUPManager.cpp:22-39"
+        note: >-
+          A namespace folder may sit above the ROM folder. The pack's optional
+          usePuPDriver.ini selects the PinUP 2.0 engine when Driver under
+          [PINUP] is PinUpDisplayX2.exe, the 1.5 engine otherwise.
       - what: "PUP pack sounds, every .wav in PUPSOUNDS/ inside the PUP video pack"
-        source_ref: "plugins/pup/PUPSound.cpp:23-66, plugins/pup/PUPManager.cpp:175"
-        note: "The pack's PuPSound triggers play these by name. ballroll0.wav to ballroll9.wav loop as ball rolling sounds."
+        source_ref: "plugins/pup/PUPSound.cpp:23-75, plugins/pup/PUPManager.cpp:195"
+        note: "The pack's PuPSound triggers play these by name. ballroll0.wav to ballroll28.wav loop as ball rolling sounds."
       - what: "Nixie layouts, <table basename>.nix, else <table folder name>.nix, else the LayoutFolder setting"
-        source_ref: "plugins/nixie/NixiePlugin.cpp:23,60-113, plugins/nixie/Nixie.cpp:45-65,104-129"
+        source_ref: "plugins/nixie/NixiePlugin.cpp:23,60-113, plugins/nixie/Nixie.cpp:46-65,104-129"
         note: >-
           The setting names one .nix file or a folder of them. Each window walks
           the chain on its own and stops at the first source with a layout
           targeting it. Glass and picture images are read relative to the
           layout file.
-      - what: "DOF configuration, <prefpath>/directoutputconfig/GlobalConfig_B2SServer.xml, else ./directoutputconfig/ under the working directory"
-        source_ref: "plugins/dof/DOFPlugin.cpp:288-293, libdof src/DOF.cpp:36-45"
-        note: "The global configuration names the cabinet and table configuration files libdof reads next."
+      - what: "DOF configuration, directoutputconfig/GlobalConfig_B2SServer.xml under the DOFPath setting, else under the preferences folder"
+        source_ref: "plugins/dof/DOFPlugin.cpp:70, plugins/dof/DOFPlugin.cpp:142-151, plugins/dof/DOFPlugin.cpp:337-343, libdof src/DOF.cpp:36-53"
+        note: >-
+          libdof then tries Config/ under the same folder, the folder itself, and
+          directoutputconfig/ under the working directory. The global
+          configuration names the cabinet and table configuration files it
+          reads next.
       - what: "table music, music/ beside the table"
-        source_ref: "src/core/ScriptGlobalTable.cpp:120-148, src/core/ScriptGlobalTable.cpp:150-190, src/core/FileLocator.cpp:281-412"
+        source_ref: "src/core/ScriptGlobalTable.cpp:121-149, src/core/ScriptGlobalTable.cpp:151-191, src/core/FileLocator.cpp:323-454"
         note: >-
           An absolute path passed by the script is tried first. In the legacy
           layout, music/ under the installation folder, then the table folder,
@@ -579,30 +639,52 @@ analysis:
           music/ under %APPDATA%\VPinballX on Windows, ~/.vpinball/music
           elsewhere.
       - what: "textbox and decal fonts, <table folder>/<FontName>-<Style>.ttf"
-        source_ref: "src/renderer/TextRenderer.cpp:116-155, src/parts/textbox.cpp:603, src/parts/decal.cpp:135"
+        source_ref: "src/renderer/TextRenderer.cpp:116-155, src/parts/textbox.cpp:611, src/parts/decal.cpp:135"
         note: "A font embedded in the table file is tried next."
       - what: "table sidecars, the .vbs script override, the per-table .ini and the legacy .pov"
-        source_ref: "src/parts/pintable.cpp:1507-1523, src/parts/pintable.cpp:1070-1122, src/parts/pintable.h:603-617"
+        source_ref: "src/parts/pintable.cpp:1613-1629, src/parts/pintable.cpp:1165-1217, src/parts/pintable.h:663-677"
         note: >-
           The .vbs is searched like a script library under the table's name,
           then beside the table under its folder's name. The .ini takes the
           table's name, then its folder's name, a settings profile variant of
           each being tried first. The .pov is imported only when no .ini
           exists, else autopov.pov when present.
+      - what: "frontend media, medias/(<type>) <name>.<ext> beside the table, or inside a .vpz folder pack"
+        source_ref: "src/core/TableCatalog.cpp:663, src/core/TableCatalog.cpp:682-712, src/core/TableCatalog.cpp:759-800"
+        note: >-
+          One file is kept per type, the one named after the table first, then
+          the one named after its folder, then any other. A type starting with
+          Audio takes .mp3, .ogg, .opus, .wav or .flac, the others an image or
+          a video.
+      - what: "frontend themes, a folder holding layout-*.yaml under a root of the ThemeFolders setting"
+        source_ref: "src/ui/live/frontend/FrontendTheme.cpp:361-404"
+      - what: "part library packs, every .vpz file under the PartLibraryFolders setting"
+        source_ref: "src/ui/live/editor/PartLibraryPanel.cpp:354-372, src/ui/live/editor/PartLibraryPanel.cpp:430-460"
+      - what: "capture specification, a JSON file named on the command line of an attract capture"
+        source_ref: "src/core/CaptureSpec.cpp:126-136, src/core/AppCommands.cpp:448-456"
 
   generated_files:
     - what: "VPinballX.ini, the settings file"
-      source_ref: "src/core/VPApp.cpp:297-311, src/core/AppCommands.cpp:624-630"
+      source_ref: "src/core/VPApp.cpp:300-314, src/core/AppCommands.cpp:822-828"
       note: >-
         Looked up in the preferences folder, then beside the binary. When
         neither holds one the preferences path is kept. -Ini names another file.
-        Batocera seeds it from the assets/Default_VPinballX.ini its pinned tree
-        carries and rewrites it before every launch.
+        Batocera creates it empty and rewrites it before every launch.
     - what: "VPReg.ini, values saved by table scripts in the table's user folder, and vpinball.log in the preferences folder"
-      source_ref: "src/core/ScriptGlobalTable.cpp:583-616, src/utils/Logger.cpp:160-161"
+      source_ref: "src/core/ScriptGlobalTable.cpp:632-665, src/core/ScriptGlobalTable.cpp:679-684, src/utils/Logger.cpp:169-170"
+      note: "A value missing from VPReg.ini is read from a VPReg.stg left in the same folder by an earlier version."
     - what: "<table>.info, the frontend information file beside the table"
-      source_ref: "src/parts/pintable.cpp:1125-1136, src/parts/pintable.cpp:1202-1227, src/parts/pintable.h:619-620, src/core/player.cpp:1054, src/core/player.cpp:1068"
-      note: "Only its VPX section is written, with the run count, the last run date and the play time."
+      source_ref: "src/parts/pintable.cpp:1220-1231, src/parts/pintable.cpp:1298-1323, src/parts/pintable.h:679-681, src/core/GameSession.cpp:569, src/core/GameSession.cpp:590, src/core/TableCatalog.cpp:1201-1232"
+      note: >-
+        Playing a table updates the VPX section of an existing file, with the
+        run count, the last run date and the play time. The frontend writes the
+        Info and User sections and creates the file when there is none.
+    - what: "table-catalog.cache, the table list of the frontend, in the preferences folder"
+      source_ref: "src/ui/live/frontend/FrontendUI.cpp:287, src/core/TableCatalog.cpp:1040-1052"
+    - what: "table cache folder: used_textures.xml, last_played and compressed textures"
+      source_ref: "src/core/player.cpp:597-611, src/core/player.cpp:636-641, src/core/player.cpp:674-676, src/core/GameSession.cpp:362-365, src/renderer/TextureCompressor.cpp:62-66"
+    - what: ".vpinball-pack.json, the file inventory kept in a .vpz folder pack"
+      source_ref: "src/utils/PackInventory.cpp:121, src/utils/PackInventory.cpp:174-179"
     - what: "PinMAME state: nvram/, cfg/, hi/, inp/, memcard/ and sta/"
-      source_ref: "pinmame src/libpinmame/libpinmame.cpp:90,92-93,1329-1331"
+      source_ref: "pinmame src/libpinmame/libpinmame.cpp:91,93-94,1481-1485"
       note: "Written by PinMAME as the machine runs."

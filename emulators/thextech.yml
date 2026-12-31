@@ -3,8 +3,8 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/TheXTech/TheXTech"
 upstream: "https://github.com/TheXTech/TheXTech"
-profiled_date: "2026-10-04"
-source_commit: "e07c5bfb92377d315d0ab33177092fa7cadeb84e"
+profiled_date: "2026-12-31"
+source_commit: "7a5bacee7593091c1e403ede7032704434386c99"
 core_version: "1.8-dev"
 version_basis:
   kind: file
@@ -24,13 +24,13 @@ notes: |
 
   A directory is scanned when it carries graphics/ui/, an archive when
   it carries _meta.ini. Two descriptors are recognized:
-    _meta.ini      archive pack ([content] engine "TheXTech", platform
-                   matching the running target, pack-id)
+    _meta.ini      archive pack ([content] engine "TheXTech" or
+                   "SMBXT", platform matching the running target, pack-id)
     gameinfo.ini   directory pack ([game] id, menu images under
                    [android])
   A pack under assets/ is ignored when no id could be read, while the legacy
   root pack needs none.
-  ref: src/main/asset_pack.cpp:125-207, 334-339
+  ref: src/main/asset_pack.cpp:125-190, 334-339
 
   The pack-selection menu loads an icon, a logo and a background. Only
   the logo is checked: without it the pack is ignored ("Could not load
@@ -64,7 +64,7 @@ files:
     path: "TheXTech/assets/"
     required: false
     source_ref: "src/main/asset_pack.cpp:131-181, 290-300, 313-319"
-    note: "Every file directly under assets/ is opened as an archive and kept as a pack when it holds _meta.ini, and every subdirectory is kept when it holds graphics/ui/. _meta.ini is read only through the archive prefix: [content] engine must be TheXTech, platform must match the build, pack-id names the pack."
+    note: "Every file directly under assets/ is opened as an archive and kept as a pack when it holds _meta.ini, and every subdirectory is kept when it holds graphics/ui/. _meta.ini is read only through the archive prefix: [content] engine must be TheXTech or SMBXT, platform must match the build, pack-id names the pack."
 
   - name: "gameinfo.ini"
     category: game_data
@@ -176,7 +176,7 @@ files:
     path: "TheXTech/intro.lvlx"
     aliases: ["intro.lvl"]
     required: true
-    source_ref: "src/game_main.cpp:172-185, 224-250, 1095-1106"
+    source_ref: "src/game_main.cpp:172-185, 224-250, 1098-1109"
     note: "Level shown behind the main menu. intro.lvl is opened when intro.lvlx is absent, and a level picked from introset/ takes the place of both. With none of the three the game exits on a fatal error."
 
   - name: "introset/"
@@ -192,7 +192,7 @@ files:
     path: "TheXTech/outro.lvlx"
     aliases: ["outro.lvl"]
     required: false
-    source_ref: "src/game_main.cpp:857-869"
+    source_ref: "src/game_main.cpp:860-872"
     note: "Level shown behind the credits, unless the episode names its own. outro.lvl is opened when outro.lvlx is absent."
 
   - name: "worlds/"
@@ -200,7 +200,7 @@ files:
     category: game_data
     path: "TheXTech/worlds/"
     required: false
-    source_ref: "src/main/menu_main.cpp:361-370"
+    source_ref: "src/main/menu_main.cpp:400-409"
     note: "Episodes shipped with the pack, listed next to the user's worlds directory."
 
   - name: "battle/"
@@ -208,5 +208,5 @@ files:
     category: game_data
     path: "TheXTech/battle/"
     required: false
-    source_ref: "src/main/menu_main.cpp:701-706"
+    source_ref: "src/main/menu_main.cpp:742-747"
     note: "Battle mode levels shipped with the pack."

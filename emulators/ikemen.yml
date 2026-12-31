@@ -3,14 +3,14 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/ikemen-engine/Ikemen-GO"
 upstream: "https://github.com/ikemen-engine/Ikemen-GO"
-profiled_date: "2026-10-04"
-source_commit: "063a060e597b13d52dbe29b9cbd9b467b4c4bd4a"
-core_version: "v1.0.0-rc.1-611-g063a060"
+profiled_date: "2026-12-31"
+source_commit: "4e073d38ca42522a61ffab386b0f5bf40d701277"
+core_version: "v1.0.0-rc.1-1024-g4e073d3"
 version_basis:
   kind: tag
   match: "v*"
   tag: "v1.0.0-rc.1"
-  distance: 611
+  distance: 1024
 display_name: "Ikemen GO"
 cores: [ikemen]
 systems: []
@@ -38,16 +38,17 @@ notes: |
   stage stages/stage0-720.def and external/gamecontrollerdb.txt. Release
   packages copy chars, data, font, sound, stages and video from the
   Ikemen-GO-Screenpack repository next to the engine
-  (.github/workflows/releases.yml:588-597) and download the controller
-  database (.github/workflows/releases.yml:614-616).
+  (.github/workflows/releases.yml:599-608) and download the controller
+  database (.github/workflows/releases.yml:625-627).
 
   A definition file names the files it loads. Each name is searched beside
   the definition, beside the motif, in the working directory and in data/
-  (src/common.go:646), fonts also in font/ and videos in video/. The motif
+  (src/common.go:661), fonts also in font/ and videos in video/. The motif
   names its music under sound/, which release packages ship empty.
 
-  Characters and stages are found under chars/ and stages/
-  (src/system.go:5372, src/system.go:5598).
+  Characters and stages are found under chars/ and stages/, as a definition,
+  a folder holding one of its own name or a zip
+  (src/system.go:5502-5565, src/system.go:5692-5754).
 
 files:
   - name: "script/"
@@ -58,7 +59,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:147, src/main.go:209-228"
+    source_ref: "src/resources/defaultConfig.ini:141, src/main.go:214-233"
     note: >
       main.go opens Config.System and panics when it is missing. main.lua
       requires debug, start, options and menu from the same directory.
@@ -70,7 +71,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:145, src/system.go:535-546"
+    source_ref: "src/resources/defaultConfig.ini:139, src/system.go:549-560"
 
   - name: "IkemenCylia_96.png"
     path: "ikemen/external/icons/IkemenCylia_96.png"
@@ -79,7 +80,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:145, src/system.go:535-546"
+    source_ref: "src/resources/defaultConfig.ini:139, src/system.go:549-560"
 
   - name: "IkemenCylia_48.png"
     path: "ikemen/external/icons/IkemenCylia_48.png"
@@ -88,7 +89,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:145, src/system.go:535-546"
+    source_ref: "src/resources/defaultConfig.ini:139, src/system.go:549-560"
 
   - name: "shaders/"
     type: directory
@@ -98,7 +99,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "external/script/options.lua:1653, src/system.go:463-476"
+    source_ref: "external/script/options.lua:1660, src/system.go:477-490"
 
   - name: "common.air"
     path: "ikemen/data/common.air"
@@ -107,7 +108,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:12, src/char.go:4686-4699"
+    source_ref: "src/resources/defaultConfig.ini:12, src/char.go:5017-5030"
 
   - name: "common.cmd"
     path: "ikemen/data/common.cmd"
@@ -116,7 +117,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:14, src/compiler.go:8621-8634"
+    source_ref: "src/resources/defaultConfig.ini:14, src/compiler.go:8865-8878"
 
   - name: "common.const"
     path: "ikemen/data/common.const"
@@ -125,7 +126,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:16, src/char.go:4352-4369"
+    source_ref: "src/resources/defaultConfig.ini:16, src/char.go:4673-4690"
 
   - name: "functions.zss"
     path: "ikemen/data/functions.zss"
@@ -134,7 +135,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "action.zss"
     path: "ikemen/data/action.zss"
@@ -143,7 +144,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "demo.zss"
     path: "ikemen/data/demo.zss"
@@ -152,7 +153,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "dizzy.zss"
     path: "ikemen/data/dizzy.zss"
@@ -161,7 +162,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "guardbreak.zss"
     path: "ikemen/data/guardbreak.zss"
@@ -170,7 +171,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "score.zss"
     path: "ikemen/data/score.zss"
@@ -179,7 +180,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "system.zss"
     path: "ikemen/data/system.zss"
@@ -188,7 +189,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "tag.zss"
     path: "ikemen/data/tag.zss"
@@ -197,7 +198,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "training.zss"
     path: "ikemen/data/training.zss"
@@ -206,7 +207,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:8799-8806"
+    source_ref: "src/resources/defaultConfig.ini:18, src/compiler.go:9044-9051"
 
   - name: "common1.cns.zss"
     path: "ikemen/data/common1.cns.zss"
@@ -215,7 +216,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/compiler.go:7181-7195, src/compiler.go:8792-8797"
+    source_ref: "src/compiler.go:7305-7319, src/compiler.go:9037-9042"
     note: >
       A character names its common state file in stcommon. When that file is
       not found, stateCompile retries with the .zss suffix, so a character
@@ -228,7 +229,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:178, external/script/main.lua:612, src/script.go:4185-4188"
+    source_ref: "src/resources/defaultConfig.ini:175, external/script/main.lua:612, src/script.go:3714-3717"
     note: "loadDebugFont raises a Lua error when the font cannot be loaded."
 
   - name: "OpenSans-Bold.ttf"
@@ -250,7 +251,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultMotif.ini:78, src/motif.go:2632-2648"
+    source_ref: "src/resources/defaultMotif.ini:83, src/motif.go:2853-2869"
     note: "A motif font that fails to load is logged and replaced by an empty font."
 
   - name: "default-3x5.sff"
@@ -260,7 +261,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "font/default-3x5.def:21, src/font.go:424-430"
+    source_ref: "font/default-3x5.def:21, src/font.go:456-462"
     note: "LoadFntSff panics when default-3x5.def is loaded and this file is missing."
 
   - name: "system.def"
@@ -270,7 +271,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:100, src/motif.go:2666-2698, src/script.go:4326-4329"
+    source_ref: "src/resources/defaultConfig.ini:100, src/motif.go:2887-2919, src/script.go:3821-3824"
     note: >
       Held by the Ikemen-GO-Screenpack repository and copied into release
       packages. main.lua calls loadMotif at startup, which raises a Lua error
@@ -283,7 +284,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:21, src/fightscreen.go:85-102, src/system.go:6555-6559"
+    source_ref: "src/resources/defaultConfig.ini:21, src/fightscreen.go:86-103, src/system.go:7109-7113"
     note: >
       Held by the Ikemen-GO-Screenpack repository and copied into release
       packages. A load failure puts the match loader in its error state.
@@ -296,7 +297,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/fightscreen.go:162-193"
+    source_ref: "src/fightscreen.go:163-194"
     note: "loadFightFx returns an error when the sff, air or snd file it names fails to load."
 
   - name: "ikemen1/"
@@ -307,7 +308,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/motif.go:72-85, src/motif.go:2512-2524, src/motif.go:2633-2660, src/storyboard.go:561-620"
+    source_ref: "src/motif.go:75-88, src/motif.go:2745-2757, src/motif.go:2854-2881, src/storyboard.go:572-631"
     note: >
       Files named by system.def and searched beside it first. A sprite file
       or font that fails to load is logged and replaced by an empty one.
@@ -319,7 +320,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/motif.go:81, external/script/main.lua:1546, external/script/main.lua:7-14"
+    source_ref: "src/motif.go:84, external/script/main.lua:1494, external/script/main.lua:7-14"
     note: "main.lua reads the file at startup and raises an error when it cannot be opened."
 
   - name: "fight.def"
@@ -329,7 +330,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/motif.go:82, src/fightscreen.go:6023-6045, src/fightscreen.go:4810-4818, src/script.go:4310-4313, external/script/main.lua:1154"
+    source_ref: "src/motif.go:85, src/fightscreen.go:6158-6179, src/fightscreen.go:4938-4946, src/script.go:3740-3743, external/script/main.lua:1062"
     note: "main.lua calls loadFightScreen at startup, which raises a Lua error on a load failure."
 
   - name: "fight.sff"
@@ -339,7 +340,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/fightscreen.go:4934-4944"
+    source_ref: "src/fightscreen.go:5063-5073"
     note: "Named by the sff key of fight.def. A load failure fails loadFightScreen."
 
   - name: "fight.snd"
@@ -349,7 +350,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/fightscreen.go:4945-4955"
+    source_ref: "src/fightscreen.go:5074-5084"
     note: "Named by the snd key of fight.def. A load failure fails loadFightScreen."
 
   - name: "fightfx.sff"
@@ -359,7 +360,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/fightscreen.go:4956-4966"
+    source_ref: "src/fightscreen.go:5085-5095"
     note: "Named by the fightfx.sff key of fight.def. A load failure fails loadFightScreen."
 
   - name: "fightfx.air"
@@ -369,7 +370,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/fightscreen.go:4967-4977"
+    source_ref: "src/fightscreen.go:5096-5106"
     note: "Named by the fightfx.air key of fight.def. A load failure fails loadFightScreen."
 
   - name: "common.snd"
@@ -379,7 +380,7 @@ files:
     required: true
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/fightscreen.go:4978-4984"
+    source_ref: "src/fightscreen.go:5107-5113"
     note: "Named by the common.snd key of fight.def. A load failure fails loadFightScreen."
 
   - name: "system.snd"
@@ -389,7 +390,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultMotif.ini:72, src/motif.go:73, src/motif.go:2615-2629"
+    source_ref: "src/resources/defaultMotif.ini:77, src/motif.go:76, src/motif.go:2836-2850"
     note: "Named by the snd key of the motif. A load failure is logged and an empty sound set is used."
 
   - name: "glyphs.sff"
@@ -399,7 +400,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultMotif.ini:100, src/motif.go:84, src/motif.go:2527-2540"
+    source_ref: "src/resources/defaultMotif.ini:90, src/motif.go:87, src/motif.go:2760-2773"
     note: "A load failure is logged and an empty sprite set is used."
 
   - name: "font/"
@@ -410,7 +411,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/motif.go:64, src/motif.go:2633-2660, src/fightscreen.go:5035, src/storyboard.go:620, src/font.go:425"
+    source_ref: "src/motif.go:67, src/motif.go:2854-2881, src/fightscreen.go:5164, src/storyboard.go:631, src/font.go:457"
     note: "font/ is the default directory of every font lookup."
 
   - name: "video/"
@@ -421,7 +422,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/stage.go:238-246"
+    source_ref: "src/stage.go:237-245"
     note: >
       A background element of type video names its file in path, and video/ is
       the default directory of the lookup.
@@ -433,8 +434,29 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/resources/defaultConfig.ini:157, src/system.go:450-451, src/input_sdl.go:261-271"
+    source_ref: "src/resources/defaultConfig.ini:151, src/system.go:464-465, src/input_sdl.go:261-271"
     note: "A read failure is logged."
+
+  - name: "soundfont.sf2"
+    path: "ikemen/sound/soundfont.sf2"
+    category: game_data
+    description: "SoundFont the MIDI music is rendered with"
+    required: false
+    unsourceable: "any SoundFont the user picks, under the one name the default configuration gives"
+    source_ref: "src/resources/defaultConfig.ini:299, src/sound.go:397-403, src/sound.go:553-564"
+    note: "Opened when a .mid or .midi track plays. Without it the track is logged as failed and stays silent."
+
+  - name: "mods/"
+    type: directory
+    path: "ikemen/external/mods/"
+    category: game_data
+    description: "Lua modules and +system.def motif additions"
+    required: false
+    unsourceable: "modules the user adds, the repository ships the directory empty"
+    source_ref: "external/script/main.lua:4169-4177, src/motif.go:1646-1678, src/motif.go:1719-1723"
+    note: >
+      main.lua requires every .lua file whose name does not start with a
+      hyphen, and loadMotif appends each +system.def to the motif.
 
   - name: "chars/"
     type: directory
@@ -444,7 +466,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/system.go:5372, src/script.go:3269-3270"
+    source_ref: "src/system.go:5502-5565, src/script.go:2985-2986"
     note: >
       A character path that does not resolve as given is searched under
       chars/. Release packages ship the Kung Fu Man characters.
@@ -457,7 +479,7 @@ files:
     required: false
     bundled: true
     not_bundled_on: [batocera]
-    source_ref: "src/system.go:5598, src/resources/defaultConfig.ini:182, external/script/main.lua:1768-1772"
+    source_ref: "src/system.go:5692-5754, src/resources/defaultConfig.ini:179, external/script/main.lua:1717-1721"
     note: >
       Debug.StartStage defaults to stages/stage0-720.def, the stage added
       when select.def lists none.
