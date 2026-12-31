@@ -278,13 +278,13 @@ core_classification: community_fork
 source: "https://github.com/libretro/dolphin"
 upstream: "https://github.com/dolphin-emu/dolphin"
 profiled_date: "2026-03-23"
-source_commit: "3aac3f052f733f8df2f1616843a4d2e14002ed11"
-upstream_commit: "0d93fc035539f25790deca638d06ee3b3b45ee64"
-core_version: "2609-437-g3aac3f0"
+source_commit: "fb4a2cb10ef9c7044611aeb4bbcd0f0a2eeae82f"
+upstream_commit: "66e461847b41a53e2d8804d6672d61c356ea96af"
+core_version: "2612-507-gfb4a2cb"
 version_basis:
   kind: tag
-  tag: "2609"
-  distance: 437
+  tag: "2612"
+  distance: 507
 systems: [nintendo-gamecube, nintendo-wii, sega-triforce]
 
 files:
@@ -296,7 +296,7 @@ files:
     size: 2097152
     required: false
     hle_fallback: true
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:139, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:108"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:140, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:108"
 ```
 
 This excerpt of `emulators/dolphin.yml` leaves out the notes and the other

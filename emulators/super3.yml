@@ -36,7 +36,7 @@ notes: |
   Sega arcade emulator for Android, package com.izzy2lost.super3, versionName
   1.3.0, versionCode 25, arm64-v8a alone, minSdk 26, targetSdk 37. It holds two
   cores. libsuper3.so runs Model 3 and is built from the vendored libretro
-  Supermodel with an ARM64 PowerPC JIT; the Gradle property super3.model3Core
+  Supermodel with an ARM64 PowerPC JIT. The Gradle property super3.model3Core
   can select the original core in Src/ instead, and is set to libretro.
   libsupermodel_multi.so runs Model 1, Model 2 and System 32, in a process of
   its own. No upstream commit is pinned: both cores are vendored trees with
@@ -101,7 +101,7 @@ files:
     note: >-
       The 63 Model 3 sets: regions, member names and crc32, parent, board options and
       patches. A launch fails when it is missing. It is the file of the vendored core,
-      packaged as Model3Core/Config/Games.xml; the package also holds a 154928 byte
+      packaged as Model3Core/Config/Games.xml. The package also holds a 154928 byte
       Config/Games.xml for the original core, which this one replaces.
     source_ref: "source android/app/src/main/cpp/model3core/native-lib.cpp:535-544, source android/app/src/main/cpp/model3core/native-lib.cpp:1208-1230, source Cores/Libretro-Supermodel/Src/GameLoader.cpp:1015-1018, source Cores/Libretro-Supermodel/Src/Util/ConfigBuilders.cpp:60-73, source android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:45-59, source android/app/build.gradle.kts:141-146, source android/app/src/main/java/com/izzy2lost/super3/GameXml.kt:34-37"
 

@@ -250,8 +250,10 @@ class NothingIsLost(unittest.TestCase):
 # Namco System 22 and 246 and the SAM Coupe (2,489), and FinalBurn Neo is
 # named for the Mega-CD and the PlayStation (AmberELEC 1,315, RomM 1,609).
 # A page whose release pack was built from the list before says so in one
-# line. Measured on the built site of that day.
-PAGE_CEILINGS = {"batocera": 2489, "amberelec": 1315, "romm": 1609, "retroarch": 2428}
+# line. Measured on the built site of that day, then again once the engine,
+# handheld, 3D and arcade profiles had followed their releases: Batocera
+# 2,492, RomM 1,614, RetroArch 2,432.
+PAGE_CEILINGS = {"batocera": 2492, "amberelec": 1315, "romm": 1614, "retroarch": 2432}
 MAIN_PAGE_CEILING = 2837
 PART_PAGE_CEILING = 2219
 
@@ -315,8 +317,10 @@ BEFORE_WEIGHT = {
     # bytes on the built site of 2026-12-30.
     # Batocera 44 (2026-12-31): the Coleco Adam's files moved to a part page
     # of their own, 14 pages, 16,794 elements and 1,480,952 bytes on the
-    # built site of that day.
-    "batocera": (14, 18_854, 1_480_952),
+    # built site of that day. The profiles that followed their releases the
+    # same day moved the CoCo files to a part page: 15 pages, 17,461
+    # elements and 1,568,587 bytes.
+    "batocera": (15, 18_854, 1_568_587),
     # AmberELEC's MSX files cite the fMSX ROM loader since 2026-11-11 (fMSX
     # named 82 times instead of 28, the same 295 files): the section moved
     # to a part page of its own, 2 pages, 7,160 elements and 545,681 bytes
@@ -336,8 +340,8 @@ BEFORE_WEIGHT = {
     # with tabs, whose restore script is indented one level deeper: 548,499
     # bytes on the built site of 2026-12-30. FinalBurn Neo named for the
     # Mega-CD and the PlayStation: 548,730 bytes on the built site of
-    # 2026-12-31.
-    "amberelec": (2, 7_928, 548_730),
+    # 2026-12-31, 554,534 bytes with the profiles updated that day.
+    "amberelec": (2, 7_928, 554_534),
     # RomM's PS2 page names scph10000.bin, the label LRPS2 reads through
     # RetroDECK's pcsx2_bios option, beside SCPH-10000.bin since 2026-11-13:
     # 572,528 bytes on the built site of that day. The "Wanted files" link
@@ -353,8 +357,9 @@ BEFORE_WEIGHT = {
     # RomM 5.5.2 (2026-12-31): the arcade sets are listed under the romset
     # folders fbneo, fba and mame too (383 to 410 entries), and the ZX
     # Spectrum files moved to a part page: 3 pages, 9,782 elements and
-    # 638,285 bytes on the built site of that day.
-    "romm": (3, 9_782, 638_285),
+    # 638,285 bytes on the built site of that day, 9,834 elements and 646,031
+    # bytes with the profiles updated that day.
+    "romm": (3, 9_834, 646_031),
     # RetroArch's MSX files cite the fMSX ROM loader and its ScummVM files
     # the readers of each data file since 2026-11-11 (46,737 and 9,275 bytes
     # more): 1,433,702 bytes on the built site of 964875572. Its PS2 page
@@ -373,8 +378,10 @@ BEFORE_WEIGHT = {
     # System.dat of 2026-12-31 lists 644 files for 533, and each file names
     # the cores profiled since: the ColecoVision, DOS, FM Towns, Game Boy
     # and Game Boy Color files moved to part pages, 20 pages, 22,827
-    # elements and 1,946,174 bytes on the built site of that day.
-    "retroarch": (20, 22_827, 1_946_174),
+    # elements and 1,946,174 bytes on the built site of that day. With the
+    # profiles updated that day, the PC-98 files on a part page: 21 pages,
+    # 23,318 elements and 2,005,375 bytes.
+    "retroarch": (21, 23_318, 2_005_375),
 }
 
 
