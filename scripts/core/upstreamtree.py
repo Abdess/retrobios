@@ -238,14 +238,17 @@ def cache_gitlab_directory(
         return set(json.loads(index.read_text(encoding="utf-8")))
     if run_is_offline(offline) or repo.family != "gitlab":
         return None
+    files: dict[str, str | None]
     try:
-        files = _gitlab_archive_files(repo, sha, directory)
+        files = dict(_gitlab_archive_files(repo, sha, directory))
     except (forgehttp.RateLimitError, forgehttp.ResponseTooLargeError):
         files = _sparse_git_files(repo, sha, directory, cache_dir)
     if not files:
         raise forgehttp.UpstreamError(f"{repo.slug}@{sha[:8]}: nothing under {directory}")
     for path, text in files.items():
-        upstream.write_cache(upstream.cache_path(cache_dir, repo, sha, path), text)
+        # A listed entry the fetch left unread is asked of the forge on its own.
+        if text is not None:
+            upstream.write_cache(upstream.cache_path(cache_dir, repo, sha, path), text)
     upstream.write_cache(index, json.dumps(sorted(files)))
     return set(files)
 
@@ -272,9 +275,26 @@ def _gitlab_archive_files(repo: upstream.Repo, sha: str, directory: str) -> dict
     return files
 
 
-def _sparse_git_files(repo: upstream.Repo, sha: str, directory: str, cache_dir: str) -> dict[str, str]:
+# A checked-out file past this size is listed and left unread.
+MAX_SPARSE_TEXT = 1 << 20
+SPARSE_GIT_TIMEOUT = 900
+
+
+def _sparse_text(path: Path) -> str | None:
+    """A checked-out file as text. None for a link, which may point outside
+    the work tree, for a binary and for a file past MAX_SPARSE_TEXT."""
+    if path.is_symlink() or path.stat().st_size > MAX_SPARSE_TEXT:
+        return None
+    data = path.read_bytes()
+    return None if b"\0" in data else data.decode("utf-8", errors="replace")
+
+
+def _sparse_git_files(
+    repo: upstream.Repo, sha: str, directory: str, cache_dir: str
+) -> dict[str, str | None]:
     """One directory at one commit through git: depth 1, blobs of that
-    directory only, in a scratch work tree removed afterwards."""
+    directory only, in a scratch work tree removed afterwards. Every entry
+    is listed, the text files alone are read, within the response cap."""
     url = f"https://{repo.host}/{repo.slug}.git"
     Path(cache_dir).mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(dir=cache_dir, prefix=".sparse-"))
@@ -287,14 +307,28 @@ def _sparse_git_files(repo: upstream.Repo, sha: str, directory: str, cache_dir: 
             ["checkout", "--quiet", "FETCH_HEAD"],
         )
         for argv in steps:
-            result = _git(argv, work)
+            try:
+                result = _git(argv, work, timeout=SPARSE_GIT_TIMEOUT)
+            except subprocess.TimeoutExpired as exc:
+                raise forgehttp.UpstreamError(
+                    f"{url}: git {argv[0]} ran past {SPARSE_GIT_TIMEOUT} s"
+                ) from exc
             if result.returncode:
                 raise forgehttp.UpstreamError(f"{url}: git {argv[0]} failed: {result.stderr.strip()}")
         root = work / directory
-        return {
-            f"{directory}/{p.relative_to(root).as_posix()}": p.read_text(encoding="utf-8", errors="replace")
-            for p in sorted(root.rglob("*")) if p.is_file()
-        }
+        files: dict[str, str | None] = {}
+        read = 0
+        for path in sorted(root.rglob("*")):
+            if not (path.is_symlink() or path.is_file()):
+                continue
+            text = _sparse_text(path)
+            read += len(text or "")
+            if read > forgehttp.MAX_RESPONSE_SIZE:
+                raise forgehttp.ResponseTooLargeError(
+                    f"Response exceeds {forgehttp.MAX_RESPONSE_SIZE} byte limit"
+                )
+            files[f"{directory}/{path.relative_to(root).as_posix()}"] = text
+        return files
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -434,10 +468,13 @@ def clone_dir(cache_dir: str, repo: upstream.Repo) -> Path:
     return Path(cache_dir) / GIT_DIR / repo.host / repo.owner / f"{repo.name}.git"
 
 
-def _git(args: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
+def _git(
+    args: list[str], cwd: Path | None = None, timeout: float | None = None
+) -> subprocess.CompletedProcess:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     return subprocess.run(
-        ["git", *args], cwd=cwd, capture_output=True, text=True, env=env, check=False
+        ["git", *args], cwd=cwd, capture_output=True, text=True, env=env, check=False,
+        timeout=timeout,
     )
 
 

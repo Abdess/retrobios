@@ -1245,5 +1245,68 @@ class TestGitlabDirectoryArchive(unittest.TestCase):
             upstreamtree.cache_gitlab_directory(self.repo, "abc", "sys", self.tmp.name)
 
 
+@tests.ONLINE
+class TheGitFallbackReadsTextOnly(unittest.TestCase):
+    """The sparse checkout read every entry as text, following links: a
+    repository could point one at a file of this machine, and Recalbox's
+    bundled roms went into the cache, 800 MB a pin."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = parse_repo("https://gitlab.com/g/p")
+        self.secret = Path(self.tmp.name) / "secret.txt"
+        self.secret.write_text("local secret\n")
+
+    def _checkout(self, args, cwd=None, **_options):
+        if args[0] == "checkout":
+            root = Path(cwd) / "sys"
+            (root / "a").mkdir(parents=True)
+            (root / "a" / "system.ini").write_text("[system]\n")
+            (root / "a" / "link.ini").symlink_to(self.secret)
+            (root / "a" / "game.bin").write_bytes(b"ROM\0DATA")
+            (root / "a" / "long.txt").write_text("x" * (upstreamtree.MAX_SPARSE_TEXT + 1))
+        return mock.Mock(returncode=0, stderr="")
+
+    def _files(self) -> dict:
+        with mock.patch.object(upstreamtree, "_git", side_effect=self._checkout):
+            return upstreamtree._sparse_git_files(self.repo, "abc", "sys", self.tmp.name)
+
+    def test_a_link_a_binary_and_an_oversized_file_are_listed_unread(self):
+        self.assertEqual(self._files(), {
+            "sys/a/game.bin": None,
+            "sys/a/link.ini": None,
+            "sys/a/long.txt": None,
+            "sys/a/system.ini": "[system]\n",
+        })
+
+    def test_only_what_was_read_reaches_the_cache(self):
+        refused = forgehttp.RateLimitError("429", "gitlab.com")
+        with mock.patch.object(forgehttp, "fetch_body", side_effect=refused), \
+                mock.patch.object(upstreamtree, "_git", side_effect=self._checkout):
+            held = upstreamtree.cache_gitlab_directory(self.repo, "abc", "sys", self.tmp.name)
+        self.assertEqual(
+            held, {"sys/a/game.bin", "sys/a/link.ini", "sys/a/long.txt", "sys/a/system.ini"}
+        )
+        cached = {
+            path for path in held
+            if upstream.cache_path(self.tmp.name, self.repo, "abc", path).is_file()
+        }
+        self.assertEqual(cached, {"sys/a/system.ini"})
+
+    def test_text_past_the_response_cap_stops_the_read(self):
+        with mock.patch.object(forgehttp, "MAX_RESPONSE_SIZE", 4), \
+                self.assertRaises(forgehttp.ResponseTooLargeError):
+            self._files()
+
+    def test_a_fetch_that_never_ends_is_an_upstream_error(self):
+        import subprocess
+
+        stuck = subprocess.TimeoutExpired(["git", "fetch"], 1)
+        with mock.patch.object(subprocess, "run", side_effect=stuck), \
+                self.assertRaises(forgehttp.UpstreamError):
+            upstreamtree._sparse_git_files(self.repo, "abc", "sys", self.tmp.name)
+
+
 if __name__ == "__main__":
     unittest.main()
