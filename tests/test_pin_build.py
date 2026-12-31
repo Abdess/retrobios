@@ -110,6 +110,18 @@ class HeldPinsReadTheirBuildFileAgain(unittest.TestCase):
             (row,) = check_pin_builds(profiles, self.platforms, "cache", False)
         self.assertEqual(row.status, OK, row.detail)
 
+    def test_a_platform_without_a_list_is_read_at_its_target_revision(self):
+        (self.platforms / "lakka.yml").write_text(
+            "inherits: retroarch\nversion: v6.1\n", encoding="utf-8")
+        (self.platforms / "targets").mkdir()
+        (self.platforms / "targets" / "lakka.yml").write_text(
+            "source: https://github.com/libretro/Lakka-LibreELEC/blob/v6.1/"
+            "packages/lakka/libretro_cores/package.mk\n", encoding="utf-8")
+        reference = {"platform": "lakka", "repo": "https://github.com/libretro/Lakka-LibreELEC"}
+        self.assertEqual(pin_build_revision(reference, self.platforms), "v6.1")
+        other = {"platform": "lakka", "repo": "https://github.com/libretro/RetroArch"}
+        self.assertEqual(pin_build_revision(other, self.platforms), "")
+
     def test_offline_and_uncached_is_skipped(self):
         self._platform("10.2")
         profiles = {"mame0278": {"pin_frozen": "x", "pin_build": [self.REF]}}

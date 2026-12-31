@@ -41,7 +41,13 @@ def pin_build_revision(reference: dict, platforms_dir: Path) -> str:
     repo = upstream.parse_repo(str(reference.get("repo") or ""))
     if repo is None:
         return ""
-    return scraped_revision(platforms_dir / f"{reference.get('platform', '')}.yml", repo.slug)
+    name = f"{reference.get('platform', '')}.yml"
+    # Lakka inherits RetroArch's BIOS list and scrapes none of its own: its
+    # release is the one its target list was read at.
+    return (
+        scraped_revision(platforms_dir / name, repo.slug)
+        or scraped_revision(platforms_dir / "targets" / name, repo.slug)
+    )
 
 
 def check_pin_builds(
