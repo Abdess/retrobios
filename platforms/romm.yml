@@ -1,8 +1,8 @@
 inherits: emulatorjs
 platform: RomM
-version: 5.4.1
+version: 5.5.2
 homepage: "https://romm.app"
-source: "https://raw.githubusercontent.com/rommapp/romm/5.4.1/backend/models/fixtures/known_bios_files.json"
+source: "https://raw.githubusercontent.com/rommapp/romm/5.5.2/backend/models/fixtures/known_bios_files.json"
 base_destination: bios
 hash_type: sha1
 verification_mode: md5
@@ -192,6 +192,24 @@ systems:
       crc32: 8fc2fd2e
       size: 7950
       native_system: arcade
+    - name: bubsys.zip
+      destination: fbneo/bubsys.zip
+      required: true
+      sha1: 1c0ffcd308b0c8c6dbb74ad8b811a0767200d366
+      md5: f81298afd68a1a24a49a1a2d9f087964
+      crc32: 8fc2fd2e
+      size: 7950
+      native_system: fbneo
+      mirror_of: arcade
+    - name: bubsys.zip
+      destination: fba/bubsys.zip
+      required: true
+      sha1: 1c0ffcd308b0c8c6dbb74ad8b811a0767200d366
+      md5: f81298afd68a1a24a49a1a2d9f087964
+      crc32: 8fc2fd2e
+      size: 7950
+      native_system: fba
+      mirror_of: arcade
     - name: cchip.zip
       destination: arcade/cchip.zip
       required: true
@@ -200,6 +218,24 @@ systems:
       crc32: 23debecb
       size: 2700
       native_system: arcade
+    - name: cchip.zip
+      destination: fbneo/cchip.zip
+      required: true
+      sha1: 364f2302a145a0fd6de767d7f8484badde1d1a6e
+      md5: df6f8a3d83c028a5cb9f2f2be60773f3
+      crc32: 23debecb
+      size: 2700
+      native_system: fbneo
+      mirror_of: arcade
+    - name: cchip.zip
+      destination: fba/cchip.zip
+      required: true
+      sha1: 364f2302a145a0fd6de767d7f8484badde1d1a6e
+      md5: df6f8a3d83c028a5cb9f2f2be60773f3
+      crc32: 23debecb
+      size: 2700
+      native_system: fba
+      mirror_of: arcade
     - name: decocass.zip
       destination: arcade/decocass.zip
       required: true
@@ -208,6 +244,33 @@ systems:
       crc32: 5de524e5
       size: 16107
       native_system: arcade
+    - name: decocass.zip
+      destination: fbneo/decocass.zip
+      required: true
+      sha1: 30b97b2670b79d0de41cba190324c504846c6fa1
+      md5: b7e1189b341bf6a8e270017c096d21b0
+      crc32: 5de524e5
+      size: 16107
+      native_system: fbneo
+      mirror_of: arcade
+    - name: decocass.zip
+      destination: fba/decocass.zip
+      required: true
+      sha1: 30b97b2670b79d0de41cba190324c504846c6fa1
+      md5: b7e1189b341bf6a8e270017c096d21b0
+      crc32: 5de524e5
+      size: 16107
+      native_system: fba
+      mirror_of: arcade
+    - name: decocass.zip
+      destination: mame/decocass.zip
+      required: true
+      sha1: 30b97b2670b79d0de41cba190324c504846c6fa1
+      md5: b7e1189b341bf6a8e270017c096d21b0
+      crc32: 5de524e5
+      size: 16107
+      native_system: mame
+      mirror_of: arcade
     - name: f355bios.zip
       destination: arcade/f355bios.zip
       required: true
@@ -240,6 +303,24 @@ systems:
       crc32: 26856bf9
       size: 10207
       native_system: arcade
+    - name: isgsm.zip
+      destination: fbneo/isgsm.zip
+      required: true
+      sha1: f590ccf688b4c05fa1da5c5dd92c224545170c3b
+      md5: 4a56d56e2219c5e2b006b66a4263c01c
+      crc32: 26856bf9
+      size: 10207
+      native_system: fbneo
+      mirror_of: arcade
+    - name: isgsm.zip
+      destination: fba/isgsm.zip
+      required: true
+      sha1: f590ccf688b4c05fa1da5c5dd92c224545170c3b
+      md5: 4a56d56e2219c5e2b006b66a4263c01c
+      crc32: 26856bf9
+      size: 10207
+      native_system: fba
+      mirror_of: arcade
     - name: midssio.zip
       destination: arcade/midssio.zip
       required: true
@@ -248,6 +329,24 @@ systems:
       crc32: 7620bd32
       size: 163
       native_system: arcade
+    - name: midssio.zip
+      destination: fbneo/midssio.zip
+      required: true
+      sha1: 54275c9833e497f71f76ab239030cc386c863991
+      md5: 5904b0de768d1d506e766aa7e18994c1
+      crc32: 7620bd32
+      size: 163
+      native_system: fbneo
+      mirror_of: arcade
+    - name: midssio.zip
+      destination: fba/midssio.zip
+      required: true
+      sha1: 54275c9833e497f71f76ab239030cc386c863991
+      md5: 5904b0de768d1d506e766aa7e18994c1
+      crc32: 7620bd32
+      size: 163
+      native_system: fba
+      mirror_of: arcade
     - name: naomi.zip
       destination: arcade/naomi.zip
       required: true
@@ -264,6 +363,33 @@ systems:
       crc32: "81315163"
       size: 1859335
       native_system: arcade
+    - name: neogeo.zip
+      destination: fbneo/neogeo.zip
+      required: true
+      sha1: deb62b0074b8cae4f162c257662136733cfc76ad
+      md5: 00dad01abdbf8ea9e79ad2fe11bdb182
+      crc32: "81315163"
+      size: 1859335
+      native_system: fbneo
+      mirror_of: arcade
+    - name: neogeo.zip
+      destination: fba/neogeo.zip
+      required: true
+      sha1: deb62b0074b8cae4f162c257662136733cfc76ad
+      md5: 00dad01abdbf8ea9e79ad2fe11bdb182
+      crc32: "81315163"
+      size: 1859335
+      native_system: fba
+      mirror_of: arcade
+    - name: neogeo.zip
+      destination: mame/neogeo.zip
+      required: true
+      sha1: deb62b0074b8cae4f162c257662136733cfc76ad
+      md5: 00dad01abdbf8ea9e79ad2fe11bdb182
+      crc32: "81315163"
+      size: 1859335
+      native_system: mame
+      mirror_of: arcade
     - name: nmk004.zip
       destination: arcade/nmk004.zip
       required: true
@@ -272,6 +398,24 @@ systems:
       crc32: a6099353
       size: 3556
       native_system: arcade
+    - name: nmk004.zip
+      destination: fbneo/nmk004.zip
+      required: true
+      sha1: 489256f5e2001070d2ad94c90d255282c71ed274
+      md5: bfacf1a68792d5348f93cf724d2f1dda
+      crc32: a6099353
+      size: 3556
+      native_system: fbneo
+      mirror_of: arcade
+    - name: nmk004.zip
+      destination: fba/nmk004.zip
+      required: true
+      sha1: 489256f5e2001070d2ad94c90d255282c71ed274
+      md5: bfacf1a68792d5348f93cf724d2f1dda
+      crc32: a6099353
+      size: 3556
+      native_system: fba
+      mirror_of: arcade
     - name: pgm.zip
       destination: arcade/pgm.zip
       required: true
@@ -280,6 +424,33 @@ systems:
       crc32: bf3dd2ef
       size: 2094636
       native_system: arcade
+    - name: pgm.zip
+      destination: fbneo/pgm.zip
+      required: true
+      sha1: c0c001ec80fa860857000f4cfc9844a28498a355
+      md5: 87cc944eef4c671aa2629a8ba48a08e0
+      crc32: bf3dd2ef
+      size: 2094636
+      native_system: fbneo
+      mirror_of: arcade
+    - name: pgm.zip
+      destination: fba/pgm.zip
+      required: true
+      sha1: c0c001ec80fa860857000f4cfc9844a28498a355
+      md5: 87cc944eef4c671aa2629a8ba48a08e0
+      crc32: bf3dd2ef
+      size: 2094636
+      native_system: fba
+      mirror_of: arcade
+    - name: pgm.zip
+      destination: mame/pgm.zip
+      required: true
+      sha1: c0c001ec80fa860857000f4cfc9844a28498a355
+      md5: 87cc944eef4c671aa2629a8ba48a08e0
+      crc32: bf3dd2ef
+      size: 2094636
+      native_system: mame
+      mirror_of: arcade
     - name: skns.zip
       destination: arcade/skns.zip
       required: true
@@ -288,6 +459,33 @@ systems:
       crc32: 5692af22
       size: 924762
       native_system: arcade
+    - name: skns.zip
+      destination: fbneo/skns.zip
+      required: true
+      sha1: 4257bd14b541fafbd555cb98ba079a3416a45934
+      md5: 3f956c4e7008804cb47cbde49bd5b908
+      crc32: 5692af22
+      size: 924762
+      native_system: fbneo
+      mirror_of: arcade
+    - name: skns.zip
+      destination: fba/skns.zip
+      required: true
+      sha1: 4257bd14b541fafbd555cb98ba079a3416a45934
+      md5: 3f956c4e7008804cb47cbde49bd5b908
+      crc32: 5692af22
+      size: 924762
+      native_system: fba
+      mirror_of: arcade
+    - name: skns.zip
+      destination: mame/skns.zip
+      required: true
+      sha1: 4257bd14b541fafbd555cb98ba079a3416a45934
+      md5: 3f956c4e7008804cb47cbde49bd5b908
+      crc32: 5692af22
+      size: 924762
+      native_system: mame
+      mirror_of: arcade
     - name: ym2608.zip
       destination: arcade/ym2608.zip
       required: true
@@ -296,6 +494,24 @@ systems:
       crc32: 5b4c29c4
       size: 7609
       native_system: arcade
+    - name: ym2608.zip
+      destination: fbneo/ym2608.zip
+      required: true
+      sha1: 06fc753d015b43ca1787f4cfd9331b1674202e64
+      md5: 79ae0d2bb1901b7e606b6dc339b79a97
+      crc32: 5b4c29c4
+      size: 7609
+      native_system: fbneo
+      mirror_of: arcade
+    - name: ym2608.zip
+      destination: fba/ym2608.zip
+      required: true
+      sha1: 06fc753d015b43ca1787f4cfd9331b1674202e64
+      md5: 79ae0d2bb1901b7e606b6dc339b79a97
+      crc32: 5b4c29c4
+      size: 7609
+      native_system: fba
+      mirror_of: arcade
     - name: naomi2.zip
       destination: arcade/naomi2.zip
       required: true
@@ -3005,6 +3221,30 @@ systems:
       sha1: b68c05f5cd86bf03cb38a643a723b7a97b759531
       md5: 81f4336c1de607dd0865011c0447052e
       crc32: 9ba4c32f
+      size: 4194304
+      native_system: ps2
+    - name: ps2-0200j-20040614.bin
+      destination: ps2/ps2-0200j-20040614.bin
+      required: true
+      sha1: 224ab5704ab719edeb05ca1d835812252c97c1b3
+      md5: 0eee5d1c779aa50e94edd168b4ebf42e
+      crc32: 2f314730
+      size: 4194304
+      native_system: ps2
+    - name: ps2-0200a-20040614.bin
+      destination: ps2/ps2-0200a-20040614.bin
+      required: true
+      sha1: 7a62e5f48603582707e9898eb055ea3eaee50d4c
+      md5: d333558cc14561c1fdc334c75d5f37b7
+      crc32: 7ebd68de
+      size: 4194304
+      native_system: ps2
+    - name: ps2-0200e-20040614.bin
+      destination: ps2/ps2-0200e-20040614.bin
+      required: true
+      sha1: 434bc0b4eb4827da0773ec0795aadc5162569a07
+      md5: dc752f160044f2ed5fc1f4964db2a095
+      crc32: 6f8e3c29
       size: 4194304
       native_system: ps2
     - name: ps2-0200ed-20040614.bin

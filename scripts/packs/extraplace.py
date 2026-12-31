@@ -137,6 +137,9 @@ def _detect_slug_structure(config: dict) -> tuple[bool, dict[str, str]]:
         if not files:
             continue
         total_systems_with_files += 1
+        # A system's folder is the one of its own files: a copy mirrored
+        # into another slug's folder (RomM's fbneo/neogeo.zip) names none.
+        mirror_only = all(f.get("mirror_of") for f in files)
         slugs: set[str] = set()
         for f in files:
             d = f.get("destination", "")
@@ -144,7 +147,8 @@ def _detect_slug_structure(config: dict) -> tuple[bool, dict[str, str]]:
                 total_files += 1
                 if "/" in d:
                     files_with_slash += 1
-                    slugs.add(d.split("/", 1)[0])
+                    if mirror_only or not f.get("mirror_of"):
+                        slugs.add(d.split("/", 1)[0])
         if len(slugs) == 1:
             sys_to_slug[sys_id] = slugs.pop()
 

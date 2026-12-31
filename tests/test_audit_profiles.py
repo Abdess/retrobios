@@ -536,6 +536,54 @@ class RommNeoGeoFoldersGetTheirBios(unittest.TestCase):
         self.assertNotIn("neogeoaes/pgm.zip", text)
 
 
+class RommRomsetFoldersGetTheirBios(unittest.TestCase):
+    """RomM's fbneo, fba and mame platforms run the arcade cores on sets of
+    their own folder and read firmware there, and RomM 5.5.2 verifies an
+    arcade BIOS in any arcade platform's folder. Their folders held none."""
+
+    def test_each_folder_takes_the_sets_its_cores_open(self):
+        from model.profiles import load_emulator_profiles
+        from scripts.scraper.romm_scraper import FIRMWARE_MIRRORS, SLUG_MAP
+
+        profiles = load_emulator_profiles(str(REPO_ROOT / "emulators"))
+        arcade = FIRMWARE_MIRRORS["arcade"]
+        cores = {"fbneo": ("fbneo",), "fba": ("fbneo",), "mame": ("mame2003", "mame2003_plus")}
+        for slug, names in cores.items():
+            self.assertEqual(SLUG_MAP[slug], "arcade")
+            opened = {
+                str(entry.get("archive") or entry.get("name"))
+                for name in names for entry in profiles[name].get("files", [])
+            }
+            self.assertTrue(arcade[slug])
+            self.assertLessEqual(set(arcade[slug]), opened, slug)
+
+    def test_a_mirrored_copy_names_no_folder_for_its_system(self):
+        # arcade's own files sit in arcade/: the copies in fbneo/, fba/ and
+        # mame/ left the system with four folders, so with none, and every
+        # arcade core file lost its place.
+        from scripts.packs.extraplace import _detect_slug_structure
+
+        def entry(slug: str, mirror: str | None = None) -> dict:
+            return {"destination": f"{slug}/neogeo.zip", **({"mirror_of": mirror} if mirror else {})}
+
+        config = {"systems": {
+            "arcade": {"files": [entry("arcade"), entry("fbneo", "arcade"), entry("mame", "arcade")]},
+            "snk-neogeo-aes": {"files": [entry("neogeoaes", "arcade")]},
+            "nintendo-ds": {"files": [{"destination": "nds/bios7.bin"}]},
+        }}
+        slug_based, sys_to_slug = _detect_slug_structure(config)
+        self.assertTrue(slug_based)
+        self.assertEqual(sys_to_slug["arcade"], "arcade")
+        self.assertEqual(sys_to_slug["snk-neogeo-aes"], "neogeoaes")
+
+    def test_the_platform_file_carries_them(self):
+        text = (REPO_ROOT / "platforms" / "romm.yml").read_text(encoding="utf-8")
+        for destination in ("fbneo/neogeo.zip", "fba/pgm.zip", "mame/neogeo.zip"):
+            self.assertIn(f"destination: {destination}", text)
+        self.assertNotIn("destination: mame/cchip.zip", text)
+        self.assertNotIn("destination: fbneo/naomi.zip", text)
+
+
 class AProfilePathIsTheEmulatorsNotOurs(unittest.TestCase):
     """No guard stopped a profile `path:` naming .variants/, our storage:
     the pack would write the file where no emulator reads."""

@@ -7,10 +7,13 @@ Source: https://github.com/rommapp/romm
 Format: JSON fixture mapping "slug:filename" to {size, crc, md5, sha1}
 Hash: SHA1 primary (all four hashes available per entry)
 
-RomM stores known BIOS hashes in known_bios_files.json. At startup, the
-fixture is loaded into Redis. When scanning or uploading firmware, RomM
-verifies: file size must match AND at least one hash (MD5, SHA1, CRC32)
-must match (firmware.py:verify_file_hashes).
+RomM stores known BIOS hashes in known_bios_files.json, read through its
+fixture store. When scanning or uploading firmware, RomM verifies: file
+size must match AND at least one hash (MD5, SHA1, CRC32) must match the
+entry of that name (firmware.py:verify_file_hashes). An arcade or Neo Geo
+platform is read under the arcade key (firmware.py:25, 81-83). A file whose
+name has no entry verifies when its size and MD5 or SHA1 are those of any
+known BIOS (firmware.py:96-102).
 
 RomM hashes files as opaque blobs (no ZIP content inspection). Arcade
 BIOS ZIPs are matched by their container hash, which varies by MAME
@@ -68,6 +71,8 @@ SLUG_MAP: dict[str, str] = {
     "doom": "doom",
     "enterprise": "enterprise-64-128",
     "fairchild-channel-f": "fairchild-channel-f",
+    "fba": "arcade",
+    "fbneo": "arcade",
     "fds": "nintendo-fds",
     "gamegear": "sega-game-gear",
     "gb": "nintendo-gb",
@@ -78,6 +83,7 @@ SLUG_MAP: dict[str, str] = {
     "j2me": "j2me",
     "lynx": "atari-lynx",
     "mac": "apple-macintosh-ii",
+    "mame": "arcade",
     "msx": "microsoft-msx",
     "msx2": "microsoft-msx",
     "nds": "nintendo-ds",
@@ -125,9 +131,27 @@ SLUG_MAP: dict[str, str] = {
 # fbneo, as arcade does (emulatorjs_cores.py:10-21), and fbneo boots every Neo Geo
 # game from neogeo.zip, but the fixture gives it to arcade alone. None mirrors
 # every file of the slug.
+#
+# The romset slugs fbneo, fba and mame run the arcade cores on sets of their
+# own folder (emulatorjs_cores.py:17-19), and RomM verifies an arcade BIOS
+# left in any arcade platform's folder against the arcade entries
+# (backend/models/firmware.py:25, 81-83). Each takes the sets its cores open:
+# FinalBurn Neo for fbneo and fba, MAME 2003 and 2003-Plus for mame.
+_FBNEO_SETS = (
+    "bubsys.zip", "cchip.zip", "decocass.zip", "isgsm.zip", "midssio.zip",
+    "neogeo.zip", "nmk004.zip", "pgm.zip", "skns.zip", "ym2608.zip",
+)
+_MAME2003_SETS = ("decocass.zip", "neogeo.zip", "pgm.zip", "skns.zip")
+
 FIRMWARE_MIRRORS: dict[str, dict[str, tuple[str, ...] | None]] = {
     "tg16": {"turbografx-cd": None},
-    "arcade": {"neogeoaes": ("neogeo.zip",), "neogeomvs": ("neogeo.zip",)},
+    "arcade": {
+        "neogeoaes": ("neogeo.zip",),
+        "neogeomvs": ("neogeo.zip",),
+        "fbneo": _FBNEO_SETS,
+        "fba": _FBNEO_SETS,
+        "mame": _MAME2003_SETS,
+    },
 }
 
 
