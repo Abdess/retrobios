@@ -1616,15 +1616,6 @@
    "sha256": "b0dd0be2ae50cae4d2940d6bbdd4efdcf973c91a7bc1943970bb5ff6b860e2eb",
    "size": 120000
   },
-  "13c5e692c7acf2ec8243ac421d58fdf69c6c2370": {
-   "crc32": "9befb7a1",
-   "left": "2026-10-20",
-   "md5": "866dbf59a0e2d849de2365e1c953cc97",
-   "name": "p2crosshair.bmp",
-   "path": "bios/Sega/Model 3/Assets/p2crosshair.bmp",
-   "sha256": "3dcc570b7728cfbff314a6305c9c0f933c5fa82153c6d50c3b1e780c3615f33e",
-   "size": 295992
-  },
   "13d12e2b1282abe22308e7f94c6d08aeedb931f5": {
    "crc32": "257f90ea",
    "left": "2026-10-20",
@@ -7359,15 +7350,6 @@
    "path": "bios/Other/speccy/COUPE.ROM",
    "sha256": "04bcf498292125fa7143053c9ad2f92eade565b544a1b9b8a9ebd5f8d2621fad",
    "size": 32768
-  },
-  "581cea232c296c7bd76f3101c3ae1bffdf5abf08": {
-   "crc32": "f78e0257",
-   "left": "2026-10-20",
-   "md5": "9012018f50f707c1707009346eb5d18b",
-   "name": "p1crosshair.bmp",
-   "path": "bios/Sega/Model 3/Assets/p1crosshair.bmp",
-   "sha256": "60920f5a98f37f1e0348df0bda0430e20327bea86bced7024f72f4ffddafc930",
-   "size": 295992
   },
   "582254842091d9f6263652f06c6a86bd54dcf736": {
    "crc32": "e7bbb552",
