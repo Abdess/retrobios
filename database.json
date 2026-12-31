@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:08:33Z",
-  "total_files": 23068,
-  "total_size": 17965606658,
+  "generated_at": "2026-12-31T11:14:01Z",
+  "total_files": 23070,
+  "total_size": 17973774011,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -36639,6 +36639,16 @@
       "crc32": "d50e6275",
       "adler32": "5ae989a1"
     },
+    "7554061aa6f928bd41acdbcafe2d20322a0e188c": {
+      "path": "bios/Commodore/Amiga/.variants/whdload_db.json.932a2c1b",
+      "name": "whdload_db.json",
+      "size": 6750282,
+      "sha1": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
+      "md5": "932a2c1b886e6daf87f0e72ed7533146",
+      "sha256": "cca5012f0963cd08df48b6a841e944947269afa0a8ce05b0d0cc14db2ae0097c",
+      "crc32": "b2267d3c",
+      "adler32": "95735c5c"
+    },
     "bc88b7a664b1b2229a9a9870914b9a7104eaf1aa": {
       "path": "bios/Commodore/Amiga/.variants/whdload_db.json.b6012c4c",
       "name": "whdload_db.json",
@@ -39139,6 +39149,16 @@
       "crc32": "2c609194",
       "adler32": "5700f485"
     },
+    "c978777218a2cd0f94be5868da2725c869dd4ab6": {
+      "path": "bios/Commodore/Amiga/fs-uae.dat",
+      "name": "fs-uae.dat",
+      "size": 1254751,
+      "sha1": "c978777218a2cd0f94be5868da2725c869dd4ab6",
+      "md5": "ca11b89fff4bcd6252ae5e86096fd764",
+      "sha256": "2e2a0a71e50e0b7ddfd80b2d2a140f04c0958fa338813dae226eee13a74aceec",
+      "crc32": "ac63541a",
+      "adler32": "80538169"
+    },
     "f1952b97e0fa7661e99efb4954e0a86371952c1d": {
       "path": "bios/Commodore/Amiga/kick02019.AROS",
       "name": "kick02019.AROS",
@@ -39743,15 +39763,15 @@
       "crc32": "c79884ee",
       "adler32": "574947d3"
     },
-    "7554061aa6f928bd41acdbcafe2d20322a0e188c": {
+    "f435156c114458fcfa51ef7413d5baec63c1c04e": {
       "path": "bios/Commodore/Amiga/whdboot/game-data/whdload_db.json",
       "name": "whdload_db.json",
-      "size": 6750282,
-      "sha1": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
-      "md5": "932a2c1b886e6daf87f0e72ed7533146",
-      "sha256": "cca5012f0963cd08df48b6a841e944947269afa0a8ce05b0d0cc14db2ae0097c",
-      "crc32": "b2267d3c",
-      "adler32": "95735c5c"
+      "size": 6912602,
+      "sha1": "f435156c114458fcfa51ef7413d5baec63c1c04e",
+      "md5": "91524030fbefc91c5c250c41df7caba2",
+      "sha256": "21f9dd1db70e2dcc69d4a53f98ac978b48f79d963959d4cc2efa39764c5ef7f1",
+      "crc32": "810ca5c9",
+      "adler32": "b1480a81"
     },
     "f717cb754078a350908e2839b3095843ccd90fa7": {
       "path": "bios/Commodore/Amiga/whdboot/host-quit",
@@ -239932,6 +239952,7 @@
       "a491e6bc79db7e968d35577cee2769a5": "3ae8939c8f1cdd721eabd7d73c2d6277a038672a",
       "d1145ab3a0f89340f94c9e734762c198": "5bc114bba29f60a614a311745b3e2464bfa06846",
       "51d44cd24e16fbb395b1bfefbaacd375": "6540ae1a35080e3dbeacfba5139e4781eb74ca86",
+      "932a2c1b886e6daf87f0e72ed7533146": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
       "b6012c4c6a6c82bbcdd208e4ee47a143": "bc88b7a664b1b2229a9a9870914b9a7104eaf1aa",
       "49fcec5e46d21b935059abde97d4e286": "83b21d0c8b93fc9b9b3b287fde4ec8f3badac5a2",
       "cc609f0d1c905b6e4d1054bb5a7be1ec": "301ec6a69404457d912c89e3fc54095eda9f0e93",
@@ -240158,6 +240179,7 @@
       "4049efef2ffdccda99b866ff9383cf02": "84650266465d18597fd71dee00775930b7e450ee",
       "5233860e8a62dd7f65d99f6a0acfdc5f": "8d682bc172bd2d354ba2db5c9f6745a48937782c",
       "506af98af07c7219f899e3cece96e0eb": "9a91cf456816067a943c18f1bd30effe482d4aaf",
+      "ca11b89fff4bcd6252ae5e86096fd764": "c978777218a2cd0f94be5868da2725c869dd4ab6",
       "186d23cccd9fbd6336d0f988b39dce4d": "f1952b97e0fa7661e99efb4954e0a86371952c1d",
       "4fa7042d73d0f77bf5723cf8430989bf": "8b193a6515e0c8b3555ef4142417208dbbdb025e",
       "1a96ab3177d651a5dba7bfd4d46e4d8e": "afcf89ba9888657703055750287834c042be9287",
@@ -240213,7 +240235,7 @@
       "94bf2832dc8588e4b1b96da05c90d495": "5bd19f9503b59c5d19bfe1c6a6e3b6e7c0e9eae2",
       "6670a9571f235ec31b8bbd48fc18f428": "c3ecdaf43cc554026c8ef1c440a08c81144f810b",
       "3f04bc22c0ac3e2aa1611c3ced93ae74": "b1e841768bf18b0d7d0ffbbe7f7788742b641677",
-      "932a2c1b886e6daf87f0e72ed7533146": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
+      "91524030fbefc91c5c250c41df7caba2": "f435156c114458fcfa51ef7413d5baec63c1c04e",
       "9a42e69421e3148c69be679b18b9444e": "f717cb754078a350908e2839b3095843ccd90fa7",
       "f2f241bf094168cfb9e7805dc2856433": "9fa14825c40a2475a2eba5cf325bd483c447e7c1",
       "1b1e985ea5325a1f46eb7fd9681707bf": "b1a5b826304d3df2a27d7163c6a81a532e040d32",
@@ -270130,8 +270152,9 @@
       ],
       "whdload_db.json": [
         "6540ae1a35080e3dbeacfba5139e4781eb74ca86",
+        "7554061aa6f928bd41acdbcafe2d20322a0e188c",
         "bc88b7a664b1b2229a9a9870914b9a7104eaf1aa",
-        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+        "f435156c114458fcfa51ef7413d5baec63c1c04e"
       ],
       "6570-036.rom": [
         "83b21d0c8b93fc9b9b3b287fde4ec8f3badac5a2"
@@ -270795,6 +270818,9 @@
       ],
       "zeus-040.rom": [
         "9a91cf456816067a943c18f1bd30effe482d4aaf"
+      ],
+      "fs-uae.dat": [
+        "c978777218a2cd0f94be5868da2725c869dd4ab6"
       ],
       "kick02019.AROS": [
         "f1952b97e0fa7661e99efb4954e0a86371952c1d"
@@ -328541,6 +328567,7 @@
       "8ef13553": "3ae8939c8f1cdd721eabd7d73c2d6277a038672a",
       "ceae68d2": "5bc114bba29f60a614a311745b3e2464bfa06846",
       "d50e6275": "6540ae1a35080e3dbeacfba5139e4781eb74ca86",
+      "b2267d3c": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
       "9712274c": "bc88b7a664b1b2229a9a9870914b9a7104eaf1aa",
       "4a3fc332": "83b21d0c8b93fc9b9b3b287fde4ec8f3badac5a2",
       "2a77eec4": "301ec6a69404457d912c89e3fc54095eda9f0e93",
@@ -328767,6 +328794,7 @@
       "31e057f0": "84650266465d18597fd71dee00775930b7e450ee",
       "c5ae45d4": "8d682bc172bd2d354ba2db5c9f6745a48937782c",
       "2c609194": "9a91cf456816067a943c18f1bd30effe482d4aaf",
+      "ac63541a": "c978777218a2cd0f94be5868da2725c869dd4ab6",
       "786d1739": "f1952b97e0fa7661e99efb4954e0a86371952c1d",
       "805fb428": "8b193a6515e0c8b3555ef4142417208dbbdb025e",
       "b5f86782": "afcf89ba9888657703055750287834c042be9287",
@@ -328822,7 +328850,7 @@
       "c59aab67": "5bd19f9503b59c5d19bfe1c6a6e3b6e7c0e9eae2",
       "9df148c1": "c3ecdaf43cc554026c8ef1c440a08c81144f810b",
       "c79884ee": "b1e841768bf18b0d7d0ffbbe7f7788742b641677",
-      "b2267d3c": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
+      "810ca5c9": "f435156c114458fcfa51ef7413d5baec63c1c04e",
       "3069c8f9": "f717cb754078a350908e2839b3095843ccd90fa7",
       "f5d4f3c8": "9fa14825c40a2475a2eba5cf325bd483c447e7c1",
       "dd409902": "b1a5b826304d3df2a27d7163c6a81a532e040d32",
@@ -351610,6 +351638,7 @@
       "99b5442273d01c10a5b2792b7c0c534b17c734aa0334dde472bbe6ebcbbfb615": "3ae8939c8f1cdd721eabd7d73c2d6277a038672a",
       "d78ab119983d6960e3ae1accaf42c5d5c3ca4c7e7c7e00479afb3ff5ba0ab03d": "5bc114bba29f60a614a311745b3e2464bfa06846",
       "836357cb2f82cfe35e419d0e3dc6f07cff217cda9714dee19a00763547f0af56": "6540ae1a35080e3dbeacfba5139e4781eb74ca86",
+      "cca5012f0963cd08df48b6a841e944947269afa0a8ce05b0d0cc14db2ae0097c": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
       "a20a48eea0ec31522f3f97b5cb8cf70bddac5c60897759f6bbb8f6850b00e025": "bc88b7a664b1b2229a9a9870914b9a7104eaf1aa",
       "5616a4105d5bd4c2a566b474203fd624ac1a3c454e4c900c7ef2f97c83464418": "83b21d0c8b93fc9b9b3b287fde4ec8f3badac5a2",
       "61f4381ebe81b7fcaf71d79db2d834419f165e3c3b818131ae6d778a485b93ce": "301ec6a69404457d912c89e3fc54095eda9f0e93",
@@ -351836,6 +351865,7 @@
       "591656344633c4515068ed0537545c97f66b226be4c6194facedffb1af1f23e3": "84650266465d18597fd71dee00775930b7e450ee",
       "16694693f3653423615760dfd346502b20e6e26c3a3322f483c5549eb87ff241": "8d682bc172bd2d354ba2db5c9f6745a48937782c",
       "03757d13f305b184cbb7d19a854e82cf43929e4661eaa10cc43d71b88ff21abc": "9a91cf456816067a943c18f1bd30effe482d4aaf",
+      "2e2a0a71e50e0b7ddfd80b2d2a140f04c0958fa338813dae226eee13a74aceec": "c978777218a2cd0f94be5868da2725c869dd4ab6",
       "2bca61323950fbbe2472bb1cdab99311a5df6a78c8f7ae6a8819656629bf9dd2": "f1952b97e0fa7661e99efb4954e0a86371952c1d",
       "ba7965b27c553a517de3c7c81988a6bb6b3a12ceef465a0a4f6d30a6ff811b7c": "8b193a6515e0c8b3555ef4142417208dbbdb025e",
       "77e887932c8dc94782bbaebe3bc4e7e9f4dac318195db9709a695723a894072d": "afcf89ba9888657703055750287834c042be9287",
@@ -351891,7 +351921,7 @@
       "3e709afeb8506a88fc8a43c05fd056825e0f06bd95cf48f81338733e7d521a39": "5bd19f9503b59c5d19bfe1c6a6e3b6e7c0e9eae2",
       "5e66d140e12b09769ba0bba87dc5a6f683261fd40eb43b94c390d1c62db1adb5": "c3ecdaf43cc554026c8ef1c440a08c81144f810b",
       "2cc5bebf1b97a8dd35359652e655c1d5ebbded8922f93f42170cd351a06c067b": "b1e841768bf18b0d7d0ffbbe7f7788742b641677",
-      "cca5012f0963cd08df48b6a841e944947269afa0a8ce05b0d0cc14db2ae0097c": "7554061aa6f928bd41acdbcafe2d20322a0e188c",
+      "21f9dd1db70e2dcc69d4a53f98ac978b48f79d963959d4cc2efa39764c5ef7f1": "f435156c114458fcfa51ef7413d5baec63c1c04e",
       "31bf26b3ade19706f029f023415b6becf4283993ff89d1d6956bb016626b895e": "f717cb754078a350908e2839b3095843ccd90fa7",
       "53c6053fb5ef9068db57d62c6565dfa30365d35349824525f02aa715962c446a": "9fa14825c40a2475a2eba5cf325bd483c447e7c1",
       "2de4d06b4aa2a1b1129cc641a01cbac7e631de362dbd6fe2129eec7336afad53": "b1a5b826304d3df2a27d7163c6a81a532e040d32",
@@ -399967,6 +399997,15 @@
       ".variants/whdload_db.json.51d44cd2": [
         "6540ae1a35080e3dbeacfba5139e4781eb74ca86"
       ],
+      "Commodore/Amiga/.variants/whdload_db.json.932a2c1b": [
+        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+      ],
+      "Amiga/.variants/whdload_db.json.932a2c1b": [
+        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+      ],
+      ".variants/whdload_db.json.932a2c1b": [
+        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+      ],
       "Commodore/Amiga/.variants/whdload_db.json.b6012c4c": [
         "bc88b7a664b1b2229a9a9870914b9a7104eaf1aa"
       ],
@@ -401899,6 +401938,12 @@
       "expansion/zeus-040.rom": [
         "9a91cf456816067a943c18f1bd30effe482d4aaf"
       ],
+      "Commodore/Amiga/fs-uae.dat": [
+        "c978777218a2cd0f94be5868da2725c869dd4ab6"
+      ],
+      "Amiga/fs-uae.dat": [
+        "c978777218a2cd0f94be5868da2725c869dd4ab6"
+      ],
       "Commodore/Amiga/kick02019.AROS": [
         "f1952b97e0fa7661e99efb4954e0a86371952c1d"
       ],
@@ -402452,16 +402497,16 @@
         "b1e841768bf18b0d7d0ffbbe7f7788742b641677"
       ],
       "Commodore/Amiga/whdboot/game-data/whdload_db.json": [
-        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+        "f435156c114458fcfa51ef7413d5baec63c1c04e"
       ],
       "Amiga/whdboot/game-data/whdload_db.json": [
-        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+        "f435156c114458fcfa51ef7413d5baec63c1c04e"
       ],
       "whdboot/game-data/whdload_db.json": [
-        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+        "f435156c114458fcfa51ef7413d5baec63c1c04e"
       ],
       "game-data/whdload_db.json": [
-        "7554061aa6f928bd41acdbcafe2d20322a0e188c"
+        "f435156c114458fcfa51ef7413d5baec63c1c04e"
       ],
       "Commodore/Amiga/whdboot/host-quit": [
         "f717cb754078a350908e2839b3095843ccd90fa7"

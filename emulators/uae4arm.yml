@@ -1,12 +1,12 @@
 emulator: "UAE4ARM"
-type: libretro
+type: standalone + libretro
 core_classification: community_fork
 cores: [uae4arm, "uae4arm_32b"]
 source: "https://github.com/libretro/uae4arm-libretro"
-upstream: "https://github.com/PandTomB/uae4arm"
-profiled_date: "2026-03-25"
-source_commit: "26f444f01771f0dfa2fa652906ff8222e92e476e"
-upstream_commit: "161ddbaafe90a9747e9fb9c65ee4f38c163f335e"
+upstream: "https://github.com/Chips-fr/uae4arm-rpi"
+profiled_date: "2026-12-31"
+source_commit: "b4bbaf6483dc6eb150ff455cd8c49456eb2dcb61"
+upstream_commit: "fc1cb90afd6b5c6d9bb933d111c4c99c90f37688"
 core_version: "0.5"
 version_basis:
   kind: file
@@ -15,56 +15,951 @@ version_basis:
 display_name: "Commodore - Amiga (UAE4ARM)"
 systems:
   - commodore-amiga
+  - commodore-cd32
+  - commodore-cdtv
+standalone_directories:
+  - "getcwd"
 
 notes: |
-  ARM-optimized Amiga emulator by TomB, ported to libretro by Chips-fr.
-  Based on an older uae4arm version, intended for low-powered ARM hardware
-  where PUAE cannot maintain full speed.
+  Amiga emulator with an ARM JIT, by TomB and Chips-fr. One source tree
+  builds the SDL program (Makefile) and the libretro core
+  (Makefile.libretro).
 
-  Core options expose three models: A500, A600, A1200. Each selects its
-  Kickstart ROM automatically. Extended ROMs (CDTV/CD32) can be set via
-  .uae config files but CD32/CDTV hardware emulation is absent from
-  this port (no akiko chip, CD support listed as missing).
+  The core's Model option is Auto, A500, A600, A1200, CDTV or CD32. Auto
+  takes CDTV or CD32 for cue, ccd and iso content, A1200 when the path holds
+  aga or amiga1200, A600 for hdf and lha (A1200 with cd32 in the path) and
+  A500 for the rest (libretro/core/libretro-core.cpp:426-468). Each model
+  names its Kickstart, and CDTV and CD32 their extended ROM, in the system
+  directory (libretro/core/libretro-core.cpp:772-883).
 
-  Built-in AROS Kickstart replacement used as fallback when no ROM is found.
+  A Kickstart that is not there is looked for by the same file name among
+  the images the ROM scan found, then the embedded AROS ROM replaces it
+  (src/memory.cpp:797-824, 1133-1141). No hash is checked on a named ROM.
+  A missing extended ROM is reported and the machine starts without it
+  (src/memory.cpp:642-646).
 
-  Cloanto-encrypted ROMs require rom.key in the system directory.
+  Both builds scan a kickstarts folder at start, without descending into
+  its folders: <system>/uae4arm/kickstarts for the core
+  (/mnt/sdcard/uae4arm/kickstarts on Android,
+  ux0:/data/retroarch/system/uae4arm/kickstarts on Vita), kickstarts in the
+  working directory for the program (src/od-pandora/pandora.cpp:953-965,
+  752-755). The scan opens rom, adf, key, a500, a1200 and a4000 files and
+  zip, 7z, lha, lzh, lzx and tar archives, and identifies an image by
+  its contents, whatever its name (src/od-pandora/pandora_gui.cpp:206-326).
+  The program's quickstart models take the first ROM of their list that the
+  scan found. The core uses the scanned images for a .uae content file with
+  a quickstart line (src/cfgfile.cpp:3297-3313). conf/adfdir.conf in the
+  same folder can name another ROM folder, and conf/uaeconfig.uae holds the
+  user's default configuration (src/od-pandora/pandora.cpp:757-805,
+  src/main.cpp:793-796).
+
+  Of the expansion ROMs in the ROM table, the build has a board only for the
+  CD32 Full Motion Video cartridge (src/expansion.cpp:2738-2798).
+
+  An lha file starts through WHDLoad. In the default files mode the core
+  extracts its embedded WHDLoad folder to the save directory, in hdfs mode
+  it mounts WHDLoad.hdf and WHDSaves.hdf
+  (libretro/core/libretro-core.cpp:470-617, 643-734). The system directory
+  is mounted as whdcommon:, where the embedded WHDLoad 18.5 reads rom.key
+  and the Kickstart a game asks for. Relocation tables are embedded for
+  kick33180.A500, kick34005.A500, kick40063.A600, kick40068.A1200 and
+  kick40068.A4000.
 
 files:
   - name: "kick34005.A500"
-    description: "Amiga 500 Kickstart v1.3 rev 34.005"
+    mode: libretro
+    system: commodore-amiga
+    description: "Kickstart 1.3 rev 34.5, A500 and CDTV models"
     required: false
     hle_fallback: true
-    source_ref: "source libretro/core/libretro-core.cpp:82, source libretro/core/libretro-core.cpp:833, source src/memory.cpp:745-760"
+    source_ref: "source libretro/core/libretro-core.cpp:82, source libretro/core/libretro-core.cpp:833, source libretro/core/libretro-core.cpp:882, source src/memory.cpp:797-840, source src/memory.cpp:1133-1141"
 
   - name: "kick40063.A600"
-    description: "Amiga 600 Kickstart v3.1 rev 40.063"
+    mode: libretro
+    system: commodore-amiga
+    description: "Kickstart 3.1 rev 40.63, A600 model"
     required: false
     hle_fallback: true
-    source_ref: "source libretro/core/libretro-core.cpp:83, source libretro/core/libretro-core.cpp:789"
+    source_ref: "source libretro/core/libretro-core.cpp:83, source libretro/core/libretro-core.cpp:789, source src/memory.cpp:797-840, source src/memory.cpp:1133-1141"
 
   - name: "kick40068.A1200"
-    description: "Amiga 1200 Kickstart v3.1 rev 40.068"
+    mode: libretro
+    system: commodore-amiga
+    description: "Kickstart 3.1 rev 40.68, A1200 model"
     required: false
     hle_fallback: true
-    source_ref: "source libretro/core/libretro-core.cpp:84, source libretro/core/libretro-core.cpp:415"
+    source_ref: "source libretro/core/libretro-core.cpp:84, source libretro/core/libretro-core.cpp:810, source src/memory.cpp:797-840, source src/memory.cpp:1133-1141"
 
   - name: "kick34005.CDTV"
-    description: "CDTV extended ROM v1.00 rev 34.005"
+    mode: libretro
+    system: commodore-cdtv
+    description: "CDTV extended ROM v1.00"
     required: false
-    source_ref: "source libretro/core/libretro-core.cpp:85, source libretro/core/libretro-core.cpp:834, source src/memory.cpp:640-662"
+    source_ref: "source libretro/core/libretro-core.cpp:85, source libretro/core/libretro-core.cpp:834, source src/memory.cpp:634-692"
 
   - name: "kick40060.CD32"
-    description: "CD32 Kickstart v3.1 rev 40.060"
+    mode: libretro
+    system: commodore-cd32
+    description: "CD32 Kickstart 3.1 rev 40.60"
     required: false
-    source_ref: "source libretro/core/libretro-core.cpp:86, source libretro/core/libretro-core.cpp:856, source src/memory.cpp:745-760"
+    hle_fallback: true
+    source_ref: "source libretro/core/libretro-core.cpp:86, source libretro/core/libretro-core.cpp:856, source src/memory.cpp:797-840, source src/memory.cpp:1133-1141"
+    note: "An image of 1 MB or more also supplies the extended ROM when kick40060.CD32.ext is absent."
 
   - name: "kick40060.CD32.ext"
-    description: "CD32 extended ROM rev 40.060"
+    mode: libretro
+    system: commodore-cd32
+    description: "CD32 extended ROM rev 40.60"
     required: false
-    source_ref: "source libretro/core/libretro-core.cpp:87, source libretro/core/libretro-core.cpp:857, source src/memory.cpp:644-662"
+    source_ref: "source libretro/core/libretro-core.cpp:87, source libretro/core/libretro-core.cpp:857, source src/memory.cpp:634-692"
+
+  - name: "kick33180.A500"
+    mode: libretro
+    system: commodore-amiga
+    description: "Kickstart 1.2 rev 33.180 for WHDLoad games"
+    required: false
+    source_ref: "source libretro/core/libretro-core.cpp:619-639, source libretro/retrodep/WHDLoad_files.zip.c"
+
+  - name: "kick40068.A4000"
+    mode: libretro
+    system: commodore-amiga
+    description: "Kickstart 3.1 rev 40.68 of the A4000 for WHDLoad games"
+    required: false
+    source_ref: "source libretro/core/libretro-core.cpp:619-639, source libretro/retrodep/WHDLoad_files.zip.c"
 
   - name: "rom.key"
-    description: "Cloanto Amiga Forever decryption key"
+    path: "rom.key"
+    standalone_path: "kickstarts/rom.key"
+    description: "Cloanto Amiga Forever key, decrypts AMIROMTYPE1 ROM images"
     required: false
-    source_ref: "upstream src/memory.cpp:754 (addkeydir)"
+    source_ref: "source src/rommgr.cpp:851-885, source src/rommgr.cpp:898-974, source src/rommgr.cpp:1655-1668, source src/memory.cpp:835, source libretro/core/libretro-core.cpp:619-639"
+    note: "The core reads it beside the Kickstart and again from uae4arm/kickstarts for the images there."
+
+  - name: "WHDLoad.hdf"
+    mode: libretro
+    system: commodore-amiga
+    description: "WHDLoad boot hard disk image"
+    required: false
+    has_builtin: true
+    source_ref: "source libretro/core/libretro-core.cpp:481-547"
+    note: "Read when whdload mode is hdfs. When it is in neither the system nor the save directory, the core writes its embedded image to the save directory."
+
+  - name: "WHDSaves.hdf"
+    mode: libretro
+    system: commodore-amiga
+    description: "WHDLoad save hard disk image"
+    required: false
+    has_builtin: true
+    source_ref: "source libretro/core/libretro-core.cpp:643-711"
+    note: "Read when whdload mode is hdfs. When it is in neither the system nor the save directory, the core writes its embedded blank image to the save directory."
+
+  - name: "capsimg.so"
+    path: null
+    aliases: ["libcapsimage.so"]
+    description: "CAPS library, opens IPF floppy images"
+    required: false
+    source_ref: "source src/dlopen.cpp:79-95, source src/caps/caps_win32.cpp:66-104"
+    note: "Opened from the working directory, then /usr/lib/capsimg.so, then /usr/lib/libcapsimage.so. The standalone Makefile builds it from the capsimg folder of the sources."
+
+  # ROM images found by the scan of the kickstarts folder
+
+  - name: "KS ROM v23.93 (Velvet).rom"
+    path: "uae4arm/kickstarts/KS ROM v23.93 (Velvet).rom"
+    standalone_path: "kickstarts/KS ROM v23.93 (Velvet).rom"
+    system: commodore-amiga
+    description: "KS ROM Velvet 23.93"
+    required: false
+    size: 131072
+    crc32: "adcb44c9"
+    sha1: "7c36b2ba298da3dace60d0ba8511d47076a40d5c"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:120-121, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "KS ROM v1.0 (A1000)(NTSC).rom"
+    path: "uae4arm/kickstarts/KS ROM v1.0 (A1000)(NTSC).rom"
+    standalone_path: "kickstarts/KS ROM v1.0 (A1000)(NTSC).rom"
+    system: commodore-amiga
+    description: "KS ROM v1.0 (A1000)(NTSC)"
+    required: false
+    size: 262144
+    crc32: "299790ff"
+    sha1: "00c15406beb4b8ab1a16aa66c05860e1a7c1ad79"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:127-128, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "KS ROM v1.1 (A1000)(NTSC).rom"
+    path: "uae4arm/kickstarts/KS ROM v1.1 (A1000)(NTSC).rom"
+    standalone_path: "kickstarts/KS ROM v1.1 (A1000)(NTSC).rom"
+    system: commodore-amiga
+    description: "KS ROM v1.1 (A1000)(NTSC)"
+    required: false
+    size: 262144
+    crc32: "d060572a"
+    sha1: "4192c505d130f446b2ada6bdc91dae730acafb4c"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:129-130, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "KS ROM v1.1 (A1000)(PAL).rom"
+    path: "uae4arm/kickstarts/KS ROM v1.1 (A1000)(PAL).rom"
+    standalone_path: "kickstarts/KS ROM v1.1 (A1000)(PAL).rom"
+    system: commodore-amiga
+    description: "KS ROM v1.1 (A1000)(PAL)"
+    required: false
+    size: 262144
+    crc32: "ec86dae2"
+    sha1: "16df8b5fd524c5a1c7584b2457ac15aff9e3ad6d"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:131-132, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4982-5033"
+    note: "Third choice of the A500 models with Kickstart 1.2."
+
+  - name: "KS ROM v1.2 (A1000).rom"
+    path: "uae4arm/kickstarts/KS ROM v1.2 (A1000).rom"
+    standalone_path: "kickstarts/KS ROM v1.2 (A1000).rom"
+    system: commodore-amiga
+    description: "KS ROM v1.2 (A1000)"
+    required: false
+    size: 262144
+    crc32: "9ed783d0"
+    sha1: "6a7bfb5dbd6b8f179f03da84d8d9528267b6273b"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:133-134, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4982-5033"
+    note: "Second choice of the A500 models with Kickstart 1.2."
+
+  - name: "amiga-os-120.rom"
+    path: "uae4arm/kickstarts/amiga-os-120.rom"
+    standalone_path: "kickstarts/amiga-os-120.rom"
+    system: commodore-amiga
+    description: "KS ROM v1.2 (A500,A1000,A2000)"
+    required: false
+    size: 262144
+    crc32: "a6ce1636"
+    sha1: "11f9e62cf299f72184835b7b2a70a16333fc0d88"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:135-136, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4982-5033"
+    note: "First choice of the A500 models with Kickstart 1.2."
+
+  - name: "amiga-os-130.rom"
+    path: "uae4arm/kickstarts/amiga-os-130.rom"
+    standalone_path: "kickstarts/amiga-os-130.rom"
+    system: commodore-amiga
+    description: "KS ROM v1.3 (A500,A1000,A2000)"
+    required: false
+    size: 262144
+    crc32: "c4f0f55f"
+    sha1: "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:137-138, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4982-5033"
+    note: "First choice of the A500 and CDTV models with Kickstart 1.3."
+
+  - name: "KS ROM v1.3 (A3000)(SK).rom"
+    path: "uae4arm/kickstarts/KS ROM v1.3 (A3000)(SK).rom"
+    standalone_path: "kickstarts/KS ROM v1.3 (A3000)(SK).rom"
+    system: commodore-amiga
+    description: "KS ROM v1.3 (A3000)(SK)"
+    required: false
+    size: 262144
+    crc32: "e0f37258"
+    sha1: "c39bd9094d4e5f4e28c1411f3086950406062e87"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:139-140, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4982-5033"
+    note: "Second choice of the A500 and CDTV models with Kickstart 1.3."
+
+  - name: "KS ROM v1.4 (A3000).rom"
+    path: "uae4arm/kickstarts/KS ROM v1.4 (A3000).rom"
+    standalone_path: "kickstarts/KS ROM v1.4 (A3000).rom"
+    system: commodore-amiga
+    description: "KS ROM v1.4 (A3000)"
+    required: false
+    size: 524288
+    crc32: "bc0ec13f"
+    sha1: "f76316bf36dff14b20fa349ed02e4b11dd932b07"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:141-142, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "amiga-os-204.rom"
+    path: "uae4arm/kickstarts/amiga-os-204.rom"
+    standalone_path: "kickstarts/amiga-os-204.rom"
+    system: commodore-amiga
+    description: "KS ROM v2.04 (A500+)"
+    required: false
+    size: 524288
+    crc32: "c3bdb240"
+    sha1: "c5839f5cb98a7a8947065c3ed2f14f5f42e334a1"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:145-146, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4960-4979"
+    note: "First choice of the A500+ model."
+
+  - name: "KS ROM v2.05 (A600).rom"
+    path: "uae4arm/kickstarts/KS ROM v2.05 (A600).rom"
+    standalone_path: "kickstarts/KS ROM v2.05 (A600).rom"
+    system: commodore-amiga
+    description: "KS ROM v2.05 (A600)"
+    required: false
+    size: 524288
+    crc32: "83028fb5"
+    sha1: "87508de834dc7eb47359cede72d2e3c8a2e5d8db"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:147-148, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4935-4957"
+    note: "Third choice of the A600 model."
+
+  - name: "KS ROM v2.05 (A600HD).rom"
+    path: "uae4arm/kickstarts/KS ROM v2.05 (A600HD).rom"
+    standalone_path: "kickstarts/KS ROM v2.05 (A600HD).rom"
+    system: commodore-amiga
+    description: "KS ROM v2.05 (A600HD)"
+    required: false
+    size: 524288
+    crc32: "64466c2a"
+    sha1: "f72d89148dac39c696e30b10859ebc859226637b"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:149-150, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4935-4957"
+    note: "Second choice of the A600 model."
+
+  - name: "amiga-os-205-a600.rom"
+    path: "uae4arm/kickstarts/amiga-os-205-a600.rom"
+    standalone_path: "kickstarts/amiga-os-205-a600.rom"
+    system: commodore-amiga
+    description: "KS ROM v2.05 (A600HD)"
+    required: false
+    size: 524288
+    crc32: "43b0df7b"
+    sha1: "02843c4253bbd29aba535b0aa3bd9a85034ecde4"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:151-152, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4935-4957"
+    note: "First choice of the A600 model."
+
+  - name: "KS ROM v2.04 (A3000).rom"
+    path: "uae4arm/kickstarts/KS ROM v2.04 (A3000).rom"
+    standalone_path: "kickstarts/KS ROM v2.04 (A3000).rom"
+    system: commodore-amiga
+    description: "KS ROM v2.04 (A3000)"
+    required: false
+    size: 524288
+    crc32: "234a7233"
+    sha1: "d82ebb59afc53540ddf2d7187ecf239b7ea91590"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:153-154, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "amiga-os-300-a1200.rom"
+    path: "uae4arm/kickstarts/amiga-os-300-a1200.rom"
+    standalone_path: "kickstarts/amiga-os-300-a1200.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.0 (A1200)"
+    required: false
+    size: 524288
+    crc32: "6c9b07d2"
+    sha1: "70033828182fffc7ed106e5373a8b89dda76faa5"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:158-159, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4904-4932"
+    note: "First choice of the A1200 model."
+
+  - name: "amiga-os-300-a4000.rom"
+    path: "uae4arm/kickstarts/amiga-os-300-a4000.rom"
+    standalone_path: "kickstarts/amiga-os-300-a4000.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.0 (A4000)"
+    required: false
+    size: 524288
+    crc32: "9e6ac152"
+    sha1: "f0b4e9e29e12218c2d5bd7020e4e785297d91fd7"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:162-163, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4781-4818"
+    note: "Fourth choice of the A4000 model."
+
+  - name: "KS ROM v3.1 (A4000).rom"
+    path: "uae4arm/kickstarts/KS ROM v3.1 (A4000).rom"
+    standalone_path: "kickstarts/KS ROM v3.1 (A4000).rom"
+    system: commodore-amiga
+    description: "KS ROM v3.1 (A4000)"
+    required: false
+    size: 524288
+    crc32: "2b4566f1"
+    sha1: "81c631dd096bbb31d2af90299c76b774db74076c"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:166-167, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4781-4818"
+    note: "Third choice of the A4000 model."
+
+  - name: "amiga-os-310-a600.rom"
+    path: "uae4arm/kickstarts/amiga-os-310-a600.rom"
+    standalone_path: "kickstarts/amiga-os-310-a600.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.1 (A500,A600,A2000)"
+    required: false
+    size: 524288
+    crc32: "fc24ae0d"
+    sha1: "3b7f1493b27e212830f989f26ca76c02049f09ca"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:170-171, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4935-4957"
+    note: "Fourth choice of the A600 model."
+
+  - name: "amiga-os-310-a1200.rom"
+    path: "uae4arm/kickstarts/amiga-os-310-a1200.rom"
+    standalone_path: "kickstarts/amiga-os-310-a1200.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.1 (A1200)"
+    required: false
+    size: 524288
+    crc32: "1483a091"
+    sha1: "e21545723fe8374e91342617604f1b3d703094f1"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:172-173, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4904-4932"
+    note: "Second choice of the A1200 model."
+
+  - name: "amiga-os-310-a3000.rom"
+    path: "uae4arm/kickstarts/amiga-os-310-a3000.rom"
+    standalone_path: "kickstarts/amiga-os-310-a3000.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.1 (A3000)"
+    required: false
+    size: 524288
+    crc32: "efb239cc"
+    sha1: "f8e210d72b4c4853e0c9b85d223ba20e3d1b36ee"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:176-177, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "amiga-os-310.rom"
+    path: "uae4arm/kickstarts/amiga-os-310.rom"
+    standalone_path: "kickstarts/amiga-os-310.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.1 (A4000)(Cloanto)"
+    required: false
+    size: 524288
+    crc32: "43b6dd22"
+    sha1: "c3c481160866e60d085e436a24db3617ff60b5f9"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:180-181, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4904-4932, source src/cfgfile.cpp:4781-4818"
+    note: "Third choice of the A1200 model and second of the A4000 model."
+
+  - name: "amiga-os-310-a4000.rom"
+    path: "uae4arm/kickstarts/amiga-os-310-a4000.rom"
+    standalone_path: "kickstarts/amiga-os-310-a4000.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.1 (A4000)"
+    required: false
+    size: 524288
+    crc32: "d6bae334"
+    sha1: "5fe04842d04a489720f0f4bb0e46948199406f49"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:182-183, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4781-4818"
+    note: "First choice of the A4000 model."
+
+  - name: "amiga-os-310-a4000t.rom"
+    path: "uae4arm/kickstarts/amiga-os-310-a4000t.rom"
+    standalone_path: "kickstarts/amiga-os-310-a4000t.rom"
+    system: commodore-amiga
+    description: "KS ROM v3.1 (A4000T)"
+    required: false
+    size: 524288
+    crc32: "75932c3a"
+    sha1: "b0ec8b84d6768321e01209f11e6248f2f5281a21"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:186-187, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "KS ROM v3.X (A4000)(Cloanto).rom"
+    path: "uae4arm/kickstarts/KS ROM v3.X (A4000)(Cloanto).rom"
+    standalone_path: "kickstarts/KS ROM v3.X (A4000)(Cloanto).rom"
+    system: commodore-amiga
+    description: "KS ROM v3.X (A4000)(Cloanto)"
+    required: false
+    size: 524288
+    crc32: "3ac99edc"
+    sha1: "3cbfc9e1fe396360157bd161de74fc901abee7ec"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:190-191, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "amiga-os-310-cd32.rom"
+    path: "uae4arm/kickstarts/amiga-os-310-cd32.rom"
+    standalone_path: "kickstarts/amiga-os-310-cd32.rom"
+    system: commodore-cd32
+    description: "CD32 KS ROM v3.1"
+    required: false
+    size: 524288
+    crc32: "1e62d4a5"
+    sha1: "3525be8887f79b5929e017b42380a79edfee542d"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:193-194, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4858-4891"
+    note: "CD32 Kickstart when the combined image is absent."
+
+  - name: "amiga-ext-310-cd32.rom"
+    path: "uae4arm/kickstarts/amiga-ext-310-cd32.rom"
+    standalone_path: "kickstarts/amiga-ext-310-cd32.rom"
+    system: commodore-cd32
+    description: "CD32 extended ROM"
+    required: false
+    size: 524288
+    crc32: "87746be2"
+    sha1: "5bef3d628ce59cc02a66e6e4ae0da48f60e78f7f"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:195-196, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4858-4891"
+    note: "CD32 extended ROM when the combined image is absent."
+
+  - name: "cd32-rom-ks-plus-extended.rom"
+    path: "uae4arm/kickstarts/cd32-rom-ks-plus-extended.rom"
+    standalone_path: "kickstarts/cd32-rom-ks-plus-extended.rom"
+    system: commodore-cd32
+    description: "CD32 ROM (KS + extended)"
+    required: false
+    size: 1048576
+    crc32: "f5d4f3c8"
+    sha1: "9fa14825c40a2475a2eba5cf325bd483c447e7c1"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:199-200, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4858-4891"
+    note: "First choice of the CD32 model, Kickstart and extended ROM in one image."
+
+  - name: "cd32fmv.rom"
+    path: "uae4arm/kickstarts/cd32fmv.rom"
+    standalone_path: "kickstarts/cd32fmv.rom"
+    system: commodore-cd32
+    description: "CD32 Full Motion Video Cartridge ROM"
+    required: false
+    size: 262144
+    crc32: "c35c37bf"
+    sha1: "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:204-205, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4858-4891, source src/cd32_fmv.cpp:1460"
+    note: "Second choice for the CD32 Full Motion Video cartridge."
+
+  - name: "cd32fmv-391777-01.rom"
+    path: "uae4arm/kickstarts/cd32fmv-391777-01.rom"
+    standalone_path: "kickstarts/cd32fmv-391777-01.rom"
+    system: commodore-cd32
+    description: "CD32 Full Motion Video Cartridge ROM"
+    required: false
+    size: 262144
+    crc32: "f11158eb"
+    sha1: "94e469a76030dcb299ebc7520aaeef9db54284cf"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:206-207, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4858-4891, source src/cd32_fmv.cpp:1460"
+    note: "First choice for the CD32 Full Motion Video cartridge."
+
+  - name: "amiga-ext-130-cdtv.rom"
+    path: "uae4arm/kickstarts/amiga-ext-130-cdtv.rom"
+    standalone_path: "kickstarts/amiga-ext-130-cdtv.rom"
+    system: commodore-cdtv
+    description: "CDTV extended ROM v1.00"
+    required: false
+    size: 262144
+    crc32: "42baa124"
+    sha1: "7ba40ffa17e500ed9fed041f3424bd81d9c907be"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:209-210, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4821-4856"
+    note: "First choice of the CDTV model for the extended ROM."
+
+  - name: "cdtv-extended-rom-v2.7.rom"
+    path: "uae4arm/kickstarts/cdtv-extended-rom-v2.7.rom"
+    standalone_path: "kickstarts/cdtv-extended-rom-v2.7.rom"
+    system: commodore-cdtv
+    description: "CDTV extended ROM v2.07"
+    required: false
+    size: 262144
+    crc32: "ceae68d2"
+    sha1: "5bc114bba29f60a614a311745b3e2464bfa06846"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:213-214, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4821-4856"
+    note: "Third choice of the CDTV model for the extended ROM."
+
+  - name: "cdtv-a570-extended-rom-v2.30.rom"
+    path: "uae4arm/kickstarts/cdtv-a570-extended-rom-v2.30.rom"
+    standalone_path: "kickstarts/cdtv-a570-extended-rom-v2.30.rom"
+    system: commodore-cdtv
+    description: "CDTV/A570 extended ROM v2.30"
+    required: false
+    size: 262144
+    crc32: "30b54232"
+    sha1: "ed7e461d1fff3cda321631ae42b80e3cd4fa5ebb"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:217-218, source src/od-pandora/pandora_gui.cpp:206-326, source src/cfgfile.cpp:4821-4856"
+    note: "Second choice of the CDTV model for the extended ROM."
+
+  - name: "cdtv-cr-extended-rom-v3.32.rom"
+    path: "uae4arm/kickstarts/cdtv-cr-extended-rom-v3.32.rom"
+    standalone_path: "kickstarts/cdtv-cr-extended-rom-v3.32.rom"
+    system: commodore-cdtv
+    description: "CDTV-CR extended ROM v3.32"
+    required: false
+    size: 262144
+    crc32: "581a85cf"
+    sha1: "d6b8d3f2854eba9b2d5145799529e8b33b85e0b4"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:221-222, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "cdtv-cr-extended-rom-v3.44.rom"
+    path: "uae4arm/kickstarts/cdtv-cr-extended-rom-v3.44.rom"
+    standalone_path: "kickstarts/cdtv-cr-extended-rom-v3.44.rom"
+    system: commodore-cdtv
+    description: "CDTV-CR extended ROM v3.44"
+    required: false
+    size: 262144
+    crc32: "0b7bd64f"
+    sha1: "3b160c5abe79f10ae69243328004bb9e3162b648"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:223-224, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "A1000 bootstrap ROM.rom"
+    path: "uae4arm/kickstarts/A1000 bootstrap ROM.rom"
+    standalone_path: "kickstarts/A1000 bootstrap ROM.rom"
+    system: commodore-amiga
+    description: "A1000 bootstrap ROM"
+    required: false
+    size: 65536
+    crc32: "0b1ad2d0"
+    sha1: "ba93b8b85ca0d83a68225cc33b95050d72d2fdd7"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:226-227, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "The Diagnostic 2.0 (Logica).rom"
+    path: "uae4arm/kickstarts/The Diagnostic 2.0 (Logica).rom"
+    standalone_path: "kickstarts/The Diagnostic 2.0 (Logica).rom"
+    system: commodore-amiga
+    description: "The Diagnostic 2.0 (Logica)"
+    required: false
+    size: 524288
+    crc32: "8484f426"
+    sha1: "ba10d16166b2e2d6177c979c99edf8462b21651e"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:232-233, source src/od-pandora/pandora_gui.cpp:206-326"
+
+  - name: "action-replay-mk-i-v1.00.rom"
+    path: "uae4arm/kickstarts/action-replay-mk-i-v1.00.rom"
+    standalone_path: "kickstarts/action-replay-mk-i-v1.00.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay Mk I v1.00"
+    required: false
+    size: 65536
+    crc32: "2d921771"
+    sha1: "1ead9dda2dad29146441f5ef7218375022e01248"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:235-236, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-replay-mk-i-v1.50.rom"
+    path: "uae4arm/kickstarts/action-replay-mk-i-v1.50.rom"
+    standalone_path: "kickstarts/action-replay-mk-i-v1.50.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay Mk I v1.50"
+    required: false
+    size: 65536
+    crc32: "f82c4258"
+    sha1: "843b433b2c56640e045d5fdc854dc6b1a4964e7c"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:239-240, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-replay-mk-ii-v2.05.rom"
+    path: "uae4arm/kickstarts/action-replay-mk-ii-v2.05.rom"
+    standalone_path: "kickstarts/action-replay-mk-ii-v2.05.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay Mk II v2.05"
+    required: false
+    size: 131072
+    crc32: "1287301f"
+    sha1: "f6601de8888f005072bf562b9f533bbcaf1b0074"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:243-244, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-replay-mk-ii-v2.12.rom"
+    path: "uae4arm/kickstarts/action-replay-mk-ii-v2.12.rom"
+    standalone_path: "kickstarts/action-replay-mk-ii-v2.12.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay Mk II v2.12"
+    required: false
+    size: 131072
+    crc32: "804d0361"
+    sha1: "3194a07a0a82d8b5f2b6aefa3ca581d68ba8762b"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:245-246, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-replay-mk-ii-v2.14.rom"
+    path: "uae4arm/kickstarts/action-replay-mk-ii-v2.14.rom"
+    standalone_path: "kickstarts/action-replay-mk-ii-v2.14.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay Mk II v2.14"
+    required: false
+    size: 131072
+    crc32: "49650e4f"
+    sha1: "255d6df63a4eab0a838eb1a16a267b0959dff634"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:247-248, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-replay-mk-iii-v3.09.rom"
+    path: "uae4arm/kickstarts/action-replay-mk-iii-v3.09.rom"
+    standalone_path: "kickstarts/action-replay-mk-iii-v3.09.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay Mk III v3.09"
+    required: false
+    size: 262144
+    crc32: "0ed9b5aa"
+    sha1: "0ff3170abbf0ca64c9dd93d6ec0c7a01b5436824"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:249-250, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-replay-mk-iii-v3.17.rom"
+    path: "uae4arm/kickstarts/action-replay-mk-iii-v3.17.rom"
+    standalone_path: "kickstarts/action-replay-mk-iii-v3.17.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay Mk III v3.17"
+    required: false
+    size: 262144
+    crc32: "c8a16406"
+    sha1: "5d4987c2e3ffea8b1b02e31430ef190f2db76542"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:253-254, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-replay-1200.rom"
+    path: "uae4arm/kickstarts/action-replay-1200.rom"
+    standalone_path: "kickstarts/action-replay-1200.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Replay 1200"
+    required: false
+    size: 262144
+    crc32: "8d760101"
+    sha1: "0f6ab8342810094ac0642f62ba42f78bc0b07e6a"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:255-256, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "action-cartridge-super-iv-pro-rom-v4.3.rom"
+    path: "uae4arm/kickstarts/action-cartridge-super-iv-pro-rom-v4.3.rom"
+    standalone_path: "kickstarts/action-cartridge-super-iv-pro-rom-v4.3.rom"
+    system: commodore-amiga
+    description: "Freezer: Action Cart. Super IV Pro (+ROM v4.3)"
+    required: false
+    size: 170368
+    crc32: "e668a0be"
+    sha1: "633a6e65a93580b8ddb0be9c9a64d4a17d4b4801"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:260-261, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "x-power-professional-500-v1.2.rom"
+    path: "uae4arm/kickstarts/x-power-professional-500-v1.2.rom"
+    standalone_path: "kickstarts/x-power-professional-500-v1.2.rom"
+    system: commodore-amiga
+    description: "Freezer: X-Power Professional 500 v1.2"
+    required: false
+    size: 131072
+    crc32: "9e70c231"
+    sha1: "a2977a1c41a8ca7d4af4a168726da542179d5963"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:262-263, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "x-power-professional-500-v1.3.rom"
+    path: "uae4arm/kickstarts/x-power-professional-500-v1.3.rom"
+    standalone_path: "kickstarts/x-power-professional-500-v1.3.rom"
+    system: commodore-amiga
+    description: "Freezer: X-Power Professional 500 v1.3"
+    required: false
+    size: 131072
+    crc32: "31e057f0"
+    sha1: "84650266465d18597fd71dee00775930b7e450ee"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:266-267, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "nordic-power-v1.5.rom"
+    path: "uae4arm/kickstarts/nordic-power-v1.5.rom"
+    standalone_path: "kickstarts/nordic-power-v1.5.rom"
+    system: commodore-amiga
+    description: "Freezer: Nordic Power v1.5"
+    required: false
+    size: 65536
+    crc32: "83b4b21c"
+    sha1: "c56ced25506a5aab3fa138134fc9e5ae0f9d3709"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:270-271, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "nordic-power-v2.0.rom"
+    path: "uae4arm/kickstarts/nordic-power-v2.0.rom"
+    standalone_path: "kickstarts/nordic-power-v2.0.rom"
+    system: commodore-amiga
+    description: "Freezer: Nordic Power v2.0"
+    required: false
+    size: 65536
+    crc32: "a4db2906"
+    sha1: "0aec68f725470c896b699ff46623dec5c777466e"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:274-275, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "nordic-power-v3.0.rom"
+    path: "uae4arm/kickstarts/nordic-power-v3.0.rom"
+    standalone_path: "kickstarts/nordic-power-v3.0.rom"
+    system: commodore-amiga
+    description: "Freezer: Nordic Power v3.0"
+    required: false
+    size: 65536
+    crc32: "72850aef"
+    sha1: "59c91d1fa8f118f90bdba05a9ae788d77a6cc7c9"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:278-279, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "nordic-power-v3.2.rom"
+    path: "uae4arm/kickstarts/nordic-power-v3.2.rom"
+    standalone_path: "kickstarts/nordic-power-v3.2.rom"
+    system: commodore-amiga
+    description: "Freezer: Nordic Power v3.2"
+    required: false
+    size: 65536
+    crc32: "46158b6e"
+    sha1: "d8c3f5af5f109c615f6acb3868fe6c06580041b5"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:282-283, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  - name: "pro-access-v2.17.rom"
+    path: "uae4arm/kickstarts/pro-access-v2.17.rom"
+    standalone_path: "kickstarts/pro-access-v2.17.rom"
+    system: commodore-amiga
+    description: "Freezer: Pro Access v2.17"
+    required: false
+    size: 65536
+    crc32: "c4c265cd"
+    sha1: "6a5c0d9969a624dc1b437aec5dbcd4c72ce9064a"
+    found_by: content
+    source_ref: "source src/rommgr.cpp:286-287, source src/od-pandora/pandora_gui.cpp:206-326, source src/ar.cpp:1610-1625"
+
+  # Files shipped with the standalone program
+
+  - name: "FreeSans.ttf"
+    path: "data/FreeSans.ttf"
+    mode: standalone
+    bundled: true
+    description: "Font of the settings window and of the on-screen messages."
+    required: true
+    size: 714456
+    sha1: "7ee5c573e3d3c1a8101befa7d89224c462c33554"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:554, source src/od-rasp/rasp_gfx.cpp:301, source src/od-pandora/pandora_gfx.cpp:100, source src/od-gles/gles_gfx.cpp:242"
+
+  - name: "paths.ico"
+    path: "data/paths.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Paths entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "5109db169aea7940a6d8aac39f1cbeb403783b29"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:34, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "quickstart.ico"
+    path: "data/quickstart.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Quickstart entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "fac6a4471dfc116f316b9787fbb3129b56c37d32"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:35, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "file.ico"
+    path: "data/file.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Configurations entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "647be8876f944672f73b741a32b470faed061fe2"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:36, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "cpu.ico"
+    path: "data/cpu.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the CPU and Chipset entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "8095db88be58ed62dabcf180d2d6cfb86a1964bc"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:37-38, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "chip.ico"
+    path: "data/chip.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the ROM and RAM entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "4b6b7e936fa609c68995ef0c3967d554167dbc6c"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:39-40, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "35floppy.ico"
+    path: "data/35floppy.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Floppy drives entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "97d299312ed06cfd6315174336e06d59b7c2f4b3"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:41, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "drive.ico"
+    path: "data/drive.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Hard drives entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "43007a162c499787d5da7cf05db4140ca5106c41"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:42, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "screen.ico"
+    path: "data/screen.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Display entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "79f6eef71eea5bcfedc219afa4e8865960549632"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:43, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "sound.ico"
+    path: "data/sound.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Sound entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "caed360952da32c7edac2e4d2806018f82d7f316"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:44, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "joystick.ico"
+    path: "data/joystick.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Input entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "bd27be67b5230ae51421c072f9f5a21b58709258"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:45, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "misc.ico"
+    path: "data/misc.ico"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Miscellaneous entry of the settings window."
+    required: true
+    size: 1150
+    sha1: "c4bf525195bc99c9abddfb02327733e1a71c2be0"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:46, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "savestate.png"
+    path: "data/savestate.png"
+    mode: standalone
+    bundled: true
+    description: "Icon of the Savestates entry of the settings window."
+    required: true
+    size: 814
+    sha1: "917117719ae5e4209828c9f3c62e5ed94ac6e4f9"
+    source_ref: "source src/od-pandora/gui/main_window.cpp:47, source src/od-pandora/gui/main_window.cpp:613"
+
+  - name: "delete.png"
+    path: "data/delete.png"
+    mode: standalone
+    bundled: true
+    description: "Delete button of the hard drive list."
+    required: true
+    size: 961
+    sha1: "d453908c228988e56ebcd90bfc1bbb2d710e85ab"
+    source_ref: "source src/od-pandora/gui/PanelHD.cpp:339"
+
+  - name: "fshader.glsl"
+    path: "fshader.glsl"
+    mode: standalone
+    bundled: true
+    has_builtin: true
+    description: "Fragment shader of the OpenGL ES 2 display build"
+    required: false
+    size: 1271
+    sha1: "41e60ecae902864f47c89c66b11c7e34729b7a6d"
+    source_ref: "source src/od-gles/shader_stuff.cpp:94, source src/od-gles/shader_stuff.cpp:329-332"

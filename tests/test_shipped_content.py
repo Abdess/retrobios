@@ -201,12 +201,14 @@ KNOWN_UNSATISFIED: list[str] = [
     # D8039HLC.rom is another dump (crc32 fb92a773), so the ROM to acquire
     # is still missing for every amiberry build. WinUAE credits the dump to
     # Individual Computers, and no public archive, forge or WinUAE release
-    # up to 6.0.3 holds it (searched 2026-11-12).
+    # up to 6.0.3 holds it (searched 2026-11-12). FS-UAE 5 carries the same
+    # table entry (rommgr.cpp:131-132).
     "amiberry-7.1.1/D8039HLC.rom",
     "amiberry-8.0.0/D8039HLC.rom",
     "amiberry-8.2.2/D8039HLC.rom",
     "amiberry-8.3.0/D8039HLC.rom",
     "amiberry/D8039HLC.rom",
+    "fsuae/D8039HLC.rom",
 ]
 
 

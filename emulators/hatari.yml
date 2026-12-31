@@ -4,9 +4,10 @@ core_classification: official_port
 source: "https://github.com/libretro/hatari"
 upstream: "https://github.com/hatari/hatari"
 logo: "https://raw.githubusercontent.com/hatari/hatari/main/share/icons/hicolor/scalable/apps/hatari.svg"
-profiled_date: "2026-11-05"
-source_commit: "25f488b1667ed064a25c30eb3f06b40bc877c495"
-upstream_commit: "c453b85f811fc11bed10e19e5e48fe95377e5a23"
+profiled_date: "2026-12-31"
+source_commit: "97182f74909036b99ac898f9fc6b6f420a6a7941"
+prose_written_at: "25f488b1667ed064a25c30eb3f06b40bc877c495"
+upstream_commit: "db3ba747e02300a5115fb3e2382f0ec94b084d98"
 core_version: "2.6.1-devel"
 version_basis:
   kind: file
@@ -27,15 +28,15 @@ systems:
 data_root:
   windows:
     path: "%USERPROFILE%/AppData/Local/Hatari"
-    source_ref: "upstream src/paths.c:24-29, upstream src/paths.c:201-274"
+    source_ref: "upstream src/paths.c:25-30, upstream src/paths.c:202-275"
     note: "Holds hatari.cfg, hatari.nvram and auto.sav. The default tos.img is read from the directory of the executable."
   macos:
     path: "~/Library/Application Support/Hatari"
-    source_ref: "upstream src/paths.c:24-29, upstream src/paths.c:201-274"
+    source_ref: "upstream src/paths.c:25-30, upstream src/paths.c:202-275"
     note: "Holds hatari.cfg, hatari.nvram and auto.sav. The default tos.img is read from the bundle's Resources folder."
   linux:
     path: "~/.config/hatari"
-    source_ref: "upstream src/paths.c:24-29, upstream src/paths.c:201-274"
+    source_ref: "upstream src/paths.c:25-30, upstream src/paths.c:202-275"
     note: "~/.hatari is used instead when it exists and ~/.config/hatari does not. Holds hatari.cfg, hatari.nvram and auto.sav. The default tos.img is read from ../share/hatari beside the bin directory."
 
 pin_build:
@@ -88,11 +89,11 @@ config_reads:
 notes: |
   The main branch of libretro/hatari is the upstream Hatari tree at
   c453b85f, whose libretro target in src/retro carries the VFS, disk
-  control, core options and hard disk loading, with 23 port commits on top:
+  control, core options and hard disk loading, with 31 port commits on top:
   the libretro CI, static builds, the virtual keyboard, drive LEDs, the
   floppy drive sound and the RetroArch reset. It builds as hatari_libretro
-  (.gitlab-ci-libretro.yml:10-11, src/CMakeLists.txt:331-341,
-  src/CMakeLists.txt:455-475), reports library_name hatari and the
+  (.gitlab-ci-libretro.yml:10-11, src/CMakeLists.txt:327-337,
+  src/CMakeLists.txt:457-484), reports library_name hatari and the
   HATARI_VERSION string 2.6.1-devel (src/retro/main_retro.c:243-244,
   src/includes/version.h:8). The .info
   shipped in the tree declares no firmware
@@ -104,7 +105,7 @@ notes: |
   retro_init builds <system>/tos.img and passes it as --tos when it exists
   (src/retro/main_retro.c:174-231). It first reads floppy.raw from the
   system directory as the floppy drive sample (src/retro/main_retro.c:202,
-  src/retro/floppy_sound.c:146-186). When tos.img is absent a frontend
+  source src/retro/floppy_sound.c:146-186). When tos.img is absent a frontend
   message is shown, bUseTos is cleared and Main_Init runs without --tos
   (src/retro/main_retro.c:207-222), so TOS_InitImage installs the built-in
   test stub of faketosData.c instead of reading a ROM (src/tos.c:43,
@@ -115,7 +116,7 @@ notes: |
   --tos, and the TOS path falls back to tos.img in the Hatari data
   directory derived from the executable location
   (src/configuration.c:810-812, src/paths.c:305-356,
-  CMakeLists.txt:413-425). TOS_LoadImage strips the 256-byte (34-byte
+  CMakeLists.txt:417-429). TOS_LoadImage strips the 256-byte (34-byte
   for 4.92) loader of a RAM TOS, detects EmuTOS by ETOS at offset 0x2c,
   refuses images below 0x40 bytes, above 1 MB, with a version outside
   0x100-0x6FF or a load address other than 0xE00000 or 0xFC0000, and
@@ -131,14 +132,15 @@ notes: |
   src/debug/symbols.c:372-407).
 
   The Hatari home directory is the RetroArch save directory
-  (src/paths.c:236-250). Configuration is read from <CONFDIR>/hatari.cfg,
+  (src/paths.c:236-250), a branch compiled in by the LIBRETRO define the
+  core build sets (CMakeLists.txt:214-217). Configuration is read from <CONFDIR>/hatari.cfg,
   /etc on Unix and the current directory on Windows, then from hatari.cfg
   in that home directory, before the --tos argument is applied
-  (src/main.c:256-278, src/main.c:315-318, src/configuration.c:862-867,
-  src/configuration.c:1061-1071, CMakeLists.txt:435-452). The boot core
+  (source src/main.c:256-278, src/main.c:315-318, src/configuration.c:862-867,
+  src/configuration.c:1061-1071, CMakeLists.txt:439-456). The boot core
   options are applied right after the command line, so the machine, DSP,
   CPU, FPU, memory and hatari_patch_tos keys of hatari.cfg are overwritten
-  by them (src/main.c:324, src/retro/main_retro.c:519-522,
+  by them (src/main.c:324, src/retro/main_retro.c:524-527,
   src/retro/options.c:817-882). Every other
   section is honoured: the cartridge image (src/configuration.c:487-493),
   floppy images, GEMDOS directories and ACSI, SCSI and IDE images
@@ -159,9 +161,9 @@ notes: |
   Content is a floppy image, an .m3u list parsed relative to its own
   directory (src/retro/disk_control.c:94-182), an .ide image put on the
   IDE master, a .vhd image put on ACSI 0 or a .gem marker naming a GEMDOS
-  directory (src/retro/main_retro.c:427-485, src/retro/harddisk.c:32-129).
+  directory (src/retro/main_retro.c:441-499, source src/retro/harddisk.c:32-129).
   With a .gem, <system>/hatari/BOOT.ST is inserted into drive A when it
-  exists (src/retro/harddisk.c:105-127). A disk whose name ends in A pulls
+  exists (source src/retro/harddisk.c:105-127). A disk whose name ends in A pulls
   the sibling ending in B into drive B (src/floppy.c:300-343,
   src/floppy.c:385-388), and an STX image reads its .wd1772 overlay from
   the same directory (src/floppies/stx.c:807-827). Savestates pass through
@@ -169,10 +171,11 @@ notes: |
   (src/retro/main_retro.c:43, src/retro/main_retro.c:350-417). IPF support
   is compiled in from rsn8887/capsimg when ENABLE_STATIC_CAPSIMAGE is on
   (cmake/BuildDependencies.cmake:93-126). The Windows jobs build with it
-  since September 2026 (.gitlab-ci-libretro.yml:101,
-  .gitlab-ci-libretro.yml:109) and the static Vita, Wii, Wii U and Switch
-  jobs turn it off (.gitlab-ci-libretro.yml:193, .gitlab-ci-libretro.yml:202,
-  .gitlab-ci-libretro.yml:210, .gitlab-ci-libretro.yml:218).
+  since September 2026 (.gitlab-ci-libretro.yml:105,
+  .gitlab-ci-libretro.yml:113) and the static Vita, Wii, Wii U and Switch
+  jobs and the Switch 2 job turn it off (.gitlab-ci-libretro.yml:197, .gitlab-ci-libretro.yml:206,
+  .gitlab-ci-libretro.yml:214, .gitlab-ci-libretro.yml:222,
+  .gitlab-ci-libretro.yml:230).
   File access goes through src/retro/file_retro.c, which reads and writes
   through the libretro VFS when the frontend provides it and through the C
   library otherwise, with no .gz or archive unpacking
@@ -181,31 +184,35 @@ notes: |
   (src/filename.c:122-134).
 
   The standalone program is the SDL build of the upstream tree. Its default
-  TOS image is tos.img in the data directory (src/configuration.c:810-812),
-  which is the directory of the executable on Windows, ../Resources in the
-  macOS bundle and ../share/hatari beside the bin directory elsewhere
-  (src/paths.c:316-330, CMakeLists.txt:370-381). --tos and the
-  szTosImageFileName key replace it. When no image loads, Main_InitSubsystems
-  opens the settings dialog to pick one and exits with Failed to load TOS
-  image if none is chosen (src/main.c:187-197). Nothing is compiled in as a
-  fallback. The install rule copies a src/tos.img into the data directory
-  when one is present at build time, the source tree carries none, and the
-  release checklist puts the latest EmuTOS 1024k image in the binary
-  packages (doc/release-checklist.txt:85-86). The Hatari home directory is
+  TOS image is tos.img in the data directory (upstream
+  src/configuration.c:811-813), which is the directory of the executable on
+  Windows, ../Resources in the macOS bundle and ../share/hatari beside the
+  bin directory elsewhere (upstream src/paths.c:317-331, upstream
+  CMakeLists.txt:374-385). --tos and the szTosImageFileName key replace it.
+  When no image loads, Main_InitSubsystems opens the settings dialog to pick
+  one and exits with Failed to load TOS image if none is chosen (upstream
+  src/main.c:192-202). Nothing is compiled in as a fallback. The install
+  rule copies a src/tos.img into the data directory when one is present at
+  build time, the source tree carries none, and the release checklist puts
+  the latest EmuTOS 1024k image in the binary packages (upstream
+  doc/release-checklist.txt:85-86). The Hatari home directory is
   ~/.config/hatari, Library/Application Support/Hatari or
-  AppData\Local\Hatari under the user's home (src/paths.c:24-29,
-  src/paths.c:201-274). hatari.cfg is read from <CONFDIR> and then from that
-  home directory, or from the file -c names (src/main.c:252-274,
-  src/configuration.c:862-867, src/options.c:1283-1289). hatari.nvram and
-  auto.sav, restored only when bAutoSave is on, are kept there
-  (src/configuration.c:727-733). The window icon is hatari-icon.bmp in the
-  data directory (src/sdl/screen.c:715-724).
-  --lilo boots a Linux kernel instead of TOS, vmlinuz and initrd in the data
-  directory by default (src/configuration.c:816-824, src/options.c:2309-2323).
-  IPF images are decoded by the built-in reader unless the capsimage
-  library is found at build time, which then reads them, and RAW and CTR
-  images need that library (src/CMakeLists.txt:70-74,
-  CMakeLists.txt:166-169).
+  AppData\Local\Hatari under the user's home (upstream src/paths.c:25-30,
+  upstream src/paths.c:202-275). hatari.cfg is read from <CONFDIR> and then
+  from that home directory, or from the file -c names (upstream
+  src/main.c:264-274, upstream src/configuration.c:863-868, upstream
+  src/options.c:1291-1297). hatari.nvram and auto.sav, restored only when
+  bAutoSave is on, are kept there (upstream src/configuration.c:728-734).
+  The window icon is hatari-icon.bmp in the data directory (upstream
+  src/sdl/screen.c:712-721). --lilo boots a Linux kernel instead of TOS,
+  vmlinuz and initrd in the data directory by default (upstream
+  src/configuration.c:817-825, upstream src/options.c:2323-2337).
+  IPF images are read through the capsimage library when it is found at
+  build time, unless --capslib off selects the built-in reader, which is
+  the only one without it (upstream CMakeLists.txt:151-154, upstream
+  src/floppies/ipf_caps.c:42-46, upstream src/floppies/ipf_dsk.c:1070-1078,
+  upstream src/options.c:1750-1754). CTR images and CT RAW dumps need that library (upstream
+  src/floppies/ipf_caps.c:177-185).
 
 files:
   - name: "tos.img"
@@ -215,7 +222,7 @@ files:
     min_size: 64
     max_size: 1048576
     validation: [size]
-    source_ref: "source src/retro/main_retro.c:174-231, source src/options.c:1937-1945, source src/configuration.c:489, source src/tos.c:60-66, source src/tos.c:976-1097, source src/tos.c:838-969, source src/tos.c:1151-1162, source src/retro/file_retro.c:64-88, upstream src/configuration.c:810-812, upstream src/paths.c:316-330, upstream CMakeLists.txt:370-381, upstream src/main.c:187-197, upstream src/reset.c:66-68, upstream src/file.c:131-164, upstream src/filename.c:161-200, upstream src/CMakeLists.txt:90, upstream src/CMakeLists.txt:433-440"
+    source_ref: "source src/retro/main_retro.c:174-231, source src/options.c:1937-1945, source src/configuration.c:489, source src/tos.c:60-66, source src/tos.c:976-1097, source src/tos.c:838-969, source src/tos.c:1151-1162, source src/retro/file_retro.c:64-88, upstream src/configuration.c:811-813, upstream src/paths.c:317-331, upstream CMakeLists.txt:374-385, upstream src/main.c:192-202, upstream src/reset.c:66-68, upstream src/file.c:132-165, upstream src/filename.c:189-228, upstream src/CMakeLists.txt:86, upstream src/CMakeLists.txt:429-436"
     note: >
       Any TOS 1.00 to 4.04, TOS 0.00, a RAM TOS or EmuTOS. The file must
       carry this exact name in the libretro build: retro_init only enables
@@ -225,8 +232,9 @@ files:
       its extension replaced by .img, .rom and .tos, so tos.rom and tos.tos
       stand in for the default, and a .gz or archive is unpacked first. The
       program exits when no image loads and none is picked in the settings
-      dialog (src/options.c:1937-1940, src/configuration.c:489,
-      src/tos.c:983, src/main.c:187-197).
+      dialog (upstream src/options.c:1951-1954, upstream
+      src/configuration.c:490, upstream src/tos.c:983, upstream
+      src/main.c:192-202).
 
   - name: "tos.sym"
     path: "tos.sym"
@@ -273,7 +281,7 @@ files:
     min_size: 40
     max_size: 131076
     validation: [size]
-    source_ref: "source src/cart.c:41-47, source src/cart.c:53-88, source src/cart.c:97-104, source src/cart.c:114-142, source src/configuration.c:487-493, source src/configuration.c:814, upstream src/options.c:1951-1959"
+    source_ref: "source src/cart.c:41-47, source src/cart.c:53-88, source src/cart.c:97-104, source src/cart.c:114-142, source src/configuration.c:487-493, source src/configuration.c:814, upstream src/options.c:1965-1973"
     note: >
       Set through hatari.cfg, or with --cartridge in the standalone
       program. Raw images up to 0x20000 bytes or .stc
@@ -298,7 +306,7 @@ files:
     required: false
     storage: user_provided
     unsourceable: "user settings in Hatari's INI format, with no canonical contents"
-    source_ref: "upstream src/main.c:256-278, source src/main.c:315-318, source src/main.c:324, source src/retro/main_retro.c:519-522, source src/configuration.c:862-867, source src/configuration.c:1061-1071, source src/paths.c:236-250, source CMakeLists.txt:435-452, upstream src/options.c:1283-1289, upstream src/paths.c:24-29"
+    source_ref: "upstream src/main.c:256-278, source src/main.c:315-318, source src/main.c:324, source src/retro/main_retro.c:524-527, source src/configuration.c:862-867, source src/configuration.c:1061-1071, source src/paths.c:236-250, source CMakeLists.txt:439-456, upstream src/options.c:1291-1297, upstream src/paths.c:25-30"
     note: >
       Read from <CONFDIR>/hatari.cfg and then from hatari.cfg in the
       RetroArch save directory, before the --tos argument and the boot
@@ -316,7 +324,7 @@ files:
     validation: [size]
     storage: user_provided
     unsourceable: "machine state the emulator writes itself at exit, with no canonical contents"
-    source_ref: "source src/falcon/nvram.c:163-164, source src/falcon/nvram.c:230-255, source src/falcon/nvram.c:263-286, source src/falcon/nvram.c:480-492, source src/falcon/nvram.c:535-538, source src/paths.c:236-250, source src/main.c:204, upstream src/paths.c:24-29"
+    source_ref: "source src/falcon/nvram.c:163-164, source src/falcon/nvram.c:230-255, source src/falcon/nvram.c:263-286, source src/falcon/nvram.c:480-492, source src/falcon/nvram.c:535-538, source src/paths.c:236-250, source src/main.c:204, upstream src/paths.c:25-30"
     note: >
       Read from the RetroArch save directory at NvRam_Init, and from the
       Hatari home directory in the standalone program. A short read keeps
@@ -330,7 +338,7 @@ files:
     required: false
     storage: user_provided
     unsourceable: "user settings in Hatari's keymap text format, with no canonical contents"
-    source_ref: "upstream src/configuration.c:256, upstream src/configuration.c:719, upstream src/options.c:2236-2242, upstream src/main.c:178, upstream src/change.c:419-422, upstream src/sdl/keymap.c:47, upstream src/sdl/keymap.c:701-725"
+    source_ref: "upstream src/configuration.c:257, upstream src/configuration.c:720, upstream src/options.c:2250-2256, upstream src/main.c:179, upstream src/change.c:419-422, upstream src/sdl/keymap.c:47, upstream src/sdl/keymap.c:701-725"
     note: >
       Named by --keymap or the szMappingFileName key, empty by default.
       Read at start and again when the setting changes. A missing file logs a
@@ -347,8 +355,34 @@ files:
     sha1: 48be1de23a980bca15a8ed3cb92917340e43bbee
     sha256: 0e083a340ad2e522de94e5121565a4730f99d6ee3638c74f5a2c3be579529155
     crc32: 1639262c
-    source_ref: "upstream src/sdl/screen.c:715-724, upstream src/CMakeLists.txt:433-436"
+    source_ref: "upstream src/sdl/screen.c:712-721, upstream src/CMakeLists.txt:429-432"
     note: >
       Loaded with SDL_LoadBMP from the data directory when the window is
       created. Without it the window keeps the default icon. Installed
       from src/hatari-icon.bmp, whose hashes these are.
+
+  - name: "vmlinuz"
+    path: null
+    mode: standalone
+    config_key: "szKernelFileName"
+    description: "Linux/m68k kernel booted in place of TOS, ELF, gzip accepted"
+    required: false
+    storage: user_provided
+    unsourceable: "Linux/m68k kernel the user builds or takes from a distribution, with no version the code expects"
+    source_ref: "upstream src/configuration.c:820-822, upstream src/options.c:2323-2337, upstream src/lilo.c:331-350, upstream src/lilo.c:382-404"
+    note: >
+      Opened only with --lilo, from the data directory unless
+      szKernelFileName names another file. The boot is refused without it.
+
+  - name: "initrd"
+    path: null
+    mode: standalone
+    config_key: "szRamdiskFileName"
+    description: "Initial ramdisk handed to the Linux kernel"
+    required: false
+    storage: user_provided
+    unsourceable: "ramdisk the user builds for the kernel, with no canonical contents"
+    source_ref: "upstream src/configuration.c:823-825, upstream src/lilo.c:352-358, upstream src/lilo.c:382-404"
+    note: >
+      Read with the kernel. An alert is shown when it is missing and the
+      kernel starts without it.
