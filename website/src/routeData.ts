@@ -131,6 +131,32 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
 		}
 	}
 	context.locals.rbBreadcrumbs = crumbs;
+	// The same trail for a search engine, which shows it in place of the
+	// address: schema.org BreadcrumbList, two entries at least. The page
+	// itself is the last one and needs no address. A crumb that is a section
+	// of another page, or no page at all, is left out. On the system and
+	// emulator pages, where search visitors land: a platform and its parts
+	// are held to the bytes they weigh.
+	const places = !/^(systems|emulators)\//.test(path.slice(BASE.length)) ? [] : crumbs.filter((crumb) => crumb.href && !crumb.href.includes('#'));
+	if (places.length > 0) {
+		route.head.push({
+			tag: 'script',
+			attrs: { type: 'application/ld+json' },
+			content: JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'BreadcrumbList',
+				itemListElement: [
+					...places.map((crumb, index) => ({
+						'@type': 'ListItem',
+						position: index + 1,
+						name: crumb.label,
+						item: new URL(crumb.href!, context.site).href,
+					})),
+					{ '@type': 'ListItem', position: places.length + 1, name: route.entry.data.title },
+				],
+			}).replace(/</g, '\\u003c'),
+		});
+	}
 
 	const { prev, next: following } = route.entry.data;
 	const run = RUNS.find((pages) => pages.some((entry) => withBase(entry.link) === path));

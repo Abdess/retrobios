@@ -339,10 +339,25 @@ def _content_issues(page: Page, rel: str) -> list[str]:
     return messages
 
 
-def _jsonld_issues(page: Page, is_404: bool) -> list[str]:
+def _trail_issues(payload: dict) -> list[str]:
+    """A BreadcrumbList a search engine reads: two entries at least, numbered
+    from 1, each but the last with a name and the address of a page."""
+    entries = payload.get("itemListElement") or []
+    if len(entries) < 2:
+        return [f"breadcrumb data of {len(entries)} entries, two at least"]
     messages = []
-    if not is_404 and len(page.jsonld) != 1:
-        messages.append(f"expected one JSON-LD block, got {len(page.jsonld)}")
+    if [entry.get("position") for entry in entries] != list(range(1, len(entries) + 1)):
+        messages.append("breadcrumb data out of order")
+    if not all(entry.get("name") for entry in entries) or not all(
+            str(entry.get("item", "")).startswith("https://") for entry in entries[:-1]):
+        messages.append("breadcrumb data without a name or an address")
+    return messages
+
+
+def _jsonld_issues(page: Page, is_404: bool) -> list[str]:
+    """One record of the page, and at most one of its breadcrumb trail."""
+    messages = []
+    records = trails = 0
     for document in page.jsonld:
         try:
             payload = json.loads(document)
@@ -351,6 +366,15 @@ def _jsonld_issues(page: Page, is_404: bool) -> list[str]:
             continue
         if not isinstance(payload, dict) or payload.get("@context") != "https://schema.org":
             messages.append("JSON-LD is not a schema.org object")
+        elif payload.get("@type") == "BreadcrumbList":
+            trails += 1
+            messages.extend(_trail_issues(payload))
+            continue
+        records += 1
+    if not is_404 and records != 1:
+        messages.append(f"expected one JSON-LD record of the page, got {records}")
+    if trails > 1:
+        messages.append(f"expected one breadcrumb trail, got {trails}")
     return messages
 
 

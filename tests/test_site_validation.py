@@ -206,6 +206,27 @@ class TheSiteStaysWithinItsBudgets(unittest.TestCase):
             "<table><thead><tr><th>Detail</th><th>Value</th></tr></thead></table>"
             '<script src="javascripts/site.js"></script>'), [])
 
+    def test_one_breadcrumb_trail_beside_the_page_record(self):
+        def trail(*entries: dict) -> str:
+            return ('<script type="application/ld+json">' + json.dumps(
+                {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                 "itemListElement": list(entries)}) + "</script>")
+
+        systems = {"@type": "ListItem", "position": 1, "name": "Systems", "item": "https://example.test/s/"}
+        page = {"@type": "ListItem", "position": 2, "name": "NEC"}
+        self.assertEqual(self._issues(trail(systems, page)), [])
+        for body, said in (
+            (trail(systems, page) * 2, "one breadcrumb trail, got 2"),
+            (trail(page), "of 1 entries"),
+            (trail(systems, systems), "out of order"),
+            (trail({**systems, "item": ""}, page), "without a name or an address"),
+            ('<script type="application/ld+json">{"@context": "https://schema.org"}</script>',
+             "one JSON-LD record of the page, got 2"),
+        ):
+            with self.subTest(said=said):
+                issues = self._issues(body)
+                self.assertTrue(any(said in issue for issue in issues), issues)
+
     def test_a_page_over_its_size(self):
         from sitegen import validate
 

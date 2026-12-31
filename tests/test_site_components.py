@@ -981,6 +981,23 @@ class ChromeOutOfTheIndex(unittest.TestCase):
         self.assertGreater(html.index("MIT for the tooling"), root)
 
 
+class TheTrailInTheHead(unittest.TestCase):
+    """The crumbs as schema.org BreadcrumbList: a search result shows them in
+    place of the address."""
+
+    def test_a_console_page_states_its_trail(self):
+        html = _built("systems/sony-playstation-2")
+        records = [json.loads(block) for block in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        trail = next(record for record in records if record["@type"] == "BreadcrumbList")["itemListElement"]
+        self.assertEqual([entry["position"] for entry in trail], list(range(1, len(trail) + 1)))
+        self.assertGreaterEqual(len(trail), 2)
+        self.assertEqual(trail[-1]["name"], "Sony: PlayStation 2")
+        for entry in trail[:-1]:
+            self.assertTrue(entry["item"].startswith("https://abdess.github.io/retrobios/"), entry)
+            self.assertNotIn("//", entry["item"].removeprefix("https://"))
+
+
 class ShortCodeMarked(unittest.TestCase):
     """2.5: `--restore` split into `--` and `restore` on the home page at
     1440 px, and 51 flags split in the installer's options table (V3)."""
