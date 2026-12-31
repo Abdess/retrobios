@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T10:35:40Z",
-  "total_files": 23067,
-  "total_size": 17937299229,
+  "generated_at": "2026-12-31T10:45:19Z",
+  "total_files": 23065,
+  "total_size": 17937262788,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -32951,7 +32951,7 @@
       "adler32": "eb96caab"
     },
     "062067e6d661c3d3e10d910435be4a59db1bee9f": {
-      "path": "bios/BBK/A4980/bbkemu/a4980/8.BIN",
+      "path": "bios/BBK/A4980/bbkemu/4980/8.BIN",
       "name": "8.BIN",
       "size": 2097152,
       "sha1": "062067e6d661c3d3e10d910435be4a59db1bee9f",
@@ -32961,7 +32961,7 @@
       "adler32": "3dbd8f90"
     },
     "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724": {
-      "path": "bios/BBK/A4980/bbkemu/a4980/E.BIN",
+      "path": "bios/BBK/A4980/bbkemu/4980/E.BIN",
       "name": "E.BIN",
       "size": 2097152,
       "sha1": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
@@ -32971,7 +32971,7 @@
       "adler32": "1ac5f9d1"
     },
     "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06": {
-      "path": "bios/BBK/A4988/bbkemu/a4988/8.BIN",
+      "path": "bios/BBK/A4988/bbkemu/4988/8.BIN",
       "name": "8.BIN",
       "size": 2097152,
       "sha1": "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06",
@@ -32981,7 +32981,7 @@
       "adler32": "6493e72b"
     },
     "159b7e65f3f3dd67f435085be1e154316ba139e0": {
-      "path": "bios/BBK/A4988/bbkemu/a4988/E.BIN",
+      "path": "bios/BBK/A4988/bbkemu/4988/E.BIN",
       "name": "E.BIN",
       "size": 2097152,
       "sha1": "159b7e65f3f3dd67f435085be1e154316ba139e0",
@@ -150766,26 +150766,6 @@
       "crc32": "0ee41813",
       "adler32": "77ad3f36"
     },
-    "cc90e107770e5ec5c2a3dd818df7e44318ae683e": {
-      "path": "bios/Other/eka2l1/patch/.variants/mediaclientaudio_general.dll.1039c315",
-      "name": "mediaclientaudio_general.dll",
-      "size": 13417,
-      "sha1": "cc90e107770e5ec5c2a3dd818df7e44318ae683e",
-      "md5": "1039c31591ba347d57837a8b60379ad5",
-      "sha256": "bab72f0072fa2dd8aeda0e6a4d34d60dd901aeb3a6eebf24e71aa1219cf1eca9",
-      "crc32": "301eb607",
-      "adler32": "9ce884d6"
-    },
-    "3e29ef1c4f166a3257116e6c6b1fad34456e1187": {
-      "path": "bios/Other/eka2l1/patch/.variants/mediaclientaudio_v81a.dll.5d4c73d0",
-      "name": "mediaclientaudio_v81a.dll",
-      "size": 23024,
-      "sha1": "3e29ef1c4f166a3257116e6c6b1fad34456e1187",
-      "md5": "5d4c73d00977faf53c9b23592f3d7bf7",
-      "sha256": "33c461b8acfb5e2221d23fb57d924d764b0e9f7d44674aa27d542b59838f12d7",
-      "crc32": "7ebd4486",
-      "adler32": "7e1d060a"
-    },
     "1f00cfbb3c0943174d1a3ad2996819bf03592b52": {
       "path": "bios/Other/eka2l1/patch/.variants/mediaclientaudiostream.dll.map.6c6b9123",
       "name": "mediaclientaudiostream.dll.map",
@@ -251084,8 +251064,6 @@
       "f540e32977f46dada0a5a2be1fa36d80": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
       "6a31f6516da0816c937b9f6719986da5": "74218fe6387704336a92c7206ebfc890889d45b5",
       "c101b32115b609898dd69bb2f65a70f8": "c38239617660627cc9d4deea9bbc67fec16afe5f",
-      "1039c31591ba347d57837a8b60379ad5": "cc90e107770e5ec5c2a3dd818df7e44318ae683e",
-      "5d4c73d00977faf53c9b23592f3d7bf7": "3e29ef1c4f166a3257116e6c6b1fad34456e1187",
       "6c6b912365ea4d1f1245d543a7c32544": "1f00cfbb3c0943174d1a3ad2996819bf03592b52",
       "cb8d34d053ee9a3112f3632f8d4bb873": "ab0dcb743bbf2ec30aa9822338f433b21af94214",
       "c8ec2287a7133303ab0f19569ccea217": "4cbf23f3dea07ea40c7a6cce4f5427e3a09ca84b",
@@ -298195,12 +298173,6 @@
       "mediaclientaudio.dll.map": [
         "c38239617660627cc9d4deea9bbc67fec16afe5f"
       ],
-      "mediaclientaudio_general.dll": [
-        "cc90e107770e5ec5c2a3dd818df7e44318ae683e"
-      ],
-      "mediaclientaudio_v81a.dll": [
-        "3e29ef1c4f166a3257116e6c6b1fad34456e1187"
-      ],
       "mediaclientaudiostream.dll.map": [
         "1f00cfbb3c0943174d1a3ad2996819bf03592b52"
       ],
@@ -320815,7 +320787,13 @@
       "SCPH5500.bin": [
         "b05def971d8ec59f346f2d9ac21fb742e3eb6917"
       ],
+      "SCPH5500.BIN": [
+        "b05def971d8ec59f346f2d9ac21fb742e3eb6917"
+      ],
       "SCPH-5500.bin": [
+        "b05def971d8ec59f346f2d9ac21fb742e3eb6917"
+      ],
+      "SCPH-5500.BIN": [
         "b05def971d8ec59f346f2d9ac21fb742e3eb6917"
       ],
       "PSX_3.0(J).bin": [
@@ -320878,13 +320856,25 @@
       "SCPH5502.bin": [
         "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
       ],
+      "SCPH5502.BIN": [
+        "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+      ],
       "SCPH-5502.bin": [
+        "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+      ],
+      "SCPH-5502.BIN": [
         "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
       ],
       "SCPH5552.bin": [
         "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
       ],
+      "SCPH5552.BIN": [
+        "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+      ],
       "SCPH-5552.bin": [
+        "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+      ],
+      "SCPH-5552.BIN": [
         "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
       ],
       "PSX_3.0(E).bin": [
@@ -320963,6 +320953,9 @@
         "c40146361eb8cf670b19fdc9759190257803cab7"
       ],
       "PS1_ROM.bin": [
+        "c40146361eb8cf670b19fdc9759190257803cab7"
+      ],
+      "PS1_ROM.BIN": [
         "c40146361eb8cf670b19fdc9759190257803cab7"
       ],
       "PSX_rom.bin": [
@@ -323418,6 +323411,9 @@
         "14f75d36ffe9af14aaac42df55b4fe3729ba75cf"
       ],
       "OPENBIOS.bin": [
+        "389df7981873d9e6e46c84c20cd43af0e4226cf8"
+      ],
+      "OPENBIOS.BIN": [
         "389df7981873d9e6e46c84c20cd43af0e4226cf8"
       ],
       "panafz1j - norsa.bin": [
@@ -339604,8 +339600,6 @@
       "f2fe0559": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
       "9d9f6029": "74218fe6387704336a92c7206ebfc890889d45b5",
       "0ee41813": "c38239617660627cc9d4deea9bbc67fec16afe5f",
-      "301eb607": "cc90e107770e5ec5c2a3dd818df7e44318ae683e",
-      "7ebd4486": "3e29ef1c4f166a3257116e6c6b1fad34456e1187",
       "288f3dea": "1f00cfbb3c0943174d1a3ad2996819bf03592b52",
       "853c10fd": "ab0dcb743bbf2ec30aa9822338f433b21af94214",
       "f3f7862c": "4cbf23f3dea07ea40c7a6cce4f5427e3a09ca84b",
@@ -362672,8 +362666,6 @@
       "c43d94ed236a36a83dd3f150bbd6f75cc5b5616408ba26391fc021bf7876c91a": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
       "436c86d2da912d0929aa3343297c415bd080951018604eb40c65ed52b8cece56": "74218fe6387704336a92c7206ebfc890889d45b5",
       "ca60f6263eabc187ba250c2ff3843ba4b18f1447838a0cea3058152e5ba72060": "c38239617660627cc9d4deea9bbc67fec16afe5f",
-      "bab72f0072fa2dd8aeda0e6a4d34d60dd901aeb3a6eebf24e71aa1219cf1eca9": "cc90e107770e5ec5c2a3dd818df7e44318ae683e",
-      "33c461b8acfb5e2221d23fb57d924d764b0e9f7d44674aa27d542b59838f12d7": "3e29ef1c4f166a3257116e6c6b1fad34456e1187",
       "f6279ec8a19654b5e5e75fa4313207ef4c8ad5f9bb15a6a815b527dc80292c56": "1f00cfbb3c0943174d1a3ad2996819bf03592b52",
       "48019ada11acb58f6b5fe0f5ca788664f79f0ec3869bef1dd6d5f393bfe0c0ef": "ab0dcb743bbf2ec30aa9822338f433b21af94214",
       "75def3af07cfc3bf5ad512fe10be362cb33f83921f5ae6648b1d87b5a41f0e5c": "4cbf23f3dea07ea40c7a6cce4f5427e3a09ca84b",
@@ -395651,52 +395643,52 @@
       "XEGS/xegs.zip": [
         "54a12c7aa78696ed310aca04faef642bc332c72d"
       ],
-      "BBK/A4980/bbkemu/a4980/8.BIN": [
+      "BBK/A4980/bbkemu/4980/8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f"
       ],
-      "A4980/bbkemu/a4980/8.BIN": [
+      "A4980/bbkemu/4980/8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f"
       ],
-      "bbkemu/a4980/8.BIN": [
+      "bbkemu/4980/8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f"
       ],
-      "a4980/8.BIN": [
+      "4980/8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f"
       ],
-      "BBK/A4980/bbkemu/a4980/E.BIN": [
+      "BBK/A4980/bbkemu/4980/E.BIN": [
         "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724"
       ],
-      "A4980/bbkemu/a4980/E.BIN": [
+      "A4980/bbkemu/4980/E.BIN": [
         "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724"
       ],
-      "bbkemu/a4980/E.BIN": [
+      "bbkemu/4980/E.BIN": [
         "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724"
       ],
-      "a4980/E.BIN": [
+      "4980/E.BIN": [
         "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724"
       ],
-      "BBK/A4988/bbkemu/a4988/8.BIN": [
+      "BBK/A4988/bbkemu/4988/8.BIN": [
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06"
       ],
-      "A4988/bbkemu/a4988/8.BIN": [
+      "A4988/bbkemu/4988/8.BIN": [
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06"
       ],
-      "bbkemu/a4988/8.BIN": [
+      "bbkemu/4988/8.BIN": [
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06"
       ],
-      "a4988/8.BIN": [
+      "4988/8.BIN": [
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06"
       ],
-      "BBK/A4988/bbkemu/a4988/E.BIN": [
+      "BBK/A4988/bbkemu/4988/E.BIN": [
         "159b7e65f3f3dd67f435085be1e154316ba139e0"
       ],
-      "A4988/bbkemu/a4988/E.BIN": [
+      "A4988/bbkemu/4988/E.BIN": [
         "159b7e65f3f3dd67f435085be1e154316ba139e0"
       ],
-      "bbkemu/a4988/E.BIN": [
+      "bbkemu/4988/E.BIN": [
         "159b7e65f3f3dd67f435085be1e154316ba139e0"
       ],
-      "a4988/E.BIN": [
+      "4988/E.BIN": [
         "159b7e65f3f3dd67f435085be1e154316ba139e0"
       ],
       "BBK/GAM4980/gam4980/8.BIN": [
@@ -554197,30 +554189,6 @@
       ],
       ".variants/mediaclientaudio.dll.map.c101b321": [
         "c38239617660627cc9d4deea9bbc67fec16afe5f"
-      ],
-      "Other/eka2l1/patch/.variants/mediaclientaudio_general.dll.1039c315": [
-        "cc90e107770e5ec5c2a3dd818df7e44318ae683e"
-      ],
-      "eka2l1/patch/.variants/mediaclientaudio_general.dll.1039c315": [
-        "cc90e107770e5ec5c2a3dd818df7e44318ae683e"
-      ],
-      "patch/.variants/mediaclientaudio_general.dll.1039c315": [
-        "cc90e107770e5ec5c2a3dd818df7e44318ae683e"
-      ],
-      ".variants/mediaclientaudio_general.dll.1039c315": [
-        "cc90e107770e5ec5c2a3dd818df7e44318ae683e"
-      ],
-      "Other/eka2l1/patch/.variants/mediaclientaudio_v81a.dll.5d4c73d0": [
-        "3e29ef1c4f166a3257116e6c6b1fad34456e1187"
-      ],
-      "eka2l1/patch/.variants/mediaclientaudio_v81a.dll.5d4c73d0": [
-        "3e29ef1c4f166a3257116e6c6b1fad34456e1187"
-      ],
-      "patch/.variants/mediaclientaudio_v81a.dll.5d4c73d0": [
-        "3e29ef1c4f166a3257116e6c6b1fad34456e1187"
-      ],
-      ".variants/mediaclientaudio_v81a.dll.5d4c73d0": [
-        "3e29ef1c4f166a3257116e6c6b1fad34456e1187"
       ],
       "Other/eka2l1/patch/.variants/mediaclientaudiostream.dll.map.6c6b9123": [
         "1f00cfbb3c0943174d1a3ad2996819bf03592b52"

@@ -5223,6 +5223,15 @@
    "sha256": "fbfaa555db1ca99cfd2a2f6a25339434d2a706864909550938d71aae6035e66e",
    "size": 5565
   },
+  "3e29ef1c4f166a3257116e6c6b1fad34456e1187": {
+   "crc32": "7ebd4486",
+   "left": "2026-12-31",
+   "md5": "5d4c73d00977faf53c9b23592f3d7bf7",
+   "name": "mediaclientaudio_v81a.dll",
+   "path": "bios/Other/eka2l1/patch/.variants/mediaclientaudio_v81a.dll.5d4c73d0",
+   "sha256": "33c461b8acfb5e2221d23fb57d924d764b0e9f7d44674aa27d542b59838f12d7",
+   "size": 23024
+  },
   "3e304bc6ee181eb787245690c3c723f7f2622b2e": {
    "crc32": "91ac554c",
    "left": "2026-10-20",
@@ -17030,6 +17039,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/memmaps/maps/williams/wpc/dm_dt101.map.json",
    "sha256": "c6ecffd6825802d5a6e8afbfa8021217bbcb09f9a4b71c80d4489cf9333dda6e",
    "size": 2682
+  },
+  "cc90e107770e5ec5c2a3dd818df7e44318ae683e": {
+   "crc32": "301eb607",
+   "left": "2026-12-31",
+   "md5": "1039c31591ba347d57837a8b60379ad5",
+   "name": "mediaclientaudio_general.dll",
+   "path": "bios/Other/eka2l1/patch/.variants/mediaclientaudio_general.dll.1039c315",
+   "sha256": "bab72f0072fa2dd8aeda0e6a4d34d60dd901aeb3a6eebf24e71aa1219cf1eca9",
+   "size": 13417
   },
   "cc9840193bc6e21337dcbdcdeb52ad57090a4db6": {
    "crc32": "ff3171a1",
