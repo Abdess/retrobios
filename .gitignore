@@ -25,6 +25,7 @@ bios/Sony/PlayStation 3/PS3UPDAT.PUP
 bios/Sony/PlayStation 3/.variants/PS3UPDAT.PUP.ed8ab192
 bios/Sony/PlayStation Vita/PSVUPDAT.PUP
 bios/Sony/PlayStation Vita/PSP2UPDAT.PUP
+bios/Sony/PlayStation Vita/PSP2UPDAT_PREINST.PUP
 
 # Data directories (fetched at build time). Anchored: an engine tree under
 # bios/ has a data/ directory of its own, and that one is committed.

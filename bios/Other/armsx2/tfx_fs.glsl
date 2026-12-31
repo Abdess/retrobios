@@ -106,13 +106,15 @@ layout(std140, binding = 0) uniform cb21
 
 	float ScaledScaleFactor;
 	float RcpScaleFactor;
-	float _pad0_cb1;
+	float RtScaleFactor; // the render target's scale; ScaledScaleFactor is the texture's
 	float _pad1_cb1;
 
 	float LineCovScale;
-	float _pad2_cb1;
-	float _pad3_cb1;
-	float _pad4_cb1;
+	uint SubstituteAlphaKeep;
+	uint SubstituteAlphaValue;
+	uint DitherPhase;
+
+	vec4 NativeTexelGrid;
 };
 
 in SHADER
@@ -143,10 +145,15 @@ in SHADER
 	// and only `gl_LastFragColorARM` reads back the live tile pixel correctly.
 	// Selection is driven by GPU_PROFILE_MALI (emitted from the C++ side after
 	// the runtime profile is resolved).
+	// PowerVR takes the ARM builtin too wherever it is advertised: under ANGLE (Pixel 10/11)
+	// the header enables only GL_ARM_shader_framebuffer_fetch, so the EXT `inout` below does
+	// not compile there. Mirrors DecideGLFramebufferFetch in GSFramebufferFetchPolicy.h.
 	#if GPU_PROFILE_MALI
 		#if HAS_ARM_SHADER_FRAMEBUFFER_FETCH
 			#define LAST_FRAG_COLOR gl_LastFragColorARM
 		#endif
+	#elif GPU_PROFILE_POWERVR && HAS_ARM_SHADER_FRAMEBUFFER_FETCH
+		#define LAST_FRAG_COLOR gl_LastFragColorARM
 	#else
 		#if HAS_EXT_SHADER_FRAMEBUFFER_FETCH || HAS_EXT_SHADER_PIXEL_LOCAL_STORAGE
 			#undef TARGET_0_QUALIFIER
@@ -843,7 +850,13 @@ vec4 sample_color(vec2 st)
 	// The 0.05f helps to fix the overbloom of sotc
 	// I think the issue is related to the rounding of texture coodinate. The linear (from fixed unit)
 	// interpolation could be slightly below the correct one.
-	return trunc(t * 255.0f + 0.05f);
+	t = trunc(t * 255.0f + 0.05f);
+#if PS_REPLACEMENT_ALPHA_SNAP
+	// A pack texture's opaque alpha, which ASTC moves off 0x80 (GSReplacementAlphaSnap.h).
+	if (abs(t.a - 128.0f) <= 8.0f)
+		t.a = 128.0f;
+#endif
+	return t;
 }
 
 #endif // NEEDS_TEX
@@ -925,6 +938,23 @@ vec4 ps_color()
 	vec2 st_int = PSin.t_int.zw;
 #endif
 
+#if PS_NATIVE_TEXEL_GRID
+	// A sprite that MINIFIES a GS-memory texture under a nearest sampler reads the texel its NATIVE
+	// pixel read, not the one this device pixel's own sample point lands on. The console samples a
+	// sprite once per pixel, so at two source texels per native pixel it never displays the texels
+	// in between, and at 2x those unreachable texels land on every second device column. See
+	// GSNativeTexelGridPolicy.h for the whole rule.
+	//
+	// NativeTexelGrid.xy is the source step per NATIVE pixel in these same coordinates -- zero on
+	// an axis that does not minify, which makes that axis' term vanish -- and .z is the scale. The
+	// convention is the integer pixel index, not the fragment centre: a device pixel samples where
+	// native coordinate pixel/scale samples, and its owner native pixel sampled at the floor of
+	// that. Hence floor the coordinate first, and divide rather than multiply by a reciprocal,
+	// which can land a hair under an integer where the divide is exact.
+	vec2 native_here = floor(gl_FragCoord.xy) / NativeTexelGrid.z;
+	st += NativeTexelGrid.xy * (floor(native_here) - native_here);
+#endif
+
 #if !NEEDS_TEX
 	vec4 T = vec4(0.0);
 #elif PS_CHANNEL_FETCH == 1
@@ -970,16 +1000,37 @@ vec4 ps_color()
 	return C;
 }
 
+// The masked-write road turns the colour into integers before merging the destination in, and it
+// does that on all four channels, not only the masked ones. So a draw carrying an FBMSK writes a
+// truncated colour where the same draw without one leaves it fractional and lets the output stage
+// round to nearest. PS_QUANTIZE_COLOR runs the same step for a draw whose mask was dropped as a
+// no-op, so losing the mask does not also change the rounding. One definition, so the two roads
+// cannot drift apart.
+uvec4 quantize_color(vec4 C)
+{
+	return uvec4(C);
+}
+
+// PS_SUBSTITUTE_ALPHA: the alpha framebuffer mask this draw carried held back bits the render
+// target is known to hold at a fixed value on every pixel, so the merge's answer on those bits is
+// that value whatever the shader computed. Writing it directly is the same byte the masked road
+// would have produced, out of one AND and one OR against constants, with no destination read.
 void ps_fbmask(inout vec4 C)
 {
 	// FIXME do I need special case for 16 bits
 #if PS_FBMASK
-	#if PS_COLCLIP_HW == 1
-		vec4 RT = trunc(sample_from_rt() * 65535.0f);
-	#else
-		vec4 RT = trunc(sample_from_rt() * 255.0f + 0.1f);
+	float multi_rgb = PS_COLCLIP_HW != 0 ? 65535.0f : 255.0f;
+	float multi_a = PS_RTA_CORRECTION != 0 ? 128.0f : 255.0f;
+	vec4 RT = sample_from_rt();
+	RT.rgb = trunc(RT.rgb * multi_rgb + 0.1f);
+	RT.a = round(RT.a * multi_a);
+	C = vec4(gpu_bitwise_and(quantize_color(C), gpu_bitwise_not(FbMask)) | gpu_bitwise_and(uvec4(RT), FbMask));
+#elif PS_QUANTIZE_COLOR || PS_SUBSTITUTE_ALPHA
+	uvec4 Cq = quantize_color(C);
+	#if PS_SUBSTITUTE_ALPHA
+		Cq.a = (Cq.a & SubstituteAlphaKeep) | SubstituteAlphaValue;
 	#endif
-	C = vec4(gpu_bitwise_and(uvec4(C), gpu_bitwise_not(FbMask)) | gpu_bitwise_and(uvec4(RT), FbMask));
+	C = vec4(Cq);
 #endif
 }
 
@@ -989,7 +1040,19 @@ void ps_dither(inout vec3 C, float As)
 	#if PS_DITHER == 2
 		ivec2 fpos = ivec2(gl_FragCoord.xy);
 	#else
-		ivec2 fpos = ivec2(gl_FragCoord.xy * RcpScaleFactor);
+		// The dither matrix indexes by NATIVE pixel, so reduce the device pixel to the one
+		// that owns it on both axes -- same fix and same reasoning as the SCANMSK test below:
+		// floor before dividing, because gl_FragCoord is coord + 0.5, and a true divide by S
+		// (the RENDER TARGET's scale: the texture's, in ScaledScaleFactor, is 1 for a texture read
+		// from GS memory) rather than a reciprocal multiply, which can land a hair under an integer
+		// where the divide is exact.
+		// DitherPhase then rotates the matrix under that index. At a fractional S some native
+		// pixels own one more device pixel than their neighbours, so their matrix entry covers
+		// more of the screen than the others; the phase decides which entries those are, and
+		// the CPU picks the quietest. It is zero at every whole S, where no cell is wider.
+		float dither_scale = RtScaleFactor;
+		ivec2 fpos = ivec2(floor(gl_FragCoord.xy) / dither_scale)
+		           + ivec2(DitherPhase & 3u, (DitherPhase >> 2) & 3u);
 	#endif
 		float value = DitherMatrix[fpos.y&3][fpos.x&3];
 
@@ -1017,7 +1080,7 @@ void ps_color_clamp_wrap(inout vec3 C)
 {
 	// When dithering the bottom 3 bits become meaningless and cause lines in the picture
 	// so we need to limit the color depth on dithered items
-#if SW_BLEND || (PS_DITHER > 0 && PS_DITHER < 3) || PS_FBMASK
+#if SW_BLEND || (PS_DITHER > 0 && PS_DITHER < 3) || PS_FBMASK || PS_QUANTIZE_COLOR || PS_SUBSTITUTE_ALPHA
 
 #if PS_DST_FMT == FMT_16 && PS_BLEND_MIX == 0 && PS_ROUND_INV
 	C += 7.0f; // Need to round up, not down since the shader will invert
@@ -1068,38 +1131,40 @@ float As = As_rgba.a;
 
 #if SW_BLEND_NEEDS_RT
 	vec4 RT = sample_from_rt();
+	#if PS_COLCLIP_HW
+		float color_multi = 65535.0f;
+	#else
+		float color_multi = 255.0f;
+	#endif
+	#if PS_RTA_CORRECTION
+		float alpha_multi = 128.0f;
+	#else
+		float alpha_multi = 255.0f;
+	#endif
+	RT.rgb = trunc(RT.rgb * color_multi + 0.1f);
+	RT.a = trunc(RT.a * alpha_multi + 0.1f);
 #else
 	// Not used, but we define it to make the selection below simpler.
 	vec4 RT = vec4(0.0f);
 #endif
 
-	#if PS_RTA_CORRECTION
-		float Ad = trunc(RT.a * 128.0f + 0.1f) / 128.0f;
+#if PS_SHUFFLE && SW_BLEND_NEEDS_RT
+	uvec4 denorm_rt = uvec4(RT);
+	#if (PS_PROCESS_BA & SHUFFLE_WRITE)
+		RT.r = float((denorm_rt.b << 3) & 0xF8u);
+		RT.g = float(((denorm_rt.b >> 2) & 0x38u) | ((denorm_rt.a << 6) & 0xC0u));
+		RT.b = float((denorm_rt.a << 1) & 0xF8u);
+		RT.a = float(denorm_rt.a & 0x80u);
 	#else
-		float Ad = trunc(RT.a * 255.0f + 0.1f) / 128.0f;
+		RT.r = float((denorm_rt.r << 3) & 0xF8u);
+		RT.g = float(((denorm_rt.r >> 2) & 0x38u) | ((denorm_rt.g << 6) & 0xC0u));
+		RT.b = float((denorm_rt.g << 1) & 0xF8u);
+		RT.a = float(denorm_rt.g & 0x80u);
 	#endif
+#endif
 
-	#if PS_SHUFFLE && SW_BLEND_NEEDS_RT
-		uvec4 denorm_rt = uvec4(RT);
-		#if (PS_PROCESS_BA & SHUFFLE_WRITE)
-			RT.r = float((denorm_rt.b << 3) & 0xF8u);
-			RT.g = float(((denorm_rt.b >> 2) & 0x38u) | ((denorm_rt.a << 6) & 0xC0u));
-			RT.b = float((denorm_rt.a << 1) & 0xF8u);
-			RT.a = float(denorm_rt.a & 0x80u);
-		#else
-			RT.r = float((denorm_rt.r << 3) & 0xF8u);
-			RT.g = float(((denorm_rt.r >> 2) & 0x38u) | ((denorm_rt.g << 6) & 0xC0u));
-			RT.b = float((denorm_rt.g << 1) & 0xF8u);
-			RT.a = float(denorm_rt.g & 0x80u);
-		#endif
-	#endif
-
-	// Let the compiler do its jobs !
-	#if PS_COLCLIP_HW == 1
-		vec3 Cd = trunc(RT.rgb * 65535.0f);
-	#else
-		vec3 Cd = trunc(RT.rgb * 255.0f + 0.1f);
-	#endif
+	float Ad = RT.a / 128.0f;
+	vec3 Cd = RT.rgb;
 	vec3 Cs = Color.rgb;
 
 #if PS_BLEND_A == 0
@@ -1250,8 +1315,15 @@ void ps_main()
 #endif
 
 #if PS_SCANMSK & 2
-	// fail depth test on prohibited lines
-	if ((int(gl_FragCoord.y) & 1) == (PS_SCANMSK & 1))
+	// fail depth test on prohibited lines. SCANMSK masks NATIVE scanlines, so reduce the device row
+	// to the line that owns it -- floor(row / S) -- before the parity test. Two traps, both silent:
+	// gl_FragCoord.y is row + 0.5, and at a fractional scale that half puts some rows in the line
+	// above their owner; and a multiply by RcpScaleFactor can land a hair under an integer where
+	// row / S is exactly integral. S is RtScaleFactor, the render target's
+	// scale: ScaledScaleFactor is the texture's, which is 1 for a texture read from GS memory.
+	// (The dither path above uses the same floor-then-divide fix.)
+	float scanmsk_scale = RtScaleFactor;
+	if ((int(floor(gl_FragCoord.y) / scanmsk_scale) & 1) == (PS_SCANMSK & 1))
 		discard;
 #endif
 

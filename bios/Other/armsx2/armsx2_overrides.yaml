@@ -1,103 +1,64 @@
 # ARMSX2 mobile GameDB overlay.
 #
-# Single source of truth, applied on tiler-GPU tiers only (Android, iOS, and
-# ARM64 Linux handhelds) on top of the canonical bin/resources/GameIndex.yaml.
-# Loaded through the GameDatabase override path: each field below REPLACES the
-# base entry's field wholesale (list/map fields clear-then-replace), so every
-# entry carries the complete desired block for that field.
+# Applied on tiler-GPU tiers (Android, iOS and ARM64 Linux) on top of
+# bin/resources/GameIndex.yaml, through the GameDatabase override path.
 #
-# Carries only behavioral fields (GS hardware fixes, clamp/round modes, game
-# fixes, speed hacks, patches, memcard filters); game names/region/compat are
-# inherited from the canonical base so mobile tracks upstream metadata.
+# gsHWFixes is always replaced wholesale. gameFixes, speedHacks, patches, memcardFilters
+# and dynaPatches are replaced wholesale whenever the entry lists at least one item. So
+# an entry that names one of those fields must restate every upstream key it wants to
+# keep. clampModes and roundModes merge one key at a time.
 #
-# Generated from the Android GameIndex delta vs bin plus the former runtime
-# armsx2_overrides.yaml. Regenerate via devs/bmdhacks tooling; do not bulk
-# hand-edit.
-# Delta Force: Black Hawk Down — GameDB fixes (PR #401, XDarkFallenX). gsHWFixes is a
-# clear-then-replace map in this overlay, so upstream's autoFlush / halfPixelOffset /
-# textureInsideRT / nativeScaling are restated here alongside our hwDownloadMode. The
-# original entry listed hwDownloadMode alone and thereby silently dropped all four of
-# upstream's bloom, sky-bloom and post-processing fixes on every handheld.
-SLUS-21124:
+# REQUIRED: every entry, and every later edit to one, carries a comment directly above it
+# recording its provenance:
+#   - who made the change, and the date;
+#   - where it came from: the commit, PR, or bug report;
+#   - the symptom it fixes or the cost it saves, described so a tester can check it;
+#   - what it was verified on: the build or commit, the renderer, and the device or GPU.
+# A commit message alone is not enough. The 2026-07-22 regeneration of this file dropped
+# every comment, and the entries it left could not be traced back to a reason.
+
+# NASCAR Thunder 2002 through NASCAR 06 — count DISPFB blits instead of
+# privileged register writes when working out the internal frame rate. Reported
+# by yuasasa on Android handhelds.
+#
+# The register-write detector reads these engines as producing a new image every
+# vblank. SkipDuplicateFrames (default on) trusts that answer, so no duplicate is
+# ever dropped and every repeated frame still pays for a full present. Counting
+# blits into the displayed framebuffer gives the real render rate and lets the
+# skip fire again.
+#
+# Scope is the five titles the reporter named; every serial each was released
+# under is listed, since the fix is a property of the engine and not the region.
+# The rest of the series is out on his word that it does not need this. NASCAR 07
+# is a separate case — upstream GameIndex.yaml already sets the fix on both its
+# serials, and restating it here would put its gameFixes list under this overlay's
+# clear-then-replace rule, so anything upstream added later would be dropped on
+# mobile.
+#
+# gameFixes only, for that same rule: upstream carries roundSprite on the Thunder
+# entries and deinterlace on Total Team Control, and naming gsHWFixes here would
+# delete them.
+SLES-53635:            # NASCAR 06 - Total Team Control (PAL-E)
   gameFixes:
-    - InstantDMAHack
     - BlitInternalFPSHack
-  gsHWFixes:
-    autoFlush: 1
-    halfPixelOffset: 4
-    hwDownloadMode: 3
-    nativeScaling: 2
-    textureInsideRT: 1
-SLES-53299:
+SLUS-20266:            # NASCAR Thunder 2002
   gameFixes:
-    - InstantDMAHack
     - BlitInternalFPSHack
-  gsHWFixes:
-    autoFlush: 1
-    halfPixelOffset: 4
-    hwDownloadMode: 3
-    nativeScaling: 2
-    textureInsideRT: 1
-PAPX-90522:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCAJ-20010:
-  gsHWFixes:
-    drawBuffering: 1
-    textureInsideRT: 1
-SCAJ-20048:
-  gsHWFixes:
-    alignSprite: 1
-SCAJ-20052:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCAJ-20059:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCAJ-20094:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCAJ-20104:
-  gsHWFixes:
-    alignSprite: 1
-    halfPixelOffset: 3
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
-SCAJ-20109:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCAJ-20125:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCAJ-20126:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCAJ-20141:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
+SLUS-20535:            # NASCAR Thunder 2003
+  gameFixes:
+    - BlitInternalFPSHack
+SLUS-20754:            # NASCAR Thunder 2004
+  gameFixes:
+    - BlitInternalFPSHack
+SLUS-20824:            # NASCAR Thunder 2004
+  gameFixes:
+    - BlitInternalFPSHack
+SLUS-21003:            # NASCAR 2005 - Chase for the Cup
+  gameFixes:
+    - BlitInternalFPSHack
+SLUS-21266:            # NASCAR 06 - Total Team Control (NTSC-U)
+  gameFixes:
+    - BlitInternalFPSHack
 SCAJ-20162:
   gsHWFixes:
     autoFlush: 0
@@ -107,11 +68,6 @@ SCAJ-20162:
     nativeScaling: 2
     recommendedBlendingLevel: 4
     roundSprite: 1
-SCAJ-20163:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
 SCAJ-20169:
   gsHWFixes:
     autoFlush: 1
@@ -119,165 +75,6 @@ SCAJ-20169:
     halfPixelOffset: 5
     nativeScaling: 2
     recommendedBlendingLevel: 4
-SCAJ-20173:
-  gsHWFixes:
-    alignSprite: 1
-    halfPixelOffset: 3
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
-# Valkyrie Profile 2: Silmeria (all 11 serials) -- DELIBERATE mobile config. Do NOT
-# "restore" upstream's fixes here; an overlay-vs-upstream audit will flag this entry as
-# dropping three of them, and that drop is the point. On Adreno/Mali, upstream's
-# halfPixelOffset:4 + nativeScaling:2 (Aggressive) cause a severe full-screen
-# render-target blowout when upscaling -- reported as "big orange spots all over the
-# screen" at Chapter 1 on an Odin 2 (PAL-I disc), while NTSC-U was clean because only it
-# had this override at the time. On-device the ONLY combination that renders cleanly is
-# nativeScaling:1 (Normal) + roundSprite:1 (Half) with halfPixelOffset OFF. gsHWFixes
-# REPLACES the upstream list wholesale, so listing only these two intentionally drops
-# upstream's halfPixelOffset:4 / textureInsideRT:1 / autoFlush:2. gameFixes
-# (VuAddSubHack) is deliberately omitted so it is inherited -- that is what lets VP2 boot.
-# Origin: 0121a7ea1b (NTSC-U) then a11d3ff029 (all other regions), jpolo1224. This comment
-# shipped with the original entry and was lost when 54f0f8ba91 mechanically regenerated
-# this file; restored 2026-08-09.
-# NOTE, untested residual: upstream annotates textureInsideRT:1 "Required for swirl battle
-# transition". It was dropped knowingly but never symptom-tested on mobile.
-SCAJ-20177:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-SCAJ-20194:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SCAJ-20197:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-SCAJ-20199:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCED-50041:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCED-51120:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCED-51406:
-  clampModes:
-    eeClampMode: 3
-SCED-52841:
-  clampModes:
-    eeClampMode: 3
-    vuClampMode: 2
-SCED-52952:
-  gsHWFixes:
-    autoFlush: 2
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-SCED-53538:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCED-53733:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCES-50001:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCES-50410:
-  gsHWFixes:
-    alignSprite: 1
-    cpuSpriteRenderBW: 1
-    cpuSpriteRenderLevel: 0
-    halfPixelOffset: 5
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
-SCES-50878:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCES-50987:
-  gsHWFixes:
-    recommendedBlendingLevel: 0
-SCES-51164:
-  clampModes:
-    eeClampMode: 3
-SCES-51463:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-SCES-52156:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-SCES-52412:
-  clampModes:
-    eeClampMode: 3
-    vuClampMode: 2
-SCES-52456:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCES-52460:
-  gsHWFixes:
-    autoFlush: 1
-    cpuCLUTRender: 2
-    cpuSpriteRenderBW: 1
-    cpuSpriteRenderLevel: 2
-    gpuTargetCLUT: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    limit24BitDepth: 2
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-    textureInsideRT: 2
-SCES-52582:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCES-53202:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCES-53285:
-  gameFixes:
-  - EETimingHack
-  - FullVU0SyncHack
-SCES-54041:
-  gsHWFixes:
-    alignSprite: 1
-    halfPixelOffset: 3
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
 SCES-54552:
   gsHWFixes:
     autoFlush: 0
@@ -287,113 +84,6 @@ SCES-54552:
     nativeScaling: 2
     recommendedBlendingLevel: 4
     roundSprite: 1
-SCKA-20022:
-  gsHWFixes:
-    getSkipCount: GSC_PolyphonyDigitalGames
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 3
-SCKA-20037:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCKA-20040:
-  gsHWFixes:
-    autoFlush: 1
-    cpuCLUTRender: 2
-    cpuSpriteRenderBW: 1
-    cpuSpriteRenderLevel: 2
-    gpuTargetCLUT: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    limit24BitDepth: 2
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-    textureInsideRT: 2
-SCKA-20042:
-  gsHWFixes:
-    alignSprite: 1
-    halfPixelOffset: 3
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
-SCKA-20045:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCKA-20049:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCKA-20057:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCKA-20070:
-  gsHWFixes:
-    alignSprite: 1
-    halfPixelOffset: 3
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SCKA-20079:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-SCKA-20081:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCKA-20089:
-  clampModes:
-    vu1ClampMode: 1
-SCKA-20090:
-  gsHWFixes:
-    halfPixelOffset: 2
-    hwDownloadMode: 3
-    nativeScaling: 2
-SCKA-20105:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCPS-15056:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCPS-15059:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCPS-15084:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCPS-15095:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
 SCPS-15102:
   gsHWFixes:
     autoFlush: 0
@@ -403,10 +93,6 @@ SCPS-15102:
     nativeScaling: 2
     recommendedBlendingLevel: 4
     roundSprite: 1
-SCPS-15119:
-  gsHWFixes:
-    drawBuffering: 1
-    preloadFrameData: 1
 SCPS-17013:
   gsHWFixes:
     autoFlush: 0
@@ -425,205 +111,6 @@ SCPS-19254:
     nativeScaling: 2
     recommendedBlendingLevel: 4
     roundSprite: 1
-SCPS-19301:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCPS-19302:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCPS-19309:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCPS-19317:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCPS-19318:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCPS-19319:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCPS-55010:
-  gsHWFixes:
-    halfPixelOffset: 1
-    textureInsideRT: 1
-SCPS-55017:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCPS-56002:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCPS-56006:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCUS-10380:
-  gsHWFixes:
-    halfPixelOffset: 4
-    nativeScaling: 1
-    roundSprite: 2
-SCUS-97140:
-  clampModes:
-    eeClampMode: 3
-SCUS-97177:
-  gsHWFixes:
-    autoFlush: 2
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-SCUS-97201:
-  clampModes:
-    eeClampMode: 3
-SCUS-97222:
-  clampModes:
-    eeClampMode: 3
-SCUS-97268:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCUS-97322:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCUS-97323:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCUS-97328:
-  gsHWFixes:
-    autoFlush: 1
-    getSkipCount: GSC_PolyphonyDigitalGames
-    halfPixelOffset: 4
-    minimumBlendingLevel: 3
-SCUS-97329:
-  gsHWFixes:
-    autoFlush: 2
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-SCUS-97330:
-  gsHWFixes:
-    autoFlush: 1
-    cpuCLUTRender: 2
-    cpuSpriteRenderBW: 1
-    cpuSpriteRenderLevel: 2
-    gpuTargetCLUT: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    limit24BitDepth: 2
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-    textureInsideRT: 2
-SCUS-97353:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCUS-97374:
-  gsHWFixes:
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCUS-97381:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCUS-97401:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCUS-97411:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCUS-97412:
-  gsHWFixes:
-    autoFlush: 2
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-SCUS-97413:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-SCUS-97427:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCUS-97430:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCUS-97465:
-  gameFixes:
-  - EETimingHack
-  - FullVU0SyncHack
-SCUS-97471:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCUS-97485:
-  gameFixes:
-  - EETimingHack
-  - FullVU0SyncHack
-SCUS-97487:
-  gameFixes:
-  - EETimingHack
-  - FullVU0SyncHack
 SCUS-97490:
   gsHWFixes:
     autoFlush: 0
@@ -633,44 +120,6 @@ SCUS-97490:
     nativeScaling: 2
     recommendedBlendingLevel: 4
     roundSprite: 1
-SCUS-97504:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SCUS-97513:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 0
-SCUS-97515:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-  gsHWFixes:
-    accurateAlphaTest: 1
-    hwDownloadMode: 2
-SCUS-97516:
-  gsHWFixes:
-    autoFlush: 1
-    cpuCLUTRender: 2
-    cpuSpriteRenderBW: 1
-    cpuSpriteRenderLevel: 2
-    gpuTargetCLUT: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    limit24BitDepth: 2
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-    textureInsideRT: 2
-SCUS-97518:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
 SCUS-97572:
   gsHWFixes:
     autoFlush: 0
@@ -680,387 +129,6 @@ SCUS-97572:
     nativeScaling: 2
     recommendedBlendingLevel: 4
     roundSprite: 1
-SLAJ-25073:
-  clampModes:
-    vu1ClampMode: 1
-SLAJ-25075:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLAJ-25078:
-  gsHWFixes:
-    autoFlush: 2
-    beforeDraw: OI_BurnoutGames
-    getSkipCount: GSC_BlackAndBurnoutSky
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 4
-SLAJ-25091:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLED-50489:
-  gsHWFixes:
-    cpuSpriteRenderBW: 4
-    drawBuffering: 1
-SLED-51012:
-  gsHWFixes:
-    cpuSpriteRenderBW: 4
-    drawBuffering: 1
-SLED-51975:
-  gsHWFixes:
-    PCRTCOverscan: 1
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLED-52325:
-  gsHWFixes:
-    autoFlush: 2
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-SLED-52736:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLED-53650:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLED-54312:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-50120:
-  gsHWFixes:
-    hwDownloadMode: 4
-    minimumBlendingLevel: 3
-SLES-50121:
-  gsHWFixes:
-    hwDownloadMode: 4
-    minimumBlendingLevel: 3
-SLES-50288:
-  gsHWFixes:
-    cpuSpriteRenderBW: 4
-    drawBuffering: 1
-SLES-50672:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLES-50876:
-  gsHWFixes:
-    autoFlush: 1
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-    nativePaletteDraw: 1
-    nativeScaling: 2
-    textureInsideRT: 1
-SLES-51192:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51193:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51194:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51195:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51196:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51214:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51215:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51216:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51217:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51218:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51219:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLES-51286:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 2
-SLES-51287:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 2
-SLES-51548:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 2
-SLES-51553:
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLES-51589:
-  gsHWFixes:
-    recommendedBlendingLevel: 0
-SLES-51967:
-  gsHWFixes:
-    PCRTCOverscan: 1
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-52047:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 1
-SLES-52048:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 1
-SLES-52153:
-  gsHWFixes:
-    autoFlush: 1
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-    nativePaletteDraw: 1
-    nativeScaling: 2
-    textureInsideRT: 1
-SLES-52187:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLES-52188:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLES-52202:
-  gsHWFixes:
-    autoFlush: 2
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-SLES-52559:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLES-52560:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLES-52561:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLES-52562:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLES-52563:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLES-52584:
-  memcardFilters:
-  - SLES-52584
-  - BEPSCD-20001sloginBE
-SLES-52725:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLES-52782:
-  clampModes:
-    eeClampMode: 2
-    vu1ClampMode: 1
-SLES-52783:
-  clampModes:
-    eeClampMode: 2
-    vu1ClampMode: 1
-SLES-52784:
-  clampModes:
-    eeClampMode: 2
-    vu1ClampMode: 1
-SLES-52888:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-SLES-52909:
-  gsHWFixes:
-    mipmap: 0
-SLES-52910:
-  gsHWFixes:
-    mipmap: 0
-SLES-52911:
-  gsHWFixes:
-    mipmap: 0
-SLES-52912:
-  gsHWFixes:
-    mipmap: 0
-SLES-52940:
-  gsHWFixes:
-    halfPixelOffset: 4
-SLES-53434:
-  gsHWFixes:
-    drawBuffering: 1
-    textureInsideRT: 1
-SLES-53483:
-  gsHWFixes:
-    minimumBlendingLevel: 0
-SLES-53521:
-  gsHWFixes:
-    mergeSprite: 1
-SLES-53524:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-SLES-53525:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-SLES-53557:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLES-53558:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLES-53559:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLES-53616:
-  speedHacks:
-    mvuFlag: 0 # Fixes texture flickering caused by the VU Flag Hack.
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLES-53617:
-  speedHacks:
-    mvuFlag: 0 # Fixes texture flickering caused by the VU Flag Hack.
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLES-53618:
-  speedHacks:
-    mvuFlag: 0 # Fixes texture flickering caused by the VU Flag Hack.
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLES-53702:
-  clampModes:
-    vu1ClampMode: 1
-SLES-53756:
-  clampModes:
-    vu1ClampMode: 1
-SLES-53857:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLES-53886:
-  gsHWFixes:
-    autoFlush: 2
-    beforeDraw: OI_BurnoutGames
-    getSkipCount: GSC_BlackAndBurnoutSky
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 4
-SLES-53956:
-  speedHacks:
-    eeCycleRate: 1
-SLES-54030:
-  gsHWFixes:
-    autoFlush: 2
-    beforeDraw: OI_BurnoutGames
-    getSkipCount: GSC_BlackAndBurnoutSky
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 4
-SLES-54123:
-  speedHacks:
-    instantVU1: 0
-    mtvu: 0
-SLES-54161:
-  gsHWFixes:
-    texturePreloading: 0
-SLES-54169:
-  speedHacks:
-    eeCycleRate: 1
 SLES-54185:
   gsHWFixes:
     autoFlush: 1
@@ -1068,82 +136,12 @@ SLES-54185:
     halfPixelOffset: 5
     nativeScaling: 2
     recommendedBlendingLevel: 4
-SLES-54321:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-54322:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-54323:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-54324:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-54385:
-  gsHWFixes:
-    roundSprite: 2
-    texturePreloading: 0
 # Guitar Hero II (PAL) — the note-highway readback is pure cost on a tiler; the
 # game never samples the downloaded target back. Also covers GH2 Deluxe, which
 # keeps the retail serial.
 SLES-54442:
   gsHWFixes:
     hwDownloadMode: 2 # NoReadbacks. Large perf win, no visual regression.
-SLES-54490:
-  gsHWFixes:
-    halfPixelOffset: 2
-    hwDownloadMode: 3
-    nativeScaling: 2
-SLES-54492:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-54493:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLES-54586:
-  gsHWFixes:
-    roundSprite: 2
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLES-54644:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLES-54645:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLES-54646:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLES-54647:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLES-54648:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-SLES-54822:
-  gsHWFixes:
-    roundSprite: 2
 # Guitar Hero III — NoReadbacks. Same rationale as the GH2 entries: the note-highway target is
 # never sampled back, so the readback is pure cost on a tiler. gsHWFixes is a clear-then-replace
 # map in this overlay, so every upstream key is restated here — dropping one would silently undo
@@ -1164,87 +162,6 @@ SLES-54974:
     nativeScaling: 1 # Fixes post-processing smoothness and position.
     textureInsideRT: 1 # Crowd textures.
     getSkipCount: "GSC_GuitarHero"
-SLES-55135:
-  gsHWFixes:
-    halfPixelOffset: 4
-    nativeScaling: 1
-    roundSprite: 2
-SLES-55493:
-  speedHacks:
-    instantVU1: 0
-    mtvu: 0
-SLES-55569:
-  gsHWFixes:
-    disablePartialInvalidation: 1
-    halfPixelOffset: 2
-SLES-82018:
-  gsHWFixes:
-    halfPixelOffset: 5
-    nativeScaling: 2
-    roundSprite: 2
-SLES-82019:
-  gsHWFixes:
-    halfPixelOffset: 5
-    nativeScaling: 2
-    roundSprite: 2
-SLES-82020:
-  gsHWFixes:
-    halfPixelOffset: 5
-    nativeScaling: 2
-    roundSprite: 2
-SLES-82021:
-  gsHWFixes:
-    halfPixelOffset: 5
-    nativeScaling: 2
-    roundSprite: 2
-SLKA-25026:
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLKA-25136:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLKA-25137:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 1
-SLKA-25196:
-  gsHWFixes:
-    autoFlush: 1
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-    nativePaletteDraw: 1
-    nativeScaling: 2
-    textureInsideRT: 1
-SLKA-25209:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLKA-25241:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLKA-25277:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-SLKA-25334:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
 # Guitar Hero III (NTSC-K) — see the SLES-549xx note above.
 SLKA-25363:
   gsHWFixes:
@@ -1253,19 +170,6 @@ SLKA-25363:
     hwDownloadMode: 2 # NoReadbacks. Large perf win, no visual regression.
     nativeScaling: 1 # Fixes post-processing smoothness and position.
     textureInsideRT: 1 # Crowd textures.
-SLKA-25372:
-  gsHWFixes:
-    autoFlush: 2
-    beforeDraw: OI_BurnoutGames
-    getSkipCount: GSC_BlackAndBurnoutSky
-    halfPixelOffset: 2
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 4
-    roundSprite: 1
-SLKA-25410:
-  clampModes:
-    vu1ClampMode: 1
 SLKA-25414:
   gsHWFixes:
     autoFlush: 1 # Fixes bloom intensity.
@@ -1274,143 +178,6 @@ SLKA-25414:
     nativeScaling: 1 # Fixes post-processing smoothness and position.
     textureInsideRT: 1 # Crowd textures.
     getSkipCount: "GSC_GuitarHero"
-SLPM-55003:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLPM-55061:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLPM-55252:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-SLPM-60216:
-  gsHWFixes:
-    alignSprite: 1
-SLPM-60250:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLPM-62241:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLPM-62513:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLPM-64528:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLPM-65082:
-  gsHWFixes:
-    halfPixelOffset: 1
-    textureInsideRT: 1
-SLPM-65089:
-  gsHWFixes:
-    halfPixelOffset: 1
-    textureInsideRT: 1
-SLPM-65234:
-  gsHWFixes:
-    drawBuffering: 1
-    textureInsideRT: 1
-SLPM-65249:
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLPM-65310:
-  clampModes:
-    eeClampMode: 3
-SLPM-65471:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLPM-65479:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 1
-SLPM-65614:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLPM-65741:
-  gsHWFixes:
-    autoFlush: 1
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-    nativePaletteDraw: 1
-    nativeScaling: 2
-    textureInsideRT: 1
-SLPM-65766:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLPM-65791:
-  gsHWFixes:
-    halfPixelOffset: 4
-SLPM-65845:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLPM-65976:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPM-65977:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPM-66019:
-  gsHWFixes:
-    cpuSpriteRenderBW: 4
-    drawBuffering: 1
-SLPM-66042:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-SLPM-66051:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLPM-66159:
-  clampModes:
-    eeClampMode: 2
-    vu1ClampMode: 1
-SLPM-66213:
-  clampModes:
-    vu1ClampMode: 1
-SLPM-66232:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
 SLPM-66271:
   gsHWFixes:
     autoFlush: 1
@@ -1418,50 +185,6 @@ SLPM-66271:
     halfPixelOffset: 5
     nativeScaling: 2
     recommendedBlendingLevel: 4
-SLPM-66354:
-  gsHWFixes:
-    autoFlush: 2
-    beforeDraw: OI_BurnoutGames
-    getSkipCount: GSC_BlackAndBurnoutSky
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 4
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLPM-66419:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-SLPM-66473:
-  speedHacks:
-    mvuFlag: 0 # Fixes texture flickering caused by the VU Flag Hack.
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLPM-66550:
-  gsHWFixes:
-    halfPixelOffset: 2
-    hwDownloadMode: 3
-    nativeScaling: 2
-SLPM-66562:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLPM-66568:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-SLPM-66617:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
 SLPM-66629:
   gsHWFixes:
     autoFlush: 1
@@ -1469,26 +192,6 @@ SLPM-66629:
     halfPixelOffset: 5
     nativeScaling: 2
     recommendedBlendingLevel: 4
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLPM-66782:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-SLPM-66869:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLPM-66960:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLPM-68005:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
 SLPM-68016:
   gsHWFixes:
     autoFlush: 1
@@ -1496,330 +199,18 @@ SLPM-68016:
     halfPixelOffset: 5
     nativeScaling: 2
     recommendedBlendingLevel: 4
-SLPM-74229:
-  clampModes:
-    vu1ClampMode: 1
-SLPM-74241:
-  gsHWFixes:
-    halfPixelOffset: 2
-    hwDownloadMode: 3
-    nativeScaling: 2
-SLPM-74243:
-  speedHacks:
-    mvuFlag: 0 # Fixes texture flickering caused by the VU Flag Hack.
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLPM-74262:
-  clampModes:
-    vu1ClampMode: 1
-SLPM-74288:
-  clampModes:
-    vu1ClampMode: 1
-SLPS-20015:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPS-20234:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLPS-25026:
-  gsHWFixes:
-    minimumBlendingLevel: 0
-SLPS-25100:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPS-25139:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLPS-25140:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLPS-25291:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLPS-25300:
-  gsHWFixes:
-    alignSprite: 1
-SLPS-25510:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPS-25586:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-SLPS-25604:
-  gsHWFixes:
-    roundSprite: 2
-SLPS-25642:
-  gsHWFixes:
-    texturePreloading: 0
-SLPS-25908:
-  gsHWFixes:
-    halfPixelOffset: 4
-    nativeScaling: 1
-    roundSprite: 2
-SLPS-71501:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPS-73104:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPS-73209:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPS-73223:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLPS-73249:
-  gsHWFixes:
-    roundSprite: 2
-SLPS-73252:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-SLPS-73406:
-  gsHWFixes:
-    minimumBlendingLevel: 0
-SLUS-20001:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLUS-20035:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLUS-20174:
-  gsHWFixes:
-    hwDownloadMode: 4
-    minimumBlendingLevel: 3
-SLUS-20250:
-  gsHWFixes:
-    cpuSpriteRenderBW: 4
-    drawBuffering: 1
-SLUS-20328:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLUS-20337:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 2
-SLUS-20417:
-  gsHWFixes:
-    halfPixelOffset: 1
-    textureInsideRT: 1
-SLUS-20576:
-  gsHWFixes:
-    halfPixelOffset: 4
-    recommendedBlendingLevel: 4
-    textureInsideRT: 1
-SLUS-20587:
-  gsHWFixes:
-    autoFlush: 1
-    cpuSpriteRenderBW: 4
-    cpuSpriteRenderLevel: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    minimumBlendingLevel: 2
-    nativePaletteDraw: 1
-    nativeScaling: 2
-    textureInsideRT: 1
-SLUS-20675:
-  gsHWFixes:
-    estimateTextureRegion: 1
-    gpuPaletteConversion: 1
-    roundSprite: 1
-    textureInsideRT: 2
-SLUS-20695:
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLUS-20697:
-  gsHWFixes:
-    halfPixelOffset: 5
-    nativeScaling: 2
-    roundSprite: 2
-SLUS-20721:
-  gsHWFixes:
-    alignSprite: 1
-SLUS-20725:
-  clampModes:
-    eeClampMode: 2
-    vu1ClampMode: 1
-SLUS-20765:
-  gsHWFixes:
-    recommendedBlendingLevel: 0
 SLUS-20811:
   gsHWFixes:
     drawBuffering: 1
     halfPixelOffset: 2
     hwDownloadMode: 2 # No Readbacks — NFS Underground perf (community request)
     recommendedBlendingLevel: 3
-SLUS-20842:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 1
-SLUS-20851:
-  gsHWFixes:
-    alignSprite: 1
-    halfPixelOffset: 3
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
-SLUS-20854:
-  gsHWFixes:
-    halfPixelOffset: 5
-    nativeScaling: 2
-    roundSprite: 2
-SLUS-20969:
-  gsHWFixes:
-    halfPixelOffset: 4
-SLUS-20983:
-  gsHWFixes:
-    mergeSprite: 1
-SLUS-20993:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
-SLUS-21050:
-  memcardFilters:
-  - SLUS-21050
-  - PSCD10088slogin
-SLUS-21051:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLUS-21059:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
 SLUS-21065:
   gsHWFixes:
     drawBuffering: 1
     halfPixelOffset: 5
     hwDownloadMode: 2 # No Readbacks — NFS Underground 2 perf (community request)
     nativeScaling: 1
-SLUS-21087:
-  gsHWFixes:
-    autoFlush: 2
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-SLUS-21106:
-  speedHacks:
-    mvuFlag: 0 # Fixes texture flickering caused by the VU Flag Hack.
-  gameFixes:
-  - VUSyncHack
-  - FullVU0SyncHack
-SLUS-21134:
-  clampModes:
-    vu1ClampMode: 1
-SLUS-21160:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLUS-21163:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-    recommendedBlendingLevel: 3
-SLUS-21205:
-  speedHacks:
-    eeCycleRate: 1
-SLUS-21221:
-  gsHWFixes:
-    minimumBlendingLevel: 0
-SLUS-21247:
-  clampModes:
-    eeClampMode: 3
-    vuClampMode: 2
-SLUS-21257:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLUS-21267:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLUS-21327:
-  gsHWFixes:
-    roundSprite: 2
-    texturePreloading: 0
-SLUS-21334:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLUS-21345:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLUS-21346:
-  gsHWFixes:
-    alignSprite: 1
-    halfPixelOffset: 3
-    mergeSprite: 1
-    recommendedBlendingLevel: 2
-    roundSprite: 1
-    texturePreloading: 1
-SLUS-21351:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLUS-21374:
-  speedHacks:
-    instantVU1: 0
-    mtvu: 0
-SLUS-21376:
-  gsHWFixes:
-    autoFlush: 2
-    beforeDraw: OI_BurnoutGames
-    getSkipCount: GSC_BlackAndBurnoutSky
-    halfPixelOffset: 5
-    hwDownloadMode: 3
-    nativeScaling: 2
-    recommendedBlendingLevel: 4
-SLUS-21386:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
 SLUS-21419:
   gsHWFixes:
     autoFlush: 1
@@ -1827,40 +218,11 @@ SLUS-21419:
     halfPixelOffset: 5
     nativeScaling: 2
     recommendedBlendingLevel: 4
-SLUS-21442:
-  gsHWFixes:
-    texturePreloading: 0
-SLUS-21445:
-  gsHWFixes:
-    roundSprite: 2
 # Guitar Hero II (NTSC-U) — see the PAL entry above. This is also the serial the
 # GH2 Deluxe mod ships under, so Deluxe inherits the fix.
 SLUS-21447:
   gsHWFixes:
     hwDownloadMode: 2 # NoReadbacks. Large perf win, no visual regression.
-# Valkyrie Profile 2: Silmeria -- deliberate mobile config; see the note on SCAJ-20177.
-SLUS-21452:
-  gsHWFixes:
-    nativeScaling: 1
-    roundSprite: 1
-SLUS-21493:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLUS-21494:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLUS-21503:
-  gsHWFixes:
-    halfPixelOffset: 2
-    hwDownloadMode: 3
-    nativeScaling: 2
-SLUS-21564:
-  gsHWFixes:
-    roundSprite: 2
 SLUS-21672:
   gsHWFixes:
     autoFlush: 1 # Fixes bloom intensity.
@@ -1869,73 +231,1484 @@ SLUS-21672:
     nativeScaling: 1 # Fixes post-processing smoothness and position.
     textureInsideRT: 1 # Crowd textures.
     getSkipCount: "GSC_GuitarHero"
-SLUS-21785:
-  gsHWFixes:
-    halfPixelOffset: 4
-    nativeScaling: 1
-    roundSprite: 2
-SLUS-21879:
-  speedHacks:
-    instantVU1: 0
-    mtvu: 0
-SLUS-21899:
-  gsHWFixes:
-    disablePartialInvalidation: 1
-    halfPixelOffset: 2
-SLUS-28012:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLUS-29034:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-SLUS-29073:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-SLUS-29118:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 5
-    nativeScaling: 1
-SLUS-29127:
-  gsHWFixes:
-    halfPixelOffset: 2
-    mipmap: 0
-    nativeScaling: 1
-SLUS-29132:
-  gsHWFixes:
-    halfPixelOffset: 4
-SLUS-29155:
-  gsHWFixes:
-    bilinearUpscale: 2
-    cpuCLUTRender: 1
-    drawBuffering: 1
-    gpuTargetCLUT: 1
-    halfPixelOffset: 5
-    nativeScaling: 2
-SLUS-29169:
-  clampModes:
-    vu1ClampMode: 1
-SLUS-29193:
-  gsHWFixes:
-    drawBuffering: 1
-    halfPixelOffset: 2
-    recommendedBlendingLevel: 3
-TCES-52456:
-  gsHWFixes:
-    autoFlush: 2
-    disablePartialInvalidation: 1
-    halfPixelOffset: 4
-    nativeScaling: 1
-    recommendedBlendingLevel: 3
-TCES-52582:
-  clampModes:
-    eeClampMode: 3
-    vu0ClampMode: 3
-    vu1ClampMode: 3
+
+# Hot Shots Golf Fore! / Everybody's Golf 4 / Minna no Golf 4, all 14 serials -- No Readbacks.
+# Source: the NTSC-U serials came from the pre-transplant Android GameDB ("the per-frame GS
+# downloads aren't used visually but stall the GS thread"); the other regions from PR #421
+# (XDarkFallenX), landed in jpolo1224's 069f8a44f3 on 2026-07-25.
+# Symptom: the game runs slowly at the default readback mode.
+# Verified: bmdhacks, 2026-09-14, Hot Shots Golf Fore! on a Retroid Pocket Nova (Snapdragon 8
+# Gen 2, Adreno 740, PurpleVK Turnip), Vulkan at 2x, gamedb-test-apk f1b11ab692 release build:
+# slow without this, fine with it.
+# gsHWFixes replaces upstream's block, so upstream's keys are restated beside it.
+SCUS-97401:
   gsHWFixes:
     accurateAlphaTest: 1
     hwDownloadMode: 2
+SCUS-97515:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCUS-97427:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCUS-97430:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+# Everybody's Golf 4 -- see the note above.
+SCES-52582:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+TCES-52582:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+# Minna no Golf 4 -- see the note above.
+SCAJ-20059:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCAJ-20094:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCAJ-20194:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCPS-15059:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCPS-19301:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCPS-19319:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCKA-20057:
+  gsHWFixes:
+    accurateAlphaTest: 1
+    hwDownloadMode: 2
+SCKA-20105:
+  gsHWFixes:
+    hwDownloadMode: 2
+
+# Black, Mortal Kombat: Shaolin Monks, Driv3r, God Hand, Jak 3 and Downhill Domination --
+# Unsynchronized readbacks (3).
+# Source: XForYouX's 5445399db1, cf8dafdcde and 651be5b46f, and jpolo1224's adeab9c430, all
+# 2026-07-19, before the JIT merge. The commits say "No Readback", but the value they set is 3,
+# which is Unsynchronized.
+# Symptom claimed: "Fixes Sun Effect" (Driv3r, God Hand, Downhill Domination) and "Fixes Some
+# Effect" (Black, Shaolin Monks, Jak 3). Neither says what the effect is.
+# Verified: NOT on the current build. Removed on 2026-09-13 with the other pre-merge entries,
+# then restored on 2026-09-14 at bmdhacks' request, after Hot Shots Golf Fore! showed readbacks
+# can cost real speed. Re-test before relying on it. Jak 3 was checked playable without it.
+# gsHWFixes replaces upstream's block, so upstream's keys are restated beside it.
+SLUS-21376:
+  gsHWFixes:
+    recommendedBlendingLevel: 4
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    getSkipCount: "GSC_BlackAndBurnoutSky"
+    beforeDraw: "OI_BurnoutGames"
+    hwDownloadMode: 3
+SLES-53886:
+  gsHWFixes:
+    recommendedBlendingLevel: 4
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    getSkipCount: "GSC_BlackAndBurnoutSky"
+    beforeDraw: "OI_BurnoutGames"
+    hwDownloadMode: 3
+SLES-54030:
+  gsHWFixes:
+    recommendedBlendingLevel: 4
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    getSkipCount: "GSC_BlackAndBurnoutSky"
+    beforeDraw: "OI_BurnoutGames"
+    hwDownloadMode: 3
+SLAJ-25078:
+  gsHWFixes:
+    recommendedBlendingLevel: 4
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    getSkipCount: "GSC_BlackAndBurnoutSky"
+    beforeDraw: "OI_BurnoutGames"
+    hwDownloadMode: 3
+SLPM-66354:
+  gsHWFixes:
+    recommendedBlendingLevel: 4
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    getSkipCount: "GSC_BlackAndBurnoutSky"
+    beforeDraw: "OI_BurnoutGames"
+    hwDownloadMode: 3
+SLKA-25372:
+  gsHWFixes:
+    recommendedBlendingLevel: 4
+    autoFlush: 2
+    roundSprite: 1
+    halfPixelOffset: 2
+    nativeScaling: 2
+    getSkipCount: "GSC_BlackAndBurnoutSky"
+    beforeDraw: "OI_BurnoutGames"
+    hwDownloadMode: 3
+# Mortal Kombat: Shaolin Monks -- see the note above.
+SLUS-21087:
+  gsHWFixes:
+    halfPixelOffset: 5
+    autoFlush: 2
+    hwDownloadMode: 3
+SLES-53524:
+  gsHWFixes:
+    halfPixelOffset: 5
+    autoFlush: 2
+    hwDownloadMode: 3
+SLES-53525:
+  gsHWFixes:
+    halfPixelOffset: 5
+    autoFlush: 2
+    hwDownloadMode: 3
+# Driv3r -- see the note above.
+SLUS-20587:
+  gsHWFixes:
+    minimumBlendingLevel: 2
+    autoFlush: 1
+    halfPixelOffset: 5
+    textureInsideRT: 1
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    nativePaletteDraw: 1
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLES-50876:
+  gsHWFixes:
+    minimumBlendingLevel: 2
+    autoFlush: 1
+    halfPixelOffset: 5
+    textureInsideRT: 1
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    nativePaletteDraw: 1
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLES-52153:
+  gsHWFixes:
+    minimumBlendingLevel: 2
+    autoFlush: 1
+    halfPixelOffset: 5
+    textureInsideRT: 1
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    nativePaletteDraw: 1
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLPM-65741:
+  gsHWFixes:
+    minimumBlendingLevel: 2
+    autoFlush: 1
+    halfPixelOffset: 5
+    textureInsideRT: 1
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    nativePaletteDraw: 1
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLKA-25196:
+  gsHWFixes:
+    minimumBlendingLevel: 2
+    autoFlush: 1
+    halfPixelOffset: 5
+    textureInsideRT: 1
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    nativePaletteDraw: 1
+    nativeScaling: 2
+    hwDownloadMode: 3
+# God Hand -- see the note above.
+SLUS-21503:
+  gsHWFixes:
+    halfPixelOffset: 2
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLES-54490:
+  gsHWFixes:
+    halfPixelOffset: 2
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLPM-66550:
+  gsHWFixes:
+    halfPixelOffset: 2
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLPM-74241:
+  gsHWFixes:
+    halfPixelOffset: 2
+    nativeScaling: 2
+    hwDownloadMode: 3
+SCKA-20090:
+  gsHWFixes:
+    halfPixelOffset: 2
+    nativeScaling: 2
+    hwDownloadMode: 3
+# Jak 3 -- see the note above.
+SCUS-97330:
+  gsHWFixes:
+    recommendedBlendingLevel: 3
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    hwDownloadMode: 3
+SCUS-97516:
+  gsHWFixes:
+    recommendedBlendingLevel: 3
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    hwDownloadMode: 3
+SCES-52460:
+  gsHWFixes:
+    recommendedBlendingLevel: 3
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    hwDownloadMode: 3
+SCKA-20040:
+  gsHWFixes:
+    recommendedBlendingLevel: 3
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    hwDownloadMode: 3
+SCUS-97412:
+  gsHWFixes:
+    recommendedBlendingLevel: 3
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    hwDownloadMode: 3
+SCED-52952:
+  gsHWFixes:
+    recommendedBlendingLevel: 3
+    cpuSpriteRenderBW: 4
+    cpuSpriteRenderLevel: 2
+    autoFlush: 2
+    halfPixelOffset: 5
+    nativeScaling: 2
+    hwDownloadMode: 3
+# Downhill Domination -- see the note above.
+SCUS-97177:
+  gsHWFixes:
+    autoFlush: 2
+    minimumBlendingLevel: 2
+    hwDownloadMode: 3
+SLES-52202:
+  gsHWFixes:
+    autoFlush: 2
+    minimumBlendingLevel: 2
+    hwDownloadMode: 3
+SCUS-97329:
+  gsHWFixes:
+    autoFlush: 2
+    minimumBlendingLevel: 2
+    hwDownloadMode: 3
+SLED-52325:
+  gsHWFixes:
+    autoFlush: 2
+    minimumBlendingLevel: 2
+    hwDownloadMode: 3
+
+# Delta Force: Black Hawk Down -- Unsynchronized readbacks (3).
+# Source: PR #401 (XDarkFallenX), landed in jpolo1224's 8e23439b26 on 2026-07-24. No symptom was
+# stated.
+# Verified: NOT on the current build. Restored 2026-09-14 at bmdhacks' request; see the note on
+# Hot Shots Golf Fore!.
+# gsHWFixes replaces upstream's block, so upstream's keys are restated beside it.
+SLUS-21124:
+  gsHWFixes:
+    autoFlush: 1
+    halfPixelOffset: 4
+    textureInsideRT: 1
+    nativeScaling: 2
+    hwDownloadMode: 3
+SLES-53299:
+  gsHWFixes:
+    autoFlush: 1
+    halfPixelOffset: 4
+    textureInsideRT: 1
+    nativeScaling: 2
+    hwDownloadMode: 3
+
+# Rumble Racing -- readbacks Disabled (4).
+# Source: XForYouX's 6cdb8fd90c, 2026-07-24. Symptom claimed: "Fixes Sun Effect".
+# Verified: NOT on the current build. Restored 2026-09-14 at bmdhacks' request; see the note on
+# Hot Shots Golf Fore!. Upstream sets no gsHWFixes for this game.
+SLUS-20174:
+  gsHWFixes:
+    hwDownloadMode: 4
+SLES-50120:
+  gsHWFixes:
+    hwDownloadMode: 4
+SLES-50121:
+  gsHWFixes:
+    hwDownloadMode: 4
+
+# Splashdown: Rides Gone Wild -- blending accuracy held at Minimum (0) on any device that pays for
+# its destination read on every draw that takes one: a copy of the render target, or a barrier.
+# Source: bmdhacks. The Minimum picture was compared against the full-accuracy one
+# and the difference judged acceptable.
+# The cost it saves: on an SD865 under Turnip at native scale, 1,169 of Splashdown's 2,690 draws a
+# frame read the render target, which on that driver's RT-copy workaround (ARMSX2 #442) is 1,192
+# render passes and 1,177 target copies a frame and a 32.18 ms p95 against a 16.67 ms budget. At
+# Minimum that is 24 passes, 8 copies and 23.70 ms -- 8.48 ms, 26% of the frame. At 2x it is worth
+# 1.20 ms, because the frame is fill-bound by then.
+# What it costs: about 30% of the frame moves, by up to 40 levels out of 255, across the water
+# spray behind the boat. A tester should compare the wake against a barrier-capable device.
+# Verified on: ARMSX2 ee3bc443c9 + this change, Classic Vulkan. Cap taken on the SD865/Turnip road
+# and reproduced on an Apple M2 (Honeykrisp) with OverrideTextureBarriers=0.
+# Widened 2026-09-22 to every road that charges for the
+# destination read, which is the barrier road as well as the copy road. On an Adreno 740 the
+# barrier road turns these same draws into software blends and emits 59,023 barriers a run, +40%
+# on the frame; with the cap it is 1.01x the copy road with zero barriers. The M2's default road
+# is a barrier road too, so a development build that loads this overlay now takes the cap there --
+# measured there, the result is byte-identical to the copy road the picture was judged on. Only
+# those two drivers (Turnip, Honeykrisp) count their barrier road as costly; a desktop GPU on a
+# barrier road keeps its blending level even with this overlay loaded.
+# copyRoadMaximumBlendingLevel is deliberately NOT maximumBlendingLevel: the cost exists only where
+# we pay for the read per draw, so on a Mali with in-tile fetch, and on the Adreno declared-loop
+# road the driver orders for us, the entry is inert and the picture is the one it always was.
+# gsHWFixes replaces upstream's block, so upstream's autoFlush is restated beside it.
+SLUS-20686:
+  gsHWFixes:
+    autoFlush: 1
+    copyRoadMaximumBlendingLevel: 0
+
+# Gran Turismo 4 -- asynchronous GS download mode (5).
+# Source: PR #797 by Richpol99 (2026-10-04), which asked for Unsynchronized (3); changed to 5 and
+# the serial list corrected by bmdhacks, 2026-10-08.
+# The cost it saves: once a frame the game sums a 64x64 image into one row of a 64x8 target at
+# block 0x35e0 with additive sprites, then reads that row back to the CPU. Probably a brightness
+# measurement for auto-exposure. At the default mode every such read makes the EE wait for the GPU
+# to finish the frame so far. The PR reports frame drops on Mali and Adreno at night and in
+# bumper/cockpit view.
+# Why 5 and not 3: Unsynchronized never downloads, so the game would read stale memory every frame
+# and whatever the value drives would stop changing. Asynchronous downloads the real data and serves
+# it a frame or two late, without waiting; an exposure loop that eases over many frames should not
+# notice. To check in play: entering and leaving a tunnel, brightness should still adapt as it does
+# at the default mode.
+# Verified: the PR's dump (SCUS-97328, Mali-G615, a race in a tunnel) replayed with pcsx2-gsrunner
+# on master e717185597, Vulkan on an Apple M2 at 1x: GPU blocking waits 6 -> 2 over the dump and all
+# frames byte-identical to the default mode. A replay cannot show the game's reaction to the value,
+# and the speed on a Mali or Adreno device is not measured.
+# Retail GT4 serials only. Prologue, the demos, Tourist Trophy and the Nike editions are left out:
+# nobody has checked they make the same readback.
+# gsHWFixes replaces upstream's block, so upstream's GT4 fixes are restated beside it.
+# iopThread is set on every entry below (see the IOP thread block further down).
+SCUS-97328:            # Gran Turismo 4 (NTSC-U)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCUS-97563:            # Gran Turismo 4 (NTSC-U, later release)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCUS-90682:            # Gran Turismo 4 (NTSC-U)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCUS-97436:            # Gran Turismo 4 (NTSC-U, Online Public Beta)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCES-51719:            # Gran Turismo 4 (PAL)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCPS-17001:            # Gran Turismo 4 (NTSC-J)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCPS-19252:            # Gran Turismo 4 (NTSC-J, PlayStation2 the Best)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCAJ-30006:            # Gran Turismo 4 (NTSC-C)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCAJ-30007:            # Gran Turismo 4 (NTSC-C)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCAJ-30008:            # Gran Turismo 4 (NTSC-C, PlayStation2 the Best)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCCS-60002:            # Gran Turismo 4 (NTSC-C, Chinese)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCKA-30001:            # Gran Turismo 4 (NTSC-K)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+SCKA-30004:            # Gran Turismo 4 (NTSC-K, BigHit Series)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+PBPX-95601:            # Gran Turismo 4 (NTSC-J, console bundle)
+  gsHWFixes:
+    autoFlush: 1
+    getSkipCount: "GSC_PolyphonyDigitalGames"
+    halfPixelOffset: 4
+    hwDownloadMode: 5
+    recommendedBlendingLevel: 3
+  speedHacks:
+    iopThread: 1 # Not measured; owner decision. See the IOP thread block below.
+
+# ---------------------------------------------------------------------------------------------
+# Namco System 246/256 arcade games. Added 2026-10-01 by jpolo1224 with the arcade port (branch
+# namco-arcade), copied verbatim from PCSX2x6's GameIndex.yaml at 583f0e9090 (2026-09-09,
+# https://github.com/PS2Homebrew-arcade/pcsx2x6). They give an .acgame's gameid its title, its
+# board (region: System246 / System256 / System SUPER256), its media and JVS input kind, and the
+# GS fixes PCSX2x6 found. Arcade-only serials (NMxxxxx): no retail game is affected.
+# Verified: not yet on Android hardware; PCSX2x6 reports 89% of these playable on PC.
+# ---------------------------------------------------------------------------------------------
+# NM00001 Ridge Racer V - Arcade Battle: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00001:
+  name: Ridge Racer V - Arcade Battle
+  region: System246
+  bootprog: START
+  media: CD
+  input: driving
+  clampModes:
+    vuClampMode: 2
+  gsHWFixes:
+    alignSprite: 1
+    textureInsideRT: 1
+    halfPixelOffset: 2
+    roundSprite: 1
+    gpuPaletteConversion: 2
+    cpuSpriteRenderBW: 1
+    cpuSpriteRenderLevel: 1
+# NM00002 Bloody Roar 3: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00002:
+  name: Bloody Roar 3
+  region: System246
+  bootprog: BDRGAME
+  media: CD
+  input: button
+# NM00003 Vampire Night: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00003:
+  name: Vampire Night
+  region: System246
+  bootprog: VPNGAME
+  media: CD
+  input: lightgun
+# NM10003 Technic Beat: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM10003:
+  name: Technic Beat
+  region: System246
+  bootprog: VPNGAME
+  media: DVD
+  input: button
+# NM00004 Tekken 4: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00004:
+  name: Tekken 4
+  region: System246
+  bootprog: TK4LOAD
+  media: DVD
+  input: button
+  gsHWFixes:
+    alignSprite: 1
+# NM00005 Wangan Midnight R: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00005:
+  name: Wangan Midnight R
+  region: System246
+  bootprog: AL3LOAD
+  media: CD
+  input: driving
+# NM00006 Smash Court Pro Tournament: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00006:
+  name: Smash Court Pro Tournament
+  region: System246
+  bootprog: SCPTLOAD
+  media: CD
+  input: button
+# NM00007 Soul Calibur II: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00007:
+  name: Soul Calibur II
+  region: System246
+  bootprog: SCSLOAD
+  media: DVD
+  input: button
+  clampModes:
+    vuClampMode: 2 # Respawn issues, Fixes SPS, avoids teleporting characters.
+  gameFixes:
+    - EETimingHack # Fixes bad colours on character select when in Progressive Scan.
+    - SoftwareRendererFMVHack # Horizontal bottom line in FMV.
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+    nativeScaling: 2 # Fixes misaligned bloom
+# NM00008 Wangan Midnight: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00008:
+  name: Wangan Midnight
+  region: System246
+  bootprog: WGNLOAD
+  media: CD
+  input: driving
+# NM00009 Netchuu! Pro Baseball 2002: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00009:
+  name: Netchuu! Pro Baseball 2002
+  region: System246
+  bootprog: NPBLOAD
+  media: CD
+  input: button
+# NM00010 Battle Gear 3: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00010:
+  name: Battle Gear 3
+  region: System246
+  bootprog: BGRLOAD
+  media: HDD
+  input: driving
+  clampModes:
+    eeClampMode: 3
+    vuClampMode: 3
+# NM00011 Pride GP 2003: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00011:
+  name: Pride GP 2003
+  region: System246
+  bootprog: FGTLOAD
+  media: DVD
+  input: button
+# NM00012 Time Crisis 3: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00012:
+  name: Time Crisis 3
+  region: System246
+  bootprog: TC3LOAD
+  media: DVD
+  input: lightgun
+# NM00013 Mobile Suit Gundam Zeta - A.E.U.G. vs. Titans: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00013:
+  name: Mobile Suit Gundam Zeta - A.E.U.G. vs. Titans
+  region: System246
+  bootprog: GDMLOAD
+  media: DVD
+  input: button
+# NM00014 Dragon Chronicle - Legendary Master Ark: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00014:
+  name: Dragon Chronicle - Legendary Master Ark
+  region: System246
+  bootprog: DGNLOAD
+  media: CD
+  input: touchscreen
+# NM00015 Battle Gear 3 Tuned: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00015:
+  name: Battle Gear 3 Tuned
+  region: System246
+  bootprog: BGTLOAD
+  media: HDD
+  input: driving
+  clampModes:
+    eeClampMode: 3
+    vuClampMode: 3
+# NM00016 Zoids Infinity: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00016:
+  name: Zoids Infinity
+  region: System246
+  bootprog: ZOILOAD
+  media: HDD
+  input: twinstick
+# NM00017 Mobile Suit Gundam Zeta - A.E.U.G. vs. Titans DX: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00017:
+  name: Mobile Suit Gundam Zeta - A.E.U.G. vs. Titans DX
+  region: System246
+  bootprog: GDXLOAD
+  media: DVD
+  input: button
+# NM00018 Capcom Fighting Jam: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00018:
+  name: Capcom Fighting Jam
+  region: System246
+  bootprog: FJMLOAD
+  media: DVD
+  input: button
+# NM00019 Tekken 5: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00019:
+  name: Tekken 5
+  region: System256
+  bootprog: TK5LOAD
+  media: DVD
+  input: button
+  clampModes:
+    eeClampMode: 2 # Fixes camera and stops constant coin noises on Pirates Cove.
+  gsHWFixes:
+    recommendedBlendingLevel: 3 # Improves effect rendering on various levels.
+    halfPixelOffset: 2 # Align post.
+    alignSprite: 1 # Fixes vertical lines.
+    nativeScaling: 1 # Fixes depth of field effect.
+    textureInsideRT: 1 # Fixes heat haze half screen problem.
+    cpuSpriteRenderBW: 1
+    getSkipCount: "GSC_NamcoGames"
+    bilinearUpscale: 1 # Fixed the issue where a sphere would appear as a cube when backlit.
+    autoFlush: 1
+# NM00020 Dragon Chronicle Online - Great Sky Battle: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00020:
+  name: Dragon Chronicle Online - Great Sky Battle
+  region: System246
+  bootprog: DCOLOAD
+  media: CD
+  input: touchscreen
+# NM00021 Cobra - The Arcade: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00021:
+  name: Cobra - The Arcade
+  region: System256
+  bootprog: CBRLOAD
+  media: HDD
+  input: lightgun
+# NM00022 The IDOLM@STER: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00022:
+  name: The IDOLM@STER
+  region: System256
+  bootprog: IDLLOAD
+  media: HDD
+  input: touchscreen
+# NM00023 Taiko Drum Master 7: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00023:
+  name: Taiko Drum Master 7
+  region: System256
+  bootprog: TA7LOAD
+  media: DVD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+# NM00024 Mobile Suit Gundam SEED - Federation vs. Z.A.F.T.: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00024:
+  name: Mobile Suit Gundam SEED - Federation vs. Z.A.F.T.
+  region: System246
+  bootprog: SEDLOAD
+  media: DVD
+  input: button
+# NM00025 Zoids Infinity - EX: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00025:
+  name: Zoids Infinity - EX
+  region: System246
+  bootprog: ZO2LOAD
+  media: HDD
+  input: twinstick
+# NM00026 Tekken 5 - Dark Resurrection: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00026:
+  name: Tekken 5 - Dark Resurrection
+  region: System256
+  bootprog: T55LOAD
+  media: DVD
+  input: button
+  clampModes:
+    eeClampMode: 2 # Fixes camera and stops constant coin noises on Pirates Cove.
+  gsHWFixes:
+    recommendedBlendingLevel: 3 # Improves effect rendering on various levels.
+    halfPixelOffset: 2 # Align post.
+    alignSprite: 1 # Fixes vertical lines.
+    nativeScaling: 1 # Fixes depth of field effect.
+    textureInsideRT: 1 # Fixes heat haze half screen problem.
+    cpuSpriteRenderBW: 1
+    getSkipCount: "GSC_NamcoGames"
+    bilinearUpscale: 1 # Fixes the issue where a sphere would appear as a cube when backlit.
+    autoFlush: 1
+# NM00027 Super Dragon Ball Z: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00027:
+  name: Super Dragon Ball Z
+  region: System256
+  bootprog: DBALOAD
+  media: DVD
+  input: button
+# NM00028 Druaga Online - The Story of Aon: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00028:
+  name: Druaga Online - The Story of Aon
+  region: System256
+  bootprog: DRULOAD
+  media: DVD
+  input: touchscreen
+# NM00029 Kinnikuman Muscle Grand Prix: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00029:
+  name: Kinnikuman Muscle Grand Prix
+  region: System256
+  bootprog: KINLOAD
+  media: DVD
+  input: button
+# NM00030 Mobile Suit Gundam Quiz Warrior: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00030:
+  name: Mobile Suit Gundam Quiz Warrior
+  region: System246
+  bootprog: GQZLOAD
+  media: DVD
+  input: button
+# NM00031 Soul Calibur III - Arcade Edition: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00031:
+  name: Soul Calibur III - Arcade Edition
+  region: System246
+  bootprog: SC3LOAD
+  media: DVD
+  input: button
+  clampModes:
+    vuClampMode: 2 # Respawn issues, Fixes SPS, avoids teleporting characters.
+  gameFixes:
+    - EETimingHack # Fixes bad colours on character select when in Progressive Scan.
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+    nativeScaling: 2 # Fixes misaligned bloom.
+# NM00032 Time Crisis 4: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00032:
+  name: Time Crisis 4
+  region: System SUPER256
+  bootprog: TC4LOAD
+  media: HDD
+  input: lightgun
+# NM00033 Taiko Drum Master 8: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00033:
+  name: Taiko Drum Master 8
+  region: System256
+  bootprog: TA8LOAD
+  media: DVD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+# NM00034 Mobile Suit Gundam SEED Destiny - Federation vs. Z.A.F.T. II: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00034:
+  name: Mobile Suit Gundam SEED Destiny - Federation vs. Z.A.F.T. II
+  region: System246
+  bootprog: SE2LOAD
+  media: DVD
+  input: button
+# NM00035 The Battle of YuYu Hakusho - Deathmatch! Dark Martial Arts Association: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00035:
+  name: The Battle of YuYu Hakusho - Deathmatch! Dark Martial Arts Association
+  region: System256
+  bootprog: YUULOAD
+  media: DVD
+  input: button
+# NM00036 Whole Brain Training With Everybody: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00036:
+  name: Whole Brain Training With Everybody
+  region: System256
+  bootprog: NTRLOAD
+  media: DVD
+  input: touchscreen
+# NM00037 Quiz & Variety Suku Suku Inufuku 2 - More Suku Suku: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00037:
+  name: Quiz & Variety Suku Suku Inufuku 2 - More Suku Suku
+  region: System246
+  bootprog: DR2LOAD
+  media: CD
+  input: button
+# NM00038 Taiko Drum Master 9: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00038:
+  name: Taiko Drum Master 9
+  region: System256
+  bootprog: TA9LOAD
+  media: DVD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+# NM00039 MotoGP: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00039:
+  name: MotoGP
+  region: System256
+  bootprog: MGPLOAD
+  media: HDD
+  input: driving
+# NM00040 Kinnikuman Muscle Grand Prix 2: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00040:
+  name: Kinnikuman Muscle Grand Prix 2
+  region: System246
+  bootprog: KI2LOAD
+  media: DVD
+  input: button
+# NM00041 Taiko Drum Master 10: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00041:
+  name: Taiko Drum Master 10
+  region: System256
+  bootprog: T10LOAD
+  media: DVD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+# NM00042 Sengoku Basara X: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00042:
+  name: Sengoku Basara X
+  region: System246
+  bootprog: BASLOAD
+  media: DVD
+  input: button
+# NM00043 Mobile Suit Gundam - Gundam vs. Gundam: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00043:
+  name: Mobile Suit Gundam - Gundam vs. Gundam
+  region: System256
+  bootprog: GDNLOAD
+  media: DVD
+  input: button
+# NM00044 Taiko Drum Master 11: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00044:
+  name: Taiko Drum Master 11
+  region: System256
+  bootprog: T11LOAD
+  media: DVD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+# NM00045 Taiko Drum Master 11 Asian Edition Taiwan: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00045:
+  name: Taiko Drum Master 11 Asian Edition Taiwan
+  region: System256
+  bootprog: TEALOAD
+  media: DVD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1
+# NM00046 Taiko Drum Master 11 - Asian Edition: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00046:
+  name: Taiko Drum Master 11 - Asian Edition
+  region: System256
+  bootprog: TEBLOAD
+  media: DVD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1
+# NM00047 Ace Driver 3 - Final Turn: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00047:
+  name: Ace Driver 3 - Final Turn
+  region: System256
+  bootprog: NRALOAD
+  media: HDD
+  input: driving
+# NM00048 Fate - Unlimited Codes: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00048:
+  name: Fate - Unlimited Codes
+  region: System246
+  bootprog: FTELOAD
+  media: HDD
+  input: button
+# NM00051 Taiko Drum Master 12: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00051: 
+  name: Taiko Drum Master 12
+  region: System256
+  bootprog: T12LOAD
+  media: HDD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+# NM00052 Mobile Suit Gundam - Gundam vs. Gundam NEXT: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00052:
+  name: Mobile Suit Gundam - Gundam vs. Gundam NEXT
+  region: System256
+  bootprog: GNXLOAD
+  media: HDD
+  input: button
+# NM00053 Taiko Drum Master 12 - Asian Edition Taiwan: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00053:
+  name: Taiko Drum Master 12 - Asian Edition Taiwan
+  region: System256
+  bootprog: TECLOAD
+  media: HDD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1
+# NM00054 Taiko Drum Master 12 - Asian Edition: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00054:
+  name: Taiko Drum Master 12 - Asian Edition
+  region: System256
+  bootprog: TEDLOAD
+  media: HDD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1
+# NM00056 Taiko Drum Master 13: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00056:
+  name: Taiko Drum Master 13
+  region: System256
+  bootprog: T13LOAD
+  media: HDD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+# NM00057 Taiko Drum Master 14: PCSX2x6 GameIndex (583f0e9090), with the arcade port; not yet tested on Android.
+NM00057:
+  name: Taiko Drum Master 14
+  region: System256
+  bootprog: T14LOAD
+  media: HDD
+  input: drum
+  gsHWFixes:
+    alignSprite: 1 # Fixes vertical lines.
+
+# Baldur's Gate: Dark Alliance (NTSC-U) — keep textures resident in the game's own
+# VRAM texture cache. bmdhacks, 2026-10-14; found by the BGDA texture-upload study
+# (ARMSX2 umbrella, devs/bmdhacks/campaigns/g57-bgda-slowdown/PATCH-STUDY.md).
+#
+# The game sweeps out every texture whose stamp is older than its render-frame
+# counter, but the function that queues an already-resident texture (0x1350a8)
+# refreshes the stamp from the game-time counter, which resets at level start and
+# stops while paused, so it is always behind. Every texture drawn two frames running
+# is evicted and uploaded again, to a different place each frame. The patch makes
+# that refresh read the render-frame counter (the one the allocator at 0x1405a8 and
+# the sweep at 0x140840 use).
+#
+# Cost it saves: on the M2, the hash cache hits 55-74% -> 66-90% across four scenes
+# of the water area and the bytes ARMSX2 uploads fall 43-60%; on the RG 476H
+# (Mali-G57) that area was upload-bound. Pixels: up to 53 px a frame differ by at
+# most 14 levels while walking, none of it visible on the owner's flips (2026-10-14).
+#
+# Verified: savestate replays on the M2 (EE JIT, MTVU off, Vulkan and software
+# renderers) at master f7c764dd9d; not run on a console. patches only:
+# upstream's gameFixes and gsHWFixes for this serial stay in force.
+SLUS-20035:
+  patches:
+    773A8DAB:
+      content: |-
+        author=bmdhacks
+        comment=Keeps textures that are drawn every frame resident in the game's VRAM texture cache instead of evicting and re-uploading them (0x00135180: lw v0,-0x5bb8(gp) -> lw v0,-0x5bb4(gp)).
+        patch=1,EE,00135180,word,8f82a44c
+
+# Baldur's Gate: Dark Alliance II (NTSC-U) — the same VRAM texture-cache stamp fix as
+# Dark Alliance above. bmdhacks, 2026-10-14; ARMSX2 umbrella,
+# devs/bmdhacks/campaigns/g57-bgda-slowdown/PATCH-STUDY.md (BGDA II section).
+#
+# Same engine, same bug: the code that queues an already-resident texture (0x1f7638)
+# refreshes its stamp from the game-time counter (gp-0x654c, 0x3601a4), while the
+# allocator (0x2bc040) and the per-frame sweep (0x2bc2f8) use the render-frame counter
+# (gp-0x6548, 0x3601a8). The patch makes the refresh read the render-frame counter.
+#
+# Cost it saves: over a scripted 3.3-minute session (menus, first map, walking, pause),
+# hash-cache hits 48.7% -> 78.0% and texture uploads -54% (M2, EE JIT, MTVU off).
+# Verified: boot-from-disc sessions on the M2 (probe build on master f7c764dd9d), no hangs or errors,
+# screenshots matching at nine points; no per-pixel comparison and no console run.
+# patches only: upstream's gameFixes and gsHWFixes for this serial stay in force.
+SLUS-20675:
+  patches:
+    B0859096:
+      content: |-
+        author=bmdhacks
+        comment=Keeps textures that are drawn every frame resident in the game's VRAM texture cache instead of evicting and re-uploading them (0x001f7640: lw v0,-0x654c(gp) -> lw v0,-0x6548(gp)).
+        patch=1,EE,001f7640,word,8f829ab8
+
+# Baldur's Gate: Dark Alliance (PAL, En/Fr/De/Es/It) — the same VRAM texture-cache stamp
+# fix as the NTSC-U entry above (SLUS-20035). bmdhacks, 2026-10-14; ARMSX2 umbrella,
+# devs/bmdhacks/campaigns/g57-bgda-slowdown/PATCH-STUDY.md (the NTSC-U analysis this follows).
+#
+# Same code, found in the PAL boot ELF (SLES_506.72) by instruction pattern, not by address.
+# The three functions are the NTSC-U ones word for word except for gp offsets, data addresses
+# and one jump target (gp is 0x329f70 here, 0x328a70 there). The code that queues an
+# already-resident texture (0x135178) refreshes its stamp from the game-time counter
+# (gp-0x5b38, 0x324438), while the allocator (0x1407e0) and the per-frame sweep (0x140a78)
+# use the render-frame counter (gp-0x5b34, 0x32443c). The sweep is called right after the
+# main loop increments the render-frame counter (0x2033e8), and the game-time counter is
+# zeroed at 0x2027cc, 0x20376c and 0x203aa0 and skipped while a flag at gp-0x4334 is set
+# (0x20305c; apparently pause). The patch makes the refresh read the render-frame counter.
+#
+# Cost it saves, from a scripted boot-from-disc session (title, character select, first
+# street) on the M2, seven GS dumps (vsync 3500 to 7000) replayed once each on Vulkan:
+# hash-cache hits 62.2% -> 75.1% and texture uploads 1970 -> 1359 (-31%). Three of the
+# seven points (the later ones, after walking around) go from 49-57% to 89-91% hits and
+# uploads fall 68-71%; the other four are about unchanged (uploads +1% to -15%). The two arms had identical game-time
+# and render-frame counters at every 300-vsync sample, and once in play the game-time counter
+# stayed 1735 behind the render-frame counter.
+# Pixels: software-renderer replays of the same dumps, frames 5-11. Where two unpatched boots
+# are byte-identical (five of the seven points) the patched arm differs by at most 15 px in
+# three frames at one point and by 60-210 px a frame at the other four, at most 23 levels,
+# singly along polygon and character edges. At the other two points the unpatched boots differ from
+# each other too (hundreds of px, at most 2 levels) and the patched arm by 200-4500 px, at
+# most 23 levels, so no clean figure there. Not looked at on the owner's flips.
+# Verified: boot from the PAL disc on the M2 (probe build from g57-slowdown 694e23d0a3, EE
+# JIT, MTVU off, isolated data path) found the entry for SLES-50672 / 4A9D8E01 and read
+# 8f82a4cc at 0x135250 with it, 8f82a4c8 without. Not run: device timing, a console, other
+# levels. patches only: upstream's gsHWFixes for this serial stay in force.
+SLES-50672:
+  patches:
+    4A9D8E01:
+      content: |-
+        author=bmdhacks
+        comment=Keeps textures that are drawn every frame resident in the game's VRAM texture cache instead of evicting and re-uploading them (0x00135250: lw v0,-0x5b38(gp) -> lw v0,-0x5b34(gp)).
+        patch=1,EE,00135250,word,8f82a4cc
+
+# GS multi-threading (backThread) recommended for the titles whose frame is limited by the GS
+# thread. bmdhacks (draw-storm ARCH step 1, Claude session), 2026-10-19; ARMSX2 umbrella,
+# devs/bmdhacks/campaigns/draw-storm/ARCH/STEP1-RESULT.md.
+#
+# What the fix does: backThread: 1 turns the GS back thread on for the game, only where the host
+# has at least four performance-tier cores and a slower tier beside them
+# (VMManager::Internal::CanSplitGS), and never turns it off. A player's own per-game
+# GSBackThreadMode claims the setting and the database stands aside.
+#
+# Why these titles and not every game: the split moves the draw, texture-cache and driver half of
+# the GS work to a second thread. Where the GS thread is the limit that is a large win; where the
+# EE or VU1 thread is the limit it costs 1 to 13 percent, because the two extra threads compete
+# for the same four big cores. Frame time, savestate in a GS-limited scene, native 1x, unlimited
+# speed, median of 6 passes over two rounds, split off against split on (Android: Performance
+# Cores mode, ROCKNIX: threads left to the scheduler, both with the prime-core rule of the same
+# commit): Spider-Man 3 SD865 22.76 -> 20.52 ms, RG 476H 33.01 -> 30.50, RG 477V 20.86 -> 20.02,
+# MQ65 87.34 -> 86.47; Sly 3 SD865 16.72 -> 12.78, RG 476H 25.74 -> 25.42, RG 477V 14.94 -> 12.15,
+# MQ65 67.97 -> 59.73; Ratchet & Clank: Up Your Arsenal SD865 10.02 -> 9.29, RG 476H 16.41 ->
+# 14.56, RG 477V 9.91 -> 9.72, MQ65 40.85 -> 34.96. No cell is slower with the split on.
+# The hint is withheld when the IOP thread will run (VMManager::Internal::CanSplitGS asks for a fifth performance core): with it on, the split was slower
+# than one GS thread on the SD865 and RG 476H in Spider-Man 3 (+4 to +5 percent), and Sly 3 gained only 1 to 4 percent.
+# At 2x on the SD865 Spider-Man 3 is GPU-limited (34.8 ms either way) and Sly 3 gains 7.5 percent.
+# Verified: draw-storm x1-placement build, armsx2-turnip axfl2-002 on the SD865, malisx2 0.1.5 on
+# the RG 476H and RG 477V. Serials: every retail release of each title that the database lists;
+# the measured ones are the NTSC-U discs (SLUS-21552, SCUS-97464, SCUS-97353).
+#
+# gsHWFixes is replaced wholesale, so each entry restates the upstream fixes it keeps.
+
+# Spider-Man 3, six releases (SLUS-21552 measured). bmdhacks, 2026-10-19: backThread added to the upstream fixes.
+SLUS-21552:
+  gsHWFixes:
+    cpuSpriteRenderBW: 2 # Fixes textures.
+    cpuSpriteRenderLevel: 2 # Fixes the sun when using the above.
+    halfPixelOffset: 5 # Fixes bloom alignment.
+    autoFlush: 1 # Fixes bloom intensity.
+    nativeScaling: 2 # Fixes DOF effect.
+    backThread: 1 # GS thread is the limit in the worst scenes; see the block above.
+SLUS-21617:
+  gsHWFixes:
+    cpuSpriteRenderBW: 2 # Fixes textures.
+    cpuSpriteRenderLevel: 2 # Fixes the sun when using the above.
+    halfPixelOffset: 5 # Fixes bloom alignment.
+    autoFlush: 1 # Fixes bloom intensity.
+    nativeScaling: 2 # Fixes DOF effect.
+    backThread: 1 # GS thread is the limit in the worst scenes; see the block above.
+SLES-54723:
+  gsHWFixes:
+    cpuSpriteRenderBW: 2 # Fixes textures.
+    cpuSpriteRenderLevel: 2 # Fixes the sun when using the above.
+    halfPixelOffset: 5 # Fixes bloom alignment.
+    autoFlush: 1 # Fixes bloom intensity.
+    nativeScaling: 2 # Fixes DOF effect.
+    backThread: 1 # GS thread is the limit in the worst scenes; see the block above.
+SLES-54724:
+  gsHWFixes:
+    cpuSpriteRenderBW: 2 # Fixes textures.
+    cpuSpriteRenderLevel: 2 # Fixes the sun when using the above.
+    halfPixelOffset: 5 # Fixes bloom alignment.
+    autoFlush: 1 # Fixes bloom intensity.
+    nativeScaling: 2 # Fixes DOF effect.
+    backThread: 1 # GS thread is the limit in the worst scenes; see the block above.
+SLKA-25385:
+  gsHWFixes:
+    cpuSpriteRenderBW: 2 # Fixes textures.
+    cpuSpriteRenderLevel: 2 # Fixes the sun when using the above.
+    halfPixelOffset: 5 # Fixes bloom alignment.
+    autoFlush: 1 # Fixes bloom intensity.
+    nativeScaling: 2 # Fixes DOF effect.
+    backThread: 1 # GS thread is the limit in the worst scenes; see the block above.
+SLPS-25823:
+  gsHWFixes:
+    cpuSpriteRenderBW: 2 # Fixes textures.
+    cpuSpriteRenderLevel: 2 # Fixes the sun when using the above.
+    halfPixelOffset: 5 # Fixes bloom alignment.
+    autoFlush: 1 # Fixes bloom intensity.
+    nativeScaling: 2 # Fixes DOF effect.
+    backThread: 1 # GS thread is the limit in the worst scenes; see the block above.
+
+# Sly 3: Honor Among Thieves, four releases (SCUS-97464 measured). bmdhacks, 2026-10-19: backThread added to the upstream fixes.
+SCUS-97464:
+  gsHWFixes:
+    halfPixelOffset: 5 # Fixes chromatic effect.
+    backThread: 1 # GS thread is the limit in the busy streets; see the block above.
+SCES-53409:
+  gsHWFixes:
+    halfPixelOffset: 5 # Fixes chromatic effect.
+    backThread: 1 # GS thread is the limit in the busy streets; see the block above.
+SCKA-20063:
+  gsHWFixes:
+    halfPixelOffset: 5 # Fixes chromatic effect.
+    backThread: 1 # GS thread is the limit in the busy streets; see the block above.
+SCKA-20111:
+  gsHWFixes:
+    halfPixelOffset: 5 # Fixes chromatic effect.
+    backThread: 1 # GS thread is the limit in the busy streets; see the block above.
+
+# Ratchet & Clank: Up Your Arsenal, two releases (SCUS-97353 measured). bmdhacks, 2026-10-19: backThread added to the upstream fixes.
+SCUS-97353:
+  gsHWFixes:
+    recommendedBlendingLevel: 3 # Improves color and luminosity of surfaces.
+    disablePartialInvalidation: 1 # Prevents the situation that a level (Aquatos) doesn't render characters and geometry.
+    halfPixelOffset: 4 # Aligns post bloom.
+    nativeScaling: 1 # Fixes light blooms.
+    autoFlush: 2 # Helps fix misaligned bloom.
+    recommendedAccurateAlphaTest: 1 # Fixes shadows and glasses alpha.
+    backThread: 1 # GS thread is the limit in combat scenes; see the block above.
+SCES-52456:
+  gsHWFixes:
+    recommendedBlendingLevel: 3 # Improves color and luminosity of surfaces.
+    disablePartialInvalidation: 1 # Prevents the situation that a level (Aquatos) doesn't render characters and geometry.
+    halfPixelOffset: 4 # Aligns post bloom.
+    nativeScaling: 1 # Fixes light blooms.
+    autoFlush: 2 # Helps fix misaligned bloom.
+    recommendedAccurateAlphaTest: 1 # Fixes shadows and glasses alpha.
+    backThread: 1 # GS thread is the limit in combat scenes; see the block above.
+
+# IOP thread (speedHacks.iopThread) recommended for Shadow of the Colossus, God of War, God of War II and
+# Gran Turismo 4.
+#
+# What the fix does: iopThread: 1 runs the PS2's I/O processor (SPU2 audio, disc, controllers, memory
+# cards) on its own host thread, a bounded number of EE cycles behind the EE, which takes that work off the
+# EE thread. It is a setting the game database can turn on, and a player's own per-game IOP Thread setting
+# claims it, so the database stands aside. IopThread::ResolveMode still turns it off by itself where it cannot
+# run: a host that is not ARM64, PS1 and arcade games, an IOP breakpoint, and a CPU without enough
+# performance-tier cores for the EE, GS, IOP and (with MTVU) VU1 threads plus two more cores for everything else.
+#
+# Cost: the thread waits by spinning, and in play on the Duo it used 0.93 to 0.98 of a performance core. That
+# is battery and heat for the gain below, which is why it is a per-title recommendation and not a default.
+#
+# Why these titles: on the two that were measured, the EE thread is saturated (0.98 of a core) on the
+# Retroid Pocket Duo with the thread off. Measured on the Duo (Snapdragon 7 Gen 4 class, Adreno 722,
+# Maximum Performance profile, fan at maximum, Turnip axfl2-003, frame limiter off, the 2026-10-02 benchmark
+# savestates, two visits per setting in a mirrored order, two 20 s passes per visit, passes within 1 percent):
+#   God of War II               1x 88.5 -> 94.0 fps (+6.2%)    2x 65.2 -> 68.9 fps (+5.7%)
+#   Shadow of the Colossus      1x 51.7 -> 57.5 fps (+11.2%)   2x 45.4 -> 46.4 fps (+2.1%)
+# The gain is largest where the CPU is the limit (1x) and smallest where the GPU is (2x, GPU 89 to 94
+# percent busy). It never lost in any of the four cells. Earlier, Shadow of the Colossus on the SD865 and the
+# MQ65 took about 10 and 12 percent fewer EE-thread cycles per frame with the thread on.
+#
+# Not measured: God of War (the first game) on any device. It is included on the owner's decision, on the
+# strength of its being the same engine as God of War II. God of War II on the SD865, RG 476H, RG 477V and
+# MQ65 was not measured either.
+#
+# Not measured: Gran Turismo 4 on any device. It is included on the owner's decision; whether the EE thread is what limits it was not checked.
+#
+# With the GS back thread (backThread) as well, nothing gained on Shadow of the Colossus and God of War II
+# was 4.7 percent slower at 2x on the Duo, so neither of these entries asks for it.
+#
+# Every retail release the database lists for each title is covered, since the fix is a property of the
+# engine and not of the region. Demos, trials and the PAL Shadow of the Colossus + Ico demo disc are left out:
+# they were not measured.
+#
+# speedHacks is replaced wholesale when an entry lists one, so the God of War II entries restate the one
+# upstream key they have (mvuFlag: 0). gsHWFixes is not named here, so upstream's graphics fixes for all
+# three titles are untouched. Shadow of the Colossus and God of War have no upstream speedHacks.
+
+# nativeCounterDraws for Shadow of the Colossus: draw its shadow volumes at native resolution when upscaling.
+# bmdhacks, 2026-10-22. Investigation, the corpus scan and flip pages: devs/bmdhacks/campaigns/sotc-slow-2026-10-22
+# in the umbrella.
+#
+# Symptom: the game counts its shadow volumes in a separate buffer, adding 1 or 255 per triangle with colour
+# clamping off so 255 wraps to -1. Climbing a colossus, the volumes cover the screen about 47 times. To keep the
+# wrap exact the HW renderer blends them into a 16-bit-per-channel copy of the target, and Adreno blends that
+# format slowly: at 2x on the Retroid Pocket Duo that one draw took about 15 ms of a 37 ms frame.
+#
+# What the fix does: a draw that only adds +1/-1 to the same channels (GSRendererHW::IsColClipCounterDraw()) is
+# drawn at the target's native resolution, against a point-sampled copy of the depth buffer, and stretched back.
+# The game reads the count back only as inside/outside, so only the shadow's edges move, by at most one native
+# pixel. Vulkan only; other backends ignore it.
+#
+# Verified on the Duo (Adreno 722, Turnip axfl2-003, Vulkan, 2x, GS dump replays): today's climbing dump 36.9 ms
+# per frame as shipped, 24.7 with the fix; eleven other SotC dumps 0.2 to 1.4 ms faster. 1.2 to 4.6 percent of
+# a frame's pixels differ, on shadow edges; the owner compared all twelve dumps' flips and accepted the look. A
+# scan of 222 dumps found counter draws in no other game (Spider-Man 3, Sly 3, God of War II and Stuntman use the
+# same 16-bit path with ordinary colours and are not counters).
+#
+# gsHWFixes replaces the upstream map, so each entry below restates upstream's three keys unchanged.
+
+# OPHFlagHack for Shadow of the Colossus: holds the game at a steady 30 fps instead of flipping between 30 and 60.
+# bmdhacks, 2026-10-22. Source: NetherSX2 v2.2n-4248's GameIndex.yaml sets it on all eight releases below
+# ("Improves performance"); upstream PCSX2 never has. Investigation and measurements:
+# devs/bmdhacks/campaigns/sotc-fps-2026-10-22 in the umbrella.
+#
+# Symptom: the game has no fixed frame rate. It runs at 60 whenever a frame's EE work fits in one field and at
+# 30 otherwise, and in many scenes it sits on that line. On the Retroid Pocket Duo it then jumps to 60, cannot
+# hold full speed there (93 to 98 percent), stutters, and falls back to 30. Its game logic uses a variable time
+# step, so 30 is a correct speed for it, not a slowdown.
+#
+# What the fix does: before starting each frame the game waits for a once-per-vblank watchdog to see the GS
+# pipeline idle, and that check reads GIF_STAT's APATH bits. OPHFlagHack makes GIF_STAT reads alternate between
+# busy and idle, so the watchdog releases a frame at most every second vblank: 30 fps.
+#
+# Verified on the Duo (Adreno 722, Turnip axfl2-003, Vulkan, the com.armsx2.a722test build of master with
+# the Adreno 722 commits), SCUS-97472, shrine-stairs savestate, 30 s per arm, counting the game's own
+# frame and vblank counters over PINE: hack off 56.9 and 57.1 game fps (55 to 56 of 59 half-seconds at 60,
+# emulator under full speed); hack on 30.0 fps (0 of 60 half-seconds at 60, full speed). The on-screen FPS
+# counter reads about 60 either way, because this game writes the GS display registers every field.
+#
+# Not checked: a heavy colossus fight. The hack's busy/idle alternation is shared with about 18 other GIF_STAT
+# reads in the game, so a scene that cannot make 30 might drop to 15 rather than 20.
+#
+# gameFixes replaces the upstream list, and upstream has none for any of these entries. The retail releases
+# that already carry iopThread keep it below. bmdhacks, 2026-11-02: the two Korean Shadow of the Colossus
+# releases (SCKA-20061 and SCKA-20106) added. That makes every retail serial the database lists for the three
+# titles: seven Shadow of the Colossus, ten God of War and eight God of War II. The demos and trials stay out.
+
+# Shadow of the Colossus, five releases (SCUS-97472 measured). bmdhacks, 2026-10-21: iopThread added; upstream has no speedHacks here.
+# bmdhacks, 2026-10-22: OPHFlagHack added (see the block above); SCUS-97472 measured.
+# bmdhacks, 2026-10-22: nativeCounterDraws added (see its block above); SCUS-97472 measured.
+SCUS-97472:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 3 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+  speedHacks:
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCES-53326:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 3 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+  speedHacks:
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCPS-15097:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 3 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+  speedHacks:
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCPS-19320:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 3 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+  speedHacks:
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCPS-19335:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 3 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+  speedHacks:
+    iopThread: 1 # EE thread is the limit; see the block above.
+
+# Shadow of the Colossus, the Korean release and two demos (none measured). bmdhacks, 2026-10-22: OPHFlagHack added
+# (see the OPHFlagHack block above); NetherSX2 sets it on these too. No iopThread: they were not measured for it.
+# bmdhacks, 2026-10-22: nativeCounterDraws added (see its block above), same game engine.
+# bmdhacks, 2026-11-02: iopThread added to SCKA-20061, the Korean retail release, like the other retail releases of the
+# game above. Not measured; same game and engine as SCUS-97472. Checked only by parsing this file with the upstream
+# GameIndex.yaml in core_test (IopThreadGameDb.*), not booted. The two demos below stay without it.
+SCKA-20061:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 3 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+  speedHacks:
+    iopThread: 1 # Not measured; same game as SCUS-97472. See the block above.
+# Shadow of the Colossus, the Korean "PlayStation 2 BigHit Series" re-release (not measured). bmdhacks, 2026-11-02:
+# iopThread added; this serial had no overlay entry before. speedHacks only: gsHWFixes is not named, so the upstream
+# graphics fixes for this serial are untouched, and upstream has no speedHacks or gameFixes for it. Checked only by
+# parsing this file with the upstream GameIndex.yaml in core_test (IopThreadGameDb.*), not booted.
+SCKA-20106:
+  speedHacks:
+    iopThread: 1 # Not measured; same game as SCUS-97472. See the block above.
+SCED-53962:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 1 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+SCUS-97505:
+  gameFixes:
+    - OPHFlagHack # Holds a steady 30 fps; see the OPHFlagHack block above.
+  gsHWFixes:
+    recommendedBlendingLevel: 4 # Upstream: fixes water color.
+    halfPixelOffset: 5 # Upstream: fixes misalignments and borders on side.
+    nativeScaling: 3 # Upstream: fixes post effects shadows and DOF effects.
+    nativeCounterDraws: 1 # Shadow volumes at native resolution; see the nativeCounterDraws block above.
+
+# God of War, ten releases (none measured). bmdhacks, 2026-10-21: iopThread added; upstream has no speedHacks here.
+SCUS-97399:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SCES-51533:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SCES-53133:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SCAJ-30010:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SCKA-30002:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SCKA-30003:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SLPM-66167:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SLPM-67010:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SLPM-67011:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+SLPM-67012:
+  speedHacks:
+    iopThread: 1 # Not measured; same engine as God of War II. See the block above.
+
+# God of War II, eight releases (SCUS-97481 measured). bmdhacks, 2026-10-21: iopThread added to the upstream mvuFlag.
+SCUS-97481:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCES-54206:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCAJ-20190:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCAJ-30011:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCKA-30006:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+SCKA-30007:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+SLPM-67013:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+SLPM-67017:
+  speedHacks:
+    mvuFlag: 0 # Fixes enemies attacks turning into squares.
+    iopThread: 1 # EE thread is the limit; see the block above.
+
+# minimumBlendingLevel: 3 (High) for Beyond Good & Evil. bmdhacks, 2026-11-15. Bug report AX-F97S-94YM.
+#
+# Symptom: the lake and sea render blood red instead of dark blue-green, on every hardware renderer
+# (the software renderer is correct). The texel-coordinate sprite ramp in the Vulkan pixel shader
+# (PS_SPRITE_RAMP) removes about half of it at Basic and Medium and all of it at High and above; at
+# Minimum the water stays red either way. Measured on the report's dump, M2, Vulkan, 1x: pixels more
+# than 4 levels from the software renderer fall from 34.3% to 26.0% at Basic and to 2.5% at High.
+#
+# Cost: none measured. Anbernic RG 55G1 (Adreno 613, Turnip axfl3-002, pinned, 1x), GPU ms per frame
+# Basic against High: the water scene 28.68 / 28.89, a scene of about 140 draws 15.79 / 15.83; one extra
+# render pass and copy a frame in the water scene and none in the other. Upstream already recommended
+# High for this game; this makes it the floor. A player at Full or Maximum keeps that level.
+#
+# gsHWFixes is replaced wholesale, so the upstream keys are restated. The two retail releases are
+# covered; the demos were not measured.
+SLUS-20763:
+  gsHWFixes:
+    minimumBlendingLevel: 3 # Water colour with the sprite ramp; see the block above.
+    textureInsideRT: 1 # Upstream: fixes the shape of shadows.
+    autoFlush: 2 # Upstream: fixes water rendering.
+    halfPixelOffset: 3 # Upstream: fixes bloom misalignment, needs this harsh offset for autoflush.
+    cpuFramebufferConversion: 1 # Upstream: fixes shield rendering.
+SLES-51917:
+  gsHWFixes:
+    minimumBlendingLevel: 3 # Water colour with the sprite ramp; see the block above.
+    textureInsideRT: 1 # Upstream: fixes the shape of shadows.
+    autoFlush: 2 # Upstream: fixes water rendering.
+    halfPixelOffset: 3 # Upstream: fixes bloom misalignment, needs this harsh offset for autoflush.
+    cpuFramebufferConversion: 1 # Upstream: fixes shield rendering.
