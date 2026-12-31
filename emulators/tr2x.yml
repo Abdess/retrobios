@@ -4,15 +4,15 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/LostArtefacts/TRX"
 upstream: "https://github.com/LostArtefacts/TRX"
-source_commit: "7d1f0e8cbad9e9c3d55248188184384aa6e0f5b5"
-upstream_commit: "3d39911a1b839c753b6efad236db67d9fb2b273e"
-core_version: "trx-1.12-25-g7d1f0e8"
+source_commit: "f06e4891421235485579ac45484f51af6aa8bf0a"
+upstream_commit: "f06e4891421235485579ac45484f51af6aa8bf0a"
+core_version: "trx-1.13-148-gf06e489"
 version_basis:
   kind: tag
   match: "trx-*"
-  tag: "trx-1.12"
-  distance: 25
-profiled_date: "2026-10-23"
+  tag: "trx-1.13"
+  distance: 148
+profiled_date: "2026-12-31"
 cores: []
 systems:
   - tomb-raider-2
@@ -23,40 +23,60 @@ notes: |
   main.sfx soundbank, music tracks and FMV cutscenes from a Steam, GOG
   or disc install of TR2.
 
-  Path resolution (src/trx/game/paths.c):
-    levels   %mod_dir%/levels/<file>        GAME_DYNAMIC_PATH_LEVEL_FILE
-    sfx      %mod_dir%/<file>               GAME_DYNAMIC_PATH_SFX_FILE
-    fmv      %mod_dir%/fmv/<file><ext>      GAME_DYNAMIC_PATH_FMV_FILE
-    music    %mod_dir%/music/<name><ext>    GAME_DYNAMIC_PATH_MUSIC_DIR
-  with %mod_dir% = games/tr2 under the TRX root. The gameflow.json5,
-  the catalog_*.csv tables, string tables, injections, images and
-  shaders ship inside the TRX zip (data/trx/ship/) and are not user
-  files.
+  Every file is read from one tree of layers (src/trx/game/paths.c:374-412).
+  From the lowest to the highest: the cfg/ and lua/ folders of the engine,
+  the game a game extends, the game itself, the mods. A game folder,
+  games/<game>/, is laid over the root of the tree, so a file missing from
+  an expansion is taken from the game it extends. tr2-gm and tr2-level extend tr2
+  (src/trx/game/shell/game.c:37-41).
 
-  main.sfx is TR2's sample bank. The gameflow sets sfx_path to it
-  (data/trx/ship/games/tr2/gameflow.json5:35) and the level pipeline
-  reads it per level (src/trx/game/level/pipeline.c:179).
+  The game flow names each file with its folder, and a bare name is also
+  tried below that folder (src/trx/game/game_flow/reader.c:84-99,
+  src/trx/core/vfs.c:363-402):
+    levels   levels/<file>, then cuts/<file>
+    fmv      fmv/<file><ext>
+    music    music/<name><ext>
 
-  FMV extension probing (src/trx/game/paths.c:76-79):
+  Install root (src/trx/game/paths.c:479-551, 578-588): the folder of the
+  executable, or the one TRX_DIR names. When the game can write to its
+  cfg/ folder the install is portable and everything stays below the
+  root. Otherwise the player's games/ folder is in the per-user folder of
+  the platform, $XDG_DATA_HOME/trx on Linux, and it wins over the games/
+  folder of the root. TRX_GAMES_DIR replaces it.
+
+  Settings are written to cfg/TR2X.json5 (src/trx/game/shell/flow.c:281-287)
+  and cfg/shell.json5 (src/trx/game/shell/state.c:13).
+  tr2-level plays the level file given on the command line
+  (src/trx/game/paths.c:348-372).
+
+  FMV extension probing (src/trx/game/paths.c:49-52):
     .mp4 .mkv .mpeg .avi .webm .ogv .rpl .fmv .bik
   The retail Core/Eidos cutscenes are .rpl. The gameflow still names
   them .AVI, resolution picks whichever extension exists.
 
-  Music backend (src/trx/game/music/backend_files.c:33-35, 108-134):
+  Music backend (src/trx/game/music/backend_files.c:33-35, 94-120):
     extensions .flac .ogg .mp3 .wav .wma
     file name  trackNN.<ext> (two-digit) or N.<ext>
+    each name is tried in music/<language>/ for the audio language,
+    then in music/ (src/trx/game/locale/chain.h:15-21)
   Retail TR2 CD rips yield 2.mp3 through 61.mp3 (bare-number form,
-  per docs/trx/INSTALLING.md ship tree).
+  per docs/trx/INSTALLING.md ship tree). Without a music folder,
+  cdaudio.dat with cdaudio.wav or cdaudio.mp3 is read from music/ or
+  audio/ (src/trx/game/music/common.c:78-91, 93-129).
+
+  main.sfx is TR2's sample bank. The gameflow sets sfx_path to it
+  (data/trx/ship/games/tr2/gameflow.json5:35) and the level pipeline
+  reads it per level (src/trx/game/level/pipeline.c:179).
 
 files:
   # Soundbank
   - name: "main.sfx"
     path: "games/tr2/main.sfx"
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
-    required: true
+    required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:35, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 264-273, src/trx/game/paths.c:203-212, src/trx/game/level/pipeline.c:179"
-    note: "Shared sample bank, loaded for every level."
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:35, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 314-319, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/pipeline.c:176-179, 43-51"
+    note: "Shared sample bank, loaded for every level. Without it the levels play without their sounds."
 
   # Levels
   # Enumerated by data/trx/ship/games/tr2/gameflow.json5 "levels" array.
@@ -65,167 +85,167 @@ files:
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:15, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:123-131, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:15, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
 
   - name: "assault.tr2"
     path: "games/tr2/levels/assault.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:57, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:123-131, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:57, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Lara's Home / assault course."
 
   - name: "wall.tr2"
     path: "games/tr2/levels/wall.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:89, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:89, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "The Great Wall"
 
   - name: "boat.tr2"
     path: "games/tr2/levels/boat.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:125, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:125, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Venice"
 
   - name: "venice.tr2"
     path: "games/tr2/levels/venice.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:151, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:151, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Bartoli's Hideout"
 
   - name: "opera.tr2"
     path: "games/tr2/levels/opera.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:179, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:179, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Opera House"
 
   - name: "rig.tr2"
     path: "games/tr2/levels/rig.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:211, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:211, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Offshore Rig"
 
   - name: "platform.tr2"
     path: "games/tr2/levels/platform.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:241, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:241, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Diving Area"
 
   - name: "unwater.tr2"
     path: "games/tr2/levels/unwater.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:271, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:271, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "40 Fathoms"
 
   - name: "keel.tr2"
     path: "games/tr2/levels/keel.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:301, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:301, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Wreck of the Maria Doria"
 
   - name: "living.tr2"
     path: "games/tr2/levels/living.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:334, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:334, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Living Quarters"
 
   - name: "deck.tr2"
     path: "games/tr2/levels/deck.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:365, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:365, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "The Deck"
 
   - name: "skidoo.tr2"
     path: "games/tr2/levels/skidoo.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:398, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:398, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Tibetan Foothills"
 
   - name: "monastry.tr2"
     path: "games/tr2/levels/monastry.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:427, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:427, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Barkhang Monastery"
 
   - name: "catacomb.tr2"
     path: "games/tr2/levels/catacomb.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:457, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:457, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Catacombs of the Talion"
 
   - name: "icecave.tr2"
     path: "games/tr2/levels/icecave.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:486, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:486, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Ice Palace"
 
   - name: "emprtomb.tr2"
     path: "games/tr2/levels/emprtomb.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:515, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:515, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Temple of Xian"
 
   - name: "floating.tr2"
     path: "games/tr2/levels/floating.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:546, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:546, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Floating Islands"
 
   - name: "xian.tr2"
     path: "games/tr2/levels/xian.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:573, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:573, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "The Dragon's Lair"
 
   - name: "house.tr2"
     path: "games/tr2/levels/house.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:600, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:600, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Home Sweet Home"
 
   - name: "cut1.tr2"
     path: "games/tr2/levels/cut1.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:714, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:714, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Cutscene level 1"
 
   - name: "cut2.tr2"
     path: "games/tr2/levels/cut2.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:729, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:729, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Cutscene level 2"
 
   - name: "cut3.tr2"
     path: "games/tr2/levels/cut3.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:744, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:744, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Cutscene level 3"
 
   - name: "cut4.tr2"
     path: "games/tr2/levels/cut4.tr2"
     required: true
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:761, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:761, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Cutscene level 4"
 
   # FMV cutscenes
@@ -237,7 +257,7 @@ files:
     path: "games/tr2/fmv/logo.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:780, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:780, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
     note: "Eidos legal screen."
 
   - name: "ANCIENT.AVI"
@@ -245,7 +265,7 @@ files:
     path: "games/tr2/fmv/ancient.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:781, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:781, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
     note: "Intro cutscene."
 
   - name: "MODERN.AVI"
@@ -253,42 +273,42 @@ files:
     path: "games/tr2/fmv/modern.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:782, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:782, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
 
   - name: "LANDING.AVI"
     aliases: [landing.rpl]
     path: "games/tr2/fmv/landing.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:783, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:783, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
 
   - name: "MS.AVI"
     aliases: [ms.rpl]
     path: "games/tr2/fmv/ms.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:784, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:784, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
 
   - name: "CRASH.AVI"
     aliases: [crash.rpl]
     path: "games/tr2/fmv/crash.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:785, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:785, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
 
   - name: "JEEP.AVI"
     aliases: [jeep.rpl]
     path: "games/tr2/fmv/jeep.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:786, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:786, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
 
   - name: "END.AVI"
     aliases: [end.rpl]
     path: "games/tr2/fmv/end.rpl"
     required: false
     category: game_data
-    source_ref: "data/trx/ship/games/tr2/gameflow.json5:787, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 1100-1130, src/trx/game/paths.c:192-202"
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:787, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1235-1254, 96-99, src/trx/game/paths.c:49-52"
 
   # Music tracks (retail CD audio, ripped as N.<ext>).
   # Enumerated by the ship tree in docs/trx/INSTALLING.md (TR2 uses the
@@ -297,331 +317,331 @@ files:
     path: "games/tr2/music/2.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "3.mp3"
     path: "games/tr2/music/3.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "4.mp3"
     path: "games/tr2/music/4.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "5.mp3"
     path: "games/tr2/music/5.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "6.mp3"
     path: "games/tr2/music/6.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "7.mp3"
     path: "games/tr2/music/7.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "8.mp3"
     path: "games/tr2/music/8.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "9.mp3"
     path: "games/tr2/music/9.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "10.mp3"
     path: "games/tr2/music/10.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "11.mp3"
     path: "games/tr2/music/11.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "12.mp3"
     path: "games/tr2/music/12.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "13.mp3"
     path: "games/tr2/music/13.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "14.mp3"
     path: "games/tr2/music/14.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "15.mp3"
     path: "games/tr2/music/15.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "16.mp3"
     path: "games/tr2/music/16.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "17.mp3"
     path: "games/tr2/music/17.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "18.mp3"
     path: "games/tr2/music/18.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "19.mp3"
     path: "games/tr2/music/19.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "20.mp3"
     path: "games/tr2/music/20.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "21.mp3"
     path: "games/tr2/music/21.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "22.mp3"
     path: "games/tr2/music/22.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "23.mp3"
     path: "games/tr2/music/23.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "24.mp3"
     path: "games/tr2/music/24.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "25.mp3"
     path: "games/tr2/music/25.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "26.mp3"
     path: "games/tr2/music/26.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "27.mp3"
     path: "games/tr2/music/27.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "28.mp3"
     path: "games/tr2/music/28.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "29.mp3"
     path: "games/tr2/music/29.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "30.mp3"
     path: "games/tr2/music/30.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "31.mp3"
     path: "games/tr2/music/31.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "32.mp3"
     path: "games/tr2/music/32.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "33.mp3"
     path: "games/tr2/music/33.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "34.mp3"
     path: "games/tr2/music/34.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "35.mp3"
     path: "games/tr2/music/35.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "36.mp3"
     path: "games/tr2/music/36.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "37.mp3"
     path: "games/tr2/music/37.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "38.mp3"
     path: "games/tr2/music/38.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "39.mp3"
     path: "games/tr2/music/39.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "40.mp3"
     path: "games/tr2/music/40.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "41.mp3"
     path: "games/tr2/music/41.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "42.mp3"
     path: "games/tr2/music/42.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "43.mp3"
     path: "games/tr2/music/43.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "44.mp3"
     path: "games/tr2/music/44.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "45.mp3"
     path: "games/tr2/music/45.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "46.mp3"
     path: "games/tr2/music/46.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "47.mp3"
     path: "games/tr2/music/47.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "48.mp3"
     path: "games/tr2/music/48.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "49.mp3"
     path: "games/tr2/music/49.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "50.mp3"
     path: "games/tr2/music/50.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "51.mp3"
     path: "games/tr2/music/51.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "52.mp3"
     path: "games/tr2/music/52.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "53.mp3"
     path: "games/tr2/music/53.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "54.mp3"
     path: "games/tr2/music/54.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "55.mp3"
     path: "games/tr2/music/55.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "56.mp3"
     path: "games/tr2/music/56.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "57.mp3"
     path: "games/tr2/music/57.mp3"
@@ -631,40 +651,57 @@ files:
     sha1: "0873bc661731f6daa8c8a76af4259228b1cbf8ef"
     md5: "423c7e39256ef8fd82193fefacdb14aa"
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
-    note: "The one music track the TRX 1.11.1 Windows and Linux zips ship."
+    source_ref: "src/trx/game/music/backend_files.c:114-116, tools/download_assets:70"
+    note: "The one music track the TRX 1.13 Windows and Linux zips ship, from the project's tr2.zip."
 
   - name: "58.mp3"
     path: "games/tr2/music/58.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "59.mp3"
     path: "games/tr2/music/59.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "60.mp3"
     path: "games/tr2/music/60.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
 
   - name: "61.mp3"
     path: "games/tr2/music/61.mp3"
     required: false
     category: game_data
-    source_ref: "src/trx/game/music/backend_files.c:128"
+    source_ref: "src/trx/game/music/backend_files.c:114-116"
+
+  # Music in one file, the other form of the retail tracks
+  - name: "cdaudio.dat"
+    path: "games/tr2/audio/cdaudio.dat"
+    required: false
+    category: game_data
+    description: "Track table of cdaudio.wav or cdaudio.mp3"
+    source_ref: "src/trx/game/music/common.c:78-91, 109-129, src/trx/game/music/backend_cdaudio.c:37"
+    note: "Read when the game has no music folder. The one of the release zips holds 57.mp3. music/ is tried before audio/."
+
+  - name: "cdaudio.wav"
+    path: "games/tr2/audio/cdaudio.wav"
+    required: false
+    aliases: ["cdaudio.mp3"]
+    category: game_data
+    description: "Music tracks in one file, cut by cdaudio.dat"
+    source_ref: "src/trx/game/music/common.c:78-91, 109-129, src/trx/game/music/backend_cdaudio.c:124"
 
   # The Golden Mask expansion
-  # Known game tr2-gm, extends tr2 (src/trx/game/shell/mod.c:37-38).
+  # Known game tr2-gm, extends tr2 (src/trx/game/shell/game.c:38-39).
   # Enumerated by data/trx/ship/games/tr2-gm/gameflow.json5 "levels" array.
   # Its FMVs and music fall back to games/tr2.
   # tools/download_assets and the installer fetch tr2-gm.zip from the
   # project's host. It holds games/tr2-gm/main.sfx and games/tr2-gm/levels/*.tr2.
-  # The TRX 1.11.1 Windows and Linux zips ship those seven files, so they
+  # The TRX 1.13 Windows and Linux zips ship those seven files, so they
   # arrive with the install.
   # Installing from a retail directory maps data/main_gm.sfx to
   # games/tr2-gm/main_gm.sfx and data/*.tr2 to games/tr2-gm/levels/.
@@ -677,7 +714,7 @@ files:
     sha1: "9de9423b6f12875b8d02dd783d5c1547f15e36fc"
     md5: "b9045310d16b80638970978a9ce8489e"
     category: game_data
-    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:35, src/trx/game/game_flow/reader.c:198-219, src/trx/game/paths.c:203-212, tools/download_assets:71, tools/installer/TRX_Installer/InstallMappings.cs:32-36"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:35, src/trx/game/game_flow/reader.c:239-266, 314-319, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/pipeline.c:176-179, 43-51, tools/download_assets:71, tools/installer/TRX_Installer/InstallMappings.cs:32-36"
     note: "Sample bank of the expansion. main_gm.sfx is tried first, each name in the expansion directory then in games/tr2."
 
   - name: "title.tr2"
@@ -689,7 +726,7 @@ files:
     sha1: "b7dadcbaf38cefdc89a692e85b290caf6409b163"
     md5: "c5a329491190227bc09ec19317b45f56"
     category: game_data
-    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:16, src/trx/game/game_flow/reader.c:198-219, 903-909, src/trx/game/paths.c:123-132, tools/download_assets:71, tools/installer/TRX_Installer/InstallMappings.cs:32-36"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:16, src/trx/game/game_flow/reader.c:239-266, 1014-1021, src/trx/game/paths.c:198-220, 402-405, tools/download_assets:71, tools/installer/TRX_Installer/InstallMappings.cs:32-36"
     note: "Title level of the expansion. title_gm.tr2 is tried first, each name in the expansion levels directory then in games/tr2/levels."
 
   - name: "level1.tr2"
@@ -700,7 +737,7 @@ files:
     sha1: "8d8109c1afbb2b443c1c1f57add4676f17b5dc84"
     md5: "04ad2f33e48081a6b27a7f0ebf90968d"
     category: game_data
-    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:58, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:58, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "The Cold War"
 
   - name: "level2.tr2"
@@ -711,7 +748,7 @@ files:
     sha1: "6c9417d3b03cc2fd9fac62cea0910d9ef107ee1b"
     md5: "d9b53b88dd70eec1e4b31182f3286bf5"
     category: game_data
-    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:90, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:90, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Fool's Gold"
 
   - name: "level3.tr2"
@@ -722,7 +759,7 @@ files:
     sha1: "e92f045520d6e0aaec2c42dd2c28d34a0677df70"
     md5: "ca4294e3bd8835ebf06e114b479a22c2"
     category: game_data
-    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:115, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:115, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Furnace of the Gods"
 
   - name: "level4.tr2"
@@ -733,7 +770,7 @@ files:
     sha1: "83ffcd559e656186bc807e1040485f72956dbc00"
     md5: "63ff8be5c7abf37d7065456afeda029f"
     category: game_data
-    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:140, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:140, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Kingdom"
 
   - name: "level5.tr2"
@@ -744,5 +781,420 @@ files:
     sha1: "4508d23e8475ef6afd7a1756763dd606f23c15a9"
     md5: "88c8124b6d152b9f3fe1c4eeec4428a5"
     category: game_data
-    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:177, tools/shared/docker/game_entrypoint.py:50-53, 196-206, src/trx/game/shell/flow.c:383-385, src/trx/game/shell/mod.c:540-543, src/trx/game/paths.c:104-110, src/trx/game/game_flow/reader.c:1214-1217, 900-910, src/trx/game/paths.c:111-121, src/trx/game/level/format/pipeline.c:96"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:177, tools/shared/docker/game_entrypoint.py:50-53, 198-212, src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1014-1021, src/trx/game/paths.c:198-220, 402-405, src/trx/game/level/format/pipeline.c:98"
     note: "Nightmare in Vegas"
+
+  # Shipped tree, data/trx/ship in the repository. The release zips carry it.
+  # Shared by every game
+  - name: "strings.txt"
+    path: "cfg/strings.txt"
+    required: true
+    bundled: true
+    size: 140768
+    sha1: "26dfb73c6bb5fdd35142abb8afc172a44bc989fb"
+    category: game_data
+    description: "Texts of the engine"
+    source_ref: "src/trx/game/game_strings/manager.c:29, 257-259"
+
+  - name: "strings-de.txt"
+    path: "cfg/strings-de.txt"
+    required: false
+    bundled: true
+    size: 156107
+    sha1: "1309963a8f29fa4eea2ed041f209ffcd53295d0c"
+    category: game_data
+    description: "Texts of the engine, language de"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-en-gb.txt"
+    path: "cfg/strings-en-gb.txt"
+    required: false
+    bundled: true
+    size: 7838
+    sha1: "564dcacaafa2a698f9ff9cb2cc6e7661c387971c"
+    category: game_data
+    description: "Texts of the engine, language en-gb"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-es.txt"
+    path: "cfg/strings-es.txt"
+    required: false
+    bundled: true
+    size: 151283
+    sha1: "6c79d891b343a25620ea136fe3e1757c88f24fe4"
+    category: game_data
+    description: "Texts of the engine, language es"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-fr.txt"
+    path: "cfg/strings-fr.txt"
+    required: false
+    bundled: true
+    size: 162688
+    sha1: "15212d4d8e1fd23596562251f6f4f900aab1b000"
+    category: game_data
+    description: "Texts of the engine, language fr"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-gd.txt"
+    path: "cfg/strings-gd.txt"
+    required: false
+    bundled: true
+    size: 150659
+    sha1: "079f316b5e18f13c15d3d1b56e118c4212859bd1"
+    category: game_data
+    description: "Texts of the engine, language gd"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-it.txt"
+    path: "cfg/strings-it.txt"
+    required: false
+    bundled: true
+    size: 153196
+    sha1: "6e43e75360e78f1d14eec574b2bb250808972738"
+    category: game_data
+    description: "Texts of the engine, language it"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-pl.txt"
+    path: "cfg/strings-pl.txt"
+    required: false
+    bundled: true
+    size: 149835
+    sha1: "76c7b2442cbb47f1fc194307c701bc210aa69e0e"
+    category: game_data
+    description: "Texts of the engine, language pl"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-ru.txt"
+    path: "cfg/strings-ru.txt"
+    required: false
+    bundled: true
+    size: 209354
+    sha1: "552e696bf5c1e9741650689a7b419a3061e3f51c"
+    category: game_data
+    description: "Texts of the engine, language ru"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "strings-uk.txt"
+    path: "cfg/strings-uk.txt"
+    required: false
+    bundled: true
+    size: 210380
+    sha1: "bcfdc363981ac5b84342cf09897d80868f6d1f94"
+    category: game_data
+    description: "Texts of the engine, language uk"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "object_combos.json5"
+    path: "cfg/object_combos.json5"
+    required: true
+    bundled: true
+    size: 1512
+    sha1: "079ae8818daa1ead7fad7492134ccea8a96c7402"
+    category: game_data
+    description: "Object combinations"
+    source_ref: "src/trx/game/objects/combos.c:48, 69"
+
+  - name: "object_families.json5"
+    path: "cfg/object_families.json5"
+    required: true
+    bundled: true
+    size: 27726
+    sha1: "30c5407effd1ba7bad96754968dfa7e55eb19940"
+    category: game_data
+    description: "Object families"
+    source_ref: "src/trx/game/objects/families.c:38, 80"
+
+  - name: "object_links.json5"
+    path: "cfg/object_links.json5"
+    required: true
+    bundled: true
+    size: 10074
+    sha1: "be7451e22afb2dbe302f9d45a2bef93ad4627709"
+    category: game_data
+    description: "Object links"
+    source_ref: "src/trx/game/objects/links.c:58, 99"
+
+  - name: "outfits.json5"
+    path: "cfg/outfits.json5"
+    required: true
+    bundled: true
+    size: 24046
+    sha1: "cbae59a52598a5a3f889c835cde5d24ddb74ace4"
+    category: game_data
+    description: "Lara's outfits"
+    source_ref: "src/trx/game/lara/skin/storage.c:500, 516"
+
+  - name: "poses.json5"
+    path: "cfg/poses.json5"
+    required: false
+    bundled: true
+    size: 21679
+    sha1: "7ffd840559bf655f28468303dc193e640b660d6f"
+    category: game_data
+    description: "Lara's poses"
+    source_ref: "src/trx/game/lara/pose.c:86-91"
+
+  - name: "ui.json5"
+    path: "cfg/ui.json5"
+    required: true
+    bundled: true
+    size: 16963
+    sha1: "93ccafcdb57391030ae1a3b9707713b0696d2d31"
+    category: game_data
+    description: "Looks and colors of the bars and menus"
+    source_ref: "data/trx/ship/lua/trx/internal/themes.lua:506-512"
+
+  - name: "shaders/"
+    type: directory
+    path: "cfg/shaders/"
+    required: true
+    bundled: true
+    category: game_data
+    description: "GLSL shaders of the renderer"
+    source_ref: "src/trx/gl/program.c:224-233"
+
+  - name: "presets/"
+    type: directory
+    path: "cfg/presets/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Setting presets offered in the options"
+    source_ref: "data/trx/ship/lua/common/ui/settings/presets.lua:69-71"
+
+  - name: "tombstones.json5"
+    path: "cfg/tombstones.json5"
+    required: false
+    bundled: true
+    unsourceable: "written by the release packaging from the history of the repository, so each release carries its own"
+    category: game_data
+    description: "List of obsolete files of earlier releases, removed at startup"
+    source_ref: "src/trx/game/shell/tombstones.c:15, 66-77"
+
+  - name: "lua/"
+    type: directory
+    path: "lua/"
+    required: true
+    bundled: true
+    category: game_data
+    description: "Lua API, shared modules and startup scripts"
+    source_ref: "src/trx/game/lua/common.c:224-258, 440-452, src/trx/game/lua/startup.c:17, 56-88, src/trx/game/shell/flow.c:167, 394"
+
+  - name: "bfg/"
+    type: directory
+    path: "mods/bfg/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Mod shipped with the engine: bfg"
+    source_ref: "src/trx/game/mods.c:87-122, 436-463, src/trx/game/paths.c:322-344"
+    note: "The release zips carry it as mods/bfg.zip. A folder and a zip are read alike."
+
+  - name: "layered_secret_music/"
+    type: directory
+    path: "mods/layered_secret_music/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Mod shipped with the engine: layered secret music"
+    source_ref: "src/trx/game/mods.c:87-122, 436-463, src/trx/game/paths.c:322-344"
+    note: "The release zips carry it as mods/layered_secret_music.zip. A folder and a zip are read alike."
+
+  - name: "water_colors/"
+    type: directory
+    path: "mods/water_colors/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Mod shipped with the engine: water colors"
+    source_ref: "src/trx/game/mods.c:87-122, 436-463, src/trx/game/paths.c:322-344"
+    note: "The release zips carry it as mods/water_colors.zip. A folder and a zip are read alike."
+
+  # games/tr2
+  - name: "gameflow.json5"
+    path: "games/tr2/gameflow.json5"
+    required: true
+    bundled: true
+    size: 34438
+    sha1: "181b92e826cd5af13d4804227ef222e7061b0c50"
+    category: game_data
+    description: "Game flow of Tomb Raider II"
+    source_ref: "src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1335-1340"
+
+  - name: "catalog_item_actions.csv"
+    path: "games/tr2/catalog_item_actions.csv"
+    required: true
+    bundled: true
+    size: 567
+    sha1: "a6ae9836884d0118ad56d19120a0e7577f810ad1"
+    category: game_data
+    description: "Name table of the item actions"
+    source_ref: "src/trx/game/shell/flow.c:274-275, 148-153, src/trx/game/catalog/manager.c:307-313"
+
+  - name: "catalog_lara_anims.csv"
+    path: "games/tr2/catalog_lara_anims.csv"
+    required: true
+    bundled: true
+    size: 11541
+    sha1: "8c7b8118bd63371b1c06e4aac516313e6cdf946f"
+    category: game_data
+    description: "Name table of the Lara animations"
+    source_ref: "src/trx/game/shell/flow.c:273, 148-153, src/trx/game/catalog/manager.c:307-313"
+
+  - name: "catalog_lara_states.csv"
+    path: "games/tr2/catalog_lara_states.csv"
+    required: true
+    bundled: true
+    size: 2075
+    sha1: "5099c94554a238d8fa07d631d97b7340aeb7f6d9"
+    category: game_data
+    description: "Name table of the Lara states"
+    source_ref: "src/trx/game/shell/flow.c:272, 148-153, src/trx/game/catalog/manager.c:307-313"
+
+  - name: "catalog_music.csv"
+    path: "games/tr2/catalog_music.csv"
+    required: true
+    bundled: true
+    size: 205
+    sha1: "557361fd4fc368c08cd175206e5344016345b79e"
+    category: game_data
+    description: "Name table of the music tracks"
+    source_ref: "src/trx/game/shell/flow.c:270, 148-153, src/trx/game/catalog/manager.c:307-313"
+
+  - name: "catalog_objects.csv"
+    path: "games/tr2/catalog_objects.csv"
+    required: true
+    bundled: true
+    size: 6972
+    sha1: "d51c9333dcf29dc34e81929bfd94bb2856a67ffb"
+    category: game_data
+    description: "Name table of the objects"
+    source_ref: "src/trx/game/shell/flow.c:269, 148-153, src/trx/game/catalog/manager.c:307-313"
+
+  - name: "catalog_samples.csv"
+    path: "games/tr2/catalog_samples.csv"
+    required: true
+    bundled: true
+    size: 2062
+    sha1: "efa65a6ba1b9f23dff45de771cebed55bfba8dce"
+    category: game_data
+    description: "Name table of the samples"
+    source_ref: "src/trx/game/shell/flow.c:271, 148-153, src/trx/game/catalog/manager.c:307-313"
+
+  - name: "inv_ring.json5"
+    path: "games/tr2/inv_ring.json5"
+    required: true
+    bundled: true
+    size: 16267
+    sha1: "1e70c01751554ee33c30fce1b747e3a8d0a472a0"
+    category: game_data
+    description: "Items of the inventory ring"
+    source_ref: "data/trx/ship/lua/common/inv_ring.lua:5-8"
+
+  - name: "weapons.json5"
+    path: "games/tr2/weapons.json5"
+    required: true
+    bundled: true
+    size: 19480
+    sha1: "9a72f50f86038d69615411cc3e7193adef3e2e9b"
+    category: game_data
+    description: "Weapon settings"
+    source_ref: "data/trx/ship/lua/common/weapons.lua:4-7"
+
+  - name: "cfg/"
+    type: directory
+    path: "games/tr2/cfg/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Texts of the game, one file per language"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "injections/"
+    type: directory
+    path: "games/tr2/injections/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Level corrections the game flow names"
+    source_ref: "src/trx/game/game_flow/reader.c:92-94, 951-958, 1283-1289, src/trx/game/inject/common.c:563-579"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr2/scripts/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Lua scripts of the game and of its levels"
+    source_ref: "src/trx/game/lua/scripts.c:20-38, src/trx/game/game_flow/reader.c:1022-1029"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr2/images/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Title, loading and credit pictures the game flow names"
+    source_ref: "src/trx/game/game_flow/reader.c:85-88, 443-446, 538-540, src/trx/game/output/sources/overlay.c:300-358, tools/download_assets:70"
+    note: "Fetched from the project's host at build time as tr2.zip and carried by the release zips. A picture that is not found is not shown. A <width>x<height> folder beside a picture holds its copy for that screen ratio."
+
+  # games/tr2-gm
+  - name: "gameflow.json5"
+    path: "games/tr2-gm/gameflow.json5"
+    required: false
+    bundled: true
+    size: 10341
+    sha1: "e13b580ad9cc7634b538aa69f41e725a736349fd"
+    category: game_data
+    description: "Game flow of The Golden Mask"
+    source_ref: "src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1335-1340"
+
+  - name: "cfg/"
+    type: directory
+    path: "games/tr2-gm/cfg/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Texts of the game, one file per language"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr2-gm/scripts/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Lua scripts of the game and of its levels"
+    source_ref: "src/trx/game/lua/scripts.c:20-38, src/trx/game/game_flow/reader.c:1022-1029"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr2-gm/images/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Title, loading and credit pictures the game flow names"
+    source_ref: "src/trx/game/game_flow/reader.c:85-88, 443-446, 538-540, src/trx/game/output/sources/overlay.c:300-358, tools/download_assets:71"
+    note: "Fetched from the project's host at build time as tr2-gm.zip and carried by the release zips. A picture that is not found is not shown. A <width>x<height> folder beside a picture holds its copy for that screen ratio."
+
+  # games/tr2-level
+  - name: "gameflow.json5"
+    path: "games/tr2-level/gameflow.json5"
+    required: false
+    bundled: true
+    size: 1130
+    sha1: "dfc4dff8cd635c9a567ecf652abe0f23b65695d9"
+    category: game_data
+    description: "Game flow of a level given on the command line"
+    source_ref: "src/trx/game/shell/flow.c:384-386, src/trx/game/shell/game.c:165-170, 482-485, src/trx/game/game_flow/reader.c:1350-1353, 1335-1340"
+
+  - name: "cfg/"
+    type: directory
+    path: "games/tr2-level/cfg/"
+    required: false
+    bundled: true
+    category: game_data
+    description: "Texts of the game, one file per language"
+    source_ref: "src/trx/game/game_strings/layers.c:68-122"
