@@ -3,63 +3,73 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/beetle-pce-libretro"
 upstream: "https://mednafen.github.io/"
-profiled_date: "2026-03-24"
-source_commit: "b96c11e095b6a40a412d2da02766ae1c3f4fd539"
+profiled_date: "2026-12-31"
+source_commit: "9d29fc8ba166da895ea883bf70eba8cfc9b759d1"
+prose_written_at: "9d29fc8ba166da895ea883bf70eba8cfc9b759d1"
 core_version: "v1.29.0"
 version_basis:
   kind: file
-  path: "libretro.cpp"
-  pattern: '#define\s+MEDNAFEN_CORE_VERSION\s+"([^"]+)'
+  path: "libretro.c"
+  pattern: '#define\s+CORE_VERSION\s+"([^"]+)'
 display_name: "NEC - PC Engine / SuperGrafx / CD (Beetle PCE)"
 cores: [beetle_pce, mednafen_pce, pce, beetle-pce]
-systems: [nec-pc-engine]
+systems: [nec-pc-engine, nec-supergrafx, nec-pc-engine-cd]
 verification: existence
 notes: >
-  Libretro port of Mednafen's PCE module (libretro.cpp:30), with SuperGrafx
-  and CD support. The BIOS is loaded from the system directory at CD-ROM
-  load time via PCE_LoadCD() in mednafen/pce/pce.cpp:441-460, so HuCard
-  content runs without it. Core option "pce_cdbios" selects which card image
-  to use (default: System Card 3). DetectGECD() auto-detects Games Express
-  discs and switches to the pce.gecdbios setting, fixed to gexpress.pce.
-  Arcade Card mode (pce_arcadecard option, enabled by default) extends System
-  Card 3 with extra RAM mapping via the SYSCARD_ARCADE enum.
-  No hash or size validation on BIOS load: file_open() then HuC_Load() reads
-  the data directly.
-  DetectSGXCD() reads sector data to decide SGX mode but uses the same BIOS files.
+  Libretro port of Mednafen's PCE module, rewritten in C and reporting v1.29.0
+  (libretro.c:31), with SuperGrafx and CD support. A system card is loaded from the
+  system directory when a disc is loaded (mednafen/pce/pce.c:384-438), so HuCard content
+  runs without it. Core option "pce_cdbios" selects the card image (default: System Card
+  3). When the image is absent or empty, or the option is "HLE", the core runs its
+  built-in System Card 3 (mednafen/pce/pce.c:402-424, mednafen/pce/syscard.c:3257).
+  DetectGECD() recognises Games Express discs and loads gexpress.pce for them whatever
+  the option says (mednafen/pce/pce.c:319-356, mednafen/pce/pce.c:390-391). Those discs
+  have no built-in replacement.
+  The pce_arcadecard option (enabled by default) adds the Arcade Card to any card image,
+  the built-in one included (mednafen/pce/pce.c:426-427, mednafen/pce/huc.c:273-282).
+  No hash or size is checked. A 512-byte copier header is skipped
+  (mednafen/pce/huc.c:205-210).
+  DetectSGXCD() reads sector data to decide SuperGrafx mode and changes nothing in the
+  choice of the card image (mednafen/pce/pce.c:360-382).
 
 files:
   - name: "syscard3.pce"
     description: "CD-ROM System Card 3.0 (Japan)"
-    required: true
-    source_ref: "libretro.cpp:1051-1052, mednafen/settings.cpp:40"
-    note: "Default value for pce_cdbios option."
+    required: false
+    hle_fallback: true
+    source_ref: "libretro.c:666, 671, 685-687, mednafen/settings.c:40, mednafen/pce/pce.c:396-424"
+    note: "Default of pce_cdbios. Without it the core runs its built-in System Card 3."
 
   - name: "syscard3u.pce"
     description: "CD-ROM System Card 3.0 (US / TurboGrafx-CD)"
     required: false
-    source_ref: "libretro.cpp:1059-1060"
-    note: "pce_cdbios = 'System Card 3 US'"
+    hle_fallback: true
+    source_ref: "libretro.c:667, 672, 685-687, mednafen/pce/pce.c:396-424"
+    note: "pce_cdbios = 'System Card 3 US'. Without it the core runs its built-in System Card 3."
 
   - name: "syscard2.pce"
     description: "CD-ROM System Card 2.0 (Japan)"
     required: false
-    source_ref: "libretro.cpp:1053-1054"
-    note: "pce_cdbios = 'System Card 2'"
+    hle_fallback: true
+    source_ref: "libretro.c:666, 671, 685-687, mednafen/pce/pce.c:396-424"
+    note: "pce_cdbios = 'System Card 2'. Without it the core runs its built-in System Card 3."
 
   - name: "syscard2u.pce"
     description: "CD-ROM System Card 2.0 (US / TurboGrafx-CD)"
     required: false
-    source_ref: "libretro.cpp:1061-1062"
-    note: "pce_cdbios = 'System Card 2 US'"
+    hle_fallback: true
+    source_ref: "libretro.c:667, 672, 685-687, mednafen/pce/pce.c:396-424"
+    note: "pce_cdbios = 'System Card 2 US'. Without it the core runs its built-in System Card 3."
 
   - name: "syscard1.pce"
     description: "CD-ROM System Card 1.0 (Japan)"
     required: false
-    source_ref: "libretro.cpp:1055-1056"
-    note: "pce_cdbios = 'System Card 1'"
+    hle_fallback: true
+    source_ref: "libretro.c:666, 671, 685-687, mednafen/pce/pce.c:396-424"
+    note: "pce_cdbios = 'System Card 1'. Without it the core runs its built-in System Card 3."
 
   - name: "gexpress.pce"
     description: "Games Express CD Card"
     required: false
-    source_ref: "libretro.cpp:1057-1058, mednafen/settings.cpp:41, mednafen/pce/pce.cpp:374-411"
-    note: "pce_cdbios = 'Games Express' or auto-detected via DetectGECD()."
+    source_ref: "libretro.c:666, 671, 685-687, mednafen/settings.c:41, mednafen/pce/pce.c:319-356, 390-419"
+    note: "Loaded for discs DetectGECD() recognises, or with pce_cdbios = 'Games Express'. A Games Express disc does not load without it. Any other disc falls back to the built-in System Card 3."

@@ -3,8 +3,9 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/beetle-psx-libretro"
 upstream: "https://mednafen.github.io/"
-profiled_date: "2026-03-29"
-source_commit: "7fea57a541abb39b8c5035b6261c3e70962d221b"
+profiled_date: "2026-12-31"
+source_commit: "b4ec581b582bd170cfb45cc6378268e1231c9c6d"
+prose_written_at: "b4ec581b582bd170cfb45cc6378268e1231c9c6d"
 core_version: "0.9.44.1"
 version_basis:
   kind: file
@@ -15,21 +16,28 @@ cores: [beetle_psx, mednafen_psx, mednafen_psx_hw, "beetle-psx"]
 systems: [sony-playstation]
 notes: >
   Region-based BIOS selection: the core picks JP/NA/EU firmware based on disc region.
-  SHA1 validated with warning on mismatch (does not block loading): libretro.c:744-756, 853-860.
+  SHA1 validated with warning on mismatch (does not block loading): libretro.c:840-848, 945-953.
   SHA1 and alternate filenames sourced from MAME (mame src/mame/sony/psx.cpp).
-  The lists and the checksum search live in libretro.c:622-676,684-776.
+  The lists live in libretro.c:787-913, the checksum search over the system directory in
+  libretro.c:713-767.
   Override option allows using PSP, PS3, or OpenBIOS as region-free alternative.
-  Embedded OpenBIOS (512KB) compiled into the binary serves as HLE fallback when no BIOS found.
-  "Skip BIOS" option patches BIOS ROM but causes compatibility issues.
+  Embedded OpenBIOS (512KB, one zstd frame) compiled into the binary serves as HLE fallback
+  when no BIOS found (libretro.c:4659-4675).
+  "Skip BIOS" option removes the shell call from the loaded BIOS (libretro.c:4351-4396,
+  libretro.c:5129-5130) but causes compatibility issues.
   Upstream Mednafen loads the same 3 region BIOS. Override BIOS and HLE fallback are libretro additions.
   Two BIOS geometries are accepted: the stock 512 KB kernel and the 1 MB SCPH-5903 part,
-  selected by file size at load time (libretro.c:3467-3481). A 1 MB image switches Video CD
-  from HLE to daughterboard emulation (libretro.c:6758). Reached through the BIOS path
+  selected by file size at load time (libretro.c:4617-4636). A 1 MB image switches Video CD
+  from HLE to daughterboard emulation (libretro.c:8231). Reached through the BIOS path
   override only: the region name lists carry no SCPH-5903 entry, and the firmware scan
-  compares against the region SHA1, so a 1 MB file never matches there (libretro.c:659-667).
+  compares against the region SHA1, so a 1 MB file never matches there (libretro.c:752-761).
   Mednafen rejects a BIOS that is not 524288 bytes (mednafen psx.cpp:1777), and the
-  fork keeps that geometry as BIOS_SIZE_STD (libretro.c:1300), so this geometry is
+  fork keeps that geometry as BIOS_SIZE_STD (libretro.c:1403), so this geometry is
   libretro only.
+  With texture replacement enabled, the user's own packs are read from
+  <game>-texture-replacements/ or <game>-texture-replacements-pages/, in the content
+  directory, the system directory or the save directory (rhi/rhi_tt.c:3194-3208,
+  rhi/rhi_tt.c:3242-3249, rhi/rhi_tt.c:3276-3283).
 
 files:
   # -- Region: Japan (REGION_JP) --
@@ -45,23 +53,23 @@ files:
     validation: [sha1]
     on_mismatch: "warn"
     mode: both
-    source_ref: "libretro.c:768-776, 3425-3511"
-    aliases: ["SCPH5500.bin", "SCPH-5500.bin"]
-    note: "Without it the core logs 'Firmware is missing' and maps its built-in OpenBIOS (libretro.c:846-851, 3425-3511): the runs cited for required booted on OpenBIOS, the other regions' files refused."
+    source_ref: "libretro.c:860-868, 4580-4675"
+    aliases: ["SCPH5500.bin", "SCPH5500.BIN", "SCPH-5500.bin", "SCPH-5500.BIN"]
+    note: "Without it the core logs 'Firmware is missing' and maps its built-in OpenBIOS (libretro.c:939-943, 4580-4675): the runs cited for required booted on OpenBIOS, the other regions' files refused."
     evidence:
       required: ["2026-10-27-f490b031a811"]
 
   - name: "scph5903.bin"
     description: "SCPH-5903 (System ROM Version 2.2 12/04/95 J), Video CD daughterboard"
     required: false
-    note: "No code path opens this name: the Japanese name list and the SHA-1 scan look for scph5500.bin (libretro.c:768-776, 660-664). Copied as scph5500.bin it loads with a SHA-1 warning (libretro.c:854-861) and enables the Video CD daughterboard."
+    note: "No code path opens this name: the Japanese name list and the SHA-1 scan look for scph5500.bin (libretro.c:860-868, 752-761). Copied as scph5500.bin it loads with a SHA-1 warning (libretro.c:945-953) and enables the Video CD daughterboard."
     size: 1048576
     sha1: "15c94da3cc5a38a582429575af4198c487fe893c"
     md5: "81328b966e6dcf7ea1e32e55e1c104bb"
     validation: [size, sha1]
     on_mismatch: "warn"
     mode: libretro
-    source_ref: "libretro.c:778-785, libretro.c:3467-3481, libretro.c:3500-3502, libretro.c:6758"
+    source_ref: "libretro.c:870-877, libretro.c:4617-4636, libretro.c:4655-4657, libretro.c:8231"
 
   # -- Region: North America (REGION_NA) --
 
@@ -76,8 +84,8 @@ files:
     validation: [sha1]
     on_mismatch: "warn"
     mode: both
-    note: "Picked for REGION_NA: a SYSTEM.CNF serial whose third letter is U (SCUS, SLUS), a licence string naming America, and content whose region cannot be read while the region option stays on auto (libretro.c:2436-2438, 2279, 2330-2335, 3252-3266, 4517). Without it the core logs 'Firmware is missing' and maps its built-in OpenBIOS (libretro.c:846-851, 3425-3511): the runs cited for required booted on OpenBIOS, the other regions' files refused."
-    source_ref: "libretro.c:787-805, 3425-3511"
+    note: "Picked for REGION_NA: a SYSTEM.CNF serial whose third letter is U (SCUS, SLUS), a licence string naming America, and content whose region cannot be read while the region option stays on auto (libretro.c:3518-3521, 3592-3597, 3544, 4451, 6468-6487). Without it the core logs 'Firmware is missing' and maps its built-in OpenBIOS (libretro.c:939-943, 4580-4675): the runs cited for required booted on OpenBIOS, the other regions' files refused."
+    source_ref: "libretro.c:879-898, 4580-4675"
     aliases:
       - "SCPH5501.bin"
       - "SCPH-5501.bin"
@@ -112,14 +120,18 @@ files:
     validation: [sha1]
     on_mismatch: "warn"
     mode: both
-    source_ref: "libretro.c:807-821, 3425-3511"
+    source_ref: "libretro.c:899-913, 4580-4675"
     aliases:
       - "SCPH5502.bin"
+      - "SCPH5502.BIN"
       - "SCPH-5502.bin"
+      - "SCPH-5502.BIN"
       - "scph5552.bin"
       - "SCPH5552.bin"
+      - "SCPH5552.BIN"
       - "SCPH-5552.bin"
-    note: "Without it the core logs 'Firmware is missing' and maps its built-in OpenBIOS (libretro.c:846-851, 3425-3511): the runs cited for required booted on OpenBIOS, the other regions' files refused."
+      - "SCPH-5552.BIN"
+    note: "Without it the core logs 'Firmware is missing' and maps its built-in OpenBIOS (libretro.c:939-943, 4580-4675): the runs cited for required booted on OpenBIOS, the other regions' files refused."
     evidence:
       required: ["2026-10-27-579e46ca7c6f"]
 
@@ -134,8 +146,8 @@ files:
     validation: [sha1]
     on_mismatch: "warn"
     mode: libretro
-    source_ref: "libretro.c:697-703"
-    aliases: ["PSXONPSP660.bin"]
+    source_ref: "libretro.c:789-796"
+    aliases: ["PSXONPSP660.bin", "PSXONPSP660.BIN"]
     note: "override_bios=1. Tried as psxonpsp660.bin, PSXONPSP660.bin, then PSXONPSP660.BIN. Falls back to region BIOS if not found."
 
   - name: "ps1_rom.bin"
@@ -146,8 +158,8 @@ files:
     validation: [sha1]
     on_mismatch: "warn"
     mode: libretro
-    source_ref: "libretro.c:705-711"
-    aliases: ["PS1_ROM.bin"]
+    source_ref: "libretro.c:797-804"
+    aliases: ["PS1_ROM.bin", "PS1_ROM.BIN"]
     note: "override_bios=2. Tried as ps1_rom.bin, PS1_ROM.bin, then PS1_ROM.BIN. Falls back to region BIOS if not found."
 
   - name: "openbios.bin"
@@ -155,6 +167,6 @@ files:
     required: false
     size: 524288
     mode: libretro
-    source_ref: "libretro.c:713-719"
-    aliases: ["OPENBIOS.bin"]
-    note: "override_bios=3. No SHA1 validation. Falls back to region BIOS if not found. Also embedded in binary as HLE fallback (libretro.c:2528-2530)."
+    source_ref: "libretro.c:805-812"
+    aliases: ["OPENBIOS.bin", "OPENBIOS.BIN"]
+    note: "override_bios=3. No SHA1 validation. Falls back to region BIOS if not found. Also embedded in binary as HLE fallback (libretro.c:4659-4675)."

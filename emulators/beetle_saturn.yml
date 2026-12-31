@@ -4,8 +4,9 @@ core_classification: community_fork
 core: mednafen_saturn_libretro
 source: "https://github.com/libretro/beetle-saturn-libretro"
 upstream: "https://mednafen.github.io/"
-profiled_date: "2026-10-05"
-source_commit: "30f4c12072d265c9e553dcb29386059114945dea"
+profiled_date: "2026-12-31"
+source_commit: "863e8760cc0a5017419b693821b18b1279f52272"
+prose_written_at: "863e8760cc0a5017419b693821b18b1279f52272"
 core_version: "v1.32.1"
 version_basis:
   kind: file
@@ -21,56 +22,57 @@ systems:
 
 notes: |
   Libretro port of Mednafen's Saturn emulation module, converted to C and
-  reporting v1.32.1 (libretro.c:58). Every firmware file is read from the
+  reporting v1.32.1 (libretro.c:63). Every firmware file is read from the
   system directory: MDFN_MakeFName joins retro_base_directory and the bare
-  name for MDFNMKF_FIRMWARE (libretro.c:2347-2348), and the BIOS path is
-  built the same way (mednafen/ss/ss.c:1868-1870).
+  name for MDFNMKF_FIRMWARE (libretro.c:2266-2267), and the BIOS path is
+  built the same way (mednafen/ss/ss.c:2294-2296).
 
   Region comes from the disc header and the region table of
-  mednafen/ss/db.c (libretro.c:1113-1115) and can be forced by the
-  beetle_saturn_region option (libretro.c:454-476, libretro.c:1119-1120).
+  mednafen/ss/db.c (libretro.c:1003-1005) and can be forced by the
+  beetle_saturn_region option (libretro.c:476-498, libretro.c:1009-1010).
   With no content loaded the region defaults to North America
-  (libretro.c:1069, libretro.c:1266-1267). The BIOS filename is hard-coded
-  per region (mednafen/ss/ss.c:1846-1849): sega_101.bin for Japan and Asia
+  (libretro.c:959, libretro.c:1170-1171). The BIOS filename is hard-coded
+  per region (mednafen/ss/ss.c:2272-2275): sega_101.bin for Japan and Asia
   NTSC, mpr-17933.bin for every other area. The file must be exactly 524288
   bytes and InitCommon returns false when it is absent, of another size or
-  short on read (mednafen/ss/ss.c:1944-1948, mednafen/ss/ss.c:1962-1985).
+  short on read (mednafen/ss/ss.c:2369-2373, mednafen/ss/ss.c:2387-2411).
   The sha256 of the loaded image is kept only to refuse a save state made
-  under another BIOS (mednafen/ss/ss.c:1989, mednafen/ss/ss.c:2584-2603).
+  under another BIOS (mednafen/ss/ss.c:2415, mednafen/ss/ss.c:3012-3031).
   ss.bios_sanity answers true (mednafen/settings.c:50-51) but nothing in the
   port reads it: the name and hash table that upstream checks under that
   setting is not carried over.
 
   The cartridge is chosen by the game table of mednafen/ss/db.c or by the
-  beetle_saturn_cart option (libretro.c:478-496, libretro.c:1123-1124). The
+  beetle_saturn_cart option (libretro.c:500-518, libretro.c:1013-1014). The
   KOF95 and Ultraman ROM carts are opened from the system directory under
-  the names of mednafen/settings.c:62-65 (mednafen/ss/cart.c:197-216). An
+  the names of mednafen/settings.c:62-65 (mednafen/ss/cart.c:197-215). An
   absent file leaves the cart slot on the dummy handlers and the load goes
-  on (mednafen/ss/cart.c:209).
+  on (mednafen/ss/cart.c:209-213).
 
   ST-V content is a game ZIP or a bare ROM matched against the ST-V game
-  table (libretro.c:1173-1193, libretro.c:1227-1247). The cabinet region of
-  the matched game selects one of three ST-V BIOS images
-  (mednafen/ss/ss.c:1830-1844), and the beetle_saturn_region option is not
-  applied on that path (libretro.c:1183, libretro.c:1241). The image is read
+  table (libretro.c:1060-1097, libretro.c:1124-1158). A ZIP matches a game
+  when it holds every ROM the table lists for it (mednafen/ss/db.c:1704-1741).
+  The cabinet region of the matched game selects one of three ST-V BIOS images
+  (mednafen/ss/ss.c:2256-2270), and the beetle_saturn_region option is not
+  applied on that path (libretro.c:1074, libretro.c:1138). The image is read
   as a bare file from the system directory or, when that file is absent, as
   the member of the same name in stvbios.zip there, matched without regard
-  to case (mednafen/ss/ss.c:1876-1950, zip_reader.c:350-357). Either form
-  may be 131072 or 524288 bytes (mednafen/ss/ss.c:1912-1913,
-  mednafen/ss/ss.c:1963).
+  to case (mednafen/ss/ss.c:2302-2375, zip_reader.c:350-357). Either form
+  may be 131072 or 524288 bytes (mednafen/ss/ss.c:2338-2339,
+  mednafen/ss/ss.c:2388).
 
   The Video CD Card is driven through the CD block. With the
-  beetle_saturn_mpeg_card option enabled (libretro.c:544-552, default
+  beetle_saturn_mpeg_card option enabled (libretro.c:566-574, default
   disabled), CDB_Init opens mpeg_card.bin in the system directory and
   MPEG_Init keeps up to 0x80000 bytes of it (mednafen/settings.c:52-53,
-  mednafen/settings.c:68-69, mednafen/ss/cdb.c:1316-1333,
-  mednafen/ss/mpeg.c:580-607). A loaded image makes the card authenticate
-  (mednafen/ss/mpeg.c:867-875), and the BIOS then reads the Video CD player
+  mednafen/settings.c:68-69, mednafen/ss/cdb.c:1316-1332,
+  mednafen/ss/mpeg.c:600-627). A loaded image makes the card authenticate
+  (mednafen/ss/mpeg.c:879-887), and the BIOS then reads the Video CD player
   program out of it with command 0xE2 (mednafen/ss/cdb.c:2924-2971,
-  mednafen/ss/mpeg.c:839-859).
+  mednafen/ss/mpeg.c:851-871).
 
   No setting names a file for the bootable ROM cart: ss.cart.bootrom_path
-  has no value in the port (mednafen/ss/cart.c:242-262,
+  has no value in the port (mednafen/ss/cart.c:242-261,
   mednafen/settings.c:60-71).
 
 files:
@@ -82,7 +84,7 @@ files:
     validation: {core: [size], upstream: [size, sha256]}
     sha256: "dcfef4b99605f872b6c3b6d05c045385cdea3d1b702906a0ed930df7bcb7deac"
     note: "Saturn BIOS v1.01 (Japan), loaded for the Japan and Asia NTSC areas. The port checks the size only. The sha256 is the value upstream Mednafen 1.32.1 holds for this filename in its ss.bios_sanity table (src/ss/ss.cpp, BIOSDB)."
-    source_ref: "mednafen/ss/ss.c:1846-1847 (region filename), mednafen/ss/ss.c:1868-1874 (open), mednafen/ss/ss.c:1962-1985 (size check, read), mednafen/ss/ss.c:1989 (sha256 for save states)"
+    source_ref: "mednafen/ss/ss.c:2272-2273 (region filename), mednafen/ss/ss.c:2294-2300 (open), mednafen/ss/ss.c:2387-2411 (size check, read), mednafen/ss/ss.c:2415 (sha256 for save states)"
 
   - name: "mpr-17933.bin"
     system: sega-saturn
@@ -92,7 +94,7 @@ files:
     validation: {core: [size], upstream: [size, sha256]}
     sha256: "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f"
     note: "Saturn BIOS v1.00a (North America and Europe), loaded for every area other than Japan and Asia NTSC, and when no content is loaded. Disc area E maps to EU_PAL and the code has no Oceania area (disc.c:162-165). The port checks the size only. The sha256 is the value upstream Mednafen 1.32.1 holds for this filename in its ss.bios_sanity table (src/ss/ss.cpp, BIOSDB)."
-    source_ref: "mednafen/ss/ss.c:1848-1849 (region filename), mednafen/ss/ss.c:1868-1874 (open), mednafen/ss/ss.c:1962-1985 (size check, read), mednafen/ss/ss.c:1989 (sha256 for save states), libretro.c:1069 (default area)"
+    source_ref: "mednafen/ss/ss.c:2274-2275 (region filename), mednafen/ss/ss.c:2294-2300 (open), mednafen/ss/ss.c:2387-2411 (size check, read), mednafen/ss/ss.c:2415 (sha256 for save states), libretro.c:959 (default area)"
 
   - name: "mpr-18811-mx.ic1"
     system: sega-saturn
@@ -100,7 +102,7 @@ files:
     min_size: 2097152
     validation: [size]
     note: "King of Fighters '95 ROM cart. Selected by the game table for MK-81088 and T-3101G or by the beetle_saturn_cart option. The first 0x200000 bytes are read. A shorter file installs a zeroed cart, an absent file leaves the slot empty."
-    source_ref: "mednafen/settings.c:62-63 (filename), mednafen/ss/cart.c:197-216 (open), mednafen/ss/cart/rom.c:67-68 (read), mednafen/ss/db.c:90-91 (game table), libretro.c:493 (option)"
+    source_ref: "mednafen/settings.c:62-63 (filename), mednafen/ss/cart.c:197-216 (open), mednafen/ss/cart/rom.c:67-68 (read), mednafen/ss/db.c:90-91 (game table), libretro.c:515 (option)"
 
   - name: "mpr-19367-mx.ic1"
     system: sega-saturn
@@ -108,7 +110,7 @@ files:
     min_size: 2097152
     validation: [size]
     note: "Ultraman: Hikari no Kyojin Densetsu ROM cart. Selected by the game table for T-13308G or by the beetle_saturn_cart option. The first 0x200000 bytes are read. A shorter file installs a zeroed cart, an absent file leaves the slot empty."
-    source_ref: "mednafen/settings.c:64-65 (filename), mednafen/ss/cart.c:197-216 (open), mednafen/ss/cart/rom.c:67-68 (read), mednafen/ss/db.c:92 (game table), libretro.c:495 (option)"
+    source_ref: "mednafen/settings.c:64-65 (filename), mednafen/ss/cart.c:197-216 (open), mednafen/ss/cart/rom.c:67-68 (read), mednafen/ss/db.c:92 (game table), libretro.c:517 (option)"
 
   - name: "epr-20091.ic8"
     system: sega-stv
@@ -117,7 +119,7 @@ files:
     size: [131072, 524288]
     validation: [size]
     note: "ST-V BIOS for Japan and Asia NTSC cabinets. Read from stvbios.zip when the bare file is absent."
-    source_ref: "mednafen/ss/ss.c:1839-1840 (region filename), mednafen/ss/ss.c:1872-1989 (open, zip fallback, size check, read)"
+    source_ref: "mednafen/ss/ss.c:2265-2266 (region filename), mednafen/ss/ss.c:2298-2415 (open, zip fallback, size check, read)"
 
   - name: "epr-17952a.ic8"
     system: sega-stv
@@ -126,7 +128,7 @@ files:
     size: [131072, 524288]
     validation: [size]
     note: "ST-V BIOS for North America and Central and South America cabinets. Read from stvbios.zip when the bare file is absent."
-    source_ref: "mednafen/ss/ss.c:1841-1842 (region filename), mednafen/ss/ss.c:1872-1989 (open, zip fallback, size check, read)"
+    source_ref: "mednafen/ss/ss.c:2267-2268 (region filename), mednafen/ss/ss.c:2298-2415 (open, zip fallback, size check, read)"
 
   - name: "epr-17954a.ic8"
     system: sega-stv
@@ -135,7 +137,7 @@ files:
     size: [131072, 524288]
     validation: [size]
     note: "ST-V BIOS for every other cabinet region. Read from stvbios.zip when the bare file is absent."
-    source_ref: "mednafen/ss/ss.c:1843-1844 (region filename), mednafen/ss/ss.c:1872-1989 (open, zip fallback, size check, read)"
+    source_ref: "mednafen/ss/ss.c:2269-2270 (region filename), mednafen/ss/ss.c:2298-2415 (open, zip fallback, size check, read)"
 
   - name: "stvbios.zip"
     category: bios_zip
@@ -143,7 +145,7 @@ files:
     required: false
     description: "ST-V BIOS archive"
     note: "Opened only when the bare ST-V BIOS file for the cabinet region is absent. The member of the same name is matched without regard to case and must be 131072 or 524288 bytes. No hash is checked."
-    source_ref: "mednafen/ss/ss.c:1889-1942 (open, member lookup, size check, extract), zip_reader.c:350-357 (case-insensitive lookup)"
+    source_ref: "mednafen/ss/ss.c:2315-2367 (open, member lookup, size check, extract), zip_reader.c:350-357 (case-insensitive lookup)"
     contents:
       - name: "epr-20091.ic8"
         description: "Japan and Asia NTSC"
@@ -157,12 +159,12 @@ files:
     required: false
     size: 524288
     note: "Video CD Card program ROM, opened when beetle_saturn_mpeg_card is enabled. The card carries a 512 KiB mask ROM. The core keeps at most 0x80000 bytes, pads a shorter image with zeros and checks nothing else. A loaded image makes the card authenticate. Command 0xE2 then copies the Video CD player program out of it, from the offset its first four bytes give plus 8, so an image of the wrong bytes authenticates but runs no player. Without it the card answers commands but does not authenticate."
-    source_ref: "mednafen/settings.c:68-69 (filename), mednafen/ss/cdb.c:1316-1333 (open), mednafen/ss/mpeg.c:67-71 (size), mednafen/ss/mpeg.c:580-607 (read), mednafen/ss/mpeg.c:867-875 (authentication), mednafen/ss/mpeg.c:839-859 (program offset), mednafen/ss/cdb.c:2924-2971 (0xE2 program read)"
+    source_ref: "mednafen/settings.c:68-69 (filename), mednafen/ss/cdb.c:1316-1333 (open), mednafen/ss/mpeg.c:67-71 (size), mednafen/ss/mpeg.c:600-627 (read), mednafen/ss/mpeg.c:879-887 (authentication), mednafen/ss/mpeg.c:851-871 (program offset), mednafen/ss/cdb.c:2924-2971 (0xE2 program read)"
 
   - name: "satar4mp.bin"
     system: sega-saturn
     required: false
     min_size: 262144
     validation: [size]
-    note: "Action Replay 4M Plus firmware. The first 0x40000 bytes are read as big-endian words and a shorter file leaves the cart slot empty. No hash is checked. Unfinished in source (mednafen/ss/cart/ar4mp.c:22-24), needs CPU UBC emulation. Neither the beetle_saturn_cart option (libretro.c:478-496) nor the game table of mednafen/ss/db.c yields CART_AR4MP, so the case is not reached."
+    note: "Action Replay 4M Plus firmware. The first 0x40000 bytes are read as big-endian words and a shorter file leaves the cart slot empty. No hash is checked. Unfinished in source (mednafen/ss/cart/ar4mp.c:22-24), needs CPU UBC emulation. Neither the beetle_saturn_cart option (libretro.c:500-518) nor the game table of mednafen/ss/db.c yields CART_AR4MP, so the case is not reached."
     source_ref: "mednafen/settings.c:66-67 (filename), mednafen/ss/cart.c:218-236 (CART_AR4MP case), mednafen/ss/cart/ar4mp.c:181 (0x40000-byte read)"
