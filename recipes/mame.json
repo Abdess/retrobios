@@ -1,6 +1,6 @@
 {
   "source": "mame",
-  "imported_at": "2026-11-09",
+  "imported_at": "2026-12-31",
   "dats": {
     "MAME mame0177": "mame0177lx",
     "MAME mame0178": "mame0178lx",
@@ -301306,6 +301306,124 @@
     },
     {
       "dat": "MAME mame0289",
+      "name": "aa3010.zip",
+      "set": "aa3010",
+      "description": "aa3010",
+      "members": [
+        {
+          "name": "0296,061-02.ic17",
+          "size": 1048576,
+          "crc32": "552fc3aa",
+          "sha1": "b2f1911e53d7377f2e69e1a870139745d3df494b"
+        },
+        {
+          "name": "0296,062-02.ic18",
+          "size": 1048576,
+          "crc32": "308d5a4a",
+          "sha1": "b309e1dd85670a06d77ec504dbbec6c42336329f"
+        },
+        {
+          "name": "cmos_riscos3.bin",
+          "size": 256,
+          "crc32": "96ed59b2",
+          "sha1": "9dab30b4c3305e1142819687889fca334b532679"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "aa5000.zip",
+      "set": "aa5000",
+      "description": "aa5000",
+      "members": [
+        {
+          "name": "0270,251-01.rom",
+          "size": 524288,
+          "crc32": "023115a9",
+          "sha1": "d3233f76d5750e04ef2bc39d5b2dfd96e6a03c45"
+        },
+        {
+          "name": "0270,252-01.rom",
+          "size": 524288,
+          "crc32": "6db01129",
+          "sha1": "4b801dcce4d268d5e4c2680efa23acb29e4f907f"
+        },
+        {
+          "name": "0270,253-01.rom",
+          "size": 524288,
+          "crc32": "d749a9f2",
+          "sha1": "c53c35b847d300989163f9e779590d1853e8adaf"
+        },
+        {
+          "name": "0270,254-01.rom",
+          "size": 524288,
+          "crc32": "5b13c523",
+          "sha1": "b815bdf31dd99e5b4f2d99790cc28ee8cd907b43"
+        },
+        {
+          "name": "0296,041-01.rom",
+          "size": 524288,
+          "crc32": "b7499ef8",
+          "sha1": "4ab53a53c531bfbecdd441c82d9f4c0517682dde"
+        },
+        {
+          "name": "0296,041-02.rom",
+          "size": 524288,
+          "crc32": "84185879",
+          "sha1": "2740312b32e9cb8ca6cba9f7b33b68dc0dfab810"
+        },
+        {
+          "name": "0296,042-01.rom",
+          "size": 524288,
+          "crc32": "d55a854c",
+          "sha1": "c9308cee92cca2a626d8577ec99485ad58b8da2a"
+        },
+        {
+          "name": "0296,042-02.rom",
+          "size": 524288,
+          "crc32": "c7584553",
+          "sha1": "144f8f55f06d6d0752f2f989f4f5c7cec38a43ea"
+        },
+        {
+          "name": "0296,043-01.rom",
+          "size": 524288,
+          "crc32": "19bc549a",
+          "sha1": "88b02bd3df94b56284ffad1c24fa140249b7cb63"
+        },
+        {
+          "name": "0296,043-02.rom",
+          "size": 524288,
+          "crc32": "ff5acf17",
+          "sha1": "f9c9d4eb2f465b44353257594e631d0e3706f651"
+        },
+        {
+          "name": "0296,044-01.rom",
+          "size": 524288,
+          "crc32": "bf86f497",
+          "sha1": "a200dca6dbee7c0be25a7e5363a6a3e6455a3bf3"
+        },
+        {
+          "name": "0296,044-02.rom",
+          "size": 524288,
+          "crc32": "e2a3480e",
+          "sha1": "5b48e8b66ba86568e2225d60f34e201dd5f5d52a"
+        },
+        {
+          "name": "cmos_riscos3.bin",
+          "size": 256,
+          "crc32": "96ed59b2",
+          "sha1": "9dab30b4c3305e1142819687889fca334b532679"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
       "name": "ace80.zip",
       "set": "ace80",
       "description": "ace80",
@@ -301421,6 +301539,83 @@
     },
     {
       "dat": "MAME mame0289",
+      "name": "fmtmarty2.zip",
+      "set": "fmtmarty2",
+      "description": "parent fmtmarty",
+      "members": [
+        {
+          "name": "fmt_dic.rom",
+          "size": 524288,
+          "crc32": "82d1daa2",
+          "sha1": "7564020dba71deee27184824b84dbbbb7c72aa4e"
+        },
+        {
+          "name": "fmt_dos.rom",
+          "size": 524288,
+          "crc32": "2bc2af96",
+          "sha1": "99cd51c5677288ad8ef711b4ac25d981fd586884"
+        },
+        {
+          "name": "fmt_fnt.rom",
+          "size": 262144,
+          "crc32": "dd6fd544",
+          "sha1": "a216482ea3162f348fcf77fea78e0b2e4288091a"
+        },
+        {
+          "name": "fmt_sys.rom",
+          "size": 262144,
+          "crc32": "937311f6",
+          "sha1": "7b1c97fa778986134104a6964c8fe13e3654f52e"
+        },
+        {
+          "name": "mar_ex0.rom",
+          "size": 524288,
+          "crc32": "f67540f6",
+          "sha1": "1611fc4683dab72e56a5d0ee0f757e5878900b31"
+        },
+        {
+          "name": "mar_ex1.rom",
+          "size": 524288,
+          "crc32": "99938a4b",
+          "sha1": "167d8ae47312cdaa30b8597144f60f54ce9f74d3"
+        },
+        {
+          "name": "mar_ex2.rom",
+          "size": 524288,
+          "crc32": "c6783422",
+          "sha1": "b2ed2ba42b8132d139480484fe116ba7774e1604"
+        },
+        {
+          "name": "mar_ex3.rom",
+          "size": 524288,
+          "crc32": "4aa43e16",
+          "sha1": "19b669aa6488bdaf8569e89b1b1067e51246a768"
+        },
+        {
+          "name": "mrom.m36",
+          "size": 2097152,
+          "crc32": "9c0c060c",
+          "sha1": "5721c5f9657c570638352fa9acac57fa8d0b94bd"
+        },
+        {
+          "name": "mrom.m37",
+          "size": 2097152,
+          "crc32": "fb66bb56",
+          "sha1": "e273b5fa618373bdf7536495cd53c8aac1cce9a5"
+        },
+        {
+          "name": "mytownsm2.rom",
+          "size": 32,
+          "crc32": "44f2f076",
+          "sha1": "e4d3be54e66931c947993ded9ddbae716ad51ca5"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
       "name": "fmtownsmx.zip",
       "set": "fmtownsmx",
       "description": "parent fmtowns",
@@ -301500,6 +301695,287 @@
           "size": 8192,
           "crc32": "2872d489",
           "sha1": "01752267b404d1bd3a61efa928223eb9e147faa3"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "intv.zip",
+      "set": "intv",
+      "description": "intv",
+      "members": [
+        {
+          "name": "exec.bin",
+          "size": 8192,
+          "crc32": "cbce86f7",
+          "sha1": "5a65b922b562cb1f57dab51b73151283f0e20c7a"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "leapster.zip",
+      "set": "leapster",
+      "description": "leapster",
+      "members": [
+        {
+          "name": "152-11265_2.1.bin",
+          "size": 8388608,
+          "crc32": "9639b3ae",
+          "sha1": "002873b782e823c7a8159deed16c78c149f2afab"
+        },
+        {
+          "name": "152-12076_b5.bin",
+          "size": 8388608,
+          "crc32": "4d223022",
+          "sha1": "bdc10ad70aa7641716e16fbea16bd0ef35f6e85e"
+        },
+        {
+          "name": "155-10072-a.bin",
+          "size": 2097152,
+          "crc32": "af05e5a0",
+          "sha1": "d4468d060543ba7e44785041093bc98bcd9afa07"
+        },
+        {
+          "name": "leapster2_1004.bin",
+          "size": 8388608,
+          "crc32": "b466e14d",
+          "sha1": "910c234f03e76b7de55b8aa0a0c62fd1daae4910"
+        },
+        {
+          "name": "leapster2_1006.bin",
+          "size": 8388608,
+          "crc32": "a69ed8ca",
+          "sha1": "e6aacba0c39b1465f344c2b07ff1cbd8a395adac"
+        },
+        {
+          "name": "leapster2_1008.bin",
+          "size": 8388608,
+          "crc32": "b43345e7",
+          "sha1": "31c27e79568115bf36e5ef668f528e3005054152"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "leapster2.zip",
+      "set": "leapster2",
+      "description": "parent leapster",
+      "members": [
+        {
+          "name": "152-11265_2.1.bin",
+          "size": 8388608,
+          "crc32": "9639b3ae",
+          "sha1": "002873b782e823c7a8159deed16c78c149f2afab"
+        },
+        {
+          "name": "152-12076_b5.bin",
+          "size": 8388608,
+          "crc32": "4d223022",
+          "sha1": "bdc10ad70aa7641716e16fbea16bd0ef35f6e85e"
+        },
+        {
+          "name": "152-12206_0.6.bin",
+          "size": 8388608,
+          "crc32": "fa94d9a7",
+          "sha1": "c5bd84146701dc4a7635b0e37adedb90747adf32"
+        },
+        {
+          "name": "152-12659_m9.bin",
+          "size": 8388608,
+          "crc32": "57bde604",
+          "sha1": "4b5eaac1e40bc605eb4cf6d4ad212343334762fd"
+        },
+        {
+          "name": "155-10072-a.bin",
+          "size": 2097152,
+          "crc32": "af05e5a0",
+          "sha1": "d4468d060543ba7e44785041093bc98bcd9afa07"
+        },
+        {
+          "name": "leapster2_1004.bin",
+          "size": 8388608,
+          "crc32": "b466e14d",
+          "sha1": "910c234f03e76b7de55b8aa0a0c62fd1daae4910"
+        },
+        {
+          "name": "leapster2_1006.bin",
+          "size": 8388608,
+          "crc32": "a69ed8ca",
+          "sha1": "e6aacba0c39b1465f344c2b07ff1cbd8a395adac"
+        },
+        {
+          "name": "leapster2_1008.bin",
+          "size": 8388608,
+          "crc32": "b43345e7",
+          "sha1": "31c27e79568115bf36e5ef668f528e3005054152"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "leapsterlmx.zip",
+      "set": "leapsterlmx",
+      "description": "parent leapster",
+      "members": [
+        {
+          "name": "152-11238_us_v2.1.bin",
+          "size": 8388608,
+          "crc32": "80bb4e58",
+          "sha1": "7d8b1c23d08ce76a89cff1112957377c6a1d4b63"
+        },
+        {
+          "name": "152-11265_2.1.bin",
+          "size": 8388608,
+          "crc32": "9639b3ae",
+          "sha1": "002873b782e823c7a8159deed16c78c149f2afab"
+        },
+        {
+          "name": "152-11476_v2.2.bin",
+          "size": 8388608,
+          "crc32": "e1140475",
+          "sha1": "42089165db67005b6a0180e894ff8f36b97a081e"
+        },
+        {
+          "name": "152-12076_b5.bin",
+          "size": 8388608,
+          "crc32": "4d223022",
+          "sha1": "bdc10ad70aa7641716e16fbea16bd0ef35f6e85e"
+        },
+        {
+          "name": "155-10072-a.bin",
+          "size": 2097152,
+          "crc32": "af05e5a0",
+          "sha1": "d4468d060543ba7e44785041093bc98bcd9afa07"
+        },
+        {
+          "name": "leapster2_1004.bin",
+          "size": 8388608,
+          "crc32": "b466e14d",
+          "sha1": "910c234f03e76b7de55b8aa0a0c62fd1daae4910"
+        },
+        {
+          "name": "leapster2_1006.bin",
+          "size": 8388608,
+          "crc32": "a69ed8ca",
+          "sha1": "e6aacba0c39b1465f344c2b07ff1cbd8a395adac"
+        },
+        {
+          "name": "leapster2_1008.bin",
+          "size": 8388608,
+          "crc32": "b43345e7",
+          "sha1": "31c27e79568115bf36e5ef668f528e3005054152"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "leapstertv.zip",
+      "set": "leapstertv",
+      "description": "parent leapster",
+      "members": [
+        {
+          "name": "152-11265_2.1.bin",
+          "size": 8388608,
+          "crc32": "9639b3ae",
+          "sha1": "002873b782e823c7a8159deed16c78c149f2afab"
+        },
+        {
+          "name": "152-12076_b5.bin",
+          "size": 8388608,
+          "crc32": "4d223022",
+          "sha1": "bdc10ad70aa7641716e16fbea16bd0ef35f6e85e"
+        },
+        {
+          "name": "155-10072-a.bin",
+          "size": 2097152,
+          "crc32": "af05e5a0",
+          "sha1": "d4468d060543ba7e44785041093bc98bcd9afa07"
+        },
+        {
+          "name": "am29pl160cb-90sf.bin",
+          "size": 2097152,
+          "crc32": "194cc724",
+          "sha1": "000a79d75c19f2e43532ce0b31f0dca0bed49eab"
+        },
+        {
+          "name": "leapster2_1004.bin",
+          "size": 8388608,
+          "crc32": "b466e14d",
+          "sha1": "910c234f03e76b7de55b8aa0a0c62fd1daae4910"
+        },
+        {
+          "name": "leapster2_1006.bin",
+          "size": 8388608,
+          "crc32": "a69ed8ca",
+          "sha1": "e6aacba0c39b1465f344c2b07ff1cbd8a395adac"
+        },
+        {
+          "name": "leapster2_1008.bin",
+          "size": 8388608,
+          "crc32": "b43345e7",
+          "sha1": "31c27e79568115bf36e5ef668f528e3005054152"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "mfleappad.zip",
+      "set": "mfleappad",
+      "description": "mfleappad",
+      "members": [
+        {
+          "name": "myfirstleappadbios.bin",
+          "size": 4194304,
+          "crc32": "19174c16",
+          "sha1": "e0ba644fdf38fd5f91ab8c4b673c4a658cc3e612"
+        },
+        {
+          "name": "myfirstleappadinternational.bin",
+          "size": 1048576,
+          "crc32": "4dc0c4d5",
+          "sha1": "573ecf2efaccf70e619cf54d63be9169e469ee6f"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "oric1.zip",
+      "set": "oric1",
+      "description": "oric1",
+      "members": [
+        {
+          "name": "basic10.rom",
+          "size": 16384,
+          "crc32": "f18710b4",
+          "sha1": "333116e6884d85aaa4dfc7578a91cceeea66d016"
+        },
+        {
+          "name": "basic10uk.rom",
+          "size": 16384,
+          "crc32": "d6006a01",
+          "sha1": "84759cc8faae53070f1c8ce8408982a0edcb0796"
         }
       ],
       "dats": [
@@ -302198,6 +302674,23 @@
     },
     {
       "dat": "MAME mame0289",
+      "name": "segacd.zip",
+      "set": "segacd",
+      "description": "segacd",
+      "members": [
+        {
+          "name": "mpr-15045b.bin",
+          "size": 131072,
+          "crc32": "c6d10268",
+          "sha1": "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
       "name": "sfiii2a.zip",
       "set": "sfiii2a",
       "description": "parent sfiii2",
@@ -302487,6 +302980,58 @@
           "size": 4194304,
           "crc32": "9eea07b7",
           "sha1": "bdcf136f29e1435c9d82718730ef209d8cfe74d8"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "studio2.zip",
+      "set": "studio2",
+      "description": "studio2",
+      "members": [
+        {
+          "name": "84932.ic11",
+          "size": 512,
+          "crc32": "283b7e65",
+          "sha1": "4b6d21cde59712ecb5941ff63d8eb161420b0aac"
+        },
+        {
+          "name": "84933.ic12",
+          "size": 512,
+          "crc32": "a396b77c",
+          "sha1": "023517f67af61790e6916b6c4dbe2d9dc07ae3ff"
+        },
+        {
+          "name": "85456.ic13",
+          "size": 512,
+          "crc32": "d25cf97f",
+          "sha1": "d489f41f1125c76cc8ed9defa82a877ae014ef21"
+        },
+        {
+          "name": "85457.ic14",
+          "size": 512,
+          "crc32": "74aa724f",
+          "sha1": "085832f29e0d2a387c75463d66c54fb6c1e9e72c"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "videopac.zip",
+      "set": "videopac",
+      "description": "videopac",
+      "members": [
+        {
+          "name": "o2bios.rom",
+          "size": 1024,
+          "crc32": "8016a315",
+          "sha1": "b2e1955d957a475de2411770452eff4ea19f4cee"
         }
       ],
       "dats": [

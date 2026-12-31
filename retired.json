@@ -1142,6 +1142,16 @@
    "sha256": "9731405534aeff2d83146553aa95a983aa8c0034dd3367cdd08572ca9cf56e48",
    "size": 22879
   },
+  "0e22e330e10f31d7e7d7db00966cd48d1c5c6dce": {
+   "crc32": "980f007e",
+   "left": "2026-12-31",
+   "md5": "dee17db223f997696ecd59fc2bac56cb",
+   "name": "present.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/present.glsl",
+   "sha256": "88d9f9b08f3a62cfd77fdf366c2a1ecca7924c407a3eabb1c1df68cfca2ee2d1",
+   "size": 10336,
+   "successor": "f8db806720d22f312cb7e16b78222d540d0e9ca2"
+  },
   "0e247123b9d3204784eeadb4629b9d35b9dfd984": {
    "crc32": "37f1bb31",
    "left": "2026-10-20",
@@ -2912,6 +2922,16 @@
    "sha256": "f45bbc346e1d9fcf1ff1e1609018185bfbea8f20051ccbb02bb92f470c13f6a5",
    "size": 9625
   },
+  "229d91d96b6dc338421e696fe8cdcfcaa093f40d": {
+   "crc32": "81ef6f8e",
+   "left": "2026-12-31",
+   "md5": "bb01bc80863dd44efff0665df3e5d5e5",
+   "name": "tfx.glsl",
+   "path": "bios/Other/armsx2/tfx.glsl",
+   "sha256": "88ac3fa98f1d87e9813d4042aeab5f4e95aeb5d7ad5277551940c0200c415f0a",
+   "size": 53738,
+   "successor": "73b3276062b8c55b622128e36495c9f4cf8f7538"
+  },
   "22dbeddfe4fd61e2b2dfdfb2cb44d5ee8b308341": {
    "crc32": "01e7446f",
    "left": "2026-10-20",
@@ -3763,15 +3783,6 @@
    "sha256": "3a241bbb835cf6c89139ad19c02024096bb6da3f2f02d29dd06af860723f4c30",
    "size": 702843
   },
-  "2d046a880476218685ed738fe8c8381962afd74a": {
-   "crc32": "921cecd2",
-   "left": "2026-10-20",
-   "md5": "201b1a70efbbe22990de8d1f32e06754",
-   "name": "525_seek_2ms.wav",
-   "path": "bios/Other/pom2/roms/floppy_samples/525_seek_2ms.wav",
-   "sha256": "44b7a7beeaa5df24b1e59fdd2917c5854e7000bae57e4576cd7592a749dc606a",
-   "size": 5336
-  },
   "2d0b18f85d5b78690ca6eb354aab03451c2a3c54": {
    "crc32": "a59fb585",
    "left": "2026-10-20",
@@ -4260,6 +4271,16 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/partial/gottlieb/world-challenge-soccer-1994.json",
    "sha256": "7c41b555924dc0e9f0a310da9556668b9dd411c59b1a7886d6f5de0d9c77c8ee",
    "size": 1952
+  },
+  "32777e258030ad9559864d9f4273d515d65f728f": {
+   "crc32": "38998f1a",
+   "left": "2026-12-31",
+   "md5": "4791fe606bfd87d5afe710c5b4c7bbfb",
+   "name": "convert.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/convert.glsl",
+   "sha256": "4ac385f0e38ee2c3a3f7014db86bd59927a5d4e4f76f24df9b8f8b3d97142390",
+   "size": 15093,
+   "successor": "6524dfc02c793effbe4f520d0f827e1853a079b1"
   },
   "32d10a3acdbac2690752ade215146d31b99f965b": {
    "crc32": "7b4b7834",
@@ -4784,6 +4805,16 @@
    "path": "bios/Other/mfme/DefaultSounds/CoinInRejected.wav",
    "sha256": "51e9cdde1ba84a5a7c487875afb97b71705c7a58f2acc7739ed53f61fcbcf3d5",
    "size": 88144
+  },
+  "38508688fa25cdfe878c617078318f8d91c87f4f": {
+   "crc32": "4e869f3e",
+   "left": "2026-12-31",
+   "md5": "ee18cfa33652ff5514636691445e3913",
+   "name": "armsx2_overrides.yaml",
+   "path": "bios/Other/armsx2/armsx2_overrides.yaml",
+   "sha256": "a2178512d238da25ba16a7fc592ec096a5eb08dab82cb698c5e406452477cc6f",
+   "size": 40953,
+   "successor": "7dde3ae005090da1b892f9b7d7fd048bd1711289"
   },
   "385323726fb30022440d9b326cb06ad146c24a3b": {
    "crc32": "ba94fa59",
@@ -6945,6 +6976,16 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/memmaps/maps/dataeast/version3/rab_130.map.json",
    "sha256": "17e98f8d8a1095e0e526b8a0658ceaef9a6256f0b676f136a2b01de6a824202b",
    "size": 4315
+  },
+  "53ff273e335432fdbbff9da2762e229ec2bd5078": {
+   "crc32": "df5810f9",
+   "left": "2026-12-31",
+   "md5": "383ccce840167fd0264e3e382a411694",
+   "name": "convert.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/convert.glsl",
+   "sha256": "e8213fa871bebc8fc883be3bbccf111c8aec1f84063e05a24850efc735312e08",
+   "size": 14024,
+   "successor": "ec0a54665907663c0b336ad5f6184380a6ccf2c6"
   },
   "540999cf6a5ab2bcdb6bcd5d38662182447ceebd": {
    "crc32": "928c0c85",
@@ -9458,6 +9499,16 @@
    "path": "bios/Other/citra-mmj/0000001f.app",
    "sha256": "10fe9becf31f095d706a69f7991cf55de62aa9bc250309b86381ed21b7fb8d4e",
    "size": 66048
+  },
+  "72bfdf91fa11a86e2810a7c167cdcf11e20418a8": {
+   "crc32": "1a8e4cf7",
+   "left": "2026-12-31",
+   "md5": "ec65dbfe7379cfac816b4d02259c0ca5",
+   "name": "GameIndex.yaml",
+   "path": "bios/Other/armsx2/pcsx2/resources/GameIndex.yaml",
+   "sha256": "61c77b789ccde856096f024e4a3eef6891e15ca59c127e0dd13e762a7d338a7e",
+   "size": 2690355,
+   "successor": "04c6f46fc1b727ac3572e30f20bdd09bd5c9db8c"
   },
   "72c428b0768f92b3621f4e21847ceb712023b356": {
    "crc32": "15b166ba",
@@ -17871,6 +17922,16 @@
    "sha256": "353017d6612370ed828c4c609403059775eb72f234cdda1e076ae77215e2d505",
    "size": 5318
   },
+  "d6209a8b3c4681823b1f0b7d0648c819ec72e2ad": {
+   "crc32": "43dd2e9e",
+   "left": "2026-12-31",
+   "md5": "bd4ca766cc7abf55f37336234248a6fb",
+   "name": "interlace.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/interlace.glsl",
+   "sha256": "ff7e27fa41f33ec5d4a86b2a48a622dbcd8dd0ae37f8afe306fdd182a7aa8ec1",
+   "size": 6946,
+   "successor": "b055748fc60dd149de141faa2d754c27620d056f"
+  },
   "d6224ace964acd7bb1ac37f7d3bcf97b6960a6dd": {
    "crc32": "d5b84f40",
    "left": "2026-10-20",
@@ -17915,6 +17976,16 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/memmaps/maps/sega/whitestar/swtril43.map.json",
    "sha256": "21aad485ee09e34d2b9cfd9c153fc85c287d94d87d44a8b7d211f0b868da50d2",
    "size": 3693
+  },
+  "d67bfc4ab5c7e550ea41a0491f45b95f395bacac": {
+   "crc32": "b17cfa5b",
+   "left": "2026-12-31",
+   "md5": "76e102994fb3da2bc1a61a2168f26118",
+   "name": "tfx_fs.glsl",
+   "path": "bios/Other/armsx2/tfx_fs.glsl",
+   "sha256": "2eccacf959f0800afd4f55cc78442e8bf745e07ff712e82a8e197158d9c98bf9",
+   "size": 39547,
+   "successor": "4399aa0c98081ee04f89e1a87c1357f4aeec84d8"
   },
   "d67e0699141078e5c96a55387b794b42f2344321": {
    "crc32": "88e5399f",
@@ -20416,6 +20487,16 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/partial/playmatic/trailer-1985.json",
    "sha256": "82ee0438a06dd097d2ad382f69f34c355600b3c32d8c0f633a482f58a2e7b0e5",
    "size": 1641
+  },
+  "f8200a0f4bd284670f0f0191fa9340684e94f66d": {
+   "crc32": "7d7e5f43",
+   "left": "2026-12-31",
+   "md5": "1d361b7dc10f35866f2e9e713acaf0ee",
+   "name": "tfx_vgs.glsl",
+   "path": "bios/Other/armsx2/tfx_vgs.glsl",
+   "sha256": "e4cbe52fae4f8bd59c0b616907fcf06cd10c8ce8f681cac8664af6f323795679",
+   "size": 14892,
+   "successor": "4cbe1208a865af9b37e775f7cbea7aec6320dd64"
   },
   "f82bc31e7d3de90b19c0ff25cba01b67bc4ad0d4": {
    "crc32": "8148938d",
