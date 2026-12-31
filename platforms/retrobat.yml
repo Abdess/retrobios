@@ -4008,7 +4008,7 @@ systems:
       native_path: bios/32X_S_BIOS.BIN
       native_name: Sega 32X
     name: Sega 32X
-  megacd:
+  sega-mega-cd:
     files:
     - name: bios_CD_E.bin
       destination: bios_CD_E.bin
@@ -4034,7 +4034,30 @@ systems:
       native_path: bios/bios_CD_J.bin
       group: megacdbios
       native_name: Mega-CD
-    name: Mega-CD
+    - name: bios_CD_U.bin
+      destination: bios_CD_U.bin
+      required: true
+      md5: 854b9150240a198070150e4566ae1290
+      native_system: megadrive-msu
+      native_path: bios/bios_CD_U.bin
+      group: megacdbios
+      native_name: MSU-MD
+    - name: bios_CD_E.bin
+      destination: bios_CD_E.bin
+      required: true
+      md5: e66fa1dc5820d254611fdcdba0662372
+      native_system: megadrive-msu
+      native_path: bios/bios_CD_E.bin
+      group: megacdbios
+      native_name: MSU-MD
+    - name: bios_CD_J.bin
+      destination: bios_CD_J.bin
+      required: true
+      md5: 278a9397d192149e84e820ac621a8edd
+      native_system: megadrive-msu
+      native_path: bios/bios_CD_J.bin
+      group: megacdbios
+      native_name: MSU-MD
   sega-mega-drive:
     files:
     - name: bios_MD.bin
@@ -4073,33 +4096,6 @@ systems:
       native_path: bios/ggenie.bin
       native_name: MegaDrive
     name: MegaDrive
-  sega-mega-cd:
-    files:
-    - name: bios_CD_U.bin
-      destination: bios_CD_U.bin
-      required: true
-      md5: 854b9150240a198070150e4566ae1290
-      native_system: megadrive-msu
-      native_path: bios/bios_CD_U.bin
-      group: megacdbios
-      native_name: MSU-MD
-    - name: bios_CD_E.bin
-      destination: bios_CD_E.bin
-      required: true
-      md5: e66fa1dc5820d254611fdcdba0662372
-      native_system: megadrive-msu
-      native_path: bios/bios_CD_E.bin
-      group: megacdbios
-      native_name: MSU-MD
-    - name: bios_CD_J.bin
-      destination: bios_CD_J.bin
-      required: true
-      md5: 278a9397d192149e84e820ac621a8edd
-      native_system: megadrive-msu
-      native_path: bios/bios_CD_J.bin
-      group: megacdbios
-      native_name: MSU-MD
-    name: MSU-MD
   segastv:
     files:
     - name: stvbios.zip

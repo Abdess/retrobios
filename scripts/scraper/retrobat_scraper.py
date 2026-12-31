@@ -88,6 +88,7 @@ SYSTEM_SLUG_MAP = {
     "ecwolf": "wolfenstein3d",
     "fbneo": "arcade",
     "gaelco": "arcade",
+    "megacd": "sega-mega-cd",
     "model1": "sega-model1",
     "psxarcade": "arcade",
     "namco2x6": "namco-system246",

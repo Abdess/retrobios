@@ -495,8 +495,7 @@ class CheckBiosScraper(BaseScraper):
 
 
 # Keys Batocera's list has had since 44. They stay out of SYSTEM_SLUG_MAP,
-# which the forks and RetroBat build theirs from: RetroBat's own list files
-# its megacd under that name.
+# which the forks build theirs from.
 BATOCERA_44_SLUGS = {
     # The Mega-CD, `segacd` until Batocera 43.
     "megacd": "sega-mega-cd",

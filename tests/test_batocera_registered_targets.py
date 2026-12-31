@@ -329,11 +329,17 @@ class ThePlatformScrapeFollowsTheTree(unittest.TestCase):
             platform_yaml(bare)
 
     def test_the_forks_keep_the_map_without_the_keys_of_batocera_44(self):
-        from scraper import batocera_scraper, retrobat_scraper
+        from scraper import batocera_scraper
 
         self.assertNotIn("megacd", batocera_scraper.SYSTEM_SLUG_MAP)
-        self.assertNotIn("megacd", retrobat_scraper.SYSTEM_SLUG_MAP)
         self.assertEqual(batocera_scraper.Scraper.slug_map["segacd"], "sega-mega-cd")
+
+    def test_retrobat_files_its_mega_cd_beside_its_msu_md(self):
+        """Apart, the two made two pages of one name."""
+        from scraper import retrobat_scraper
+
+        slugs = retrobat_scraper.SYSTEM_SLUG_MAP
+        self.assertEqual(slugs["megacd"], slugs["megadrive-msu"])
 
 
 if __name__ == "__main__":
