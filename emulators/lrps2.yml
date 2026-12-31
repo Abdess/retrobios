@@ -8,14 +8,14 @@ core_classification: community_fork
 bios_mode: agnostic
 source: "https://github.com/libretro/parallel-ps2"
 upstream: "https://github.com/PCSX2/pcsx2"
-profiled_date: "2026-11-09"
-source_commit: "87bcc96bbc3b4da7318fd1c2a7450f0c78bdc09e"
-prose_written_at: "87bcc96bbc3b4da7318fd1c2a7450f0c78bdc09e"
+profiled_date: "2026-12-31"
+source_commit: "a28c11eaa79e4a25cc7d593d1af1c4c96d698007"
+prose_written_at: "a28c11eaa79e4a25cc7d593d1af1c4c96d698007"
 upstream_commit: "f0523f8acb1d3a765ee73b74cffec63093569199"
 core_version: "v2.0.0"
 version_basis:
   kind: file
-  path: "libretro/main.cpp"
+  path: "libretro/main.c"
   pattern: 'library_version\s*=\s*"(v[0-9.]+)-"'
 display_name: "Sony - PlayStation 2 (LRPS2)"
 cores: [lrps2, pcsx2, "ps2"]
@@ -26,10 +26,10 @@ resources_directory: "pcsx2/resources/"
 
 config_reads:
   - file: "core options"
-    source_ref: "libretro/main.cpp:506, 525-527"
+    source_ref: "libretro/main.c:771, 792-793"
     keys:
       - key: "pcsx2_bios"
-        source_ref: "libretro/main.cpp:525-536, 2552-2560"
+        source_ref: "libretro/main.c:792-807, 2965-2976"
   - file: "core options"
     platforms: [retrodeck]
     revision: "14d19f8339e3646b645c1c33e612b1888e632145"
@@ -41,35 +41,41 @@ config_reads:
         condition: "the value is a file of system/pcsx2/bios; without the option the core scans that folder for a 4 to 8 MiB BIOS"
 
 notes: |
-  Hard fork of PCSX2 (pre-Qt, 1.7-dev era) ported to libretro, x86_64 only,
-  with much of the emulator since rewritten in C89. The system directory of
-  the core is system/pcsx2 (libretro/main.cpp:2699-2708).
+  Hard fork of PCSX2 (pre-Qt, 1.7-dev era) ported to libretro and since
+  rewritten in C, with x86_64 and arm64 recompilers. The system directory of
+  the core is system/pcsx2 (libretro/main.c:3136-3147).
 
   BIOS detection is filename-agnostic: pcsx2/bios/ is scanned for any file
   between 4 and 8 MB with a valid romdir structure (RESET and ROMVER
-  entries). No hash is checked. The companion files (.rom1, .rom2, .nvm,
-  .mec, .flash) take their path from the selected BIOS, and the MagicGate key
-  files sit in the same directory.
+  entries, ROMVER starting with four digits). No hash is checked. The
+  companion files (.rom1, .rom2, .nvm, .mec, .flash) take their path from the
+  selected BIOS, and the MagicGate key files sit in the same directory.
 
   A COH-H BIOS is the BIOS of an arcade board: the core boots it as that
-  board, and its mechacon answers with the arcade key set (pcsx2/ps2/BiosTools.cpp:384-386, pcsx2/CDVD/CDVD.c:861-871).
+  board, and its mechacon answers with the arcade key set (pcsx2/ps2/BiosTools.c:413-415, pcsx2/CDVD/CDVD.c:975-986).
   A Konami Python game boots the selected BIOS when it is a COH-H one, else
   the first COH-H BIOS of pcsx2/bios/ by name
-  (libretro/main.cpp:2548-2561, pcsx2/ps2/BiosTools.cpp:292-337). A Python 2
+  (libretro/main.c:2963-2976, pcsx2/ps2/BiosTools.c:325-367). A Python 2
   game is a .py2 descriptor whose files, HDD image, identity files, dongles
   and cards, sit beside it (pcsx2/USB/usb-python2/py2desc.h:1-4).
+
+  A DVD-Video disc or image plays in the console's own DVD player when the
+  MagicGate keys and the .rom1 of the selected BIOS are there, else in a
+  player built into the core that needs no BIOS
+  (libretro/dvd_fallback.c:28-86). The pcsx2_dvd_player option forces either
+  one (libretro/libretro_core_options.h:227-240).
 
   GameIndex.yaml, the per-game patch, settings override and compatibility
   database, is compiled into the core. pcsx2/resources/GameIndex.yaml is read
   only when the pcsx2_use_external_gameindex option is enabled, off by
   default, and the built-in copy applies when the file is missing
-  (libretro/main.cpp:3694-3728, libretro/libretro_core_options.h:261-264).
+  (pcsx2/GameDatabase.c:664-689, libretro/libretro_core_options.h:346-358).
   The buildbot still publishes one in LRPS2.zip (the lrps2 data directory).
 
-  Widescreen patches are largely compiled into the core (libretro/patches.cpp).
+  Widescreen patches are largely compiled into the core (libretro/patches.c).
   The DEV9 hard disk is DEV9hdd.chd or DEV9hdd.vhd when the user puts one in
   system/pcsx2, otherwise a DEV9hdd.raw the core creates
-  (libretro/main.cpp:473-504): it is user storage, not a file to obtain.
+  (libretro/main.c:738-769): it is user storage, not a file to obtain.
   .info firmware_count=2 counts the bios folder and GameIndex.yaml.
   .info description mentions EROM.BIN but no EROM loading path exists in the code.
 
@@ -78,7 +84,7 @@ data_directories:
     installed_on: [batocera, lakka, recalbox, retrobat, retrodeck]
     unread_on: [romm]
     destination: ""
-    source_ref: "source pcsx2/GameDatabase.cpp:40, source pcsx2/GameDatabase.cpp:1144, source libretro/main.cpp:3694-3728"
+    source_ref: "source pcsx2/GameDatabase.c:32, source pcsx2/GameDatabase.c:664-689, source libretro/main.c:1352-1354"
 
 files:
   - name: "<bios>.bin"
@@ -91,13 +97,13 @@ files:
     validation: [size, romdir]
     romdir:
       reset_compare: 10
-      missing_reset: ends_walk
+      missing_reset: rejects
       terminated_names: true
       extinfo: true
       unreadable_romver: ends_walk
       truncated_walk: ends_walk
     config_key: "pcsx2_bios"
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:32-33, 64-187, 257-289, 349-415, source libretro/main.cpp:525-536"
+    source_ref: "source pcsx2/ps2/BiosTools.c:32-33, 71-223, 288-322, 373-443, source libretro/main.c:792-807"
     note: >
       Scans pcsx2/bios/ for any file between 4 MB and 8 MB. Validates via romdir
       structure parsing (RESET + ROMVER entries). User selects BIOS via core option
@@ -113,7 +119,7 @@ files:
     sha1: "aea061e6e263fdcc1c4fdbd68553ef78dae74263"
     md5: "acf4730ceb38ac9d8c7d8e21f2614600"
     config_key: "pcsx2_bios"
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:32-33, 64-187, 257-289, 349-415, source libretro/main.cpp:525-536"
+    source_ref: "source pcsx2/ps2/BiosTools.c:32-33, 71-223, 288-322, 373-443, source libretro/main.c:792-807"
     note: "ROMVER 0100JC20000117, the SCPH-10000 image. Accepted like any image with a valid romdir."
 
   - name: "<bios>.rom1"
@@ -121,17 +127,18 @@ files:
     required: false
     max_size: 4194304
     description: "DVD player ROM"
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:204-237, 406"
+    source_ref: "source pcsx2/ps2/BiosTools.c:235-271, 435"
     note: >
       DVD player ROM. Tries <biospath>.rom1 (appended) then <biosbase>.rom1
-      (extension replaced). Silently skipped if not found.
+      (extension replaced), then both with .ROM1 in capitals. Skipped if not
+      found. A DVD-Video disc boots the console's own player only with it.
 
   - name: "<bios>.rom2"
     path: "pcsx2/bios/<bios>.rom2"
     required: false
     max_size: 524288
     description: "Chinese ROM extension"
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:204-237, 407"
+    source_ref: "source pcsx2/ps2/BiosTools.c:235-271, 436"
     note: >
       Chinese region ROM extension. Same naming convention as rom1.
       Only present on Chinese region consoles.
@@ -142,12 +149,13 @@ files:
     hle_fallback: true
     size: 1024
     description: "NVRAM / EEPROM data"
-    source_ref: "source pcsx2/CDVD/CDVD.c:59, source pcsx2/CDVD/CDVD.c:198-271"
+    source_ref: "source pcsx2/CDVD/CDVD.c:61, source pcsx2/CDVD/CDVD.c:281-374"
     note: >
       Console EEPROM data (language, timezone, region, iLink ID, OSD settings).
-      Path derived from BIOS path with extension replaced to .nvm.
-      Auto-created with region-appropriate defaults if missing or invalid.
-      With a COH-H BIOS a file that reads whole is kept as it is.
+      Read as <biosbase>.nvm, then <biospath>.nvm, then both with .NVM in
+      capitals. Auto-created with region-appropriate defaults if missing or
+      short. In a whole file only a blank language or region block is filled,
+      and nothing is with a COH-H BIOS.
 
   - name: "<bios>.mec"
     path: "pcsx2/bios/<bios>.mec"
@@ -155,9 +163,9 @@ files:
     hle_fallback: true
     size: 4
     description: "Mechacon version"
-    source_ref: "source pcsx2/CDVD/CDVD.c:64, source pcsx2/CDVD/CDVD.c:278-292"
+    source_ref: "source pcsx2/CDVD/CDVD.c:66, source pcsx2/CDVD/CDVD.c:308-337, source pcsx2/CDVD/CDVD.c:380-393"
     note: >
-      Mechacon (disc drive controller) version as u32.
+      Mechacon (disc drive controller) version as u32. Same names as .nvm.
       Auto-created with default 0x00020603 if missing.
 
   - name: "<bios>.flash"
@@ -166,7 +174,7 @@ files:
     hle_fallback: true
     size: 8650752
     description: "DEV9 flash memory with ECC"
-    source_ref: "source pcsx2/DEV9/flash.cpp:26-33, source pcsx2/DEV9/flash.cpp:43-52, source pcsx2/DEV9/flash.cpp:110-146"
+    source_ref: "source pcsx2/DEV9/flash.c:26-33, source pcsx2/DEV9/flash.c:48-53, source pcsx2/DEV9/flash.c:110-146"
     note: >
       The 64 Mbit flash behind DEV9, 1024 blocks of 16 pages of 528 bytes.
       Path derived from the BIOS path with the extension replaced. A bare
@@ -180,28 +188,29 @@ files:
     hle_fallback: true
     size: 64
     description: "DEV9 EEPROM"
-    source_ref: "source pcsx2/DEV9/DEV9.cpp:111-123, source pcsx2/DEV9/DEV9.cpp:159-176"
-    note: "Opened from the working directory when DEV9 starts and mapped over 64 bytes. A compiled-in image stands in when the file is missing."
+    source_ref: "source pcsx2/DEV9/DEV9.c:63-65, source pcsx2/DEV9/DEV9.c:80-123"
+    note: "Opened from the working directory when DEV9 starts and mapped over 64 bytes. A compiled-in image stands in when the file is missing or shorter."
 
   - name: "mg_keystore.bin"
     path: "pcsx2/bios/mg_keystore.bin"
     required: false
     size: 1024
     description: "Mechacon MagicGate key store, encrypted"
-    source_ref: "source pcsx2/CDVD/MechaMg.h:33-36, source pcsx2/CDVD/MechaMg.c:266-335, source pcsx2/CDVD/CDVD.c:861-871"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:33-36, source pcsx2/CDVD/MechaMg.c:269-288, source pcsx2/CDVD/MechaMg.c:361-373, source pcsx2/CDVD/CDVD.c:975-986"
     note: >
       Read from the directory of the selected BIOS with mg_card_keystore.bin and
       mg_keystore_key.bin. With all three at their exact sizes the MagicGate
       commands 0x80 to 0x98 run for real: memory card handshake, KELF header
       and bit table checks, content decryption. Without them the fixed replies
       stand. The retail key set is used, or the arcade one with a COH-H BIOS.
+      One of the three present without the others loads no key at all.
 
   - name: "mg_card_keystore.bin"
     path: "pcsx2/bios/mg_card_keystore.bin"
     required: false
     size: 96
     description: "Mechacon MagicGate card key store"
-    source_ref: "source pcsx2/CDVD/MechaMg.h:33-36, source pcsx2/CDVD/MechaMg.c:301-317"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:33-36, source pcsx2/CDVD/MechaMg.c:361-373"
     note: "Second of the three key files, see mg_keystore.bin."
 
   - name: "mg_keystore_key.bin"
@@ -209,7 +218,7 @@ files:
     required: false
     size: 16
     description: "Key of the MagicGate key store"
-    source_ref: "source pcsx2/CDVD/MechaMg.h:33-36, source pcsx2/CDVD/MechaMg.c:301-317"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:33-36, source pcsx2/CDVD/MechaMg.c:361-373"
     note: "Third of the three key files, see mg_keystore.bin."
 
   - name: "mg_kelf07_kbit.bin"
@@ -217,10 +226,10 @@ files:
     required: false
     size: 16
     description: "Arcade MagicGate Kbit for KELF application type 0x07"
-    source_ref: "source pcsx2/CDVD/MechaMg.h:38-44, source pcsx2/CDVD/MechaMg.c:318-326, source pcsx2/CDVD/MechaMg.c:499-507"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:44-50, source pcsx2/CDVD/MechaMg.c:396-402, source pcsx2/CDVD/MechaMg.c:587-598"
     note: >
-      Read with mg_kelf07_kc.bin, only with a COH-H BIOS and the three key
-      files loaded. A KELF of application type 0x07 takes its Kbit and Kc from
+      Read with mg_kelf07_kc.bin, only with a COH-H BIOS and its key set
+      loaded. A KELF of application type 0x07 takes its Kbit and Kc from
       these two files, and is refused without them.
 
   - name: "mg_kelf07_kc.bin"
@@ -228,14 +237,38 @@ files:
     required: false
     size: 16
     description: "Arcade MagicGate Kc for KELF application type 0x07"
-    source_ref: "source pcsx2/CDVD/MechaMg.h:38-44, source pcsx2/CDVD/MechaMg.c:318-326"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:44-50, source pcsx2/CDVD/MechaMg.c:396-402"
     note: "Pair of mg_kelf07_kbit.bin."
+
+  - name: "mg_retail_keys.txt"
+    path: "pcsx2/bios/mg_retail_keys.txt"
+    required: false
+    description: "Decoded retail MagicGate keys, as text"
+    unsourceable: "user authored, no canonical file"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:38-42, source pcsx2/CDVD/MechaMg.c:374-381"
+    note: "Hexadecimal fields the user writes, read beside a retail BIOS when none of the three binary key files is there. Every field is needed."
+
+  - name: "mg_arcade_keys.txt"
+    path: "pcsx2/bios/mg_arcade_keys.txt"
+    required: false
+    description: "Decoded arcade MagicGate keys, as text"
+    unsourceable: "user authored, no canonical file"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:38-42, source pcsx2/CDVD/MechaMg.c:374-381"
+    note: "Same format as mg_retail_keys.txt, read beside a COH-H BIOS instead."
+
+  - name: "mg_dvd_keys.txt"
+    path: "pcsx2/bios/mg_dvd_keys.txt"
+    required: false
+    description: "Decoded MagicGate keys for the DVD player alone, as text"
+    unsourceable: "user authored, no canonical file"
+    source_ref: "source pcsx2/CDVD/MechaMg.h:38-42, source pcsx2/CDVD/MechaMg.c:382-387"
+    note: "Read with a retail BIOS and a DVD-Video disc when neither the binary key files nor mg_retail_keys.txt is there. The four icvps2 fields may be left out."
 
   - name: "cheats_ws.zip"
     path: "pcsx2/resources/cheats_ws.zip"
     required: false
     description: "widescreen patches archive"
-    source_ref: "source pcsx2/VMManager.cpp:436-457"
+    source_ref: "source pcsx2/VMManager.c:436-445, source pcsx2/VMManager.c:490-505, source libretro/main.c:4395-4407"
     note: >
       ZIP archive of per-game widescreen (16:9) patches in pnach format.
       Only loaded when widescreen patches are enabled via core options.
@@ -245,7 +278,7 @@ files:
     path: "pcsx2/resources/cheats_ni.zip"
     required: false
     description: "no-interlacing patches archive"
-    source_ref: "source pcsx2/VMManager.cpp:469-491"
+    source_ref: "source pcsx2/VMManager.c:436-445, source pcsx2/VMManager.c:515-532, source libretro/main.c:4395-4407"
     note: >
       ZIP archive of per-game no-interlacing patches in pnach format.
       Only loaded when no-interlacing patches are enabled via core options.

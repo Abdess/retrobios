@@ -4,8 +4,8 @@ core_classification: community_fork
 source: "https://git.libretro.com/libretro/linuxloader-libretro"
 upstream: "https://github.com/lindbergh-loader/linuxloader"
 source_branch: libretro
-profiled_date: "2026-11-09"
-source_commit: "1cd5dbd279ac4b39433c956ff174b398d441418a"
+profiled_date: "2026-12-31"
+source_commit: "a52f539985edebb21e0b3f58cd1bfbdf3e9f8149"
 core_version: "v3.0.14"
 version_basis:
   kind: file
@@ -21,22 +21,36 @@ notes: |
   The buildbot's linuxloader core: Linux Loader v3.0.14 with a libretro
   frontend that runs the loader as a process of its own and trades input,
   frames and audio with it through shared memory
-  (src/libretro/linuxloader_libretro.c:1-11, src/loader/libretro/libretroBridge.c).
-  The loader comes from <system>/linuxloader (linuxloader_libretro.c:1155):
-  its AppDir, run through AppRun on x86_64 and through FEX-Emu with an i386
+  (src/libretro/linuxloader_libretro.c:1-11,
+  src/loader/libretro/libretroBridge.c). The loader comes from
+  <system>/linuxloader (src/libretro/linuxloader_libretro.c:1007): its
+  AppDir, run through AppRun on x86_64 and through FEX-Emu with an i386
   root file system on aarch64, or linuxloader.exe and ll-deps/ on Windows
-  (linuxloader_libretro.c:964-1100). The buildbot builds the core with
-  SYSTEM_ZIP, so it carries that folder and writes it there when it is from
-  another build or missing (.gitlab-ci.yml:1-15, 51-68,
-  Makefile.libretro:31-35, linuxloader_libretro.c:821-900): the runtime
-  libraries below come with the core.
+  (src/libretro/linuxloader_libretro.c:762-967). The buildbot builds the
+  core with SYSTEM_ZIP, so it carries that folder and writes it there when
+  it is from another build or missing (.gitlab-ci.yml:1-15, 51-69,
+  Makefile.libretro:31-35, src/libretro/linuxloader_libretro.c:638-722): the
+  runtime libraries below come with the core.
+  On aarch64 the game draws through the system's own libGL by FEX's 32-bit GL
+  thunks, carried in the same folder, and in software when the system has no
+  libGL (src/libretro/linuxloader_libretro.c:862-887,
+  scripts/fex/fetch-fex.py:46-54).
 
   The loader starts in the game folder (chdir before AppRun,
-  linuxloader_libretro.c:1061), so the files it opens by a relative
-  name are read there. The core starts it with the game's ELF and, in test
-  mode, -t, never -s: segaboot is not run unless it is the content. The
-  Zink path for Primeval Hunt is compiled out (src/loader/mainW.cpp:144-150),
-  and the Windows loader takes the system's opengl32.dll.
+  src/libretro/linuxloader_libretro.c:904), so the files it opens by a
+  relative name are read there. The core starts it with the game's ELF and,
+  in test mode, the game's separate test program or -t
+  (src/libretro/linuxloader_libretro.c:723-778), never -s: segaboot is not
+  run unless it is the content. linuxloader.ini and controls.ini of the game
+  folder are optional, the loader has built-in defaults
+  (src/loader/config/config.c:611-644, src/loader/input/sdlInput.c:260-296).
+  EEPROM and SRAM are kept in the save directory as <DVP>.eeprom.bin and
+  <DVP>.sram.bin, started from the game folder's eeprom.bin and sram.bin when
+  they exist and created otherwise (src/loader/init.c:79-118,
+  src/loader/hardware/lindbergh/eeprom.c:38-49,
+  src/loader/hardware/lindbergh/baseBoard.c:70-79). The Zink path for
+  Primeval Hunt is compiled out (src/loader/mainW.cpp:144-150), and the
+  Windows loader takes the system's opengl32.dll.
 
 files:
   - name: "libCg2.so"
@@ -48,7 +62,7 @@ files:
     sha1: "23b85ca78122d862553c1b54200158cbccf30d65"
     validation: [signature]
     description: "NVIDIA Cg 2.0.0.12 runtime used to recompile the game shaders, Linux build"
-    source_ref: "src/loader/graphics/shaderPatches.c:1215-1343, scripts/appimage/make-appimage.sh:133"
+    source_ref: "src/loader/graphics/shaderPatches.c:1245-1376, scripts/appimage/make-appimage.sh:133"
 
   - name: "cg2.dll"
     system: sega-lindbergh
@@ -58,7 +72,7 @@ files:
     size: 2445312
     sha1: "44459da64df180900a483fecc1128e775634de1e"
     description: "NVIDIA Cg 2.0 runtime used to recompile the game shaders, Windows build"
-    source_ref: "src/loader/graphics/shaderPatches.c:1324-1343, libs/win32/ll-deps/cg2.dll"
+    source_ref: "src/loader/graphics/shaderPatches.c:1354-1373, libs/win32/ll-deps/cg2.dll"
 
   - name: "libCg.so"
     system: sega-lindbergh
@@ -197,7 +211,7 @@ files:
     path: "linuxloader/ll-deps/libgcc_s_dw2-1.dll"
     required: false
     description: "MinGW GCC runtime answering libgcc_s.so.1 and libgcc.so on Windows"
-    source_ref: "src/loader/elfLoader/elfLoader.cpp:373-374, scripts/windows/windows-build.sh:6-10, .gitlab-ci.yml:51-68"
+    source_ref: "src/loader/elfLoader/elfLoader.cpp:373-374, scripts/windows/windows-build.sh:6-10, .gitlab-ci.yml:51-69"
     note: "The buildbot builds the Windows loader with MXE's static toolchain, which links libgcc in and has no such DLL, so the carried ll-deps/ lacks it. A game linking libgcc_s.so.1 then runs with those symbols unresolved."
 
   - name: "logo.tga"
@@ -206,8 +220,8 @@ files:
     path: "logo.tga"
     required: false
     description: "Lindbergh boot logo, read from /usr/lib/boot on the original system"
-    source_ref: "src/loader/redirections/filesystemShared.c:407-419"
-    note: "Compiled in. Read from the game folder only with DISABLE_BUILTIN_LOGOS or DISABLE_BUILTIN_FONT."
+    source_ref: "src/loader/redirections/filesystemShared.c:408-420"
+    note: "Compiled in. Read from the game folder only when the debug core option DISABLE_BUILTIN_LOGOS is on."
 
   - name: "logo_red.tga"
     system: sega-lindbergh
@@ -215,8 +229,8 @@ files:
     path: "logo_red.tga"
     required: false
     description: "Lindbergh Red boot logo, read from /usr/lib/boot on the original system"
-    source_ref: "src/loader/redirections/filesystemShared.c:421-433"
-    note: "Compiled in. Read from the game folder only with DISABLE_BUILTIN_LOGOS or DISABLE_BUILTIN_FONT."
+    source_ref: "src/loader/redirections/filesystemShared.c:422-434"
+    note: "Compiled in. Read from the game folder only when the debug core option DISABLE_BUILTIN_LOGOS is on."
 
   - name: "LucidaConsole_12.tga"
     system: sega-lindbergh
@@ -224,8 +238,8 @@ files:
     path: "LucidaConsole_12.tga"
     required: false
     description: "Lucida Console font texture"
-    source_ref: "src/loader/redirections/filesystemShared.c:435-447"
-    note: "Compiled in. Read from the game folder only with DISABLE_BUILTIN_LOGOS or DISABLE_BUILTIN_FONT."
+    source_ref: "src/loader/redirections/filesystemShared.c:436-448"
+    note: "Compiled in. Read from the game folder only when the debug core option DISABLE_BUILTIN_FONT is on."
 
   - name: "LucidaConsole_12.abc"
     system: sega-lindbergh
@@ -233,8 +247,8 @@ files:
     path: "LucidaConsole_12.abc"
     required: false
     description: "Lucida Console font metrics"
-    source_ref: "src/loader/redirections/filesystemShared.c:449-461"
-    note: "Compiled in. Read from the game folder only with DISABLE_BUILTIN_LOGOS or DISABLE_BUILTIN_FONT."
+    source_ref: "src/loader/redirections/filesystemShared.c:450-462"
+    note: "Compiled in. Read from the game folder only when the debug core option DISABLE_BUILTIN_FONT is on."
 
   - name: "SEGA_KakuGothic-DB-Roman_12.tga"
     system: sega-lindbergh
@@ -242,8 +256,8 @@ files:
     path: "SEGA_KakuGothic-DB-Roman_12.tga"
     required: false
     description: "Sega Kaku Gothic console font texture"
-    source_ref: "src/loader/redirections/filesystemShared.c:470-482"
-    note: "Compiled in. Read from the game folder only with DISABLE_BUILTIN_LOGOS or DISABLE_BUILTIN_FONT."
+    source_ref: "src/loader/redirections/filesystemShared.c:471-483"
+    note: "Compiled in. Read from the game folder only when the debug core option DISABLE_BUILTIN_FONT is on."
 
   - name: "SEGA_KakuGothic-DB-Roman_12.abc"
     system: sega-lindbergh
@@ -251,8 +265,8 @@ files:
     path: "SEGA_KakuGothic-DB-Roman_12.abc"
     required: false
     description: "Sega Kaku Gothic console font metrics"
-    source_ref: "src/loader/redirections/filesystemShared.c:484-496"
-    note: "Compiled in. Read from the game folder only with DISABLE_BUILTIN_LOGOS or DISABLE_BUILTIN_FONT."
+    source_ref: "src/loader/redirections/filesystemShared.c:485-497"
+    note: "Compiled in. Read from the game folder only when the debug core option DISABLE_BUILTIN_FONT is on."
 
   - name: "lindbergrc"
     system: sega-lindbergh
@@ -260,7 +274,13 @@ files:
     path: "lindbergrc"
     required: false
     description: "Lindbergh development configuration read by Sega's lxmaster and segaboot"
-    source_ref: "src/loader/redirections/filesystemShared.c:402-405"
+    unsourceable: >-
+      /root is a symlink to /usr/local/root, which holds no lindbergrc on
+      the retail system card. The system card's /etc/rsyncd.conf exports
+      /root as an rsync module commented "/root/ for lindbergrc": the file
+      was pushed from a developer host onto development units, and a stock
+      production machine ships none.
+    source_ref: "src/loader/redirections/filesystemShared.c:403-406"
 
   - name: "gamecontrollerdb.txt"
     system: sega-lindbergh
