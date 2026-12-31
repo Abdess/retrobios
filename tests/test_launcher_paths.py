@@ -391,7 +391,8 @@ class AUserFolderInTheConfigsFolder(unittest.TestCase):
                 self.assertEqual(
                     {(f.get("root"), f["standalone_path"].rsplit("/", 1)[0]) for f in view["files"]},
                     {("configs", "shadPS4/sys_modules"), ("configs", "shadPS4/fonts/font"),
-                     ("configs", "shadPS4/fonts/font2")},
+                     ("configs", "shadPS4/fonts/font2"), ("configs", "shadPS4/ime/dic"),
+                     ("configs", "shadPS4/custom_trophy")},
                 )
 
     def test_the_installer_follows_from_bios_to_the_configs_folder(self):
