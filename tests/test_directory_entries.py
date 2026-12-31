@@ -26,7 +26,7 @@ try:
 except ImportError:
     jsonschema = None
 from model.profiles import load_emulator_profiles, emulator_profiles_cache
-from resolve.directories import directory_members
+from resolve.directories import directory_members, expand_directory_entries
 from collection.indexes import build_indexes
 from core.collectionfiles import should_skip
 from packs import emulatorpack
@@ -144,6 +144,16 @@ class DirectoryMembers(DirectoryFixture):
 
     def test_a_directory_nobody_collected_has_no_member(self):
         self.assertEqual(directory_members(self._db(), "demo/Fonts/"), {})
+
+    def test_a_tree_kept_under_a_former_folder_name_is_held(self):
+        # ParaLLEl Xbox360 renamed Xenia-Edge/: the collection still files the
+        # tree there, and each file lands under the name the core reads now.
+        entry = {"name": "demo-new/2000/", "path": "demo-new/2000/", "type": "directory",
+                 "aliases": ["rtp/2000/"]}
+        members = expand_directory_entries([entry], self._db())
+        self.assertEqual({m["path"] for m in members},
+                         {"demo-new/2000/Backdrop/a.png", "demo-new/2000/Music/b.mid"})
+        self.assertTrue(all("aliases" not in m for m in members))
 
     def test_two_trees_answering_one_tail_prove_nothing(self):
         """`voice/` under two unrelated parents is two directories, and merging

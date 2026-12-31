@@ -57,6 +57,24 @@ def directory_members(db: dict, directory: str) -> dict[str, str]:
     return members
 
 
+def entry_members(db: dict, entry: dict, target: str, layout: str = "") -> dict[str, str]:
+    """The members of a directory entry, at the directory ``target`` names.
+
+    The collection may keep the tree under the profile's own layout, or under
+    a folder name the core used before (``aliases:``). The first tail that
+    answers gives the files, each placed below ``target``.
+    """
+    for tail in (layout, target, *(entry.get("aliases") or [])):
+        members = directory_members(db, tail) if tail else {}
+        if members:
+            source, place = tail.strip("/") + "/", target.strip("/") + "/"
+            return {
+                place + dest[len(source):]: sha1
+                for dest, sha1 in members.items() if dest.startswith(source)
+            }
+    return {}
+
+
 def expand_directory_entries(
     files: list[dict], db: dict, standalone: bool = False
 ) -> list[dict]:
@@ -91,26 +109,17 @@ def expand_directory_entries(
         # tree at the platform's place: the collection holds it under the
         # layout path, and the platform's folder proves nothing (RetroDECK
         # hands MAME samplepath $bios_path/mame-sa/samples).
+        # A layout tail two trees answer (MAME's hash/) leaves the
+        # platform's own tail.
         layout = str(entry.get("layout_path") or "") if standalone else ""
-        members = directory_members(db, layout) if layout else {}
-        if not members:
-            # A layout tail two trees answer (MAME's hash/) leaves the
-            # platform's own tail.
-            layout = ""
-            members = directory_members(db, target)
-        if layout and layout.strip("/") != target.strip("/"):
-            source, place = layout.strip("/") + "/", target.strip("/") + "/"
-            members = {
-                place + dest[len(source):]: sha1
-                for dest, sha1 in members.items() if dest.startswith(source)
-            }
+        members = entry_members(db, entry, target, layout)
         if not members:
             expanded.append(entry)
             continue
         inherited = {
             key: value
             for key, value in entry.items()
-            if key not in ("type", "standalone_path", "layout_path")
+            if key not in ("type", "standalone_path", "layout_path", "aliases")
         }
         expanded.extend(
             {**inherited, "name": dest, "path": dest, "sha1": sha1}
