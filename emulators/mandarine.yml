@@ -3,13 +3,15 @@ type: standalone
 core_classification: community_fork
 source: "https://github.com/ptyfyre/mandarine-neo"
 upstream: "https://github.com/ptyfyre/mandarine-neo"
-profiled_date: "2026-08-08"
-source_commit: "7f8ec960b6183be4350bca099d23ddd9fc7bcaa3"
-core_version: "r1.3.0-6-g7f8ec96"
+profiled_date: "2026-12-31"
+source_commit: "3f023d0928b711e22adbfa5923c3bc6aed3481b2"
+pin_frozen: "RetroBat installs the r1.3.0 release: mandarine-qt.exe in its mandarine.7z package names commit 3f023d0 and the build time 2026-04-15T15:26:02Z. The six later commits of the neo branch touch the Android build, the README and the funding file."
+upstream_gone: "ptyfyre/mandarine-neo and its account answer HTTP 404. Observed 2026-12-31. JetAnimas/Mandarine_WFC, pushed 2026-07-28, holds the neo history up to 7f8ec96 with two commits of its own and no tag. The gitcode.com mirror gh_mirrors/man/mandarine-neo keeps the tags: r1.3.0 is 3f023d0, and its neo branch ends at 7f8ec96."
+source_mirror: "https://github.com/JetAnimas/Mandarine_WFC"
+core_version: "r1.3.0"
 version_basis:
-  kind: tag
-  tag: "r1.3.0"
-  distance: 6
+  kind: unverified
+  why: host_gone
 display_name: "Nintendo - 3DS (Mandarine)"
 cores:
   - mandarine
