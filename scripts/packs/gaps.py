@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from model.alternatives import set_fields, set_keys, set_requirements, settle_sets
 from model.declarations import OUTER_ROOTS, platform_declarations, platform_declared_contents
 from model.profiles import PROFILE_IDENTITY_FIELDS, entry_system_ids, lists_files, load_emulator_profiles
+from packs.gapclaims import hand_on_settled, split_bundled_claims
 from packs.paths import core_save_folder
 from resolve.archives import archive_entry, archive_members
 from resolve.cores import resolve_platform_cores
@@ -561,49 +562,23 @@ def scan_core_files(
                 scan.scan_file(emu_name, layout, is_standalone, f)
 
     undeclared = scan.undeclared
+    records = scan.set_records
     settled: set[int] = set()
     if launcher_layer:
         added, settled = launcher_layer.settle(
             scan.launcher_candidates, lambda report: held_record(report, db)
         )
-        undeclared = [u for u in undeclared if id(u) not in settled]
+        undeclared, records = hand_on_settled(undeclared, records, settled)
         undeclared.extend(added)
 
     undeclared.extend(sorted(scan.archive_entries.values(), key=lambda e: e["name"]))
 
     return CoreFiles(
-        _split_bundled_claims(
-            _settle_core_sets(undeclared, scan.set_records, settled, profiles)
+        split_bundled_claims(
+            _settle_core_sets(undeclared, records, settled, profiles)
         ),
         scan.unsourceable,
     )
-
-
-def _split_bundled_claims(undeclared: list[dict]) -> list[dict]:
-    """A file one emulator installs itself, another reads from the pack.
-
-    The first profile reading a requirement hosts the claims of the others,
-    and a host installed with its emulator is left out of the pack with all
-    of them: DraStic brings its own usrcheat.dat, and ROCKNIX's DSPerate,
-    which reads the same file, lost it wherever DraStic runs too. Built for
-    a board without DraStic, the pack carried it.
-    """
-    out: list[dict] = []
-    for entry in undeclared:
-        claims = entry.get("other_claims") or []
-        rest = [c for c in claims if not c.get("bundled")]
-        if not entry.get("bundled") or not rest:
-            out.append(entry)
-            continue
-        own = [c for c in claims if c.get("bundled")]
-        kept = {k: v for k, v in entry.items() if k != "other_claims"}
-        if own:
-            kept["other_claims"] = own
-        promoted = dict(rest[0])
-        if rest[1:]:
-            promoted["other_claims"] = rest[1:]
-        out += [kept, promoted]
-    return out
 
 
 def _settle_core_sets(

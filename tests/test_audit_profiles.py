@@ -1132,17 +1132,67 @@ class EveryReaderOfACoreFileIsNamed(unittest.TestCase):
     claims with it."""
 
     def test_a_host_its_emulator_installs_leaves_the_others_in_the_pack(self):
-        from packs.gaps import _split_bundled_claims
+        from packs.gapclaims import split_bundled_claims
 
         dsperate = {"profile": "dsperate", "name": "usrcheat.dat", "in_repo": True}
         drastic = {"profile": "drastic", "name": "usrcheat.dat", "bundled": True,
                    "in_repo": True, "other_claims": [dsperate]}
-        out = _split_bundled_claims([drastic])
+        out = split_bundled_claims([drastic])
         self.assertEqual([(u["profile"], u.get("other_claims")) for u in out],
                          [("drastic", None), ("dsperate", None)])
         alone = {"profile": "drastic", "bundled": True, "other_claims": [
             {"profile": "drastic-legacy", "bundled": True}]}
-        self.assertEqual(_split_bundled_claims([alone]), [alone])
+        self.assertEqual(split_bundled_claims([alone]), [alone])
+
+    def test_a_host_its_launcher_settles_hands_its_claims_on(self):
+        """Batocera's launcher hands DuckStation a BIOS under its own name, so
+        the label scph1002a.bin is read by nobody there. Riverhorse reads the
+        same label and lost it wherever DuckStation runs too, while a pack
+        built for a board without DuckStation carried it."""
+        from packs.gapclaims import hand_on_settled
+
+        third = {"profile": "third", "name": "scph1002a.bin"}
+        riverhorse = {"profile": "riverhorse", "name": "scph1002a.bin"}
+        legacy = {"profile": "duckstation-legacy", "name": "scph1002a.bin",
+                  "other_claims": [riverhorse, third]}
+        kept = {"profile": "duckstation", "name": "scph1000.bin",
+                "other_claims": [dict(legacy)]}
+        gone = kept["other_claims"][0]
+        records = [
+            (("k",), {}, True, (legacy, None)),
+            (("k",), {}, True, (riverhorse, legacy)),
+            (("k",), {}, True, (third, legacy)),
+            (("k",), {}, True, None),
+        ]
+        out, rehosted = hand_on_settled([legacy, kept], records, {id(legacy), id(gone)})
+        self.assertEqual([u["profile"] for u in out], ["riverhorse", "duckstation"])
+        self.assertIs(out[0], riverhorse)
+        self.assertEqual(out[0]["other_claims"], [third])
+        self.assertNotIn("other_claims", out[1])
+        self.assertIs(rehosted[1][3][0], riverhorse)
+        self.assertIsNone(rehosted[1][3][1])
+        self.assertIs(rehosted[2][3][1], riverhorse)
+        self.assertIsNone(rehosted[3][3])
+
+    def test_a_claim_its_emulator_installs_is_no_copy_the_pack_offers(self):
+        """RetroPie installs the PPSSPP assets where lr-ppsspp reads them and
+        parallel_psp reads its own ppge_atlas.meta at the same path. The
+        manifest offered PPSSPP's copy as the fallback: a board without
+        parallel_psp installed a file its pack never carries."""
+        from packs.gapclaims import split_bundled_claims
+
+        ppsspp = {"profile": "ppsspp", "name": "ppge_atlas.meta", "bundled": True,
+                  "in_repo": True}
+        third = {"profile": "other", "name": "ppge_atlas.meta", "in_repo": True}
+        parallel = {"profile": "parallel_psp", "name": "ppge_atlas.meta", "in_repo": True,
+                    "other_claims": [ppsspp, third]}
+        out = split_bundled_claims([parallel])
+        self.assertEqual(
+            [(u["profile"], [c["profile"] for c in u.get("other_claims", [])]) for u in out],
+            [("parallel_psp", ["other"]), ("ppsspp", [])],
+        )
+        self.assertNotIn("bundled", out[0])
+        self.assertTrue(out[1]["bundled"])
 
     def test_a_held_file_out_of_reach_names_every_core_reading_it(self):
         """harm1.wad is a release asset: a checkout without it omits the file,
