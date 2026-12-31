@@ -43,6 +43,7 @@ UNLINKED: dict[str, str] = {
     "fruitmachine": "Other > mfme",
     "mysteries-of-the-sith": "Game Engines > OpenJKDF2",
     "namco-nb1": "Arcade > FBNeo",
+    "namco-system22": "Arcade > Arcade, the section of several boards' sets",
     "omicron": "Other > omicron",
     "rpgmaker": "RPG Maker > easyrpg",
     "sdlpal": "the SDLPAL section under its own top, named after the program",
@@ -58,6 +59,7 @@ UNLINKED: dict[str, str] = {
     # Files of distinct machines or games, one section each.
     "catacomb-adventure": "three games, three sections",
     "sinclair-zx80-81": "ZX 80 and ZX 81 sections",
+    "wenquxing": "five dictionaries, five sections",
 }
 
 

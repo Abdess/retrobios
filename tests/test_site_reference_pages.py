@@ -81,20 +81,34 @@ class ReaderMatchedByHash(unittest.TestCase):
     DuckStation's bios.cpp:36, the line of the v2.2 dump: the reader was
     matched by name."""
 
+    V20 = {"name": "scph1001_v20.bin", "source_ref": "src/core/bios.cpp:42"}
+    V22 = {"name": "scph1001.bin", "source_ref": "src/core/bios.cpp:36"}
+
     @classmethod
     def setUpClass(cls):
         cls.profiles = load_emulator_profiles(str(REPO_ROOT / "emulators"))
+        cls.config = load_platform_config("batocera", PLATFORMS)
+        cls.entry = next(e for e in cls.config["systems"]["sony-playstation"]["files"]
+                         if e["name"] == "scph1001.bin")
 
-    def test_batocera_scph1001_cites_the_v20_line(self):
-        config = load_platform_config("batocera", PLATFORMS)
-        cats = EntryCategories(config, self.profiles)
-        entry = next(e for e in config["systems"]["sony-playstation"]["files"]
-                     if e["name"] == "scph1001.bin")
-        found = cats.explain(entry, entry.get("destination") or entry["name"],
-                             "sony-playstation")
-        duck = next(r for r in found["read_by"] if r["emulator"] == "duckstation")
-        self.assertEqual(duck["entries"], [
-            {"name": "scph1001_v20.bin", "source_ref": "src/core/bios.cpp:42"}])
+    def _duckstation_lines(self, entry: dict) -> list[dict]:
+        found = EntryCategories(self.config, self.profiles).explain(
+            entry, entry.get("destination") or entry["name"], "sony-playstation")
+        return next(r for r in found["read_by"] if r["emulator"] == "duckstation")["entries"]
+
+    def test_a_pin_on_the_v20_dump_cites_the_v20_line(self):
+        pinned = {k: v for k, v in self.entry.items() if k != "md5_list"}
+        pinned["md5"] = "dc2b9bf8da62ec93e868cfd29f0d067d"
+        self.assertEqual(self._duckstation_lines(pinned), [self.V20])
+
+    def test_batocera_scph1001_cites_each_dump_its_list_accepts(self):
+        """Since Batocera 44 the entry lists the v2.0 and the v2.2 md5."""
+        accepted = set(parse_hash_list(self.entry["md5"]))
+        expected = [line for md5, line in (
+            ("924e392ed05558ffdb115408c263dccf", self.V22),
+            ("dc2b9bf8da62ec93e868cfd29f0d067d", self.V20)) if md5 in accepted]
+        self.assertTrue(expected)
+        self.assertEqual(self._duckstation_lines(self.entry), expected)
 
     def test_every_cited_entry_accepts_the_md5_or_says_by_name(self):
         by_name = 0
@@ -165,9 +179,12 @@ class EvidenceLinksItsSource(unittest.TestCase):
         launched = platformfiles._launcher_refs(config)["scph1001.bin"]
         text = platformfiles._category_evidence_md(evidence, launched)
         self.assertNotIn("(by launcher)", text)
-        self.assertIn("https://github.com/batocera-linux/batocera.linux/blob/batocera-43.1/"
-                      "package/batocera/core/batocera-configgen/", text)
-        self.assertIn("duckstationGenerator.py:115-136", text)
+        # Linked at the revision the list was scraped at, with its lines.
+        tag = str(config["source"]).split("/batocera.linux/")[1].split("/")[0]
+        self.assertRegex(text, r"\[`duckstation\.py:\d+-\d+`\]\(https://github\.com/"
+                               rf"batocera-linux/batocera\.linux/blob/{re.escape(tag)}/"
+                               r"python-src/batocera-launch/batocera_launch/emulators/"
+                               r"duckstation\.py#L\d+-L\d+\)")
 
     def test_every_platform_links_its_launchers(self):
         """Only Batocera and RetroBat were linked: Recalbox, ROCKNIX, EmuDeck,
@@ -387,7 +404,9 @@ class DatesAndNames(unittest.TestCase):
 class BuiltBatoceraPage(unittest.TestCase):
     def test_served_by_and_pinned_links(self):
         main = (DIST / "platforms" / "batocera" / "index.html").read_text(encoding="utf-8")
-        self.assertTrue("batocera-systems at tag batocera-43.1" in main)
+        source = str(load_platform_config("batocera", PLATFORMS)["source"])
+        tag = source.split("/batocera.linux/")[1].split("/")[0]
+        self.assertTrue(f"batocera-systems at tag {tag}" in main)
         # PlayStation's list is long enough to sit on a page of its own.
         pages = [main] + [p.read_text(encoding="utf-8") for p in
                           (DIST / "platforms").glob("batocera-sony-playstation*/index.html")]

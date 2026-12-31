@@ -265,7 +265,7 @@ class DocumentedSteps(unittest.TestCase):
         2026-10-05, and an algorithm the code no longer follows."""
         # Names the pages cite from the platforms' and emulators' own code,
         # or from Python itself.
-        upstream = {"casefold", "checkInsideZip", "path_is_valid", "GAME", "COMP"}
+        upstream = {"casefold", "checkInsideZip", "md5Matches", "path_is_valid", "GAME", "COMP"}
         sources = [*SCRIPTS.rglob("*.py"), REPO_ROOT / "install.py"]
         defined = {
             match

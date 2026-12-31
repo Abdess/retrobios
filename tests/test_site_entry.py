@@ -468,8 +468,16 @@ class PackNamesItsVersion(unittest.TestCase):
         block = guidepage.pack_buttons("batocera")
         name = releaserecord.pack_name_for("batocera", record)
         version = versions._pack_version(name, ["batocera"])
-        self.assertIn(f"Made for Batocera {version}. "
-                      + versions.other_version("batocera"), block)
+        current = load_platform_config("batocera", "platforms")["version"]
+        if version == current:
+            self.assertIn(f"Made for Batocera {version}. "
+                          + versions.other_version("batocera"), block)
+            return
+        # The list moved on since the release: both versions are named once.
+        self.assertIn(f"This pack was built for Batocera {version}. The command "
+                      f"installs the files for Batocera {current}.", block)
+        self.assertNotIn("Made for Batocera", block)
+        self.assertIn(versions.other_version("batocera"), block)
 
     def test_a_version_gap_is_said_once(self):
         record = {"tag": "v2026.10.10", "packs": {"RetroBat_1.0_BIOS_Pack.zip": {

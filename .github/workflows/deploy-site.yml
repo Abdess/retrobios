@@ -96,6 +96,7 @@ on:
       - "scripts/packs/extraresolver.py"
       - "scripts/packs/extras.py"
       - "scripts/packs/extrascan.py"
+      - "scripts/packs/gapclaims.py"
       - "scripts/packs/gaps.py"
       - "scripts/packs/naming.py"
       - "scripts/packs/parts.py"
