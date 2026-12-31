@@ -3,11 +3,11 @@ type: libretro
 core_classification: community_fork
 source: "https://git.libretro.com/libretro/hypseushw"
 upstream: "https://github.com/DirtBagXon/hypseus-singe"
-profiled_date: "2026-11-09"
-source_commit: "cb4de9f9b3e8264e71b25b5552dfa1e26121c636"
+profiled_date: "2026-12-31"
+source_commit: "d5e6de6dad8b1fc9c5a11171b7f43b163812db9b"
 upstream_commit: "a16e2521ee3233ef20c44e562008c47f4b4293df"
 upstream_frozen: "Hypseus Singe is vendored in core/ at this commit, named in UPSTREAM.md, with local changes under __LIBRETRO__."
-core_version: "0.2.0"
+core_version: "0.2.1"
 version_basis:
   kind: file
   path: "libretro/hypseushw_libretro.info"
@@ -26,7 +26,7 @@ notes: |
 
   Content is the Daphne folder: roms/<game>.zip, framefile/<game>.txt, vldp/,
   or a RocketLauncher <game>.bat for Singe games. The ROM directory and the
-  game root are derived from the loaded path (libretro/lr_core.cpp:1418-1454)
+  game root are derived from the loaded path (libretro/lr_core.cpp:1538-1576)
   and passed as -romdir. ROM members are read and checked by the engine as in
   the standalone build.
 
@@ -34,9 +34,9 @@ notes: |
   (libretro/CMakeLists.txt:215-223). At load the core uses
   <system>/daphne/ as the asset folder when <system>/daphne/pics exists,
   otherwise it writes the embedded copies to <saves>/daphne/assets/ and uses
-  those (libretro/lr_core.cpp:555-573, 1472-1487). Pictures and samples
+  those (libretro/lr_core.cpp:620-638, 1592-1607). Pictures and samples
   resolve through find_file(): <saves>/daphne, then the asset folder, then the
-  game root (core/src/io/homedir.h:66-73, core/src/io/homedir.cpp:137-156).
+  game root (core/src/io/homedir.h:66-73, core/src/io/homedir.cpp:139-158).
   The system folder only overrides files the core already carries.
 
   fonts/ is never read: init_display() returns from lr_init_display() before
@@ -46,7 +46,7 @@ notes: |
 
   An optional <system>/daphne/<game>.commands file adds engine arguments,
   read after roms/<game>.commands and <root>/<game>.commands
-  (libretro/lr_core.cpp:575-600, 1543-1549). It is user configuration.
+  (libretro/lr_core.cpp:640-665, 1663-1669). It is user configuration.
 
 files: []
 

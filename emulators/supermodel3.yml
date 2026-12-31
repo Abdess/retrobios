@@ -4,11 +4,11 @@ core_classification: enhanced_fork
 source: "https://github.com/DirtBagXon/model3emu-code-sinden"
 upstream: "https://github.com/trzy/Supermodel"
 author: "DirtBagXon"
-profiled_date: "2026-10-23"
-source_commit: "03318d26826e725338576a74945b3ea3fc7ebe5c"
-prose_written_at: "03318d26826e725338576a74945b3ea3fc7ebe5c"
-upstream_commit: "efbdc866fcddc9bff23da00b1722d17e52115567"
-upstream_frozen: "The fork is rebased on trzy's tree at efbdc86, the revision its release names. Later trzy commits are not in the fork."
+profiled_date: "2026-12-31"
+source_commit: "e63dbb7274208895ebc6abad9c6188c10ca63b3e"
+prose_written_at: "e63dbb7274208895ebc6abad9c6188c10ca63b3e"
+upstream_commit: "62e9a3a1abcb0369de1fa8ac7eb7a0427d1c5a4d"
+upstream_frozen: "The fork is rebased on trzy's tree at 62e9a3a, the revision its release names. Later trzy commits are not in the fork."
 core_version: "0.4"
 version_basis:
   kind: file
@@ -23,11 +23,15 @@ systems:
   - "sega-model1"
   - "sega-model2"
   - "sega-model3"
+  - "sega-system32"
+  - "namco-system21"
+  - "namco-system22"
+  - "namco-system23"
   - "real3d-pro1000"
 
 notes: |
   DirtBagXon's Supermodel fork with Sinden light gun support, rebased on
-  trzy's tree at efbdc86, the revision its release 0.4-efbdc86-dbx names.
+  trzy's tree at 62e9a3a, the revision its release 0.4-62e9a3a-dbx names.
   The version string is the series 0.4 followed by the git revision a build
   passes, or by the build date and "-mm DirtBagXon (Sinden)". RetroPie
   builds the main branch on x86 and the arm branch everywhere else, the arm
@@ -43,19 +47,27 @@ notes: |
   relative to the working directory when Config/ exists there, otherwise
   under ~/.supermodel/ when present, otherwise under the XDG config and data
   homes.
-  ref: Src/OSD/Unix/FileSystemPath.cpp:99-157, Src/OSD/SDL/Main.cpp:124-126
+  ref: Src/OSD/Unix/FileSystemPath.cpp:95-157, Src/OSD/SDL/Main.cpp:135-139
 
   ROM sets are MAME format archives described by Games.xml. The game is
-  chosen by the archive's own file name, which must match a game name, and
-  the parent archive <parent>.zip is opened from the same directory. ROMs
-  inside are matched by CRC32. The main branch also runs Sega Model 1
-  and Model 2 boards: Games.xml holds 10 Model 1, 90 Model 2 and 63 Model 3
-  sets. Every board ROM of these sets, the Model 1 TGP program and
-  coprocessor tables included, is a region of the game's own set,
-  and a parent is another game, so a game reads nothing outside its
-  archives.
-  ref: Src/GameLoader.cpp:1145-1202, Src/GameLoader.cpp:277,
-       Src/OSD/SDL/Main.cpp:2703-2710
+  chosen by the archive's own file name, which must match a game name, or by
+  -game among the sets a merged archive holds, and the parent archive
+  <parent>.zip is opened from the same directory. ROMs inside are matched by
+  CRC32. The main branch runs Sega Model 1, Model 2, Model 3 and System 32
+  boards, Namco System 21, System 22 and System 23 boards and the Real3D
+  Pro-1000: Games.xml holds 10 Model 1, 91 Model 2, 62 Model 3, 56 System 32,
+  11 System 21, 41 System 22 and 32 System 23 sets, and the pro1000 set. Every
+  board ROM of the Sega sets is a region of the game's own set.
+  ref: Src/GameLoader.cpp:288-303, Src/GameLoader.cpp:1560-1637,
+       Src/OSD/SDL/Main.cpp:2906-2923
+
+  The programs inside the Namco custom chips and I/O boards belong to no
+  game's set. Each is taken from the game's archive or else from the MAME
+  device archive in the same folder, matched by CRC32 and size. A missing one
+  is logged, the game starts, and the picture, the sound or the controls it
+  drives are absent.
+  ref: Src/GameLoader.cpp:1639-1706,
+       Src/NamcoSystem23/NamcoSystem23.cpp:2042-2078
 
   The main branch also emulates the Real3D Pro-1000 image generator, the
   hardware the Model 3 graphics derive from. Games.xml declares it as the
@@ -63,15 +75,15 @@ notes: |
   update: p1_p4.bin (boot stub and loop code) and p2.bin (INIT ROM). The
   machine refuses to start without either region. A scsi_rom region is
   optional, a synthetic image is built when it is absent.
-  ref: Config/Games.xml:10030-10054, Src/Pro1000/Pro1000.cpp:1999-2031,
-       Src/Pro1000/Pro1000.cpp:165-181
+  ref: Config/Games.xml:10137-10161, Src/Pro1000/Pro1000.cpp:2006-2038,
+       Src/Pro1000/Pro1000.cpp:172-185
 
   Supermodel.ini is optional. It is written from compiled-in defaults when
   absent. NVRAM/<game>.nv is loaded when present and written on exit.
   External GLSL shaders are read only when VertexShader or FragmentShader
   names a file, both default to empty.
-  ref: Src/OSD/SDL/Main.cpp:1476-1496, Src/OSD/SDL/Main.cpp:2433,
-       Src/OSD/SDL/Main.cpp:816-847, Src/OSD/SDL/Main.cpp:1606-1607
+  ref: Src/OSD/SDL/Main.cpp:1504-1524, Src/OSD/SDL/Main.cpp:2625,
+       Src/OSD/SDL/Main.cpp:820-852, Src/OSD/SDL/Main.cpp:1698-1699
 
   The arm branch has no Pro-1000 emulation and no path resolution: the
   paths Config/Supermodel.ini, Config/Games.xml, NVRAM/<game>.nv and
@@ -90,12 +102,21 @@ files:
     path: "Config/Games.xml"
     required: true
     bundled: true
-    size: 498145
-    sha1: "c2bbcd686862fc5f14e80a5dee4eec504affa77f"
-    md5: "4b6145439a95d1a3cdee6f9367773562"
+    size: 871732
+    sha1: "34e193e4576e4d903a2f9510fb152abe3e55549b"
+    md5: "479495c124a99be82b373745b3aa4862"
     description: "ROM set definitions"
-    note: "Parsed by the GameLoader constructor. Without it no game is defined, the archive name matches nothing and main returns 1. The path is the GameXMLFile key, so -game-xml-file moves it. The hash is that of Config/Games.xml at the pinned revision, 164 sets, which RetroPie copies on every install. Shipped in the 0.4-efbdc86 Linux, macOS and Windows release archives."
-    source_ref: "source Src/OSD/SDL/Main.cpp:125, source Src/OSD/SDL/Main.cpp:1588, source Src/OSD/SDL/Main.cpp:2532-2537, source Src/GameLoader.cpp:658-667, source Src/GameLoader.cpp:1167-1172, source Src/GameLoader.cpp:1212-1214"
+    note: "Parsed by the GameLoader constructor. Without it no game is defined, the archive name matches nothing and main returns 1. The path is the GameXMLFile key, so -game-xml-file moves it. The hash is that of Config/Games.xml at the pinned revision, 304 sets, which RetroPie copies on every install. Shipped in the 0.4-62e9a3a Linux, macOS and Windows release archives."
+    source_ref: "source Src/OSD/SDL/Main.cpp:136, source Src/OSD/SDL/Main.cpp:1669, source Src/OSD/SDL/Main.cpp:2726-2744, source Src/GameLoader.cpp:946-956, source Src/GameLoader.cpp:1582-1587, source Src/GameLoader.cpp:1755-1760"
+
+  - name: "Overlays/"
+    type: directory
+    path: "Config/Overlays/"
+    required: false
+    unsourceable: "ROM patches the user writes, the release ships the folder with a text file only"
+    description: "ROM patch overlays, one <game>.xml per ROM set"
+    note: "For every game of Games.xml the file of its name is read when present, and only its patches are taken. The path is the GameXMLOverlayDirectory key, so -game-xml-overlay-dir moves it."
+    source_ref: "source Src/OSD/SDL/Main.cpp:137, source Src/OSD/SDL/Main.cpp:1670, source Src/GameLoader.cpp:812-832, source Config/Overlays/DIR.txt:1-15"
 
   - name: "p1crosshair.bmp"
     path: "Assets/p1crosshair.bmp"
@@ -106,7 +127,7 @@ files:
     md5: "9012018f50f707c1707009346eb5d18b"
     description: "Player 1 light gun crosshair texture"
     note: "Both bitmaps are loaded whatever CrosshairStyle holds, and a failed load aborts startup before the machine is created."
-    source_ref: "source Src/OSD/SDL/Crosshair.cpp:34-51, source Src/OSD/SDL/Main.cpp:2588-2595"
+    source_ref: "source Src/OSD/SDL/Crosshair.cpp:34-51, source Src/OSD/SDL/Main.cpp:2792-2799"
 
   - name: "p2crosshair.bmp"
     path: "Assets/p2crosshair.bmp"
@@ -116,33 +137,183 @@ files:
     sha1: "13c5e692c7acf2ec8243ac421d58fdf69c6c2370"
     md5: "866dbf59a0e2d849de2365e1c953cc97"
     description: "Player 2 light gun crosshair texture"
-    note: "Read in the same call as the player 1 bitmap and equally fatal when it fails to load. Both bitmaps are shipped in the 0.4-efbdc86 release archives."
+    note: "Read in the same call as the player 1 bitmap and equally fatal when it fails to load. Both bitmaps are shipped in the 0.4-62e9a3a release archives."
     source_ref: "source Src/OSD/SDL/Crosshair.cpp:35, source Src/OSD/SDL/Crosshair.cpp:48-51"
 
   - name: "Music.xml"
     path: "Config/Music.xml"
     required: false
     bundled: true
-    size: 9229
-    sha1: "5c86508cb337b604eecb9b881b4fc111d826f604"
-    md5: "6eeb3e30200e14aa28f958b8d34c2ded"
+    size: [9229, 9325]
+    sha1:
+      - "5c86508cb337b604eecb9b881b4fc111d826f604"
+      - "311d762fab940658466cf223bc441b0f5fda372b"
+    md5:
+      - "6eeb3e30200e14aa28f958b8d34c2ded"
+      - "77181af7fde976ac24ae0b1e6ca26e68"
     description: "Custom MPEG music track map"
-    note: "Consulted only for a game with a DSB1 or DSB2 board, and skipped when absent. RetroPie does not copy it. Shipped in the 0.4-efbdc86 release archives, the Windows zip with CRLF line endings (sha1 311d762fab940658466cf223bc441b0f5fda372b)."
-    source_ref: "source Src/OSD/SDL/Main.cpp:126, source Src/OSD/SDL/Main.cpp:975, source Src/Sound/MPEG/MpegAudio.cpp:89-103"
+    note: "Consulted only for a game with a DSB1 or DSB2 board, and skipped when absent. RetroPie does not copy it. Shipped in the 0.4-62e9a3a release archives, the Windows zip with CRLF line ends (second hash)."
+    source_ref: "source Src/OSD/SDL/Main.cpp:138, source Src/OSD/SDL/Main.cpp:1008, source Src/Sound/MPEG/MpegAudio.cpp:90-104"
+
+  - name: "namcoc71.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system22"
+    required: false
+    description: "Namco C71 DSP program, both TMS320C25 of System 22 and Super System 22"
+    note: "Without it the 3D picture is not drawn. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1660, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem22/NamcoSystem22.cpp:2519-2528"
+    contents:
+      - name: "c71.bin"
+        size: 8192
+        crc32: "47c623ab"
+
+  - name: "namcoc74.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system22"
+    required: false
+    description: "Namco C74 program, sound MCU of System 22"
+    note: "Read for System 22 games only, the MCU of Super System 22 has no internal ROM. Without it there is no sound. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1661, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem22/NamcoSystem22.cpp:2525-2530"
+    contents:
+      - name: "c74.bin"
+        size: 16384
+        crc32: "a3dce360"
+
+  - name: "namcoc67.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system21"
+    required: false
+    description: "Namco C67 DSP program, TMS320C25 of System 21"
+    note: "Not used by Driver's Eyes and not read for the Winning Run games. Without it the 3D picture is not drawn. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1662, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem21/NamcoSystem21.cpp:2031-2040"
+    contents:
+      - name: "c67.bin"
+        size: 8192
+        crc32: "6bd8988e"
+
+  - name: "namcoc68.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system21"
+    required: false
+    description: "Namco C68 program, I/O MCU of System 21"
+    note: "Not read for the Winning Run games. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1663, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem21/NamcoSystem21.cpp:2037-2042"
+    contents:
+      - name: "c68.bin"
+        size: 32768
+        crc32: "ca64550a"
+
+  - name: "namcoc65.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system21"
+    required: false
+    description: "Namco C65 program, I/O MCU of the Winning Run boards"
+    note: "Read for winrun, winrungp and winrun91. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1664, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem21/NamcoSystem21WinRun.cpp:1527-1530"
+    contents:
+      - name: "sys2mcpu.bin"
+        size: 8192
+        crc32: "a342a97e"
+
+  - name: "namco_tssio.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system23"
+    required: false
+    description: "Namco TSS-I/O board program"
+    note: "I/O board of the gun games other than Crisis Zone. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1665, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem23/NamcoSystem23.cpp:2046-2065"
+    contents:
+      - name: "tssioprog.ic3"
+        size: 262144
+        crc32: "edad4538"
+
+  - name: "namco_asca1.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system23"
+    required: false
+    description: "Namco ASCA-1 I/O board program"
+    note: "I/O board of the System 22.5 games, finfurl and rapidrvr. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1666, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem23/NamcoSystem23.cpp:2054-2069"
+    contents:
+      - name: "asc1_io-a.ic13"
+        size: 262144
+        crc32: "77cdf69a"
+
+  - name: "namco_asca3a.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system23"
+    required: false
+    description: "Namco ASCA-3A I/O board program"
+    note: "I/O board of the games no other board is chosen for, and of gunwars and raceon when the ASCA-5 program is absent. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1667, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem23/NamcoSystem23.cpp:2050-2071"
+    contents:
+      - name: "asca-3a.ic14"
+        size: 262144
+        crc32: "8e9266e5"
+
+  - name: "namco_asca3.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system23"
+    required: false
+    description: "Namco ASCA-3 I/O board program"
+    note: "I/O board of downhill. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1668, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem23/NamcoSystem23.cpp:2047-2067"
+    contents:
+      - name: "asc3_io-c.ic14"
+        size: 131072
+        crc32: "2f272a7b"
+
+  - name: "namco_asca5.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system23"
+    required: false
+    description: "Namco ASCA-5 I/O board program"
+    note: "I/O board of gunwars and raceon. The ASCA-3A program runs in its place when it is absent. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1669, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem23/NamcoSystem23.cpp:2050-2054"
+    contents:
+      - name: "asc5_io-a.ic14"
+        size: 131072
+        crc32: "5964767f"
+
+  - name: "namco_csz1.zip"
+    category: bios_zip
+    load_from: content_dir
+    system: "namco-system23"
+    required: false
+    description: "Namco CSZ1 MIU-I/O board program"
+    note: "I/O board of crszone. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "source Src/GameLoader.cpp:1670, source Src/GameLoader.cpp:1672-1705, source Src/NamcoSystem23/NamcoSystem23.cpp:2054-2063"
+    contents:
+      - name: "csz1prg0a.8f"
+        size: 131072
+        crc32: "8edc36b3"
 
   - name: "pro1000.zip"
     required: true
     category: bios_zip
+    load_from: content_dir
     system: real3d-pro1000
     description: "Real3D Pro-1000 firmware set (SDK flash update, loop code 5.4, INIT ROM 54)"
-    note: "Loaded as the content of the pro1000 machine, named after the set. Required to run the Pro-1000 only, Model 3 games never read it."
-    source_ref: "source Config/Games.xml:10030-10054, source Src/Pro1000/Pro1000.cpp:1999-2010, source Src/GameLoader.cpp:1167-1172"
+    note: "Loaded as the content of the pro1000 machine, named after the set. Required to run the Pro-1000 only, no other game reads it."
+    source_ref: "source Config/Games.xml:10137-10161, source Src/Pro1000/Pro1000.cpp:2006-2021, source Src/GameLoader.cpp:1582-1587"
     contents:
       - name: "p1_p4.bin"
         description: "Flash parts 1 and 4, boot stub and loop code, loaded at 0xFFF00000"
+        size: 459084
         crc32: "6026a0db"
       - name: "p2.bin"
         description: "Flash part 2, INIT ROM, loaded at 0xFFF80000"
+        size: 458752
         crc32: "945bbcf5"
 
   - name: "3dlogo.cmem"

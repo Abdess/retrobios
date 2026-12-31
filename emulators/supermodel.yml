@@ -5,18 +5,18 @@ source:
   standalone: "https://github.com/trzy/Supermodel"
   libretro: "https://git.libretro.com/libretro/Libretro-Supermodel"
 upstream: "https://github.com/trzy/Supermodel"
-profiled_date: "2026-09-17"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "efbdc866fcddc9bff23da00b1722d17e52115567"
-  libretro: "20dfc573e005b0933b07a749db15a693d50db1dd"
-upstream_commit: "efbdc866fcddc9bff23da00b1722d17e52115567"
+  standalone: "62e9a3a1abcb0369de1fa8ac7eb7a0427d1c5a4d"
+  libretro: "71c0747a467fe7d3e77ee20cc7da97a560bd161f"
+upstream_commit: "62e9a3a1abcb0369de1fa8ac7eb7a0427d1c5a4d"
 core_version:
-  standalone: "v0.4-20261108-git-efbdc86"
+  standalone: "v0.4-20261230-git-62e9a3a"
   libretro: "0.3a-WIP"
 version_basis:
   standalone:
     kind: tag
-    tag: "v0.4-20261108-git-efbdc86"
+    tag: "v0.4-20261230-git-62e9a3a"
     distance: 0
   libretro:
     kind: file
@@ -29,19 +29,24 @@ systems:
   - sega-model3
   - sega-model2
   - sega-model1
+  - sega-system32
+  - namco-system21
+  - namco-system22
+  - namco-system23
+  - real3d-pro1000
 
 data_root:
   windows:
     path: "<working directory>"
-    source_ref: "Src/OSD/Windows/FileSystemPath.cpp:28-51"
+    source_ref: "Src/OSD/Windows/FileSystemPath.cpp:28-49"
     note: "Config/, Assets/, NVRAM/, Saves/ and ROMs/ are relative names, so the folder the release archive is extracted to when started from it"
   macos:
     path: "<working directory>"
-    source_ref: "Src/OSD/OSX/FileSystemPath.cpp:28-49"
+    source_ref: "Src/OSD/OSX/FileSystemPath.cpp:28-47"
     note: "relative names, as on Windows"
   linux:
     path: "~/.local/share/supermodel, else $XDG_DATA_HOME/supermodel"
-    source_ref: "Src/OSD/Unix/FileSystemPath.cpp:51-160"
+    source_ref: "Src/OSD/Unix/FileSystemPath.cpp:51-157"
     note: "~/.supermodel when it exists, and the working directory when Config/ is there or no home directory resolves. Config sits apart, in ~/.config/supermodel/Config or $XDG_CONFIG_HOME/supermodel/Config"
 
 notes: |
@@ -49,75 +54,88 @@ notes: |
   contributors, under GPL-3.0. Emulates all three Model 3 steppings (1.0, 1.5,
   2.0/2.1) including Real3D graphics, SCSP sound, DSB1/DSB2 MPEG music boards,
   drive boards, and net board. Cross-platform (Windows, Linux, macOS). The
-  standalone build also emulates Sega Model 1 and Sega Model 2 (steppings 2,
-  2A, 2B and 2C). Games.xml declares their games as ROM sets like the Model 3
-  ones, and no system file is read for either board.
-  ref: Src/GameLoader.cpp:274-335, Src/OSD/SDL/Main.cpp:2616-2626
+  standalone build also emulates Sega Model 1, Sega Model 2 (steppings 2, 2A,
+  2B and 2C), Sega System 32 and Multi 32, Namco System 21 with the Winning
+  Run boards, Namco System 22 and Super System 22, Namco System 22.5, 23,
+  Super System 23 and its Evolution 2, and the Real3D Pro-1000. Games.xml
+  declares their games as ROM sets like the Model 3 ones.
+  ref: Src/GameLoader.cpp:288-353, Src/OSD/SDL/Main.cpp:2824-2841
 
-  The libretro core is Libretro-Supermodel, developed by sgiannop on top of
-  the 2019 libretro attempt and now held under the libretro organisation on
-  GitHub, mirrored at the same revision on git.libretro.com where the buildbot
-  pipeline lives (.gitlab-ci.yml). It carries the whole Supermodel tree with
-  its own OSD under Src/OSD/libretro and reports v0.3a-libretro. The older
-  libretro/supermodel repository on GitHub keeps the full trzy history and
-  received the same feature branch as its PR #2, but has no CI file and is
-  not what the buildbot publishes.
-  ref: Src/OSD/libretro/libretro.cpp:937-938, Docs/README.md:5-12
+  The libretro core is Libretro-Supermodel, held under the libretro
+  organisation on GitHub and at the same revision on git.libretro.com, where
+  the buildbot pipeline lives (.gitlab-ci.yml). It is a rewrite in C with its
+  own renderers and its own frontend layer under Src/OSD/libretro, and reports
+  v0.3a. It runs Model 1, 2 and 3, Namco System 21, 22 and 23 games, and has
+  no System 32 and no Pro-1000.
+  ref: Src/OSD/libretro/libretro.c:1213-1217, Docs/README.md:3-7,
+       Docs/README.md:47-69
 
   Uses MAME-compatible ROM sets loaded from ZIP archives. GameLoader identifies
-  games by CRC32 checksums defined in Games.xml. Parent/child ROM set
-  relationships exist between regional variants of the same game, not as shared
-  BIOS sets. No standalone BIOS or firmware files are loaded outside of game ZIPs.
-  The core routes the ZIP reads through the libretro VFS.
-  ref: Src/OSD/libretro/LibretroWrapper.cpp:828-832, Src/OSD/libretro/vfs_ioapi.cpp
+  games by CRC32 checksums defined in Games.xml, and a clone opens its parent's
+  archive from the same folder. The Sega games read nothing outside their own
+  archives.
+  ref: Src/GameLoader.cpp:1573-1582, Src/OSD/libretro/libretroSession.c:152-174
 
-  Standalone: four data files of its own are read from the install tree, Config/
-  and Assets/ relative to the working directory on Windows and macOS. On Linux
+  The Namco boards carry custom chips and I/O boards with a program of their
+  own, which MAME keeps in device sets. The standalone build takes each one
+  from the game's archive or else from the device archive in the same folder,
+  matched by CRC32 and size. A missing one is logged, the game starts, and the
+  picture, the sound or the controls it drives are absent. 500 GP and Angler
+  King need none.
+  ref: Src/GameLoader.cpp:1592-1660,
+       Src/NamcoSystem23/NamcoSystem23.cpp:2042-2078
+
+  The libretro build has the same programs as optional regions of each game in
+  its Games.xml and reads them from the archive of the game or of its parent.
+  It never opens the device archives.
+  ref: Src/GameLoader.c:1594-1631, Src/Namco21/Namco21.c:2104-2122,
+       Src/Namco22/Namco22.c:2376-2394, Src/Namco23/Namco23.c:1704-1715,
+       Docs/README.md:88-110
+
+  Standalone: its own data files are read from the install tree, Config/ and
+  Assets/ relative to the working directory on Windows and macOS. On Linux
   the same relative directories are used when Config/ exists in the working
   directory, otherwise ~/.supermodel/ when present, otherwise the XDG data and
   config homes. Supermodel.ini is written from a compiled-in default when it is
   absent and rewritten after interactive input configuration and when the
   GUI saves its settings. NVRAM/<game>.nv and Saves/<game>.st<slot> are
   written by the emulator itself.
-  ref: Src/OSD/Windows/FileSystemPath.cpp:28-51, Src/OSD/OSX/FileSystemPath.cpp:28-50,
-       Src/OSD/Unix/FileSystemPath.cpp:51-160, Src/OSD/SDL/Main.cpp:1467-1486,
-       Src/OSD/SDL/Main.cpp:1518, Src/OSD/SDL/Gui.cpp:1536,
-       Src/OSD/SDL/Main.cpp:2364
+  ref: Src/OSD/Windows/FileSystemPath.cpp:28-49, Src/OSD/OSX/FileSystemPath.cpp:28-47,
+       Src/OSD/Unix/FileSystemPath.cpp:51-157, Src/OSD/SDL/Main.cpp:1495-1515,
+       Src/OSD/SDL/Main.cpp:1546, Src/OSD/SDL/Gui.cpp:1624,
+       Src/OSD/SDL/Main.cpp:737, Src/OSD/SDL/Main.cpp:799
 
-  The standalone also emulates the Real3D Pro-1000. Games.xml declares it as
-  the set pro1000 with platform Real3D Pro-1000, and its firmware (p1_p4.bin,
-  p2.bin) is a ROM set loaded like any game, not a system file. Programs for
-  the Pro-1000 reach the emulated board through wnaspi32.dll, which the
-  project builds for the folder of those programs and Supermodel never opens.
-  ref: Config/Games.xml:10030-10054, Src/GameLoader.cpp:274-335,
-       Src/OSD/Windows/wnaspi32/wnaspi32.cpp:3-15
+  Programs for the Pro-1000 reach the emulated board through wnaspi32.dll,
+  which the project builds for the folder of those programs and Supermodel
+  never opens.
+  ref: Src/OSD/Windows/wnaspi32/wnaspi32.cpp:22-34
 
   Libretro: retro_init joins "supermodel" to the frontend system directory and
   the core creates that directory through the VFS. Supermodel.ini, Games.xml and
   Music.xml are looked up flat in it first, then under a Config/ subdirectory
   kept for the initial port's layout. Games.xml and Supermodel.ini are also
   compiled into the binary from the repository copies, and when neither layout
-  holds the file the embedded bytes are written to the flat path on first run.
-  An external file is read in preference to the embedded one and never updated
-  afterwards. Music.xml has no embedded copy.
-  ref: Src/OSD/libretro/libretro.cpp:855-863, Src/OSD/libretro/libretro.cpp:889-894,
-       Src/OSD/libretro/libretro.cpp:1113, Src/OSD/libretro/LibretroWrapper.cpp:166-206,
-       Src/OSD/libretro/LibretroWrapper.cpp:208-228, Makefile:699-712, Makefile:718-720
+  holds the file the embedded bytes are written to the flat path. An external
+  file is read in preference to the embedded one and never updated afterwards.
+  Music.xml has no embedded copy.
+  ref: Src/OSD/libretro/libretro.c:1172-1176, Src/OSD/libretro/libretro.c:1019,
+       Src/OSD/libretro/libretroSession.c:116-143, Makefile:748-765
 
-  Libretro NVRAM is the frontend .srm through the memory API. On the first frame
-  a <game>.nv written by the standalone build is imported from the save directory
-  when the .srm is empty. It is never written back. Save states are serialised in
-  memory, and a state file on disk is loaded only when InitStateFile names one,
-  which the core option layer leaves empty.
-  ref: Src/OSD/libretro/libretro.cpp:766-781, Src/OSD/libretro/libretro.cpp:1380-1409,
-       Src/OSD/libretro/libretro.cpp:1685-1690, Src/OSD/libretro/LibretroWrapper.cpp:479,
-       Src/OSD/libretro/LibretroWrapper.cpp:544-545, Src/OSD/libretro/LibretroConfigProvider.h:15
+  Libretro NVRAM is the frontend .srm through the memory API. When the .srm is
+  empty a <game>.nv written by the standalone build is imported from the save
+  directory, or from supermodel/Saves/ under it. It is never written back. A
+  state file on disk is loaded only when InitStateFile names one, which is
+  empty by default.
+  ref: Src/OSD/libretro/libretroNvram.c:138-186,
+       Src/OSD/libretro/libretroNvram.c:359-384,
+       Src/OSD/libretro/libretroSession.c:291-297,
+       Src/OSD/libretro/libretroConfig.c:36
 
-  The Legacy3D renderer compiles its shaders from built-in strings and reads a
-  file only when VertexShader or FragmentShader names one, and both default to an
-  empty string in either build.
+  The standalone Legacy3D renderer compiles its shaders from built-in strings
+  and reads a file only when VertexShader or FragmentShader names one, and both
+  default to an empty string.
   ref: Src/Graphics/Shader.cpp:52-63, Src/Graphics/Shader.cpp:100-108,
-       Src/OSD/libretro/LibretroConfigProvider.h:22-23
+       Src/OSD/SDL/Main.cpp:1689-1690
 
   EmuDeck installs the Flatpak package (com.supermodel3.Supermodel). Config
   stored in ~/.supermodel/Config/. No checkBIOS entry in EmuDeck.
@@ -128,12 +146,22 @@ files:
     mode: standalone
     required: true
     bundled: true
-    size: 498173
-    sha1: "0c7ee725d44f5fbc67700f86fcff7961cefaad60"
-    md5: "38cf442c8df6e8e24f8cf6af36eded54"
+    size: 871760
+    sha1: "6c4d3a793a27af9cacac2dcdef366ab576ae8fdc"
+    md5: "213d1db800f7d466fd07e7e25ae2e7ab"
     description: "ROM set definitions"
-    note: "Parsed at startup into the game database. Every ROM region, file name and CRC32 the loader matches against comes from here, so an unreadable file leaves no set to resolve and the launch returns before the emulator is built. The path is a config key, so -game-xml-file moves it. Nothing about the file is verified beyond parsing. The hash is that of the copy the pinned revision ships."
-    source_ref: "Src/OSD/SDL/Main.cpp:125, 1579, 2071, 2450-2460, Src/GameLoader.cpp:658-668, 1166-1169"
+    note: "Parsed at startup into the game database. Every ROM region, file name and CRC32 the loader matches against comes from here, so an unreadable file leaves no set to resolve and the launch returns before the emulator is built. The path is a config key, so -game-xml-file moves it. Nothing about the file is verified beyond parsing. The hash is that of the copy in the Linux, macOS and Windows release archives of the pinned revision."
+    source_ref: "Src/OSD/SDL/Main.cpp:136, 1660, 2225, 2646-2664, Src/GameLoader.cpp:946-956, 1709-1714"
+
+  - name: "Overlays/"
+    type: directory
+    standalone_path: "Config/Overlays/"
+    mode: standalone
+    required: false
+    unsourceable: "ROM patches the user writes, the release ships the folder with a text file only"
+    description: "ROM patch overlays, one <game>.xml per ROM set"
+    note: "For every game of Games.xml the file of its name is read when present, and only its patches are taken. The path is a config key, so -game-xml-overlay-dir moves it."
+    source_ref: "Src/OSD/SDL/Main.cpp:137, 1661, 2226, Src/GameLoader.cpp:812-832, 834-944, Config/Overlays/DIR.txt:1-15"
 
   - name: Games.xml
     path: "supermodel/Games.xml"
@@ -141,16 +169,12 @@ files:
     required: false
     bundled: true
     has_builtin: true
-    size: [148364, 148362]
-    sha1:
-      - "fa334ab5ba6366bd28168860c913e6365b9fec96"
-      - "57500ad35b883acb5e7766c04f5b42e65185715c"
-    md5:
-      - "2d16307ceb658636a05d34c7ba935b48"
-      - "29fd5bc40cea222e040c1a1cfd60ea2e"
+    size: 711004
+    sha1: "005839f688558ffa83904e9217f018e45fa47212"
+    md5: "1f9259dd28205c72909505435b12eed2"
     description: "ROM set definitions, libretro copy"
-    note: "Read through the VFS from {system}/supermodel/Games.xml, or Config/Games.xml under it, and parsed from memory. When neither path holds a file the core writes its embedded copy to supermodel/Games.xml at startup, and when the read still yields nothing the compiled-in bytes are parsed instead, so the core identifies every set without a file supplied, but a file that is present takes precedence. The second hash is the embedded array, which predates the indentation cleanup of the repository copy by one tab."
-    source_ref: "Src/OSD/libretro/LibretroWrapper.cpp:187-206, Src/OSD/libretro/LibretroWrapper.cpp:221-222, Src/OSD/libretro/LibretroWrapper.cpp:822, Src/OSD/libretro/LibretroWrapper.cpp:834-859, Src/GameLoader.cpp:1019-1030, Makefile:710-712"
+    note: "Read through the VFS from {system}/supermodel/Games.xml, or Config/Games.xml under it. When neither path holds a file the core writes its embedded copy to supermodel/Games.xml. When the file cannot be read, or does not resolve the archive, the compiled-in bytes are parsed instead, so a copy kept from an older build does not hide newer games. The hash is that of the embedded copy."
+    source_ref: "Src/OSD/libretro/libretroSession.c:116-130, Src/OSD/libretro/libretroSession.c:137, Src/OSD/libretro/libretroSession.c:152-174, Src/GameLoader.c:1654-1673, Makefile:759-761"
 
   - name: Supermodel.ini
     path: "supermodel/Supermodel.ini"
@@ -158,12 +182,12 @@ files:
     required: false
     bundled: true
     has_builtin: true
-    size: 9421
-    sha1: "cbda2b3fa65e37c5c2824a4630f95f145533c360"
-    md5: "06533608174992f6ea180ae190011778"
+    size: 10594
+    sha1: "6d132b0e2611c935d2ec4caa861bdc259a4de902"
+    md5: "42d1762ec48890dc25069a8140edfe3e"
     description: "Configuration override"
-    note: "Read from {system}/supermodel/Supermodel.ini, or Config/Supermodel.ini under it, when present, and a file that fails to parse aborts the load. Core options are applied over it afterwards, so it only reaches keys the options do not set and per-game sections. Extracted from the embedded copy when absent."
-    source_ref: "Src/OSD/libretro/LibretroWrapper.cpp:187-206, Src/OSD/libretro/LibretroWrapper.cpp:219-220, Src/OSD/libretro/LibretroWrapper.cpp:812-817, Src/OSD/libretro/LibretroWrapper.cpp:858, Src/OSD/libretro/LibretroWrapper.cpp:865-866, Makefile:718-720"
+    note: "Read from {system}/supermodel/Supermodel.ini, or Config/Supermodel.ini under it, when present: the global section, then the section of the game. Core options are applied over it afterwards, so it only reaches keys the options do not set. Extracted from the embedded copy when absent."
+    source_ref: "Src/OSD/libretro/libretroSession.c:116-130, Src/OSD/libretro/libretroSession.c:136, Src/OSD/libretro/libretroSession.c:178-208, Src/Util/Config.c:342-389, Makefile:763-765"
 
   - name: p1crosshair.bmp
     standalone_path: "Assets/p1crosshair.bmp"
@@ -174,8 +198,8 @@ files:
     required: true
     bundled: true
     description: "Player 1 light gun crosshair texture"
-    note: "Both bitmaps are read on every launch whatever CrosshairStyle holds, since the load runs before the style decides anything, and a null surface aborts startup ahead of the emulator object. 32 bit BMP with alpha, sides a multiple of 2. The libretro build opens the same two files from the Assets directory of the standalone layout, outside the frontend directories, but forces the vector style and never draws them, and its repository does not ship them."
-    source_ref: "Src/OSD/SDL/Crosshair.cpp:34-51, Src/OSD/SDL/Main.cpp:2505-2511, Assets/DIR.txt, Src/OSD/libretro/libretroCrosshair.cpp:36-60, Src/OSD/libretro/LibretroWrapper.cpp:465-471, Src/OSD/libretro/LibretroConfigProvider.h:361"
+    note: "Both bitmaps are read on every launch whatever CrosshairStyle holds, and a null surface aborts startup ahead of the emulator object. 32 bit BMP with alpha, sides a multiple of 2."
+    source_ref: "Src/OSD/SDL/Crosshair.cpp:34-51, Src/OSD/SDL/Main.cpp:2710-2717, Assets/DIR.txt"
 
   - name: p2crosshair.bmp
     standalone_path: "Assets/p2crosshair.bmp"
@@ -187,7 +211,23 @@ files:
     bundled: true
     description: "Player 2 light gun crosshair texture"
     note: "Read in the same call as the player 1 bitmap and equally fatal when it fails to load."
-    source_ref: "Src/OSD/SDL/Crosshair.cpp:35, 49-51, Src/OSD/SDL/Main.cpp:2505-2511, Src/OSD/libretro/libretroCrosshair.cpp:39, 55-58"
+    source_ref: "Src/OSD/SDL/Crosshair.cpp:35, 49-51, Src/OSD/SDL/Main.cpp:2710-2717"
+
+  - name: p1crosshair.bmp
+    path: "supermodel/Assets/p1crosshair.bmp"
+    mode: libretro
+    required: false
+    description: "Player 1 light gun crosshair picture, libretro build"
+    note: "Read only when Supermodel.ini sets CrosshairStyle to bmp, the default being vector. An uncompressed 32 bit BMP of at most 4096 pixels a side. Unless both pictures load, the crosshairs are drawn as triangles. Not delivered with the core."
+    source_ref: "Src/OSD/libretro/libretroCrosshair.c:54-117, Src/OSD/libretro/libretroSession.c:139, Src/OSD/libretro/libretroSession.c:816-819, Src/OSD/libretro/libretroConfig.c:64"
+
+  - name: p2crosshair.bmp
+    path: "supermodel/Assets/p2crosshair.bmp"
+    mode: libretro
+    required: false
+    description: "Player 2 light gun crosshair picture, libretro build"
+    note: "Read with the player 1 picture, under the same condition."
+    source_ref: "Src/OSD/libretro/libretroCrosshair.c:54-117, Src/OSD/libretro/libretroSession.c:139, Src/OSD/libretro/libretroSession.c:816-819"
 
   - name: Music.xml
     not_bundled_on: [batocera, emudeck, recalbox]
@@ -195,12 +235,16 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 9229
-    sha1: "5c86508cb337b604eecb9b881b4fc111d826f604"
-    md5: "6eeb3e30200e14aa28f958b8d34c2ded"
+    size: [9229, 9325]
+    sha1:
+      - "5c86508cb337b604eecb9b881b4fc111d826f604"
+      - "311d762fab940658466cf223bc441b0f5fda372b"
+    md5:
+      - "6eeb3e30200e14aa28f958b8d34c2ded"
+      - "77181af7fde976ac24ae0b1e6ca26e68"
     description: "Custom MPEG music track map"
-    note: "Consulted only for a game with a DSB1 or DSB2 board, and skipped when the file is absent. Maps an MPEG ROM offset to an MP3 the user supplies. The shipped file is a commented example, carried in Config of the release archives."
-    source_ref: "Src/OSD/SDL/Main.cpp:126, 973, Src/Sound/MPEG/MpegAudio.cpp:89-103"
+    note: "Consulted only for a game with a DSB1 or DSB2 board, and skipped when the file is absent. Maps an MPEG ROM offset to an MP3 the user supplies. The shipped file is a commented example, carried in Config of the release archives, the Windows one with CRLF line ends (second hash)."
+    source_ref: "Src/OSD/SDL/Main.cpp:138, 1006, Src/Sound/MPEG/MpegAudio.cpp:90-104"
 
   - name: Music.xml
     path: "supermodel/Music.xml"
@@ -211,12 +255,203 @@ files:
     md5: "ddb4e23db15dda67539eee24de23de4b"
     description: "Custom MPEG music track map, libretro copy"
     note: "Consulted only for a game with a DSB1 or DSB2 board, and skipped when the file is absent. The core resolves it beside Games.xml, has no embedded copy and never writes one, so the file is not delivered with the core."
-    source_ref: "Src/OSD/libretro/LibretroWrapper.cpp:223, Src/OSD/libretro/LibretroWrapper.cpp:494, Src/Sound/MPEG/MpegAudio.cpp:88-108"
+    source_ref: "Src/OSD/libretro/libretroSession.c:138, Src/OSD/libretro/libretroSession.c:275, Src/GameLoader.c:1730-1764"
+
+  # Namco device programs, read beside the game by the standalone build
+  - name: "namcoc71.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system22
+    required: false
+    description: "Namco C71 DSP program, both TMS320C25 of System 22 and Super System 22"
+    note: "Without it the 3D picture is not drawn. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1614, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem22/NamcoSystem22.cpp:2519-2528"
+    contents:
+      - name: "c71.bin"
+        size: 8192
+        crc32: "47c623ab"
+
+  - name: "namcoc74.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system22
+    required: false
+    description: "Namco C74 program, sound MCU of System 22"
+    note: "Read for System 22 games only, the MCU of Super System 22 has no internal ROM. Without it there is no sound. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1615, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem22/NamcoSystem22.cpp:2525-2530"
+    contents:
+      - name: "c74.bin"
+        size: 16384
+        crc32: "a3dce360"
+
+  - name: "namcoc67.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system21
+    required: false
+    description: "Namco C67 DSP program, TMS320C25 of System 21"
+    note: "Not used by Driver's Eyes and not read for the Winning Run games. Without it the 3D picture is not drawn. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1616, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem21/NamcoSystem21.cpp:2031-2040"
+    contents:
+      - name: "c67.bin"
+        size: 8192
+        crc32: "6bd8988e"
+
+  - name: "namcoc68.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system21
+    required: false
+    description: "Namco C68 program, I/O MCU of System 21"
+    note: "Not read for the Winning Run games. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1617, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem21/NamcoSystem21.cpp:2037-2042"
+    contents:
+      - name: "c68.bin"
+        size: 32768
+        crc32: "ca64550a"
+
+  - name: "namcoc65.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system21
+    required: false
+    description: "Namco C65 program, I/O MCU of the Winning Run boards"
+    note: "Read for winrun, winrungp and winrun91. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1618, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem21/NamcoSystem21WinRun.cpp:1527-1530"
+    contents:
+      - name: "sys2mcpu.bin"
+        size: 8192
+        crc32: "a342a97e"
+
+  - name: "namco_tssio.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system23
+    required: false
+    description: "Namco TSS-I/O board program"
+    note: "I/O board of the gun games other than Crisis Zone. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1619, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem23/NamcoSystem23.cpp:2046-2065"
+    contents:
+      - name: "tssioprog.ic3"
+        size: 262144
+        crc32: "edad4538"
+
+  - name: "namco_asca1.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system23
+    required: false
+    description: "Namco ASCA-1 I/O board program"
+    note: "I/O board of the System 22.5 games, finfurl and rapidrvr. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1620, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem23/NamcoSystem23.cpp:2054-2069"
+    contents:
+      - name: "asc1_io-a.ic13"
+        size: 262144
+        crc32: "77cdf69a"
+
+  - name: "namco_asca3a.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system23
+    required: false
+    description: "Namco ASCA-3A I/O board program"
+    note: "I/O board of the games no other board is chosen for, and of gunwars and raceon when the ASCA-5 program is absent. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1621, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem23/NamcoSystem23.cpp:2050-2071"
+    contents:
+      - name: "asca-3a.ic14"
+        size: 262144
+        crc32: "8e9266e5"
+
+  - name: "namco_asca3.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system23
+    required: false
+    description: "Namco ASCA-3 I/O board program"
+    note: "I/O board of downhill. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1622, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem23/NamcoSystem23.cpp:2047-2067"
+    contents:
+      - name: "asc3_io-c.ic14"
+        size: 131072
+        crc32: "2f272a7b"
+
+  - name: "namco_asca5.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system23
+    required: false
+    description: "Namco ASCA-5 I/O board program"
+    note: "I/O board of gunwars and raceon. The ASCA-3A program runs in its place when it is absent. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1623, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem23/NamcoSystem23.cpp:2050-2054"
+    contents:
+      - name: "asc5_io-a.ic14"
+        size: 131072
+        crc32: "5964767f"
+
+  - name: "namco_csz1.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    system: namco-system23
+    required: false
+    description: "Namco CSZ1 MIU-I/O board program"
+    note: "I/O board of crszone. Without it there are no controls. Opened beside the game's archive when the game's own set does not hold the ROM."
+    source_ref: "Src/GameLoader.cpp:1624, Src/GameLoader.cpp:1626-1659, Src/NamcoSystem23/NamcoSystem23.cpp:2054-2063"
+    contents:
+      - name: "csz1prg0a.8f"
+        size: 131072
+        crc32: "8edc36b3"
+
+  # Real3D Pro-1000
+  - name: "pro1000.zip"
+    category: bios_zip
+    mode: standalone
+    load_from: content_dir
+    required: true
+    system: real3d-pro1000
+    description: "Real3D Pro-1000 firmware set (SDK flash update, loop code 5.4, INIT ROM 54)"
+    note: "Loaded as the content of the pro1000 machine, which does not start without either ROM. No other game reads it."
+    source_ref: "Config/Games.xml:10137-10161, Src/Pro1000/Pro1000.cpp:2006-2021"
+    contents:
+      - name: "p1_p4.bin"
+        description: "Flash parts 1 and 4, boot stub and loop code, loaded at 0xFFF00000"
+        size: 459084
+        crc32: "6026a0db"
+      - name: "p2.bin"
+        description: "Flash part 2, INIT ROM, loaded at 0xFFF80000"
+        size: 458752
+        crc32: "945bbcf5"
+
+  - name: "3dlogo.cmem"
+    standalone_path: "Assets/3dlogo.cmem"
+    mode: standalone
+    required: false
+    system: real3d-pro1000
+    description: "Pro-1000 SDK logo model, culling data"
+    note: "Read with 3dlogo.pmem into the synthetic SCSI ROM when the set has no scsi_rom region. Both files or neither, one alone is rejected with an error. The .pmem size must equal the polygon word count in the .cmem header, so both come from one model. The machine boots without them."
+    source_ref: "Src/Pro1000/SyntheticSCSIROM.cpp:102-125, Src/Pro1000/SyntheticSCSIROM.cpp:159-163, Src/Pro1000/SyntheticSCSIROM.cpp:232, Src/Pro1000/Pro1000.cpp:2025-2038"
+
+  - name: "3dlogo.pmem"
+    standalone_path: "Assets/3dlogo.pmem"
+    mode: standalone
+    required: false
+    system: real3d-pro1000
+    description: "Pro-1000 SDK logo model, polygon data"
+    source_ref: "Src/Pro1000/SyntheticSCSIROM.cpp:104-106, Src/Pro1000/SyntheticSCSIROM.cpp:119-125, Src/Pro1000/SyntheticSCSIROM.cpp:159-163"
 
 exclusion_note: >
-  The Sega Model 1, Model 2 and Model 3 arcade hardware has no shared system BIOS. Each game board
-  contains its own program ROMs (CROM), video ROMs (VROM), sound program, sound
-  samples, and optional DSB/drive board ROMs, all contained within per-game
-  MAME-format ZIP archives. Supermodel loads all required data from these game
-  ZIPs via CRC32-based identification defined in Games.xml. The files listed
-  above are the emulator's own data, not system ROMs.
+  The Sega Model 1, Model 2, Model 3 and System 32 boards have no shared system
+  BIOS. Each game board contains its own program, video and sound ROMs, all
+  contained within per-game MAME-format ZIP archives, which Supermodel matches
+  by CRC32 against Games.xml. The shared files are the device programs of the
+  Namco boards, the Pro-1000 firmware and the emulator's own data.
