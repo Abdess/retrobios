@@ -367,7 +367,6 @@ files:
     validation: [sha256]
     description: "Roland SCB-55 v2.00 program ROM 1 (shared with RLP-3237)"
     source_ref: "upstream crates/sc55/src/rom.rs:272"
-    unsourceable: "no public dump located (2026-10-04), and a same-named ROM of another set must not stand in"
 
   - name: "sc55-roms/scb55-v2.00/rom2.bin"
     system: dos
@@ -396,7 +395,6 @@ files:
     validation: [sha256]
     description: "Roland RLP-3237 Wave1 PCM"
     source_ref: "upstream crates/sc55/src/rom.rs:284"
-    unsourceable: "no public dump located (2026-10-04), and a same-named ROM of another set must not stand in"
 
   # MT-32 and CM-32L ROMs. The code names no file: each entry is labelled
   # with the id munt gives the image, in the mt32-roms folder.

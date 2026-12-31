@@ -320,7 +320,6 @@ files:
     required: true
     size: 276824064
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "9288 raw NAND image, 2048 blocks of 64 pages of 2112 bytes"
     note: >-
       The whole system of the 9288, read from
@@ -336,7 +335,6 @@ files:
     required: true
     size: 276824064
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "9288S raw NAND image, 2048 blocks of 64 pages of 2112 bytes"
     note: >-
       The whole system of the 9288S, read from
@@ -380,7 +378,6 @@ files:
     required: false
     size: 69206016
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "7980 raw NAND image, 131072 pages of 528 bytes"
     note: >-
       Read when present, and a wrong size fails the start. The
@@ -448,7 +445,6 @@ files:
     required: true
     size: 553648128
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "9588 raw NAND image, 4096 blocks of 64 pages of 2112 bytes"
     note: >-
       The whole system of the 9588, read from
@@ -465,7 +461,6 @@ files:
     min_size: 16384
     max_size: 8388608
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "9688 linked JZ4740 kernel"
     note: >-
       Read whole from {system}/bbkemu/9688/kernel.bin unless a content
@@ -481,7 +476,6 @@ files:
     required: true
     size: 553648128
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "9688 raw NAND image, 4096 blocks of 64 pages of 2112 bytes"
     note: >-
       Read whole from {system}/bbkemu/9688/nand.bin as the system and
@@ -552,7 +546,6 @@ files:
     required: true
     min_size: 1
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "T800 media player overlay"
     note: >-
       Read whole at start and copied into SDRAM when the kernel loads
@@ -566,7 +559,6 @@ files:
     required: true
     min_size: 1
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "T800 reading engine overlay"
     note: >-
       Read whole at start and copied into SDRAM when the kernel loads
@@ -651,7 +643,6 @@ files:
     required: true
     min_size: 1
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "T900 media player overlay"
     note: >-
       Read whole at start and copied into SDRAM when the kernel loads
@@ -665,7 +656,6 @@ files:
     required: true
     min_size: 1
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "T900 reading engine overlay"
     note: >-
       Read whole at start and copied into SDRAM when the kernel loads

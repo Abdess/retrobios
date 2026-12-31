@@ -109,7 +109,6 @@ files:
     min_size: 131072
     validation: [size]
     source_ref: "linux-sdl/vm/xm7.h:259, linux-sdl/vm/kanji.c:85-87"
-    unsourceable: "XM7 checks no hash and its upstream distributes no dump. The KANJI1.ROM the collection holds is the PC-88 kanji ROM, another machine's font."
 
   - name: KANJI2.ROM
     description: "JIS83 second standard kanji ROM"
@@ -117,7 +116,6 @@ files:
     min_size: 131072
     validation: [size]
     source_ref: "linux-sdl/vm/xm7.h:263, linux-sdl/vm/kanji.c:98-102"
-    unsourceable: "XM7 checks no hash and its upstream distributes no dump. The KANJI2.ROM the collection holds is the PC-88 second level kanji ROM, another machine's font."
 
   - name: KANJI.ROM
     description: "JIS78 first standard kanji ROM"
@@ -125,7 +123,6 @@ files:
     min_size: 131072
     validation: [size]
     source_ref: "linux-sdl/vm/xm7.h:260, linux-sdl/vm/kanji.c:71-81, 128-133"
-    unsourceable: "XM7 checks no hash and its upstream distributes no dump. The collection holds no JIS78 table. The KANJI.ROM files are MSX and FPseNG fonts, and the Fujitsu kanji ROM inside fm7.zip and fm77av.zip (MAME kanji.rom, crc32 62402ac9) draws the JIS83 forms at the codes linux-sdl/vm/kanji.c:353-380 swaps (0x3646, 0x445B, 0x4768)."
     note: "Without it a JIS78 table is generated from KANJI1.ROM."
 
   - name: DICROM.ROM
