@@ -40,6 +40,9 @@ Usage:
     python scripts/pipeline.py --skip-packs       # skip steps 4, 4b, 4c, 5 and 6
     python scripts/pipeline.py --skip-docs        # skip steps 7, 8 and 8b
     python scripts/pipeline.py --offline          # no network, see above
+    python scripts/pipeline.py --offline --resume # start again where the last run stopped
+
+A step whose interpreter crashes is run once more, and the summary names it.
 """
 
 from __future__ import annotations
@@ -59,7 +62,7 @@ if sys.version_info < (3, 9):
 
 sys.path.insert(0, str(Path(__file__).parent))
 from core.github import github_token
-from orchestrate.build import index_steps, pack_steps, verify_steps
+from orchestrate.build import RUN_RECORDS, index_steps, pack_steps, verify_steps
 from orchestrate.checks import check_steps
 from orchestrate.docs import docs_steps
 from orchestrate.guards import (
@@ -67,10 +70,11 @@ from orchestrate.guards import (
     refuse_offline_without_caches,
     refuse_unapplied_flags,
 )
+from orchestrate.journal import open_journal
 from orchestrate.locks import hold_outputs
 from orchestrate.prepare import database_steps, refresh_steps, truth_steps
 from orchestrate.results import StepResults, print_summary
-from orchestrate.runner import enter_repo_root, pack_output_dir
+from orchestrate.runner import Run, enter_repo_root, pack_output_dir
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -127,6 +131,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Export native formats (implies --with-truth)",
     )
+    parser.add_argument(
+        "--resume", action="store_true",
+        help="Keep the steps the last run finished, up to the first that failed or "
+        "was cut, while no file they read or wrote has changed. Steps 7 to 8b "
+        "always run. Needs --offline",
+    )
     return parser
 
 
@@ -144,6 +154,8 @@ def main() -> None:
         # exported GITHUB_TOKEN by hand, though gh was logged in.
         github_token()
     held = hold_outputs(args)
+    if args.offline and not args.skip_packs:
+        Run.journal = open_journal(RUN_RECORDS, Path(args.output_dir), args.resume)
 
     total_start = time.monotonic()
     results = StepResults(total_start)
@@ -162,7 +174,10 @@ def main() -> None:
     ) and all_ok
     all_ok = docs_steps(args, results) and all_ok
 
-    print_summary(results, total_start, all_ok)
+    print_summary(results, total_start, all_ok,
+                  kept=Run.journal.kept if Run.journal else 0, reruns=Run.reruns)
+    if Run.journal is not None and all_ok:
+        Run.journal.clear()
     held.close()
     sys.exit(0 if all_ok else 1)
 

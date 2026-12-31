@@ -132,6 +132,7 @@ COMMANDS = {
         "orchestrate/build.py", "orchestrate/checks.py", "orchestrate/docs.py",
         "orchestrate/compare.py", "orchestrate/consistency.py",
         "orchestrate/emulatorpacks.py", "orchestrate/narrowed.py", "orchestrate/splitcheck.py",
+        "orchestrate/journal.py", "orchestrate/parts.py",
     ),
     "validate_schemas.py": (
         "schemas/validators.py", "schemas/sources.py", "schemas/profilechecks.py",

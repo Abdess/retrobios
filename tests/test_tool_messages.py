@@ -456,13 +456,13 @@ class ThePipelineFlagTableSaysEveryRefusal(unittest.TestCase):
     --full-narrowings` failed with nothing on either page saying so."""
 
     PAIRS = {"--source": "platform", "--all-variants": True, "--full-narrowings": True,
-             "--skip-packs": True}
+             "--skip-packs": True, "--resume": True}
 
     def _refused(self, flags: dict) -> bool:
         import argparse
 
         args = argparse.Namespace(source=None, all_variants=False, full_narrowings=False,
-                                  skip_packs=False)
+                                  skip_packs=False, resume=False, offline=True)
         for flag, value in flags.items():
             setattr(args, flag.lstrip("-").replace("-", "_"), value)
         parser = mock.Mock()

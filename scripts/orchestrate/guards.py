@@ -31,6 +31,12 @@ def refuse_unapplied_flags(
                          ("--full-narrowings", args.full_narrowings)):
             if on:
                 parser.error(f"{flag} is incompatible with --skip-packs")
+    # Online, a step reads upstreams that moved since the last run. Without
+    # packs, step 4e reads install lists no step of the run wrote.
+    if args.resume and not args.offline:
+        parser.error("--resume needs --offline: an online run reads its upstreams again")
+    if args.resume and args.skip_packs:
+        parser.error("--resume is incompatible with --skip-packs")
     # Step 5 compares the full pack, and --source platform or truth builds
     # none: the comparison is skipped and the flag had no effect.
     if args.full_narrowings and source_given and args.source != "full":

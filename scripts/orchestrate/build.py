@@ -3,31 +3,37 @@
 from __future__ import annotations
 
 import argparse
-import atexit
 import contextlib
-import os
 import sys
-import tempfile
 from pathlib import Path
 
 from core.artifacts import ArtifactLockBusy, artifact_lock
 from core.paths import PLATFORMS_DIR, REPO_ROOT
 from model.registry import load_data_dir_registry
 from orchestrate import runner
+from orchestrate.journal import COUNTS_RECORD, VERIFY_RECORD
 from orchestrate.labels import STEP_LABELS, skip_notice
 from orchestrate.results import SKIPPED
 from packs.datadirs import hold_data_dirs
 from release.sums import release_set_files
 
 
-def scratch_file(prefix: str) -> str:
-    """An empty JSON file in the repository's tmp/, removed when the run ends."""
-    scratch = REPO_ROOT / "tmp"
-    scratch.mkdir(exist_ok=True)
-    fd, path = tempfile.mkstemp(prefix=prefix, suffix=".json", dir=scratch)
-    os.close(fd)
-    atexit.register(Path(path).unlink, missing_ok=True)
-    return path
+# What the run keeps between two attempts: the journal --resume reads and the
+# records step 5 compares. One run at a time holds the repository's outputs
+# (locks.hold_outputs), so the names are fixed.
+RUN_RECORDS = REPO_ROOT / "tmp" / "pipeline"
+
+
+def record_file(name: str) -> str:
+    """The path of a record the run writes for step 5."""
+    RUN_RECORDS.mkdir(parents=True, exist_ok=True)
+    return str(RUN_RECORDS / name)
+
+
+def fresh_record(path: str) -> None:
+    """Empty a record before the step that writes it, so a step that dies
+    leaves nothing of an earlier run to compare."""
+    Path(path).write_text("", encoding="utf-8")
 
 
 def verify_steps(
@@ -49,7 +55,7 @@ def verify_steps(
 
     # Step 3: Verify. The counts and paths each pack holds by this report go
     # to a file step 5 compares with the build's own counts and archives.
-    destinations_file = scratch_file("verify-destinations.")
+    destinations_file = record_file(VERIFY_RECORD)
     verify_cmd = [
         sys.executable, "scripts/verify.py", "--all", "--strict",
         "--destinations", destinations_file,
@@ -60,6 +66,8 @@ def verify_steps(
         # The packs of step 4 fetch no release asset: a missing one is
         # missing on both sides.
         verify_cmd.append("--offline")
+    if not runner.already_done(verify_cmd, STEP_LABELS["verify"]):
+        fresh_record(destinations_file)
     ok, _ = runner.run(verify_cmd, STEP_LABELS["verify"])
     results["verify"] = ok
     all_ok = all_ok and ok
@@ -145,9 +153,12 @@ def pack_steps(args: argparse.Namespace, results: dict) -> tuple[bool, str]:
     # Step 4: Generate packs
     pack_counts_file = ""
     if not args.skip_packs:
-        purge_stale_packs(args.output_dir)
-        pack_counts_file = scratch_file("pack-counts.")
-        ok, _ = runner.run(pack_command(args, pack_counts_file), STEP_LABELS["generate_packs"])
+        pack_counts_file = record_file(COUNTS_RECORD)
+        pack_cmd = pack_command(args, pack_counts_file)
+        if not runner.already_done(pack_cmd, STEP_LABELS["generate_packs"]):
+            purge_stale_packs(args.output_dir)
+            fresh_record(pack_counts_file)
+        ok, _ = runner.run(pack_cmd, STEP_LABELS["generate_packs"])
         results["generate_packs"] = ok
         all_ok = all_ok and ok
     else:

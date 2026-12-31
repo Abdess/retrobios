@@ -257,7 +257,7 @@ class EveryNarrowingIsCompared(unittest.TestCase):
 
     def test_the_run_compares_them(self):
         source = script_source("pipeline.py")
-        self.assertIn("ok = check_narrowed_packs(", source)
+        self.assertIn("return check_narrowed_packs(full=full)", source)
 
     def test_a_refused_pack_names_the_reason(self):
         """The builder's refusal went into a discarded stdout: the step said
@@ -318,9 +318,9 @@ class ThePipelineComparesPaths(unittest.TestCase):
     def test_the_run_compares_every_emulator_pack(self):
         source = script_source("pipeline.py")
         self.assertIn(
-            "ok = check_pack_destinations(destinations_file, pack_counts_file) and ok", source
+            "return check_pack_destinations(destinations_file, counts_file)", source
         )
-        self.assertIn("ok = check_emulator_packs(full=args.full_narrowings) and ok", source)
+        self.assertIn("return check_emulator_packs(full=full)", source)
         self.assertIn('"--destinations", destinations_file', source)
         self.assertIn('"--counts",\n        counts_file,', source)
 

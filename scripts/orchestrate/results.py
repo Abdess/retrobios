@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Sequence
 
 from orchestrate.labels import step_number
 
@@ -45,8 +46,15 @@ class _Skipped:
 SKIPPED = _Skipped()
 
 
-def print_summary(results: StepResults, total_start: float, all_ok: bool) -> None:
-    """The table of every step's outcome and duration, then the verdict."""
+def print_summary(
+    results: StepResults, total_start: float, all_ok: bool, *,
+    kept: int = 0, reruns: Sequence[str] = (),
+) -> None:
+    """The table of every step's outcome and duration, then the verdict.
+
+    *kept* counts the commands taken from the last run, *reruns* names the
+    ones that crashed once and ran again.
+    """
     total_elapsed = time.monotonic() - total_start
     print(f"\n{'=' * 60}")
     warned = []
@@ -65,6 +73,10 @@ def print_summary(results: StepResults, total_start: float, all_ok: bool) -> Non
             warned.append(step)
         print(f"  {number:<4} {step:.<40} {label:<7}{results.seconds[step]:>8.1f}s")
     print(f"  {'':<4} {'total':.<40} {'':<7}{total_elapsed:>8.1f}s")
+    if kept:
+        print(f"  {kept} commands kept from the last run")
+    for title in reruns:
+        print(f"  ran twice after a crash: {title}")
     print(f"{'=' * 60}")
     print(f"  Pipeline {'COMPLETE' if all_ok else 'FINISHED WITH ERRORS'}")
     if warned:

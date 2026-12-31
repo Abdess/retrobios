@@ -37,6 +37,14 @@ STEP_LABELS: dict[str, str] = {
 _KEY_BY_LABEL = {label: key for key, label in STEP_LABELS.items()}
 
 
+_KEY_BY_NUMBER = {label.split(" ", 1)[0]: key for key, label in STEP_LABELS.items()}
+
+
+def key_of_label(label: str) -> str | None:
+    """The step a printed label belongs to, by its number. None for a label of no step."""
+    return _KEY_BY_NUMBER.get(label.split(" ", 1)[0])
+
+
 def step_number(key: str) -> str:
     """The number a step's progress lines carry ("2b2", "4d")."""
     return STEP_LABELS[key].split(" ", 1)[0]

@@ -6,15 +6,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from core.paths import PLATFORMS_DIR
-from model.registry import list_release_pack_platforms
 from orchestrate import runner
-from orchestrate.consistency import check_consistency, check_pack_destinations
-from orchestrate.emulatorpacks import check_emulator_packs
 from orchestrate.labels import STEP_LABELS, skip_notice, step_title
-from orchestrate.narrowed import check_narrowed_packs
+from orchestrate.parts import PARTS, part_command
 from orchestrate.results import SKIPPED
-from orchestrate.splitcheck import check_split_packs
 
 
 def integrity_command(args: argparse.Namespace) -> list[str]:
@@ -54,15 +49,15 @@ def check_steps(
         skip_notice("consistency", "no full pack built")
         results["consistency"] = SKIPPED
     elif packs_recorded:
-        ok = check_consistency(
-            destinations_file, pack_counts_file,
-            set(list_release_pack_platforms(PLATFORMS_DIR)),
-        )
-        # Counts can agree while the paths differ, both ways at once.
-        ok = check_pack_destinations(destinations_file, pack_counts_file) and ok
-        ok = check_emulator_packs(full=args.full_narrowings) and ok
-        ok = check_narrowed_packs(full=args.full_narrowings) and ok
-        ok = check_split_packs() and ok
+        # Each comparison in a process of its own. Run in this one, a crash of
+        # the interpreter in the last of them lost the whole run.
+        ok = True
+        for part in PARTS:
+            equal, _ = runner.run(
+                part_command(part, destinations_file, pack_counts_file, args.full_narrowings),
+                f"{STEP_LABELS['consistency']} ({part})",
+            )
+            ok = equal and ok
         print(
             f"--- {step_title(STEP_LABELS['consistency'])}, counts and paths: "
             f"{'OK' if ok else 'FAILED'} ---"

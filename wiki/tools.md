@@ -18,6 +18,7 @@ python scripts/pipeline.py --offline              # DB + verify + packs + manife
 python scripts/pipeline.py --offline --skip-packs  # no packs or manifests
 python scripts/pipeline.py --offline --skip-docs   # skip readme + site generation
 python scripts/pipeline.py --offline --target switch  # filter by hardware target
+python scripts/pipeline.py --offline --resume      # start again where the last run stopped
 python scripts/pipeline.py --offline --with-truth  # include truth generation + diff
 python scripts/pipeline.py --offline --with-export # include native format export
 python scripts/pipeline.py --check-buildbot        # online run + buildbot freshness check
@@ -26,6 +27,13 @@ python scripts/pipeline.py --check-buildbot        # online run + buildbot fresh
 `--offline` skips the data directory refresh, so on a fresh clone run
 `python scripts/refresh_data_dirs.py` once first. A run that builds packs with no
 data directory cached is refused before step 0.
+
+`--resume` keeps the steps the last offline run finished, up to the first that
+failed or was cut. It starts from step 0 when a file the steps read has changed,
+and runs a step again when a file it wrote has changed. Steps 7 to 8b always run.
+
+A step whose interpreter crashes is run once more, and the summary names it. A
+step that fails is not.
 
 `--with-export` online passes `--fetch` to step 2e, which downloads each
 platform's own file and patches it. Offline that file must already be in
@@ -71,6 +79,7 @@ Pipeline flags:
 | `--offline` | skip every step that needs the network (2, 2a, 2a2, 2b, 2b2), and pack only the release assets already in `.cache/large/` |
 | `--skip-packs` | skip steps 4, 4b, 4c, 5 and 6. Steps 4d and 4e still run, and README and site are still rewritten unless `--skip-docs` is given too |
 | `--skip-docs` | skip steps 7, 8 and 8b |
+| `--resume` | keep the steps the last offline run finished while nothing they read or wrote has changed. Refused without `--offline` and with `--skip-packs` |
 | `--target TARGET` | filter verify, packs and truth by hardware target |
 | `--source {platform,truth,full}` | pack file source, passed through to `generate_pack.py`. Refused with `--skip-packs` |
 | `--all-variants` | build the 6 source x required combinations. Refused with `--skip-packs` and with `--source` |
@@ -1388,6 +1397,7 @@ before a release (wiki/release-process.md). Its lines stay in
 | `games/` | What `game_rules.py` and `generate_games_index.py` run: the checks of the region and extra-file rules against the profiles and header readers, and each part of `install/games/` (setups, fallback sets, systems, arcade, the index and its coverage floors) |
 | `retired_files.py` | The record of files that left the collection, `retired.json`, which `generate_db.py` appends to and the site's lookup reads. `--backfill` rebuilds it from the history of `database.json` since content addresses were published (`--output` names another file) |
 | `dedup.py` | Deduplicate `bios/` (`--dry-run`, `--bios-dir`): byte-identical copies are deleted and one kept. Identical MAME sets under other names stay one file, named in `mame_clones.json`. Trees addressed by path are left alone (`NODEDUP_DIRS`), under a folder of that name at any depth: BBK, Bungie, C-Dogs SDL, Ikemen GO, mame, PinMAME, RPG Maker, ScummVM, Softdisk, TheXTech, splitwolf, Theme Hospital, c64-emu, opentyrian, tzdata |
+| `check_consistency.py` | One comparison of pipeline step 5 (`--part`): what verify reports against what the packs hold |
 | `identity.py` | One content filed under two identities: groups `bios/` by content and reports a group that crosses manufacturers outside `KNOWN_SHARED` (`--strict` exits 1, pipeline step 3a) |
 | `slots.py` | Destinations the platform and a core both claim, and how the pack settles each (`--platform`, `--target`, `--json`, `--strict`, and pipeline step 3b passes the run's own `--target`) |
 | `region_audit.py` | Confront every profile `region:` with the regions No-Intro names for the same dump (`--json`, `--db`, `--emulators-dir`). An opinion, never an authority: the code decides, and a disagreement is a line to read in the emulator's source |
@@ -1463,6 +1473,7 @@ Further options, by script:
 | `migrate.py` | `--dry-run`, `--include-branches` also reads BIOS files from every remote branch |
 | `provenance_report.py` | `--provenance-dir`, `--write-derivable PATH` (with `--derive`, and the pipeline writes `derivable.json`) |
 | `refresh_stale.py` | `--freshness-arg FLAG` passes a flag through to `check_freshness.py`, repeatable. `--findings FILE` reads a saved `check_freshness.py --json` report instead of running it, kept to the `--only` areas |
+| `check_consistency.py` | `--part counts\|destinations\|emulator-packs\|narrowed-packs\|split-packs`, `--destinations` and `--counts` (the records the first two read), `--full-narrowings` |
 | `bundled_only.py` | `--strict` (exit 1 while a collected file only an emulator install provides remains, pipeline step 4d), `--json`, `--install-dir`. Lists every copy of such a file, the database keeping one path per content |
 | `release_record.py` | `--install-dir` (manifests the archives are held against), `--platforms-dir` (registry the full pack names are rebuilt from: any other pack in the directory is refused), `--output` |
 | `release_notes.py` | `--whats-new FILE` (required, appended as written), `--record`, `--platforms-dir`, `--output` |

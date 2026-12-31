@@ -240,7 +240,8 @@ class PipelineComparesTheSplitParts(unittest.TestCase):
     def test_step_five_runs_the_comparison(self):
         source = script_source("pipeline.py")
         step = source[source.index("# Step 5: Consistency check"):source.index("# Step 6:")]
-        self.assertIn("check_split_packs(", step)
+        self.assertIn("for part in PARTS:", step)
+        self.assertIn("return check_split_packs()", source)
 
 
 if __name__ == "__main__":
