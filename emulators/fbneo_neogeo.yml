@@ -74,7 +74,8 @@ data_directories:
   - ref: fbneo-cheats
     destination: fbneo/cheats
     required: false
-    # The running driver's <name>.ini, .dat and MAME <name>.xml, and cheat.dat.
+    # The running driver's <name>.ini, .dat and MAME <name>.xml, cheat.dat and
+    # wayder_cheat.dat.
     systems: [arcade]
     source_ref: "source src/burner/conc.cpp:181-190, src/burner/conc.cpp:835-849, src/burner/conc.cpp:2113-2122, src/burner/conc.cpp:2164-2182"
 

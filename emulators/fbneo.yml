@@ -77,8 +77,8 @@ data_directories:
     unread_on: [romm]
     destination: fbneo/cheats
     required: false
-    # The running driver's <name>.ini, .dat and MAME <name>.xml, and cheat.dat,
-    # cheatnes.dat (NES drivers) or cheatsnes.dat (SNES drivers), which name
+    # The running driver's <name>.ini, .dat and MAME <name>.xml, wayder_cheat.dat
+    # and cheat.dat, cheatnes.dat (NES drivers) or cheatsnes.dat (SNES drivers), which name
     # drivers: the tree holds arcade sets and md_, pce_, tg_ and sgx_ drivers.
     systems: [arcade, sega-megadrive, nec-pc-engine, nec-supergrafx, nintendo-nes, nintendo-snes]
     source_ref: "source src/burner/conc.cpp:181-190, src/burner/conc.cpp:835-849, src/burner/conc.cpp:2113-2122, src/burner/conc.cpp:2164-2182, src/burn/drv/megadrive/d_megadrive.cpp:538-539, src/burn/drv/pce/d_pce.cpp:346-347, src/burn/drv/pce/d_pce.cpp:7275-7276, src/burn/drv/pce/d_pce.cpp:9202-9203"
@@ -157,6 +157,13 @@ notes: |
   src/burn/drv/neogeo/neo_run.cpp:4297). MAME layout artwork is read from
   artwork/<set>.zip, .7z or folder, then from artwork/artwork.zip
   (src/burn/burn_artwork.cpp:489-558).
+  Sprite transparency of the CPS drivers is read from blend/<set>.bld, then
+  the parent's (src/burn/drv/capcom/cps_obj.cpp:60-69). Patches are the .dat
+  files of ips/<set>/ and RomData files the .dat files of romdata/.
+  path/ips_path.opt and path/romdata_path.opt, or the same files beside the
+  content, name more folders
+  (src/burner/libretro/ips_manager.cpp:64-74, 237-285,
+  src/burner/libretro/romdata.cpp:44-54, 460-505).
 
 files:
   # -------------------------------------------------------
