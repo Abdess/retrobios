@@ -3,15 +3,15 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/libretro-pcem"
 upstream: "https://github.com/sarah-walker-pcem/pcem"
-profiled_date: "2026-03-24"
-source_commit: "e07923e902dcedcf65a502fb3f14e75b9ded5271"
-upstream_commit: "10739b9618e388a5bf8c21e752f12b3952fa83e1"
-upstream_frozen: "The port took PCem mainline patches by hand until 2016-04-13 (libretro-pcem c9f3593f, 223f434f), which carry this commit of 2016-04-12 and none after it."
-core_version: "v10.1"
+profiled_date: "2026-12-31"
+source_commit: "c50321b9823af5a5d9dffcde23e262cfc5df979f"
+upstream_commit: "aba65f98e4318bede286238c4f888bc90302f935"
+upstream_frozen: "The port embeds the PCem dev tree at this commit, the one its upstream.version file names, brought in by libretro-pcem ebb8ae9 on 2026-12-16. Later PCem commits are not in the core."
+core_version: "v18"
 version_basis:
   kind: file
-  path: "configure.ac"
-  pattern: '^AC_INIT\(PCem,\s*([^,\s]+),'
+  path: "src/Makefile.libretro"
+  pattern: 'PCEM_VERSION_STRING=\\"([^\\"]+)\\"'
 display_name: "PC (PCem)"
 cores: [pcem]
 systems:
@@ -24,935 +24,2486 @@ systems:
 
 notes:
   rom_structure: >
-    All ROM files are loaded relative to the RetroArch system directory via
-    romfopen(). Machine BIOS ROMs go in roms/<machine_name>/ subdirectories.
-    Video card ROMs go directly in roms/ (or roms/<card>/ for some).
-    Which ROMs are needed depends on the selected machine model and video card.
+    Everything sits under pcem/ in the RetroArch system directory. romfopen()
+    opens pcem/roms/<file>: the machine sets in a folder of their own, most
+    card ROMs at the root. Outside Windows a name that does not match is
+    looked up again without case, one path component at a time (source
+    src/flash/rom.c:16-75).
   minimum_requirement: >
-    At minimum, mda.rom (font) and one machine BIOS set are required.
-    The video card ROM for the selected GPU is also needed unless the machine
-    has built-in video (PCjr, Tandy, Amstrad, Acer 386SX, PS/1).
+    One complete machine set. retro_load_game() tries every set and refuses to
+    start when none is complete (source src/libretro/libretro.c:1382-1393,
+    src/libretro/libretro.c:1514-1528). Only the machines whose ROMs are there
+    are offered. No size or hash is checked.
+  card_roms: >
+    A machine without graphics of its own also needs a card. MDA, CGA,
+    Hercules and the other text adapters draw from mda.rom, the rest read a
+    video BIOS. The core options list the graphics and sound cards whose ROMs
+    are there and put a hard disk on IDE, or on the XTIDE of an XT (source
+    src/libretro/libretro.c:996). The other disk controllers are chosen in a
+    PCem configuration (.cfg) loaded as content.
   libretro_version: >
-    The libretro port is PCem-mooch v11, a community fork based on PCem v10.1.
-    Upstream PCem has evolved to v17 with many more machines and devices.
+    The port is PCem v18 with a frontend of its own, src/libretro/libretro.c,
+    in place of the SDL2 and wxWidgets ones.
   nvr_files: >
-    NVR files are CMOS/NVRAM templates providing pre-configured BIOS settings.
-    Shipped with the PCem distribution. Without them the BIOS starts with blank
-    CMOS (user must manually configure). The emulator also writes these back on
-    shutdown.
+    The core carries 44 default CMOS and EEPROM files and writes those that
+    are missing to pcem/nvr/default/ at start, keeping any file already there
+    (source src/libretro/libretro.c:1339-1355). A machine then saves its own
+    copy as pcem/nvr/<configuration>.<file>, read before the default (source
+    src/devices/nvr.c:41-64). europc.nvr, ibmps2_m60.nvr, ibmps2_m65sx.nvr,
+    ibmps2_m70.nvr and ibmps2_m70_sec.nvr are written with the others and no
+    code reads them.
   runtime_state: >
-    The emulator creates additional state files during operation: ATI EEPROM
-    (ati18800.nvr, ati28800.nvr, mach64.nvr), Intel flash (dmi.bin, escd.bin
-    per Pentium machine). These are emulator-generated and not included here.
+    The core writes pcem/pcem.cfg, pcem/configs/libretro.cfg from its options,
+    the CMOS and EEPROM files at exit, and flash.bin beside the BIOS of the
+    boards with a flash chip.
   info_divergence: >
-    The .info declares zero firmware (no firmware_count field). The core
-    actually loads 89+ ROM files plus NVR/EEPROM templates.
+    The .info declares no firmware.
 
 files:
   # ========================================================
-  # FONT ROM (always loaded)
+  # FONT ROMS (loaded by every start)
   # ========================================================
   - name: "MDA font ROM"
-    path: "mda.rom"
+    path: "pcem/roms/mda.rom"
     required: true
     note: >
-      MDA/Hercules character generator ROM. Loaded unconditionally by loadbios()
-      via loadfont() at startup, regardless of selected video card.
-    source_ref: "source src/mem.c:107"
+      MDA, Hercules and CGA character generator (8 KB). loadbios() loads it
+      before any machine ROM, whichever machine and card are selected. Without
+      it loadfont() returns and those adapters have no glyphs.
+    source_ref: "source src/memory/mem_bios.c:59"
+
+  - name: "Wyse 700 font ROM"
+    path: "pcem/roms/wy700.rom"
+    required: false
+    note: "Character generator of the Wyse 700 card (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:60"
+
+  - name: "MDSI Genius font ROM"
+    path: "pcem/roms/8x12.bin"
+    required: false
+    note: >
+      Character generator of the MDSI Genius card (4 KB). The card is offered
+      only when the file is there.
+    source_ref: "source src/memory/mem_bios.c:61, src/video/vid_genius.c:555"
+
+  - name: "Image Manager 1024 font ROM"
+    path: "pcem/roms/im1024font.bin"
+    required: false
+    note: "Character generator of the Image Manager 1024 card."
+    source_ref: "source src/memory/mem_bios.c:62"
 
   # ========================================================
-  # XT-IDE BIOS (optional, loaded for XT-class machines)
+  # HARD DISK CONTROLLER ROMS (selected by hdd_controller)
   # ========================================================
   - name: "XT-IDE BIOS"
-    path: "roms/ide_xt.bin"
+    path: "pcem/roms/ide_xt.bin"
     required: false
     note: >
-      XT-IDE Universal BIOS for XT-class machines. Loaded as option ROM at
-      0xC8000. Used by IBM PC, IBM XT, Generic XT, DTK XT, AMI XT,
-      Tandy, Amstrad, Euro PC, Olivetti, PC2086, PC3086, and other XT clones.
-    source_ref: "source src/mem.c:60-72"
+      XTIDE Universal BIOS, the option ROM of the XTIDE hard disk controller,
+      mapped at 0xC8000. The controller is offered only when the file is
+      there.
+    source_ref: "source src/ide/xtide.c:77, src/ide/xtide.c:112"
 
   - name: "AT-IDE BIOS"
-    path: "roms/ide_at.bin"
+    path: "pcem/roms/ide_at.bin"
     required: false
     note: >
-      XT-IDE Universal BIOS for AT-class machines. Loaded as option ROM.
-      Used by IBM AT, Compaq Deskpro 386, Phoenix 386, DTK 386.
-    source_ref: "source src/mem.c:74-86"
+      XTIDE Universal BIOS for AT machines, the option ROM of the XTIDE (AT)
+      hard disk controller, mapped at 0xC8000.
+    source_ref: "source src/ide/xtide.c:90, src/ide/xtide.c:114"
 
   - name: "AT-IDE BIOS v1.1.5"
-    path: "roms/ide_at_1_1_5.bin"
+    path: "pcem/roms/ide_at_1_1_5.bin"
     required: false
     note: >
-      XT-IDE Universal BIOS v1.1.5 for AT-class machines.
-      Used specifically by IBM PS/1 model 2011.
-    source_ref: "source src/mem.c:88-100"
+      XTIDE Universal BIOS v1.1.5, the option ROM of the XTIDE (PS/1) hard
+      disk controller, mapped at 0xC8000.
+    source_ref: "source src/ide/xtide.c:100, src/ide/xtide.c:116"
+
+  - name: "IBM Fixed Disk Adapter (Xebec) BIOS"
+    path: "pcem/roms/ibm_xebec_62x0822_1985.bin"
+    required: false
+    note: "Option ROM of the MFM Fixed Disk Adapter (Xebec)."
+    source_ref: "source src/mfm/mfm_xebec.c:757, src/mfm/mfm_xebec.c:778"
+
+  - name: "DTC 5150X BIOS"
+    path: "pcem/roms/dtc_cxd21a.bin"
+    required: false
+    note: "Option ROM of the DTC 5150X MFM controller."
+    source_ref: "source src/mfm/mfm_xebec.c:795, src/mfm/mfm_xebec.c:803"
+
+  - name: "Western Digital WD1007V-SE1 BIOS"
+    path: "pcem/roms/62-000279-061.bin"
+    required: false
+    note: "Option ROM of the WD1007V-SE1 ESDI controller."
+    source_ref: "source src/devices/esdi_at.c:700, src/devices/esdi_at.c:722"
+
+  - name: "IBM ESDI Fixed Disk Controller ROM even"
+    path: "pcem/roms/90x8970.bin"
+    required: false
+    note: "IBM ESDI Fixed Disk Controller (MCA) option ROM, even bytes. Paired with 90x8969.bin."
+    source_ref: "source src/hdd/hdd_esdi.c:852, src/hdd/hdd_esdi.c:881"
+
+  - name: "IBM ESDI Fixed Disk Controller ROM odd"
+    path: "pcem/roms/90x8969.bin"
+    required: false
+    note: "IBM ESDI Fixed Disk Controller (MCA) option ROM, odd bytes. Paired with 90x8970.bin."
+    source_ref: "source src/hdd/hdd_esdi.c:852, src/hdd/hdd_esdi.c:881"
+
+  - name: "Longshine LCS-6821N BIOS"
+    path: "pcem/roms/Longshine LCS-6821N - BIOS version 1.04.bin"
+    required: false
+    note: "Option ROM of the Longshine LCS-6821N SCSI controller."
+    source_ref: "source src/scsi/scsi_53c400.c:690, src/scsi/scsi_53c400.c:726"
+
+  - name: "Rancho RT1000B BIOS"
+    path: "pcem/roms/Rancho_RT1000_RTBios_version_8.10R.bin"
+    required: false
+    note: "Option ROM of the Rancho RT1000B SCSI controller."
+    source_ref: "source src/scsi/scsi_53c400.c:691, src/scsi/scsi_53c400.c:728"
+
+  - name: "Trantor T130B BIOS"
+    path: "pcem/roms/trantor_t130b_bios_v2.14.bin"
+    required: false
+    note: "Option ROM of the Trantor T130B SCSI controller."
+    source_ref: "source src/scsi/scsi_53c400.c:697, src/scsi/scsi_53c400.c:730"
+
+  - name: "Adaptec AHA-1542C BIOS"
+    path: "pcem/roms/adaptec_aha1542c_bios_534201-00.bin"
+    required: false
+    note: "Option ROM of the Adaptec AHA-1542C SCSI controller."
+    source_ref: "source src/scsi/scsi_aha1540.c:2126, src/scsi/scsi_aha1540.c:2201"
+
+  - name: "BusLogic BT-545S BIOS"
+    path: "pcem/roms/BusLogic_BT-545S_U15_27128_5002026-4.50.bin"
+    required: false
+    note: "Option ROM of the BusLogic BT-545S SCSI controller."
+    source_ref: "source src/scsi/scsi_aha1540.c:2169, src/scsi/scsi_aha1540.c:2203"
+
+  - name: "IBM SCSI Adapter with Cache ROM U68"
+    path: "pcem/roms/92F2244.U68"
+    required: false
+    note: "IBM SCSI Adapter with Cache (MCA) option ROM. Paired with 92F2245.U69."
+    source_ref: "source src/scsi/scsi_ibm.c:1139, src/scsi/scsi_ibm.c:1174"
+
+  - name: "IBM SCSI Adapter with Cache ROM U69"
+    path: "pcem/roms/92F2245.U69"
+    required: false
+    note: "IBM SCSI Adapter with Cache (MCA) option ROM. Paired with 92F2244.U68."
+    source_ref: "source src/scsi/scsi_ibm.c:1139, src/scsi/scsi_ibm.c:1174"
 
   # ========================================================
   # MACHINE BIOS ROMs - IBM
   # ========================================================
   - name: "IBM PC BIOS"
-    path: "roms/ibmpc/pc102782.bin"
+    path: "pcem/roms/ibmpc/pc102782.bin"
     required: false
     note: "IBM 5150 PC BIOS dated 10/27/82 (8 KB)."
-    source_ref: "source src/mem.c:382-386"
+    source_ref: "source src/memory/mem_bios.c:544-549"
+
+  - name: "IBM PC BASIC C1.1 (combined)"
+    path: "pcem/roms/ibmpc/ibm-basic-1.10.rom"
+    required: false
+    note: "IBM Cassette BASIC C1.1 in one image (32 KB). Tried before the four basicc11 banks."
+    source_ref: "source src/memory/mem_bios.c:20-22, src/memory/mem_bios.c:550"
 
   - name: "IBM PC BASIC C1.1 F6"
-    path: "roms/ibmpc/basicc11.f6"
+    path: "pcem/roms/ibmpc/basicc11.f6"
     required: false
-    note: "IBM Cassette BASIC C1.1 ROM, bank F6. Optional for IBM PC."
-    source_ref: "source src/mem.c:387-388"
+    note: >
+      IBM Cassette BASIC C1.1 ROM, bank F6 (8 KB). The machine starts without
+      BASIC, but once this bank is there the set is refused unless F8, FA and
+      FC are too.
+    source_ref: "source src/memory/mem_bios.c:23-28, src/memory/mem_bios.c:550"
 
   - name: "IBM PC BASIC C1.1 F8"
-    path: "roms/ibmpc/basicc11.f8"
+    path: "pcem/roms/ibmpc/basicc11.f8"
     required: false
-    note: "IBM Cassette BASIC C1.1 ROM, bank F8."
-    source_ref: "source src/mem.c:391-393"
+    note: "IBM Cassette BASIC C1.1 ROM, bank F8 (8 KB)."
+    source_ref: "source src/memory/mem_bios.c:29-34, src/memory/mem_bios.c:550"
 
   - name: "IBM PC BASIC C1.1 FA"
-    path: "roms/ibmpc/basicc11.fa"
+    path: "pcem/roms/ibmpc/basicc11.fa"
     required: false
-    note: "IBM Cassette BASIC C1.1 ROM, bank FA."
-    source_ref: "source src/mem.c:395-397"
+    note: "IBM Cassette BASIC C1.1 ROM, bank FA (8 KB)."
+    source_ref: "source src/memory/mem_bios.c:35-40, src/memory/mem_bios.c:550"
 
   - name: "IBM PC BASIC C1.1 FC"
-    path: "roms/ibmpc/basicc11.fc"
+    path: "pcem/roms/ibmpc/basicc11.fc"
     required: false
-    note: "IBM Cassette BASIC C1.1 ROM, bank FC."
-    source_ref: "source src/mem.c:399-401"
+    note: "IBM Cassette BASIC C1.1 ROM, bank FC (8 KB)."
+    source_ref: "source src/memory/mem_bios.c:41-46, src/memory/mem_bios.c:550"
 
   - name: "IBM XT BIOS (combined)"
-    path: "roms/ibmxt/xt.rom"
+    path: "pcem/roms/ibmxt/xt.rom"
     required: false
     note: >
-      IBM 5160 XT BIOS (64 KB combined ROM). Fallback: if this file
-      is missing, the core tries the split ROMs 5000027.u19 + 1501512.u18.
-    source_ref: "source src/mem.c:203-222"
+      IBM 5160 XT BIOS (64 KB combined ROM). Fallback: if this file is
+      missing, the core tries the split ROMs 5000027.u19 + 1501512.u18.
+    source_ref: "source src/memory/mem_bios.c:167-175"
 
   - name: "IBM XT BIOS U19"
-    path: "roms/ibmxt/5000027.u19"
+    path: "pcem/roms/ibmxt/5000027.u19"
     required: false
     note: "IBM XT BIOS low chip. Used when xt.rom is not present."
-    source_ref: "source src/mem.c:206"
+    source_ref: "source src/memory/mem_bios.c:169-175"
 
   - name: "IBM XT BIOS U18"
-    path: "roms/ibmxt/1501512.u18"
+    path: "pcem/roms/ibmxt/1501512.u18"
     required: false
     note: "IBM XT BIOS high chip. Used when xt.rom is not present."
-    source_ref: "source src/mem.c:207"
+    source_ref: "source src/memory/mem_bios.c:170-175"
 
   - name: "IBM PCjr BIOS"
-    path: "roms/ibmpcjr/bios.rom"
+    path: "pcem/roms/ibmpcjr/bios.rom"
     required: false
-    note: "IBM PCjr BIOS (64 KB). Required for PCjr machine model."
-    source_ref: "source src/mem.c:226-229"
+    note: "IBM PCjr BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:186-190"
 
   - name: "IBM AT BIOS U27"
-    path: "roms/ibmat/62x0820.u27"
+    path: "pcem/roms/ibmat/62x0820.u27"
     required: false
     note: "IBM 5170 AT BIOS low chip. Paired with 62x0821.u47."
-    source_ref: "source src/mem.c:299"
+    source_ref: "source src/memory/mem_bios.c:295-303"
 
   - name: "IBM AT BIOS U47"
-    path: "roms/ibmat/62x0821.u47"
+    path: "pcem/roms/ibmat/62x0821.u47"
     required: false
     note: "IBM 5170 AT BIOS high chip. Paired with 62x0820.u27."
-    source_ref: "source src/mem.c:300"
+    source_ref: "source src/memory/mem_bios.c:296-303"
 
   - name: "IBM PS/1 model 2011 BIOS"
-    path: "roms/ibmps1es/f80000.bin"
+    path: "pcem/roms/ibmps1es/f80000.bin"
     required: false
     note: >
-      IBM PS/1 model 2011 BIOS (128 KB). 64 KB is read from offset 0x60000.
-      Also loaded separately by PS/1 motherboard init as a high ROM at 0xF80000.
-    source_ref: "source src/mem.c:513-517, source src/ps1.c:127-128"
+      IBM PS/1 model 2011 ROM (512 KB). loadbios() takes the last 128 KB as
+      the BIOS and the board maps the whole image at 0xF80000.
+    source_ref: "source src/memory/mem_bios.c:697-702, src/models/ps1.c:132"
+
+  - name: "IBM PS/1 model 2121 BIOS"
+    path: "pcem/roms/ibmps1_2121/fc0000.bin"
+    required: false
+    note: >
+      IBM PS/1 model 2121 ROM (256 KB). loadbios() takes 128 KB of it as the
+      BIOS and the board maps the whole image at 0xFC0000.
+    source_ref: "source src/memory/mem_bios.c:708-713, src/models/ps1.c:276"
+
+  - name: "IBM PS/1 model 2133 BIOS"
+    path: "pcem/roms/ibmps1_2133/PS1_2133_52G2974_ROM.bin"
+    required: false
+    note: "IBM PS/1 model 2133 (EMEA 451) BIOS (128 KB)."
+    source_ref: "source src/memory/mem_bios.c:1194-1198"
+
+  - name: "IBM XT model 286 BIOS U34"
+    path: "pcem/roms/ibmxt286/BIOS_5162_21APR86_U34_78X7460_27256.BIN"
+    required: false
+    note: "IBM 5162 XT model 286 BIOS, even bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:866-874"
+
+  - name: "IBM XT model 286 BIOS U35"
+    path: "pcem/roms/ibmxt286/BIOS_5162_21APR86_U35_78X7461_27256.BIN"
+    required: false
+    note: "IBM 5162 XT model 286 BIOS, odd bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:867-874"
+
+  - name: "IBM PS/2 model 30-286 BIOS"
+    path: "pcem/roms/ibmps2_m30_286/33f5381a.bin"
+    required: false
+    note: "IBM PS/2 model 30-286 BIOS (128 KB)."
+    source_ref: "source src/memory/mem_bios.c:797-801"
+
+  - name: "IBM PS/2 model 50 BIOS ZM14"
+    path: "pcem/roms/i8550021/90x7423.zm14"
+    required: false
+    note: "IBM PS/2 model 50 BIOS, lower half, even bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:806-814"
+
+  - name: "IBM PS/2 model 50 BIOS ZM16"
+    path: "pcem/roms/i8550021/90x7426.zm16"
+    required: false
+    note: "IBM PS/2 model 50 BIOS, lower half, odd bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:807-814"
+
+  - name: "IBM PS/2 model 50 BIOS ZM13"
+    path: "pcem/roms/i8550021/90x7420.zm13"
+    required: false
+    note: "IBM PS/2 model 50 BIOS, upper half, even bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:816-824"
+
+  - name: "IBM PS/2 model 50 BIOS ZM18"
+    path: "pcem/roms/i8550021/90x7429.zm18"
+    required: false
+    note: "IBM PS/2 model 50 BIOS, upper half, odd bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:817-824"
+
+  - name: "IBM PS/2 model 55SX BIOS ZM41"
+    path: "pcem/roms/i8555081/33f8146.zm41"
+    required: false
+    note: "IBM PS/2 model 55SX BIOS, even bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:830-838"
+
+  - name: "IBM PS/2 model 55SX BIOS ZM40"
+    path: "pcem/roms/i8555081/33f8145.zm40"
+    required: false
+    note: "IBM PS/2 model 55SX BIOS, odd bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:831-838"
+
+  - name: "IBM PS/2 model 70 type 3 BIOS even"
+    path: "pcem/roms/ibmps2_m70_type3/70-a_even.bin"
+    required: false
+    note: "IBM PS/2 model 70 (type 3) BIOS, even bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:1104-1112"
+
+  - name: "IBM PS/2 model 70 type 3 BIOS odd"
+    path: "pcem/roms/ibmps2_m70_type3/70-a_odd.bin"
+    required: false
+    note: "IBM PS/2 model 70 (type 3) BIOS, odd bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:1105-1112"
+
+  - name: "IBM PS/2 model 70 type 4 BIOS even"
+    path: "pcem/roms/ibmps2_m70_type4/70-b_even.bin"
+    required: false
+    note: "IBM PS/2 model 70 (type 4) BIOS, even bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:1118-1126"
+
+  - name: "IBM PS/2 model 70 type 4 BIOS odd"
+    path: "pcem/roms/ibmps2_m70_type4/70-b_odd.bin"
+    required: false
+    note: "IBM PS/2 model 70 (type 4) BIOS, odd bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:1119-1126"
+
+  - name: "IBM PS/2 model 80 BIOS even"
+    path: "pcem/roms/i8580111/15f6637.bin"
+    required: false
+    note: "IBM PS/2 model 80 BIOS, even bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:844-852"
+
+  - name: "IBM PS/2 model 80 BIOS odd"
+    path: "pcem/roms/i8580111/15f6639.bin"
+    required: false
+    note: "IBM PS/2 model 80 BIOS, odd bytes (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:845-852"
 
   # ========================================================
   # MACHINE BIOS ROMs - Tandy
   # ========================================================
   - name: "Tandy 1000 BIOS"
-    path: "roms/tandy/tandy1t1.020"
+    path: "pcem/roms/tandy/tandy1t1.020"
     required: false
     note: "Tandy 1000 BIOS v01.020 (64 KB)."
-    source_ref: "source src/mem.c:165-168"
+    source_ref: "source src/memory/mem_bios.c:130-134"
 
   - name: "Tandy 1000 HX BIOS"
-    path: "roms/tandy1000hx/v020000.u12"
+    path: "pcem/roms/tandy1000hx/v020000.u12"
     required: false
     note: "Tandy 1000 HX BIOS (128 KB)."
-    source_ref: "source src/mem.c:172-176"
+    source_ref: "source src/memory/mem_bios.c:137-141"
 
   - name: "Tandy 1000 SL/2 BIOS low"
-    path: "roms/tandy1000sl2/8079047.hu1"
+    path: "pcem/roms/tandy1000sl2/8079047.hu1"
     required: false
     note: >
-      Tandy 1000 SL/2 BIOS low chip. Paired with 8079048.hu2.
-      Also loaded by tandy_rom.c for full bank-switched ROM (512 KB).
-    source_ref: "source src/mem.c:180, source src/tandy_rom.c:58"
+      Tandy 1000 SL/2 ROM, even bytes. loadbios() reads the BIOS from it and
+      the paged ROM device maps the whole pair.
+    source_ref: "source src/memory/mem_bios.c:145-155, src/flash/tandy_rom.c:53"
 
   - name: "Tandy 1000 SL/2 BIOS high"
-    path: "roms/tandy1000sl2/8079048.hu2"
+    path: "pcem/roms/tandy1000sl2/8079048.hu2"
     required: false
-    note: >
-      Tandy 1000 SL/2 BIOS high chip. Paired with 8079047.hu1.
-      Also loaded by tandy_rom.c for full bank-switched ROM (512 KB).
-    source_ref: "source src/mem.c:181, source src/tandy_rom.c:59"
+    note: "Tandy 1000 SL/2 ROM, odd bytes. Paired with 8079047.hu1."
+    source_ref: "source src/memory/mem_bios.c:146-155, src/flash/tandy_rom.c:54"
 
   # ========================================================
   # MACHINE BIOS ROMs - Amstrad / Sinclair
   # ========================================================
   - name: "Amstrad PC1512 BIOS low"
-    path: "roms/pc1512/40043.v1"
+    path: "pcem/roms/pc1512/40043.v1"
     required: false
     note: "Amstrad PC1512 BIOS low chip."
-    source_ref: "source src/mem.c:121"
+    source_ref: "source src/memory/mem_bios.c:75-83"
 
   - name: "Amstrad PC1512 BIOS high"
-    path: "roms/pc1512/40044.v1"
+    path: "pcem/roms/pc1512/40044.v1"
     required: false
     note: "Amstrad PC1512 BIOS high chip."
-    source_ref: "source src/mem.c:122"
+    source_ref: "source src/memory/mem_bios.c:76-83"
 
   - name: "Amstrad PC1512 font ROM"
-    path: "roms/pc1512/40078.ic127"
+    path: "pcem/roms/pc1512/40078.ic127"
     required: false
     note: "Amstrad PC1512 character generator ROM."
-    source_ref: "source src/mem.c:132"
+    source_ref: "source src/memory/mem_bios.c:85"
 
   - name: "Amstrad PC1640 BIOS low"
-    path: "roms/pc1640/40044.v3"
+    path: "pcem/roms/pc1640/40044.v3"
     required: false
     note: "Amstrad PC1640 BIOS low chip."
-    source_ref: "source src/mem.c:135"
+    source_ref: "source src/memory/mem_bios.c:88-96"
 
   - name: "Amstrad PC1640 BIOS high"
-    path: "roms/pc1640/40043.v3"
+    path: "pcem/roms/pc1640/40043.v3"
     required: false
     note: "Amstrad PC1640 BIOS high chip."
-    source_ref: "source src/mem.c:136"
+    source_ref: "source src/memory/mem_bios.c:89-96"
 
   - name: "Amstrad PC1640 video BIOS"
-    path: "roms/pc1640/40100"
+    path: "pcem/roms/pc1640/40100"
     required: false
-    note: "Amstrad PC1640 built-in EGA video BIOS. Also used by vid_pc1640 device."
-    source_ref: "source src/mem.c:145, source src/vid_pc1640.c:124"
+    note: "Amstrad PC1640 built-in EGA video BIOS. The machine is refused without it."
+    source_ref: "source src/memory/mem_bios.c:98-101, src/video/vid_pc1640.c:99"
 
   - name: "Sinclair PC200 BIOS high"
-    path: "roms/pc200/pc20v2.1"
+    path: "pcem/roms/pc200/pc20v2.1"
     required: false
     note: "Sinclair PC200 BIOS high chip."
-    source_ref: "source src/mem.c:151"
+    source_ref: "source src/memory/mem_bios.c:104-112"
 
   - name: "Sinclair PC200 BIOS low"
-    path: "roms/pc200/pc20v2.0"
+    path: "pcem/roms/pc200/pc20v2.0"
     required: false
     note: "Sinclair PC200 BIOS low chip."
-    source_ref: "source src/mem.c:152"
+    source_ref: "source src/memory/mem_bios.c:105-112"
 
   - name: "Sinclair PC200 font ROM"
-    path: "roms/pc200/40109.bin"
+    path: "pcem/roms/pc200/40109.bin"
     required: false
     note: "Sinclair PC200 character generator ROM."
-    source_ref: "source src/mem.c:162"
+    source_ref: "source src/memory/mem_bios.c:114"
 
   - name: "Amstrad PC2086 BIOS low"
-    path: "roms/pc2086/40179.ic129"
+    path: "pcem/roms/pc2086/40179.ic129"
     required: false
     note: "Amstrad PC2086 BIOS low chip."
-    source_ref: "source src/mem.c:261"
+    source_ref: "source src/memory/mem_bios.c:248-258"
 
   - name: "Amstrad PC2086 BIOS high"
-    path: "roms/pc2086/40180.ic132"
+    path: "pcem/roms/pc2086/40180.ic132"
     required: false
     note: "Amstrad PC2086 BIOS high chip."
-    source_ref: "source src/mem.c:262"
+    source_ref: "source src/memory/mem_bios.c:249-258"
 
   - name: "Amstrad PC2086 video BIOS"
-    path: "roms/pc2086/40186.ic171"
+    path: "pcem/roms/pc2086/40186.ic171"
     required: false
-    note: "Amstrad PC2086 Paradise PVGA1A video BIOS."
-    source_ref: "source src/mem.c:273, source src/vid_paradise.c:329"
+    note: "Amstrad PC2086 Paradise PVGA1A video BIOS. The machine is refused without it."
+    source_ref: "source src/memory/mem_bios.c:260-263, src/video/vid_paradise.c:319"
 
   - name: "Amstrad PC3086 BIOS"
-    path: "roms/pc3086/fc00.bin"
+    path: "pcem/roms/pc3086/fc00.bin"
     required: false
     note: "Amstrad PC3086 system BIOS (16 KB)."
-    source_ref: "source src/mem.c:281"
+    source_ref: "source src/memory/mem_bios.c:268-272"
 
   - name: "Amstrad PC3086 video BIOS"
-    path: "roms/pc3086/c000.bin"
+    path: "pcem/roms/pc3086/c000.bin"
     required: false
-    note: "Amstrad PC3086 Paradise PVGA1A video BIOS."
-    source_ref: "source src/mem.c:285, source src/vid_paradise.c:338"
+    note: "Amstrad PC3086 Paradise PVGA1A video BIOS. The machine is refused without it."
+    source_ref: "source src/memory/mem_bios.c:273-276, src/video/vid_paradise.c:327"
+
+  - name: "Amstrad PC5086 BIOS"
+    path: "pcem/roms/pc5086/sys_rom.bin"
+    required: false
+    note: "Amstrad PC5086 system BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:281-285"
+
+  - name: "Amstrad PPC512/640 BIOS 40107"
+    path: "pcem/roms/ppc512/40107.v2"
+    required: false
+    note: "Amstrad PPC512/640 BIOS, even bytes (8 KB)."
+    source_ref: "source src/memory/mem_bios.c:117-125"
+
+  - name: "Amstrad PPC512/640 BIOS 40108"
+    path: "pcem/roms/ppc512/40108.v2"
+    required: false
+    note: "Amstrad PPC512/640 BIOS, odd bytes (8 KB)."
+    source_ref: "source src/memory/mem_bios.c:118-125"
+
+  - name: "Amstrad PPC512/640 font ROM"
+    path: "pcem/roms/ppc512/40109.bin"
+    required: false
+    note: "Amstrad PPC512/640 character generator ROM."
+    source_ref: "source src/memory/mem_bios.c:127"
 
   # ========================================================
   # MACHINE BIOS ROMs - Other XT clones
   # ========================================================
   - name: "Generic XT BIOS"
-    path: "roms/genxt/pcxt.rom"
+    path: "pcem/roms/genxt/pcxt.rom"
     required: false
     note: "Generic XT clone BIOS (8 KB)."
-    source_ref: "source src/mem.c:233-236"
+    source_ref: "source src/memory/mem_bios.c:194-198"
+
+  - name: "Generic XT BASIC C1.1 (combined)"
+    path: "pcem/roms/genxt/ibm-basic-1.10.rom"
+    required: false
+    note: "IBM Cassette BASIC C1.1 in one image (32 KB). Tried before the four basicc11 banks."
+    source_ref: "source src/memory/mem_bios.c:20-22, src/memory/mem_bios.c:199"
+
+  - name: "Generic XT BASIC C1.1 F6"
+    path: "pcem/roms/genxt/basicc11.f6"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank F6 (8 KB), for the Generic XT."
+    source_ref: "source src/memory/mem_bios.c:23-28, src/memory/mem_bios.c:199"
+
+  - name: "Generic XT BASIC C1.1 F8"
+    path: "pcem/roms/genxt/basicc11.f8"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank F8 (8 KB), for the Generic XT."
+    source_ref: "source src/memory/mem_bios.c:29-34, src/memory/mem_bios.c:199"
+
+  - name: "Generic XT BASIC C1.1 FA"
+    path: "pcem/roms/genxt/basicc11.fa"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank FA (8 KB), for the Generic XT."
+    source_ref: "source src/memory/mem_bios.c:35-40, src/memory/mem_bios.c:199"
+
+  - name: "Generic XT BASIC C1.1 FC"
+    path: "pcem/roms/genxt/basicc11.fc"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank FC (8 KB), for the Generic XT."
+    source_ref: "source src/memory/mem_bios.c:41-46, src/memory/mem_bios.c:199"
 
   - name: "DTK XT BIOS"
-    path: "roms/dtk/DTK_ERSO_2.42_2764.bin"
+    path: "pcem/roms/dtk/dtk_erso_2.42_2764.bin"
     required: false
     note: "DTK XT clone BIOS (8 KB)."
-    source_ref: "source src/mem.c:240-243"
+    source_ref: "source src/memory/mem_bios.c:228-232"
 
   - name: "AMI XT BIOS"
-    path: "roms/amixt/AMI_8088_BIOS_31JAN89.BIN"
+    path: "pcem/roms/amixt/ami_8088_bios_31jan89.bin"
     required: false
     note: "AMI 8088 XT clone BIOS dated 31 Jan 1989 (8 KB)."
-    source_ref: "source src/mem.c:539-542"
+    source_ref: "source src/memory/mem_bios.c:732-736"
 
   - name: "VTech Laser Turbo XT BIOS"
-    path: "roms/ltxt/27C64.bin"
+    path: "pcem/roms/ltxt/27c64.bin"
     required: false
     note: "VTech Laser Turbo XT BIOS (8 KB)."
-    source_ref: "source src/mem.c:547-550"
+    source_ref: "source src/memory/mem_bios.c:740-744"
+
+  - name: "VTech Laser Turbo XT BASIC C1.1 (combined)"
+    path: "pcem/roms/ltxt/ibm-basic-1.10.rom"
+    required: false
+    note: "IBM Cassette BASIC C1.1 in one image (32 KB). Tried before the four basicc11 banks."
+    source_ref: "source src/memory/mem_bios.c:20-22, src/memory/mem_bios.c:745"
+
+  - name: "VTech Laser Turbo XT BASIC C1.1 F6"
+    path: "pcem/roms/ltxt/basicc11.f6"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank F6 (8 KB), for the VTech Laser Turbo XT."
+    source_ref: "source src/memory/mem_bios.c:23-28, src/memory/mem_bios.c:745"
+
+  - name: "VTech Laser Turbo XT BASIC C1.1 F8"
+    path: "pcem/roms/ltxt/basicc11.f8"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank F8 (8 KB), for the VTech Laser Turbo XT."
+    source_ref: "source src/memory/mem_bios.c:29-34, src/memory/mem_bios.c:745"
+
+  - name: "VTech Laser Turbo XT BASIC C1.1 FA"
+    path: "pcem/roms/ltxt/basicc11.fa"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank FA (8 KB), for the VTech Laser Turbo XT."
+    source_ref: "source src/memory/mem_bios.c:35-40, src/memory/mem_bios.c:745"
+
+  - name: "VTech Laser Turbo XT BASIC C1.1 FC"
+    path: "pcem/roms/ltxt/basicc11.fc"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank FC (8 KB), for the VTech Laser Turbo XT."
+    source_ref: "source src/memory/mem_bios.c:41-46, src/memory/mem_bios.c:745"
 
   - name: "VTech Laser XT3 BIOS"
-    path: "roms/lxt3/27C64D.bin"
+    path: "pcem/roms/lxt3/27c64d.bin"
     required: false
     note: "VTech Laser XT3 BIOS (8 KB)."
-    source_ref: "source src/mem.c:555-558"
+    source_ref: "source src/memory/mem_bios.c:750-754"
+
+  - name: "VTech Laser XT3 BASIC C1.1 (combined)"
+    path: "pcem/roms/lxt3/ibm-basic-1.10.rom"
+    required: false
+    note: "IBM Cassette BASIC C1.1 in one image (32 KB). Tried before the four basicc11 banks."
+    source_ref: "source src/memory/mem_bios.c:20-22, src/memory/mem_bios.c:755"
+
+  - name: "VTech Laser XT3 BASIC C1.1 F6"
+    path: "pcem/roms/lxt3/basicc11.f6"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank F6 (8 KB), for the VTech Laser XT3."
+    source_ref: "source src/memory/mem_bios.c:23-28, src/memory/mem_bios.c:755"
+
+  - name: "VTech Laser XT3 BASIC C1.1 F8"
+    path: "pcem/roms/lxt3/basicc11.f8"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank F8 (8 KB), for the VTech Laser XT3."
+    source_ref: "source src/memory/mem_bios.c:29-34, src/memory/mem_bios.c:755"
+
+  - name: "VTech Laser XT3 BASIC C1.1 FA"
+    path: "pcem/roms/lxt3/basicc11.fa"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank FA (8 KB), for the VTech Laser XT3."
+    source_ref: "source src/memory/mem_bios.c:35-40, src/memory/mem_bios.c:755"
+
+  - name: "VTech Laser XT3 BASIC C1.1 FC"
+    path: "pcem/roms/lxt3/basicc11.fc"
+    required: false
+    note: "IBM Cassette BASIC C1.1 ROM, bank FC (8 KB), for the VTech Laser XT3."
+    source_ref: "source src/memory/mem_bios.c:41-46, src/memory/mem_bios.c:755"
 
   - name: "Phoenix XT BIOS"
-    path: "roms/pxxt/000p001.bin"
+    path: "pcem/roms/pxxt/000p001.bin"
     required: false
     note: "Phoenix XT clone BIOS (8 KB)."
-    source_ref: "source src/mem.c:585-588"
+    source_ref: "source src/memory/mem_bios.c:781-785"
 
   - name: "Juko PC BIOS"
-    path: "roms/jukopc/000o001.bin"
+    path: "pcem/roms/jukopc/000o001.bin"
     required: false
     note: "Juko XT clone BIOS (8 KB)."
-    source_ref: "source src/mem.c:593-596"
+    source_ref: "source src/memory/mem_bios.c:789-793"
 
   - name: "Euro PC BIOS"
-    path: "roms/europc/50145"
+    path: "pcem/roms/europc/50145"
     required: false
     note: "Schneider Euro PC BIOS (32 KB)."
-    source_ref: "source src/mem.c:374-377"
+    source_ref: "source src/memory/mem_bios.c:535-539"
 
   - name: "Olivetti M24 BIOS low"
-    path: "roms/olivetti_m24/olivetti_m24_version_1.43_low.bin"
+    path: "pcem/roms/olivetti_m24/olivetti_m24_version_1.43_low.bin"
     required: false
     note: "Olivetti M24 BIOS low chip, version 1.43."
-    source_ref: "source src/mem.c:247"
+    source_ref: "source src/memory/mem_bios.c:235-243"
 
   - name: "Olivetti M24 BIOS high"
-    path: "roms/olivetti_m24/olivetti_m24_version_1.43_high.bin"
+    path: "pcem/roms/olivetti_m24/olivetti_m24_version_1.43_high.bin"
     required: false
     note: "Olivetti M24 BIOS high chip, version 1.43."
-    source_ref: "source src/mem.c:248"
+    source_ref: "source src/memory/mem_bios.c:236-243"
+
+  - name: "Atari PC3 BIOS"
+    path: "pcem/roms/ataripc3/AWARD_ATARI_PC_BIOS_3.08.BIN"
+    required: false
+    note: "Atari PC3 BIOS, Award 3.08 (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:858-862"
+
+  - name: "Commodore PC-10 BIOS"
+    path: "pcem/roms/cbm_pc10/cbm-pc10c-bios-v4.41-318085-08.bin"
+    required: false
+    note: "Commodore PC-10 BIOS v4.41 (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:204-208"
+
+  - name: "Compaq Portable Plus BIOS"
+    path: "pcem/roms/compaq_pip/Compaq Portable Plus 100666-001 Rev C.bin"
+    required: false
+    note: "Compaq Portable Plus BIOS, revision C (8 KB)."
+    source_ref: "source src/memory/mem_bios.c:1080-1084"
+
+  - name: "Compaq Deskpro BIOS"
+    path: "pcem/roms/deskpro/Compaq - BIOS - Revision J - 106265-002.bin"
+    required: false
+    note: "Compaq Deskpro (8086) BIOS, revision J (8 KB)."
+    source_ref: "source src/memory/mem_bios.c:1225-1229"
+
+  - name: "Hyundai Super16T BIOS"
+    path: "pcem/roms/super16t/hyundai-super-16t-system-bios-hea-v1.12ta.bin"
+    required: false
+    note: "Hyundai Super16T BIOS v1.12ta (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:212-216"
+
+  - name: "Hyundai Super16TE BIOS"
+    path: "pcem/roms/super16te/hyundai-super-16te-system-bios-v2.00id.bin"
+    required: false
+    note: "Hyundai Super16TE BIOS v2.00id (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:220-224"
+
+  - name: "Leading Edge Model M BIOS"
+    path: "pcem/roms/leadingedge_modelm/Leading Edge - Model M - BIOS ROM - Version 4.71.bin"
+    required: false
+    note: "Leading Edge Model M BIOS version 4.71 (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:1216-1220"
+
+  - name: "NCR PC4i BIOS"
+    path: "pcem/roms/ncr_pc4i/NCR_PC4i_BIOSROM_1985.BIN"
+    required: false
+    note: "NCR PC4i BIOS (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:958-962"
+
+  - name: "Thomson TO16 PC BIOS"
+    path: "pcem/roms/to16_pc/TO16_103.bin"
+    required: false
+    note: "Thomson TO16 PC BIOS (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:967-971"
+
+  - name: "Toshiba T1000 BIOS"
+    path: "pcem/roms/t1000/t1000.rom"
+    required: false
+    note: "Toshiba T1000 BIOS (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:929-935"
+
+  - name: "Toshiba T1000 font ROM"
+    path: "pcem/roms/t1000/t1000font.rom"
+    required: false
+    note: "Toshiba T1000 character generator."
+    source_ref: "source src/memory/mem_bios.c:928"
+
+  - name: "Toshiba T1000 DOS ROM drive"
+    path: "pcem/roms/t1000/t1000dos.rom"
+    required: false
+    note: "Toshiba T1000 ROM drive (512 KB). Without it the machine starts with no ROM drive."
+    source_ref: "source src/models/t1000.c:540"
+
+  - name: "Toshiba T1200 BIOS"
+    path: "pcem/roms/t1200/t1200_019e.ic15.bin"
+    required: false
+    note: "Toshiba T1200 BIOS (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:940-946"
+
+  - name: "Toshiba T1200 font ROM"
+    path: "pcem/roms/t1200/t1000font.rom"
+    required: false
+    note: "Toshiba T1200 character generator."
+    source_ref: "source src/memory/mem_bios.c:939"
+
+  - name: "Xi8088 BIOS"
+    path: "pcem/roms/xi8088/bios-xi8088.bin"
+    required: false
+    note: "Xi8088 BIOS (64 or 128 KB)."
+    source_ref: "source src/memory/mem_bios.c:1088-1100"
+
+  - name: "Zenith Data Systems SupersPort BIOS"
+    path: "pcem/roms/zdsupers/z184m v3.1d.10d"
+    required: false
+    note: "Zenith Data Systems SupersPort BIOS v3.1d (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:1146-1150"
 
   # ========================================================
-  # MACHINE BIOS ROMs - 286 AT clones
+  # MACHINE BIOS ROMs - 286 machines
   # ========================================================
   - name: "Commodore PC 30 III BIOS even"
-    path: "roms/cmdpc30/commodore pc 30 iii even.bin"
+    path: "pcem/roms/cmdpc30/commodore pc 30 iii even.bin"
     required: false
     note: "Commodore PC 30 III BIOS even chip."
-    source_ref: "source src/mem.c:312"
+    source_ref: "source src/memory/mem_bios.c:307-315"
 
   - name: "Commodore PC 30 III BIOS odd"
-    path: "roms/cmdpc30/commodore pc 30 iii odd.bin"
+    path: "pcem/roms/cmdpc30/commodore pc 30 iii odd.bin"
     required: false
     note: "Commodore PC 30 III BIOS odd chip."
-    source_ref: "source src/mem.c:313"
+    source_ref: "source src/memory/mem_bios.c:308-315"
 
   - name: "AMI 286 BIOS"
-    path: "roms/ami286/amic206.bin"
+    path: "pcem/roms/ami286/amic206.bin"
     required: false
     note: "AMI 286 clone BIOS (64 KB)."
-    source_ref: "source src/mem.c:365-368"
+    source_ref: "source src/memory/mem_bios.c:397-401"
 
   - name: "Dell System 200 BIOS low"
-    path: "roms/dells200/dell0.bin"
+    path: "pcem/roms/dells200/dell0.bin"
     required: false
     note: "Dell System 200 BIOS low chip."
-    source_ref: "source src/mem.c:326"
+    source_ref: "source src/memory/mem_bios.c:320-328"
 
   - name: "Dell System 200 BIOS high"
-    path: "roms/dells200/dell1.bin"
+    path: "pcem/roms/dells200/dell1.bin"
     required: false
     note: "Dell System 200 BIOS high chip."
-    source_ref: "source src/mem.c:327"
+    source_ref: "source src/memory/mem_bios.c:321-328"
+
+  - name: "Award 286 BIOS"
+    path: "pcem/roms/award286/award.bin"
+    required: false
+    note: "Award 286 clone BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:415-419"
+
+  - name: "Bull Micral 45 BIOS even"
+    path: "pcem/roms/bull_micral_45/even.fil"
+    required: false
+    note: "Bull Micral 45 BIOS, even bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:1164-1172"
+
+  - name: "Bull Micral 45 BIOS odd"
+    path: "pcem/roms/bull_micral_45/odd.fil"
+    required: false
+    note: "Bull Micral 45 BIOS, odd bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:1165-1172"
+
+  - name: "Compaq Portable II BIOS 109740"
+    path: "pcem/roms/compaq_pii/109740-001.rom"
+    required: false
+    note: "Compaq Portable II BIOS, even bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:975-983"
+
+  - name: "Compaq Portable II BIOS 109739"
+    path: "pcem/roms/compaq_pii/109739-001.rom"
+    required: false
+    note: "Compaq Portable II BIOS, odd bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:976-983"
+
+  - name: "Epson PC AX BIOS even"
+    path: "pcem/roms/epson_pcax/EVAX"
+    required: false
+    note: "Epson PC AX BIOS, even bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:879-887"
+
+  - name: "Epson PC AX BIOS odd"
+    path: "pcem/roms/epson_pcax/ODAX"
+    required: false
+    note: "Epson PC AX BIOS, odd bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:880-887"
+
+  - name: "Epson PC AX2e BIOS even"
+    path: "pcem/roms/epson_pcax2e/EVAXE"
+    required: false
+    note: "Epson PC AX2e BIOS, even bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:893-901"
+
+  - name: "Epson PC AX2e BIOS odd"
+    path: "pcem/roms/epson_pcax2e/ODAXE"
+    required: false
+    note: "Epson PC AX2e BIOS, odd bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:894-901"
+
+  - name: "Goldstar GDC-212M BIOS"
+    path: "pcem/roms/gdc212m/gdc212m_72h.bin"
+    required: false
+    note: "Goldstar GDC-212M BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:423-427"
+
+  - name: "GRiD GRiDcase 1520 BIOS"
+    path: "pcem/roms/grid1520/grid1520_891025.bin"
+    required: false
+    note: "GRiD GRiDcase 1520 BIOS (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:431-435"
+
+  - name: "GW-286CT GEAR BIOS"
+    path: "pcem/roms/gw286ct/2ctc001.bin"
+    required: false
+    note: "GW-286CT GEAR BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:447-451"
+
+  - name: "Hyundai Super-286TR BIOS"
+    path: "pcem/roms/super286tr/award.bin"
+    required: false
+    note: "Hyundai Super-286TR BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:439-443"
+
+  - name: "Samsung SPC-4200P BIOS"
+    path: "pcem/roms/spc4200p/u8.01"
+    required: false
+    note: "Samsung SPC-4200P BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:455-459"
+
+  - name: "Samsung SPC-4216P BIOS (combined)"
+    path: "pcem/roms/spc4216p/phoenix.bin"
+    required: false
+    note: "Samsung SPC-4216P BIOS in one image (64 KB). Tried before the 7101.u8 and ac64.u10 pair."
+    source_ref: "source src/memory/mem_bios.c:463-473"
+
+  - name: "Samsung SPC-4216P BIOS U8"
+    path: "pcem/roms/spc4216p/7101.u8"
+    required: false
+    note: "Samsung SPC-4216P BIOS, even bytes (32 KB). Used when phoenix.bin is absent."
+    source_ref: "source src/memory/mem_bios.c:465-473"
+
+  - name: "Samsung SPC-4216P BIOS U10"
+    path: "pcem/roms/spc4216p/ac64.u10"
+    required: false
+    note: "Samsung SPC-4216P BIOS, odd bytes (32 KB). Used when phoenix.bin is absent."
+    source_ref: "source src/memory/mem_bios.c:466-473"
+
+  - name: "Samsung SPC-4620P BIOS U8"
+    path: "pcem/roms/spc4620p/31005h.u8"
+    required: false
+    note: >
+      Samsung SPC-4620P ROM, even bytes. It holds the BIOS and the ATI-28800
+      video BIOS of the board.
+    source_ref: "source src/memory/mem_bios.c:489-498, src/video/vid_ati28800.c:400"
+
+  - name: "Samsung SPC-4620P BIOS U10"
+    path: "pcem/roms/spc4620p/31005h.u10"
+    required: false
+    note: "Samsung SPC-4620P ROM, odd bytes. Paired with 31005h.u8."
+    source_ref: "source src/memory/mem_bios.c:490-498, src/video/vid_ati28800.c:400"
+
+  - name: "Samsung SPC-4620P Korean font ROM"
+    path: "pcem/roms/spc4620p/svb6120a_font.rom"
+    required: false
+    note: >
+      KSC-5601 font of the Samsung SPC-4620P on-board graphics. The machine is
+      refused without it.
+    source_ref: "source src/memory/mem_bios.c:485-488, src/video/vid_ati28800.c:402"
+
+  - name: "Toshiba T3100e BIOS"
+    path: "pcem/roms/t3100e/t3100e.rom"
+    required: false
+    note: "Toshiba T3100e BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:920-924"
+
+  - name: "Toshiba T3100e font ROM"
+    path: "pcem/roms/t3100e/t3100e_font.bin"
+    required: false
+    note: "Toshiba T3100e character generator, four languages."
+    source_ref: "source src/memory/mem_bios.c:919"
+
+  - name: "Trigem 286M BIOS"
+    path: "pcem/roms/tg286m/ami.bin"
+    required: false
+    note: "Trigem 286M BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:406-410"
+
+  - name: "Tulip AT Compact BIOS even"
+    path: "pcem/roms/tulip_tc7/tc7be.bin"
+    required: false
+    note: "Tulip AT Compact BIOS, even bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:1132-1140"
+
+  - name: "Tulip AT Compact BIOS odd"
+    path: "pcem/roms/tulip_tc7/tc7bo.bin"
+    required: false
+    note: "Tulip AT Compact BIOS, odd bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:1133-1140"
 
   # ========================================================
   # MACHINE BIOS ROMs - 386 machines
   # ========================================================
   - name: "Compaq Deskpro 386 BIOS U11"
-    path: "roms/deskpro386/109592-005.U11.bin"
+    path: "pcem/roms/deskpro386/109592-005.u11.bin"
     required: false
     note: "Compaq Deskpro 386 BIOS low chip."
-    source_ref: "source src/mem.c:524"
+    source_ref: "source src/memory/mem_bios.c:718-726"
 
   - name: "Compaq Deskpro 386 BIOS U13"
-    path: "roms/deskpro386/109591-005.U13.bin"
+    path: "pcem/roms/deskpro386/109591-005.u13.bin"
     required: false
     note: "Compaq Deskpro 386 BIOS high chip."
-    source_ref: "source src/mem.c:525"
+    source_ref: "source src/memory/mem_bios.c:719-726"
 
   - name: "Acer 386SX BIOS"
-    path: "roms/acer386/acer386.bin"
+    path: "pcem/roms/acer386/acer386.bin"
     required: false
-    note: "Acer 386SX/25N BIOS (64 KB)."
-    source_ref: "source src/mem.c:353-356"
+    note: "Acer 386SX25/N BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:375-379"
 
   - name: "Acer 386SX OTI-067 video BIOS"
-    path: "roms/acer386/oti067.bin"
+    path: "pcem/roms/acer386/oti067.bin"
     required: false
-    note: "OTI-067 video BIOS for Acer 386SX (on-board video)."
-    source_ref: "source src/mem.c:359, source src/vid_oti067.c:184"
+    note: >
+      OTI-067 video BIOS of the Acer 386SX on-board graphics. The machine is
+      refused without it.
+    source_ref: "source src/memory/mem_bios.c:382-385, src/video/vid_oti067.c:205"
 
   - name: "Phoenix 386 BIOS low"
-    path: "roms/px386/3iip001l.bin"
+    path: "pcem/roms/px386/3iip001l.bin"
     required: false
-    note: "Phoenix 386 clone BIOS low chip."
-    source_ref: "source src/mem.c:563"
+    note: "Phoenix 386 clone BIOS low chip. loadbios() opens it, no machine model selects the set."
+    source_ref: "source src/memory/mem_bios.c:760-768"
 
   - name: "Phoenix 386 BIOS high"
-    path: "roms/px386/3iip001h.bin"
+    path: "pcem/roms/px386/3iip001h.bin"
     required: false
-    note: "Phoenix 386 clone BIOS high chip."
-    source_ref: "source src/mem.c:564"
+    note: "Phoenix 386 clone BIOS high chip. loadbios() opens it, no machine model selects the set."
+    source_ref: "source src/memory/mem_bios.c:761-768"
 
   - name: "DTK 386 BIOS"
-    path: "roms/dtk386/3cto001.bin"
+    path: "pcem/roms/dtk386/3cto001.bin"
     required: false
     note: "DTK 386SX clone BIOS with NEAT chipset (64 KB)."
-    source_ref: "source src/mem.c:577-580"
+    source_ref: "source src/memory/mem_bios.c:773-777"
 
   - name: "Amstrad MegaPC BIOS low"
-    path: "roms/megapc/41651-bios lo.u18"
+    path: "pcem/roms/megapc/41651-bios lo.u18"
     required: false
-    note: "Amstrad MegaPC BIOS low chip."
-    source_ref: "source src/mem.c:407"
+    note: >
+      Amstrad MegaPC BIOS low chip. The on-board Paradise WD90C11 reads its
+      video BIOS from the same pair.
+    source_ref: "source src/memory/mem_bios.c:555-565, src/video/vid_paradise.c:336"
 
   - name: "Amstrad MegaPC BIOS high"
-    path: "roms/megapc/211253-bios hi.u19"
+    path: "pcem/roms/megapc/211253-bios hi.u19"
     required: false
     note: "Amstrad MegaPC BIOS high chip."
-    source_ref: "source src/mem.c:408"
+    source_ref: "source src/memory/mem_bios.c:556-565, src/video/vid_paradise.c:336"
 
   - name: "AMI 386 BIOS"
-    path: "roms/ami386/ami386.bin"
+    path: "pcem/roms/ami386/ami386.bin"
     required: false
-    note: "AMI 386 clone BIOS with Headland/OPTi 82C495 chipset (64 KB)."
-    source_ref: "source src/mem.c:345-348"
+    note: "AMI 386SX clone BIOS with Headland chipset (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:352-356"
+
+  - name: "AMA-932J BIOS"
+    path: "pcem/roms/ama932j/ami.bin"
+    required: false
+    note: "AMA-932J BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:339-343"
+
+  - name: "AMA-932J OTI-067 video BIOS"
+    path: "pcem/roms/ama932j/oti067.bin"
+    required: false
+    note: "OTI-067 video BIOS of the AMA-932J on-board graphics. The machine is refused without it."
+    source_ref: "source src/memory/mem_bios.c:344-347, src/video/vid_oti067.c:213"
+
+  - name: "AMI 386DX BIOS"
+    path: "pcem/roms/ami386dx/opt495sx.ami"
+    required: false
+    note: "AMI 386DX clone BIOS with OPTi 495 chipset (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:360-364"
+
+  - name: "MR 386DX BIOS"
+    path: "pcem/roms/mr386dx/opt495sx.mr"
+    required: false
+    note: "MR 386DX clone BIOS with OPTi 495 chipset (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:367-371"
+
+  - name: "Commodore SL386SX-25 BIOS"
+    path: "pcem/roms/cbm_sl386sx25/f000.rom"
+    required: false
+    note: "Commodore SL386SX-25 BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:1186-1190"
+
+  - name: "Commodore SL386SX-25 video BIOS"
+    path: "pcem/roms/cbm_sl386sx25/c000.rom"
+    required: false
+    note: "AVGA2 video BIOS of the Commodore SL386SX-25 on-board graphics."
+    source_ref: "source src/video/vid_cl5429.c:2043"
+
+  - name: "ECS 386/32 BIOS even"
+    path: "pcem/roms/ecs386_32/386_32_even.bin"
+    required: false
+    note: "ECS 386/32 BIOS, even bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:1203-1211"
+
+  - name: "ECS 386/32 BIOS odd"
+    path: "pcem/roms/ecs386_32/386_32_odd.bin"
+    required: false
+    note: "ECS 386/32 BIOS, odd bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:1204-1211"
+
+  - name: "Epson PC AX3 BIOS even"
+    path: "pcem/roms/epson_pcax3/EVAX3"
+    required: false
+    note: "Epson PC AX3 BIOS, even bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:906-914"
+
+  - name: "Epson PC AX3 BIOS odd"
+    path: "pcem/roms/epson_pcax3/ODAX3"
+    required: false
+    note: "Epson PC AX3 BIOS, odd bytes (32 KB)."
+    source_ref: "source src/memory/mem_bios.c:907-914"
+
+  - name: "KMX-C-02 BIOS"
+    path: "pcem/roms/kmxc02/3ctm005.bin"
+    required: false
+    note: "KMX-C-02 BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:389-393"
+
+  - name: "Packard Bell Legend 300SX BIOS"
+    path: "pcem/roms/pb_l300sx/pb_l300sx.bin"
+    required: false
+    note: "Packard Bell Legend 300SX BIOS (64 KB)."
+    source_ref: "source src/memory/mem_bios.c:950-954"
+
+  - name: "Samsung SPC-6000A BIOS U27"
+    path: "pcem/roms/spc6000a/3c80.u27"
+    required: false
+    note: "Samsung SPC-6000A BIOS, even bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:505-512"
+
+  - name: "Samsung SPC-6000A BIOS U26"
+    path: "pcem/roms/spc6000a/9f80.u26"
+    required: false
+    note: "Samsung SPC-6000A BIOS, odd bytes (16 KB)."
+    source_ref: "source src/memory/mem_bios.c:506-512"
+
+  - name: "Samsung SPC-6033P BIOS"
+    path: "pcem/roms/spc6033p/phoenix.bin"
+    required: false
+    note: "Samsung SPC-6033P ROM. It holds the BIOS and the ATI-28800 video BIOS of the board."
+    source_ref: "source src/memory/mem_bios.c:523-528, src/video/vid_ati28800.c:435"
+
+  - name: "Samsung SPC-6033P Korean font ROM"
+    path: "pcem/roms/spc6033p/svb6120a_font.rom"
+    required: false
+    note: >
+      KSC-5601 font of the Samsung SPC-6033P on-board graphics. The machine is
+      refused without it.
+    source_ref: "source src/memory/mem_bios.c:519-522, src/video/vid_ati28800.c:436"
 
   # ========================================================
   # MACHINE BIOS ROMs - 486 machines
   # ========================================================
   - name: "AMI 486 BIOS"
-    path: "roms/ami486/ami486.BIN"
+    path: "pcem/roms/ami486/ami486.bin"
     required: false
     note: "AMI 486 clone BIOS with ALi M1429 chipset (64 KB)."
-    source_ref: "source src/mem.c:422-425"
+    source_ref: "source src/memory/mem_bios.c:570-574"
 
   - name: "AMI WinBIOS 486"
-    path: "roms/win486/ALI1429G.AMW"
+    path: "pcem/roms/win486/ali1429g.amw"
     required: false
     note: "AMI WinBIOS 486 with ALi M1429G chipset (64 KB)."
-    source_ref: "source src/mem.c:431-434"
+    source_ref: "source src/memory/mem_bios.c:580-584"
 
   - name: "HOT-433 PCI 486 BIOS"
-    path: "roms/hot-433/hot-433.ami"
+    path: "pcem/roms/hot-433/hot-433.ami"
     required: false
-    note: "HOT-433 PCI 486 BIOS with UMC UM8881F chipset (128 KB)."
-    source_ref: "source src/mem.c:439-443"
-
-  - name: "DTK 486 BIOS"
-    path: "roms/dtk486/4siw005.bin"
-    required: false
-    note: "DTK PKM-0038S E-2 BIOS with SiS 85C471 chipset (64 KB)."
-    source_ref: "source src/mem.c:601-604"
+    note: "HOT-433 PCI 486 BIOS (128 KB). loadbios() opens it, no machine model selects the set."
+    source_ref: "source src/memory/mem_bios.c:589-593"
 
   - name: "Award SiS 496 BIOS"
-    path: "roms/sis496/SIS496-1.AWA"
+    path: "pcem/roms/sis496/sis496-1.awa"
     required: false
     note: "Award BIOS for SiS 496/497 chipset (128 KB)."
-    source_ref: "source src/mem.c:448-452"
+    source_ref: "source src/memory/mem_bios.c:599-603"
 
-  - name: "Rise R418 BIOS"
-    path: "roms/r418/r418i.bin"
+  - name: "Elonex PC-425X BIOS (combined)"
+    path: "pcem/roms/elx_pc425x/elx_pc425x.bin"
     required: false
-    note: "Rise Computer R418 BIOS with SiS 496/497 chipset (128 KB)."
-    source_ref: "source src/mem.c:608-612"
+    note: >
+      Elonex PC-425X BIOS and TGUI9400CXi video BIOS in one image. Tried
+      before the elx_pc425x_vbios.bin and elx_pc425x_bios.bin pair.
+    source_ref: "source src/memory/mem_bios.c:992-1002, src/video/vid_tgui9440.c:780, src/video/vid_tgui9440.c:783"
+
+  - name: "Elonex PC-425X BIOS"
+    path: "pcem/roms/elx_pc425x/elx_pc425x_bios.bin"
+    required: false
+    note: "Elonex PC-425X BIOS (64 KB). Used when elx_pc425x.bin is absent."
+    source_ref: "source src/memory/mem_bios.c:996-1002"
+
+  - name: "Elonex PC-425X video BIOS"
+    path: "pcem/roms/elx_pc425x/elx_pc425x_vbios.bin"
+    required: false
+    note: >
+      TGUI9400CXi video BIOS of the Elonex PC-425X on-board graphics. Used
+      when elx_pc425x.bin is absent.
+    source_ref: "source src/video/vid_tgui9440.c:786"
+
+  - name: "Packard Bell PB410A BIOS"
+    path: "pcem/roms/pb410a/PB410A.080337.4ABF.U25.bin"
+    required: false
+    note: "Packard Bell PB410A BIOS (128 KB)."
+    source_ref: "source src/memory/mem_bios.c:1155-1159"
 
   # ========================================================
   # MACHINE BIOS ROMs - Pentium machines
   # ========================================================
   - name: "Intel Premiere/PCI (Batman) BIOS"
-    path: "roms/revenge/1009AF2_.BIO"
+    path: "pcem/roms/revenge/1009af2_.bio"
     required: false
-    note: "Intel Premiere/PCI BIOS (430LX, code-name Batman). Main BIOS block."
-    source_ref: "source src/mem.c:469-471"
+    note: >
+      Intel Premiere/PCI BIOS (430LX, code-name Batman). 128 bytes of header,
+      then the 64 KB main block.
+    source_ref: "source src/memory/mem_bios.c:649-654"
 
   - name: "Intel Premiere/PCI (Batman) BIOS ext"
-    path: "roms/revenge/1009AF2_.BI1"
+    path: "pcem/roms/revenge/1009af2_.bi1"
     required: false
-    note: "Intel Premiere/PCI BIOS extension block."
-    source_ref: "source src/mem.c:474-478"
-
-  - name: "Intel Premiere/PCI II (Plato) BIOS"
-    path: "roms/plato/1016AX1_.BIO"
-    required: false
-    note: "Intel Premiere/PCI II BIOS (430NX). Main BIOS block."
-    source_ref: "source src/mem.c:617-620"
-
-  - name: "Intel Premiere/PCI II (Plato) BIOS ext"
-    path: "roms/plato/1016AX1_.BI1"
-    required: false
-    note: "Intel Premiere/PCI II BIOS extension block."
-    source_ref: "source src/mem.c:622-625"
+    note: "Intel Premiere/PCI BIOS extension block. 128 bytes of header, then 48 KB."
+    source_ref: "source src/memory/mem_bios.c:655-660"
 
   - name: "Intel Advanced/EV (Endeavor) BIOS"
-    path: "roms/endeavor/1006CB0_.BIO"
+    path: "pcem/roms/endeavor/1006cb0_.bio"
     required: false
-    note: "Intel Advanced/EV BIOS (430FX). Main BIOS block."
-    source_ref: "source src/mem.c:483-485"
+    note: "Intel Advanced/EV BIOS (430FX). 128 bytes of header, then the 64 KB main block."
+    source_ref: "source src/memory/mem_bios.c:665-670"
 
   - name: "Intel Advanced/EV (Endeavor) BIOS ext"
-    path: "roms/endeavor/1006CB0_.BI1"
+    path: "pcem/roms/endeavor/1006cb0_.bi1"
     required: false
-    note: "Intel Advanced/EV BIOS extension block."
-    source_ref: "source src/mem.c:488-491"
-
-  - name: "PC Partner MB500N BIOS"
-    path: "roms/mb500n/031396S.BIN"
-    required: false
-    note: "PC Partner MB500N BIOS (430FX, Award, 128 KB)."
-    source_ref: "source src/mem.c:632-635"
-
-  - name: "ASUS P/I-P54TP4XE BIOS"
-    path: "roms/p54tp4xe/T15I0302.AWD"
-    required: false
-    note: "ASUS P/I-P54TP4XE BIOS (430FX, Award, 128 KB)."
-    source_ref: "source src/mem.c:640-643"
-
-  - name: "Acer M3A BIOS"
-    path: "roms/acerm3a/r01-b3.bin"
-    required: false
-    note: "Acer M3A BIOS (430HX, 128 KB)."
-    source_ref: "source src/mem.c:648-651"
-
-  - name: "Acer V35N BIOS"
-    path: "roms/acerv35n/V35ND1S1.BIN"
-    required: false
-    note: "Acer V35N BIOS (430HX, 128 KB)."
-    source_ref: "source src/mem.c:656-659"
+    note: "Intel Advanced/EV BIOS extension block. 128 bytes of header, then 52 KB."
+    source_ref: "source src/memory/mem_bios.c:671-676"
 
   - name: "ASUS P/I-P55T2P4 BIOS"
-    path: "roms/p55t2p4/0207_J2.BIN"
+    path: "pcem/roms/p55t2p4/0207_j2.bin"
     required: false
     note: "ASUS P/I-P55T2P4 BIOS (430HX, Award, 128 KB)."
-    source_ref: "source src/mem.c:664-667"
+    source_ref: "source src/memory/mem_bios.c:640-644"
 
-  - name: "Award 430VX BIOS"
-    path: "roms/430vx/55XWUQ0E.BIN"
+  - name: "Shuttle HOT-557 BIOS"
+    path: "pcem/roms/430vx/55xwuq0e.bin"
     required: false
-    note: "Award 430VX PCI BIOS (128 KB)."
-    source_ref: "source src/mem.c:459-463"
+    note: "Shuttle HOT-557 BIOS (430VX, Award, 128 KB)."
+    source_ref: "source src/memory/mem_bios.c:629-634"
 
   - name: "Epox P55-VA BIOS"
-    path: "roms/p55va/VA021297.BIN"
+    path: "pcem/roms/p55va/va021297.bin"
     required: false
     note: "Epox P55-VA BIOS (430VX, Award, 128 KB)."
-    source_ref: "source src/mem.c:672-675"
+    source_ref: "source src/memory/mem_bios.c:609-613"
+
+  - name: "Packard Bell PB520R BIOS"
+    path: "pcem/roms/pb520r/1009bc0r.bio"
+    required: false
+    note: "Packard Bell PB520R BIOS (430LX). 128 bytes of header, then the 64 KB main block."
+    source_ref: "source src/memory/mem_bios.c:1063-1068"
+
+  - name: "Packard Bell PB520R BIOS ext"
+    path: "pcem/roms/pb520r/1009bc0r.bi1"
+    required: false
+    note: "Packard Bell PB520R BIOS extension block."
+    source_ref: "source src/memory/mem_bios.c:1069-1075"
+
+  - name: "Packard Bell PB520R video BIOS"
+    path: "pcem/roms/pb520r/gd5434.bin"
+    required: false
+    note: >
+      CL-GD5434 video BIOS of the Packard Bell PB520R on-board graphics. The
+      machine is refused without it.
+    source_ref: "source src/video/vid_cl5429.c:2070"
+
+  - name: "Packard Bell PB570 BIOS"
+    path: "pcem/roms/pb570/1007by0r.bio"
+    required: false
+    note: "Packard Bell PB570 BIOS (430FX). 128 bytes of header, then the 64 KB main block."
+    source_ref: "source src/memory/mem_bios.c:1008-1013"
+
+  - name: "Packard Bell PB570 BIOS ext"
+    path: "pcem/roms/pb570/1007by0r.bi1"
+    required: false
+    note: "Packard Bell PB570 BIOS extension block."
+    source_ref: "source src/memory/mem_bios.c:1014-1020"
+
+  - name: "Packard Bell PB570 video BIOS"
+    path: "pcem/roms/pb570/gd5430.bin"
+    required: false
+    note: >
+      CL-GD5430 video BIOS of the Packard Bell PB570 on-board graphics. The
+      machine is refused without it.
+    source_ref: "source src/video/vid_cl5429.c:2068"
+
+  - name: "Intel Advanced/ZP (Zappa) BIOS"
+    path: "pcem/roms/zappa/1006bs0_.bio"
+    required: false
+    note: "Intel Advanced/ZP BIOS (430FX). 128 bytes of header, then the 64 KB main block."
+    source_ref: "source src/memory/mem_bios.c:1025-1030"
+
+  - name: "Intel Advanced/ZP (Zappa) BIOS ext"
+    path: "pcem/roms/zappa/1006bs0_.bi1"
+    required: false
+    note: "Intel Advanced/ZP BIOS extension block."
+    source_ref: "source src/memory/mem_bios.c:1031-1036"
+
+  - name: "Itautec Infoway Multimidia BIOS"
+    path: "pcem/roms/infowaym/1006bs0_.bio"
+    required: false
+    note: "Itautec Infoway Multimidia BIOS. 128 bytes of header, then the 64 KB main block."
+    source_ref: "source src/memory/mem_bios.c:1045-1050"
+
+  - name: "Itautec Infoway Multimidia BIOS ext"
+    path: "pcem/roms/infowaym/1006bs0_.bi1"
+    required: false
+    note: "Itautec Infoway Multimidia BIOS extension block."
+    source_ref: "source src/memory/mem_bios.c:1051-1056"
+
+  - name: "ASUS P/I-P55TVP4 BIOS"
+    path: "pcem/roms/p55tvp4/tv5i0204.awd"
+    required: false
+    note: "ASUS P/I-P55TVP4 BIOS (430VX, Award, 128 KB)."
+    source_ref: "source src/memory/mem_bios.c:618-622"
+
+  - name: "FIC VA-503+ BIOS"
+    path: "pcem/roms/fic_va503p/je4333.bin"
+    required: false
+    note: "FIC VA-503+ BIOS (128 KB)."
+    source_ref: "source src/memory/mem_bios.c:1177-1181"
+
+  - name: "Intel VS440FX BIOS"
+    path: "pcem/roms/vs440fx/1018CS1_.BIO"
+    required: false
+    note: "Intel VS440FX BIOS (440FX), first of five parts. 128 bytes of header, then 64 KB."
+    source_ref: "source src/memory/mem_bios.c:1234-1239"
+
+  - name: "Intel VS440FX BIOS part 2"
+    path: "pcem/roms/vs440fx/1018CS1_.BI1"
+    required: false
+    note: "Intel VS440FX BIOS, second part."
+    source_ref: "source src/memory/mem_bios.c:1240-1245"
+
+  - name: "Intel VS440FX BIOS part 3"
+    path: "pcem/roms/vs440fx/1018CS1_.BI2"
+    required: false
+    note: "Intel VS440FX BIOS, third part."
+    source_ref: "source src/memory/mem_bios.c:1246-1251"
+
+  - name: "Intel VS440FX BIOS part 4"
+    path: "pcem/roms/vs440fx/1018CS1_.BI3"
+    required: false
+    note: "Intel VS440FX BIOS, fourth part."
+    source_ref: "source src/memory/mem_bios.c:1252-1257"
+
+  - name: "Intel VS440FX BIOS recovery"
+    path: "pcem/roms/vs440fx/1018CS1_.RCV"
+    required: false
+    note: "Intel VS440FX BIOS, recovery block."
+    source_ref: "source src/memory/mem_bios.c:1259-1264"
+
+  - name: "Gigabyte GA-686BX BIOS"
+    path: "pcem/roms/ga686bx/6BX.F2a"
+    required: false
+    note: "Gigabyte GA-686BX BIOS (256 KB)."
+    source_ref: "source src/memory/mem_bios.c:1270-1274"
 
   # ========================================================
   # VIDEO CARD ROMs (selected via gfxcard option)
   # ========================================================
   - name: "IBM EGA BIOS"
-    path: "roms/ibm_6277356_ega_card_u44_27128.bin"
+    path: "pcem/roms/ibm_6277356_ega_card_u44_27128.bin"
     required: false
-    note: "IBM EGA card BIOS (32 KB)."
-    source_ref: "source src/vid_ega.c:957, 1078"
-
-  - name: "Compaq EGA BIOS"
-    path: "roms/108281-001.bin"
-    required: false
-    note: "Compaq EGA card BIOS (32 KB)."
-    source_ref: "source src/vid_ega.c:997, 1083"
-
-  - name: "Chips & Technologies SuperEGA BIOS"
-    path: "roms/lega.vbi"
-    required: false
-    note: "Chips & Technologies SuperEGA BIOS (32 KB)."
-    source_ref: "source src/vid_ega.c:1041, 1088"
+    note: "IBM EGA card BIOS."
+    source_ref: "source src/video/vid_ega.c:1043, src/video/vid_ega.c:1069"
 
   - name: "IBM VGA BIOS"
-    path: "roms/ibm_vga.bin"
+    path: "pcem/roms/ibm_vga.bin"
     required: false
-    note: "IBM VGA card BIOS. Also used by PS/1 VGA (same availability check)."
-    source_ref: "source src/vid_vga.c:89, 127"
-
-  - name: "Compaq/Paradise VGA BIOS"
-    path: "roms/1988-05-18.rom"
-    required: false
-    note: "Compaq/Paradise PVGA1A VGA BIOS dated 1988-05-18."
-    source_ref: "source src/vid_paradise.c:366, 373"
+    note: "IBM VGA card BIOS. The PS/1 VGA device checks for the same file."
+    source_ref: "source src/video/vid_vga.c:110, src/video/vid_vga.c:141"
 
   - name: "ATI VGA Edge-16 BIOS"
-    path: "roms/vgaedge16.vbi"
+    path: "pcem/roms/vgaedge16.vbi"
     required: false
     note: "ATI VGA Edge-16 (ATI-18800) video BIOS."
-    source_ref: "source src/vid_ati18800.c:135, 155"
+    source_ref: "source src/video/vid_ati18800.c:202, src/video/vid_ati18800.c:247"
 
   - name: "ATI VGA Charger BIOS"
-    path: "roms/bios.bin"
+    path: "pcem/roms/bios.bin"
     required: false
     note: "ATI VGA Charger (ATI-28800) video BIOS."
-    source_ref: "source src/vid_ati28800.c:160, 180"
+    source_ref: "source src/video/vid_ati28800.c:338, src/video/vid_ati28800.c:457"
 
   - name: "OAK OTI-067 BIOS"
-    path: "roms/oti067/bios.bin"
+    path: "pcem/roms/oti067/bios.bin"
     required: false
-    note: "OAK OTI-067 standalone video BIOS."
-    source_ref: "source src/vid_oti067.c:158, 194"
+    note: "OAK OTI-067 card video BIOS."
+    source_ref: "source src/video/vid_oti067.c:201, src/video/vid_oti067.c:219"
 
   - name: "Trident TVGA8900D BIOS"
-    path: "roms/TRIDENT.BIN"
+    path: "pcem/roms/trident.bin"
     required: false
     note: "Trident TVGA8900D video BIOS."
-    source_ref: "source src/vid_tvga.c:292, 307"
+    source_ref: "source src/video/vid_tvga.c:371, src/video/vid_tvga.c:375"
 
   - name: "Tseng ET4000AX BIOS"
-    path: "roms/et4000.BIN"
+    path: "pcem/roms/et4000.bin"
     required: false
     note: "Tseng ET4000AX video BIOS."
-    source_ref: "source src/vid_et4000.c:153, 168"
+    source_ref: "source src/video/vid_et4000.c:492, src/video/vid_et4000.c:575"
 
   - name: "Tseng ET4000/W32p BIOS"
-    path: "roms/et4000w32.bin"
+    path: "pcem/roms/et4000w32.bin"
     required: false
     note: "Diamond Stealth 32 (Tseng ET4000/W32p) video BIOS."
-    source_ref: "source src/vid_et4000w32.c:1081, 1103"
+    source_ref: "source src/video/vid_et4000w32.c:1357, src/video/vid_et4000w32.c:1395"
 
   - name: "S3 Vision864 BIOS"
-    path: "roms/bahamas64.BIN"
+    path: "pcem/roms/bahamas64.bin"
     required: false
     note: "Paradise Bahamas 64 (S3 Vision864) video BIOS."
-    source_ref: "source src/vid_s3.c:2001, 2015"
+    source_ref: "source src/video/vid_s3.c:2959, src/video/vid_s3.c:2972"
 
   - name: "S3 Trio64 BIOS (Number Nine 9FX)"
-    path: "roms/s3_764.bin"
+    path: "pcem/roms/s3_764.bin"
     required: false
     note: "Number Nine 9FX (S3 764/Trio64) video BIOS."
-    source_ref: "source src/vid_s3.c:2020, 2034"
+    source_ref: "source src/video/vid_s3.c:2975, src/video/vid_s3.c:2987"
 
   - name: "S3 Trio32 BIOS (Phoenix)"
-    path: "roms/86C732P.bin"
+    path: "pcem/roms/86c732p.bin"
     required: false
     note: "Phoenix S3 732/Trio32 video BIOS."
-    source_ref: "source src/vid_s3.c:2039, 2055"
+    source_ref: "source src/video/vid_s3.c:2990, src/video/vid_s3.c:3003"
 
   - name: "S3 Trio64 BIOS (Phoenix)"
-    path: "roms/86c764x1.bin"
+    path: "pcem/roms/86c764x1.bin"
     required: false
     note: "Phoenix S3 764/Trio64 video BIOS."
-    source_ref: "source src/vid_s3.c:2060, 2076"
+    source_ref: "source src/video/vid_s3.c:3006, src/video/vid_s3.c:3020"
 
   - name: "S3 ViRGE BIOS"
-    path: "roms/s3virge.bin"
+    path: "pcem/roms/s3virge.bin"
     required: false
     note: "Diamond Stealth 3D 2000 (S3 ViRGE) video BIOS."
-    source_ref: "source src/vid_s3_virge.c:3746, 3936"
+    source_ref: "source src/video/vid_s3_virge.c:4137, src/video/vid_s3_virge.c:4297"
 
   - name: "S3 ViRGE/DX BIOS"
-    path: "roms/86c375_1.bin"
+    path: "pcem/roms/86c375_1.bin"
     required: false
     note: "S3 ViRGE/DX (86C375) video BIOS."
-    source_ref: "source src/vid_s3_virge.c:3836, 3941"
+    source_ref: "source src/video/vid_s3_virge.c:4211, src/video/vid_s3_virge.c:4299"
 
   - name: "ATI Mach64 GX BIOS"
-    path: "roms/mach64gx/bios.bin"
+    path: "pcem/roms/mach64gx/bios.bin"
     required: false
-    note: >
-      ATI Graphics Pro Turbo (Mach64 GX) video BIOS. Also loaded by the
-      Cirrus Logic init path (copy/paste in source).
-    source_ref: "source src/vid_ati_mach64.c:2341, source src/vid_cirrus.c:2324"
+    note: "ATI Graphics Pro Turbo (Mach64 GX) video BIOS."
+    source_ref: "source src/video/vid_ati_mach64.c:4163, src/video/vid_ati_mach64.c:4187"
 
   - name: "Cirrus Logic CL-GD5429 BIOS"
-    path: "roms/5429.vbi"
+    path: "pcem/roms/5429.vbi"
     required: false
     note: "Cirrus Logic CL-GD5429 video BIOS."
-    source_ref: "source src/vid_cl5429.c:847, 872"
+    source_ref: "source src/video/vid_cl5429.c:2066, src/video/vid_cl5429.c:2075"
 
   - name: "Trident TGUI9440 BIOS"
-    path: "roms/9440.vbi"
+    path: "pcem/roms/9440.vbi"
     required: false
     note: "Trident TGUI9440 video BIOS."
-    source_ref: "source src/vid_tgui9440.c:495, 517"
+    source_ref: "source src/video/vid_tgui9440.c:789, src/video/vid_tgui9440.c:793"
 
-  - name: "Paradise WD90C11 BIOS"
-    path: "roms/megapc/41651-bios lo.u18"
+  - name: "ATI EGA Wonder 800+ BIOS"
+    path: "pcem/roms/ATI EGA Wonder 800+ N1.00.BIN"
     required: false
-    note: >
-      Paradise WD90C11 video BIOS for MegaPC. Uses the MegaPC BIOS ROMs
-      (same files as the MegaPC machine BIOS).
-    source_ref: "source src/vid_paradise.c:348-358"
+    note: "ATI EGA Wonder 800+ (ATI-18800) video BIOS."
+    source_ref: "source src/video/vid_ati18800.c:223, src/video/vid_ati18800.c:249"
 
-  - name: "nVidia RIVA 128 BIOS"
-    path: "roms/riva128.bin"
+  - name: "ATI Korean VGA BIOS"
+    path: "pcem/roms/atikorvga.bin"
     required: false
-    note: "nVidia RIVA 128 video BIOS (64 KB). Marked experimental."
-    source_ref: "source src/vid_nv_riva128.c:1096, 1152"
+    note: "ATI Korean VGA (ATI-28800) video BIOS."
+    source_ref: "source src/video/vid_ati28800.c:366, src/video/vid_ati28800.c:459"
 
-  - name: "nVidia RIVA TNT BIOS"
-    path: "roms/rivatnt.bin"
+  - name: "ATI Korean VGA font ROM"
+    path: "pcem/roms/ati_ksc5601.rom"
     required: false
-    note: "nVidia RIVA TNT video BIOS (64 KB). Marked experimental."
-    source_ref: "source src/vid_nv_rivatnt.c:1126, 1182"
+    note: "KSC-5601 font of the ATI Korean VGA."
+    source_ref: "source src/video/vid_ati28800.c:367, src/video/vid_ati28800.c:459"
+
+  - name: "ATI Mach64 VT2 BIOS"
+    path: "pcem/roms/atimach64vt2pci.bin"
+    required: false
+    note: "ATI Video Xpression (Mach64 VT2) video BIOS."
+    source_ref: "source src/video/vid_ati_mach64.c:4180, src/video/vid_ati_mach64.c:4188"
+
+  - name: "Acumos AVGA2 BIOS"
+    path: "pcem/roms/avga2vram.vbi"
+    required: false
+    note: "Acumos AVGA2 / Cirrus Logic CL-GD5402 video BIOS."
+    source_ref: "source src/video/vid_cl5429.c:2042, src/video/vid_cl5429.c:2072"
+
+  - name: "Cirrus Logic CL-GD5428 BIOS"
+    path: "pcem/roms/Machspeed_VGA_GUI_2100_VLB.vbi"
+    required: false
+    note: "Cirrus Logic CL-GD5428 video BIOS."
+    source_ref: "source src/video/vid_cl5429.c:2045, src/video/vid_cl5429.c:2073"
+
+  - name: "IBM 1MB SVGA Adapter/A BIOS"
+    path: "pcem/roms/SVGA141.ROM"
+    required: false
+    note: "IBM 1MB SVGA Adapter/A (CL-GD5428, MCA) video BIOS."
+    source_ref: "source src/video/vid_cl5429.c:2050, src/video/vid_cl5429.c:2074"
+
+  - name: "Cirrus Logic CL-GD5430 BIOS"
+    path: "pcem/roms/gd5430/pci.bin"
+    required: false
+    note: "Cirrus Logic CL-GD5430 video BIOS."
+    source_ref: "source src/video/vid_cl5429.c:2067, src/video/vid_cl5429.c:2076"
+
+  - name: "Cirrus Logic CL-GD5434 BIOS"
+    path: "pcem/roms/gd5434.bin"
+    required: false
+    note: "Cirrus Logic CL-GD5434 video BIOS."
+    source_ref: "source src/video/vid_cl5429.c:2069, src/video/vid_cl5429.c:2077"
+
+  - name: "Trigem Korean VGA BIOS"
+    path: "pcem/roms/tgkorvga.bin"
+    required: false
+    note: "Trigem Korean VGA (Tseng ET4000AX) video BIOS."
+    source_ref: "source src/video/vid_et4000.c:508, src/video/vid_et4000.c:578"
+
+  - name: "Trigem Korean VGA font ROM"
+    path: "pcem/roms/tg_ksc5601.rom"
+    required: false
+    note: "KSC-5601 font of the Trigem Korean VGA."
+    source_ref: "source src/video/vid_et4000.c:509, src/video/vid_et4000.c:578"
+
+  - name: "Kasan Hangulmadang-16 BIOS"
+    path: "pcem/roms/et4000_kasan16.bin"
+    required: false
+    note: "Kasan Hangulmadang-16 (Tseng ET4000AX) video BIOS."
+    source_ref: "source src/video/vid_et4000.c:538, src/video/vid_et4000.c:583"
+
+  - name: "Kasan Hangulmadang-16 font ROM"
+    path: "pcem/roms/kasan_ksc5601.rom"
+    required: false
+    note: "KSC-5601 font of the Kasan Hangulmadang-16."
+    source_ref: "source src/video/vid_et4000.c:539, src/video/vid_et4000.c:583"
+
+  - name: "Matrox Millennium BIOS"
+    path: "pcem/roms/matroxisstormr2.BIN"
+    required: false
+    note: "Matrox Millennium video BIOS."
+    source_ref: "source src/video/vid_mga.c:5986, src/video/vid_mga.c:5996"
+
+  - name: "Matrox Mystique BIOS"
+    path: "pcem/roms/MYSTIQUE.VBI"
+    required: false
+    note: "Matrox Mystique video BIOS."
+    source_ref: "source src/video/vid_mga.c:5994, src/video/vid_mga.c:5998"
+
+  - name: "OAK OTI-037 BIOS"
+    path: "pcem/roms/oti037/bios.bin"
+    required: false
+    unsourceable: "video BIOS the collection does not hold, and a same-named ROM of another board must not stand in"
+    note: "OAK OTI-037 video BIOS."
+    source_ref: "source src/video/vid_oti037.c:186, src/video/vid_oti037.c:188"
+
+  - name: "Olivetti GO481 BIOS low"
+    path: "pcem/roms/oli_go481_lo.bin"
+    required: false
+    note: "Olivetti GO481 (Paradise PVGA1A) video BIOS, low chip."
+    source_ref: "source src/video/vid_paradise.c:346, src/video/vid_paradise.c:380"
+
+  - name: "Olivetti GO481 BIOS high"
+    path: "pcem/roms/oli_go481_hi.bin"
+    required: false
+    note: "Olivetti GO481 (Paradise PVGA1A) video BIOS, high chip."
+    source_ref: "source src/video/vid_paradise.c:346, src/video/vid_paradise.c:380"
+
+  - name: "Sigma Color 400 BIOS"
+    path: "pcem/roms/sigma400_bios.rom"
+    required: false
+    note: "Sigma Color 400 video BIOS."
+    source_ref: "source src/video/vid_sigma.c:763"
+
+  - name: "Sigma Color 400 font ROM"
+    path: "pcem/roms/sigma400_font.rom"
+    required: false
+    note: "Character generator of the Sigma Color 400."
+    source_ref: "source src/video/vid_sigma.c:762"
+
+  - name: "Trident TGUI9400CXi BIOS"
+    path: "pcem/roms/9400CXI.vbi"
+    required: false
+    note: "Trident TGUI9400CXi video BIOS."
+    source_ref: "source src/video/vid_tgui9440.c:776, src/video/vid_tgui9440.c:791"
+
+  - name: "Trident TVGA9000B BIOS"
+    path: "pcem/roms/tvga9000b/BIOS.BIN"
+    required: false
+    unsourceable: "video BIOS the collection does not hold, and a same-named ROM of another board must not stand in"
+    note: "Trident TVGA9000B video BIOS."
+    source_ref: "source src/video/vid_tvga.c:373, src/video/vid_tvga.c:376"
+
+  - name: "3dfx Voodoo Banshee BIOS"
+    path: "pcem/roms/pci_sg.rom"
+    required: false
+    note: "3dfx Voodoo Banshee reference card video BIOS."
+    source_ref: "source src/video/vid_voodoo_banshee.c:2630, src/video/vid_voodoo_banshee.c:2635"
+
+  - name: "Creative 3D Blaster Banshee BIOS"
+    path: "pcem/roms/blasterpci.rom"
+    required: false
+    note: "Creative Labs 3D Blaster Banshee PCI video BIOS."
+    source_ref: "source src/video/vid_voodoo_banshee.c:2631, src/video/vid_voodoo_banshee.c:2636"
+
+  - name: "3dfx Voodoo 3 2000 BIOS"
+    path: "pcem/roms/voodoo3_2000/2k11sd.rom"
+    required: false
+    note: "3dfx Voodoo 3 2000 video BIOS."
+    source_ref: "source src/video/vid_voodoo_banshee.c:2632, src/video/vid_voodoo_banshee.c:2637"
+
+  - name: "3dfx Voodoo 3 3000 BIOS"
+    path: "pcem/roms/voodoo3_3000/3k12sd.rom"
+    required: false
+    note: "3dfx Voodoo 3 3000 video BIOS."
+    source_ref: "source src/video/vid_voodoo_banshee.c:2633, src/video/vid_voodoo_banshee.c:2638"
 
   # ========================================================
   # SOUND CARD ROMs
   # ========================================================
   - name: "Sound Blaster AWE32 ROM"
-    path: "roms/awe32.raw"
+    path: "pcem/roms/awe32.raw"
     required: false
     note: >
-      Creative Sound Blaster AWE32 sample ROM for EMU8000 synth chip.
-      Required when SB AWE32 sound card is selected.
-    source_ref: "source src/sound_emu8k.c:679, source src/sound_sb.c:479"
+      Sound Blaster AWE32 sample ROM (1 MB). The card is offered only when the
+      file is there, and starting it without the file stops the emulator.
+    source_ref: "source src/sound/sound_emu8k.c:2017, src/sound/sound_sb.c:1071"
 
   # ========================================================
-  # NETWORK CARD ROMs
-  # ========================================================
-  - name: "Realtek RTL8029AS boot ROM"
-    path: "roms/rtl8029as.rom"
-    required: false
-    note: "Realtek RTL8029AS PCI Ethernet boot ROM (32 KB)."
-    source_ref: "source src/ne2000.c:1694"
-
-  - name: "NE2000 boot ROM"
-    path: "roms/ne2000.rom"
-    required: false
-    note: "NE2000 ISA Ethernet boot ROM (64 KB)."
-    source_ref: "source src/ne2000.c:1701"
-
-  # ========================================================
-  # NVR/CMOS TEMPLATES (shipped with PCem distribution)
-  # Pre-configured BIOS settings. The emulator loads these on
-  # startup and writes back on shutdown. Without them the BIOS
-  # starts with blank CMOS settings.
+  # CMOS SETTINGS
+  # pcem/nvr/<configuration>.<file> is read first, then pcem/nvr/default/<file>.
+  # The bundled ones are compiled in and written to pcem/nvr/default/ at start.
   # ========================================================
   - name: "NVR: Amstrad PC1512"
-    path: "pc1512.nvr"
+    path: "pcem/nvr/default/pc1512.nvr"
     required: false
-    note: "CMOS/NVRAM template for Amstrad PC1512."
-    source_ref: "source src/nvr.c:390"
+    bundled: true
+    size: 128
+    sha1: "0a0aa1d359a169e78e5ae90175300d7bafc17e41"
+    md5: "62ee915f936da8ab3cd992f59e2998cb"
+    note: "CMOS settings of the Amstrad PC1512 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:254, src/libretro/nvr_defaults.h:1472, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Amstrad PC1640"
-    path: "pc1640.nvr"
+    path: "pcem/nvr/default/pc1640.nvr"
     required: false
-    note: "CMOS/NVRAM template for Amstrad PC1640."
-    source_ref: "source src/nvr.c:391"
+    bundled: true
+    size: 128
+    sha1: "a40a26e51deec0778cae49e8968a9187d3499ff3"
+    md5: "b3c87c5bb23a027b78c4f7ef0f1835b1"
+    note: "CMOS settings of the Amstrad PC1640 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:257, src/libretro/nvr_defaults.h:1473, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Sinclair PC200"
-    path: "pc200.nvr"
+    path: "pcem/nvr/default/pc200.nvr"
     required: false
-    note: "CMOS/NVRAM template for Sinclair PC200."
-    source_ref: "source src/nvr.c:392"
+    bundled: true
+    size: 128
+    sha1: "5757c62cbe34c91a38eb12acfcce64a67f4c043a"
+    md5: "ed8d0544d606eba1e64816d7d5279c12"
+    note: "CMOS settings of the Sinclair PC200 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:260, src/libretro/nvr_defaults.h:1474, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Amstrad PC2086"
-    path: "pc2086.nvr"
+    path: "pcem/nvr/default/pc2086.nvr"
     required: false
-    note: "CMOS/NVRAM template for Amstrad PC2086."
-    source_ref: "source src/nvr.c:393"
+    bundled: true
+    size: 128
+    sha1: "91000555df532e02045d025946093851ab87d8e1"
+    md5: "7e1b2555298a2378eb2a8178772b18c6"
+    note: "CMOS settings of the Amstrad PC2086 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:263, src/libretro/nvr_defaults.h:1475, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Amstrad PC3086"
-    path: "pc3086.nvr"
+    path: "pcem/nvr/default/pc3086.nvr"
     required: false
-    note: "CMOS/NVRAM template for Amstrad PC3086."
-    source_ref: "source src/nvr.c:394"
+    bundled: true
+    size: 128
+    sha1: "0d4b54355a91c9afcb29a878ee5d44148fe00af1"
+    md5: "c4771c8cec08ea0f0d8354eb7ca9c7e5"
+    note: "CMOS settings of the Amstrad PC3086 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:266, src/libretro/nvr_defaults.h:1476, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: IBM AT"
-    path: "at.nvr"
+    path: "pcem/nvr/default/at.nvr"
     required: false
-    note: "CMOS/NVRAM template for IBM AT."
-    source_ref: "source src/nvr.c:395"
+    bundled: true
+    size: 128
+    sha1: "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
+    md5: "fb1a053497d1f7216726dc90dffae434"
+    note: "CMOS settings of the IBM AT (128 bytes)."
+    source_ref: "source src/devices/nvr.c:275, src/libretro/nvr_defaults.h:1448, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: IBM PS/1 model 2011"
-    path: "ibmps1_2011.nvr"
+    path: "pcem/nvr/default/ibmps1_2011.nvr"
     required: false
-    note: "CMOS/NVRAM template for IBM PS/1 model 2011."
-    source_ref: "source src/nvr.c:396"
+    bundled: true
+    size: 128
+    sha1: "646c2472ff4e8868edce64847ad35d71dadbb917"
+    md5: "7a0bd0f0634f105619daf48d20ff1ec9"
+    note: "CMOS settings of the IBM PS/1 model 2011 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:281, src/libretro/nvr_defaults.h:1457, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Commodore PC 30 III"
-    path: "cmdpc30.nvr"
+    path: "pcem/nvr/default/cmdpc30.nvr"
     required: false
-    note: "CMOS/NVRAM template for Commodore PC 30 III."
-    source_ref: "source src/nvr.c:397"
+    bundled: true
+    size: 128
+    sha1: "794a7326135babe43032fce8867cdd0905aaabf4"
+    md5: "9213de4ffb6a680e9f771f9185aa43d9"
+    note: "CMOS settings of the Commodore PC 30 III (128 bytes)."
+    source_ref: "source src/devices/nvr.c:300, src/libretro/nvr_defaults.h:1450, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: AMI 286"
-    path: "ami286.nvr"
+    path: "pcem/nvr/default/ami286.nvr"
     required: false
-    note: "CMOS/NVRAM template for AMI 286 clone."
-    source_ref: "source src/nvr.c:398"
+    bundled: true
+    size: 128
+    sha1: "8cb73c584f366e9aaae1200002b428189f8ba31a"
+    md5: "4834a5ac05ed288e0be69807a8ae32e1"
+    note: "CMOS settings of the AMI 286 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:304, src/libretro/nvr_defaults.h:1444, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Dell System 200"
-    path: "dell200.nvr"
+    path: "pcem/nvr/default/dell200.nvr"
     required: false
-    note: "CMOS/NVRAM template for Dell System 200."
-    source_ref: "source src/nvr.c:399"
+    bundled: true
+    size: 128
+    sha1: "191e2bdad95437b275acfc6c12012484e427b525"
+    md5: "983b0d4410eb6def4be472f501d09928"
+    note: "CMOS settings of the Dell System 200 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:352, src/libretro/nvr_defaults.h:1451, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: IBM AT 386"
-    path: "at386.nvr"
+    path: "pcem/nvr/default/at386.nvr"
     required: false
-    note: "CMOS/NVRAM template for IBM AT 386."
-    source_ref: "source src/nvr.c:400"
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the IBM AT 386 (128 bytes). No machine model selects the set."
+    source_ref: "source src/devices/nvr.c:356"
 
   - name: "NVR: Compaq Deskpro 386"
-    path: "deskpro386.nvr"
+    path: "pcem/nvr/default/deskpro386.nvr"
     required: false
-    note: "CMOS/NVRAM template for Compaq Deskpro 386."
-    source_ref: "source src/nvr.c:401"
+    bundled: true
+    size: 128
+    sha1: "43184ffd8cad9a5b466edbb758e79723141d7178"
+    md5: "367072234f7095aebb4e663fb1dc8f98"
+    note: "CMOS settings of the Compaq Deskpro 386 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:360, src/libretro/nvr_defaults.h:1452, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Acer 386SX"
-    path: "acer386.nvr"
+    path: "pcem/nvr/default/acer386.nvr"
     required: false
-    note: "CMOS/NVRAM template for Acer 386SX/25N."
-    source_ref: "source src/nvr.c:402"
+    bundled: true
+    size: 128
+    sha1: "2377b1dfb00a9d84420aff88b5886520e3f7664b"
+    md5: "7b7bb0a43ec9fdb11792819fc0498c4e"
+    note: "CMOS settings of the Acer 386SX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:363, src/libretro/nvr_defaults.h:1441, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Amstrad MegaPC"
-    path: "megapc.nvr"
+    path: "pcem/nvr/default/megapc.nvr"
     required: false
-    note: "CMOS/NVRAM template for Amstrad MegaPC."
-    source_ref: "source src/nvr.c:403"
+    bundled: true
+    size: 128
+    sha1: "61e0b51461ea2dd53a607133a59311f21a92aa09"
+    md5: "7e02ebfe93ae274ceb44928d8507a7c2"
+    note: "CMOS settings of the Amstrad MegaPC (128 bytes)."
+    source_ref: "source src/devices/nvr.c:371, src/libretro/nvr_defaults.h:1469, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: AMI 386"
-    path: "ami386.nvr"
+    path: "pcem/nvr/default/ami386.nvr"
     required: false
-    note: "CMOS/NVRAM template for AMI 386 clone."
-    source_ref: "source src/nvr.c:404"
+    bundled: true
+    size: 128
+    sha1: "cb95a656e3b4b70806ee997dfa18b1240f8ff33b"
+    md5: "5267ad79a671d4a20aeb62ea83d13dbd"
+    note: "CMOS settings of the AMI 386 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:379, src/libretro/nvr_defaults.h:1445, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: AMI 486"
-    path: "ami486.nvr"
+    path: "pcem/nvr/default/ami486.nvr"
     required: false
-    note: "CMOS/NVRAM template for AMI 486 clone."
-    source_ref: "source src/nvr.c:405"
+    bundled: true
+    size: 128
+    sha1: "5c5d57315515f032197d7f7070f1d2a87d1842c1"
+    md5: "daffa4e59ee74658b7e57c5ed287aed9"
+    note: "CMOS settings of the AMI 486 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:383, src/libretro/nvr_defaults.h:1447, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: AMI WinBIOS 486"
-    path: "win486.nvr"
+    path: "pcem/nvr/default/win486.nvr"
     required: false
-    note: "CMOS/NVRAM template for AMI WinBIOS 486."
-    source_ref: "source src/nvr.c:406"
+    bundled: true
+    size: 128
+    sha1: "be736634b81595b3ca072bc097a4cfc365d7ce7c"
+    md5: "fd98f1e33aa3c9d40f9cd08c9bb8f09d"
+    note: "CMOS settings of the AMI WinBIOS 486 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:387, src/libretro/nvr_defaults.h:1483, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: HOT-433 PCI 486"
-    path: "hot-433.nvr"
+    path: "pcem/nvr/default/hot-433.nvr"
     required: false
-    note: "CMOS/NVRAM template for HOT-433 PCI 486."
-    source_ref: "source src/nvr.c:407"
+    bundled: true
+    size: 128
+    sha1: "456564a48e4988b3aa154e019c298308aeabda03"
+    md5: "42b7ca0f8b4bd2975e72de35689b9f74"
+    note: "CMOS settings of the HOT-433 PCI 486 (128 bytes). No machine model selects the set."
+    source_ref: "source src/devices/nvr.c:391, src/libretro/nvr_defaults.h:1456, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Award SiS 496"
-    path: "sis496.nvr"
+    path: "pcem/nvr/default/sis496.nvr"
     required: false
-    note: "CMOS/NVRAM template for Award SiS 496/497."
-    source_ref: "source src/nvr.c:408"
+    bundled: true
+    size: 128
+    sha1: "62cade493df01dea5636d8fb6f6a8a7c36febf26"
+    md5: "eb8810ef4dd25667f9dd60b6698035e2"
+    note: "CMOS settings of the Award SiS 496 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:395, src/libretro/nvr_defaults.h:1478, src/libretro/libretro.c:1339-1355"
 
-  - name: "NVR: Award 430VX"
-    path: "430vx.nvr"
+  - name: "NVR: Shuttle HOT-557"
+    path: "pcem/nvr/default/430vx.nvr"
     required: false
-    note: "CMOS/NVRAM template for Award 430VX PCI."
-    source_ref: "source src/nvr.c:409"
+    bundled: true
+    size: 128
+    sha1: "fda05b6df39bec3acbf0898ea24d0a01ce667d72"
+    md5: "c50f85af50b99e7c8058068d7aeb4baf"
+    note: "CMOS settings of the Shuttle HOT-557 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:407, src/libretro/nvr_defaults.h:1440, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Intel Premiere/PCI (Batman)"
-    path: "revenge.nvr"
+    path: "pcem/nvr/default/revenge.nvr"
     required: false
-    note: "CMOS/NVRAM template for Intel Premiere/PCI."
-    source_ref: "source src/nvr.c:410"
+    bundled: true
+    size: 128
+    sha1: "be1d032bfdeaf0942f0ad772a34730be9b6855a7"
+    md5: "6904024fdff9bbbca9380680ee321eb6"
+    note: "CMOS settings of the Intel Premiere/PCI (Batman) (128 bytes)."
+    source_ref: "source src/devices/nvr.c:411, src/libretro/nvr_defaults.h:1477, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Intel Advanced/EV (Endeavor)"
-    path: "endeavor.nvr"
+    path: "pcem/nvr/default/endeavor.nvr"
     required: false
-    note: "CMOS/NVRAM template for Intel Advanced/EV."
-    source_ref: "source src/nvr.c:411"
+    bundled: true
+    size: 128
+    sha1: "1d24735b9232bfc5ae0ae6718e2f8ca285dd1af3"
+    md5: "4ead12120b0fcf51ba3e898c00a3235d"
+    note: "CMOS settings of the Intel Advanced/EV (Endeavor) (128 bytes)."
+    source_ref: "source src/devices/nvr.c:415, src/libretro/nvr_defaults.h:1453, src/libretro/libretro.c:1339-1355"
 
   - name: "NVR: Phoenix 386"
-    path: "px386.nvr"
+    path: "pcem/nvr/default/px386.nvr"
     required: false
-    note: "CMOS/NVRAM template for Phoenix 386 clone."
-    source_ref: "source src/nvr.c:412"
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Phoenix 386 (128 bytes). No machine model selects the set."
+    source_ref: "source src/devices/nvr.c:423"
 
   - name: "NVR: DTK 386"
-    path: "dtk386.nvr"
+    path: "pcem/nvr/default/dtk386.nvr"
     required: false
-    note: "CMOS/NVRAM template for DTK 386SX clone."
-    source_ref: "source src/nvr.c:413"
-
-  - name: "NVR: DTK 486"
-    path: "dtk486.nvr"
-    required: false
-    note: "CMOS/NVRAM template for DTK 486."
-    source_ref: "source src/nvr.c:414"
-
-  - name: "NVR: Rise R418"
-    path: "r418.nvr"
-    required: false
-    note: "CMOS/NVRAM template for Rise Computer R418."
-    source_ref: "source src/nvr.c:415"
-
-  - name: "NVR: Intel Premiere/PCI II (Plato)"
-    path: "plato.nvr"
-    required: false
-    note: "CMOS/NVRAM template for Intel Premiere/PCI II."
-    source_ref: "source src/nvr.c:416"
-
-  - name: "NVR: PC Partner MB500N"
-    path: "mb500n.nvr"
-    required: false
-    note: "CMOS/NVRAM template for PC Partner MB500N."
-    source_ref: "source src/nvr.c:417"
-
-  - name: "NVR: Acer M3A"
-    path: "acerm3a.nvr"
-    required: false
-    note: "CMOS/NVRAM template for Acer M3A."
-    source_ref: "source src/nvr.c:418"
-
-  - name: "NVR: Acer V35N"
-    path: "acerv35n.nvr"
-    required: false
-    note: "CMOS/NVRAM template for Acer V35N."
-    source_ref: "source src/nvr.c:419"
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the DTK 386 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:427"
 
   - name: "NVR: ASUS P/I-P55T2P4"
-    path: "p55t2p4.nvr"
+    path: "pcem/nvr/default/p55t2p4.nvr"
     required: false
-    note: "CMOS/NVRAM template for ASUS P/I-P55T2P4."
-    source_ref: "source src/nvr.c:420"
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the ASUS P/I-P55T2P4 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:419"
 
   - name: "NVR: Epox P55-VA"
-    path: "p55va.nvr"
+    path: "pcem/nvr/default/p55va.nvr"
     required: false
-    note: "CMOS/NVRAM template for Epox P55-VA."
-    source_ref: "source src/nvr.c:421"
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Epox P55-VA (128 bytes)."
+    source_ref: "source src/devices/nvr.c:399"
+
+  - name: "NVR: Amstrad PC5086"
+    path: "pcem/nvr/default/pc5086.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Amstrad PC5086 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:269"
+
+  - name: "NVR: Amstrad PPC512/640"
+    path: "pcem/nvr/default/ppc512.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Amstrad PPC512/640 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:272"
+
+  - name: "NVR: IBM XT model 286"
+    path: "pcem/nvr/default/ibmxt286.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
+    md5: "fb1a053497d1f7216726dc90dffae434"
+    note: "CMOS settings of the IBM XT model 286 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:278, src/libretro/nvr_defaults.h:1467, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: IBM PS/1 model 2121"
+    path: "pcem/nvr/default/ibmps1_2121.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "3e602f438fa21e2c19e314f5551e06b1a59f2ce2"
+    md5: "a5c2d517c0b9cf9c62d7ee90d22cfbf8"
+    note: "CMOS settings of the IBM PS/1 model 2121 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:284, src/libretro/nvr_defaults.h:1458, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: IBM PS/1 model 2133"
+    path: "pcem/nvr/default/ibmps1_2133.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the IBM PS/1 model 2133 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:519"
+
+  - name: "NVR: IBM PS/2 model 30-286"
+    path: "pcem/nvr/default/ibmps2_m30_286.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the IBM PS/2 model 30-286 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:288"
+
+  - name: "NVR: IBM PS/2 model 50"
+    path: "pcem/nvr/default/ibmps2_m50.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "164debee59edf936a4948adbff5d8aa344fb7729"
+    md5: "a325f91e7cb8d86c9c6ed893b0bdef3b"
+    note: "CMOS settings of the IBM PS/2 model 50 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:291, src/libretro/nvr_defaults.h:1459, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: IBM PS/2 model 55SX"
+    path: "pcem/nvr/default/ibmps2_m55sx.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "814078a7af0b4d5f3de6cdfaa92d0acf3023532f"
+    md5: "75f52fc3ff68754d3b4db84ea0545ca2"
+    note: "CMOS settings of the IBM PS/2 model 55SX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:294, src/libretro/nvr_defaults.h:1460, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: IBM PS/2 model 70 type 3"
+    path: "pcem/nvr/default/ibmps2_m70_type3.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the IBM PS/2 model 70 type 3 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:495"
+
+  - name: "NVR: IBM PS/2 model 70 type 4"
+    path: "pcem/nvr/default/ibmps2_m70_type4.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the IBM PS/2 model 70 type 4 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:498"
+
+  - name: "NVR: IBM PS/2 model 80"
+    path: "pcem/nvr/default/ibmps2_m80.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "888424b28f22a906031c6bc2f018264322130836"
+    md5: "7b89c89236300ef1a71bdc547f2dd07b"
+    note: "CMOS settings of the IBM PS/2 model 80 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:297, src/libretro/nvr_defaults.h:1465, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: Trigem 286M"
+    path: "pcem/nvr/default/tg286m.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Trigem 286M (128 bytes)."
+    source_ref: "source src/devices/nvr.c:308"
+
+  - name: "NVR: Award 286"
+    path: "pcem/nvr/default/award286.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "75b3f260aaef3c3c38e0a13db25d2c4bff961c19"
+    md5: "a3ecd113dcba02b88786c4ef3e66914d"
+    note: "CMOS settings of the Award 286 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:312, src/libretro/nvr_defaults.h:1449, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: Goldstar GDC-212M"
+    path: "pcem/nvr/default/gdc212m.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Goldstar GDC-212M (128 bytes)."
+    source_ref: "source src/devices/nvr.c:316"
+
+  - name: "NVR: Hyundai Super-286TR"
+    path: "pcem/nvr/default/super286tr.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Hyundai Super-286TR (128 bytes)."
+    source_ref: "source src/devices/nvr.c:320"
+
+  - name: "NVR: GRiD GRiDcase 1520"
+    path: "pcem/nvr/default/grid1520.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the GRiD GRiDcase 1520 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:324"
+
+  - name: "NVR: GW-286CT GEAR"
+    path: "pcem/nvr/default/gw286ct.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "c0ec800cc6fa0f7169c6aaae0c97aca582a6ca9d"
+    md5: "9215b8f8fb3c191f11a5fc01297802f7"
+    note: "CMOS settings of the GW-286CT GEAR (128 bytes)."
+    source_ref: "source src/devices/nvr.c:328, src/libretro/nvr_defaults.h:1455, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: Samsung SPC-4200P"
+    path: "pcem/nvr/default/spc4200p.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "a985a71b39a3aa236689b90aed48a284ef9ddaaa"
+    md5: "6c4271909e1f28d85bdfd864ad3e6030"
+    note: "CMOS settings of the Samsung SPC-4200P (128 bytes)."
+    source_ref: "source src/devices/nvr.c:332, src/libretro/nvr_defaults.h:1479, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: Samsung SPC-4216P"
+    path: "pcem/nvr/default/spc4216p.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "bac2d572a274070beee47904befcb409adb5be71"
+    md5: "5da9e218db07917ab1eacf7b009ef857"
+    note: "CMOS settings of the Samsung SPC-4216P (128 bytes)."
+    source_ref: "source src/devices/nvr.c:336, src/libretro/nvr_defaults.h:1480, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: Samsung SPC-4620P"
+    path: "pcem/nvr/default/spc4620p.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Samsung SPC-4620P (128 bytes)."
+    source_ref: "source src/devices/nvr.c:340"
+
+  - name: "NVR: Samsung SPC-6000A"
+    path: "pcem/nvr/default/spc6000a.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Samsung SPC-6000A (128 bytes)."
+    source_ref: "source src/devices/nvr.c:344"
+
+  - name: "NVR: Samsung SPC-6033P"
+    path: "pcem/nvr/default/spc6033p.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Samsung SPC-6033P (128 bytes)."
+    source_ref: "source src/devices/nvr.c:348"
+
+  - name: "NVR: KMX-C-02"
+    path: "pcem/nvr/default/kmxc02.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "5e6dcbc124684892f2b7cd776c25f856271b7e61"
+    md5: "ac66f4fa9dc38a84ad1a7888195d510f"
+    note: "CMOS settings of the KMX-C-02 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:367, src/libretro/nvr_defaults.h:1468, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: AMA-932J"
+    path: "pcem/nvr/default/ama932j.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the AMA-932J (128 bytes)."
+    source_ref: "source src/devices/nvr.c:375"
+
+  - name: "NVR: ASUS P/I-P55TVP4"
+    path: "pcem/nvr/default/p55tvp4.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the ASUS P/I-P55TVP4 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:403"
+
+  - name: "NVR: MR 386DX"
+    path: "pcem/nvr/default/mr386dx_opti495.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "58026a3f3db39dfedc31e16eaaf04d4a67b63fd3"
+    md5: "c2137d271044caaa5f65f1ada3bd3235"
+    note: "CMOS settings of the MR 386DX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:431, src/libretro/nvr_defaults.h:1470, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: AMI 386DX"
+    path: "pcem/nvr/default/ami386dx_opti495.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "83d3dfd525246526d2681029d6a596f2f6d6a954"
+    md5: "9a2b91626317e0043eef777be0d02861"
+    note: "CMOS settings of the AMI 386DX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:435, src/libretro/nvr_defaults.h:1446, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: Epson PC AX"
+    path: "pcem/nvr/default/epson_pcax.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Epson PC AX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:439"
+
+  - name: "NVR: Epson PC AX2e"
+    path: "pcem/nvr/default/epson_pcax2e.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Epson PC AX2e (128 bytes)."
+    source_ref: "source src/devices/nvr.c:443"
+
+  - name: "NVR: Epson PC AX3"
+    path: "pcem/nvr/default/epson_pcax3.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Epson PC AX3 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:451"
+
+  - name: "NVR: Packard Bell Legend 300SX"
+    path: "pcem/nvr/default/pb_l300sx.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Packard Bell Legend 300SX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:447"
+
+  - name: "NVR: Compaq Portable II"
+    path: "pcem/nvr/default/compaq_pii.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Compaq Portable II (128 bytes)."
+    source_ref: "source src/devices/nvr.c:455"
+
+  - name: "NVR: Toshiba T3100e"
+    path: "pcem/nvr/default/t3100e.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Toshiba T3100e (128 bytes)."
+    source_ref: "source src/devices/nvr.c:458"
+
+  - name: "NVR: Elonex PC-425X"
+    path: "pcem/nvr/default/elx_pc425.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Elonex PC-425X (128 bytes)."
+    source_ref: "source src/devices/nvr.c:471"
+
+  - name: "NVR: Packard Bell PB570"
+    path: "pcem/nvr/default/pb570.nvr"
+    required: false
+    bundled: true
+    size: 128
+    sha1: "f3f86abea6c5510dc0c12a656a4803fb49b90557"
+    md5: "9228bf13f3fe46351b1885e073558b67"
+    note: "CMOS settings of the Packard Bell PB570 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:475, src/libretro/nvr_defaults.h:1471, src/libretro/libretro.c:1339-1355"
+
+  - name: "NVR: Intel Advanced/ZP (Zappa)"
+    path: "pcem/nvr/default/zappa.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Intel Advanced/ZP (Zappa) (128 bytes)."
+    source_ref: "source src/devices/nvr.c:479"
+
+  - name: "NVR: Itautec Infoway Multimidia"
+    path: "pcem/nvr/default/infowaym.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Itautec Infoway Multimidia (128 bytes)."
+    source_ref: "source src/devices/nvr.c:483"
+
+  - name: "NVR: Packard Bell PB520R"
+    path: "pcem/nvr/default/pb520r.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Packard Bell PB520R (128 bytes)."
+    source_ref: "source src/devices/nvr.c:487"
+
+  - name: "NVR: Xi8088"
+    path: "pcem/nvr/default/xi8088.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Xi8088 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:491"
+
+  - name: "NVR: Tulip AT Compact"
+    path: "pcem/nvr/default/tulip_tc7.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Tulip AT Compact (128 bytes)."
+    source_ref: "source src/devices/nvr.c:501"
+
+  - name: "NVR: Packard Bell PB410A"
+    path: "pcem/nvr/default/pb410a.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Packard Bell PB410A (128 bytes)."
+    source_ref: "source src/devices/nvr.c:504"
+
+  - name: "NVR: Bull Micral 45"
+    path: "pcem/nvr/default/bull_micral_45.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Bull Micral 45 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:508"
+
+  - name: "NVR: FIC VA-503+"
+    path: "pcem/nvr/default/fic_va503p.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the FIC VA-503+ (128 bytes)."
+    source_ref: "source src/devices/nvr.c:511"
+
+  - name: "NVR: Commodore SL386SX-25"
+    path: "pcem/nvr/default/cbm_sl386sx25.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Commodore SL386SX-25 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:515"
+
+  - name: "NVR: ECS 386/32"
+    path: "pcem/nvr/default/ecs_386_32.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the ECS 386/32 (128 bytes)."
+    source_ref: "source src/devices/nvr.c:523"
+
+  - name: "NVR: Intel VS440FX"
+    path: "pcem/nvr/default/vs440fx.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Intel VS440FX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:527"
+
+  - name: "NVR: Gigabyte GA-686BX"
+    path: "pcem/nvr/default/ga686bx.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CMOS settings of the Gigabyte GA-686BX (128 bytes)."
+    source_ref: "source src/devices/nvr.c:531"
+
+  - name: "NVR: Toshiba T1000"
+    path: "pcem/nvr/default/t1000.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Clock and RAM of the Toshiba T1000 TC8521 (64 bytes)."
+    source_ref: "source src/models/nvr_tc8521.c:56"
+
+  - name: "NVR: Toshiba T1200"
+    path: "pcem/nvr/default/t1200.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Clock and RAM of the Toshiba T1200 TC8521 (64 bytes)."
+    source_ref: "source src/models/nvr_tc8521.c:59"
+
+  - name: "Toshiba T1000 CONFIG.SYS storage"
+    path: "pcem/nvr/default/t1000_config.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "CONFIG.SYS storage of the Toshiba T1000 (160 bytes)."
+    source_ref: "source src/models/t1000.c:95"
+
+  - name: "Toshiba T1200 state"
+    path: "pcem/nvr/default/t1200_state.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Battery-backed state of the Toshiba T1200 (2 KB)."
+    source_ref: "source src/models/t1000.c:106"
+
+  - name: "Toshiba T1000/T1200 EMS memory"
+    path: "pcem/nvr/default/t1000_ems.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Battery-backed memory above 512 KB of the Toshiba T1000 and T1200."
+    source_ref: "source src/models/t1000.c:118"
+
+  - name: "NVR: IBM PS/2 model 70 type 3, extended"
+    path: "pcem/nvr/default/ibmps2_m70_type3_sec.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Extended CMOS of the IBM PS/2 model 70 type 3 (8 KB)."
+    source_ref: "source src/devices/ps2_nvr.c:55"
+
+  - name: "NVR: IBM PS/2 model 70 type 4, extended"
+    path: "pcem/nvr/default/ibmps2_m70_type4_sec.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Extended CMOS of the IBM PS/2 model 70 type 4 (8 KB)."
+    source_ref: "source src/devices/ps2_nvr.c:58"
+
+  - name: "NVR: IBM PS/2 model 80, extended"
+    path: "pcem/nvr/default/ibmps2_m80_sec.nvr"
+    required: false
+    bundled: true
+    size: 8192
+    sha1: "4da9cc215dfd0d78e5b82e5685a8838e92e3d588"
+    md5: "bc74a48b836478248f6700cf0c68e1e1"
+    note: "Extended CMOS of the IBM PS/2 model 80 (8 KB)."
+    source_ref: "source src/devices/ps2_nvr.c:61, src/libretro/nvr_defaults.h:1466, src/libretro/libretro.c:1339-1355"
 
   # ========================================================
-  # EEPROM TEMPLATES (shipped with upstream PCem)
-  # Persistent settings for Tandy EEPROM and AdLib Gold.
-  # Loaded on startup, saved on shutdown. Without them the
-  # hardware starts with blank/default configuration.
+  # EEPROM STATE
+  # Looked up like the CMOS settings.
   # ========================================================
   - name: "Tandy 1000 HX EEPROM"
-    path: "tandy1000hx.bin"
+    path: "pcem/nvr/default/tandy1000hx.bin"
     required: false
-    note: "Tandy 1000 HX EEPROM state (128 bytes). Initializes to zeros if absent."
-    source_ref: "source src/tandy_eeprom.c:128"
+    bundled: true
+    size: 128
+    sha1: "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
+    md5: "a6bdd78a58847412bacf053abc9320d0"
+    note: "Tandy 1000 HX EEPROM (128 bytes). Zeros when absent."
+    source_ref: "source src/flash/tandy_eeprom.c:114, src/libretro/nvr_defaults.h:1481, src/libretro/libretro.c:1339-1355"
 
   - name: "Tandy 1000 SL/2 EEPROM"
-    path: "tandy1000sl2.bin"
+    path: "pcem/nvr/default/tandy1000sl2.bin"
     required: false
-    note: "Tandy 1000 SL/2 EEPROM state (128 bytes). Initializes to zeros if absent."
-    source_ref: "source src/tandy_eeprom.c:131"
+    bundled: true
+    size: 128
+    sha1: "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
+    md5: "a6bdd78a58847412bacf053abc9320d0"
+    note: "Tandy 1000 SL/2 EEPROM (128 bytes). Zeros when absent."
+    source_ref: "source src/flash/tandy_eeprom.c:117, src/libretro/nvr_defaults.h:1482, src/libretro/libretro.c:1339-1355"
 
   - name: "AdLib Gold EEPROM"
-    path: "nvr/adgold.bin"
+    path: "pcem/nvr/default/adgold.bin"
     required: false
-    note: "AdLib Gold sound card EEPROM state (24 bytes). Initializes to defaults if absent."
-    source_ref: "source src/sound_adlibgold.c:789"
+    bundled: true
+    size: 24
+    sha1: "e3b28842515140c82e2e897a53ad39333ed9512c"
+    md5: "4f24baec81f1d4134b3c8cab54282bd9"
+    note: "AdLib Gold sound card EEPROM (24 bytes)."
+    source_ref: "source src/sound/sound_adlibgold.c:763, src/libretro/nvr_defaults.h:1442, src/libretro/libretro.c:1339-1355"
+
+  - name: "Adaptec AHA-1542C EEPROM"
+    path: "pcem/nvr/default/aha1542c.nvr"
+    required: false
+    bundled: true
+    size: 32
+    sha1: "b0a0b8610b1ab14b20423c899a80c300a6fb4af8"
+    md5: "70301ba61c3569b50c09b315d2c4daab"
+    note: "Adaptec AHA-1542C EEPROM (32 bytes). Zeros when absent."
+    source_ref: "source src/scsi/scsi_aha1540.c:2153, src/libretro/nvr_defaults.h:1443, src/libretro/libretro.c:1339-1355"
+
+  - name: "Aztech Sound Galaxy Pro 16 AB EEPROM"
+    path: "pcem/nvr/default/azt2316a.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Aztech Sound Galaxy Pro 16 AB (Washington) EEPROM, with its checksum."
+    source_ref: "source src/sound/sound_azt2316a.c:1409, src/sound/sound_azt2316a.c:1011"
+
+  - name: "Aztech Sound Galaxy Nova 16 Extra EEPROM"
+    path: "pcem/nvr/default/azt1605.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Aztech Sound Galaxy Nova 16 Extra (Clinton) EEPROM, with its checksum."
+    source_ref: "source src/sound/sound_azt2316a.c:1411, src/sound/sound_azt2316a.c:1011"
+
+  - name: "ATI VGA Edge-16 EEPROM"
+    path: "pcem/nvr/default/ati18800.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "ATI VGA Edge-16 EEPROM (128 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati18800.c:212, src/video/vid_ati_eeprom.c:18-29"
+
+  - name: "ATI EGA Wonder 800+ EEPROM"
+    path: "pcem/nvr/default/egawonder800.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "ATI EGA Wonder 800+ EEPROM (128 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati18800.c:239, src/video/vid_ati_eeprom.c:18-29"
+
+  - name: "ATI VGA Charger EEPROM"
+    path: "pcem/nvr/default/ati28800.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "ATI VGA Charger EEPROM (128 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati28800.c:349, src/video/vid_ati_eeprom.c:18-29"
+
+  - name: "ATI Korean VGA EEPROM"
+    path: "pcem/nvr/default/atikorvga.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "ATI Korean VGA EEPROM (128 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati28800.c:383, src/video/vid_ati_eeprom.c:18-29"
+
+  - name: "Samsung SPC-4620P graphics EEPROM"
+    path: "pcem/nvr/default/svb6120a.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Samsung SPC-4620P graphics EEPROM (128 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati28800.c:418, src/video/vid_ati_eeprom.c:18-29"
+
+  - name: "Samsung SPC-6033P graphics EEPROM"
+    path: "pcem/nvr/default/svb6120a_spc6033p.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Samsung SPC-6033P graphics EEPROM (128 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati28800.c:452, src/video/vid_ati_eeprom.c:18-29"
+
+  - name: "ATI Mach64 GX EEPROM"
+    path: "pcem/nvr/default/mach64.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "ATI Mach64 GX EEPROM (512 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati_mach64.c:4161, src/video/vid_ati_eeprom.c:18-29"
+
+  - name: "ATI Mach64 VT2 EEPROM"
+    path: "pcem/nvr/default/mach64vt.nvr"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "ATI Mach64 VT2 EEPROM (512 bytes). Filled with 0xFF when absent."
+    source_ref: "source src/video/vid_ati_mach64.c:4178, src/video/vid_ati_eeprom.c:18-29"
+
+  # ========================================================
+  # FLASH STATE
+  # Flash contents of the boards, read over the BIOS when present.
+  # ========================================================
+  - name: "Intel Premiere/PCI (Batman) flash"
+    path: "pcem/roms/revenge/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Intel Premiere/PCI (Batman) board."
+    source_ref: "source src/flash/intel_flash.c:184, src/flash/intel_flash.c:321-331"
+
+  - name: "Packard Bell PB520R flash"
+    path: "pcem/roms/pb520r/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Packard Bell PB520R board."
+    source_ref: "source src/flash/intel_flash.c:187, src/flash/intel_flash.c:321-331"
+
+  - name: "Intel Advanced/EV (Endeavor) flash"
+    path: "pcem/roms/endeavor/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Intel Advanced/EV (Endeavor) board."
+    source_ref: "source src/flash/intel_flash.c:190, src/flash/intel_flash.c:321-331"
+
+  - name: "Packard Bell PB570 flash"
+    path: "pcem/roms/pb570/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Packard Bell PB570 board."
+    source_ref: "source src/flash/intel_flash.c:193, src/flash/intel_flash.c:321-331"
+
+  - name: "Intel Advanced/ZP (Zappa) flash"
+    path: "pcem/roms/zappa/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Intel Advanced/ZP (Zappa) board."
+    source_ref: "source src/flash/intel_flash.c:196, src/flash/intel_flash.c:321-331"
+
+  - name: "Epox P55-VA flash"
+    path: "pcem/roms/p55va/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Epox P55-VA board."
+    source_ref: "source src/flash/intel_flash.c:199, src/flash/intel_flash.c:321-331"
+
+  - name: "ASUS P/I-P55TVP4 flash"
+    path: "pcem/roms/p55tvp4/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the ASUS P/I-P55TVP4 board."
+    source_ref: "source src/flash/intel_flash.c:202, src/flash/intel_flash.c:321-331"
+
+  - name: "Shuttle HOT-557 flash"
+    path: "pcem/roms/430vx/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Shuttle HOT-557 board."
+    source_ref: "source src/flash/intel_flash.c:205, src/flash/intel_flash.c:321-331"
+
+  - name: "ASUS P/I-P55T2P4 flash"
+    path: "pcem/roms/p55t2p4/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the ASUS P/I-P55T2P4 board."
+    source_ref: "source src/flash/intel_flash.c:208, src/flash/intel_flash.c:321-331"
+
+  - name: "Itautec Infoway Multimidia flash"
+    path: "pcem/roms/infowaym/flash.bin"
+    required: false
+    unsourceable: "board flash the collection does not hold, and a same-named flash of another machine must not stand in"
+    note: >
+      Flash contents of the Itautec Infoway Multimidia board. It holds the
+      BIOS logo and the core writes it back on exit.
+    source_ref: "source src/flash/intel_flash.c:211, src/flash/intel_flash.c:321-331, src/memory/mem_bios.c:1040-1041"
+
+  - name: "Intel VS440FX flash"
+    path: "pcem/roms/vs440fx/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Intel VS440FX board."
+    source_ref: "source src/flash/intel_flash.c:214, src/flash/intel_flash.c:321-331"
+
+  - name: "Gigabyte GA-686BX flash"
+    path: "pcem/roms/ga686bx/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Gigabyte GA-686BX board."
+    source_ref: "source src/flash/intel_flash.c:217, src/flash/intel_flash.c:321-331"
+
+  - name: "Xi8088 flash"
+    path: "pcem/roms/xi8088/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the Xi8088 board."
+    source_ref: "source src/flash/sst39sf010.c:171, src/flash/sst39sf010.c:181-198"
+
+  - name: "FIC VA-503+ flash"
+    path: "pcem/roms/fic_va503p/flash.bin"
+    required: false
+    unsourceable: "written by the emulator on exit, no canonical file"
+    note: "Flash contents of the FIC VA-503+ board."
+    source_ref: "source src/flash/sst39sf010.c:175, src/flash/sst39sf010.c:181-198"

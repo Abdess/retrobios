@@ -693,13 +693,15 @@ class XeniosFollowsItsReleaseBranch(unittest.TestCase):
 class PcemUpstreamPinIsTheLastSync(unittest.TestCase):
     """The pcem bump set upstream_commit to dev's HEAD 25b54e3f, and dev was
     rewritten: the pin left every branch (compare: diverged 109/114). The
-    port shares no history with upstream and took mainline patches by hand
-    until 2016-04-13, whose last upstream commit is 10739b96. Held there, a
-    bump cannot move it to a HEAD the port never contained."""
+    port shares no history with upstream, so the pin is held at the upstream
+    commit the port contains: 10739b96 while it took mainline patches by
+    hand, and since libretro-pcem ebb8ae9 (2026-12-16), which replaced the
+    port with PCem v18, the commit its upstream.version file names. Held
+    there, a bump cannot move it to a HEAD the port never contained."""
 
     def test_the_upstream_pin_is_held_at_the_last_sync(self):
         profile = yaml.safe_load((REPO_ROOT / "emulators" / "pcem.yml").read_text(encoding="utf-8"))
-        self.assertEqual(profile["upstream_commit"], "10739b9618e388a5bf8c21e752f12b3952fa83e1")
+        self.assertEqual(profile["upstream_commit"], "aba65f98e4318bede286238c4f888bc90302f935")
         self.assertTrue(profile.get("upstream_frozen"))
 
 
