@@ -3,9 +3,9 @@ type: standalone
 core_classification: community_fork
 source: "https://github.com/mupen64plus-ae/mupen64plus-ae"
 upstream: "https://github.com/mupen64plus-ae/mupen64plus-ae"
-profiled_date: "2026-08-12"
-source_commit: "33bf7021549d7873e976884370fbd1a8e7333bc7"
-core_version: "3.0.249 (beta)"
+profiled_date: "2026-12-31"
+source_commit: "5d1ecb22ea1fad225c8685f9375f9bb849afd090"
+core_version: "3.0.400 (beta)"
 version_basis:
   kind: file
   path: "build_common/version_common.gradle"
@@ -23,23 +23,23 @@ mode: standalone
 data_root:
   android:
     path: "/data/data/org.mupen64plusae.v3.alpha/files"
-    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:389-391"
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:384-386"
     note: "Private storage of the package. The 64DD IPL and Transfer Pak files are picked in the settings and copied in."
 
 notes: |
   Android front end under the paulscode.android.mupen64plusae namespace,
-  published as org.mupen64plusae.v3.alpha (app/build.gradle:24). Everything it
+  published as org.mupen64plusae.v3.alpha (app/build.gradle:12). Everything it
   runs is vendored in tree rather than pulled as a submodule:
   mupen64plus-core, the hle, cxd4 and parallel RSP plugins, the GLideN64,
   glide64mk2, gln64, rice, angrylion-plus and parallel video plugins, its own
   audio, touchscreen and raphnet input plugins, and a miniupnp bridge for
-  netplay (settings.gradle:1). ES-DE launches it for both n64 and n64dd with an
+  netplay (settings.gradle:1-2). ES-DE launches it for both n64 and n64dd with an
   ACTION_VIEW intent carrying a storage access uri, which the splash screen
-  forwards to the gallery (app/src/main/AndroidManifest.xml:80-101, app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:134).
+  forwards to the gallery (app/src/main/AndroidManifest.xml:79-100, app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:135).
 
   Cartridge boot needs no boot ROM. The PIF boot sequence is simulated
   (mupen64plus-core/upstream/src/device/pif/bootrom_hle.c:48, entered from mupen64plus-core/upstream/src/device/r4300/interrupt.c:445,496
-  and mupen64plus-core/upstream/src/main/main.c:1875) and the CIC-NUS-6105 challenge is answered by an
+  and mupen64plus-core/upstream/src/main/main.c:2016) and the CIC-NUS-6105 challenge is answered by an
   algorithm rather than a stored table (mupen64plus-core/upstream/src/device/pif/n64_cic_nus_6105.c:93).
   Nothing fills the PIF ROM window from a file.
 
@@ -47,88 +47,88 @@ notes: |
   and both end up as the same working file dd_rom.n64: the global one, titled
   64DD IPL (J), read when the launched file is itself a disk, and a per game
   one, titled 64DD IPL, read when a cartridge is launched with a disk attached
-  and only while the support64dd toggle is on (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:606-620,
-  app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:421,727, app/src/main/java/paulscode/android/mupen64plusae/persistent/GamePrefs.java:579-599,
-  app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:144,231,459-488). The core offers a callback that would
+  and only while the support64dd toggle is on (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:651-665,
+  app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:424,731, app/src/main/java/paulscode/android/mupen64plusae/persistent/GamePrefs.java:579-599,
+  app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:147,238,466-495). The core offers a callback that would
   name the image per disk region and the front end leaves it null
-  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:223, mupen64plus-core/upstream/src/main/main.c:1082-1086), so whichever image sits in
+  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:230, mupen64plus-core/upstream/src/main/main.c:1195-1199), so whichever image sits in
   the slot is the one loaded. A disk is recognised only when its system data
   header matches and carries one of three region words, 0xe848d316 for Japan,
   0x2263ee56 for the United States and 0x00000000 for development
   (app/src/main/java/paulscode/android/mupen64plusae/util/RomHeader.java:180-220). The word sets a country code used for the ROM
   database and cheat lookup, never for picking the IPL. Launching a bare disk
   with the global slot empty stops before the core starts
-  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:638-639), and since disk only games still need a cartridge
+  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:690-691), and since disk only games still need a cartridge
   image the application feeds the m64p_test_rom.v64 asset in its place
-  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:643-644). Disk content inside a .zip or .7z is unpacked to
-  the working directory first (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:490-522).
+  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:695-696). Disk content inside a .zip or .7z is unpacked to
+  the working directory first (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:497-529).
 
   Transfer Pak carts come from four per player path settings copied into the
   working directory as playerN_gb_rom.gb and playerN_gb_ram.gb
-  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:566-575, app/src/main/java/paulscode/android/mupen64plusae/persistent/GamePrefs.java:933-960,
-  app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:142-143,175-189,235-236,420-457). The core rejects a cart
-  under 32 KiB and an unknown type byte at 0x147 (mupen64plus-core/upstream/src/device/gb/gb_cart.c:996-1009)
+  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:611-620, app/src/main/java/paulscode/android/mupen64plusae/persistent/GamePrefs.java:933-960,
+  app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:145-146,183-206,242-243,427-464). The core rejects a cart
+  under 32 KiB and an unknown type byte at 0x147 (mupen64plus-core/upstream/src/device/gb/gb_cart.c:1007-1020)
   and fixes no name, size or hash, so neither the cart nor its save carries an
   entry here.
 
   Seven data files ship inside the package, each keyed to a version number and
   unpacked on first start into the private files directory, which is also what
-  the core is told is SharedDataPath (app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:63-73,
-  app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:90,399-402, app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:391-403,
-  app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:111). mupen64plus.ini is the ROM database, read by the
-  core (mupen64plus-core/upstream/src/main/rom.c:473-490 from mupen64plus-core/upstream/src/api/frontend.c:106) and by the gallery
-  (app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:447). mupencheat.default is copied over
+  the core is told is SharedDataPath (app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:65-71,
+  app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:91,401-404, app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:386-398,
+  app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:112). mupen64plus.ini is the ROM database, read by the
+  core (mupen64plus-core/upstream/src/main/rom.c:655-672 from mupen64plus-core/upstream/src/api/frontend.c:120) and by the gallery
+  (app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:449). mupencheat.default is copied over
   Profiles/customCheats.txt into mupencheat.txt and parsed in Java
-  (app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:443, app/src/main/java/paulscode/android/mupen64plusae/cheat/CheatUtils.java:88-96, app/src/main/java/paulscode/android/mupen64plusae/persistent/GamePrefsActivity.java:548),
+  (app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:445, app/src/main/java/paulscode/android/mupen64plusae/cheat/CheatUtils.java:88-96, app/src/main/java/paulscode/android/mupen64plusae/persistent/GamePrefsActivity.java:548),
   while the core's own cheat.c opens no file. font.ttf is reached by GLideN64 only
   after /system/fonts/DroidSans.ttf fails, that name being what the front end
   writes as the configured font (mupen64plus-video-gliden64/upstream/src/TextDrawer.cpp:209-210,222-228,
-  app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:291). The core's OSD, the other upstream reader of
+  app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:295). The core's OSD, the other upstream reader of
   that name (mupen64plus-core/upstream/src/osd/osd.c:40), is absent from the Android source list
-  (mupen64plus-core/mupen64plus-core.mk:24-101). RiceVideoLinux.ini holds rice's per ROM
+  (mupen64plus-core/mupen64plus-core.mk:25-103). RiceVideoLinux.ini holds rice's per ROM
   settings (rice Config.cpp:38,933-953), Glide64mk2.ini glide64mk2's
   (glide64mk2 Main.cpp:1581-1586), and gln64.conf with gln64rom.conf gln64's
   global and per ROM settings (gln64 Config.cpp:245-252,296-302).
 
   Two more assets are read straight out of the package and never unpacked:
   m64p_test_rom.v64, and GLideN64.custom.ini, whose per ROM overrides the front
-  end reads itself and writes into mupen64plus.cfg (app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:396-397,
-  app/src/main/java/paulscode/android/mupen64plusae/persistent/ConfigFile.java:225-229, app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:223,227). GLideN64 also asks
+  end reads itself and writes into mupen64plus.cfg (app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:391-392,
+  app/src/main/java/paulscode/android/mupen64plusae/persistent/ConfigFile.java:225-229, app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:225,229). GLideN64 also asks
   the core for GLideN64.custom.ini in SharedDataPath, where it was never
   placed, so that native lookup finds nothing
-  (mupen64plus-video-gliden64/upstream/src/mupenplus/Config_mupenplus.cpp:332-344). The touchscreen skins, the shader
+  (mupen64plus-video-gliden64/upstream/src/mupenplus/Config_mupenplus.cpp:338-352). The touchscreen skins, the shader
   sources and the controller, touchscreen and emulation profile templates are
-  used from the package the same way (app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:392,401-403,
-  app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:530, app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:85).
+  used from the package the same way (app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:387,396-398,
+  app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:533, app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:108).
 
   Optional content with no canonical artifact: hi-res texture packs under the
-  user data directory, imported from a user archive (app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:469,
+  user data directory, imported from a user archive (app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:472,
   ExtractTexturesFragment.java), the <ROM>_HIRESTEXTURES.htc and .hts caches
   the plugin builds from them, read back for their storage flag
-  (app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:365-376), customCheats.txt, custom touchscreen skins
-  and cover art (app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:481,486-487), and alp_screen.vert with
+  (app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:370-381), customCheats.txt, custom touchscreen skins
+  and cover art (app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:484,489-490), and alp_screen.vert with
   alp_screen.frag, which angrylion-plus opens as working directory relative
   paths before falling back to its embedded shaders
-  (angrylion-plus output/vdac.c:119-127,167-174,246-247).
+  (angrylion-plus output/vdac.c:120-128,168-175,257-258).
 
   Written rather than obtained: mupen64plus.cfg and the plugin sections in it,
   the mempak, eeprom, flashram and sram saves given default content when absent
-  (mupen64plus-core/upstream/src/main/main.c:1015-1078,1619-1622) and the 64DD disk save in whichever of the
-  two formats SaveDiskFormat selects (mupen64plus-core/upstream/src/main/main.c:365,1176-1235), savestates
+  (mupen64plus-core/upstream/src/main/main.c:1128-1191,1738-1741) and the 64DD disk save in whichever of the
+  two formats SaveDiskFormat selects (mupen64plus-core/upstream/src/main/main.c:452,1289-1350), savestates
   with the rcheevos progress file written beside them
-  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:335,407-413), screenshots, the texture dump and cache
+  (app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:366,438-444), screenshots, the texture dump and cache
   directories, the GLideN64 shader cache and romInfoCache.cfg
-  (app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:466-487, app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:108-111).
+  (app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:469-490, app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:109-112).
 
   Two files in the tree this build never reads. cxd4's rsp_conf.bin: its reader
   is the zilmar variant of update_conf behind #if !defined(M64P_PLUGIN_API),
   and the build defines that macro (mupen64plus-rsp-cxd4/mupen64plus-rsp-cxd4.mk:8), so the variant
   compiled takes its settings from the core config API and ignores the filename
-  it is handed (mupen64plus-rsp-cxd4 module.c:83-93,239,637-659). And
+  it is handed (mupen64plus-rsp-cxd4 module.c:89-99,257,665-687). And
   parallel-rdp's shader directory, registered as a filesystem protocol only
   under PARALLEL_RDP_SHADER_DIR, which the Android build leaves undefined, so
   the SPIR-V compiled into the plugin is what runs
-  (parallel-rdp rdp_renderer.cpp:74-78).
+  (parallel-rdp rdp_renderer.cpp:76-80).
 
 files:
   - name: "64DD_IPL_JP.n64"
@@ -145,7 +145,7 @@ files:
       word as one of 0x80270740 (z64), 0x40072780 (n64) or 0x27804007 (v64).
       Any other value logs an invalid IPL and disables 64DD. Size is not
       checked and no hash is computed.
-    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:606-620,638-639, app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:459-488, app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:421,727, mupen64plus-core/upstream/src/main/main.c:1080-1145"
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:651-665,690-691, app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:466-495, app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:424,731, mupen64plus-core/upstream/src/main/main.c:1193-1258"
 
   - name: "64DD_IPL_US.n64"
     aliases: ["64DD_IPL_USA.bin"]
@@ -160,7 +160,7 @@ files:
       branches on that region, so this image is loaded by putting it in the
       same setting. Same load path, format check and absence of size or hash
       validation as the Japanese image.
-    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/util/RomHeader.java:180-220, app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:223,459-488, mupen64plus-core/upstream/src/main/main.c:1080-1145"
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/util/RomHeader.java:180-220, app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:230,466-495, mupen64plus-core/upstream/src/main/main.c:1193-1258"
 
   - name: "64DD_IPL_DEV.n64"
     aliases: ["64DD_IPL_DEV.bin"]
@@ -174,4 +174,277 @@ files:
       a file as a disk. Shares the single IPL setting with the other two
       images. Same load path, format check and absence of size or hash
       validation.
-    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/util/RomHeader.java:180-220, app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:223,459-488, mupen64plus-core/upstream/src/main/main.c:1080-1145"
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/util/RomHeader.java:180-220, app/src/main/java/paulscode/android/mupen64plusae/jni/CoreInterface.java:230,466-495, mupen64plus-core/upstream/src/main/main.c:1193-1258"
+
+  # Shipped in the package assets
+  - name: "mupen64plus.ini"
+    path: "mupen64plus.ini"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 450498
+    sha1: "c18e327329e82526a3a857e5970a7f75c24df152"
+    description: "ROM database"
+    note: "Read by the core and by the gallery. Absent, the core logs an error and runs on default settings."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:70, mupen64plus-core/upstream/src/main/rom.c:664, app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:449"
+
+  - name: "mupencheat.default"
+    path: "mupencheat.default"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 1279460
+    sha1: "9fb7d9ae8fb4b1103f01c4f76f823ca6025b76ee"
+    description: "Cheat database"
+    note: "Merged with Profiles/customCheats.txt into mupencheat.txt, which the cheat menu reads."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:71, app/src/main/java/paulscode/android/mupen64plusae/SplashActivity.java:445"
+
+  - name: "font.ttf"
+    path: "font.ttf"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 65932
+    sha1: "1d7f6fa0c34e3d50be52c16a0816bebac309fe41"
+    description: "GLideN64 on-screen text font"
+    note: "Opened only when /system/fonts/DroidSans.ttf does not exist."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:67, mupen64plus-video-gliden64/upstream/src/TextDrawer.cpp:224"
+
+  - name: "RiceVideoLinux.ini"
+    path: "RiceVideoLinux.ini"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 23195
+    sha1: "8f0cf307628d9b832c56fec29fcd4cea291fe26e"
+    description: "Per ROM settings of the rice video plugin"
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:66, mupen64plus-video-rice/upstream/src/Config.cpp:38,933-951"
+
+  - name: "Glide64mk2.ini"
+    path: "Glide64mk2.ini"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 18396
+    sha1: "028681628df087728b7f9ffa4744a8c60b6b8f40"
+    description: "Per ROM settings of the glide64mk2 video plugin"
+    note: "PluginStartup returns M64ERR_FILES when the lookup finds no file."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:65, mupen64plus-video-glide64mk2/upstream/src/Glide64/Main.cpp:1581-1592"
+
+  - name: "gln64.conf"
+    path: "gln64.conf"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 955
+    sha1: "0c267ab4eaa3b46ea556a9a441addeed670abeb7"
+    description: "Global settings of the gln64 video plugin"
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:68, mupen64plus-video-gln64/src/Config.cpp:296"
+
+  - name: "gln64rom.conf"
+    path: "gln64rom.conf"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 2022
+    sha1: "0ae0f1f239d0faf866cbcf43367d097fefc9b090"
+    description: "Per ROM settings of the gln64 video plugin"
+    note: "Absent, the plugin keeps its global settings."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/task/ExtractAssetsOrCleanupTask.java:69, mupen64plus-video-gln64/src/Config.cpp:245"
+
+  - name: "GLideN64.custom.ini"
+    path: "mupen64plus_data/GLideN64.custom.ini"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 7647
+    sha1: "5fbd319f3443287cc204bf3d2e3776277cb53516"
+    description: "Per ROM settings of the GLideN64 video plugin"
+    note: "Read from the package assets and written into mupen64plus.cfg."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:391, app/src/main/java/paulscode/android/mupen64plusae/jni/NativeConfigFiles.java:225, app/src/main/java/paulscode/android/mupen64plusae/persistent/ConfigFile.java:226"
+
+  - name: "m64p_test_rom.v64"
+    path: "mupen64plus_data/m64p_test_rom.v64"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 1048576
+    sha1: "d999886f488790806f21144c130ecdb41d477277"
+    description: "Cartridge image opened when a 64DD disk is launched on its own"
+    note: "Read from the package assets. The disk does not start when it cannot be opened."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:392, app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java:695"
+
+  - name: "controller.cfg"
+    path: "mupen64plus_data/profiles/controller.cfg"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 1711
+    sha1: "fcc7f72abab9428a4d18b2f778bc0b7ebc7aff0e"
+    description: "Built-in controller profiles"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:396,638"
+
+  - name: "touchscreen.cfg"
+    path: "mupen64plus_data/profiles/touchscreen.cfg"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 797
+    sha1: "8b9e5f2d1e544e5a2f522be5d147fc579c9a7930"
+    description: "Built-in touchscreen profiles"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:397,628"
+
+  - name: "emulation.cfg"
+    path: "mupen64plus_data/profiles/emulation.cfg"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 2719
+    sha1: "1b6aee7a27862dcd22891ddf3463715cab1c24e3"
+    description: "Built-in emulation profiles"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:398,618"
+
+  - name: "blur9x9.glsl"
+    path: "mupen64plus_data/shaders/blur9x9.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 10421
+    sha1: "38caca8df4c87b0f5c3eb84b1489a4eff93c8ec1"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:18,108"
+
+  - name: "crt-geom.glsl"
+    path: "mupen64plus_data/shaders/crt-geom.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 13198
+    sha1: "f03aead9ed992a6471da30320289bdd80262e094"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:21,108"
+
+  - name: "default.glsl"
+    path: "mupen64plus_data/shaders/default.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 371
+    sha1: "349b12b31d08006eac4ba5e0b6a51b6bce3cfa46"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:15,23,108"
+
+  - name: "fxaa.glsl"
+    path: "mupen64plus_data/shaders/fxaa.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 4382
+    sha1: "b68c2152fc3eba15ec6e77cba8225f18e56d1e53"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:20,108"
+
+  - name: "n64-dither.glsl"
+    path: "mupen64plus_data/shaders/n64-dither.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 1339
+    sha1: "507ab2374babedeee4687e1f24cf0ad716e9a6bb"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:19,108"
+
+  - name: "scalefx-pass0.glsl"
+    path: "mupen64plus_data/shaders/scalefx-pass0.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 4383
+    sha1: "7ecfa3ee01eb7cc1e7b9d75273be43bebe571319"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:24,108"
+
+  - name: "scalefx-pass1.glsl"
+    path: "mupen64plus_data/shaders/scalefx-pass1.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 5215
+    sha1: "447be625ca0e4a3c7da77ad60a502bfbf14b8630"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:25,108"
+
+  - name: "scalefx-pass2.glsl"
+    path: "mupen64plus_data/shaders/scalefx-pass2.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 7789
+    sha1: "857ad7965b340962b74e0c5e96d1f90d95122c4f"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:26,108"
+
+  - name: "scalefx-pass3.glsl"
+    path: "mupen64plus_data/shaders/scalefx-pass3.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 10578
+    sha1: "d675e73dc4d49209798ca1c69842e99cdef6d58e"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:27,108"
+
+  - name: "scalefx-pass4.glsl"
+    path: "mupen64plus_data/shaders/scalefx-pass4.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 5132
+    sha1: "720ad781033a501bbaf18867a6be152f7db36c46"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:28,108"
+
+  - name: "scanlines-sine-abs.glsl"
+    path: "mupen64plus_data/shaders/scanlines-sine-abs.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 1471
+    sha1: "57758dd2aadee3a60f77802bc8603400a0f83b1b"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:16,108"
+
+  - name: "test-pattern.glsl"
+    path: "mupen64plus_data/shaders/test-pattern.glsl"
+    system: nintendo-64
+    required: false
+    bundled: true
+    size: 751
+    sha1: "5937d551f27afdbf79a421b3a70014c122adb918"
+    description: "Post-processing shader"
+    note: "Read from the package assets."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/game/ShaderLoader.java:17,108"
+
+  - name: "touchscreen/"
+    type: directory
+    path: "mupen64plus_data/skins/touchscreen/"
+    system: nintendo-64
+    required: false
+    bundled: true
+    description: "Touchscreen skins, one folder of images per skin"
+    note: "Read from the package assets. A skin without analog-fore.png falls back to Outline."
+    source_ref: "app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java:387, app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java:523-547, app/src/main/java/paulscode/android/mupen64plusae/util/Image.java:66"

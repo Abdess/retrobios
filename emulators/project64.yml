@@ -3,9 +3,12 @@ type: standalone
 core_classification: other
 source: "https://github.com/project64/project64"
 upstream: "https://github.com/project64/project64"
-profiled_date: "2026-08-12"
-source_commit: "24376e868350792a181d2121fec20d37354559d6"
-core_version: "Dev-4.0.0"
+profiled_date: "2026-12-31"
+source_branch: Release
+source_commit: "2df34341d95d28c536f78ea8174a8fdda066e9cf"
+prose_written_at: "2df34341d95d28c536f78ea8174a8fdda066e9cf"
+pin_frozen: "RetroBat, the only platform that ships it, packages this build: the Project64.exe of its project64.7z reports 3.0.1.5664-2df3434, in the stable and the beta channel alike. Later commits are not part of that package."
+core_version: "3.0.1"
 version_basis:
   kind: file
   path: "Source/Project64-core/Version.h.in"
@@ -20,49 +23,46 @@ systems:
 mode: standalone
 
 notes: |
-  Nintendo 64 and 64DD emulator for Windows. Project64.exe plus the plugin DLLs
-  the same solution builds, driven by the plugin spec in Source/Project64-plugin-spec.
-  ES-DE passes the ROM as the only argument. AppVeyor builds Win32 and x64 only, and
-  Source/Android holds no build file.
+  Nintendo 64 and 64DD emulator for Windows. RetroBat ships the 32-bit build of
+  the 3.0.1 release: Project64.exe, its plugin DLLs, and the Config and Lang
+  folders.
 
-  Cartridge boot reads no file. PostPif is hardcoded true, so Reset seeds the
+  Cartridge boot reads no file. PostPif is hardcoded true, so the reset seeds the
   general purpose registers from the CIC identified in the ROM image, points the
-  program counter at 0xA4000040 and the boot block is copied into SP DMEM. The
-  branch that would start at the PIF ROM address is unreachable and the PIF ROM
-  read in the memory handler is commented out, so neither a PIF ROM nor a CIC ROM
-  is opened (Source/Project64-core/N64System/N64System.cpp:911-916,
-  Source/Project64-core/N64System/Mips/Register.cpp:342,371-373,395-535,
-  Source/Project64-core/N64System/MemoryHandler/PifRamHandler.cpp:26).
+  program counter at 0xA4000040 and copies the boot block into SP DMEM. The
+  branch that would start at the PIF ROM address is unreachable, the PIF ROM read
+  in the memory handler is commented out and the PIF ROM buffer is only ever
+  zeroed, so neither a PIF ROM nor a CIC ROM is opened
+  (Source/Project64-core/N64System/N64System.cpp:864-870,996-998,1086-1155,
+  Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp:1534-1537,
+  Source/Project64-core/N64System/Mips/PifRam.cpp:28).
 
   The CIC is identified from the boot block. ByteSwapRom normalises the image so
   each 32-bit read yields the ROM's big-endian word, then GetCicChipID sums those
   words from 0x40 to 0x1000 and matches the total against a table of constants.
-  Three of them are 64DD IPL images: 0xD2E53EF008 for the Japanese retail chip
-  8303, 0xD2E53E5DDA for the American retail chip 8501, 0xD2E53EF39F for the
-  development chip 8401. IsLoadedRomDDIPL is that test
-  (Source/Project64-core/N64System/N64Rom.cpp:240-273,281-305,500-511).
+  Three of them are 64DD IPL images: 0xD2E53EF008 for the Japanese retail IPL,
+  0xD2E53E5DDA for the American retail one, 0xD2E53EF39F for the development one.
+  IsLoadedRomDDIPL is that test
+  (Source/Project64-core/N64System/N64Rom.cpp:227-260,262-288,434-445).
 
-  Aleck64 images are recognised by the same table, through a second sum taken at
-  0xC00, and get their own boot register seed. No arcade hardware is emulated and
-  no Aleck64 file is opened
-  (Source/Project64-core/N64System/N64Rom.cpp:283,310-316,
-  Source/Project64-core/N64System/Mips/Register.cpp:477-479).
+  An IPL image may also sit in a zip or 7z archive
+  (Source/Project64-core/N64System/N64Rom.cpp:702-790).
 
   Transfer Pak reads a Game Boy cartridge image and its save from paths the user
   sets per game. Both are the user's own cartridge dump, and no Game Boy boot ROM
-  is involved (Source/Project64-core/N64System/Mips/GBCart.cpp:695-698,744,788,
-  Source/Project64-core/Settings.cpp:242-243).
+  is involved (Source/Project64-core/N64System/Mips/GBCart.cpp:693,739,783,
+  Source/Project64-core/Settings.cpp:238-239).
 
-  The support files under Config ship in the installer and in the nightly package.
+  The support files under Config ship in the installer and in the package.
   CIniFile returns silently when the path does not exist, so each of them degrades
   to the defaults registered in AddHandler rather than failing
-  (Source/Common/IniFile.cpp:493-522, Source/Project64-core/Settings.cpp:134-145).
+  (Source/Common/IniFile.cpp:459-481, Source/Project64-core/Settings.cpp:129-141).
 
-  GLideN64 ships as a bundled plugin, pinned as a submodule at
-  gonetz/GLideN64 c8ef81c7d9aede9f67f6ed3d3426c90541f9f13e, and brings its own
-  GLideN64.ini, GLideN64.custom.ini and translations. Project64's own code names
-  none of them. Only Installer.iss and package_zip.cmd copy them
-  (Source/Installer/Installer.iss:38, Source/Script/package_zip.cmd:42-47).
+  GLideN64 ships as a prebuilt plugin with its own GLideN64.custom.ini and
+  translations. Installer.iss and package_zip.cmd copy the folder when it is
+  present (Source/Script/package_zip.cmd:42-48).
+  The RetroBat package also carries raphnet input plugins, pj64raphnetraw.dll and
+  pj64raphnetraw_ports1and4.dll, with their libhidapi-0.dll.
 
   Generated at runtime, never supplied: Project64.cfg, Project64.rdn,
   Project64.cache3, Project64.zcache, Config/Cheats-User, Config/Enhancements-User,
@@ -78,15 +78,15 @@ files:
     validation: [signature]
     description: "64DD IPL ROM (Japanese retail)"
     note: >
-      Loaded when the disk image reports Country_Japan. The path is the free text
-      Disk IPL ROM Path setting, typed or pasted into a plain edit box, so the
-      code fixes no filename and no directory. SelectAndLoadFileImageIPL tests
+      Loaded when the disk image reports Country_Japan. The path is the Disk IPL ROM
+      Path setting, picked in a file dialog or written to Config/Project64.cfg, so
+      the code fixes no filename and no directory. SelectAndLoadFileImageIPL tests
       that the path exists, warns and returns false if not, and the disk never
-      starts. The file is accepted on two content checks and nothing else: the
-      first word must be one of the four image magics, 0x40072780 being the 64DD
-      one, and the boot block sum must be 0xD2E53EF008. Size is not checked and
-      no file hash is computed.
-    source_ref: "Source/Project64-core/Settings.cpp:316, Source/Project64-core/N64System/N64System.cpp:577,599,649-652,673-677,690-704, Source/Project64-core/N64System/N64Rom.cpp:303,479-498,500-511, Source/Project64/UserInterface/Settings/SettingsPage-DiskDrive.cpp:13,18,47,140"
+      starts. The file is accepted on two content checks and nothing else: the first
+      word must be one of the four image magics, 0x40072780 being the 64DD one, and
+      the boot block sum must be 0xD2E53EF008. Size is not checked and no file hash
+      is computed.
+    source_ref: "Source/Project64-core/Settings.cpp:321, Source/Project64-core/N64System/N64System.cpp:521,594-597,617-620,634-647, Source/Project64-core/N64System/N64Rom.cpp:282,425-432,434-445, Source/Project64/UserInterface/Settings/SettingsPage-DiskDrive.cpp:13,18,47,88"
 
   - name: "64DD_IPL_USA.bin"
     aliases: ["64DD_IPL_US.n64", "64dd_ipl_U.bin"]
@@ -100,7 +100,7 @@ files:
       USA ROM Path setting. Same acceptance path as the Japanese image, matched on
       boot block sum 0xD2E53E5DDA. The chip differs from the Japanese one, and
       CalculateRomCrc carries a separate seed and a 0xA0000 length for it.
-    source_ref: "Source/Project64-core/Settings.cpp:317, Source/Project64-core/N64System/N64System.cpp:653-656,673-677, Source/Project64-core/N64System/N64Rom.cpp:305,369-372,500-511, Source/Project64/UserInterface/Settings/SettingsPage-DiskDrive.cpp:14,19,56,142"
+    source_ref: "Source/Project64-core/Settings.cpp:322, Source/Project64-core/N64System/N64System.cpp:598-601,617-620, Source/Project64-core/N64System/N64Rom.cpp:284,335,434-445, Source/Project64/UserInterface/Settings/SettingsPage-DiskDrive.cpp:14,19,56,93"
 
   - name: "64DD_IPL_DEV.bin"
     aliases: ["64DD_IPL_DEV.n64", "64dd_ipl_DEV.bin"]
@@ -109,18 +109,18 @@ files:
     validation: [signature]
     description: "64DD IPL ROM (development)"
     note: >
-      Loaded from the Development 64DD IPL ROM Path setting for disks whose country
+      Loaded from the Disk IPL TOOL ROM Path setting for disks whose country
       byte is unknown, which is what development and prototype disks carry. Matched
       on boot block sum 0xD2E53EF39F. When a cartridge and a disk are launched
-      together and this path is empty, the loader falls back to the Japanese image
+      together and this file is absent, the loader falls back to the Japanese image
       and then to the American one, so the development image is only unavoidable
       for a development disk on its own.
-    source_ref: "Source/Project64-core/Settings.cpp:318, Source/Project64-core/N64System/N64System.cpp:657-670,673-677, Source/Project64-core/N64System/N64Rom.cpp:304,377-380,500-511, Source/Project64/UserInterface/Settings/SettingsPage-DiskDrive.cpp:15,20,65,144"
+    source_ref: "Source/Project64-core/Settings.cpp:323, Source/Project64-core/N64System/N64System.cpp:602-614,617-620, Source/Project64-core/N64System/N64Rom.cpp:283,337,434-445, Source/Project64/UserInterface/Settings/SettingsPage-DiskDrive.cpp:15,20,65,98"
 
   # -- Per game databases shipped in the installer --
   - name: "Project64.rdb"
-    size: 228331
-    sha1: 72d5e026ced46c1e3704843a0e899cadf313fa15
+    size: 229268
+    sha1: ffa4990600e34b79edcccd6a407f33348f40561a
     path: "Config/Project64.rdb"
     system: nintendo-64
     required: false
@@ -129,15 +129,14 @@ files:
     note: >
       Sections keyed by the ROM identifier CRC1-CRC2-C:country. Backs the whole
       Rdb_ setting family, among them RDRAM size, counter factor, save chip, VI
-      refresh rate, disk seek timing and the overclock modifier, so it decides how
-      the machine is configured per game. It also carries the microcode identifier
-      table. Absent, every lookup falls through to the Defaults section and the
+      refresh rate and disk seek timing, so it decides how the machine is configured
+      per game. Absent, every lookup falls through to the Defaults section and the
       ROM browser lists no known titles.
-    source_ref: "Source/Project64-core/Settings.cpp:87-88,134-145,151-188, Source/Project64-core/Settings/SettingType/SettingsType-RomDatabase.cpp:63,117, Source/Project64-core/RomList/RomList.cpp:47,52,58-61, Source/Project64-core/N64System/N64Rom.cpp:722,914"
+    source_ref: "Source/Project64-core/Settings.cpp:84-85,129-141,143-184, Source/Project64-core/Settings/SettingType/SettingsType-RomDatabase.cpp:61,115, Source/Project64-core/RomList/RomList.cpp:46,52-55, Source/Project64-core/N64System/N64Rom.cpp:652"
 
   - name: "Video.rdb"
-    size: 77657
-    sha1: 92ff4de91fa931054949444647649d32c8ba48bc
+    size: 81771
+    sha1: 554100ea1c2cd3eeb9667b762e7212b0da5a90ef
     path: "Config/Video.rdb"
     system: nintendo-64
     required: false
@@ -146,13 +145,13 @@ files:
     note: >
       Second ini opened by the ROM database setting type, keyed on the same ROM
       identifier, holding the microcode CRCs the ucode detector matches and the per
-      game video overrides. Without it the plugin asks the user to add an unknown
-      microcode CRC.
-    source_ref: "Source/Project64-core/Settings.cpp:89-90, Source/Project64-core/Settings/SettingType/SettingsType-RomDatabase.cpp:64,118"
+      game video overrides. Without it the plugin reports the microcode CRC as not
+      found and keeps the currently selected one.
+    source_ref: "Source/Project64-core/Settings.cpp:86-87, Source/Project64-core/Settings/SettingType/SettingsType-RomDatabase.cpp:62,116, Source/Project64-video/Settings.cpp:522-535, Source/Project64-video/rdp.cpp:497-506"
 
   - name: "Audio.rdb"
-    size: 1233
-    sha1: 54aef0ff19895ecc21d7c207bc049a57e6c355ea
+    size: 1298
+    sha1: c979ca448e9e8fabf0a2ec469a1450ae99c3dbc7
     path: "Config/Audio.rdb"
     system: nintendo-64
     required: false
@@ -161,7 +160,7 @@ files:
     note: >
       Third ini opened by the ROM database setting type, same key, carrying the per
       game audio overrides such as FPSBuffer, Fixed Audio and Sync Audio.
-    source_ref: "Source/Project64-core/Settings.cpp:91-92, Source/Project64-core/Settings/SettingType/SettingsType-RomDatabase.cpp:65,119"
+    source_ref: "Source/Project64-core/Settings.cpp:88-89, Source/Project64-core/Settings/SettingType/SettingsType-RomDatabase.cpp:63,117"
 
   - name: "Project64.rdx"
     size: 149036
@@ -175,7 +174,7 @@ files:
       Extended per game information the ROM browser shows, loaded into the romlist
       as m_ExtIniFile alongside the ROM database itself. Absent, the browser
       columns it feeds stay empty.
-    source_ref: "Source/Project64-core/Settings.cpp:103-104, Source/Project64-core/RomList/RomList.cpp:46,51"
+    source_ref: "Source/Project64-core/Settings.cpp:100-101, Source/Project64-core/RomList/RomList.cpp:45"
 
   - name: "Config/Cheats/*.cht"
     system: nintendo-64
@@ -187,7 +186,7 @@ files:
       ROM identifier and holding the GameShark style codes. The user directory
       Config/Cheats-User is scanned straight after and is where the UI writes.
       671 files ship in the installer.
-    source_ref: "Source/Project64-core/Settings.cpp:93-96, Source/Project64-core/N64System/Enhancement/Enhancements.cpp:629,647, Source/Installer/Installer.iss:29"
+    source_ref: "Source/Project64-core/Settings.cpp:90-93, Source/Project64-core/N64System/Enhancement/Enhancements.cpp:639,657, Source/Installer/Installer.iss:29"
 
   - name: "Config/Enhancements/*.enh"
     system: nintendo-64
@@ -197,9 +196,9 @@ files:
     note: >
       Directory scanned for that pattern, same per game keying as the cheat files,
       holding the patches offered under Enhancements such as widescreen hacks. The
-      user directory Config/Enhancements-User is scanned straight after. 115 files
+      user directory Config/Enhancements-User is scanned straight after. 112 files
       ship in the installer.
-    source_ref: "Source/Project64-core/Settings.cpp:97-100, Source/Project64-core/N64System/Enhancement/Enhancements.cpp:665,684, Source/Installer/Installer.iss:30"
+    source_ref: "Source/Project64-core/Settings.cpp:94-97, Source/Project64-core/N64System/Enhancement/Enhancements.cpp:675,694, Source/Installer/Installer.iss:30"
 
   # -- Interface localisation --
   - name: "Lang/*.pj.Lang"
@@ -211,7 +210,7 @@ files:
       Directory scanned for that pattern, each file naming its language in a header
       string. English is compiled in through the DEF_STR table, so an empty
       directory leaves the interface in English.
-    source_ref: "Source/Project64-core/Settings.cpp:127-128, Source/Project64-core/Multilanguage/Language.cpp:9-571,656-673, Source/Installer/Installer.iss:33"
+    source_ref: "Source/Project64-core/Settings.cpp:124-125, Source/Project64-core/Multilanguage/Language.cpp:8-561,648-665, Source/Installer/Installer.iss:33"
 
   # -- Prebuilt plugins with no source in the tree --
   - name: "Jabo_Direct3D8.dll"
@@ -223,11 +222,11 @@ files:
     bundled: true
     description: "Jabo's Direct3D8 video plugin"
     note: >
-      Committed as a prebuilt binary under Plugin/Win32 and copied by both the
-      installer and the nightly packager. No source for it exists in the tree, so a
+      Committed as a prebuilt binary under Plugin/GFX and copied by both the
+      installer and the packager. No source for it exists in the tree, so a
       build from source cannot produce it. Project64-Video is the default graphics
       plugin, so it is only selected when the user picks it.
-    source_ref: "Source/Project64-core/Settings.cpp:383, Source/Installer/Installer.iss:36, Source/Script/package_zip.cmd:60"
+    source_ref: "Source/Project64-core/Settings.cpp:383-384, Source/Installer/Installer.iss:36, Source/Script/package_zip.cmd:60"
 
   - name: "Jabo_Dsound.dll"
     size: 45056
@@ -238,7 +237,21 @@ files:
     bundled: true
     description: "Jabo's DirectSound audio plugin"
     note: >
-      Committed as a prebuilt binary under Plugin/Win32 and copied by both the
-      installer and the nightly packager, with no source in the tree.
+      Committed as a prebuilt binary under Plugin/Audio and copied by both the
+      installer and the packager, with no source in the tree.
       Project64-Audio is the default audio plugin.
     source_ref: "Source/Project64-core/Settings.cpp:385, Source/Installer/Installer.iss:34, Source/Script/package_zip.cmd:58"
+
+  # -- Plugin data --
+  - name: "GLideN64.custom.ini"
+    size: 7889
+    sha1: 53c47a6db40a2a3652593343da98c87a22a5f41d
+    path: "Plugin/GFX/GLideN64/GLideN64.custom.ini"
+    system: nintendo-64
+    required: false
+    bundled: true
+    description: "Per game settings of the GLideN64 plugin"
+    note: >
+      Copied beside GLideN64.dll by the installer and the packager. Only the
+      GLideN64 plugin reads it, and Project64-Video is the default plugin.
+    source_ref: "Source/Project64-core/Settings.cpp:383, Source/Installer/Installer.iss:38, Source/Script/package_zip.cmd:45"

@@ -1,46 +1,91 @@
 emulator: "n64emu"
-type: libretro
+type: standalone + libretro
 core_classification: enhanced_fork
 source: "https://git.libretro.com/libretro/n64emu"
-profiled_date: "2026-11-09"
-source_commit: "c9da0acadaebe9bbfa4cf2b5662f2af7252988a3"
-core_version: "0.01"
+profiled_date: "2026-12-31"
+source_commit: "04096abd6dba1d80a17dba73908cd14cf005d537"
+core_version: "0.10"
 version_basis:
   kind: file
-  path: "src/libretro.c"
-  pattern: 'info->library_version\s*=\s*"([^"]+)"'
+  path: "n64emu_libretro.info"
+  pattern: 'display_version\s*=\s*"([^"]+)"'
 display_name: "Nintendo - Nintendo 64 (n64emu)"
 cores:
   - "n64emu"
 systems:
   - nintendo-64
   - nintendo-64dd
+  - nintendo-aleck64
 
 notes: |
   Started in 2022 by mudlord from a copy of parallel-n64, imported without its
-  git history, and rewritten since: cycle-based CPU and RSP JITs, RSP HLE per
-  task with LLE fallback, GL, D3D, SoftRDP and paraLLEl-RDP backends.
+  git history, and rewritten since: cycle-based CPU and RSP JITs and a threaded
+  software RDP. The same tree builds the libretro core and a Windows x64
+  application (standalone/meson.build:1-4). The core reports an empty
+  library_version, the version is the one its own info file declares.
   The PIF boot ROM is high-level emulated, so cartridges need no file
-  (src/device/pif.c:35).
-  The 64DD IPL is the only file read from the system directory. A disk loaded
-  through the "N64 Disk Drive" subsystem with no IPL as second content looks for
-  IPL.n64, then 64DD_IPL.bin, at the root of the system directory and rejects
-  the load when neither passes the check (src/libretro.c:309-343). A disk found
-  as a .ndd sidecar of a cartridge reads IPL.n64 only, and a missing or
-  unrecognised IPL disables the 64DD while the cartridge still runs
-  (src/main/main.c:303-372). The IPL is accepted in Z64, N64 and V64 byte order.
+  (src/device/pif.c:38).
+  A disk loaded through the "N64 Disk Drive" subsystem without an IPL as second
+  content looks for IPL.n64, then 64DD_IPL.bin, at the root of the system
+  directory and rejects the load when neither passes the check
+  (src/core/runtime.c:286-307). A disk found as a .ndd sidecar of a cartridge
+  reads IPL.n64 only, and a missing or unrecognised IPL disables the 64DD while
+  the cartridge still runs (src/core/runtime.c:567, src/main/main.c:299-366).
+  The IPL is accepted in Z64, N64 and V64 byte order.
   Transfer Pak Game Boy ROM and save come from subsystem content or from .gb and
-  .sav sidecars of the cartridge (src/libretro.c:633-636).
+  .sav sidecars of the cartridge (src/core/runtime.c:568-570).
+  Aleck64 arcade games load as content, from a MAME zip or 7z set or a combined
+  program ROM. The program chips are matched by size and CRC32 and no board BIOS
+  is read (src/main/aleck64_rom.c:20-41).
+  iQue Player games load as content, a .app with its .cmd metadata. A .app whose
+  SHA-1 already matches the .cmd needs no key. An encrypted one takes its title
+  key from a 16-byte .key named after the game or <content id>_title_key.bin
+  beside it, then from n64emu_iquekeys.txt, and last unwraps the key held in the
+  .cmd with the iQue common key (src/main/ique_cmd.c:228-281, 309-327).
+  The application reads the same names from the system folder beside its
+  executable (standalone/src/core.cpp:40). Its fonts are compiled in.
 
 files:
   - name: "IPL.n64"
     aliases: ["64DD_IPL.bin"]
     path: "IPL.n64"
+    standalone_path: "system/IPL.n64"
     system: nintendo-64dd
     required: true
     min_size: 4096
     max_size: 4194304
     validation: [size]
     description: "Nintendo 64DD IPL ROM"
-    note: "Size between 0x1000 and 0x400000 bytes, a multiple of 4, and a first word of 80270740 in one of the three byte orders. 64DD_IPL.bin is tried second by the subsystem path only."
-    source_ref: "src/libretro.c:259-271, 314-331"
+    note: "Size between 0x1000 and 0x400000 bytes, a multiple of 4, and a first word of 80270740 in one of the three byte orders. 64DD_IPL.bin is tried second by the subsystem path only. The application has no subsystem and reads IPL.n64 for a .ndd sidecar."
+    source_ref: "src/core/runtime.c:234-247, 289-302, src/main/main.c:299-306, 325, 343-356"
+
+  - name: "n64emu_iquekeys.txt"
+    path: "n64emu_iquekeys.txt"
+    standalone_path: "n64emu_iquekeys.txt"
+    system: nintendo-64
+    required: false
+    unsourceable: "user authored, no canonical file"
+    description: "iQue Player title key list"
+    note: "Text file, one CONTENT_ID = TITLE_KEY line per game in hexadecimal, and an optional common = COMMON_KEY line. Read only for an encrypted iQue .app. The application looks beside its executable first, then in its system folder."
+    source_ref: "src/main/ique_cmd.c:16, 169-226, 249-268, standalone/src/core.cpp:80-81"
+
+  - name: "ique_common_key.bin"
+    path: "ique_common_key.bin"
+    standalone_path: "system/ique_common_key.bin"
+    system: nintendo-64
+    required: false
+    size: 16
+    validation: [size]
+    description: "iQue Player common key"
+    note: "Raw AES-128 key, read when n64emu_iquekeys.txt holds neither the title key nor a common entry. Without any key an encrypted iQue .app does not load. Decrypted games need none."
+    source_ref: "src/main/ique_cmd.c:126-132, 266-273"
+
+  - name: "librashader.dll"
+    standalone_path: "librashader.dll"
+    mode: standalone
+    category: game_data
+    system: nintendo-64
+    required: false
+    description: "librashader runtime for RetroArch-format shader presets"
+    note: "Looked up beside the executable. ABI 2 and API 5 or newer are required. Without it shader presets are unavailable."
+    source_ref: "standalone/src/shader_library.cpp:18-62, standalone/src/shader_chain.cpp:437"
