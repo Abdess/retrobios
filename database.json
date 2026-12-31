@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:36:58Z",
-  "total_files": 23092,
-  "total_size": 18012822297,
+  "generated_at": "2026-12-31T11:49:36Z",
+  "total_files": 23112,
+  "total_size": 18038072248,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -32022,6 +32022,26 @@
       "crc32": "fff1fb4d",
       "adler32": "0e095427"
     },
+    "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0": {
+      "path": "bios/Atari/2600/KidVidAudio.zip",
+      "name": "KidVidAudio.zip",
+      "size": 20139987,
+      "sha1": "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0",
+      "md5": "e7ab9c555174a2e902b9d69f561ab9e4",
+      "sha256": "f7123f63695f5da8979cec0a58971f3ebe4eb9dcb9928dcd3b4a172cf02e1643",
+      "crc32": "b00c4df4",
+      "adler32": "c6c44429"
+    },
+    "7585559a1723c2b37e654bc7f28af782e6361194": {
+      "path": "bios/Atari/2600/SCBIOS.zip",
+      "name": "SCBIOS.zip",
+      "size": 3472,
+      "sha1": "7585559a1723c2b37e654bc7f28af782e6361194",
+      "md5": "a61155427148888263508f1f62a13b38",
+      "sha256": "2d1dfad5424c42ece304004505a3e0e483bbb64094c96c7e4b6f1577aa5ac30f",
+      "crc32": "2f6aadea",
+      "adler32": "59a07226"
+    },
     "454fdd9005c43142f827e1e506bf75fda0fe2a65": {
       "path": "bios/Atari/400-800/.variants/1540OS3.V0.537cfa30",
       "name": "1540OS3.V0",
@@ -37178,6 +37198,36 @@
       "sha256": "680e654880c891a3b03e6107ed30b10903efca16c1dac1b4c8e7835f4e37acb6",
       "crc32": "c35c37bf",
       "adler32": "4070bc3c"
+    },
+    "20bf7de505e45d0ac411cfd2806d0fd8e46276de": {
+      "path": "bios/Commodore/Amiga/expansion/.variants/fastlane.rom.49dfb06a",
+      "name": "fastlane.rom",
+      "size": 20788,
+      "sha1": "20bf7de505e45d0ac411cfd2806d0fd8e46276de",
+      "md5": "49dfb06a035593890ae359b2b4c2693c",
+      "sha256": "edc6fd136247126acc6ac9877c6e6067959405cd82c1391744427196ba188c20",
+      "crc32": "e4f485a5",
+      "adler32": "8ceb6f1a"
+    },
+    "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c": {
+      "path": "bios/Commodore/Amiga/expansion/.variants/supradrive-amab5.rom.42ca187b",
+      "name": "supradrive-amab5.rom",
+      "size": 16384,
+      "sha1": "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c",
+      "md5": "42ca187b8e23197ed1972d5cfc033d56",
+      "sha256": "87024c75835c7af9d114f42b350c5d36f655eadef6b6b121ecceafa4bc4a79d2",
+      "crc32": "75e1b343",
+      "adler32": "1aeaf423"
+    },
+    "8216855607525067e92634311fb9c347e737f247": {
+      "path": "bios/Commodore/Amiga/expansion/.variants/supradrive-amab6.rom.bf00d03a",
+      "name": "supradrive-amab6.rom",
+      "size": 16384,
+      "sha1": "8216855607525067e92634311fb9c347e737f247",
+      "md5": "bf00d03acb96800c8182e3f2f8d19a27",
+      "sha256": "3b87312caead871c1010af9a6e37e844c881ea3cfd4cb0e13a8ebc6395beacc1",
+      "crc32": "f40bd349",
+      "adler32": "95aaa577"
     },
     "a3bab2add955535364d6e5fc5bedac05e35fad0b": {
       "path": "bios/Commodore/Amiga/expansion/a1060-bios-2.05.rom",
@@ -142716,6 +142766,16 @@
       "crc32": "b02f9abb",
       "adler32": "6896144c"
     },
+    "3c43b7a0125f88a9f83ae4307dca57867ffd637c": {
+      "path": "bios/Other/ScummVM/.variants/grim-patch.lab.32b777b8",
+      "name": "grim-patch.lab",
+      "size": 9341,
+      "sha1": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
+      "md5": "32b777b824f02b1e1259903740964058",
+      "sha256": "7928ca5d5bd7d27cf4a386c696d78c01fc92bed7156ac9d381a42648fdd66710",
+      "crc32": "d4ccf3ab",
+      "adler32": "7b4fefbb"
+    },
     "7fd69a142d0333e1514a8c819b610a7471162d9e": {
       "path": "bios/Other/ScummVM/.variants/gui-icons.dat.17150a7a",
       "name": "gui-icons.dat",
@@ -142766,6 +142826,16 @@
       "crc32": "3cf789f2",
       "adler32": "a1783804"
     },
+    "0816fe29b57911b28cbf774348f5492062326a85": {
+      "path": "bios/Other/ScummVM/.variants/mm.dat.01f074a6",
+      "name": "mm.dat",
+      "size": 280803,
+      "sha1": "0816fe29b57911b28cbf774348f5492062326a85",
+      "md5": "01f074a6ac34dd86fcc6d1e8090614f0",
+      "sha256": "76cee02268017112ec6794c18394541ae8241ac4593abf904294daba43c3e78b",
+      "crc32": "f007671e",
+      "adler32": "61ba2557"
+    },
     "d3ae68a09f8c60a32ce42736ed8d276825fbf446": {
       "path": "bios/Other/ScummVM/.variants/mm.dat.fc20f506",
       "name": "mm.dat",
@@ -142775,6 +142845,16 @@
       "sha256": "5776890389b6838c96a8781d73fb50e61644383814872022fa51150645bf6066",
       "crc32": "e8217e0e",
       "adler32": "642719c4"
+    },
+    "6a49b675c8fe03c281bda22ad3070f0a78699284": {
+      "path": "bios/Other/ScummVM/.variants/nancy.dat.d8421c98",
+      "name": "nancy.dat",
+      "size": 254116,
+      "sha1": "6a49b675c8fe03c281bda22ad3070f0a78699284",
+      "md5": "d8421c98ffa34d5bf65a41b2b1d31e74",
+      "sha256": "af54fdf290d7218026b2f7a82c733192e9e9df4a894c10647d5d207c4686035d",
+      "crc32": "8ae0bba6",
+      "adler32": "ce1775c7"
     },
     "18fb24c236adb974ade847794044914a81d539aa": {
       "path": "bios/Other/ScummVM/.variants/nancy.dat.e482c84f",
@@ -142816,6 +142896,16 @@
       "crc32": "8a482338",
       "adler32": "34f4549c"
     },
+    "2b28052b63a2cec188412c1af5110095be6e27db": {
+      "path": "bios/Other/ScummVM/.variants/residualvm.zip.ae7f171f",
+      "name": "residualvm.zip",
+      "size": 94540,
+      "sha1": "2b28052b63a2cec188412c1af5110095be6e27db",
+      "md5": "ae7f171fda4457e18935b4b4fe2a7687",
+      "sha256": "8053b379ad41350ea18d0780ff5b44f4714d147125c31d985d90b5411ec3e5b0",
+      "crc32": "b1422d23",
+      "adler32": "79f5cb6d"
+    },
     "589b622f55c9944c4883e4163d4d49508e22e056": {
       "path": "bios/Other/ScummVM/.variants/residualvm.zip.b2811fa9",
       "name": "residualvm.zip",
@@ -142835,6 +142925,26 @@
       "sha256": "7b8842a04eb0b74445038126b01e7fd448b7af635806badb86c4eb10128f6797",
       "crc32": "8387238f",
       "adler32": "d7d570a1"
+    },
+    "69836fb392710f2182df07bab8960e8a2d92c1a9": {
+      "path": "bios/Other/ScummVM/.variants/scummclassic.zip.8f37bd19",
+      "name": "scummclassic.zip",
+      "size": 16488,
+      "sha1": "69836fb392710f2182df07bab8960e8a2d92c1a9",
+      "md5": "8f37bd19dd51be456ac8f005fd5669a8",
+      "sha256": "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1",
+      "crc32": "103168ea",
+      "adler32": "2b30a180"
+    },
+    "979586143f0f35dddd0d0d5144e1eccf1fe0516f": {
+      "path": "bios/Other/ScummVM/.variants/scummmodern.zip.6062b8bb",
+      "name": "scummmodern.zip",
+      "size": 68072,
+      "sha1": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
+      "md5": "6062b8bba580ac579255531e80420a57",
+      "sha256": "1cfc3201505b9fb19f604a161926ead074d7eb2e2f53cd74a515d2156eb33dc0",
+      "crc32": "021fff52",
+      "adler32": "f97ebc0b"
     },
     "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a": {
       "path": "bios/Other/ScummVM/.variants/scummmodern.zip.b470c720",
@@ -142865,6 +142975,16 @@
       "sha256": "0a3df174f3a271cfa384ce524e423cf25f35ee6c873772372ae954f2973e477a",
       "crc32": "6fa86fae",
       "adler32": "4754a842"
+    },
+    "a5506cf1fa968b8e4deaea0ef36014704a3d26bb": {
+      "path": "bios/Other/ScummVM/.variants/scummremastered.zip.10557f08",
+      "name": "scummremastered.zip",
+      "size": 93886,
+      "sha1": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
+      "md5": "10557f0849059a140f0542f94722a3d2",
+      "sha256": "0f57913915873209926da402138ca88f5b27b02c9527afdfb7db03bb99a1090d",
+      "crc32": "43b02baa",
+      "adler32": "8c23c3f3"
     },
     "6016da4b71e5f46f5866f5acf824c337a0e3ee5c": {
       "path": "bios/Other/ScummVM/.variants/scummremastered.zip.15600f0b",
@@ -142915,6 +143035,16 @@
       "sha256": "9ea73892112d4ddf6123c2f8d53b4cce8a7130c4c6655f37527231f37eb371d0",
       "crc32": "bd7a5f25",
       "adler32": "44b9861a"
+    },
+    "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4": {
+      "path": "bios/Other/ScummVM/.variants/translations.dat.a206e54b",
+      "name": "translations.dat",
+      "size": 3693914,
+      "sha1": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
+      "md5": "a206e54bac1af13559ac8b2d9e550577",
+      "sha256": "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156",
+      "crc32": "14689714",
+      "adler32": "f565ef83"
     },
     "c9207e9c33264134e94cfaf28c638431fdcd8772": {
       "path": "bios/Other/ScummVM/.variants/ultima.dat.420ef1f9",
@@ -143026,6 +143156,16 @@
       "crc32": "b36f7b0e",
       "adler32": "48c61f74"
     },
+    "ceff1c845adb0e869d2d4b363db109ae89561357": {
+      "path": "bios/Other/ScummVM/eem.dat",
+      "name": "eem.dat",
+      "size": 7654,
+      "sha1": "ceff1c845adb0e869d2d4b363db109ae89561357",
+      "md5": "85c4deb9a77803f60972a048a7fcfba6",
+      "sha256": "49635a3e3c359c727f99e294bb1de5ce9e0d1af8aaa5c47e3df966bb728ec985",
+      "crc32": "8e6dc1da",
+      "adler32": "528c58a5"
+    },
     "11d3873337827195bc16c3d3175ad00f1777ed95": {
       "path": "bios/Other/ScummVM/encoding.dat",
       "name": "encoding.dat",
@@ -143096,15 +143236,15 @@
       "crc32": "395cc89b",
       "adler32": "e2529800"
     },
-    "3c43b7a0125f88a9f83ae4307dca57867ffd637c": {
+    "701b42521c01eaae92973f6e73fa3658f9cf31e5": {
       "path": "bios/Other/ScummVM/grim-patch.lab",
       "name": "grim-patch.lab",
-      "size": 9341,
-      "sha1": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
-      "md5": "32b777b824f02b1e1259903740964058",
-      "sha256": "7928ca5d5bd7d27cf4a386c696d78c01fc92bed7156ac9d381a42648fdd66710",
-      "crc32": "d4ccf3ab",
-      "adler32": "7b4fefbb"
+      "size": 9352,
+      "sha1": "701b42521c01eaae92973f6e73fa3658f9cf31e5",
+      "md5": "dd34bb59c87acd59acbd52a60b7bcb5e",
+      "sha256": "bc8c7a665c30be1153233062ad05f10655a35a7ddd14f6b5ae21ffcf91041437",
+      "crc32": "3082776f",
+      "adler32": "cf1ff532"
     },
     "38e74e6994924781487a0d39cc53dc4708a90c1c": {
       "path": "bios/Other/ScummVM/gui-icons.dat",
@@ -143136,6 +143276,16 @@
       "crc32": "80075ee5",
       "adler32": "50dab30a"
     },
+    "7f9cafb727a6ddef2e21c885c164cbae9a20e984": {
+      "path": "bios/Other/ScummVM/hollywood.dat",
+      "name": "hollywood.dat",
+      "size": 413438,
+      "sha1": "7f9cafb727a6ddef2e21c885c164cbae9a20e984",
+      "md5": "b60f2269ac414368463155e1a90cb86a",
+      "sha256": "24e011a56053262c819a8f87df67cc4dfedb4b78eaba3b61a15ed7134cb4a3af",
+      "crc32": "ea827d37",
+      "adler32": "a0c54e58"
+    },
     "74a5fa172f5327fedc145cb9eccc8fd050b9cfb9": {
       "path": "bios/Other/ScummVM/hugo.dat",
       "name": "hugo.dat",
@@ -143145,6 +143295,16 @@
       "sha256": "228dd029399ce7318a60aebed762ee628b9092ece36a824cb005a55534b9995f",
       "crc32": "fc0dd1cb",
       "adler32": "854dadc9"
+    },
+    "7b608c67cf345f18e4b066705763bf3c1bcadd3b": {
+      "path": "bios/Other/ScummVM/igor.tbl",
+      "name": "igor.tbl",
+      "size": 59066,
+      "sha1": "7b608c67cf345f18e4b066705763bf3c1bcadd3b",
+      "md5": "2059e3d92c609fb7dc35d94aa6ff33e6",
+      "sha256": "c0073b2c0d628a749d1647ddabffe9adf5277c42c770922f1bb71ba7af6f6009",
+      "crc32": "9b2f639f",
+      "adler32": "d0e9d152"
     },
     "31b0b9418af2f9dd4e4094aada05d48eb355975b": {
       "path": "bios/Other/ScummVM/kyra.dat",
@@ -143186,15 +143346,15 @@
       "crc32": "24a09690",
       "adler32": "35e88668"
     },
-    "0816fe29b57911b28cbf774348f5492062326a85": {
+    "2ec13db3f9b90cf3dd4ef72952918f07d21247d5": {
       "path": "bios/Other/ScummVM/mm.dat",
       "name": "mm.dat",
-      "size": 280803,
-      "sha1": "0816fe29b57911b28cbf774348f5492062326a85",
-      "md5": "01f074a6ac34dd86fcc6d1e8090614f0",
-      "sha256": "76cee02268017112ec6794c18394541ae8241ac4593abf904294daba43c3e78b",
-      "crc32": "f007671e",
-      "adler32": "61ba2557"
+      "size": 281949,
+      "sha1": "2ec13db3f9b90cf3dd4ef72952918f07d21247d5",
+      "md5": "22f52f43508e7ccfbda5cbfb81b961f8",
+      "sha256": "ed44732d31586869383db16d4a62eb1b4441ced16f3e44574e85d947254986ea",
+      "crc32": "c8bf09f5",
+      "adler32": "c037139b"
     },
     "49fc530e77b61f326f6e1d5a5147daa2fd67d1e2": {
       "path": "bios/Other/ScummVM/monkey4-patch.m4b",
@@ -143226,15 +143386,15 @@
       "crc32": "316151a0",
       "adler32": "84eddae1"
     },
-    "6a49b675c8fe03c281bda22ad3070f0a78699284": {
+    "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7": {
       "path": "bios/Other/ScummVM/nancy.dat",
       "name": "nancy.dat",
-      "size": 254116,
-      "sha1": "6a49b675c8fe03c281bda22ad3070f0a78699284",
-      "md5": "d8421c98ffa34d5bf65a41b2b1d31e74",
-      "sha256": "af54fdf290d7218026b2f7a82c733192e9e9df4a894c10647d5d207c4686035d",
-      "crc32": "8ae0bba6",
-      "adler32": "ce1775c7"
+      "size": 264989,
+      "sha1": "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7",
+      "md5": "ddb5918018dfa1bd01473a4c073544f8",
+      "sha256": "1df5803189b9a5767bd61e9b0ceb8f805377c18da78e25ccf19bac98802d3007",
+      "crc32": "822c25b8",
+      "adler32": "0c6c2f12"
     },
     "490012c996ba0c56dd8d077e1418ee53b1e96397": {
       "path": "bios/Other/ScummVM/neverhood.dat",
@@ -143276,45 +143436,45 @@
       "crc32": "d713b1ab",
       "adler32": "1946cee5"
     },
-    "2b28052b63a2cec188412c1af5110095be6e27db": {
+    "505f03d0f32d14926d01e3752e2e8283ee8ca4ef": {
       "path": "bios/Other/ScummVM/residualvm.zip",
       "name": "residualvm.zip",
-      "size": 94540,
-      "sha1": "2b28052b63a2cec188412c1af5110095be6e27db",
-      "md5": "ae7f171fda4457e18935b4b4fe2a7687",
-      "sha256": "8053b379ad41350ea18d0780ff5b44f4714d147125c31d985d90b5411ec3e5b0",
-      "crc32": "b1422d23",
-      "adler32": "79f5cb6d"
+      "size": 94657,
+      "sha1": "505f03d0f32d14926d01e3752e2e8283ee8ca4ef",
+      "md5": "1c6af0ca767305d5dcc17829c836929f",
+      "sha256": "6dae1a4e833774783ac0151088b791b405f932b89d1b963153a859410a3d4a32",
+      "crc32": "5ada0f21",
+      "adler32": "2fecc044"
     },
-    "69836fb392710f2182df07bab8960e8a2d92c1a9": {
+    "3a59c96d3b8cd20947c7f400d53d1063991486d8": {
       "path": "bios/Other/ScummVM/scummclassic.zip",
       "name": "scummclassic.zip",
-      "size": 16488,
-      "sha1": "69836fb392710f2182df07bab8960e8a2d92c1a9",
-      "md5": "8f37bd19dd51be456ac8f005fd5669a8",
-      "sha256": "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1",
-      "crc32": "103168ea",
-      "adler32": "2b30a180"
+      "size": 16591,
+      "sha1": "3a59c96d3b8cd20947c7f400d53d1063991486d8",
+      "md5": "119dd03f1c1ca663d2a5dc39982073f9",
+      "sha256": "59f3fa9606bf5f4a6e34a07b964ab2d1a1a462f456f31fe41c64b5e7ab3ec787",
+      "crc32": "a8c9cc20",
+      "adler32": "92330378"
     },
-    "979586143f0f35dddd0d0d5144e1eccf1fe0516f": {
+    "6747ae99b6367ea61f918a96ccffe0c912132187": {
       "path": "bios/Other/ScummVM/scummmodern.zip",
       "name": "scummmodern.zip",
-      "size": 68072,
-      "sha1": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
-      "md5": "6062b8bba580ac579255531e80420a57",
-      "sha256": "1cfc3201505b9fb19f604a161926ead074d7eb2e2f53cd74a515d2156eb33dc0",
-      "crc32": "021fff52",
-      "adler32": "f97ebc0b"
+      "size": 68180,
+      "sha1": "6747ae99b6367ea61f918a96ccffe0c912132187",
+      "md5": "a0de68a1be9d9ac150333b8e07a9fce0",
+      "sha256": "7a5f2ae5bf419a659efdaf26b6ca65847d7bd186e96e1aff581679975902b0fe",
+      "crc32": "4c86cc07",
+      "adler32": "f92eafda"
     },
-    "a5506cf1fa968b8e4deaea0ef36014704a3d26bb": {
+    "7245801eaa3eafcdf60835429c7e462b33058d0b": {
       "path": "bios/Other/ScummVM/scummremastered.zip",
       "name": "scummremastered.zip",
-      "size": 93886,
-      "sha1": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
-      "md5": "10557f0849059a140f0542f94722a3d2",
-      "sha256": "0f57913915873209926da402138ca88f5b27b02c9527afdfb7db03bb99a1090d",
-      "crc32": "43b02baa",
-      "adler32": "8c23c3f3"
+      "size": 94003,
+      "sha1": "7245801eaa3eafcdf60835429c7e462b33058d0b",
+      "md5": "d623ef5cb9b73a544784c41abad20a7e",
+      "sha256": "41dc56af18fbc0e373b77c5e0de2eccc1309d87c671743284c3768649c47b5e1",
+      "crc32": "05a75903",
+      "adler32": "bd94bee5"
     },
     "c67ec35c3f6e2ba7f09b8f61a78df7f713ff040c": {
       "path": "bios/Other/ScummVM/shaders.dat",
@@ -143386,15 +143546,15 @@
       "crc32": "7731190d",
       "adler32": "10a4ad00"
     },
-    "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4": {
+    "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8": {
       "path": "bios/Other/ScummVM/translations.dat",
       "name": "translations.dat",
-      "size": 3693914,
-      "sha1": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
-      "md5": "a206e54bac1af13559ac8b2d9e550577",
-      "sha256": "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156",
-      "crc32": "14689714",
-      "adler32": "f565ef83"
+      "size": 3722762,
+      "sha1": "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8",
+      "md5": "fc03476c37389a074834877f83c01d93",
+      "sha256": "e4c716eab6d53c864b5f15c58815d87c638fadd091fe31a2621904a92cf5d217",
+      "crc32": "c6d39848",
+      "adler32": "03db2400"
     },
     "e049932518390257f4d49b1691cad229e6060079": {
       "path": "bios/Other/ScummVM/ultima.dat",
@@ -162074,6 +162234,26 @@
       "crc32": "8b85b5fc",
       "adler32": "d3f46b57"
     },
+    "dfbac2a22f17cf82c7cd40f3727eecf31b013d15": {
+      "path": "bios/Other/nuance/.variants/nuance.cfg.20becfdb",
+      "name": "nuance.cfg",
+      "size": 3369,
+      "sha1": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
+      "md5": "20becfdb932042f8ab47c098e92a12ed",
+      "sha256": "e299c9e88fb54bc1be2ab0aac3090c3cef9ef93ed5cd99fb1f703de76d95d27c",
+      "crc32": "92530606",
+      "adler32": "bc393cbe"
+    },
+    "92fca43b92298d308e88edada93453a9ef21adbd": {
+      "path": "bios/Other/nuance/.variants/video_generic.vs.5944fea1",
+      "name": "video_generic.vs",
+      "size": 491,
+      "sha1": "92fca43b92298d308e88edada93453a9ef21adbd",
+      "md5": "5944fea1ff20645f10aecdda06235fb7",
+      "sha256": "b71d41aca050d0f7798f49a0bfbcbda5dad06dbf585d8d0124edd741c52b011e",
+      "crc32": "0a545561",
+      "adler32": "6ff5a399"
+    },
     "a46ba4be922fcffd08680f4d2ad44db0b105f3d9": {
       "path": "bios/Other/nuance/.variants/video_generic.vs.64e56fb0",
       "name": "video_generic.vs",
@@ -162094,6 +162274,16 @@
       "crc32": "f59c86ac",
       "adler32": "5dc943a1"
     },
+    "d0477bd73ba524bb74c1faf30fd8f32bd254f924": {
+      "path": "bios/Other/nuance/.variants/video_m32_o32.fs.e23f4668",
+      "name": "video_m32_o32.fs",
+      "size": 6168,
+      "sha1": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
+      "md5": "e23f4668fea649cb14feab840fd8377f",
+      "sha256": "4656f5e562d5abb0a602e559aa0a9b08b03b696b3262e3b7e8a0418ecc99baa6",
+      "crc32": "2902653e",
+      "adler32": "bfc7596e"
+    },
     "7d47e473f2a86dae749cf0e71564ac85379b196f": {
       "path": "bios/Other/nuance/.variants/video_m32_o32_crt.fs.0681be4e",
       "name": "video_m32_o32_crt.fs",
@@ -162103,6 +162293,16 @@
       "sha256": "94c6d8f24477f3850a61c1431ceced167b714fa7c425c2b7a18407a9248352d4",
       "crc32": "b1b7d832",
       "adler32": "9bbb75b4"
+    },
+    "e57671f844c3bf96f0bf77ea4d550e13e077b0d2": {
+      "path": "bios/Other/nuance/.variants/video_m32_o32_crt.fs.2e1335cd",
+      "name": "video_m32_o32_crt.fs",
+      "size": 8130,
+      "sha1": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
+      "md5": "2e1335cd9b14165897eac031504abf8e",
+      "sha256": "c2d368e44590c0351c502bdf4f137dc8584e250675e85d3fd362fcb2b7707138",
+      "crc32": "2a67f232",
+      "adler32": "3eb58b81"
     },
     "1fcc77c5bef6590d544783bfaa363ec559c0035d": {
       "path": "bios/Other/nuance/FlashEEPROM.bin",
@@ -162144,45 +162344,45 @@
       "crc32": "ca21b8ba",
       "adler32": "203dda3b"
     },
-    "dfbac2a22f17cf82c7cd40f3727eecf31b013d15": {
+    "96b04b4f7d8504be1b001c3d3fae34723dee5b14": {
       "path": "bios/Other/nuance/nuance.cfg",
       "name": "nuance.cfg",
-      "size": 3369,
-      "sha1": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
-      "md5": "20becfdb932042f8ab47c098e92a12ed",
-      "sha256": "e299c9e88fb54bc1be2ab0aac3090c3cef9ef93ed5cd99fb1f703de76d95d27c",
-      "crc32": "92530606",
-      "adler32": "bc393cbe"
+      "size": 3495,
+      "sha1": "96b04b4f7d8504be1b001c3d3fae34723dee5b14",
+      "md5": "923a873ce1b245fd21fd41dc52d7b4cd",
+      "sha256": "511956fb3c7f5dd820a4117df88afbbf49d72f5c8468310a7e7a6b6b6e4fe997",
+      "crc32": "c8a8ab05",
+      "adler32": "1ce06823"
     },
-    "92fca43b92298d308e88edada93453a9ef21adbd": {
+    "b19e9132b1ea814b524479dde3c30a36325496b8": {
       "path": "bios/Other/nuance/video_generic.vs",
       "name": "video_generic.vs",
-      "size": 491,
-      "sha1": "92fca43b92298d308e88edada93453a9ef21adbd",
-      "md5": "5944fea1ff20645f10aecdda06235fb7",
-      "sha256": "b71d41aca050d0f7798f49a0bfbcbda5dad06dbf585d8d0124edd741c52b011e",
-      "crc32": "0a545561",
-      "adler32": "6ff5a399"
+      "size": 1006,
+      "sha1": "b19e9132b1ea814b524479dde3c30a36325496b8",
+      "md5": "b88cb5fec978826531de6c0a0eee8bbd",
+      "sha256": "2e204975b8c546e18eed5fa5bb9eeabec8f14af9aea8dc234e5b6a513c3d659a",
+      "crc32": "efca3363",
+      "adler32": "eca75293"
     },
-    "d0477bd73ba524bb74c1faf30fd8f32bd254f924": {
+    "9c734292eb1f8d7ff5fc233776841f8618295f42": {
       "path": "bios/Other/nuance/video_m32_o32.fs",
       "name": "video_m32_o32.fs",
-      "size": 6168,
-      "sha1": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
-      "md5": "e23f4668fea649cb14feab840fd8377f",
-      "sha256": "4656f5e562d5abb0a602e559aa0a9b08b03b696b3262e3b7e8a0418ecc99baa6",
-      "crc32": "2902653e",
-      "adler32": "bfc7596e"
+      "size": 6919,
+      "sha1": "9c734292eb1f8d7ff5fc233776841f8618295f42",
+      "md5": "b98dd2456ef4da613ad3053c2d27acb8",
+      "sha256": "c63ded2d418a28321de3b924e12bc683f25bde45f8ebc3fba2336c666c938d76",
+      "crc32": "57284f66",
+      "adler32": "695048c2"
     },
-    "e57671f844c3bf96f0bf77ea4d550e13e077b0d2": {
+    "805136af50714ace8ad16d7daed961bfc495cab5": {
       "path": "bios/Other/nuance/video_m32_o32_crt.fs",
       "name": "video_m32_o32_crt.fs",
-      "size": 8130,
-      "sha1": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
-      "md5": "2e1335cd9b14165897eac031504abf8e",
-      "sha256": "c2d368e44590c0351c502bdf4f137dc8584e250675e85d3fd362fcb2b7707138",
-      "crc32": "2a67f232",
-      "adler32": "3eb58b81"
+      "size": 8875,
+      "sha1": "805136af50714ace8ad16d7daed961bfc495cab5",
+      "md5": "eef692a55257aa69c4f70a85776a9773",
+      "sha256": "ef0941d0b2a2c6bd49e5b9afa6aa7773209b0436bc4f20c52d983584a9fba821",
+      "crc32": "3379092d",
+      "adler32": "82a07917"
     },
     "f64654e8a5275fdd35a18c576167715143ca3316": {
       "path": "bios/Other/omicron/omicron.jar",
@@ -239738,6 +239938,8 @@
       "abefa5b2a46efcb60400754cb2de6c7a": "8b83b2eea01b3e08ceb885aeb153d4084bddb63c",
       "6a4f12a2ea946b35438f93478230e9ef": "86896a1e272d8715489de9b407f0b8a42f82d4a0",
       "818525569cb66d481d9cd48c2b0f7360": "9adf10cdf1de833b194c7d8797ad1f041ad98dd3",
+      "e7ab9c555174a2e902b9d69f561ab9e4": "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0",
+      "a61155427148888263508f1f62a13b38": "7585559a1723c2b37e654bc7f28af782e6361194",
       "537cfa3038271e277d84d8f2c8a92006": "454fdd9005c43142f827e1e506bf75fda0fe2a65",
       "0bac0c6a50104045d902df4503a4c30b": "3693c9cb9bf3b41bae1150f7a8264992468fc8c0",
       "eb1f32f5d9f382db1bbfb8d7f9cb343a": "6dd53356159a129ed12367beb3b24a771d41adb0",
@@ -240216,6 +240418,9 @@
       "fee37c387de081d83eaebece4af06e67": "c2728eaba6603a0a997697730c0520d3781e1584",
       "b4cb9124fb2f78daf68417a263cc2637": "6c1889c75ffa990468ca365973a344dae3d39e2c",
       "1c8bbf475d1adf52ef01b24f50becf37": "03ca81c7a7b259cf64bc9582863eca0f6529f435",
+      "49dfb06a035593890ae359b2b4c2693c": "20bf7de505e45d0ac411cfd2806d0fd8e46276de",
+      "42ca187b8e23197ed1972d5cfc033d56": "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c",
+      "bf00d03acb96800c8182e3f2f8d19a27": "8216855607525067e92634311fb9c347e737f247",
       "650c452bebe20f748f99f2b53ff8db9d": "a3bab2add955535364d6e5fc5bedac05e35fad0b",
       "14554fa5e01259fef21401795a127549": "eba74ad1000a5351a5d99179bf75f831ac2d2402",
       "943ab9db4e61ec7e57b7c8500dfc5c0f": "0990ea8c509ead367391741df2d4542ccb9d8fb7",
@@ -250536,26 +250741,34 @@
       "2647b6dff6d117b217dd9896cd25b34e": "16a45d421e92b74cbc8cfe53486474700cc176d7",
       "65025f90c134e4538efd306e36341aa1": "1f194d6a55882967e4c4d4e4692fb4aa5c992069",
       "30ca162d03b65f46997fa43e1093839e": "4ed259b5b27d8dfcf4815a73a9946f4ed709457e",
+      "32b777b824f02b1e1259903740964058": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
       "17150a7a6ed5c4d5c0384b95c5fce479": "7fd69a142d0333e1514a8c819b610a7471162d9e",
       "0856a20f18b3319c92b710ef80d886cd": "932c0d6f73effea91a6fca7ac73439e104952205",
       "21a57f79886e46f410cfb50186ed8d77": "dda6002f09035101a4bf004c1623f8490d739aa1",
       "75a83c781ac7024fc9c1b6f7ecc5b936": "22c05c0a49c218a4194ccfb670604c8277b9a1f2",
       "d855abc95d2b7c03b748631c08603ebb": "156d1b9a18e5bd3b90b1b2820acf198af1f65ead",
+      "01f074a6ac34dd86fcc6d1e8090614f0": "0816fe29b57911b28cbf774348f5492062326a85",
       "fc20f5064386a19d39bd5f9df0a542fa": "d3ae68a09f8c60a32ce42736ed8d276825fbf446",
+      "d8421c98ffa34d5bf65a41b2b1d31e74": "6a49b675c8fe03c281bda22ad3070f0a78699284",
       "e482c84f583783b4b9dea5374aa232da": "18fb24c236adb974ade847794044914a81d539aa",
       "eb7cfdb3f74972beb8f43196e4e44001": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
       "4f5b513b52c4ef6fb1c46e984760a3b7": "800ed1a38a1ba46c3e57281c6d50671dd62d44ff",
       "9cbffee094a6bfa1765e2f6ba15a268e": "f1bcabae2c99b34bc88975c89d042a179caef9d8",
+      "ae7f171fda4457e18935b4b4fe2a7687": "2b28052b63a2cec188412c1af5110095be6e27db",
       "b2811fa9b209733b61cd49ddb21e1e95": "589b622f55c9944c4883e4163d4d49508e22e056",
       "57aaebd10238ffe3863192254629aaa9": "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
+      "8f37bd19dd51be456ac8f005fd5669a8": "69836fb392710f2182df07bab8960e8a2d92c1a9",
+      "6062b8bba580ac579255531e80420a57": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
       "b470c7205246a0bb4718ca0a27d25055": "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
       "ee71d6cd464c618c632e6fd62b430d2c": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
       "0d990484d0dfc1680b20cfabcae373cd": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
+      "10557f0849059a140f0542f94722a3d2": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
       "15600f0b0274f2ab4dd0c181e4ae3e95": "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
       "f6af52d51152447f43cf3cf9a50bc144": "f81b0a129e7ac35bd0e9e29a3205eb2c7f26bfbb",
       "aaaf8792af40c80122d7dbecaf1dee20": "6a5c43732e30e25ace6b6ba2b28f038b24cc497f",
       "730f63ea46169f56bb4f9fa0637baef0": "6f8a60b0d51de1e86ab3a51c932a78a642c1567a",
       "1ca707498f9024c292ca745c5727a751": "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
+      "a206e54bac1af13559ac8b2d9e550577": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
       "420ef1f96eee6dc15395330f28923be2": "c9207e9c33264134e94cfaf28c638431fdcd8772",
       "46ab65cb137a4fc8710a8f3b9455e50e": "9f4b31838c16baf518ae14dd44dc54973a3508df",
       "dbb97c34404b753724a66fe0108a32e1": "9dba9212f2e34446ab034595665809f09f303d63",
@@ -250567,6 +250780,7 @@
       "7224c7a94074addeb69015b1346695d2": "3971847e26be0abad8196caf03e5852a81ddbdea",
       "9a9cfe40dcca517f130d4430bd1af643": "343172f1bfff8cb8c4abefa95e211379f39583b7",
       "b304979ed642a6dcaf26f43f8a37a1de": "05c97e92439b67aea8f6eb7fc96db023edf62124",
+      "85c4deb9a77803f60972a048a7fcfba6": "ceff1c845adb0e869d2d4b363db109ae89561357",
       "f2e88b2faec499a4914c3a0bcffc7db1": "11d3873337827195bc16c3d3175ad00f1777ed95",
       "18b8811c1bbc297be45f38c3bd6a0728": "b46f5a744387d1991d66a06292811f217ae063e2",
       "9eb64ec7aa31dc2f5b55541415ecdf8b": "659a025dfa39a8caada7dac6e69b4d7c88217b3f",
@@ -250574,28 +250788,30 @@
       "71697f90fb0c7747616dbb0799ce966b": "c6b3d3152e4e2ff4c9bf55e103bb39ed7faca2bd",
       "d13cc3c481e84e787ec8aa86dffc565f": "209ab6d86a7c44f241689c5511b2027f7ad2c7c4",
       "a29f591769bd731df0d9ddd3a191fe8c": "0c9603da78b980bcf391bbf5f9103a5a642c4ee8",
-      "32b777b824f02b1e1259903740964058": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
+      "dd34bb59c87acd59acbd52a60b7bcb5e": "701b42521c01eaae92973f6e73fa3658f9cf31e5",
       "9c59e0e9875434456ec1b7eb8e51666f": "38e74e6994924781487a0d39cc53dc4708a90c1c",
       "7857da7e56a11e0749fb45100c323b3c": "17aae444b3010e72e092635d25d3b93c104b0ad2",
       "a9584a928c0f52ef28b33d8702983c35": "386d8a89e180f8abab53e5d5926b6a81ee4b31dd",
+      "b60f2269ac414368463155e1a90cb86a": "7f9cafb727a6ddef2e21c885c164cbae9a20e984",
       "a865e70f1b0998a500f522dab441c8fc": "74a5fa172f5327fedc145cb9eccc8fd050b9cfb9",
+      "2059e3d92c609fb7dc35d94aa6ff33e6": "7b608c67cf345f18e4b066705763bf3c1bcadd3b",
       "ebddd7bbd97135a427083db5daf6f9fc": "31b0b9418af2f9dd4e4094aada05d48eb355975b",
       "6f90cf73f36453d332d5c9cee311f81c": "516347ec0ec2a397265d1b2fb053aa3758382e09",
       "d97f2965013b343dd3d4fdbbc7192f15": "1eed577281b8819367d1ee99b1a76ff3e1920735",
       "3b1faf40e685b955372e02f54ed70263": "e431e718e3c784532422ea2654d5fc6042a95c09",
-      "01f074a6ac34dd86fcc6d1e8090614f0": "0816fe29b57911b28cbf774348f5492062326a85",
+      "22f52f43508e7ccfbda5cbfb81b961f8": "2ec13db3f9b90cf3dd4ef72952918f07d21247d5",
       "9eb7b7e7cc7dad1fe08be6e73d749abe": "49fc530e77b61f326f6e1d5a5147daa2fd67d1e2",
       "3cfb16d7bab4d77606b3b1274b8ae870": "0b9d0fa2a18eadf61aeddc19128ef90898ab7206",
       "54e9056211f2fff255b6f66a3fe39a8d": "5fbf7b1a596219f0daab60a8ceb2f1e59e042243",
-      "d8421c98ffa34d5bf65a41b2b1d31e74": "6a49b675c8fe03c281bda22ad3070f0a78699284",
+      "ddb5918018dfa1bd01473a4c073544f8": "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7",
       "dfaab12ffb265646f31f51b6904246d1": "490012c996ba0c56dd8d077e1418ee53b1e96397",
       "5e4442498b8c6a0f815b4030b2a52acb": "20f9a6a9838e3189774ea7ac6b8e62d6720dc683",
       "993adab2fd44277d5fd7aa5971e7099c": "57403a286c4d251384442a507d285b2dc5ce330e",
       "93c6d6379eb0290ce93854a6888ec3f4": "7bafa28dfd9b3be17430d467d8787d8204437ba0",
-      "ae7f171fda4457e18935b4b4fe2a7687": "2b28052b63a2cec188412c1af5110095be6e27db",
-      "8f37bd19dd51be456ac8f005fd5669a8": "69836fb392710f2182df07bab8960e8a2d92c1a9",
-      "6062b8bba580ac579255531e80420a57": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
-      "10557f0849059a140f0542f94722a3d2": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
+      "1c6af0ca767305d5dcc17829c836929f": "505f03d0f32d14926d01e3752e2e8283ee8ca4ef",
+      "119dd03f1c1ca663d2a5dc39982073f9": "3a59c96d3b8cd20947c7f400d53d1063991486d8",
+      "a0de68a1be9d9ac150333b8e07a9fce0": "6747ae99b6367ea61f918a96ccffe0c912132187",
+      "d623ef5cb9b73a544784c41abad20a7e": "7245801eaa3eafcdf60835429c7e462b33058d0b",
       "f073f17187d0bfa3e7ebb7f328847969": "c67ec35c3f6e2ba7f09b8f61a78df7f713ff040c",
       "9d00157b1cebd6368cbf88135c098f40": "fa03ede717223eaf011491d2066e37eb112e735b",
       "89664136c503a30894d5c713be5bfe90": "8a571cfc431b5fe794f0262f0e55f72927ab27b4",
@@ -250603,7 +250819,7 @@
       "4b2fb71201dc3795cff45df6200a1918": "15f51828f08fdbe01b56123e96312b5859a968c0",
       "891022a4e2917bb54b5cdc9a46f5b3df": "a5e19f364bda6a0d2330495114c9ad665bb79ad0",
       "2b71a5d9aa19219d46711e8a77451f0f": "85bb688125d66f2797a41f153ce1fa177027a83f",
-      "a206e54bac1af13559ac8b2d9e550577": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
+      "fc03476c37389a074834877f83c01d93": "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8",
       "e359fb7f14c4cb072b6e9300a23a6d62": "e049932518390257f4d49b1691cad229e6060079",
       "e5b95811b05b9f0f593b49c860391200": "6319d3a245297697c1e4def78dc231a3f30708bb",
       "bf51a61f07625ea20e891058afaa892c": "4d787bd5a071c729c4f374e6e7c7d7b06d7f9f63",
@@ -252469,17 +252685,21 @@
       "3ecdb1dcb76a48b966b1702abeb636b4": "07a2433d0ff2ce74a66bc2307df1854a5ba4a7d3",
       "c813f9543f4c51e7afc194720be94234": "2bb4f6eaaea551b141125824675ad5ca94fec3cd",
       "f8e8faccfb234670b04ccfbdc60190a7": "4f42ed8f5e171cc79112d1c1e201381e83b1fc0d",
+      "20becfdb932042f8ab47c098e92a12ed": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
+      "5944fea1ff20645f10aecdda06235fb7": "92fca43b92298d308e88edada93453a9ef21adbd",
       "64e56fb063d31d9b39d05ac632690300": "a46ba4be922fcffd08680f4d2ad44db0b105f3d9",
       "a3c233df8915cef2eae10a81342852f1": "caaa24c0f1fcd1387fa057ead011f734c69183dc",
+      "e23f4668fea649cb14feab840fd8377f": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
       "0681be4e787429ce40dec6b5eb360e6c": "7d47e473f2a86dae749cf0e71564ac85379b196f",
+      "2e1335cd9b14165897eac031504abf8e": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
       "e1217f7fdb4b7efe1ebcb7aa391ad2af": "1fcc77c5bef6590d544783bfaa363ec559c0035d",
       "23bf80c259f182f582beeb368aba98f5": "515a3d9a9e43b7902d161ba27bf67aecee922e41",
       "1abc7f6265b82742154be881cff2cd3f": "5265dbc871ada59dbd384104c578d807438af4c7",
       "ceb37f4e78c1f396b49bb6372c83fd7c": "e45a96ce18486573c4d30efbc01658ce1ff8cd55",
-      "20becfdb932042f8ab47c098e92a12ed": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
-      "5944fea1ff20645f10aecdda06235fb7": "92fca43b92298d308e88edada93453a9ef21adbd",
-      "e23f4668fea649cb14feab840fd8377f": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
-      "2e1335cd9b14165897eac031504abf8e": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
+      "923a873ce1b245fd21fd41dc52d7b4cd": "96b04b4f7d8504be1b001c3d3fae34723dee5b14",
+      "b88cb5fec978826531de6c0a0eee8bbd": "b19e9132b1ea814b524479dde3c30a36325496b8",
+      "b98dd2456ef4da613ad3053c2d27acb8": "9c734292eb1f8d7ff5fc233776841f8618295f42",
+      "eef692a55257aa69c4f70a85776a9773": "805136af50714ace8ad16d7daed961bfc495cab5",
       "e1089aa6ecfdd5e526ac699ab60cfec6": "f64654e8a5275fdd35a18c576167715143ca3316",
       "3f2476d9ff29a06cf9fb85d52302222a": "58807f32c413a0c9db6deb0365f2fac9518e7c86",
       "2b199deeccab1042fb02b46c47c2a8d0": "ee7dc2eb87e5a75564382efcd95d13554d3835ba",
@@ -269272,6 +269492,12 @@
       "KVSHARED.WAV": [
         "9adf10cdf1de833b194c7d8797ad1f041ad98dd3"
       ],
+      "KidVidAudio.zip": [
+        "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0"
+      ],
+      "SCBIOS.zip": [
+        "7585559a1723c2b37e654bc7f28af782e6361194"
+      ],
       "1540OS3.V0": [
         "454fdd9005c43142f827e1e506bf75fda0fe2a65"
       ],
@@ -270498,6 +270724,18 @@
       "cd32fmv.rom": [
         "03ca81c7a7b259cf64bc9582863eca0f6529f435"
       ],
+      "fastlane.rom": [
+        "20bf7de505e45d0ac411cfd2806d0fd8e46276de",
+        "2644e7cbba5cc54e880b4b4249fd1dd12eb4a3bc"
+      ],
+      "supradrive-amab5.rom": [
+        "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c",
+        "a52290fb56873c55667c608e8fe330eddefa1669"
+      ],
+      "supradrive-amab6.rom": [
+        "8216855607525067e92634311fb9c347e737f247",
+        "2f220f99f4c61a81915f04cc8464d8d2a15c65bc"
+      ],
       "a1060-bios-2.05.rom": [
         "a3bab2add955535364d6e5fc5bedac05e35fad0b"
       ],
@@ -270819,9 +271057,6 @@
       "expansion-systems-dataflyerplus-v2.1.rom": [
         "20275716dc7eb00e5dc53680b5c8a90a7c00e390"
       ],
-      "fastlane.rom": [
-        "2644e7cbba5cc54e880b4b4249fd1dd12eb4a3bc"
-      ],
       "fusion-forty.rom": [
         "15674dac90b6d8dbdda3a175997184c2a423d733"
       ],
@@ -271019,12 +271254,6 @@
       ],
       "supradrive-amab4.rom": [
         "c0acbfc86641a6c1024870cc519f8c4cbdfe8c64"
-      ],
-      "supradrive-amab5.rom": [
-        "a52290fb56873c55667c608e8fe330eddefa1669"
-      ],
-      "supradrive-amab6.rom": [
-        "2f220f99f4c61a81915f04cc8464d8d2a15c65bc"
       ],
       "sx32-pro.rom": [
         "84a5088076917549adf33b168a869adb9e5a6fac"
@@ -296114,6 +296343,10 @@
         "4ed259b5b27d8dfcf4815a73a9946f4ed709457e",
         "c6b3d3152e4e2ff4c9bf55e103bb39ed7faca2bd"
       ],
+      "grim-patch.lab": [
+        "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
+        "701b42521c01eaae92973f6e73fa3658f9cf31e5"
+      ],
       "gui-icons.dat": [
         "7fd69a142d0333e1514a8c819b610a7471162d9e",
         "38e74e6994924781487a0d39cc53dc4708a90c1c"
@@ -296135,13 +296368,15 @@
         "e431e718e3c784532422ea2654d5fc6042a95c09"
       ],
       "mm.dat": [
+        "0816fe29b57911b28cbf774348f5492062326a85",
         "d3ae68a09f8c60a32ce42736ed8d276825fbf446",
-        "0816fe29b57911b28cbf774348f5492062326a85"
+        "2ec13db3f9b90cf3dd4ef72952918f07d21247d5"
       ],
       "nancy.dat": [
+        "6a49b675c8fe03c281bda22ad3070f0a78699284",
         "18fb24c236adb974ade847794044914a81d539aa",
         "7c8907d33da59afd4e4b62eee67541910e0b78d9",
-        "6a49b675c8fe03c281bda22ad3070f0a78699284"
+        "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7"
       ],
       "queen.tbl": [
         "800ed1a38a1ba46c3e57281c6d50671dd62d44ff",
@@ -296149,22 +296384,26 @@
       ],
       "residualvm.zip": [
         "f1bcabae2c99b34bc88975c89d042a179caef9d8",
+        "2b28052b63a2cec188412c1af5110095be6e27db",
         "589b622f55c9944c4883e4163d4d49508e22e056",
-        "2b28052b63a2cec188412c1af5110095be6e27db"
+        "505f03d0f32d14926d01e3752e2e8283ee8ca4ef"
       ],
       "scummclassic.zip": [
         "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
-        "69836fb392710f2182df07bab8960e8a2d92c1a9"
+        "69836fb392710f2182df07bab8960e8a2d92c1a9",
+        "3a59c96d3b8cd20947c7f400d53d1063991486d8"
       ],
       "scummmodern.zip": [
+        "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
         "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
         "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
-        "979586143f0f35dddd0d0d5144e1eccf1fe0516f"
+        "6747ae99b6367ea61f918a96ccffe0c912132187"
       ],
       "scummremastered.zip": [
         "03e53349eefc39ce25220bfcb1ae4a580704d29d",
+        "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
         "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
-        "a5506cf1fa968b8e4deaea0ef36014704a3d26bb"
+        "7245801eaa3eafcdf60835429c7e462b33058d0b"
       ],
       "supernova.dat": [
         "f81b0a129e7ac35bd0e9e29a3205eb2c7f26bfbb",
@@ -296180,7 +296419,8 @@
       ],
       "translations.dat": [
         "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
-        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
+        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
+        "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8"
       ],
       "ultima.dat": [
         "c9207e9c33264134e94cfaf28c638431fdcd8772",
@@ -296208,6 +296448,9 @@
       "darkseed.dat": [
         "343172f1bfff8cb8c4abefa95e211379f39583b7"
       ],
+      "eem.dat": [
+        "ceff1c845adb0e869d2d4b363db109ae89561357"
+      ],
       "encoding.dat": [
         "11d3873337827195bc16c3d3175ad00f1777ed95"
       ],
@@ -296223,14 +296466,17 @@
       "got.gfx": [
         "0c9603da78b980bcf391bbf5f9103a5a642c4ee8"
       ],
-      "grim-patch.lab": [
-        "3c43b7a0125f88a9f83ae4307dca57867ffd637c"
-      ],
       "hadesch_translations.dat": [
         "17aae444b3010e72e092635d25d3b93c104b0ad2"
       ],
       "helpdialog.zip": [
         "386d8a89e180f8abab53e5d5926b6a81ee4b31dd"
+      ],
+      "hollywood.dat": [
+        "7f9cafb727a6ddef2e21c885c164cbae9a20e984"
+      ],
+      "igor.tbl": [
+        "7b608c67cf345f18e4b066705763bf3c1bcadd3b"
       ],
       "macgui.dat": [
         "1eed577281b8819367d1ee99b1a76ff3e1920735"
@@ -299314,17 +299560,24 @@
         "4f42ed8f5e171cc79112d1c1e201381e83b1fc0d",
         "515a3d9a9e43b7902d161ba27bf67aecee922e41"
       ],
+      "nuance.cfg": [
+        "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
+        "96b04b4f7d8504be1b001c3d3fae34723dee5b14"
+      ],
       "video_generic.vs": [
+        "92fca43b92298d308e88edada93453a9ef21adbd",
         "a46ba4be922fcffd08680f4d2ad44db0b105f3d9",
-        "92fca43b92298d308e88edada93453a9ef21adbd"
+        "b19e9132b1ea814b524479dde3c30a36325496b8"
       ],
       "video_m32_o32.fs": [
         "caaa24c0f1fcd1387fa057ead011f734c69183dc",
-        "d0477bd73ba524bb74c1faf30fd8f32bd254f924"
+        "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
+        "9c734292eb1f8d7ff5fc233776841f8618295f42"
       ],
       "video_m32_o32_crt.fs": [
         "7d47e473f2a86dae749cf0e71564ac85379b196f",
-        "e57671f844c3bf96f0bf77ea4d550e13e077b0d2"
+        "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
+        "805136af50714ace8ad16d7daed961bfc495cab5"
       ],
       "FlashEEPROM.bin": [
         "1fcc77c5bef6590d544783bfaa363ec559c0035d"
@@ -299334,9 +299587,6 @@
       ],
       "minibiosX.cof": [
         "e45a96ce18486573c4d30efbc01658ce1ff8cd55"
-      ],
-      "nuance.cfg": [
-        "dfbac2a22f17cf82c7cd40f3727eecf31b013d15"
       ],
       "omicron.jar": [
         "f64654e8a5275fdd35a18c576167715143ca3316"
@@ -323660,7 +323910,8 @@
         "efe17ca588c44a7f0f8c62be20f23278cfe06727"
       ],
       "fastlanez3.rom": [
-        "2644e7cbba5cc54e880b4b4249fd1dd12eb4a3bc"
+        "2644e7cbba5cc54e880b4b4249fd1dd12eb4a3bc",
+        "20bf7de505e45d0ac411cfd2806d0fd8e46276de"
       ],
       "oktagon2008.rom": [
         "56c441fa37d193393081b2e8ceae823bc7e97e49"
@@ -324138,6 +324389,12 @@
       ],
       "naomi2_bios.bin.bin": [
         "a8b7dce572b74e02e65cb949b2c366c87625157f"
+      ],
+      "supradrive-amab6-16k.rom": [
+        "8216855607525067e92634311fb9c347e737f247"
+      ],
+      "supradrive-amab5-16k.rom": [
+        "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c"
       ],
       "ralphschmidt-cyberstorm-ppc-4471.rom": [
         "41f30a0acbe93d2f309f1dd2077fffa21be8f8e2"
@@ -328447,6 +328704,8 @@
       "81da7f78": "8b83b2eea01b3e08ceb885aeb153d4084bddb63c",
       "4d3c8575": "86896a1e272d8715489de9b407f0b8a42f82d4a0",
       "fff1fb4d": "9adf10cdf1de833b194c7d8797ad1f041ad98dd3",
+      "b00c4df4": "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0",
+      "2f6aadea": "7585559a1723c2b37e654bc7f28af782e6361194",
       "0d477aa1": "454fdd9005c43142f827e1e506bf75fda0fe2a65",
       "7d684184": "3693c9cb9bf3b41bae1150f7a8264992468fc8c0",
       "72b3fed4": "6dd53356159a129ed12367beb3b24a771d41adb0",
@@ -328925,6 +329184,9 @@
       "62210cb4": "c2728eaba6603a0a997697730c0520d3781e1584",
       "c814628f": "6c1889c75ffa990468ca365973a344dae3d39e2c",
       "c35c37bf": "03ca81c7a7b259cf64bc9582863eca0f6529f435",
+      "e4f485a5": "20bf7de505e45d0ac411cfd2806d0fd8e46276de",
+      "75e1b343": "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c",
+      "f40bd349": "8216855607525067e92634311fb9c347e737f247",
       "f5384f6a": "a3bab2add955535364d6e5fc5bedac05e35fad0b",
       "185f2bbd": "eba74ad1000a5351a5d99179bf75f831ac2d2402",
       "e44ac214": "0990ea8c509ead367391741df2d4542ccb9d8fb7",
@@ -339245,26 +339507,34 @@
       "e4d1d147": "16a45d421e92b74cbc8cfe53486474700cc176d7",
       "099d83fd": "1f194d6a55882967e4c4d4e4692fb4aa5c992069",
       "b02f9abb": "4ed259b5b27d8dfcf4815a73a9946f4ed709457e",
+      "d4ccf3ab": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
       "9b4519e8": "7fd69a142d0333e1514a8c819b610a7471162d9e",
       "e8d147ef": "932c0d6f73effea91a6fca7ac73439e104952205",
       "75cbdf42": "dda6002f09035101a4bf004c1623f8490d739aa1",
       "8b7dc57f": "22c05c0a49c218a4194ccfb670604c8277b9a1f2",
       "3cf789f2": "156d1b9a18e5bd3b90b1b2820acf198af1f65ead",
+      "f007671e": "0816fe29b57911b28cbf774348f5492062326a85",
       "e8217e0e": "d3ae68a09f8c60a32ce42736ed8d276825fbf446",
+      "8ae0bba6": "6a49b675c8fe03c281bda22ad3070f0a78699284",
       "05e6dbc9": "18fb24c236adb974ade847794044914a81d539aa",
       "d7976af8": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
       "ee33b23c": "800ed1a38a1ba46c3e57281c6d50671dd62d44ff",
       "8a482338": "f1bcabae2c99b34bc88975c89d042a179caef9d8",
+      "b1422d23": "2b28052b63a2cec188412c1af5110095be6e27db",
       "93296840": "589b622f55c9944c4883e4163d4d49508e22e056",
       "8387238f": "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
+      "103168ea": "69836fb392710f2182df07bab8960e8a2d92c1a9",
+      "021fff52": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
       "a641843b": "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
       "00194297": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
       "6fa86fae": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
+      "43b02baa": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
       "f1d52065": "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
       "b5e601a3": "f81b0a129e7ac35bd0e9e29a3205eb2c7f26bfbb",
       "6ae16bb9": "6a5c43732e30e25ace6b6ba2b28f038b24cc497f",
       "c8ceacc9": "6f8a60b0d51de1e86ab3a51c932a78a642c1567a",
       "bd7a5f25": "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
+      "14689714": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
       "f2699208": "c9207e9c33264134e94cfaf28c638431fdcd8772",
       "972efe9a": "9f4b31838c16baf518ae14dd44dc54973a3508df",
       "2f280fcc": "9dba9212f2e34446ab034595665809f09f303d63",
@@ -339276,6 +339546,7 @@
       "5956e0e9": "3971847e26be0abad8196caf03e5852a81ddbdea",
       "c7ecb1dd": "343172f1bfff8cb8c4abefa95e211379f39583b7",
       "b36f7b0e": "05c97e92439b67aea8f6eb7fc96db023edf62124",
+      "8e6dc1da": "ceff1c845adb0e869d2d4b363db109ae89561357",
       "d3235017": "11d3873337827195bc16c3d3175ad00f1777ed95",
       "408b4855": "b46f5a744387d1991d66a06292811f217ae063e2",
       "ef97328a": "659a025dfa39a8caada7dac6e69b4d7c88217b3f",
@@ -339283,28 +339554,30 @@
       "54f0350e": "c6b3d3152e4e2ff4c9bf55e103bb39ed7faca2bd",
       "0b61b41f": "209ab6d86a7c44f241689c5511b2027f7ad2c7c4",
       "395cc89b": "0c9603da78b980bcf391bbf5f9103a5a642c4ee8",
-      "d4ccf3ab": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
+      "3082776f": "701b42521c01eaae92973f6e73fa3658f9cf31e5",
       "0aa0c87d": "38e74e6994924781487a0d39cc53dc4708a90c1c",
       "2bde2e57": "17aae444b3010e72e092635d25d3b93c104b0ad2",
       "80075ee5": "386d8a89e180f8abab53e5d5926b6a81ee4b31dd",
+      "ea827d37": "7f9cafb727a6ddef2e21c885c164cbae9a20e984",
       "fc0dd1cb": "74a5fa172f5327fedc145cb9eccc8fd050b9cfb9",
+      "9b2f639f": "7b608c67cf345f18e4b066705763bf3c1bcadd3b",
       "6b7229ce": "31b0b9418af2f9dd4e4094aada05d48eb355975b",
       "d616bea5": "516347ec0ec2a397265d1b2fb053aa3758382e09",
       "858d3d40": "1eed577281b8819367d1ee99b1a76ff3e1920735",
       "24a09690": "e431e718e3c784532422ea2654d5fc6042a95c09",
-      "f007671e": "0816fe29b57911b28cbf774348f5492062326a85",
+      "c8bf09f5": "2ec13db3f9b90cf3dd4ef72952918f07d21247d5",
       "a229c4cf": "49fc530e77b61f326f6e1d5a5147daa2fd67d1e2",
       "6d234148": "0b9d0fa2a18eadf61aeddc19128ef90898ab7206",
       "316151a0": "5fbf7b1a596219f0daab60a8ceb2f1e59e042243",
-      "8ae0bba6": "6a49b675c8fe03c281bda22ad3070f0a78699284",
+      "822c25b8": "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7",
       "25b76433": "490012c996ba0c56dd8d077e1418ee53b1e96397",
       "cdd29c08": "20f9a6a9838e3189774ea7ac6b8e62d6720dc683",
       "7f92430d": "57403a286c4d251384442a507d285b2dc5ce330e",
       "d713b1ab": "7bafa28dfd9b3be17430d467d8787d8204437ba0",
-      "b1422d23": "2b28052b63a2cec188412c1af5110095be6e27db",
-      "103168ea": "69836fb392710f2182df07bab8960e8a2d92c1a9",
-      "021fff52": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
-      "43b02baa": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
+      "5ada0f21": "505f03d0f32d14926d01e3752e2e8283ee8ca4ef",
+      "a8c9cc20": "3a59c96d3b8cd20947c7f400d53d1063991486d8",
+      "4c86cc07": "6747ae99b6367ea61f918a96ccffe0c912132187",
+      "05a75903": "7245801eaa3eafcdf60835429c7e462b33058d0b",
       "cb68c12e": "c67ec35c3f6e2ba7f09b8f61a78df7f713ff040c",
       "a7957203": "fa03ede717223eaf011491d2066e37eb112e735b",
       "9643ad1a": "8a571cfc431b5fe794f0262f0e55f72927ab27b4",
@@ -339312,7 +339585,7 @@
       "96ce1712": "15f51828f08fdbe01b56123e96312b5859a968c0",
       "d525aac3": "a5e19f364bda6a0d2330495114c9ad665bb79ad0",
       "7731190d": "85bb688125d66f2797a41f153ce1fa177027a83f",
-      "14689714": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
+      "c6d39848": "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8",
       "c15f9059": "e049932518390257f4d49b1691cad229e6060079",
       "b0b33433": "6319d3a245297697c1e4def78dc231a3f30708bb",
       "f6c16f98": "4d787bd5a071c729c4f374e6e7c7d7b06d7f9f63",
@@ -341178,17 +341451,21 @@
       "05a0ffaa": "07a2433d0ff2ce74a66bc2307df1854a5ba4a7d3",
       "56ae8491": "2bb4f6eaaea551b141125824675ad5ca94fec3cd",
       "8b85b5fc": "4f42ed8f5e171cc79112d1c1e201381e83b1fc0d",
+      "92530606": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
+      "0a545561": "92fca43b92298d308e88edada93453a9ef21adbd",
       "7217890d": "a46ba4be922fcffd08680f4d2ad44db0b105f3d9",
       "f59c86ac": "caaa24c0f1fcd1387fa057ead011f734c69183dc",
+      "2902653e": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
       "b1b7d832": "7d47e473f2a86dae749cf0e71564ac85379b196f",
+      "2a67f232": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
       "849879fb": "1fcc77c5bef6590d544783bfaa363ec559c0035d",
       "8c8f2ab4": "515a3d9a9e43b7902d161ba27bf67aecee922e41",
       "d9c10dcd": "5265dbc871ada59dbd384104c578d807438af4c7",
       "ca21b8ba": "e45a96ce18486573c4d30efbc01658ce1ff8cd55",
-      "92530606": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
-      "0a545561": "92fca43b92298d308e88edada93453a9ef21adbd",
-      "2902653e": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
-      "2a67f232": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
+      "c8a8ab05": "96b04b4f7d8504be1b001c3d3fae34723dee5b14",
+      "efca3363": "b19e9132b1ea814b524479dde3c30a36325496b8",
+      "57284f66": "9c734292eb1f8d7ff5fc233776841f8618295f42",
+      "3379092d": "805136af50714ace8ad16d7daed961bfc495cab5",
       "48ffd9d0": "f64654e8a5275fdd35a18c576167715143ca3316",
       "84e948df": "58807f32c413a0c9db6deb0365f2fac9518e7c86",
       "bf8e13c9": "ee7dc2eb87e5a75564382efcd95d13554d3835ba",
@@ -351540,6 +351817,8 @@
       "d031b9534ba75d870365657f578ed18c0cc513ebe9b253be7d80114c7ae4210d": "8b83b2eea01b3e08ceb885aeb153d4084bddb63c",
       "4e47d32533feebfa9625ea818183edcd519b8cb6516bf3db11dc9a01ada6878b": "86896a1e272d8715489de9b407f0b8a42f82d4a0",
       "589b37725aeb9801868deafa2940c6eacb15430d4051ada7942298561f3014b6": "9adf10cdf1de833b194c7d8797ad1f041ad98dd3",
+      "f7123f63695f5da8979cec0a58971f3ebe4eb9dcb9928dcd3b4a172cf02e1643": "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0",
+      "2d1dfad5424c42ece304004505a3e0e483bbb64094c96c7e4b6f1577aa5ac30f": "7585559a1723c2b37e654bc7f28af782e6361194",
       "abaecb1d03c90ceeab33d69011dc6a7dab57661cdb1508310421265e27123d96": "454fdd9005c43142f827e1e506bf75fda0fe2a65",
       "4988cb41121921f997ab17a59dd1909fece9273699eba0c6fbaafae104aa27b0": "3693c9cb9bf3b41bae1150f7a8264992468fc8c0",
       "eac2e609e9d1f4bbb37081182604502d9d9bdf4112103fd7ab53b99d46a6c61c": "6dd53356159a129ed12367beb3b24a771d41adb0",
@@ -352018,6 +352297,9 @@
       "0b0faab5bd29634259030bc5327c72e4d6025b1d3199792d71b804ef6cafea18": "c2728eaba6603a0a997697730c0520d3781e1584",
       "c601624e60ed58dfdb93d6d1f599feed5e4153823696de59982304f89e91ed55": "6c1889c75ffa990468ca365973a344dae3d39e2c",
       "680e654880c891a3b03e6107ed30b10903efca16c1dac1b4c8e7835f4e37acb6": "03ca81c7a7b259cf64bc9582863eca0f6529f435",
+      "edc6fd136247126acc6ac9877c6e6067959405cd82c1391744427196ba188c20": "20bf7de505e45d0ac411cfd2806d0fd8e46276de",
+      "87024c75835c7af9d114f42b350c5d36f655eadef6b6b121ecceafa4bc4a79d2": "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c",
+      "3b87312caead871c1010af9a6e37e844c881ea3cfd4cb0e13a8ebc6395beacc1": "8216855607525067e92634311fb9c347e737f247",
       "d49e12852f7cb9332e74d5c3340720a7aef84157b411a454e075e9dad5e23b17": "a3bab2add955535364d6e5fc5bedac05e35fad0b",
       "dbd98d87653b9a4b38a6d59aad24989ca15f7cb16911f8cde404a214bbd47366": "eba74ad1000a5351a5d99179bf75f831ac2d2402",
       "34b61b406c4f72ad02e3c46f4ef042a47a7daec75bf15fc713b27d0ee4fa9e86": "0990ea8c509ead367391741df2d4542ccb9d8fb7",
@@ -362338,26 +362620,34 @@
       "4ad7c24b2e642e1406fddee729159c6dfc6b1563a33bd7e421f85c4a1bd567b8": "16a45d421e92b74cbc8cfe53486474700cc176d7",
       "a9d6dfbb16c2fb16f6a7f0c4d1ae3592ccd996c2c5fcd5ae289570a35757d58b": "1f194d6a55882967e4c4d4e4692fb4aa5c992069",
       "6a6e25d6547f672ddc985e00a3e7e734cea2d0ab224ec6e860b6aa6401972183": "4ed259b5b27d8dfcf4815a73a9946f4ed709457e",
+      "7928ca5d5bd7d27cf4a386c696d78c01fc92bed7156ac9d381a42648fdd66710": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
       "62defbfaf65b4c8bbec8220fc8f1fbf0e88be611befa04e9e9cb60622b52f2da": "7fd69a142d0333e1514a8c819b610a7471162d9e",
       "b6d0a83155733c598d9ce13eb64a06ea921634744d64c861807c65fdae2ebe01": "932c0d6f73effea91a6fca7ac73439e104952205",
       "d469669ca2789a57827c4ac6f63253f382379827f95176c08a47c080b606171a": "dda6002f09035101a4bf004c1623f8490d739aa1",
       "594441ff7f3fd8e7ff190f156ff65149a1817b89b7c4d410de2c499548b18eb3": "22c05c0a49c218a4194ccfb670604c8277b9a1f2",
       "65432acd8ed47ce4cc32f287b47b101bfe3fd3cae54d34bb8cae681d4fb08ef4": "156d1b9a18e5bd3b90b1b2820acf198af1f65ead",
+      "76cee02268017112ec6794c18394541ae8241ac4593abf904294daba43c3e78b": "0816fe29b57911b28cbf774348f5492062326a85",
       "5776890389b6838c96a8781d73fb50e61644383814872022fa51150645bf6066": "d3ae68a09f8c60a32ce42736ed8d276825fbf446",
+      "af54fdf290d7218026b2f7a82c733192e9e9df4a894c10647d5d207c4686035d": "6a49b675c8fe03c281bda22ad3070f0a78699284",
       "95f31b2cf2cc21355fcbbdf92b4b9ac6f9c968883b45246e4269c22f200fa1d1": "18fb24c236adb974ade847794044914a81d539aa",
       "efea15651895e7223d3b867f361d938dff9fff2c1643282103ecc89247e50d17": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
       "d690b689247441b632a3f09cb13e4bfca91baf5c5201c5ad8428cc1c9aaf5713": "800ed1a38a1ba46c3e57281c6d50671dd62d44ff",
       "a4bd294da1e4a9e2e0de780a692587ce9c2193da19c17827a56c92118d808a3f": "f1bcabae2c99b34bc88975c89d042a179caef9d8",
+      "8053b379ad41350ea18d0780ff5b44f4714d147125c31d985d90b5411ec3e5b0": "2b28052b63a2cec188412c1af5110095be6e27db",
       "fa8530078efef1719566c6d88edcc87ab3654994ad2a56617e82a77608a36b4b": "589b622f55c9944c4883e4163d4d49508e22e056",
       "7b8842a04eb0b74445038126b01e7fd448b7af635806badb86c4eb10128f6797": "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
+      "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1": "69836fb392710f2182df07bab8960e8a2d92c1a9",
+      "1cfc3201505b9fb19f604a161926ead074d7eb2e2f53cd74a515d2156eb33dc0": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
       "6326bc517dadbe303ba3cce63132819902f380bde7472dd45e3d92330ae2f22a": "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
       "1152e03f0bca45724ad6dd5dbc987a99abd0ffcfb09c7c9c7a0504980c12297c": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
       "0a3df174f3a271cfa384ce524e423cf25f35ee6c873772372ae954f2973e477a": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
+      "0f57913915873209926da402138ca88f5b27b02c9527afdfb7db03bb99a1090d": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
       "c1bc31c7e5e8642958e85672ed7e6e825e1accfaf8a19b7c0e5d79d36ac6347c": "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
       "d8e6fbdd2ba867b9859592e535825543554735dd0921b0df10a8d84abd65c988": "f81b0a129e7ac35bd0e9e29a3205eb2c7f26bfbb",
       "fe074a8432b4feefd0a9b191d101f0fb75f404dabcad28ac4b08a6060cf7e1df": "6a5c43732e30e25ace6b6ba2b28f038b24cc497f",
       "6344848f3c26e73afc53c5980f8ceef9aebdbed87756684d3afb1797dd2b041d": "6f8a60b0d51de1e86ab3a51c932a78a642c1567a",
       "9ea73892112d4ddf6123c2f8d53b4cce8a7130c4c6655f37527231f37eb371d0": "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
+      "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
       "febb6359e123c041283ea7747e659b7098727e89ef3de2cdde810793c46cc80a": "c9207e9c33264134e94cfaf28c638431fdcd8772",
       "bfd52c137aff9d6836d2d2a373d5c4453e8b32663730499b2b72e5fdd8044779": "9f4b31838c16baf518ae14dd44dc54973a3508df",
       "fca3e514b635a21789d4224e84865d2954a2a914d46b64aa8219ddb565c44869": "9dba9212f2e34446ab034595665809f09f303d63",
@@ -362369,6 +362659,7 @@
       "d9fe2368aa9d5ecb4d3ddf1868ea71c7bfeb64f15422156051c449558ba561ae": "3971847e26be0abad8196caf03e5852a81ddbdea",
       "e4462b43eb16bb5c687fbe21cf8a09943b9be1ddcda508ebf3de6bfff434dd0e": "343172f1bfff8cb8c4abefa95e211379f39583b7",
       "6da45e0e6d8eb04f5f826836f0ddf85c7e41ed32c64c587cea985974b2f76975": "05c97e92439b67aea8f6eb7fc96db023edf62124",
+      "49635a3e3c359c727f99e294bb1de5ce9e0d1af8aaa5c47e3df966bb728ec985": "ceff1c845adb0e869d2d4b363db109ae89561357",
       "175689478e2acfe66a106e2df53c5707c49271183cfc7b5e65cd05c6b65c57f8": "11d3873337827195bc16c3d3175ad00f1777ed95",
       "96900e574f5f7b100b63b538f74ac7c8a6ae0f56b5a2fc4131fb070a4d914a7e": "b46f5a744387d1991d66a06292811f217ae063e2",
       "f38eca5a71b33c267cfd909ddda2a859e0e5d4a70976e2cbba03cf9fcb0509d2": "659a025dfa39a8caada7dac6e69b4d7c88217b3f",
@@ -362376,28 +362667,30 @@
       "5bd36bf848d73be0810f03adebfee105ef1c992fb8689618ef0aec882a6046f9": "c6b3d3152e4e2ff4c9bf55e103bb39ed7faca2bd",
       "9b253aedf06bd49159e4241b22d1047aadb1453d125dd961a8d0c458ae3c889a": "209ab6d86a7c44f241689c5511b2027f7ad2c7c4",
       "83f5d7681e92daaad63370505ff24d9bea468cbd898fc9628c62b299e707e768": "0c9603da78b980bcf391bbf5f9103a5a642c4ee8",
-      "7928ca5d5bd7d27cf4a386c696d78c01fc92bed7156ac9d381a42648fdd66710": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
+      "bc8c7a665c30be1153233062ad05f10655a35a7ddd14f6b5ae21ffcf91041437": "701b42521c01eaae92973f6e73fa3658f9cf31e5",
       "e772a8bb64ad3d7a807e859ad55c6b41269e66e32dfc78cdb4e583e183b5d828": "38e74e6994924781487a0d39cc53dc4708a90c1c",
       "55f7bd06cbe7b6503fee3ec3243887450e804deaa9e5a026ff9821496624e630": "17aae444b3010e72e092635d25d3b93c104b0ad2",
       "9ff3c7964a63b18ffa0e9cfcf60d4d8b4a77d7a583b2e66173716a825c777f81": "386d8a89e180f8abab53e5d5926b6a81ee4b31dd",
+      "24e011a56053262c819a8f87df67cc4dfedb4b78eaba3b61a15ed7134cb4a3af": "7f9cafb727a6ddef2e21c885c164cbae9a20e984",
       "228dd029399ce7318a60aebed762ee628b9092ece36a824cb005a55534b9995f": "74a5fa172f5327fedc145cb9eccc8fd050b9cfb9",
+      "c0073b2c0d628a749d1647ddabffe9adf5277c42c770922f1bb71ba7af6f6009": "7b608c67cf345f18e4b066705763bf3c1bcadd3b",
       "6b2cc168d3201305039e78bc067f3cd10c1267d3c12a8aad12ab0656920318a8": "31b0b9418af2f9dd4e4094aada05d48eb355975b",
       "9c17cfb5349c4bd13e56b0652f81fd2bdec849de7bd875bfedf654a08916b568": "516347ec0ec2a397265d1b2fb053aa3758382e09",
       "5e55c29903809bf5297a28fee22e203b6dc6f56240900036b9bd8036c0a67660": "1eed577281b8819367d1ee99b1a76ff3e1920735",
       "21d3194c3f43061055f7ac8f5e1ffbf09ee4aaba0ab22eff1780a45b46eb794d": "e431e718e3c784532422ea2654d5fc6042a95c09",
-      "76cee02268017112ec6794c18394541ae8241ac4593abf904294daba43c3e78b": "0816fe29b57911b28cbf774348f5492062326a85",
+      "ed44732d31586869383db16d4a62eb1b4441ced16f3e44574e85d947254986ea": "2ec13db3f9b90cf3dd4ef72952918f07d21247d5",
       "6d0141a132bf34eb4c81d7db958fc4bbff65ee972056e5bf01ce0105c09bdb95": "49fc530e77b61f326f6e1d5a5147daa2fd67d1e2",
       "ed4f797fd4aff885000ebe589bbac9faa3dd09dd2bee1dee7b20c0d82636f4c1": "0b9d0fa2a18eadf61aeddc19128ef90898ab7206",
       "a02b766efef65d403577c4aa06f2679d911e05e0da807dcfa195833b55419b1e": "5fbf7b1a596219f0daab60a8ceb2f1e59e042243",
-      "af54fdf290d7218026b2f7a82c733192e9e9df4a894c10647d5d207c4686035d": "6a49b675c8fe03c281bda22ad3070f0a78699284",
+      "1df5803189b9a5767bd61e9b0ceb8f805377c18da78e25ccf19bac98802d3007": "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7",
       "b86cb788237ace2988f7a8b7b02fddd213f29e2cac4e19764e6e3b29342894c6": "490012c996ba0c56dd8d077e1418ee53b1e96397",
       "cd367e0ef51fe79dae4b90cef9c7bf1566e092419ebec6a625d7a666d7b97287": "20f9a6a9838e3189774ea7ac6b8e62d6720dc683",
       "e9e0647b4d364ed05fce3e9b7a640edc3a59fac72c2e92d9725111ab5c33a543": "57403a286c4d251384442a507d285b2dc5ce330e",
       "b104d1a01e3ea552b63d98da9365f6beaba40864baa74b5b53159f17fc8f1149": "7bafa28dfd9b3be17430d467d8787d8204437ba0",
-      "8053b379ad41350ea18d0780ff5b44f4714d147125c31d985d90b5411ec3e5b0": "2b28052b63a2cec188412c1af5110095be6e27db",
-      "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1": "69836fb392710f2182df07bab8960e8a2d92c1a9",
-      "1cfc3201505b9fb19f604a161926ead074d7eb2e2f53cd74a515d2156eb33dc0": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
-      "0f57913915873209926da402138ca88f5b27b02c9527afdfb7db03bb99a1090d": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
+      "6dae1a4e833774783ac0151088b791b405f932b89d1b963153a859410a3d4a32": "505f03d0f32d14926d01e3752e2e8283ee8ca4ef",
+      "59f3fa9606bf5f4a6e34a07b964ab2d1a1a462f456f31fe41c64b5e7ab3ec787": "3a59c96d3b8cd20947c7f400d53d1063991486d8",
+      "7a5f2ae5bf419a659efdaf26b6ca65847d7bd186e96e1aff581679975902b0fe": "6747ae99b6367ea61f918a96ccffe0c912132187",
+      "41dc56af18fbc0e373b77c5e0de2eccc1309d87c671743284c3768649c47b5e1": "7245801eaa3eafcdf60835429c7e462b33058d0b",
       "1e7839515c92b0e55198a6c96666dcd369ac3d4efab0190a265d244fda65f9e9": "c67ec35c3f6e2ba7f09b8f61a78df7f713ff040c",
       "4c457373415325ea039d7a3d4f1211f7bbedd83d5bf85b94afd14cb4bdd263d2": "fa03ede717223eaf011491d2066e37eb112e735b",
       "f778cb20eca2451220dd7dddf4b96f267e66f378f068f81d9c3f4962dbb1791f": "8a571cfc431b5fe794f0262f0e55f72927ab27b4",
@@ -362405,7 +362698,7 @@
       "463c1d1460993a1a404f6cece6f8f50706814b97f2b5ee5d2c3b32f480abacd8": "15f51828f08fdbe01b56123e96312b5859a968c0",
       "5537b209e5243f0a1c5e7f1e5024585caa9a63c959339dbdb2402038bcedf58c": "a5e19f364bda6a0d2330495114c9ad665bb79ad0",
       "eb7d5855ea3f69f0d1f618baf8e6c8e580c019b6f2fd2c0937dc664740baa252": "85bb688125d66f2797a41f153ce1fa177027a83f",
-      "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
+      "e4c716eab6d53c864b5f15c58815d87c638fadd091fe31a2621904a92cf5d217": "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8",
       "e52cb8c261d747ac4203a0d929bd5cb8f44e80e61a97ee2957b2508824f01358": "e049932518390257f4d49b1691cad229e6060079",
       "eb00526c19ff1d878754f27632c29bfecdb9c906764fc4328d76bb708146f4fc": "6319d3a245297697c1e4def78dc231a3f30708bb",
       "2704048b87cc4a0915cdbffa98cd7b4ba7a195a96a76c57d5912fbcc24cc2cd2": "4d787bd5a071c729c4f374e6e7c7d7b06d7f9f63",
@@ -364271,17 +364564,21 @@
       "bc952de5824b162e7874df9f38c78fa7d6f9d0873d3c64b00e66582d531a0259": "07a2433d0ff2ce74a66bc2307df1854a5ba4a7d3",
       "cb0d4c4ee83c1037819b3f35e6531c8956610b2b6a623ff46a1513026ba98a86": "2bb4f6eaaea551b141125824675ad5ca94fec3cd",
       "9dbcd53b229138a81ef47705c1bcb925007446f4ec2cb1d7b947a181a044f580": "4f42ed8f5e171cc79112d1c1e201381e83b1fc0d",
+      "e299c9e88fb54bc1be2ab0aac3090c3cef9ef93ed5cd99fb1f703de76d95d27c": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
+      "b71d41aca050d0f7798f49a0bfbcbda5dad06dbf585d8d0124edd741c52b011e": "92fca43b92298d308e88edada93453a9ef21adbd",
       "65776c2b6557d2fc390b2332877b1a0b2428c4c3225d3e8d28cfc22bd925b585": "a46ba4be922fcffd08680f4d2ad44db0b105f3d9",
       "2ed5ea71afedef2c4cdbca7b804ac797c47b798d038e4520f455c96e369af55f": "caaa24c0f1fcd1387fa057ead011f734c69183dc",
+      "4656f5e562d5abb0a602e559aa0a9b08b03b696b3262e3b7e8a0418ecc99baa6": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
       "94c6d8f24477f3850a61c1431ceced167b714fa7c425c2b7a18407a9248352d4": "7d47e473f2a86dae749cf0e71564ac85379b196f",
+      "c2d368e44590c0351c502bdf4f137dc8584e250675e85d3fd362fcb2b7707138": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
       "6e860b7241348e938c4f67c5f13d47a173cb564e04fa1aac90da29cc6fc25687": "1fcc77c5bef6590d544783bfaa363ec559c0035d",
       "38e3ca07467dd7bdeb8312aaa1d9206483c60bcda2ba31fb4366ca00c7d92b5d": "515a3d9a9e43b7902d161ba27bf67aecee922e41",
       "704f73307c3932eb6088b3466794543e6383b12975949ae6894bb94e2c862512": "5265dbc871ada59dbd384104c578d807438af4c7",
       "1fd6f930e23802e831a37e097f8fdc65972cd6b81361e90fd7124e5e20467733": "e45a96ce18486573c4d30efbc01658ce1ff8cd55",
-      "e299c9e88fb54bc1be2ab0aac3090c3cef9ef93ed5cd99fb1f703de76d95d27c": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
-      "b71d41aca050d0f7798f49a0bfbcbda5dad06dbf585d8d0124edd741c52b011e": "92fca43b92298d308e88edada93453a9ef21adbd",
-      "4656f5e562d5abb0a602e559aa0a9b08b03b696b3262e3b7e8a0418ecc99baa6": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
-      "c2d368e44590c0351c502bdf4f137dc8584e250675e85d3fd362fcb2b7707138": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
+      "511956fb3c7f5dd820a4117df88afbbf49d72f5c8468310a7e7a6b6b6e4fe997": "96b04b4f7d8504be1b001c3d3fae34723dee5b14",
+      "2e204975b8c546e18eed5fa5bb9eeabec8f14af9aea8dc234e5b6a513c3d659a": "b19e9132b1ea814b524479dde3c30a36325496b8",
+      "c63ded2d418a28321de3b924e12bc683f25bde45f8ebc3fba2336c666c938d76": "9c734292eb1f8d7ff5fc233776841f8618295f42",
+      "ef0941d0b2a2c6bd49e5b9afa6aa7773209b0436bc4f20c52d983584a9fba821": "805136af50714ace8ad16d7daed961bfc495cab5",
       "d0abbb714dfbacf54d88fa0af941016e23f6c9d8b26c9c75ebe56c944ed3698b": "f64654e8a5275fdd35a18c576167715143ca3316",
       "2a0bc26ac4a8cdcbe7a145c9b1868a87ecb4335e9787f2f1e5713c965372df2b": "58807f32c413a0c9db6deb0365f2fac9518e7c86",
       "6604a1dcc264e8b8e98f036a8bc35579e9b90b92eccbc4d7c1effee9785d1580": "ee7dc2eb87e5a75564382efcd95d13554d3835ba",
@@ -395631,6 +395928,18 @@
       "2600/KVSHARED.WAV": [
         "9adf10cdf1de833b194c7d8797ad1f041ad98dd3"
       ],
+      "Atari/2600/KidVidAudio.zip": [
+        "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0"
+      ],
+      "2600/KidVidAudio.zip": [
+        "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0"
+      ],
+      "Atari/2600/SCBIOS.zip": [
+        "7585559a1723c2b37e654bc7f28af782e6361194"
+      ],
+      "2600/SCBIOS.zip": [
+        "7585559a1723c2b37e654bc7f28af782e6361194"
+      ],
       "Atari/400-800/.variants/1540OS3.V0.537cfa30": [
         "454fdd9005c43142f827e1e506bf75fda0fe2a65"
       ],
@@ -400595,6 +400904,42 @@
       ],
       "Amiga/cd32fmv.rom": [
         "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+      ],
+      "Commodore/Amiga/expansion/.variants/fastlane.rom.49dfb06a": [
+        "20bf7de505e45d0ac411cfd2806d0fd8e46276de"
+      ],
+      "Amiga/expansion/.variants/fastlane.rom.49dfb06a": [
+        "20bf7de505e45d0ac411cfd2806d0fd8e46276de"
+      ],
+      "expansion/.variants/fastlane.rom.49dfb06a": [
+        "20bf7de505e45d0ac411cfd2806d0fd8e46276de"
+      ],
+      ".variants/fastlane.rom.49dfb06a": [
+        "20bf7de505e45d0ac411cfd2806d0fd8e46276de"
+      ],
+      "Commodore/Amiga/expansion/.variants/supradrive-amab5.rom.42ca187b": [
+        "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c"
+      ],
+      "Amiga/expansion/.variants/supradrive-amab5.rom.42ca187b": [
+        "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c"
+      ],
+      "expansion/.variants/supradrive-amab5.rom.42ca187b": [
+        "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c"
+      ],
+      ".variants/supradrive-amab5.rom.42ca187b": [
+        "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c"
+      ],
+      "Commodore/Amiga/expansion/.variants/supradrive-amab6.rom.bf00d03a": [
+        "8216855607525067e92634311fb9c347e737f247"
+      ],
+      "Amiga/expansion/.variants/supradrive-amab6.rom.bf00d03a": [
+        "8216855607525067e92634311fb9c347e737f247"
+      ],
+      "expansion/.variants/supradrive-amab6.rom.bf00d03a": [
+        "8216855607525067e92634311fb9c347e737f247"
+      ],
+      ".variants/supradrive-amab6.rom.bf00d03a": [
+        "8216855607525067e92634311fb9c347e737f247"
       ],
       "Commodore/Amiga/expansion/a1060-bios-2.05.rom": [
         "a3bab2add955535364d6e5fc5bedac05e35fad0b"
@@ -546162,6 +546507,15 @@
       ".variants/freescape.dat.30ca162d": [
         "4ed259b5b27d8dfcf4815a73a9946f4ed709457e"
       ],
+      "Other/ScummVM/.variants/grim-patch.lab.32b777b8": [
+        "3c43b7a0125f88a9f83ae4307dca57867ffd637c"
+      ],
+      "ScummVM/.variants/grim-patch.lab.32b777b8": [
+        "3c43b7a0125f88a9f83ae4307dca57867ffd637c"
+      ],
+      ".variants/grim-patch.lab.32b777b8": [
+        "3c43b7a0125f88a9f83ae4307dca57867ffd637c"
+      ],
       "Other/ScummVM/.variants/gui-icons.dat.17150a7a": [
         "7fd69a142d0333e1514a8c819b610a7471162d9e"
       ],
@@ -546207,6 +546561,15 @@
       ".variants/macventure.dat.d855abc9": [
         "156d1b9a18e5bd3b90b1b2820acf198af1f65ead"
       ],
+      "Other/ScummVM/.variants/mm.dat.01f074a6": [
+        "0816fe29b57911b28cbf774348f5492062326a85"
+      ],
+      "ScummVM/.variants/mm.dat.01f074a6": [
+        "0816fe29b57911b28cbf774348f5492062326a85"
+      ],
+      ".variants/mm.dat.01f074a6": [
+        "0816fe29b57911b28cbf774348f5492062326a85"
+      ],
       "Other/ScummVM/.variants/mm.dat.fc20f506": [
         "d3ae68a09f8c60a32ce42736ed8d276825fbf446"
       ],
@@ -546215,6 +546578,15 @@
       ],
       ".variants/mm.dat.fc20f506": [
         "d3ae68a09f8c60a32ce42736ed8d276825fbf446"
+      ],
+      "Other/ScummVM/.variants/nancy.dat.d8421c98": [
+        "6a49b675c8fe03c281bda22ad3070f0a78699284"
+      ],
+      "ScummVM/.variants/nancy.dat.d8421c98": [
+        "6a49b675c8fe03c281bda22ad3070f0a78699284"
+      ],
+      ".variants/nancy.dat.d8421c98": [
+        "6a49b675c8fe03c281bda22ad3070f0a78699284"
       ],
       "Other/ScummVM/.variants/nancy.dat.e482c84f": [
         "18fb24c236adb974ade847794044914a81d539aa"
@@ -546252,6 +546624,15 @@
       ".variants/residualvm.zip.9cbffee0": [
         "f1bcabae2c99b34bc88975c89d042a179caef9d8"
       ],
+      "Other/ScummVM/.variants/residualvm.zip.ae7f171f": [
+        "2b28052b63a2cec188412c1af5110095be6e27db"
+      ],
+      "ScummVM/.variants/residualvm.zip.ae7f171f": [
+        "2b28052b63a2cec188412c1af5110095be6e27db"
+      ],
+      ".variants/residualvm.zip.ae7f171f": [
+        "2b28052b63a2cec188412c1af5110095be6e27db"
+      ],
       "Other/ScummVM/.variants/residualvm.zip.b2811fa9": [
         "589b622f55c9944c4883e4163d4d49508e22e056"
       ],
@@ -546269,6 +546650,24 @@
       ],
       ".variants/scummclassic.zip.57aaebd1": [
         "8e5aff75e4aa42b365e8f32223d6fef0b789d646"
+      ],
+      "Other/ScummVM/.variants/scummclassic.zip.8f37bd19": [
+        "69836fb392710f2182df07bab8960e8a2d92c1a9"
+      ],
+      "ScummVM/.variants/scummclassic.zip.8f37bd19": [
+        "69836fb392710f2182df07bab8960e8a2d92c1a9"
+      ],
+      ".variants/scummclassic.zip.8f37bd19": [
+        "69836fb392710f2182df07bab8960e8a2d92c1a9"
+      ],
+      "Other/ScummVM/.variants/scummmodern.zip.6062b8bb": [
+        "979586143f0f35dddd0d0d5144e1eccf1fe0516f"
+      ],
+      "ScummVM/.variants/scummmodern.zip.6062b8bb": [
+        "979586143f0f35dddd0d0d5144e1eccf1fe0516f"
+      ],
+      ".variants/scummmodern.zip.6062b8bb": [
+        "979586143f0f35dddd0d0d5144e1eccf1fe0516f"
       ],
       "Other/ScummVM/.variants/scummmodern.zip.b470c720": [
         "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a"
@@ -546296,6 +546695,15 @@
       ],
       ".variants/scummremastered.zip.0d990484": [
         "03e53349eefc39ce25220bfcb1ae4a580704d29d"
+      ],
+      "Other/ScummVM/.variants/scummremastered.zip.10557f08": [
+        "a5506cf1fa968b8e4deaea0ef36014704a3d26bb"
+      ],
+      "ScummVM/.variants/scummremastered.zip.10557f08": [
+        "a5506cf1fa968b8e4deaea0ef36014704a3d26bb"
+      ],
+      ".variants/scummremastered.zip.10557f08": [
+        "a5506cf1fa968b8e4deaea0ef36014704a3d26bb"
       ],
       "Other/ScummVM/.variants/scummremastered.zip.15600f0b": [
         "6016da4b71e5f46f5866f5acf824c337a0e3ee5c"
@@ -546341,6 +546749,15 @@
       ],
       ".variants/translations.dat.1ca70749": [
         "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94"
+      ],
+      "Other/ScummVM/.variants/translations.dat.a206e54b": [
+        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
+      ],
+      "ScummVM/.variants/translations.dat.a206e54b": [
+        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
+      ],
+      ".variants/translations.dat.a206e54b": [
+        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
       ],
       "Other/ScummVM/.variants/ultima.dat.420ef1f9": [
         "c9207e9c33264134e94cfaf28c638431fdcd8772"
@@ -546414,6 +546831,12 @@
       "ScummVM/drascula.dat": [
         "05c97e92439b67aea8f6eb7fc96db023edf62124"
       ],
+      "Other/ScummVM/eem.dat": [
+        "ceff1c845adb0e869d2d4b363db109ae89561357"
+      ],
+      "ScummVM/eem.dat": [
+        "ceff1c845adb0e869d2d4b363db109ae89561357"
+      ],
       "Other/ScummVM/encoding.dat": [
         "11d3873337827195bc16c3d3175ad00f1777ed95"
       ],
@@ -546457,10 +546880,10 @@
         "0c9603da78b980bcf391bbf5f9103a5a642c4ee8"
       ],
       "Other/ScummVM/grim-patch.lab": [
-        "3c43b7a0125f88a9f83ae4307dca57867ffd637c"
+        "701b42521c01eaae92973f6e73fa3658f9cf31e5"
       ],
       "ScummVM/grim-patch.lab": [
-        "3c43b7a0125f88a9f83ae4307dca57867ffd637c"
+        "701b42521c01eaae92973f6e73fa3658f9cf31e5"
       ],
       "Other/ScummVM/gui-icons.dat": [
         "38e74e6994924781487a0d39cc53dc4708a90c1c"
@@ -546480,11 +546903,23 @@
       "ScummVM/helpdialog.zip": [
         "386d8a89e180f8abab53e5d5926b6a81ee4b31dd"
       ],
+      "Other/ScummVM/hollywood.dat": [
+        "7f9cafb727a6ddef2e21c885c164cbae9a20e984"
+      ],
+      "ScummVM/hollywood.dat": [
+        "7f9cafb727a6ddef2e21c885c164cbae9a20e984"
+      ],
       "Other/ScummVM/hugo.dat": [
         "74a5fa172f5327fedc145cb9eccc8fd050b9cfb9"
       ],
       "ScummVM/hugo.dat": [
         "74a5fa172f5327fedc145cb9eccc8fd050b9cfb9"
+      ],
+      "Other/ScummVM/igor.tbl": [
+        "7b608c67cf345f18e4b066705763bf3c1bcadd3b"
+      ],
+      "ScummVM/igor.tbl": [
+        "7b608c67cf345f18e4b066705763bf3c1bcadd3b"
       ],
       "Other/ScummVM/kyra.dat": [
         "31b0b9418af2f9dd4e4094aada05d48eb355975b"
@@ -546511,10 +546946,10 @@
         "e431e718e3c784532422ea2654d5fc6042a95c09"
       ],
       "Other/ScummVM/mm.dat": [
-        "0816fe29b57911b28cbf774348f5492062326a85"
+        "2ec13db3f9b90cf3dd4ef72952918f07d21247d5"
       ],
       "ScummVM/mm.dat": [
-        "0816fe29b57911b28cbf774348f5492062326a85"
+        "2ec13db3f9b90cf3dd4ef72952918f07d21247d5"
       ],
       "Other/ScummVM/monkey4-patch.m4b": [
         "49fc530e77b61f326f6e1d5a5147daa2fd67d1e2"
@@ -546535,10 +546970,10 @@
         "5fbf7b1a596219f0daab60a8ceb2f1e59e042243"
       ],
       "Other/ScummVM/nancy.dat": [
-        "6a49b675c8fe03c281bda22ad3070f0a78699284"
+        "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7"
       ],
       "ScummVM/nancy.dat": [
-        "6a49b675c8fe03c281bda22ad3070f0a78699284"
+        "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7"
       ],
       "Other/ScummVM/neverhood.dat": [
         "490012c996ba0c56dd8d077e1418ee53b1e96397"
@@ -546565,28 +547000,28 @@
         "7bafa28dfd9b3be17430d467d8787d8204437ba0"
       ],
       "Other/ScummVM/residualvm.zip": [
-        "2b28052b63a2cec188412c1af5110095be6e27db"
+        "505f03d0f32d14926d01e3752e2e8283ee8ca4ef"
       ],
       "ScummVM/residualvm.zip": [
-        "2b28052b63a2cec188412c1af5110095be6e27db"
+        "505f03d0f32d14926d01e3752e2e8283ee8ca4ef"
       ],
       "Other/ScummVM/scummclassic.zip": [
-        "69836fb392710f2182df07bab8960e8a2d92c1a9"
+        "3a59c96d3b8cd20947c7f400d53d1063991486d8"
       ],
       "ScummVM/scummclassic.zip": [
-        "69836fb392710f2182df07bab8960e8a2d92c1a9"
+        "3a59c96d3b8cd20947c7f400d53d1063991486d8"
       ],
       "Other/ScummVM/scummmodern.zip": [
-        "979586143f0f35dddd0d0d5144e1eccf1fe0516f"
+        "6747ae99b6367ea61f918a96ccffe0c912132187"
       ],
       "ScummVM/scummmodern.zip": [
-        "979586143f0f35dddd0d0d5144e1eccf1fe0516f"
+        "6747ae99b6367ea61f918a96ccffe0c912132187"
       ],
       "Other/ScummVM/scummremastered.zip": [
-        "a5506cf1fa968b8e4deaea0ef36014704a3d26bb"
+        "7245801eaa3eafcdf60835429c7e462b33058d0b"
       ],
       "ScummVM/scummremastered.zip": [
-        "a5506cf1fa968b8e4deaea0ef36014704a3d26bb"
+        "7245801eaa3eafcdf60835429c7e462b33058d0b"
       ],
       "Other/ScummVM/shaders.dat": [
         "c67ec35c3f6e2ba7f09b8f61a78df7f713ff040c"
@@ -546631,10 +547066,10 @@
         "85bb688125d66f2797a41f153ce1fa177027a83f"
       ],
       "Other/ScummVM/translations.dat": [
-        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
+        "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8"
       ],
       "ScummVM/translations.dat": [
-        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
+        "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8"
       ],
       "Other/ScummVM/ultima.dat": [
         "e049932518390257f4d49b1691cad229e6060079"
@@ -562740,6 +563175,24 @@
       ".variants/bios.cof.f8e8facc": [
         "4f42ed8f5e171cc79112d1c1e201381e83b1fc0d"
       ],
+      "Other/nuance/.variants/nuance.cfg.20becfdb": [
+        "dfbac2a22f17cf82c7cd40f3727eecf31b013d15"
+      ],
+      "nuance/.variants/nuance.cfg.20becfdb": [
+        "dfbac2a22f17cf82c7cd40f3727eecf31b013d15"
+      ],
+      ".variants/nuance.cfg.20becfdb": [
+        "dfbac2a22f17cf82c7cd40f3727eecf31b013d15"
+      ],
+      "Other/nuance/.variants/video_generic.vs.5944fea1": [
+        "92fca43b92298d308e88edada93453a9ef21adbd"
+      ],
+      "nuance/.variants/video_generic.vs.5944fea1": [
+        "92fca43b92298d308e88edada93453a9ef21adbd"
+      ],
+      ".variants/video_generic.vs.5944fea1": [
+        "92fca43b92298d308e88edada93453a9ef21adbd"
+      ],
       "Other/nuance/.variants/video_generic.vs.64e56fb0": [
         "a46ba4be922fcffd08680f4d2ad44db0b105f3d9"
       ],
@@ -562758,6 +563211,15 @@
       ".variants/video_m32_o32.fs.a3c233df": [
         "caaa24c0f1fcd1387fa057ead011f734c69183dc"
       ],
+      "Other/nuance/.variants/video_m32_o32.fs.e23f4668": [
+        "d0477bd73ba524bb74c1faf30fd8f32bd254f924"
+      ],
+      "nuance/.variants/video_m32_o32.fs.e23f4668": [
+        "d0477bd73ba524bb74c1faf30fd8f32bd254f924"
+      ],
+      ".variants/video_m32_o32.fs.e23f4668": [
+        "d0477bd73ba524bb74c1faf30fd8f32bd254f924"
+      ],
       "Other/nuance/.variants/video_m32_o32_crt.fs.0681be4e": [
         "7d47e473f2a86dae749cf0e71564ac85379b196f"
       ],
@@ -562766,6 +563228,15 @@
       ],
       ".variants/video_m32_o32_crt.fs.0681be4e": [
         "7d47e473f2a86dae749cf0e71564ac85379b196f"
+      ],
+      "Other/nuance/.variants/video_m32_o32_crt.fs.2e1335cd": [
+        "e57671f844c3bf96f0bf77ea4d550e13e077b0d2"
+      ],
+      "nuance/.variants/video_m32_o32_crt.fs.2e1335cd": [
+        "e57671f844c3bf96f0bf77ea4d550e13e077b0d2"
+      ],
+      ".variants/video_m32_o32_crt.fs.2e1335cd": [
+        "e57671f844c3bf96f0bf77ea4d550e13e077b0d2"
       ],
       "Other/nuance/FlashEEPROM.bin": [
         "1fcc77c5bef6590d544783bfaa363ec559c0035d"
@@ -562792,28 +563263,28 @@
         "e45a96ce18486573c4d30efbc01658ce1ff8cd55"
       ],
       "Other/nuance/nuance.cfg": [
-        "dfbac2a22f17cf82c7cd40f3727eecf31b013d15"
+        "96b04b4f7d8504be1b001c3d3fae34723dee5b14"
       ],
       "nuance/nuance.cfg": [
-        "dfbac2a22f17cf82c7cd40f3727eecf31b013d15"
+        "96b04b4f7d8504be1b001c3d3fae34723dee5b14"
       ],
       "Other/nuance/video_generic.vs": [
-        "92fca43b92298d308e88edada93453a9ef21adbd"
+        "b19e9132b1ea814b524479dde3c30a36325496b8"
       ],
       "nuance/video_generic.vs": [
-        "92fca43b92298d308e88edada93453a9ef21adbd"
+        "b19e9132b1ea814b524479dde3c30a36325496b8"
       ],
       "Other/nuance/video_m32_o32.fs": [
-        "d0477bd73ba524bb74c1faf30fd8f32bd254f924"
+        "9c734292eb1f8d7ff5fc233776841f8618295f42"
       ],
       "nuance/video_m32_o32.fs": [
-        "d0477bd73ba524bb74c1faf30fd8f32bd254f924"
+        "9c734292eb1f8d7ff5fc233776841f8618295f42"
       ],
       "Other/nuance/video_m32_o32_crt.fs": [
-        "e57671f844c3bf96f0bf77ea4d550e13e077b0d2"
+        "805136af50714ace8ad16d7daed961bfc495cab5"
       ],
       "nuance/video_m32_o32_crt.fs": [
-        "e57671f844c3bf96f0bf77ea4d550e13e077b0d2"
+        "805136af50714ace8ad16d7daed961bfc495cab5"
       ],
       "Other/omicron/omicron.jar": [
         "f64654e8a5275fdd35a18c576167715143ca3316"

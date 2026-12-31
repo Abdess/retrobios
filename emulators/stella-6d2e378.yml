@@ -1,0 +1,52 @@
+emulator: "Stella 8.0_pre (6d2e378, Lakka)"
+type: libretro
+core_classification: official_port
+source: "https://github.com/stella-emu/stella"
+profiled_date: "2026-12-31"
+source_commit: "6d2e3783fde1d99773a57a1ff0c14bfaeec22f93"
+prose_written_at: "6d2e3783fde1d99773a57a1ff0c14bfaeec22f93"
+pin_frozen: "Lakka builds this revision (Lakka packages/lakka/libretro_cores/stella/package.mk:2 at v6.1). Later commits are not part of that build."
+pin_build:
+  - platform: lakka
+    repo: "https://github.com/libretro/Lakka-LibreELEC"
+    revision: "v6.1"
+    path: "packages/lakka/libretro_cores/stella/package.mk"
+    variable: PKG_VERSION
+    value: "6d2e3783fde1d99773a57a1ff0c14bfaeec22f93"
+core_version: "8.0_pre"
+version_basis:
+  kind: file
+  path: "src/common/Version.hxx"
+  pattern: '#define\s+STELLA_VERSION\s+"([^"]+)'
+display_name: "Atari - 2600 (Stella 6d2e378 for Lakka)"
+library_name: "Stella"
+cores: [stella]
+built_by: [lakka]
+systems:
+  - atari-2600
+
+notes: |
+  The libretro wrapper in src/os/libretro of the Stella tree. The binary
+  reports library_name "Stella" (src/os/libretro/StellaLIBRETRO.hxx:59) and
+  the version of src/common/Version.hxx:21.
+
+  The Atari 2600 has no BIOS ROM: TIA, RIOT and 6507 CPU are emulated in
+  software. The SuperCharger (Starpath) BIOS is replaced by built-in code
+  (ourDummyROMCode in src/emucore/CartAR.cxx:482).
+
+  The core opens no file besides the content. Its base directory is ./
+  (src/os/libretro/OSystemLIBRETRO.hxx:58-62), and its file layer answers that
+  every path exists (src/os/libretro/FSNodeLIBRETRO.cxx:46-49) and returns the
+  ROM image for any path read (src/os/libretro/FSNodeLIBRETRO.cxx:95-101).
+
+  KidVid Voice Module tapes: the check for the tape and KVSHARED.WAV always
+  succeeds (src/emucore/KidVid.cxx:273-274), and playWav is the empty default
+  of the Sound class (src/emucore/Sound.hxx:115-116), so no WAV is opened and
+  the voice is silent.
+
+  The user value of the stella_palette option
+  (src/os/libretro/libretro.cxx:740) does not load stella.pal: the read
+  returns the ROM image, refused unless it is 792 bytes
+  (src/emucore/OSystem.cxx:365-388).
+
+files: []

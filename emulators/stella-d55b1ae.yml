@@ -1,0 +1,148 @@
+emulator: "Stella 7.0"
+type: standalone
+core_classification: frozen_snapshot
+source: "https://github.com/stella-emu/stella"
+profiled_date: "2026-12-31"
+source_commit: "d55b1aec0d067a4c901a6dcdf81cb8f579685659"
+prose_written_at: "d55b1aec0d067a4c901a6dcdf81cb8f579685659"
+pin_frozen: "RetroPie builds the 7.0 tag with GCC 11 or later (RetroPie scriptmodules/emulators/stella.sh:16, 20-27 at 506a499). Later commits are not part of that build."
+pin_build:
+  - platform: retropie
+    repo: "https://github.com/RetroPie/RetroPie-Setup"
+    revision: "506a49909ffcf5b10219b6abfd7f279740035785"
+    path: "scriptmodules/emulators/stella.sh"
+    variable: _get_version_stella
+    value: "7.0"
+core_version: "7.0"
+version_basis:
+  kind: file
+  path: "src/common/Version.hxx"
+  pattern: '#define\s+STELLA_VERSION\s+"([^"]+)'
+display_name: "Atari - 2600 (Stella 7.0)"
+mode: standalone
+cores: [stella]
+built_by: [retropie]
+systems:
+  - atari-2600
+
+data_root:
+  linux:
+    path: "$XDG_CONFIG_HOME/stella, else ~/.config/stella"
+    source_ref: "src/os/unix/OSystemUNIX.cxx:24-38"
+    note: "The -basedir option makes a chosen folder the root"
+
+notes: |
+  Stella 7.0 (src/common/Version.hxx:21). RetroPie links ~/.config/stella to
+  the stella folder of its atari2600 configuration (RetroPie
+  scriptmodules/emulators/stella.sh:51).
+
+  The Atari 2600 has no BIOS ROM: TIA, RIOT and 6507 CPU are emulated in
+  software. The SuperCharger (Starpath) BIOS is replaced by built-in code
+  (ourDummyROMCode in src/emucore/CartAR.cxx:482).
+
+  KidVid Voice Module tapes: the tape the game selects and KVSHARED.WAV are
+  opened loose in the base directory, and both must be there
+  (src/emucore/KidVid.cxx:273-274). Without them the game runs on a
+  timing-based fallback with a beep (src/emucore/KidVid.cxx:316-318).
+
+  When it creates its settings database the emulator imports the files an
+  older Stella left in the base directory: stella.pro, and settings.sqlite3,
+  else stella.ini on Windows or stellarc on Linux
+  (src/common/repository/sqlite/StellaDb.cxx:99-110, 113-137).
+
+  EEPROM save data for AtariVox and SaveKey peripherals is managed as NVRAM,
+  not user-supplied.
+
+files:
+  - name: KVS1.WAV
+    description: "KidVid Voice Module audio tape 1 (Smurfs Save the Day)"
+    required: false
+    load_from: config_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:242-253, src/emucore/KidVid.cxx:273-274, src/emucore/KidVid.cxx:300-302"
+  - name: KVS2.WAV
+    description: "KidVid Voice Module audio tape 2 (Smurfs Save the Day)"
+    required: false
+    load_from: config_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:242-253, src/emucore/KidVid.cxx:273-274, src/emucore/KidVid.cxx:300-302"
+  - name: KVS3.WAV
+    description: "KidVid Voice Module audio tape 3 (Smurfs Save the Day)"
+    required: false
+    load_from: config_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:242-253, src/emucore/KidVid.cxx:273-274, src/emucore/KidVid.cxx:300-302"
+  - name: KVB1.WAV
+    description: "KidVid Voice Module audio tape 1 (Berenstain Bears)"
+    required: false
+    load_from: config_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:242-253, src/emucore/KidVid.cxx:273-274, src/emucore/KidVid.cxx:300-302"
+  - name: KVB2.WAV
+    description: "KidVid Voice Module audio tape 2 (Berenstain Bears)"
+    required: false
+    load_from: config_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:242-253, src/emucore/KidVid.cxx:273-274, src/emucore/KidVid.cxx:300-302"
+  - name: KVB3.WAV
+    description: "KidVid Voice Module audio tape 3 (Berenstain Bears)"
+    required: false
+    load_from: config_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:242-253, src/emucore/KidVid.cxx:273-274, src/emucore/KidVid.cxx:300-302"
+  - name: KVSHARED.WAV
+    description: "KidVid Voice Module shared audio samples"
+    required: false
+    load_from: config_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:273-274, src/emucore/KidVid.cxx:300-302"
+  - name: stella.pal
+    description: "User palette, 128 NTSC, 128 PAL and 8 SECAM colours of 3 bytes"
+    required: false
+    size: 792
+    validation: [size]
+    load_from: config_dir
+    unsourceable: "user-created palette, the emulator and its repository distribute none"
+    source_ref: "src/emucore/OSystem.cxx:290, src/emucore/OSystem.cxx:363-386, src/common/PaletteHandler.cxx:320-321, src/common/PaletteHandler.cxx:402-445"
+    note: >
+      Read when the palette setting is user.
+  - name: stella.cht
+    description: "Cheat code database, one MD5 and cheat list per game"
+    required: false
+    load_from: config_dir
+    unsourceable: "written by the emulator from the cheats the user enters"
+    source_ref: "src/emucore/OSystem.cxx:289, src/cheat/CheatManager.cxx:216-219"
+  - name: autoexec.script
+    description: "Debugger commands run each time the debugger starts"
+    required: false
+    load_from: config_dir
+    unsourceable: "user-written debugger script, no canonical file"
+    source_ref: "src/debugger/Debugger.cxx:173-176"
+  - name: Atari-2600.png
+    description: "Bezel shown around any game without a bezel of its own"
+    required: false
+    load_from: user_dir
+    category: game_data
+    source_ref: "src/common/Bezel.cxx:59-92, src/common/Bezel.cxx:120-153, src/emucore/OSystem.cxx:340-351"
+    note: >
+      Read in fullscreen from the folder bezel.dir names, else from the user
+      directory. The bezel name of the game properties and the cartridge name
+      with a No-Intro suffix such as (USA) are tried first.
+  - name: default.png
+    description: "Bezel shown when Atari-2600.png is absent"
+    required: false
+    load_from: user_dir
+    category: game_data
+    unsourceable: "user-supplied bezel, no canonical file"
+    source_ref: "src/common/Bezel.cxx:86-90, src/common/Bezel.cxx:120-153, src/emucore/OSystem.cxx:340-351"
+  - name: default_snapshot.png
+    aliases: [default_snapshot.jpg]
+    description: "Picture the ROM launcher shows for a game without a snapshot"
+    required: false
+    load_from: user_dir
+    category: game_data
+    unsourceable: "user-supplied picture, no canonical file"
+    source_ref: "src/gui/RomImageWidget.cxx:151-164, src/gui/RomImageWidget.cxx:266-279, src/emucore/OSystem.cxx:326-337"
+    note: >
+      Read from the folder snaploaddir names, else from the user directory. A
+      snapshot named after the cartridge or the ROM file is tried first.

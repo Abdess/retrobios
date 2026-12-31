@@ -1,0 +1,52 @@
+emulator: "Stella 7.0_pre (4557099, KNULLI)"
+type: libretro
+core_classification: official_port
+source: "https://github.com/stella-emu/stella"
+profiled_date: "2026-12-31"
+source_commit: "4557099e5d7a0c0b02424ea85d2a4b093911e048"
+prose_written_at: "4557099e5d7a0c0b02424ea85d2a4b093911e048"
+pin_frozen: "KNULLI builds this revision (KNULLI batocera/package/batocera/emulators/retroarch/libretro/libretro-stella/libretro-stella.mk:7 at 20260511, the Batocera tree it holds as a submodule). Later commits are not part of that build."
+pin_build:
+  - platform: knulli
+    repo: "https://github.com/knulli-cfw/knulli-linux"
+    revision: "20260511"
+    path: "batocera/package/batocera/emulators/retroarch/libretro/libretro-stella/libretro-stella.mk"
+    variable: LIBRETRO_STELLA_VERSION
+    value: "4557099e5d7a0c0b02424ea85d2a4b093911e048"
+core_version: "7.0_pre"
+version_basis:
+  kind: file
+  path: "src/common/Version.hxx"
+  pattern: '#define\s+STELLA_VERSION\s+"([^"]+)'
+display_name: "Atari - 2600 (Stella 4557099 for KNULLI)"
+library_name: "Stella"
+cores: [stella]
+built_by: [knulli]
+systems:
+  - atari-2600
+
+notes: |
+  The libretro wrapper in src/os/libretro of the Stella tree. The binary
+  reports library_name "Stella" (src/os/libretro/StellaLIBRETRO.hxx:58) and
+  the version of src/common/Version.hxx:21.
+
+  The Atari 2600 has no BIOS ROM: TIA, RIOT and 6507 CPU are emulated in
+  software. The SuperCharger (Starpath) BIOS is replaced by built-in code
+  (ourDummyROMCode in src/emucore/CartAR.cxx:482).
+
+  The core opens no file besides the content. Its base directory is ./
+  (src/os/libretro/OSystemLIBRETRO.hxx:59-63), and its file layer answers that
+  every path exists (src/os/libretro/FSNodeLIBRETRO.cxx:46-49) and returns the
+  ROM image for any path read (src/os/libretro/FSNodeLIBRETRO.cxx:95-101).
+
+  KidVid Voice Module tapes: the check for the tape and KVSHARED.WAV always
+  succeeds (src/emucore/KidVid.cxx:273-274), and playWav is the empty default
+  of the Sound class (src/emucore/Sound.hxx:121-122), so no WAV is opened and
+  the voice is silent.
+
+  The user value of the stella_palette option
+  (src/os/libretro/libretro.cxx:511) does not load stella.pal: the read
+  returns the ROM image, refused unless it is 792 bytes
+  (src/emucore/OSystem.cxx:363-386).
+
+files: []

@@ -1,15 +1,17 @@
 emulator: Stella 2023
 type: libretro
-core_classification: frozen_snapshot
+core_classification: community_fork
 source: "https://github.com/libretro/stella2023"
 upstream: "https://github.com/stella-emu/stella"
-profiled_date: "2026-03-25"
-source_commit: "ba52c43b9eda950eb0c0eec69cda9b17dee8c39b"
-upstream_commit: "408dd6a30cc6fd91decc602403281c7dcfbc1b82"
+profiled_date: "2026-12-31"
+source_commit: "5665cf2cc505a977451df18e977f33cf9ce2fb4a"
+upstream_commit: "b57549e0295738472dcfacd4de29a1c3b3cfb5f5"
+upstream_frozen: "The last upstream commit in the history of the port, where it is 4aba8a1. The upstream history was rewritten since, and this is the same commit in it."
+prose_written_at: "5665cf2cc505a977451df18e977f33cf9ce2fb4a"
 core_version: "7.0_pre"
 version_basis:
   kind: file
-  path: "src/common/Version.hxx"
+  path: "src/common/version.h"
   pattern: '#define\s+STELLA_VERSION\s+"([^"]+)'
 display_name: "Atari - 2600 (Stella 2023)"
 cores:
@@ -18,69 +20,77 @@ systems:
   - atari_2600
 
 notes: |
-  Frozen snapshot of Stella development branch (7.0_pre, copyright 2024).
-  The .info reports display_version 6.6 which does not match the source
-  (src/common/Version.hxx defines STELLA_VERSION as "7.0_pre").
+  Fork of Stella 7 that carries the libretro core alone. The emulator was
+  rewritten in C89 in December 2026 and the standalone program was removed.
+  The .info reports display_version 6.6, and src/common/version.h:21 defines
+  STELLA_VERSION as "7.0_pre".
 
   The Atari 2600 has no BIOS ROM: TIA, RIOT, and 6507 CPU are fully
-  emulated in software. The SuperCharger (Starpath) BIOS is emulated via
-  a built-in dummy ROM (ourDummyROMCode in src/emucore/CartAR.cxx:279). The game
-  properties database is compiled into DefProps.hxx, and external loading is
-  disabled in the libretro port (OSystemLIBRETRO returns
-  CompositeKeyValueRepositoryNoop for the property repository).
+  emulated in software. The SuperCharger (Starpath) BIOS is replaced by
+  built-in code (src/emucore/cart_ar.c:39). The game properties are compiled
+  in (src/emucore/def_props.c:29).
 
-  The libretro interface does not call RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY
-  and declares no firmware requirements (firmware_count=0 in .info).
+  Two kinds of files are opened by name in the system directory of the
+  frontend (src/os/libretro/libretro.c:213-227): the user palette and the
+  KidVid Voice Module tapes. The .info declares no firmware.
 
-  KidVid Voice Module audio tapes (7 WAV files) are checked via
-  FSNode::exists() in baseDir (resolves to content directory in the
-  libretro port). SoundLIBRETRO does not override playWav()/wavSize()
-  from the base Sound class, so WAV playback is non-functional. Games
-  work without WAV files using a timing-based fallback in KidVid::setNextSong().
+  KidVid tapes: the tape the game selects and KVSHARED.WAV must both be there
+  (src/emucore/ctrl_kidvid.c:417-424) and the core plays them
+  (src/os/libretro/libretro.c:262-299). Without them the game runs on a
+  timing-based fallback with a beep (src/emucore/ctrl_kidvid.c:348-354).
 
-  EEPROM save data for AtariVox and SaveKey peripherals is managed as
-  NVRAM, not user-supplied.
+  The save RAM holds the NVRAM of the cartridge and the EEPROM of the
+  AtariVox and SaveKey (src/os/libretro/libretro.c:1664-1677).
 
 files:
+  - name: stella.pal
+    description: "User palette, 128 NTSC, 128 PAL and 8 SECAM colours of 3 bytes"
+    required: false
+    size: 792
+    validation: [size]
+    unsourceable: "user-created palette, the core and its repository distribute none"
+    source_ref: "source src/os/libretro/libretro.c:332-345, source src/os/libretro/libretro.c:351-352, source src/common/palette.c:247-262"
+    note: "Read when the palette option is user."
   - name: KVS1.WAV
     description: "KidVid Voice Module audio tape 1 (Smurfs Save the Day)"
     required: false
-    load_from: content_dir
     category: game_data
-    source_ref: "source src/emucore/KidVid.cxx:245, source src/emucore/KidVid.cxx:273"
+    validation: [signature]
+    source_ref: "source src/emucore/ctrl_kidvid.c:314, source src/emucore/ctrl_kidvid.c:419-421, source src/os/libretro/libretro.c:230-245"
   - name: KVS2.WAV
     description: "KidVid Voice Module audio tape 2 (Smurfs Save the Day)"
     required: false
-    load_from: content_dir
     category: game_data
-    source_ref: "source src/emucore/KidVid.cxx:245, source src/emucore/KidVid.cxx:273"
+    validation: [signature]
+    source_ref: "source src/emucore/ctrl_kidvid.c:314, source src/emucore/ctrl_kidvid.c:419-421, source src/os/libretro/libretro.c:230-245"
   - name: KVS3.WAV
     description: "KidVid Voice Module audio tape 3 (Smurfs Save the Day)"
     required: false
-    load_from: content_dir
     category: game_data
-    source_ref: "source src/emucore/KidVid.cxx:245, source src/emucore/KidVid.cxx:273"
+    validation: [signature]
+    source_ref: "source src/emucore/ctrl_kidvid.c:314, source src/emucore/ctrl_kidvid.c:419-421, source src/os/libretro/libretro.c:230-245"
   - name: KVB1.WAV
     description: "KidVid Voice Module audio tape 1 (Berenstain Bears)"
     required: false
-    load_from: content_dir
     category: game_data
-    source_ref: "source src/emucore/KidVid.cxx:246, source src/emucore/KidVid.cxx:273"
+    validation: [signature]
+    source_ref: "source src/emucore/ctrl_kidvid.c:315, source src/emucore/ctrl_kidvid.c:419-421, source src/os/libretro/libretro.c:230-245"
   - name: KVB2.WAV
     description: "KidVid Voice Module audio tape 2 (Berenstain Bears)"
     required: false
-    load_from: content_dir
     category: game_data
-    source_ref: "source src/emucore/KidVid.cxx:246, source src/emucore/KidVid.cxx:273"
+    validation: [signature]
+    source_ref: "source src/emucore/ctrl_kidvid.c:315, source src/emucore/ctrl_kidvid.c:419-421, source src/os/libretro/libretro.c:230-245"
   - name: KVB3.WAV
     description: "KidVid Voice Module audio tape 3 (Berenstain Bears)"
     required: false
-    load_from: content_dir
     category: game_data
-    source_ref: "source src/emucore/KidVid.cxx:246, source src/emucore/KidVid.cxx:273"
+    validation: [signature]
+    source_ref: "source src/emucore/ctrl_kidvid.c:315, source src/emucore/ctrl_kidvid.c:419-421, source src/os/libretro/libretro.c:230-245"
   - name: KVSHARED.WAV
     description: "KidVid Voice Module shared audio samples"
     required: false
-    load_from: content_dir
     category: game_data
-    source_ref: "source src/emucore/KidVid.cxx:274"
+    validation: [signature]
+    source_ref: "source src/emucore/ctrl_kidvid.c:317, source src/emucore/ctrl_kidvid.c:419-421, source src/os/libretro/libretro.c:230-245"
+    note: "Every tape is read as a WAV file with a 44-byte header, PCM, one channel and 8 bits. Another format counts as absent."

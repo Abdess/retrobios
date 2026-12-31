@@ -2,8 +2,9 @@ emulator: Stella
 type: standalone + libretro
 core_classification: official_port
 source: "https://github.com/stella-emu/stella"
-profiled_date: "2026-10-21"
-source_commit: "289a40f1b63022b8bbe5b722061c660009d5de2c"
+profiled_date: "2026-12-31"
+source_commit: "ad849ea70047040803de6c7393c27ece757eaac8"
+prose_written_at: "ad849ea70047040803de6c7393c27ece757eaac8"
 core_version: "8.0_pre"
 version_basis:
   kind: file
@@ -20,11 +21,11 @@ systems:
 data_root:
   windows:
     path: "%APPDATA%/Stella"
-    source_ref: "src/os/windows/OSystemWINDOWS.cxx:28-36, 42-57, src/os/windows/HomeFinder.hxx:46-51"
+    source_ref: "src/os/windows/OSystemWINDOWS.cxx:43-51, src/os/windows/OSystemWINDOWS.cxx:57-63, src/os/windows/HomeFinder.hxx:46-51"
     note: "The -baseinappdir option makes the folder of the executable the root, -basedir a chosen folder"
   macos:
     path: "~/Library/Application Support/Stella"
-    source_ref: "src/os/macos/OSystemMACOS.cxx:30-33, 38-59, src/os/macos/MacOSUtils.mm:26-38"
+    source_ref: "src/os/macos/OSystemMACOS.cxx:48-51, src/os/macos/OSystemMACOS.cxx:56-66, src/os/macos/MacOSUtils.mm:26-38"
     note: "The -baseinappdir option makes the folder of the executable the root, -basedir a chosen folder"
   linux:
     path: "$XDG_CONFIG_HOME/stella, else ~/.config/stella"
@@ -34,88 +35,141 @@ data_root:
 notes: |
   The libretro core is built from stella-emu/stella, the tree of the
   standalone emulator, with its wrapper in src/os/libretro. The binary
-  reports library_name "Stella" (src/os/libretro/StellaLIBRETRO.hxx:59)
+  reports library_name "Stella" (src/os/libretro/StellaLIBRETRO.hxx:60)
   and the version of src/common/Version.hxx:35. The stella_libretro.info
   lists display_version "6.6".
 
   The Atari 2600 has no BIOS ROM: TIA, RIOT and 6507 CPU are emulated in
-  software. The SuperCharger (Starpath) BIOS is replaced by built-in code
-  (ourDummyROMCode in src/emucore/CartAR.cxx:635).
+  software. A SuperCharger (Starpath) game held as a ROM image runs on
+  built-in code in place of the SuperCharger BIOS (ourDummyROMCode in
+  src/emucore/CartAR.cxx:682). A tape opened as a WAV or MP3 file runs on the
+  real BIOS, read from SCBIOS.zip beside the tape, else in the base directory
+  (src/emucore/CartCreator.cxx:381-428). The libretro core announces the a26
+  and bin extensions only (src/os/libretro/StellaLIBRETRO.hxx:61).
 
-  The libretro core reads the system directory (src/os/libretro/libretro.cxx:1716-1724)
+  The libretro core reads the system directory (src/os/libretro/libretro.cxx:1719-1727)
   but nothing reads the path it stores. Its base directory is a stella
   folder under the save directory, or ./ without one
   (src/os/libretro/OSystemLIBRETRO.hxx:71-79). The standalone base
   directory is the configuration directory, $XDG_CONFIG_HOME/stella on
   Linux and the application data folder on Windows
-  (src/os/unix/OSystemUNIX.cxx:79, src/os/windows/OSystemWINDOWS.cxx:32).
+  (src/os/unix/OSystemUNIX.cxx:79, src/os/windows/OSystemWINDOWS.cxx:47).
 
   KidVid Voice Module tapes: the tape the game selects and KVSHARED.WAV are
-  looked up in KidVidAudio.zip in the base directory, then loose in the
-  base directory, and both must be present (src/emucore/KidVid.cxx:255-268).
-  The archive holds the same seven files listed below.
+  read from KidVidAudio.zip in the base directory, and both must be in the
+  archive. Loose WAV files are not accepted (src/emucore/KidVid.cxx:264-276).
   The libretro build compiles with SOUND_SUPPORT and ZIP_SUPPORT
-  (src/os/libretro/Makefile:599) and plays them (src/os/libretro/SoundLIBRETRO.hxx:127-133).
+  (src/os/libretro/Makefile:611) and plays them (src/os/libretro/SoundLIBRETRO.hxx:125-131).
   Without them the game runs on a timing-based fallback with a beep
-  (src/emucore/KidVid.cxx:343-348).
+  (src/emucore/KidVid.cxx:352-357).
+
+  When the standalone emulator creates its settings database it imports the
+  files an older Stella left in the base directory: stella.pro, and
+  settings.sqlite3, else stella.ini on Windows or stellarc on Linux
+  (src/common/repository/sqlite/StellaDb.cxx:100-138). The libretro core keeps
+  no database (src/os/libretro/OSystemLIBRETRO.hxx:81).
 
   EEPROM save data for AtariVox and SaveKey peripherals is managed as
   NVRAM, not user-supplied.
 
 files:
-  - name: KVS1.WAV
-    path: stella/KVS1.WAV
-    standalone_path: KVS1.WAV
-    description: "KidVid Voice Module audio tape 1 (Smurfs Save the Day)"
+  - name: SCBIOS.zip
+    description: "SuperCharger BIOS ROMs, NTSC and PAL, for tapes held as WAV or MP3"
+    required: false
+    mode: standalone
+    load_from: {standalone: config_dir}
+    category: bios_zip
+    contents:
+      - name: SUPERCHARGER_BIOS_NTSC.BIN
+        size: 2048
+        description: "NTSC SuperCharger BIOS"
+      - name: SUPERCHARGER_BIOS_PAL.BIN
+        size: 2048
+        description: "PAL SuperCharger BIOS"
+    source_ref: "src/emucore/CartCreator.cxx:381-428, src/emucore/CartCreator.cxx:448-457, src/emucore/CartCreator.cxx:513-515"
+    note: >
+      Looked up beside the tape first, then in the base directory. A member of
+      another size than 2048 bytes is ignored, one member alone serves both
+      formats, and with neither the tape does not load. The game properties
+      know the two images by MD5, 4565c1a7abce773e53c75b35414adefd (NTSC) and
+      4a8c743396b8ad69d97e6fd3dd3e3132 (PAL)
+      (src/emucore/DefProps.hxx:1047, src/emucore/DefProps.hxx:1127).
+  - name: KidVidAudio.zip
+    path: stella/KidVidAudio.zip
+    standalone_path: KidVidAudio.zip
+    description: "KidVid Voice Module audio tapes (Smurfs Save the Day, Berenstain Bears)"
     required: false
     load_from: {libretro: save_dir, standalone: config_dir}
     category: game_data
-    source_ref: "src/emucore/KidVid.cxx:246-248, src/emucore/KidVid.cxx:255-268"
-  - name: KVS2.WAV
-    path: stella/KVS2.WAV
-    standalone_path: KVS2.WAV
-    description: "KidVid Voice Module audio tape 2 (Smurfs Save the Day)"
+    contents:
+      - name: KVS1.WAV
+        description: "Tape 1 (Smurfs Save the Day)"
+      - name: KVS2.WAV
+        description: "Tape 2 (Smurfs Save the Day)"
+      - name: KVS3.WAV
+        description: "Tape 3 (Smurfs Save the Day)"
+      - name: KVB1.WAV
+        description: "Tape 1 (Berenstain Bears)"
+      - name: KVB2.WAV
+        description: "Tape 2 (Berenstain Bears)"
+      - name: KVB3.WAV
+        description: "Tape 3 (Berenstain Bears)"
+      - name: KVSHARED.WAV
+        description: "Samples shared by all tapes"
+    source_ref: "src/emucore/KidVid.cxx:253-261, src/emucore/KidVid.cxx:264-276, src/emucore/KidVid.cxx:338-341"
+  - name: stella.pal
+    path: stella/stella.pal
+    standalone_path: stella.pal
+    description: "User palette, 128 NTSC, 128 PAL and 8 SECAM colours of 3 bytes"
     required: false
+    size: 792
+    validation: [size]
     load_from: {libretro: save_dir, standalone: config_dir}
-    category: game_data
-    source_ref: "src/emucore/KidVid.cxx:246-248, src/emucore/KidVid.cxx:255-268"
-  - name: KVS3.WAV
-    path: stella/KVS3.WAV
-    standalone_path: KVS3.WAV
-    description: "KidVid Voice Module audio tape 3 (Smurfs Save the Day)"
+    unsourceable: "user-created palette, the emulator and its repository distribute none"
+    source_ref: "src/emucore/OSystem.cxx:303, src/emucore/OSystem.cxx:463-490, src/common/PaletteHandler.cxx:323-324, src/common/PaletteHandler.cxx:410-433"
+    note: "Read when the palette setting is user (stella_palette in the libretro core)."
+  - name: stella.cht
+    description: "Cheat code database, one MD5 and cheat list per game"
     required: false
-    load_from: {libretro: save_dir, standalone: config_dir}
-    category: game_data
-    source_ref: "src/emucore/KidVid.cxx:246-248, src/emucore/KidVid.cxx:255-268"
-  - name: KVB1.WAV
-    path: stella/KVB1.WAV
-    standalone_path: KVB1.WAV
-    description: "KidVid Voice Module audio tape 1 (Berenstain Bears)"
+    mode: standalone
+    load_from: {standalone: config_dir}
+    unsourceable: "written by the emulator from the cheats the user enters"
+    source_ref: "src/emucore/OSystem.cxx:302, src/cheat/CheatManager.cxx:189-200"
+  - name: autoexec.script
+    description: "Debugger commands run each time the debugger starts"
     required: false
-    load_from: {libretro: save_dir, standalone: config_dir}
-    category: game_data
-    source_ref: "src/emucore/KidVid.cxx:246-248, src/emucore/KidVid.cxx:255-268"
-  - name: KVB2.WAV
-    path: stella/KVB2.WAV
-    standalone_path: KVB2.WAV
-    description: "KidVid Voice Module audio tape 2 (Berenstain Bears)"
+    mode: standalone
+    load_from: {standalone: config_dir}
+    unsourceable: "user-written debugger script, no canonical file"
+    source_ref: "src/debugger/Debugger.cxx:320-325"
+  - name: Atari-2600.png
+    description: "Bezel shown around any game without a bezel of its own"
     required: false
-    load_from: {libretro: save_dir, standalone: config_dir}
+    mode: standalone
+    load_from: {standalone: user_dir}
     category: game_data
-    source_ref: "src/emucore/KidVid.cxx:246-248, src/emucore/KidVid.cxx:255-268"
-  - name: KVB3.WAV
-    path: stella/KVB3.WAV
-    standalone_path: KVB3.WAV
-    description: "KidVid Voice Module audio tape 3 (Berenstain Bears)"
+    source_ref: "src/common/Bezel.cxx:59-96, src/common/Bezel.cxx:121-163, src/emucore/OSystem.cxx:364-375"
+    note: >
+      Read in fullscreen from the folder bezel.dir names, else from the user
+      directory. The bezel name of the game properties and the cartridge name
+      with a No-Intro suffix such as (USA) are tried first.
+  - name: default.png
+    description: "Bezel shown when Atari-2600.png is absent"
     required: false
-    load_from: {libretro: save_dir, standalone: config_dir}
+    mode: standalone
+    load_from: {standalone: user_dir}
     category: game_data
-    source_ref: "src/emucore/KidVid.cxx:246-248, src/emucore/KidVid.cxx:255-268"
-  - name: KVSHARED.WAV
-    path: stella/KVSHARED.WAV
-    standalone_path: KVSHARED.WAV
-    description: "KidVid Voice Module shared audio samples"
+    unsourceable: "user-supplied bezel, no canonical file"
+    source_ref: "src/common/Bezel.cxx:90-94, src/common/Bezel.cxx:121-163, src/emucore/OSystem.cxx:364-375"
+  - name: default_snapshot.png
+    aliases: [default_snapshot.jpg]
+    description: "Picture the ROM launcher shows for a game without a snapshot"
     required: false
-    load_from: {libretro: save_dir, standalone: config_dir}
+    mode: standalone
+    load_from: {standalone: user_dir}
     category: game_data
-    source_ref: "src/emucore/KidVid.cxx:255-268, src/emucore/KidVid.cxx:329-331"
+    unsourceable: "user-supplied picture, no canonical file"
+    source_ref: "src/gui/RomImageWidget.cxx:168-188, src/gui/RomImageWidget.cxx:294-308, src/emucore/OSystem.cxx:350-361"
+    note: >
+      Read from the folder snaploaddir names, else from the user directory. A
+      snapshot named after the cartridge or the ROM file is tried first.

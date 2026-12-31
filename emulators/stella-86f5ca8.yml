@@ -1,0 +1,122 @@
+emulator: "Stella 8.0_pre (86f5ca8, Batocera)"
+type: libretro
+core_classification: official_port
+source: "https://github.com/stella-emu/stella"
+profiled_date: "2026-12-31"
+source_commit: "86f5ca800d8386fda5f475741dcb8df581d06d1f"
+prose_written_at: "86f5ca800d8386fda5f475741dcb8df581d06d1f"
+pin_frozen: "Batocera builds this revision (Batocera package/batocera/emulators/retroarch/libretro/libretro-stella/libretro-stella.mk:7 at batocera-44). Later commits are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/retroarch/libretro/libretro-stella/libretro-stella.mk"
+    variable: LIBRETRO_STELLA_VERSION
+    value: "86f5ca800d8386fda5f475741dcb8df581d06d1f"
+core_version: "8.0_pre"
+version_basis:
+  kind: file
+  path: "src/common/Version.hxx"
+  pattern: 'STELLA_VERSION\s*=\s*"([^"]+)"'
+display_name: "Atari - 2600 (Stella 86f5ca8 for Batocera)"
+library_name: "Stella"
+cores: [stella]
+built_by: [batocera]
+systems:
+  - atari-2600
+
+notes: |
+  The libretro wrapper in src/os/libretro of the Stella tree. The binary
+  reports library_name "Stella" (src/os/libretro/StellaLIBRETRO.hxx:59) and
+  the version of src/common/Version.hxx:35. Batocera patches the Makefile of
+  the wrapper alone.
+
+  The Atari 2600 has no BIOS ROM: TIA, RIOT and 6507 CPU are emulated in
+  software. A SuperCharger (Starpath) game held as a ROM image runs on
+  built-in code (ourDummyROMCode in src/emucore/CartAR.cxx:631). The real BIOS
+  is opened for .mp3 and .wav content only
+  (src/emucore/CartCreator.cxx:378-404), and the core announces the a26 and
+  bin extensions (src/os/libretro/StellaLIBRETRO.hxx:60).
+
+  The base directory is a stella folder under the save directory, or ./
+  without one (src/os/libretro/OSystemLIBRETRO.hxx:71-79). The system
+  directory is asked for (src/os/libretro/libretro.cxx:1717-1724) and nothing
+  reads the path stored.
+
+  KidVid Voice Module tapes: the tape the game selects and KVSHARED.WAV are
+  opened loose in the base directory, and both must be there
+  (src/emucore/KidVid.cxx:287-288). The build plays PCM WAV files of 8 or 16
+  bits (src/os/libretro/SoundLIBRETRO.hxx:152-209). Without them the game runs
+  on a timing-based fallback with a beep (src/emucore/KidVid.cxx:330-332).
+
+  EEPROM save data for AtariVox and SaveKey peripherals is managed as NVRAM,
+  not user-supplied.
+
+files:
+  - name: KVS1.WAV
+    path: stella/KVS1.WAV
+    description: "KidVid Voice Module audio tape 1 (Smurfs Save the Day)"
+    required: false
+    validation: [signature]
+    load_from: save_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:244-252, src/emucore/KidVid.cxx:287-288, src/emucore/KidVid.cxx:315-317, src/os/libretro/SoundLIBRETRO.hxx:168-170"
+  - name: KVS2.WAV
+    path: stella/KVS2.WAV
+    description: "KidVid Voice Module audio tape 2 (Smurfs Save the Day)"
+    required: false
+    validation: [signature]
+    load_from: save_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:244-252, src/emucore/KidVid.cxx:287-288, src/emucore/KidVid.cxx:315-317, src/os/libretro/SoundLIBRETRO.hxx:168-170"
+  - name: KVS3.WAV
+    path: stella/KVS3.WAV
+    description: "KidVid Voice Module audio tape 3 (Smurfs Save the Day)"
+    required: false
+    validation: [signature]
+    load_from: save_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:244-252, src/emucore/KidVid.cxx:287-288, src/emucore/KidVid.cxx:315-317, src/os/libretro/SoundLIBRETRO.hxx:168-170"
+  - name: KVB1.WAV
+    path: stella/KVB1.WAV
+    description: "KidVid Voice Module audio tape 1 (Berenstain Bears)"
+    required: false
+    validation: [signature]
+    load_from: save_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:244-252, src/emucore/KidVid.cxx:287-288, src/emucore/KidVid.cxx:315-317, src/os/libretro/SoundLIBRETRO.hxx:168-170"
+  - name: KVB2.WAV
+    path: stella/KVB2.WAV
+    description: "KidVid Voice Module audio tape 2 (Berenstain Bears)"
+    required: false
+    validation: [signature]
+    load_from: save_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:244-252, src/emucore/KidVid.cxx:287-288, src/emucore/KidVid.cxx:315-317, src/os/libretro/SoundLIBRETRO.hxx:168-170"
+  - name: KVB3.WAV
+    path: stella/KVB3.WAV
+    description: "KidVid Voice Module audio tape 3 (Berenstain Bears)"
+    required: false
+    validation: [signature]
+    load_from: save_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:244-252, src/emucore/KidVid.cxx:287-288, src/emucore/KidVid.cxx:315-317, src/os/libretro/SoundLIBRETRO.hxx:168-170"
+  - name: KVSHARED.WAV
+    path: stella/KVSHARED.WAV
+    description: "KidVid Voice Module shared audio samples"
+    required: false
+    validation: [signature]
+    load_from: save_dir
+    category: game_data
+    source_ref: "src/emucore/KidVid.cxx:287-288, src/emucore/KidVid.cxx:315-317, src/os/libretro/SoundLIBRETRO.hxx:168-170"
+  - name: stella.pal
+    path: stella/stella.pal
+    description: "User palette, 128 NTSC, 128 PAL and 8 SECAM colours of 3 bytes"
+    required: false
+    size: 792
+    validation: [size]
+    load_from: save_dir
+    unsourceable: "user-created palette, the emulator and its repository distribute none"
+    source_ref: "src/emucore/OSystem.cxx:300, src/emucore/OSystem.cxx:384-407, src/common/PaletteHandler.cxx:319-320, src/common/PaletteHandler.cxx:407-450"
+    note: >
+      Read when the stella_palette option is user.

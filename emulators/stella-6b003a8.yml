@@ -1,0 +1,91 @@
+emulator: "Stella 6.7"
+type: standalone
+core_classification: frozen_snapshot
+source: "https://github.com/stella-emu/stella"
+profiled_date: "2026-12-31"
+source_commit: "6b003a8cd64f7db891c19019a04353312ff72740"
+prose_written_at: "6b003a8cd64f7db891c19019a04353312ff72740"
+pin_frozen: "RetroBat installs the 6.7 release, the version Stella.exe reports in its stella package. RetroPie builds the 6.7 tag with a GCC older than 11 (RetroPie scriptmodules/emulators/stella.sh:16, 20-27 at 506a499). Later commits are not part of either build."
+pin_build:
+  - platform: retropie
+    repo: "https://github.com/RetroPie/RetroPie-Setup"
+    revision: "506a49909ffcf5b10219b6abfd7f279740035785"
+    path: "scriptmodules/emulators/stella.sh"
+    variable: _get_version_stella
+    value: "6.7"
+core_version: "6.7"
+version_basis:
+  kind: file
+  path: "src/common/Version.hxx"
+  pattern: '#define\s+STELLA_VERSION\s+"([^"]+)'
+display_name: "Atari - 2600 (Stella 6.7)"
+mode: standalone
+cores: [stella]
+built_by: [retrobat, retropie]
+systems:
+  - atari-2600
+
+data_root:
+  windows:
+    path: "%APPDATA%/Stella"
+    source_ref: "src/windows/OSystemWINDOWS.cxx:25-55, src/windows/HomeFinder.hxx:34-44"
+    note: "The -baseinappdir option makes the folder of the executable the root, -basedir a chosen folder"
+  linux:
+    path: "$XDG_CONFIG_HOME/stella, else ~/.config/stella"
+    source_ref: "src/unix/OSystemUNIX.cxx:25-39"
+    note: "The -basedir option makes a chosen folder the root"
+
+notes: |
+  Stella 6.7 (src/common/Version.hxx:21). RetroBat starts it with
+  -baseinappdir, so its base directory is the folder of Stella.exe
+  (emulatorlauncher emulatorLauncher/Generators/Stella.Generator.cs:37-40).
+
+  The Atari 2600 has no BIOS ROM: TIA, RIOT and 6507 CPU are emulated in
+  software. The SuperCharger (Starpath) BIOS is replaced by built-in code
+  (ourDummyROMCode in src/emucore/CartAR.cxx:480).
+
+  The code that opens the KidVid Voice Module tapes is compiled out
+  (src/emucore/KidVid.cxx:149-193): no WAV is read and the game runs on a
+  timing-based fallback with a beep (src/emucore/KidVid.cxx:231-233).
+
+  When it creates its settings database the emulator imports the files an
+  older Stella left in the base directory: stella.pro, and settings.sqlite3,
+  else stella.ini on Windows or stellarc on Linux
+  (src/common/repository/sqlite/StellaDb.cxx:100-111, 114-138).
+
+  EEPROM save data for AtariVox and SaveKey peripherals is managed as NVRAM,
+  not user-supplied.
+
+files:
+  - name: stella.pal
+    description: "User palette, 128 NTSC, 128 PAL and 8 SECAM colours of 3 bytes"
+    required: false
+    size: 792
+    validation: [size]
+    load_from: config_dir
+    unsourceable: "user-created palette, the emulator and its repository distribute none"
+    source_ref: "src/emucore/OSystem.cxx:311, src/emucore/OSystem.cxx:339-362, src/common/PaletteHandler.cxx:320-321, src/common/PaletteHandler.cxx:401-444"
+    note: >
+      Read when the palette setting is user.
+  - name: stella.cht
+    description: "Cheat code database, one MD5 and cheat list per game"
+    required: false
+    load_from: config_dir
+    unsourceable: "written by the emulator from the cheats the user enters"
+    source_ref: "src/emucore/OSystem.cxx:310, src/cheat/CheatManager.cxx:217-220"
+  - name: autoexec.script
+    description: "Debugger commands run each time the debugger starts"
+    required: false
+    load_from: config_dir
+    unsourceable: "user-written debugger script, no canonical file"
+    source_ref: "src/debugger/Debugger.cxx:179-182"
+  - name: default_snapshot.png
+    description: "Picture the ROM launcher shows for a game without a snapshot"
+    required: false
+    load_from: user_dir
+    category: game_data
+    unsourceable: "user-supplied picture, no canonical file"
+    source_ref: "src/gui/RomInfoWidget.cxx:113-123, src/gui/RomInfoWidget.cxx:208-227, src/emucore/OSystem.cxx:301-305"
+    note: >
+      Read from the folder snaploaddir names, else from the user directory. A
+      snapshot named after the cartridge is tried first.

@@ -102,15 +102,22 @@ class DoubledCitationPaths(unittest.TestCase):
         self.assertEqual(errors, [])
 
 
-class KidVidTapesStayWithTheContent(unittest.TestCase):
-    """Stella opens its KidVid tapes by bare name (stella2014, from the
-    working directory) or from its base directory (stella2023, the content
-    folder, and stella, a folder under the save directory): never the system
-    directory. Without load_from every Linux pack put about 68 MB of WAVs at
-    the BIOS root, in two cases. The save directory is a place a pack
-    reaches: stella's tapes go there, never to the BIOS tree."""
+class KidVidTapesGoWhereEachBuildReadsThem(unittest.TestCase):
+    """Each Stella build opens its KidVid tapes in its own place, and a pack
+    follows the build the platform runs. stella2014 opens them by bare name
+    from the working directory. The builds of Batocera (86f5ca8) and
+    AmberELEC (9bbd209) read the seven loose WAVs in a folder under the save
+    directory. From 32233c4 on, stella reads them in KidVidAudio.zip of
+    that folder and takes no loose file (src/emucore/KidVid.cxx:264-276).
+    stella2023, rewritten in C, opens the seven WAVs in the system directory
+    (src/os/libretro/libretro.c:213-245). Without load_from every Linux pack
+    put about 68 MB of WAVs at the BIOS root, in two cases."""
 
-    def test_no_pack_places_them_in_the_system_directory(self):
+    @staticmethod
+    def _tapes(profile: dict) -> list[dict]:
+        return [f for f in profile["files"] if f["name"].lower().endswith(".wav")]
+
+    def test_the_loose_tapes_of_an_older_build_stay_out_of_the_system_directory(self):
         from scripts.model.profiles import load_emulator_profiles
         from scripts.resolve.entryscope import (
             outside_gap_scope,
@@ -119,9 +126,8 @@ class KidVidTapesStayWithTheContent(unittest.TestCase):
         )
 
         profiles = load_emulator_profiles(str(REPO_ROOT / "emulators"))
-        for name in ("stella", "stella2014", "stella2023"):
-            tapes = [f for f in profiles[name]["files"]
-                     if f["name"].lower().endswith(".wav")]
+        for name in ("stella2014", "stella-86f5ca8", "stella-9bbd209"):
+            tapes = self._tapes(profiles[name])
             with self.subTest(profile=name):
                 self.assertEqual(len(tapes), 7)
                 self.assertFalse(any(read_from_system_dir(f, False) for f in tapes))
@@ -129,6 +135,26 @@ class KidVidTapesStayWithTheContent(unittest.TestCase):
                     self.assertTrue(
                         outside_gap_scope(f, False) or read_from_save_dir(f, False)
                     )
+
+    def test_the_current_build_reads_one_archive_below_the_save_directory(self):
+        from scripts.model.profiles import load_emulator_profiles
+        from scripts.resolve.entryscope import read_from_save_dir, read_from_system_dir
+
+        stella = load_emulator_profiles(str(REPO_ROOT / "emulators"))["stella"]
+        self.assertEqual(self._tapes(stella), [])
+        (archive,) = [f for f in stella["files"] if f["name"] == "KidVidAudio.zip"]
+        self.assertEqual(len(archive["contents"]), 7)
+        self.assertTrue(read_from_save_dir(archive, False))
+        self.assertFalse(read_from_system_dir(archive, False))
+
+    def test_the_c_rewrite_reads_them_in_the_system_directory(self):
+        from scripts.model.profiles import load_emulator_profiles
+        from scripts.resolve.entryscope import read_from_system_dir
+
+        tapes = self._tapes(
+            load_emulator_profiles(str(REPO_ROOT / "emulators"))["stella2023"])
+        self.assertEqual(len(tapes), 7)
+        self.assertTrue(all(read_from_system_dir(f, False) for f in tapes))
 
 
 class GeneralUserGSReachesEveryCoreThatNamesIt(unittest.TestCase):
