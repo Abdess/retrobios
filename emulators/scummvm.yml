@@ -4,9 +4,9 @@ core_classification: game_engine
 source: "https://github.com/libretro/scummvm"
 upstream: "https://github.com/scummvm/scummvm"
 logo: "https://raw.githubusercontent.com/scummvm/scummvm/master/icons/scummvm.svg"
-profiled_date: "2026-03-25"
-source_commit: "e0ddc60bfabb1efdf1e135006c8914ca59d0596c"
-upstream_commit: "e0ddc60bfabb1efdf1e135006c8914ca59d0596c"
+profiled_date: "2026-12-31"
+source_commit: "9ca99835452ed8a1c2ef22d6e30a4795e5417877"
+upstream_commit: "9ca99835452ed8a1c2ef22d6e30a4795e5417877"
 core_version: "2026.4.1git"
 version_basis:
   kind: file
@@ -110,36 +110,36 @@ files:
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/theme/scummmodern.zip"
     required: false
-    sha1: "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c"
-    md5: "ee71d6cd464c618c632e6fd62b430d2c"
-    source_ref: "upstream dists/scummvm.rc:24, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:87-88, source gui/ThemeEngine.cpp:2229-2256, 2052-2066"
+    sha1: "6747ae99b6367ea61f918a96ccffe0c912132187"
+    md5: "a0de68a1be9d9ac150333b8e07a9fce0"
+    source_ref: "upstream dists/scummvm.rc:24, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:94-95, source gui/ThemeEngine.cpp:2250-2277, 2073-2087"
     note: "Modern GUI theme for ScummVM launcher."
 
   - name: "scummclassic.zip"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/theme/scummclassic.zip"
     required: false
-    sha1: "69836fb392710f2182df07bab8960e8a2d92c1a9"
-    md5: "8f37bd19dd51be456ac8f005fd5669a8"
-    source_ref: "upstream dists/scummvm.rc:23, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:87-88, source gui/ThemeEngine.cpp:2229-2256, 2052-2066"
+    sha1: "3a59c96d3b8cd20947c7f400d53d1063991486d8"
+    md5: "119dd03f1c1ca663d2a5dc39982073f9"
+    source_ref: "upstream dists/scummvm.rc:23, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:94-95, source gui/ThemeEngine.cpp:2250-2277, 2073-2087"
     note: "Classic GUI theme for ScummVM launcher."
 
   - name: "scummremastered.zip"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/theme/scummremastered.zip"
     required: false
-    sha1: "03e53349eefc39ce25220bfcb1ae4a580704d29d"
-    md5: "0d990484d0dfc1680b20cfabcae373cd"
-    source_ref: "upstream dists/scummvm.rc:25, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:87-88, source gui/ThemeEngine.cpp:2229-2256, 2052-2066"
+    sha1: "7245801eaa3eafcdf60835429c7e462b33058d0b"
+    md5: "d623ef5cb9b73a544784c41abad20a7e"
+    source_ref: "upstream dists/scummvm.rc:25, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:94-95, source gui/ThemeEngine.cpp:2250-2277, 2073-2087"
     note: "Remastered GUI theme for ScummVM launcher."
 
   - name: "residualvm.zip"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/theme/residualvm.zip"
     required: false
-    sha1: "589b622f55c9944c4883e4163d4d49508e22e056"
-    md5: "b2811fa9b209733b61cd49ddb21e1e95"
-    source_ref: "upstream dists/scummvm.rc:26, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:87-88, source gui/ThemeEngine.cpp:2229-2256, 2052-2066"
+    sha1: "505f03d0f32d14926d01e3752e2e8283ee8ca4ef"
+    md5: "1c6af0ca767305d5dcc17829c836929f"
+    source_ref: "upstream dists/scummvm.rc:26, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:94-95, source gui/ThemeEngine.cpp:2250-2277, 2073-2087"
     note: "ResidualVM theme for 3D adventure games (Grim Fandango, Myst III)."
 
   - name: "gui-icons.dat"
@@ -148,7 +148,7 @@ files:
     required: false
     sha1: "38e74e6994924781487a0d39cc53dc4708a90c1c"
     md5: "9c59e0e9875434456ec1b7eb8e51666f"
-    source_ref: "upstream dists/scummvm.rc:27, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:118"
+    source_ref: "upstream dists/scummvm.rc:27, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source gui/gui-manager.cpp:129"
     note: "GUI icon pack used by the ScummVM launcher interface."
 
   - name: "shaders.dat"
@@ -164,8 +164,8 @@ files:
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/theme/translations.dat"
     required: false
-    sha1: "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
-    md5: "a206e54bac1af13559ac8b2d9e550577"
+    sha1: "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8"
+    md5: "fc03476c37389a074834877f83c01d93"
     source_ref: "upstream dists/scummvm.rc:43, source backends/platform/libretro/scripts/bundle_datafiles.sh:74, source backends/platform/libretro/src/libretro-os-utils.cpp:241, source common/translation.h:288, source common/translation.cpp:282-290"
     note: "GUI translation strings for ScummVM launcher localization."
 
@@ -219,6 +219,13 @@ files:
     source_ref: "source dists/engine-data/engine_data_core.mk, source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source graphics/macgui/datafiles.cpp:37, 81"
     note: "Macintosh GUI widget data for Mac-style game interfaces."
 
+  # Not in the ScummVM tree: devtools/create_japanesemacfonts.sh builds it
+  - name: "japanesemacfonts.dat"
+    path: "scummvm/extra/japanesemacfonts.dat"
+    required: false
+    source_ref: "source graphics/macgui/macfontmanager.cpp:199-204, 303-315, source backends/platform/libretro/src/libretro-os-utils.cpp:243"
+    note: "ZIP of the Osaka and Osaka Mono TrueType fonts of Mac OS X, for Japanese Macintosh games."
+
   # ================================================================
   # Per-engine data files - placed in scummvm/extra/
   # Listed in dists/engine-data/engine_data.mk (conditionally included)
@@ -249,7 +256,7 @@ files:
     sha1: "220c2fe52d26b8607abeb2ad4a8ea4324daea5ba"
     md5: "fc5886ea5388f20eae299bb408da5bcc"
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_CRYO), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/cryo/resource.cpp:303"
-    note: "Engine data for Cryo Interactive games (e.g. Dune, Lost Eden)."
+    note: "Engine data for Lost Eden."
 
   - name: "cryomni3d.dat"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
@@ -278,6 +285,14 @@ files:
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_DRASCULA), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/drascula/drascula.cpp:987"
     note: "Engine data for Drascula: The Vampire Strikes Back."
 
+  - name: "eem.dat"
+    path: "scummvm/extra/eem.dat"
+    required: false
+    sha1: "ceff1c845adb0e869d2d4b363db109ae89561357"
+    md5: "85c4deb9a77803f60972a048a7fcfba6"
+    source_ref: "source dists/engine-data/engine_data.mk (ENABLE_EEM), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/eem/eem.cpp:563-572, source common/engine_data.cpp:253-309"
+    note: "Restored floppy content for the CD releases of Eagle Eye Mysteries, read when the restored_content option is on."
+
   - name: "freescape.dat"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/extra/freescape.dat"
@@ -294,7 +309,7 @@ files:
     sha1: "209ab6d86a7c44f241689c5511b2027f7ad2c7c4"
     md5: "d13cc3c481e84e787ec8aa86dffc565f"
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_GOT), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/got/sound.cpp:38, 194-198"
-    note: "Audio data for Game of Thrones engine."
+    note: "Title screen music for God of Thunder."
 
   - name: "got.gfx"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
@@ -303,7 +318,7 @@ files:
     sha1: "0c9603da78b980bcf391bbf5f9103a5a642c4ee8"
     md5: "a29f591769bd731df0d9ddd3a191fe8c"
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_GOT), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/got/gfx/gfx_chunks.cpp:85"
-    note: "Graphics data for Game of Thrones engine."
+    note: "Title screen and main menu graphics for God of Thunder."
 
   - name: "hadesch_translations.dat"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
@@ -314,6 +329,14 @@ files:
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_HADESCH), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/hadesch/hadesch.cpp:476"
     note: "Translation data for Hades Challenge."
 
+  - name: "hollywood.dat"
+    path: "scummvm/extra/hollywood.dat"
+    required: false
+    sha1: "7f9cafb727a6ddef2e21c885c164cbae9a20e984"
+    md5: "b60f2269ac414368463155e1a90cb86a"
+    source_ref: "source dists/engine-data/engine_data.mk (ENABLE_HOLLYWOOD), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/hollywood/runaway/strings.cpp:84-89, source engines/hollywood/runaway/engine.cpp:412-415, source engines/hollywood/runaway/scene6240.cpp:104, source engines/hollywood/monsters/hollywood.cpp:222"
+    note: "Interface and object names of Runaway, which does not start without it, and translated text and images of Hollywood Monsters."
+
   - name: "hugo.dat"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/extra/hugo.dat"
@@ -322,6 +345,14 @@ files:
     md5: "a865e70f1b0998a500f522dab441c8fc"
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_HUGO), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/hugo/hugo.cpp:457"
     note: "Engine data for Hugo's House of Horrors trilogy."
+
+  - name: "igor.tbl"
+    path: "scummvm/extra/igor.tbl"
+    required: false
+    sha1: "7b608c67cf345f18e4b066705763bf3c1bcadd3b"
+    md5: "2059e3d92c609fb7dc35d94aa6ff33e6"
+    source_ref: "source dists/engine-data/engine_data.mk (ENABLE_IGOR), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/igor/resource.cpp:29-98"
+    note: "Resource offsets for each version of Igor: Objective Uikokahonia, which does not start without it."
 
   - name: "kyra.dat"
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
@@ -354,8 +385,8 @@ files:
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/extra/mm.dat"
     required: false
-    sha1: "0816fe29b57911b28cbf774348f5492062326a85"
-    md5: "01f074a6ac34dd86fcc6d1e8090614f0"
+    sha1: "2ec13db3f9b90cf3dd4ef72952918f07d21247d5"
+    md5: "22f52f43508e7ccfbda5cbfb81b961f8"
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_MM), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/mm/xeen/files.cpp:72, source engines/mm/mm1/globals.cpp:61, source common/engine_data.cpp:253"
     note: "Engine data for Might and Magic engine."
 
@@ -381,9 +412,9 @@ files:
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/extra/nancy.dat"
     required: false
-    sha1: "7c8907d33da59afd4e4b62eee67541910e0b78d9"
-    md5: "eb7cfdb3f74972beb8f43196e4e44001"
-    source_ref: "source dists/engine-data/engine_data.mk (ENABLE_NANCY), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/nancy/nancy.cpp:1111"
+    sha1: "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7"
+    md5: "ddb5918018dfa1bd01473a4c073544f8"
+    source_ref: "source dists/engine-data/engine_data.mk (ENABLE_NANCY), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/nancy/nancy.cpp:1174"
     note: "Engine data for Nancy Drew adventure games."
 
   - name: "neverhood.dat"
@@ -473,7 +504,7 @@ files:
     required: false
     sha1: "e049932518390257f4d49b1691cad229e6060079"
     md5: "e359fb7f14c4cb072b6e9300a23a6d62"
-    source_ref: "source dists/engine-data/engine_data.mk (ENABLE_ULTIMA), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/ultima/shared/engine/data_archive.cpp:31, 84-85"
+    source_ref: "source dists/engine-data/engine_data.mk (ENABLE_ULTIMA), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/ultima/nuvie/nuvie.cpp:99, source engines/ultima/ultima4/ultima4.cpp:128, source common/engine_data.cpp:253-309"
     note: "Engine data for Ultima series (Ultima IV-VIII, Savage Empire, Martian Dreams)."
 
   - name: "ultima8.dat"
@@ -525,8 +556,8 @@ files:
     installed_on: [lakka, recalbox, retrobat, retrodeck, retropie]
     path: "scummvm/extra/grim-patch.lab"
     required: false
-    sha1: "3c43b7a0125f88a9f83ae4307dca57867ffd637c"
-    md5: "32b777b824f02b1e1259903740964058"
+    sha1: "701b42521c01eaae92973f6e73fa3658f9cf31e5"
+    md5: "dd34bb59c87acd59acbd52a60b7bcb5e"
     source_ref: "source dists/engine-data/engine_data.mk (ENABLE_GRIM), source backends/platform/libretro/scripts/bundle_datafiles.sh:75-77, source backends/platform/libretro/src/libretro-os-utils.cpp:243, source engines/grim/resource.cpp:126-129"
     note: "Patch data for Grim Fandango."
 
@@ -604,4 +635,4 @@ notes:
     OpenGL shaders for 3D engines (Grim Fandango, Myst III, The Longest
     Journey, Penumbra, Wintermute 3D, Freescape) are placed as individual
     .vertex/.fragment files in <system>/scummvm/extra/shaders/. There are
-    roughly 130 shader files across all engines.
+    160 shader files across all engines.

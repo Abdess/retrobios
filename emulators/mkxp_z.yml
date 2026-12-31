@@ -5,9 +5,9 @@ source: "https://github.com/white-axe/mkxp-z"
 source_branch: libretro
 source_ref: "PR #255 to mkxp-z/mkxp-z"
 upstream: "https://github.com/mkxp-z/mkxp-z"
-profiled_date: "2026-03-24"
-source_commit: "650cb0888a07d0b5044e131160ddfa53feaf595b"
-upstream_commit: "37a04d14413454551a7b6aadbb4e93e67168accb"
+profiled_date: "2026-12-31"
+source_commit: "b36ac498db696cd4627a252adc581b591ee15336"
+upstream_commit: "a8f9d9ee331034b7778d0f6c3a5603de8b87388f"
 core_version: "2.4.2"
 version_basis:
   kind: file
@@ -24,7 +24,8 @@ notes: |
   RPG Maker XP, VX and VX Ace. Fork of Ancurio/mkxp. Libretro port by
   white-axe, not yet merged upstream.
 
-  All entries are directories, not individual files. No hashable BIOS.
+  All entries are directories. An RTP can also be an archive of the same name
+  (RPGVXAce.zip) in mkxp-z/RTP. No hashable BIOS.
   RTPs are shared asset packages needed only when a game references stock
   assets instead of bundling its own. MIDI soundfont (GMGSx.sf2) is
   embedded in the binary.
@@ -36,7 +37,7 @@ files:
     category: game_data
     path: "mkxp-z/RTP/Standard/"
     required: false
-    source_ref: "source src/core.cpp:1081-1124, source src/core.cpp:1126-1197"
+    source_ref: "source src/core.cpp:1136-1179, source src/core.cpp:1181-1252"
 
   - name: "RPGVX"
     type: directory
@@ -44,7 +45,7 @@ files:
     category: game_data
     path: "mkxp-z/RTP/RPGVX/"
     required: false
-    source_ref: "source src/core.cpp:1081-1124, source src/core.cpp:1126-1197"
+    source_ref: "source src/core.cpp:1136-1179, source src/core.cpp:1181-1252"
 
   - name: "RPGVXAce"
     type: directory
@@ -52,7 +53,7 @@ files:
     category: game_data
     path: "mkxp-z/RTP/RPGVXAce/"
     required: false
-    source_ref: "source src/core.cpp:1081-1124, source src/core.cpp:1126-1197"
+    source_ref: "source src/core.cpp:1136-1179, source src/core.cpp:1181-1252"
 
   - name: "Fonts"
     type: directory
@@ -61,7 +62,7 @@ files:
     path: "mkxp-z/Fonts/"
     required: false
     unsourceable: "the core creates this directory empty and mounts it for fonts the user adds, and the fallback font is compiled into the binary"
-    source_ref: "source src/core.cpp:1199-1211, source src/display/font.cpp:61-90"
+    source_ref: "source src/core.cpp:1254-1266, source src/display/font.cpp:55-73, 762-771"
 
   - name: "Preload"
     type: directory
@@ -70,7 +71,7 @@ files:
     path: "mkxp-z/Scripts/Preload/"
     required: false
     unsourceable: "the core creates this directory empty for the user's own scripts, and its default preload scripts are mounted from memory"
-    source_ref: "source src/core.cpp:891-934"
+    source_ref: "source src/core.cpp:947-990"
 
   - name: "Postload"
     type: directory
@@ -79,4 +80,4 @@ files:
     path: "mkxp-z/Scripts/Postload/"
     required: false
     unsourceable: "the core creates this directory empty for the user's own scripts"
-    source_ref: "source src/core.cpp:901-956"
+    source_ref: "source src/core.cpp:957-1012"

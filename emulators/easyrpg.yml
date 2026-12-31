@@ -3,10 +3,10 @@ type: standalone + libretro
 core_classification: game_engine
 source: "https://github.com/libretro/easyrpg-libretro"
 upstream: "https://github.com/EasyRPG/Player"
-profiled_date: "2026-03-23"
-source_commit: "a3fbb7c24fd5a39fd95388d09135256a6b19f1e4"
-upstream_commit: "096c004def987f3545198304b1b7a8352f284a50"
-core_version: "0.8.1.1"
+profiled_date: "2026-12-31"
+source_commit: "53418cc07b91be86fe260beebabc4c688b7e77bc"
+upstream_commit: "49822362ff4fa3c9cae17d52625fdd8096e83498"
+core_version: "0.8.2"
 version_basis:
   kind: file
   path: "CMakeLists.txt"
@@ -27,26 +27,28 @@ systems:
 #   rtp/2000/              - RPG Maker 2000 Run-Time Package assets
 #   rtp/2003/              - RPG Maker 2003 Run-Time Package assets
 #   easyrpg-player/        - global config dir (auto-created)
-#   easyrpg-player/Soundfont/ - user-provided .sf2 files
+#   easyrpg-player/Soundfont/ - .sf2 and .soundfont files offered in the settings
 #   easyrpg-player/Font/   - user-provided font files
 #
-# RTP path resolution (filefinder_rtp.cpp:68-75, libretro build):
+# RTP path resolution (src/filefinder_rtp.cpp:70-77, libretro build):
 #   1. <core_assets_dir>/rtp/<version>
 #   2. <system_dir>/rtp/<version>
 #   where <version> is "2000" or "2003" depending on the game
 #
 # MIDI playback uses FluidSynth (fluidlite) with this soundfont search
-# order (decoder_fluidsynth.cpp:118-163):
+# order (src/decoder_fluidsynth.cpp:118-163):
 #   1. User-configured soundfont from settings
-#   2. "easyrpg.soundfont" (looked up via VFS, placed in game dir or system dir)
+#   2. "easyrpg.soundfont" in the game directory, then in the working directory
+#      of the frontend (src/decoder_fluidsynth.cpp:33-46)
 #   3. FluidSynth default soundfont setting
 #   4. SDL_SOUNDFONTS environment variable
 #   5. /usr/share/soundfonts/FluidR3_GM.sf2 (Linux desktop)
 #   6. /usr/share/sounds/sf2/FluidR3_GM.sf2 (Linux desktop)
 #
-# WildMidi alternative MIDI (decoder_wildmidi.cpp:99-114, libretro build):
-#   1. <system_dir>/wildmidi.cfg
-#   2. <core_assets_dir>/wildmidi/wildmidi.cfg
+# WildMidi alternative MIDI (src/decoder_wildmidi.cpp:102-126, libretro build):
+#   1. <game_dir>/wildmidi.cfg
+#   2. <system_dir>/wildmidi.cfg
+#   3. <core_assets_dir>/wildmidi/wildmidi.cfg
 #
 # Games that include all their assets (FullPackageFlag) need nothing extra.
 # Games relying on RPG Maker RTP need the matching RTP installed.
@@ -67,34 +69,38 @@ notes: |
   also supports translated/third-party RTP variants (Don Miguel, Kadokawa,
   Enterbrain, RPG Advocate, etc.) and auto-detects which one a game uses.
 
-  For MIDI music, a General MIDI soundfont in SF2 format is needed. Place it
-  as easyrpg.soundfont in the system directory, or put any .sf2 file in
-  easyrpg-player/Soundfont/ and select it from the core settings menu.
+  For MIDI music through FluidSynth, a General MIDI soundfont in SF2 format is
+  needed. The settings menu lists the .sf2 and .soundfont files of
+  easyrpg-player/Soundfont/ and the one selected there is loaded first. A file
+  named easyrpg.soundfont in the game directory is loaded without a selection.
 
 files:
   # ================================================================
   # Soundfont for MIDI playback (optional)
-  # decoder_fluidsynth.cpp:125 - first custom path checked
+  # src/game_config.cpp:252-265 - <system_dir>/easyrpg-player/Soundfont
   # ================================================================
 
   - name: "easyrpg.soundfont"
     aliases: ["FluidR3_GM.sf2"]
     category: game_data
-    path: "easyrpg.soundfont"
+    path: "easyrpg-player/Soundfont/easyrpg.soundfont"
     required: false
     hle_fallback: true
-    source_ref: "upstream src/decoder_fluidsynth.cpp:125, source src/decoder_fluidsynth.cpp:149-152"
+    source_ref: "source src/game_config.cpp:175-179, 252-265, source src/window_settings.cpp:351-378, source src/decoder_fluidsynth.cpp:118-163"
     note: >
       General MIDI soundfont (SF2 format) for MIDI music playback. Many RPG
       Maker games use MIDI for background music. Without a soundfont, MIDI
       falls back to the built-in FmMidi synthesizer (lower quality). Any
-      GM-compatible .sf2 works. After easyrpg.soundfont, the FluidSynth
-      default and SDL_SOUNDFONTS, desktop Linux, BSD and macOS builds try
+      GM-compatible .sf2 works. The settings menu lists the files of
+      easyrpg-player/Soundfont that end in .sf2 or .soundfont, and the
+      selected one is loaded first. After it, easyrpg.soundfont in the game
+      directory, the FluidSynth default and SDL_SOUNDFONTS, desktop Linux,
+      BSD and macOS builds try
       FluidR3_GM.sf2 under /usr/share/soundfonts and /usr/share/sounds/sf2.
 
   # ================================================================
   # WildMidi configuration (optional, alternative MIDI backend)
-  # decoder_wildmidi.cpp:99-114
+  # src/decoder_wildmidi.cpp:111-126
   # ================================================================
 
   - name: "wildmidi.cfg"
@@ -102,15 +108,32 @@ files:
     path: "wildmidi.cfg"
     required: false
     hle_fallback: true
-    source_ref: "source src/decoder_wildmidi.cpp:103-104"
+    source_ref: "source src/decoder_wildmidi.cpp:114-118"
     note: >
       WildMidi configuration file pointing to GUS patch sets for MIDI
       playback. Alternative to FluidSynth/SF2. Only used if WildMidi
       support is compiled in and FluidSynth is not available or disabled.
+      A wildmidi.cfg in the game directory is read before this one.
+
+  # ================================================================
+  # Fonts selected in the settings menu (optional)
+  # src/game_config.cpp:267-280 - <system_dir>/easyrpg-player/Font
+  # ================================================================
+
+  - name: "Font"
+    type: directory
+    category: game_data
+    path: "easyrpg-player/Font/"
+    required: false
+    unsourceable: "the core creates this directory empty for fonts the user adds, and its default pixel fonts are compiled into the binary"
+    source_ref: "source src/game_config.cpp:267-280, source src/window_settings.cpp:457-492"
+    note: >
+      The settings menu lists the font files of this directory and draws the
+      game text with the one selected.
 
   # ================================================================
   # RPG Maker 2000 RTP (optional, game-dependent)
-  # filefinder_rtp.cpp:73-74 - <system_dir>/rtp/2000
+  # src/filefinder_rtp.cpp:75-76 - <system_dir>/rtp/2000
   # ================================================================
 
   - name: "RPG Maker 2000 RTP"
@@ -119,7 +142,7 @@ files:
     required: false
     installed_on: [rocknix]
     type: directory
-    source_ref: "source src/filefinder_rtp.cpp:73-74"
+    source_ref: "source src/filefinder_rtp.cpp:75-76"
     note: >
       Run-Time Package for RPG Maker 2000 games. Contains default tilesets,
       character sprites, battle animations, music, and sound effects. Only
@@ -133,7 +156,7 @@ files:
 
   # ================================================================
   # RPG Maker 2003 RTP (optional, game-dependent)
-  # filefinder_rtp.cpp:73-74 - <system_dir>/rtp/2003
+  # src/filefinder_rtp.cpp:75-76 - <system_dir>/rtp/2003
   # ================================================================
 
   - name: "RPG Maker 2003 RTP"
@@ -142,7 +165,7 @@ files:
     required: false
     installed_on: [rocknix]
     type: directory
-    source_ref: "source src/filefinder_rtp.cpp:73-74"
+    source_ref: "source src/filefinder_rtp.cpp:75-76"
     note: >
       Run-Time Package for RPG Maker 2003 games. Same concept as the 2000
       RTP but with additional battle system assets for the side-view ATB
