@@ -4,6 +4,10 @@
 Source: https://github.com/batocera-linux/batocera.linux/.../batocera-systems
 Format: Python dict with systems -> biosFiles
 Hash: MD5 primary
+
+The cores, their defaults and the launcher records come from the launch code
+of the same tag: configgen until Batocera 43, batocera-launch since 44
+(launchers.batocera_layout picks the one the tree holds).
 """
 
 from __future__ import annotations
@@ -11,7 +15,7 @@ from __future__ import annotations
 import ast
 import re
 import sys
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 
 
 from model.database import load_database
@@ -26,14 +30,14 @@ from typing import ClassVar
 from .base_scraper import (
     BaseScraper,
     BiosRequirement,
+    fetch_present,
     fetch_text,
     github_json,
     md5_field,
     optional_core_lists,
     systems_from_requirements,
 )
-from .launchers.batocera_configgen import Configgen, configs_root
-from .launchers.batocera import extract_launchers
+from .launchers.batocera_layout import layout_of
 from .es_systems import es_systems_emulators, es_systems_libretro, es_systems_libretro_systems
 from .targets.batocera_targets_scraper import BuildSelection
 from .targets.batocera_targets_scraper import Scraper as BoardTargets
@@ -72,17 +76,6 @@ def fetch_stable_tag() -> str:
 SOURCE_URL = (
     _RAW_BASE + "/{tag}"
     "/package/batocera/core/batocera-scripts/scripts/batocera-systems"
-)
-
-CONFIGGEN_DEFAULTS_URL = (
-    _RAW_BASE + "/{tag}"
-    "/package/batocera/core/batocera-configgen/configs/"
-    "configgen-defaults.yml"
-)
-
-ES_SYSTEMS_URL = (
-    _RAW_BASE + "/{tag}"
-    "/package/batocera/emulationstation/batocera-es-system/es_systems.yml"
 )
 
 SYSTEM_SLUG_MAP = {
@@ -368,7 +361,7 @@ def platform_systems(
 
 
 def configgen_cores(
-    defaults_text: str, es_systems_text: str, dropped: set[str],
+    defaults_text: str, es_systems_text: str | Mapping, dropped: set[str],
     built: Callable[[str], bool] | None = None,
 ) -> tuple[list[str], list[str], list[str]]:
     """Core names, standalone cores and dual-mode cores of a configgen build.
@@ -377,7 +370,9 @@ def configgen_cores(
     configgen-defaults.yml or listed outside `libretro:` in es_systems.yml,
     dual-mode ones those es_systems.yml also offers under libretro (dolphin
     for GameCube). `dropped` names what es_systems.yml files under an
-    emulator without being one.
+    emulator without being one. The list is es_systems.yml, or the same
+    mapping built from the files Batocera 44's packages register
+    (BuildSelection.offered); the defaults file keeps its shape in both.
 
     `built` says whether some board builds a name (boards_build). What it
     answers no for is not run: KNULLI's es_systems lists citron and shadps4,
@@ -499,27 +494,32 @@ class CheckBiosScraper(BaseScraper):
         )
 
 
+# Keys Batocera's list has had since 44. They stay out of SYSTEM_SLUG_MAP,
+# which the forks and RetroBat build theirs from: RetroBat's own list files
+# its megacd under that name.
+BATOCERA_44_SLUGS = {
+    # The Mega-CD, `segacd` until Batocera 43.
+    "megacd": "sega-mega-cd",
+    # Namco System 246 and 256, as RetroBat's list is filed.
+    "namco2x6": "namco-system246",
+}
+
+
 class Scraper(CheckBiosScraper):
     """Scraper for batocera-systems Python dict."""
+
+    slug_map: ClassVar[dict[str, str]] = {**SYSTEM_SLUG_MAP, **BATOCERA_44_SLUGS}
 
     def __init__(self) -> None:
         self.tag = fetch_stable_tag()
         super().__init__(url=SOURCE_URL.format(tag=self.tag))
 
-    def _fetch_cores(
-        self, built: Callable[[str], bool] | None = None
-    ) -> tuple[list[str], list[str], list[str]]:
-        """Core names, standalone cores and dual-mode cores at the pinned tag.
+    def _read(self, path: str) -> str:
+        """A file of the tree at the pinned tag."""
+        return fetch_text(f"{_RAW_BASE}/{self.tag}/{path}")
 
-        With `built` (boards_build), a name counts when some board builds
-        it or its launcher runs a program from the BIOS folder.
-        """
-        return configgen_cores(
-            fetch_text(CONFIGGEN_DEFAULTS_URL.format(tag=self.tag)),
-            fetch_text(ES_SYSTEMS_URL.format(tag=self.tag)),
-            not_cores("batocera"),
-            built,
-        )
+    def _holds(self, path: str) -> bool:
+        return fetch_present(f"{_RAW_BASE}/{self.tag}/{path}") is not None
 
     def validate_format(self, raw_data: str) -> bool:
         """Validate batocera-systems format."""
@@ -533,17 +533,19 @@ class Scraper(CheckBiosScraper):
         """Generate a platform YAML config dict from scraped data."""
         systems = self.platform_systems()
 
-        extracted = extract_launchers(
-            lambda path: fetch_text(f"{_RAW_BASE}/{self.tag}/{path}")
-        )
+        layout = layout_of(self._holds)
+        extracted = layout.launchers(self._read)
         selection = BoardTargets().build_selection(self.tag)
         built = boards_build(selection, extracted.bios_programs)
         launchers = records_run(extracted.records, built)
-        cores, standalone, dual = self._fetch_cores(built)
-        installable = installable_cores(selection, cores, standalone, dual)
-        libretro_systems = es_systems_libretro_systems(
-            fetch_text(ES_SYSTEMS_URL.format(tag=self.tag)), not_cores("batocera")
+        dropped = not_cores("batocera")
+        # A name counts when some board builds it or its launcher runs a
+        # program from the BIOS folder (boards_build).
+        cores, standalone, dual = configgen_cores(
+            self._read(layout.defaults), selection.offered, dropped, built
         )
+        installable = installable_cores(selection, cores, standalone, dual)
+        libretro_systems = es_systems_libretro_systems(selection.offered, dropped)
         result = {
             "platform": "Batocera",
             "version": self.tag.removeprefix("batocera-"),
@@ -559,9 +561,7 @@ class Scraper(CheckBiosScraper):
         # The systems each libretro core runs for: its save folders.
         result["libretro_systems"] = libretro_systems
         result["launchers"] = launchers
-        result["configs_root"] = configs_root(
-            Configgen(lambda path: fetch_text(f"{_RAW_BASE}/{self.tag}/{path}"))
-        )
+        result["configs_root"] = layout.configs_root(self._read)
         return result
 
 

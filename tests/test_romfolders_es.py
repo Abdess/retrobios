@@ -102,6 +102,76 @@ class BatoceraFormat(unittest.TestCase):
                          "os es_systems.yml:1; os configs/configgen-defaults.yml:4")
 
 
+class HidingFetcher(FixtureFetcher):
+    """A fixture tree less the paths that end with one of `hidden`."""
+
+    def __init__(self, base: Path, hidden: tuple[str, ...]) -> None:
+        super().__init__(base)
+        self.hidden = hidden
+
+    def tree(self, key: str, prefix: str = "") -> list[str]:
+        return [path for path in super().tree(key, prefix) if not path.endswith(self.hidden)]
+
+
+class BatoceraRegisteredFormat(unittest.TestCase):
+    """Batocera 44: es_systems.yml keeps the catalogue, the packages register
+    their emulators, and the defaults sit beside batocera-launch."""
+
+    PARAMS = {"es_systems": "es_systems.yml", "defaults": "defaults/config.yml"}
+
+    def setUp(self) -> None:
+        self.rows = by_folder(scrape("batocera-es", "batocera44", self.PARAMS))
+
+    def scrape_without(self, *hidden: str) -> dict:
+        spec = {"name": "Fixture", "platform": "", "format": "batocera-es", "params": self.PARAMS}
+        return scrape_setup("fixture", spec, HidingFetcher(FIXTURES / "batocera44", hidden))
+
+    def test_a_system_is_kept_for_an_emulator_a_package_registers(self) -> None:
+        # cdi is disabled in the one file that names it, nogame is named by
+        # a file no package registers, library is outside the roms root.
+        self.assertEqual(sorted(self.rows), ["mame", "ports", "snes"])
+
+    def test_a_folder_accepts_what_any_of_its_cores_reads(self) -> None:
+        # snes9x reads smc, SFC and zip, pocketsnes smc and fig.
+        self.assertEqual(self.rows["snes"]["extensions"], [".fig", ".sfc", ".smc", ".zip"])
+        self.assertEqual(self.rows["mame"]["extensions"], [".7z", ".zip"])
+
+    def test_a_forced_system_keeps_the_extensions_of_the_catalogue(self) -> None:
+        self.assertEqual(self.rows["ports"]["extensions"], [".sh", ".squashfs"])
+        self.assertNotIn("core", self.rows["ports"])
+
+    def test_default_and_board_override(self) -> None:
+        snes = self.rows["snes"]
+        self.assertEqual((snes["core"], snes["emulator"]), ("snes9x", "libretro"))
+        self.assertEqual(snes["board_defaults"]["bcm2835"]["core"], "pocketsnes")
+        # A symlinked board file is followed to its target.
+        self.assertEqual(snes["board_defaults"]["bcm2836"]["core"], "pocketsnes")
+        self.assertIn("defaults/config-bcm2835.yml", snes["board_defaults"]["bcm2836"]["source_ref"])
+        self.assertEqual((self.rows["mame"]["core"], self.rows["mame"]["emulator"]), ("mame", "mame"))
+
+    def test_arcade_flag_from_hardware(self) -> None:
+        self.assertTrue(self.rows["mame"]["arcade"])
+        self.assertNotIn("arcade", self.rows["snes"])
+
+    def test_source_ref_names_the_lines(self) -> None:
+        self.assertEqual(self.rows["snes"]["source_ref"],
+                         "os es_systems.yml:1; os defaults/config.yml:4")
+        self.assertEqual(self.rows["ports"]["source_ref"], "os es_systems.yml:22")
+
+    def test_a_tree_that_names_no_emulator_anywhere_raises(self) -> None:
+        with self.assertRaisesRegex(SourceError, "no emulator"):
+            self.scrape_without(".mk", ".emulator.yml", ".core.yml")
+
+    def test_a_file_registered_and_absent_raises(self) -> None:
+        with self.assertRaisesRegex(SourceError, "mame/mame.emulator.yml"):
+            self.scrape_without("/mame.emulator.yml")
+
+    def test_the_former_parameters_find_no_defaults_there(self) -> None:
+        with self.assertRaises(SourceError):
+            scrape("batocera-es", "batocera44", {
+                "es_systems": "es_systems.yml", "configgen_dir": "defaults"})
+
+
 class EsXmlFormat(unittest.TestCase):
     def setUp(self) -> None:
         self.params = {"file": "es_systems.cfg", "path_prefixes": ["/storage/roms/"], "default": "flagged"}

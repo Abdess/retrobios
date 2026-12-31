@@ -624,14 +624,15 @@ class PlatformRecords(unittest.TestCase):
         }
         self.assertEqual(sorted(named - cores), [])
 
-    def test_every_reference_is_in_configgen(self):
-        # Or in a patch Batocera applies to an emulator's own path code.
+    def test_every_reference_is_in_the_launch_code(self):
+        # configgen until Batocera 43, the batocera-launch distributions
+        # since 44, or a patch Batocera applies to an emulator's own path code.
         from scraper.launchers.batocera import PATH_PATCHES
+        from scraper.launchers.batocera_launch import PYTHON_SRC
 
+        roots = (f"{CONFIGGEN}/", f"{PYTHON_SRC}/", *PATH_PATCHES)
         for record in self.config["launchers"]:
-            self.assertTrue(
-                record["source_ref"].startswith((f"{CONFIGGEN}/", *PATH_PATCHES)), record
-            )
+            self.assertTrue(record["source_ref"].startswith(roots), record)
 
     def test_the_schema_describes_what_the_scraper_writes(self):
         fields = {f.name for f in dataclasses.fields(Launcher)}

@@ -6,7 +6,10 @@ Sources (batocera-linux/batocera.linux):
   - Config.in and every Kconfig file it sources -- the selects a package
     declares itself (advanced_drastic selects drastic)
   - package/batocera/emulationstation/batocera-es-system/es_systems.yml
-    -- emulator requireAnyOf flag mapping
+    -- emulator requireAnyOf flag mapping (until Batocera 43)
+  - *.emulator.yml and *.core.yml beside each package .mk that registers
+    them -- the emulators a package brings, once es_systems.yml names none
+    (Batocera 44, package/batocera/pkg-emulator-info.mk)
 Sources (batocera-linux/buildroot, at the submodule commit the tag pins):
   - arch/Config.in, package/mesa3d/Config.in, package/libglvnd/Config.in
     -- the symbols Batocera's conditions test but Buildroot sets
@@ -17,13 +20,15 @@ from __future__ import annotations
 
 import re
 import sys
+from collections.abc import Callable, Collection, Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from . import BaseTargetScraper, target_cli
 from ..base_scraper import fetch_present, fetch_text, github_json, github_tree, submodule_commit
-from ..es_systems import es_systems_entries
+from ..emulator_info import Offer, Registry, offered_systems, tree_registry
+from ..es_systems import es_systems_data, es_systems_entries
 
 PLATFORM_NAME = "batocera"
 
@@ -249,24 +254,69 @@ def _active_symbols(
     raise RuntimeError("Kconfig selects do not settle: a negated condition cycles")
 
 
-def _parse_es_systems(text: str) -> dict[str, list[str]]:
+def _core_names(emulator: str, core: str) -> list[str]:
+    """The names one offered core goes by. A standalone emulator is its own
+    core: amiberry, fsuae and vice list machines under their name, and the
+    package that builds a machine builds the emulator."""
+    return [core] if emulator == "libretro" else [emulator, core]
+
+
+def _parse_es_systems(text: str | Mapping) -> dict[str, list[str]]:
     """Parse es_systems.yml: map BR2_PACKAGE_* flag -> list of emulator names.
 
-    Each core lists the packages that build it under `requireAnyOf`. A
-    standalone emulator is its own core: amiberry, fsuae and vice list
-    machines under their name, and the package that builds a machine builds
-    the emulator.
+    Each core lists the packages that build it under `requireAnyOf`.
     """
     package_to_emulators: dict[str, list[str]] = {}
     for _system, emulator, core, spec in es_systems_entries(text):
         require = spec.get("requireAnyOf", []) if spec else None
         if not core or not isinstance(require, list):
             continue
-        names = [core] if emulator == "libretro" else [emulator, core]
         for pkg_flag in require:
             if isinstance(pkg_flag, str):
-                package_to_emulators.setdefault(pkg_flag, []).extend(names)
+                package_to_emulators.setdefault(pkg_flag, []).extend(_core_names(emulator, core))
     return package_to_emulators
+
+
+@dataclass(frozen=True)
+class SystemList:
+    """What a tree's system list offers, and what a board builds of it.
+
+    `offered` has the shape of es_systems.yml (system -> emulators -> cores),
+    `listed` holds every name the list ties to a package, and `built` gives
+    the names a board builds from the symbols it ends up with.
+    """
+
+    offered: Mapping[str, dict]
+    listed: frozenset[str]
+    built: Callable[[Collection[str]], set[str]]
+
+
+def required_packages(es_systems: Mapping) -> SystemList | None:
+    """es_systems.yml as Batocera wrote it until 43, each core naming the
+    packages that build it, or None when it names no emulator."""
+    by_package = _parse_es_systems(es_systems)
+    if not by_package:
+        return None
+    return SystemList(
+        offered=es_systems,
+        listed=frozenset(name for names in by_package.values() for name in names),
+        built=lambda symbols: {name for symbol in symbols for name in by_package.get(symbol, [])},
+    )
+
+
+def _offer_names(offers: Iterable[Offer]) -> set[str]:
+    return {name for offer in offers for name in _core_names(offer.emulator, offer.core)}
+
+
+def registered_files(registry: Registry) -> SystemList:
+    """The system list of a tree whose packages register their emulators
+    (Batocera 44): a board builds what the files of its packages offer."""
+    every = registry.offers()
+    return SystemList(
+        offered=offered_systems(every),
+        listed=frozenset(_offer_names(every)),
+        built=lambda symbols: _offer_names(registry.offers(symbols)),
+    )
 
 
 # RetroArch's core downloader fetches from DEFAULT_BUILDBOT_SERVER_URL, which
@@ -350,7 +400,8 @@ class BuildSelection:
     every es_systems name some board builds and `listed` every name
     es_systems ties to a package, `symbols` every symbol some board ends up
     with, and `packages` the config symbol each package folder of the tree
-    defines.
+    defines. `offered` is the system list in the shape of es_systems.yml
+    (SystemList).
     """
 
     targets: dict[str, dict]
@@ -358,6 +409,7 @@ class BuildSelection:
     listed: frozenset[str]
     symbols: frozenset[str]
     packages: dict[str, str]
+    offered: Mapping[str, dict] = field(default_factory=dict)
 
 
 def _sourced(text: str) -> list[str]:
@@ -402,9 +454,52 @@ class Scraper(BaseTargetScraper):
     def __init__(self, url: str = "") -> None:
         super().__init__(url=url or f"https://github.com/{self.REPO}")
         self.tag = ""
+        self._listing: tuple[str, list[str]] | None = None
 
     def _raw(self, path: str) -> str:
         return f"https://raw.githubusercontent.com/{self.REPO}/{self.tag}/{path}"
+
+    def _paths(self) -> list[str]:
+        """Every path of the tree at the tag, listed once."""
+        if self._listing is None or self._listing[0] != self.tag:
+            self._listing = (self.tag, [e["path"] for e in github_tree(self.REPO, self.tag)])
+        return self._listing[1]
+
+    def _texts(self, paths: list[str]) -> dict[str, str]:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            return dict(zip(paths, pool.map(lambda path: fetch_text(self._raw(path)), paths)))
+
+    def _registry(self) -> Registry:
+        """The info files the packages of the tree register. A file no .mk
+        registers is named and left out: the build never reads it."""
+        try:
+            registry, unregistered = tree_registry(self._paths(), self._texts)
+        except RuntimeError as e:
+            raise RuntimeError(f"{self.tag}: {e}") from e
+        for path in unregistered:
+            print(f"  registered by no package at {self.tag}: {path}", file=sys.stderr)
+        return registry
+
+    def _system_list(self) -> SystemList:
+        """The emulators the tree offers: es_systems.yml's own list, else
+        the files its packages register."""
+        print("  fetching es_systems.yml...", file=sys.stderr)
+        es_systems_url = self._raw(self.ES_SYSTEMS_PATH)
+        es_text = fetch_text(es_systems_url)
+        if not es_text:
+            raise RuntimeError(f"empty es_systems.yml from {es_systems_url}")
+        listing = required_packages(es_systems_data(es_text))
+        if listing is None:
+            print("  es_systems.yml names no emulator, reading the registered files...",
+                  file=sys.stderr)
+            listing = registered_files(self._registry())
+        print(f"  {len(listing.listed)} emulator names tied to a package", file=sys.stderr)
+        if not listing.listed:
+            raise RuntimeError(
+                f"no emulator at {self.tag}: {es_systems_url} names none "
+                "and no package registers one"
+            )
+        return listing
 
     def _list_boards(self) -> list[str]:
         """List <prefix>*.board files from configs/ via GitHub API."""
@@ -490,15 +585,16 @@ class Scraper(BaseTargetScraper):
 
     def _shipped_retroarch_cfgs(self) -> dict[str, str]:
         """Every retroarch.cfg the tree ships, its submodules included."""
-        repos = [("", self.REPO, self.tag)]
+        trees = [("", self.REPO, self.tag, self._paths())]
         for prefix, repo in self.SUBMODULES.items():
-            repos.append((prefix, repo, submodule_commit(self.REPO, prefix.rstrip("/"), self.tag)))
+            ref = submodule_commit(self.REPO, prefix.rstrip("/"), self.tag)
+            trees.append((prefix, repo, ref, [e["path"] for e in github_tree(repo, ref)]))
         found: dict[str, str] = {}
-        for prefix, repo, ref in repos:
-            for entry in github_tree(repo, ref):
-                if re.search(r"(^|/)retroarch\.cfg$", entry["path"]):
-                    raw = f"https://raw.githubusercontent.com/{repo}/{ref}/{entry['path']}"
-                    found[prefix + entry["path"]] = fetch_text(raw)
+        for prefix, repo, ref, paths in trees:
+            for path in paths:
+                if re.search(r"(^|/)retroarch\.cfg$", path):
+                    raw = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
+                    found[prefix + path] = fetch_text(raw)
         return found
 
     def _buildroot_rules(self) -> list[tuple[str, str, str]]:
@@ -538,18 +634,7 @@ class Scraper(BaseTargetScraper):
             raise RuntimeError(f"no 'select BR2_PACKAGE_*' lines parsed from {self.CONFIG_IN_PATH}")
         rules += self._buildroot_rules()
 
-        print("  fetching es_systems.yml...", file=sys.stderr)
-        es_systems_url = self._raw(self.ES_SYSTEMS_PATH)
-        es_text = fetch_text(es_systems_url)
-        if not es_text:
-            raise RuntimeError(f"empty es_systems.yml from {es_systems_url}")
-        package_to_emulators = _parse_es_systems(es_text)
-        print(
-            f"  parsed {len(package_to_emulators)} package->emulator mappings",
-            file=sys.stderr,
-        )
-        if not package_to_emulators:
-            raise RuntimeError(f"no package->emulator mappings parsed from {es_systems_url}")
+        listing = self._system_list()
         images_by_flag = _parse_images(config_in_text)
         if not images_by_flag:
             raise RuntimeError(f"no target image list parsed from {self.CONFIG_IN_PATH}")
@@ -576,11 +661,7 @@ class Scraper(BaseTargetScraper):
                 continue
             symbols |= selected_packages
 
-            # Map selected packages to emulator names via es_systems.yml
-            emulators: set[str] = set()
-            for pkg in selected_packages:
-                for emu in package_to_emulators.get(pkg, []):
-                    emulators.add(emu)
+            emulators = listing.built(selected_packages)
 
             arch = _arch_from_flag(primary_flag, board_flags)
             targets[target_key] = {
@@ -601,9 +682,10 @@ class Scraper(BaseTargetScraper):
         return BuildSelection(
             targets=targets,
             emulators=frozenset(c for entry in targets.values() for c in entry["cores"]),
-            listed=frozenset(n for names in package_to_emulators.values() for n in names),
+            listed=listing.listed,
             symbols=frozenset(symbols),
             packages=_package_symbols(files),
+            offered=listing.offered,
         )
 
     def fetch_targets(self) -> dict:

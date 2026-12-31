@@ -1,16 +1,21 @@
-"""The systems and cores Batocera's es_systems.yml offers."""
+"""The systems and cores Batocera's es_systems.yml offers.
+
+Every reader takes the file's text, or the mapping of a list already read:
+a tree whose packages register their emulators gives the same shape through
+emulator_info.offered_systems.
+"""
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 
 from model.safeparse import yaml_load_upstream
 
 
-def es_systems_data(text: str) -> dict:
+def es_systems_data(text: str | Mapping) -> Mapping:
     """es_systems.yml as a mapping, ValueError when it is not one."""
-    data = yaml_load_upstream(text)
-    if not isinstance(data, dict):
+    data = text if isinstance(text, Mapping) else yaml_load_upstream(text)
+    if not isinstance(data, Mapping):
         raise ValueError("es_systems.yml is not a mapping")
     return data
 
@@ -35,7 +40,7 @@ def system_entries(spec: object) -> Iterator[tuple[str, str | None, dict | None]
             yield str(emulator), core, item
 
 
-def es_systems_entries(text: str) -> Iterator[tuple[str, str, str | None, dict | None]]:
+def es_systems_entries(text: str | Mapping) -> Iterator[tuple[str, str, str | None, dict | None]]:
     """(system, emulator, core, core spec) for every core es_systems.yml offers.
 
     `emulator` is `libretro` for a libretro core. Any other emulator is its
@@ -47,7 +52,7 @@ def es_systems_entries(text: str) -> Iterator[tuple[str, str, str | None, dict |
             yield str(system), emulator, core, item
 
 
-def es_systems_emulators(text: str) -> tuple[set[str], set[str]]:
+def es_systems_emulators(text: str | Mapping) -> tuple[set[str], set[str]]:
     """Every core es_systems.yml offers, and those that run standalone.
 
     configgen-defaults.yml only names the one picked by default, so
@@ -66,7 +71,7 @@ def es_systems_emulators(text: str) -> tuple[set[str], set[str]]:
     return cores, standalone
 
 
-def es_systems_libretro(text: str) -> set[str]:
+def es_systems_libretro(text: str | Mapping) -> set[str]:
     """The cores es_systems.yml offers under `libretro:` for some system."""
     return {
         core for _system, emulator, core, _spec in es_systems_entries(text)
@@ -74,7 +79,7 @@ def es_systems_libretro(text: str) -> set[str]:
     }
 
 
-def es_systems_libretro_systems(text: str, dropped: set[str]) -> dict[str, list[str]]:
+def es_systems_libretro_systems(text: str | Mapping, dropped: set[str]) -> dict[str, list[str]]:
     """libretro core -> the systems es_systems.yml offers it under `libretro:`.
 
     configgen hands a libretro core /userdata/saves/<system> at each launch
@@ -90,7 +95,7 @@ def es_systems_libretro_systems(text: str, dropped: set[str]) -> dict[str, list[
 
 
 def es_systems_by_system(
-    es_systems_text: str, defaults_text: str, dropped: set[str],
+    es_systems_text: str | Mapping, defaults_text: str, dropped: set[str],
     built: Callable[[str], bool] | None = None,
 ) -> dict[str, list[str]]:
     """system -> the cores es_systems.yml offers it, in the file's order.

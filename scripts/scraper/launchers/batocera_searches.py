@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import ast
 
-from .batocera_configgen import Configgen, _config_option, _path_value
+from .batocera_configgen import CONFIGGEN_DIALECT, Configgen, _config_option, _path_value
 from .configgen import (
     Launcher,
     Source,
@@ -21,14 +21,14 @@ from .configgen import (
 LANGUAGE_PLACEHOLDER = "L"
 
 
-def option_names(node: ast.AST) -> list[str]:
-    """Options a node reads: system.config.get*(o), system.config[o], system.isOptSet(o)."""
+def option_names(node: ast.AST, config: str = CONFIGGEN_DIALECT.config) -> list[str]:
+    """Options a node reads: <config>.get*(o), <config>[o], system.isOptSet(o)."""
     found: list[str] = []
     for child in ast.walk(node):
-        option = _config_option(child)
+        option = _config_option(child, config)
         if option is None and (
             isinstance(child, ast.Subscript)
-            and ast.unparse(child.value) == "system.config"
+            and ast.unparse(child.value) == config
             and isinstance(child.slice, ast.Constant)
         ):
             option = (str(child.slice.value), None)
@@ -62,17 +62,18 @@ def _raise_message(source: Source, scope: ast.AST, guard: str | None) -> str:
 
 
 def _string_lists(source: Source, node: ast.AST, what: str) -> dict[str, list[str]]:
+    """A literal mapping of name lists, written as lists or as tuples."""
     value = source.literal(node, what)
     if not (
         isinstance(value, dict)
         and value
         and all(
-            isinstance(v, list) and v and all(isinstance(n, str) for n in v)
+            isinstance(v, (list, tuple)) and v and all(isinstance(n, str) for n in v)
             for v in value.values()
         )
     ):
         source.fail(f"{what} is not a mapping of name lists")
-    return value
+    return {key: list(names) for key, names in value.items()}
 
 
 def duckstation(cg: Configgen) -> list[Launcher]:

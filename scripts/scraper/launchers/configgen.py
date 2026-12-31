@@ -10,7 +10,12 @@ from __future__ import annotations
 import ast
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
-from typing import Any, ClassVar, NoReturn, Protocol
+from typing import Any, ClassVar, NoReturn, Protocol, Union
+
+# A def or an async def: Batocera's launch code builds its command in
+# `async def configure` since Batocera 44.
+ROUTINES = (ast.FunctionDef, ast.AsyncFunctionDef)
+Routine = Union[ast.FunctionDef, ast.AsyncFunctionDef]
 
 
 class LauncherShapeError(ValueError):
@@ -126,6 +131,16 @@ class Source:
             self.fail(f"expected one function {name}, found {len(found)}")
         return found[0]
 
+    def routine(self, name: str) -> Routine:
+        """The one def or async def of that name."""
+        found = [
+            node for node in ast.walk(self.tree)
+            if isinstance(node, ROUTINES) and node.name == name
+        ]
+        if len(found) != 1:
+            self.fail(f"expected one function {name}, found {len(found)}")
+        return found[0]
+
     def assignment(self, name: str, scope: ast.AST | None = None) -> Assignment:
         found = [
             Assignment(node, assigned[1]) for node in ast.walk(scope or self.tree)
@@ -202,7 +217,7 @@ def _locate(
     return None
 
 
-def _outermost(scope: ast.FunctionDef, node: ast.AST) -> ast.stmt:
+def _outermost(scope: Routine, node: ast.AST) -> ast.stmt:
     """The statement of the function body that contains `node`."""
     for stmt in scope.body:
         if any(child is node for child in ast.walk(stmt)):
@@ -252,10 +267,10 @@ def _enclosing_test(scope: ast.AST, node: ast.AST) -> str | None:
     return None
 
 
-def _innermost_function(src: Source, node: ast.stmt | ast.expr) -> ast.FunctionDef:
+def _innermost_function(src: Source, node: ast.stmt | ast.expr) -> Routine:
     holders = [
         f for f in ast.walk(src.tree)
-        if isinstance(f, ast.FunctionDef) and any(child is node for child in ast.walk(f))
+        if isinstance(f, ROUTINES) and any(child is node for child in ast.walk(f))
     ]
     if not holders:
         src.fail(f"line {node.lineno} is outside any function")

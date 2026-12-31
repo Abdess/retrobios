@@ -24,6 +24,7 @@ from model.launcherrecords import emulator_names, join_emulators
 from .configgen import (
     Launcher,
     LauncherShapeError,
+    Source,
     end_line,
     _assigned_name,
     _calls,
@@ -89,12 +90,25 @@ CONFIG_DIRECTORY_GENERATORS = (
 )
 
 
+def written_directories(src: Source, bios: str) -> list[tuple[str, str, ast.Call]]:
+    """(directory, passes_to, call) for each file.write("<line naming a BIOS directory>")."""
+    inside = re.compile(rf"{re.escape(bios.rstrip('/'))}(?:/[^\s\"';]*)?")
+    found: list[tuple[str, str, ast.Call]] = []
+    for call in _calls(src.tree, attr="write"):
+        text = call.args[0] if len(call.args) == 1 else None
+        if isinstance(text, ast.Constant) and isinstance(text.value, str):
+            line = text.value.strip()
+            named = inside.search(line)
+            if named:
+                found.append((named.group(0), f"written: {line}", call))
+    return found
+
+
 def config_directories(
     cg: Configgen, modules: Iterable[str] = CONFIG_DIRECTORY_GENERATORS
 ) -> list[Launcher]:
     """file.write("<line naming a BIOS directory>") and settings.save(key, <BIOS directory>)."""
     prefix = cg.bios.rstrip("/")
-    inside = re.compile(rf"{re.escape(prefix)}(?:/[^\s\"';]*)?")
     launchers: list[Launcher] = []
     for module in modules:
         src = cg.generator(module)
@@ -104,14 +118,7 @@ def config_directories(
             value = _path_value(getattr(node, "value", None), constants)
             if name is not None and value is not None:
                 constants[name] = value
-        found: list[tuple[str, str, ast.Call]] = []
-        for call in _calls(src.tree, attr="write"):
-            text = call.args[0] if len(call.args) == 1 else None
-            if isinstance(text, ast.Constant) and isinstance(text.value, str):
-                line = text.value.strip()
-                named = inside.search(line)
-                if named:
-                    found.append((named.group(0), f"written: {line}", call))
+        found = written_directories(src, cg.bios)
         for call in _calls(src.tree, attr="save"):
             if len(call.args) != 2 or not isinstance(call.args[0], ast.Constant):
                 continue

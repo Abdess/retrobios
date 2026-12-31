@@ -1,0 +1,5 @@
+file_extensions: [zip, 7z]
+systems:
+  - mame
+  - name: cdi
+    disabled: true

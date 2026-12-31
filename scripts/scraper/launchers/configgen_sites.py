@@ -4,7 +4,7 @@ A generator names a BIOS path in a command line, a config key, an
 environment variable, a copy or a presence test. bios_sites() reads each of
 those uses with ast, and a GenericSites spec says whether the path is a file
 or a directory. KNULLI reads most of its generators this way, Batocera its
-MAME search paths."""
+MAME search paths, and the folders its batocera-launch classes hand over."""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from model.launcherrecords import join_emulators
-from .batocera_configgen import Configgen, _path_value
-from .configgen import Launcher, Source, _assigned_name, end_line
+from .batocera_configgen import CONFIGGEN_DIALECT, LauncherTree, _path_value
+from .configgen import ROUTINES, Launcher, Routine, Source, _assigned_name, end_line
 
 
 def _bound(node: ast.AST) -> ast.expr | None:
@@ -60,7 +60,7 @@ class GenericSites:
 
 
 # The names configgen gives the command it builds.
-COMMAND_NAMES = {"commandArray", "commandLine"}
+COMMAND_NAMES = CONFIGGEN_DIALECT.command
 
 
 @dataclass
@@ -81,7 +81,7 @@ class _Site:
 class _Reader:
     """The BIOS path uses of one generator module."""
 
-    def __init__(self, cg: Configgen, src: Source) -> None:
+    def __init__(self, cg: LauncherTree, src: Source) -> None:
         self.cg = cg
         self.src = src
         self.bios = cg.bios.rstrip("/")
@@ -90,7 +90,7 @@ class _Reader:
         for parent in ast.walk(src.tree):
             for child in ast.iter_child_nodes(parent):
                 self.parents[id(child)] = parent
-        self.constants = dict(cg.paths)
+        self.constants = {**cg.paths, **cg.module_constants(src.path)}
         folder = src.path.rsplit("/", 1)[0]
         for node in src.tree.body:
             if (
@@ -182,11 +182,11 @@ class _Reader:
                 return self._literal_list(_bound(bound[0]), scope_of)
         return None
 
-    def function_of(self, node: ast.AST) -> ast.FunctionDef | None:
+    def function_of(self, node: ast.AST) -> Routine | None:
         current: ast.AST | None = node
         while current is not None:
             current = self.parents.get(id(current))
-            if isinstance(current, ast.FunctionDef):
+            if isinstance(current, ROUTINES):
                 return current
         return None
 
@@ -231,7 +231,7 @@ class _Reader:
         tests: list[str] = []
         spans: list[tuple[int, int]] = []
         child, parent = node, self.parents.get(id(node))
-        while parent is not None and not isinstance(parent, ast.FunctionDef):
+        while parent is not None and not isinstance(parent, ROUTINES):
             if isinstance(parent, ast.If) and child is not parent.test:
                 spans.append(self.src.span(parent.test))
                 text = ast.unparse(parent.test)
@@ -292,10 +292,11 @@ class _Reader:
         yield node, *self.consumer(node, value)
 
     def _command_line(self, display: ast.List | ast.Tuple) -> bool:
-        """Whether a list display is (part of) the command configgen runs.
+        """Whether a list display is (part of) the command the launcher runs.
 
-        It is assigned or added to commandArray (or commandLine for the
-        libretro MAME cmd file), or it starts with an absolute binary path.
+        It is assigned or added to the command list (the tree's dialect
+        names it: commandArray, or commandLine for the libretro MAME cmd
+        file), or it starts with an absolute binary path.
         """
         first = display.elts[0] if display.elts else None
         if isinstance(first, ast.Constant) and str(first.value).startswith("/"):
@@ -304,7 +305,7 @@ class _Reader:
         targets: list[ast.expr] = []
         if isinstance(holder, ast.Assign):
             targets = holder.targets
-        elif isinstance(holder, ast.AugAssign):
+        elif isinstance(holder, (ast.AugAssign, ast.AnnAssign)):
             targets = [holder.target]
         elif (
             isinstance(holder, ast.Call)
@@ -315,7 +316,7 @@ class _Reader:
         names = {
             ast.unparse(t.value if isinstance(t, ast.Subscript) else t) for t in targets
         }
-        return bool(names & COMMAND_NAMES)
+        return bool(names & self.cg.dialect.command)
 
     def local_value(self, name: ast.Name) -> str | None:
         """The BIOS path a local name is bound to once in its function."""
@@ -378,7 +379,7 @@ class _Reader:
         if (
             attr == "append"
             and isinstance(receiver, ast.Name)
-            and receiver.id in COMMAND_NAMES
+            and receiver.id in self.cg.dialect.command
             and isinstance(node, ast.JoinedStr)
             and isinstance(node.values[0], ast.Constant)
         ):
@@ -398,7 +399,13 @@ class _Reader:
         holder = self.parents.get(id(parent))
         is_env = (
             isinstance(holder, ast.keyword) and holder.arg == "env"
-        ) or (holder is not None and _assigned_name(holder) == "env")
+        ) or (holder is not None and _assigned_name(holder) == "env") or (
+            # Command(args, {KEY: value}): the environment, given by position.
+            isinstance(holder, ast.Call)
+            and ast.unparse(holder.func) == "Command"
+            and len(holder.args) > 1
+            and holder.args[1] is parent
+        )
         return (f"environment {key.value!s}" if is_env else str(key.value)), None
 
     def sites(self) -> list[_Site]:
@@ -432,7 +439,7 @@ class _Reader:
         self, read: ast.AST, value: str, passes_to: str, kind: str | None, defined: ast.AST
     ) -> _Site:
         tests, spans = self.conditions(read, guards=kind == "copies")
-        lines = [self.src.span(self.statement_of(read)), *spans]
+        lines = [self._cited(read), *spans]
         if defined is not read:
             # A path bound in one branch and read after the if: the branch
             # that bound it is a condition of the read.
@@ -443,6 +450,22 @@ class _Reader:
             value, passes_to, kind, lines, tests, self.cores(read), self._expands(read),
             self.copy_sources.get(id(read)),
         )
+
+    def _cited(self, read: ast.AST) -> tuple[int, int]:
+        """The lines a use is cited by: its statement, or the flag and value
+        of a command list, the key and value of a mapping, when the display
+        holding them runs over several lines."""
+        parent = self.parents.get(id(read))
+        if isinstance(parent, (ast.List, ast.Tuple)) and isinstance(read, ast.expr):
+            index = next(i for i, e in enumerate(parent.elts) if e is read)
+            previous = parent.elts[index - 1] if index else None
+            if isinstance(previous, ast.Constant) and str(previous.value).startswith("-"):
+                return previous.lineno, end_line(read)
+        if isinstance(parent, ast.Dict) and isinstance(read, ast.expr):
+            key = next((k for k, v in zip(parent.keys, parent.values) if v is read), None)
+            if key is not None:
+                return key.lineno, end_line(read)
+        return self.src.span(self.statement_of(read))
 
     def _guard_site(self, read: ast.AST, value: str) -> _Site:
         """A presence test whose if body is the only consumer of the path."""
@@ -473,7 +496,7 @@ class _Reader:
         return found
 
 
-def _caller_cores(cg: Configgen, caller: tuple[str, str]) -> list[str]:
+def _caller_cores(cg: LauncherTree, caller: tuple[str, str]) -> list[str]:
     path, function = caller
     src = cg.source(f"{cg.generators}/{path}")
     for node in ast.walk(src.tree):
@@ -487,14 +510,13 @@ def _caller_cores(cg: Configgen, caller: tuple[str, str]) -> list[str]:
     return src.fail(f"no core test calls {function}")
 
 
-def bios_sites(cg: Configgen, spec: GenericSites) -> list[Launcher]:
+def bios_sites(cg: LauncherTree, spec: GenericSites) -> list[Launcher]:
     """One record per BIOS path and consumer of a generator module."""
     src = cg.source(f"{cg.generators}/{spec.path}")
     reader = _Reader(cg, src)
     sites = reader.sites()
     if not sites:
         src.fail("hands over no /userdata/bios path")
-    module = spec.path.removesuffix(".py").replace("/", ".")
     caller_cores = _caller_cores(cg, spec.caller) if spec.caller else []
     grouped: dict[tuple[str, str, str, tuple[str, ...]], list[_Site]] = {}
     for site in sites:
@@ -504,7 +526,7 @@ def bios_sites(cg: Configgen, spec: GenericSites) -> list[Launcher]:
         emulator = (
             spec.emulator
             or join_emulators(site.cores or caller_cores)
-            or (cg.emulator(module) if spec.build == "standalone" else "")
+            or (cg.emulator_of(spec.path) if spec.build == "standalone" else "")
         )
         if not emulator:
             src.fail(f"no core runs the {site.passes_to} use at line {site.lines[0][0]}")

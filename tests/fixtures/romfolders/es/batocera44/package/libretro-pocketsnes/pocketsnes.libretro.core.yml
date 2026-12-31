@@ -1,0 +1,8 @@
+file_extensions: [smc, zip]
+systems:
+  - name: snes
+    file_extensions:
+      add:
+        - fig
+      remove:
+        - zip

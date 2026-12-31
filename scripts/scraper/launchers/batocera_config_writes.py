@@ -5,10 +5,11 @@ from __future__ import annotations
 import ast
 from collections.abc import Callable
 
-from .batocera_configgen import Configgen, _path_value
+from .batocera_configgen import Configgen, LauncherTree, _path_value
 from .batocera_searches import option_names
 from .configgen import (
     Launcher,
+    Routine,
     Source,
     _assigned_name,
     _calls,
@@ -21,7 +22,7 @@ from .configgen import (
 )
 
 
-def _config_writes(cg: Configgen, src: Source, emulator: str) -> Launcher:
+def _config_writes(cg: LauncherTree, src: Source, emulator: str) -> Launcher:
     """parser.set(section, key, <path under BIOS>) calls of one module."""
     writes = []
     for call in _calls(src.tree, attr="set"):
@@ -67,10 +68,13 @@ def mupen64plus(cg: Configgen) -> list[Launcher]:
 
 
 def melonds(cg: Configgen) -> list[Launcher]:
-    """One record per base_config section whose values are BIOS paths."""
     module = "melonds.melondsGenerator"
-    src = cg.generator(module)
-    generate = src.function("generate")
+    return external_bios_sections(cg, cg.generator(module), cg.emulator(module))
+
+
+def external_bios_sections(cg: LauncherTree, src: Source, emulator: str) -> list[Launcher]:
+    """One record per base_config section whose values are BIOS paths."""
+    generate = src.routine(cg.dialect.entry)
     base = src.assignment("base_config", generate)
     if not isinstance(base.value, ast.Dict):
         src.fail("base_config is not a dict display")
@@ -78,7 +82,7 @@ def melonds(cg: Configgen) -> list[Launcher]:
         node for node in ast.walk(generate)
         if isinstance(node, ast.Assign)
         and ast.unparse(node.targets[0]).startswith("base_config['Emu']['ConsoleType']")
-        and option_names(node.value)
+        and option_names(node.value, cg.dialect.config)
     ]
     enabled = [
         (key, value) for key, value in zip(base.value.keys, base.value.values)
@@ -88,8 +92,10 @@ def melonds(cg: Configgen) -> list[Launcher]:
         )
     ]
     if len(console) != 1 or len(enabled) != 1:
-        src.fail("generate no longer sets Emu.ConsoleType from an option with external BIOS on")
-    option = option_names(console[0].value)[0]
+        src.fail(
+            f"{cg.dialect.entry} no longer sets Emu.ConsoleType from an option with external BIOS on"
+        )
+    option = option_names(console[0].value, cg.dialect.config)[0]
     enabled_key, enabled_value = enabled[0]
     if enabled_key is None:
         src.fail("base_config unpacks the section that enables the external BIOS")
@@ -106,7 +112,7 @@ def melonds(cg: Configgen) -> list[Launcher]:
             continue
         section = str(key.value)
         launchers.append(Launcher(
-            emulator=cg.emulator(module), build="standalone", kind="fixed_name",
+            emulator=emulator, build="standalone", kind="fixed_name",
             names=[name for _k, name in entries], case_insensitive=False,
             search_dir=cg.bios,
             passes_to=", ".join(f"{section}.{k}" for k, _n in entries),
@@ -123,11 +129,14 @@ def melonds(cg: Configgen) -> list[Launcher]:
 
 
 def x16emu(cg: Configgen) -> list[Launcher]:
-    """A command-line flag followed by a path under BIOS."""
     module = "x16emu.x16emuGenerator"
-    src = cg.generator(module)
+    return flagged_files(cg, cg.generator(module), cg.emulator(module))
+
+
+def flagged_files(cg: LauncherTree, src: Source, emulator: str) -> list[Launcher]:
+    """A command-line flag followed by a path under BIOS."""
     found = []
-    for node in ast.walk(src.function("generate")):
+    for node in ast.walk(src.routine(cg.dialect.entry)):
         if isinstance(node, ast.List):
             for flag, value in zip(node.elts, node.elts[1:]):
                 name = cg.bios_name(value)
@@ -140,7 +149,7 @@ def x16emu(cg: Configgen) -> list[Launcher]:
     if not found:
         src.fail("the command line passes no /userdata/bios path")
     return [Launcher(
-        emulator=cg.emulator(module), build="standalone", kind="fixed_name",
+        emulator=emulator, build="standalone", kind="fixed_name",
         names=[name for _f, _t, _v, name in found], case_insensitive=False,
         search_dir=cg.bios,
         passes_to=", ".join(f"command line {text}" for _f, text, _v, _n in found),
@@ -169,7 +178,7 @@ def gsplus(cg: Configgen) -> list[Launcher]:
     )]
 
 
-def system_branches(scope: ast.FunctionDef) -> list[tuple[str, ast.If]]:
+def system_branches(scope: Routine) -> list[tuple[str, ast.If]]:
     """(system, branch) for each `if system.name == "<name>":` of an if/elif chain."""
     branches: list[tuple[str, ast.If]] = []
     for node in ast.walk(scope):
@@ -188,7 +197,7 @@ def system_branches(scope: ast.FunctionDef) -> list[tuple[str, ast.If]]:
 
 
 def _guard_message(
-    src: Source, scope: ast.FunctionDef, test: Callable[[ast.expr], bool], what: str
+    src: Source, scope: Routine, test: Callable[[ast.expr], bool], what: str
 ) -> tuple[ast.If, ast.JoinedStr]:
     """The `if not <test>: raise X(f"...")` statement and its message."""
     found = [

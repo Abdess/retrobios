@@ -8,8 +8,9 @@ installer never scans them.
 
 Formats, by the shape of the source:
 
-- `batocera-es`: es_systems.yml plus configgen-defaults.yml and its per-board
-  files (Batocera, KNULLI).
+- `batocera-es`: es_systems.yml plus the launcher's defaults file and its
+  per-board files (Batocera, KNULLI). Since Batocera 44 the emulators of a
+  system come from the files its packages register.
 - `es-xml`: a static es_systems.cfg (AmberELEC, CHAos, PAN4ELEC, ArkOS,
   dArkOS, RetroBat).
 - `es-json`: EmuELEC's es_systems.json, turned into the XML at build time.
@@ -28,9 +29,12 @@ import html
 import json
 import re
 
+from collections.abc import Mapping
+
 from model.romfolders import DEFAULT_ROW_SOURCE, format_ref
 from model.safeparse import parse_untrusted_xml, yaml_load_upstream
 
+from ..emulator_info import offered_systems, tree_registry
 from . import Fetcher, SourceError, register
 
 
@@ -106,7 +110,7 @@ def extension_list(raw: str | list | None) -> list[str]:
 
 
 def _yaml_or_link(fetcher: Fetcher, key: str, directory: str, name: str) -> tuple[dict, str, str]:
-    """A configgen file, following a git symlink the raw route serves as text."""
+    """A defaults file, following a git symlink the raw route serves as text."""
     path = f"{directory}/{name}"
     text = fetcher.text(key, path)
     data = yaml_load_upstream(text)
@@ -119,15 +123,66 @@ def _yaml_or_link(fetcher: Fetcher, key: str, directory: str, name: str) -> tupl
     return data, text, path
 
 
+def _defaults_file(params: dict) -> tuple[str, str]:
+    """The directory and the name of the file that holds each system's
+    default: `defaults` names it, `configgen_dir` is the directory of
+    configgen-defaults.yml (Batocera until 43, KNULLI)."""
+    path = params.get("defaults") or f"{params['configgen_dir']}/configgen-defaults.yml"
+    directory, _, name = path.rpartition("/")
+    return directory, name
+
+
+def _board_defaults(
+    fetcher: Fetcher, key: str, directory: str, name: str
+) -> dict[str, tuple[dict, dict[str, int], str]]:
+    """Each board's file beside the defaults: `<stem>-<board>.yml`."""
+    prefix = f"{name[:-len('.yml')]}-"
+    boards: dict[str, tuple[dict, dict[str, int], str]] = {}
+    for path in fetcher.tree(key, f"{directory}/{prefix}"):
+        board_file = path.rsplit("/", 1)[-1]
+        if not board_file.endswith(".yml"):
+            continue
+        data, text, real = _yaml_or_link(fetcher, key, directory, board_file)
+        boards[board_file[len(prefix):-len(".yml")]] = (data, _top_key_lines(text), real)
+    return boards
+
+
+def _registered_systems(fetcher: Fetcher, key: str) -> Mapping[str, dict]:
+    """What the packages of the tree register, in the shape es_systems.yml
+    gave it: system -> `emulators` and `extensions`."""
+    try:
+        registry, _unregistered = tree_registry(
+            fetcher.tree(key), lambda paths: {path: fetcher.text(key, path) for path in paths}
+        )
+        return offered_systems(registry.offers())
+    except SourceError:
+        raise
+    except (RuntimeError, ValueError) as exc:
+        raise SourceError(f"registered emulators: {exc}") from exc
+
+
+def _system_offers(systems: dict, es_path: str, fetcher: Fetcher, key: str) -> Mapping[str, dict]:
+    """The emulators and extensions of each system: es_systems.yml's own
+    until Batocera 43, the files the packages register since
+    (registry.py `get_systems_metadata`)."""
+    if any(isinstance(system, dict) and system.get("emulators") for system in systems.values()):
+        return systems
+    offers = _registered_systems(fetcher, key)
+    if not offers:
+        raise SourceError(f"{es_path} names no emulator and no package registers one")
+    return offers
+
+
 @register("batocera-es")
 def batocera_es(spec: dict, fetcher: Fetcher) -> list[dict]:
     """es_systems.yml read the way batocera-es-system writes the XML.
 
     A system with no emulator and no `force` is never written
     (es_systems.py `_system_dict_to_xml`), `path` defaults to the key and an
-    absolute path leaves the roms root. The default core is configgen's:
-    the board file first, then configgen-defaults.yml (shared.py
-    ConfiggenDefaults.get).
+    absolute path leaves the roms root. A system the registry knows accepts
+    what its cores read, another one the `file_extensions` of the list. The
+    default core is the launcher's: the board file first, then the defaults
+    file (shared.py `Defaults.get`, `ConfiggenDefaults.get` until Batocera 43).
     """
     params = spec["params"]
     key = params.get("source", DEFAULT_ROW_SOURCE)
@@ -137,21 +192,17 @@ def batocera_es(spec: dict, fetcher: Fetcher) -> list[dict]:
     if not isinstance(systems, dict):
         raise SourceError(f"{es_path} is not a mapping")
     es_lines = _top_key_lines(es_text)
-    directory = params["configgen_dir"]
-    defaults, def_text, def_path = _yaml_or_link(fetcher, key, directory, "configgen-defaults.yml")
+    offers = _system_offers(systems, es_path, fetcher, key)
+    directory, defaults_name = _defaults_file(params)
+    defaults, def_text, def_path = _yaml_or_link(fetcher, key, directory, defaults_name)
     def_lines = _top_key_lines(def_text)
-    boards: dict[str, tuple[dict, dict[str, int], str]] = {}
-    for path in fetcher.tree(key, f"{directory}/configgen-defaults-"):
-        name = path.rsplit("/", 1)[-1]
-        if not name.endswith(".yml"):
-            continue
-        data, text, real = _yaml_or_link(fetcher, key, directory, name)
-        boards[name[len("configgen-defaults-"):-len(".yml")]] = (data, _top_key_lines(text), real)
+    boards = _board_defaults(fetcher, key, directory, defaults_name)
     rows: list[dict] = []
     for name, system in systems.items():
         if not isinstance(system, dict):
             continue
-        if not system.get("emulators") and not system.get("force"):
+        offer = offers.get(name)
+        if not (offer or {}).get("emulators") and not system.get("force"):
             continue
         folder = system.get("path", name)
         if not folder or str(folder).startswith("/"):
@@ -167,10 +218,11 @@ def batocera_es(spec: dict, fetcher: Fetcher) -> list[dict]:
         refs = [format_ref(key, es_path, es_lines.get(name))]
         if name in def_lines:
             refs.append(format_ref(key, def_path, def_lines[name]))
+        extensions = system.get("file_extensions") if offer is None else offer.get("extensions")
         rows.append({
             "folder": str(folder),
             "name": name,
-            "extensions": extension_list(system.get("extensions")),
+            "extensions": extension_list(extensions),
             "core": str(core) if core else None,
             "emulator": str(emulator) if emulator else None,
             "source_ref": "; ".join(refs),

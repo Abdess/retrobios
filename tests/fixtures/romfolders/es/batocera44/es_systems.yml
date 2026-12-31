@@ -1,0 +1,37 @@
+snes:
+  name: Super Nintendo
+  manufacturer: Nintendo
+  release: 1991
+  hardware: console
+mame:
+  name: MAME
+  manufacturer: Arcade
+  release: 1997
+  hardware: arcade
+cdi:
+  name: CD-i
+  manufacturer: Philips
+  release: 1991
+  hardware: console
+nogame:
+  name: Has no emulator
+  manufacturer: None
+  release: 2000
+  hardware: console
+  file_extensions: [jar]
+ports:
+  name: Ports
+  manufacturer: Ports
+  release: 2018
+  hardware: port
+  file_extensions: [sh, SquashFS]
+  path: ports
+  force: True
+library:
+  name: Library
+  manufacturer: Batocera
+  release: 2022
+  hardware: system
+  file_extensions: [pdf]
+  path: /userdata/library
+  force: True
