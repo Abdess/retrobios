@@ -10042,6 +10042,16 @@
    "sha256": "89538664963f68618f3e884328cb7c32864b05d635de0a3e59f51eb018f68fde",
    "size": 6828
   },
+  "799e2fc90d6bfd8cb74e331e04d5afd36f2f21a1": {
+   "crc32": "4f923a35",
+   "left": "2026-12-31",
+   "md5": "8f7ee14ccca8ae3dd8c759497af3f09b",
+   "name": "apple2gs.zip",
+   "path": "bios/Apple/Apple II/apple2gs.zip",
+   "sha256": "c2137ea284c104c44e01747888033bd79a1e5de136fef74d7f5b2f1e5b5bb6fc",
+   "size": 174124,
+   "successor": "9f05b659179fe66cfae9f822c266efccb91a8065"
+  },
   "79edae30f429953e83d67bf0dc3ef249c984fa7c": {
    "crc32": "bcf457b5",
    "left": "2026-10-20",
