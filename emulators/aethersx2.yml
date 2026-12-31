@@ -42,7 +42,7 @@ data_root:
 outside_data_root:
   - files: ["resources/"]
     note: "the resources folder is read from beside the program"
-    source_ref: "AetherSX2-release AetherSX2.app/Contents/Resources, aethersx2 v1.5-3668 xyz.aethersx2.android assets"
+    source_ref: "AetherSX2-release AetherSX2.app/Contents/Resources, 13930-v1.5-3668.apk assets"
 
 notes: |
   PlayStation 2 emulator for ARM, built on PCSX2 and carrying its own AArch64
@@ -53,8 +53,10 @@ notes: |
   asset set. Every name, path and size below was read from
   the three builds that were distributed: v1.5-3939 for Apple Silicon macOS,
   v1.5-3668 for Android, and v1.5-3606 for AArch64 Linux, which ROCKNIX
-  packaged as aethersx2-sa up to its 20261001 release and dropped in
-  20261101. The three agree throughout.
+  packaged as aethersx2-sa up to its 20261001 release. Since 20261202 that
+  package holds the launch script and the settings, and starts the copy of
+  the application placed in /storage/share/aethersx2-sa. The three agree
+  throughout.
   ref: aethersx2/pcsx2/CMakeLists.txt:1585, aethersx2/pcsx2/Mdec.cpp:1
 
   A BIOS image is required and boot stops without one. It belongs in the bios
@@ -107,7 +109,7 @@ notes: |
   and adds its Metal libraries. The Android build carries the shaders, fonts,
   icons and sounds as APK assets and draws its own interface.
   ref: AetherSX2-release AetherSX2.app/Contents/Resources,
-       aethersx2 v1.5-3668 xyz.aethersx2.android assets
+       13930-v1.5-3668.apk assets
 
 files:
   - name: ps2-0230a-20080220.bin

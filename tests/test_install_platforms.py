@@ -724,7 +724,7 @@ class RunsAgainstTheRealLists(unittest.TestCase, _LoopbackRun):
         dest = self.home / "psp"
         (dest / "PPSSPP").mkdir(parents=True)
         for repo_path in ("bios/Sony/PlayStation Portable/ppge_atlas.zim",
-                          "bios/Other/ppsspp/PPSSPP/ppge_atlas.meta"):
+                          "bios/Sony/PlayStation Portable/ppge_atlas.meta"):
             shutil.copy(REPO_ROOT / repo_path, dest / "PPSSPP")
         proc = _install_run(self.env, "--platform", "retroarch", "--dest", str(dest),
                             "--system", "sony-psp", "--check", "--no-input", "--verbose")

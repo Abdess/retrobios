@@ -2,7 +2,7 @@ emulator: "SM2-Emu"
 type: libretro
 core_classification: community_fork
 source: "https://github.com/Zer0one/sm2-emu-libretro"
-upstream: "https://github.com/dmanlfc/sm2-emu"
+upstream: "https://github.com/Keisho-Emu/Keisho"
 profiled_date: "2026-11-09"
 source_commit: "6b282b94e781e20b2b6d522d0dcef5974b7a5d84"
 upstream_commit: "8bb80c157b294c1229bd8c1054d13f87daab52c0"
@@ -18,9 +18,9 @@ systems:
   - sega-model2
 
 notes: |
-  A libretro port of dmanlfc's SM2-Emu, a Sega Model 2 emulator. The port
-  shares dmanlfc's history up to 8b3a468 (2026-09-09) and has taken later
-  upstream releases by hand, up to 0.9.56.
+  A libretro port of SM2-Emu, the Sega Model 2 emulator now named Keisho.
+  The port shares the emulator's history up to 8b3a468 (2026-09-09) and has
+  taken later upstream releases by hand, up to 0.9.56.
   ref: src/libretro/core.cpp:956-959
 
   The game list is games.xml, read from <system>/sm2-emu/. The core refuses

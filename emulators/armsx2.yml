@@ -57,10 +57,6 @@ outside_data_root:
     systems: [android]
     note: "the Android app copies the picked file to lsfg/ of its internal storage"
     source_ref: "source platforms/android/app/src/github/java/com/armsx2/ui/common/LsfgSection.kt:100-104"
-  - files: ["<driver>.zip"]
-    systems: [android]
-    note: "the Android app unpacks a driver pack into drivers/ of its internal storage"
-    source_ref: "source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:285-286"
 
 pin_build:
   - platform: rocknix

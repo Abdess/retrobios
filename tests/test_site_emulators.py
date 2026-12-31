@@ -53,6 +53,8 @@ from sitegen import runlinks
 from sitegen import runsections
 from sitegen import validate
 from resolve import layout
+from model.platforms import load_platform_config
+from model.registry import list_registered_platforms
 from sitegen.pageregistry import PageRegistry
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -531,10 +533,19 @@ class TheBuiltEmulatorPages(unittest.TestCase):
         page = self._html("emulators/aethersx2")
         self.assertRegex(page, r'Download <a href="[^"]*/systems/sony[^"]*#sha1-[0-9a-f]{12}"')
         # The command only where a setup launches AetherSX2 itself (KNULLI,
-        # ROCKNIX dropped the package in 20261101), never through RetroArch's
-        # folder, which the app never reads.
-        self.assertIn("With KNULLI:", page)
-        self.assertNotIn("RetroArch", page.split("Install this emulator", 1)[1].split("</details>", 1)[0])
+        # and ROCKNIX, whose 20261101 release had dropped the package), never
+        # through RetroArch's folder, which the app never reads.
+        block = page.split("Install this emulator", 1)[1].split("</details>", 1)[0]
+        setups = re.search(r"With ([^:<]+):", block)
+        self.assertIsNotNone(setups, block[:400])
+        launching = []
+        for key in list_registered_platforms(str(REPO_ROOT / "platforms")):
+            config = load_platform_config(key, str(REPO_ROOT / "platforms"))
+            if any(str(core).startswith("aethersx2") for core in config.get("standalone_cores") or []):
+                launching.append(str(config["platform"]))
+        self.assertIn("KNULLI", launching)
+        self.assertEqual(sorted(re.split(r", | or ", setups.group(1))), sorted(launching))
+        self.assertNotIn("RetroArch", block)
 
     def test_the_index_leaves_the_template_out(self):
         # 00_example has `role: test`: no page, no index row.
