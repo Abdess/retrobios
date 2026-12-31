@@ -393,6 +393,18 @@ class TestFetchRetry(unittest.TestCase):
                 forgehttp.download("https://host/f", Path(tmp) / "f", max_bytes=4)
             self.assertEqual(os.listdir(tmp), [])
 
+    def test_a_body_past_the_cap_has_its_own_error(self):
+        self._serve([b"x" * 11])
+        with self.assertRaises(forgehttp.ResponseTooLargeError) as caught:
+            forgehttp.fetch_body("https://host/x", max_bytes=10)
+        # Callers written against ValueError still catch it.
+        self.assertIsInstance(caught.exception, ValueError)
+        self.assertEqual(self.calls, 1)
+
+    def test_a_body_at_the_cap_is_read(self):
+        self._serve([b"x" * 10])
+        self.assertEqual(forgehttp.fetch_body("https://host/x", max_bytes=10), b"x" * 10)
+
     def test_exhausted_github_quota_is_not_waited(self):
         import email.message
 
@@ -1207,6 +1219,25 @@ class TestGitlabDirectoryArchive(unittest.TestCase):
             held = upstreamtree.cache_gitlab_directory(self.repo, "abc", "sys", self.tmp.name)
         self.assertEqual(held, {"sys/a/system.ini"})
         git.assert_called_once()
+
+    def test_an_archive_over_the_cap_falls_back_to_git(self):
+        # Recalbox 10.1.2 ships its bundled roms beside each system.ini:
+        # the archive of the systems directory is about 246 MB.
+        chunk = bytes(65536)
+        endless = mock.Mock(read=lambda size=-1: chunk)
+        with mock.patch.object(urllib.request, "urlopen", return_value=contextlib.nullcontext(endless)), \
+                mock.patch.object(forgehttp, "_exhausted_hosts", set()), \
+                mock.patch.object(upstreamtree, "_sparse_git_files", return_value={"sys/a/system.ini": "x"}) as git:
+            held = upstreamtree.cache_gitlab_directory(self.repo, "abc", "sys", self.tmp.name)
+        self.assertEqual(held, {"sys/a/system.ini"})
+        git.assert_called_once()
+
+    def test_another_value_error_does_not_reach_git(self):
+        with mock.patch.object(forgehttp, "fetch_body", side_effect=ValueError("not a size")), \
+                mock.patch.object(upstreamtree, "_sparse_git_files") as git, \
+                self.assertRaises(ValueError):
+            upstreamtree.cache_gitlab_directory(self.repo, "abc", "sys", self.tmp.name)
+        git.assert_not_called()
 
     def test_an_empty_archive_is_an_error_not_an_empty_directory(self):
         with mock.patch.object(forgehttp, "fetch_body", return_value=_tarball({"p/other/x": "y"})), \

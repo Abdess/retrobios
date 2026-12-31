@@ -225,7 +225,9 @@ def cache_gitlab_directory(
     system.ini files one raw URL at a time ran into HTTP 429 before the
     end. The archive endpoint serves the directory in one request, and when
     the API itself is refused, a shallow sparse git fetch does, since GitLab
-    does not count git traffic against that quota. Each file goes to the
+    does not count git traffic against that quota. The same fetch reads a
+    directory whose archive is larger than a response may be (Recalbox
+    10.1.2 keeps its bundled roms there, 246 MB). Each file goes to the
     cache `fetch_file` reads, and the list of paths is kept so a later run,
     offline included, knows what is absent. None when the list is not
     known (offline, never fetched).
@@ -238,7 +240,7 @@ def cache_gitlab_directory(
         return None
     try:
         files = _gitlab_archive_files(repo, sha, directory)
-    except forgehttp.RateLimitError:
+    except (forgehttp.RateLimitError, forgehttp.ResponseTooLargeError):
         files = _sparse_git_files(repo, sha, directory, cache_dir)
     if not files:
         raise forgehttp.UpstreamError(f"{repo.slug}@{sha[:8]}: nothing under {directory}")

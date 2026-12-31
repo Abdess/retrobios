@@ -67,6 +67,14 @@ class TruncatedListingError(UpstreamError):
     absence from it proves nothing."""
 
 
+class ResponseTooLargeError(ValueError):
+    """A body longer than the cap its reader was given.
+
+    A ValueError, as the cap always raised: the body is what the forge
+    serves, and asking again returns the same bytes.
+    """
+
+
 class GoneError(UpstreamError):
     """The upstream is not coming back.
 
@@ -195,7 +203,7 @@ class _Readable(Protocol):
 
 
 def read_limited(resp: _Readable, max_bytes: int = MAX_RESPONSE_SIZE) -> bytes:
-    """Read a response whole, ValueError past `max_bytes`."""
+    """Read a response whole, ResponseTooLargeError past `max_bytes`."""
     chunks: list[bytes] = []
     total = 0
     while True:
@@ -204,7 +212,7 @@ def read_limited(resp: _Readable, max_bytes: int = MAX_RESPONSE_SIZE) -> bytes:
             break
         total += len(chunk)
         if total > max_bytes:
-            raise ValueError(f"Response exceeds {max_bytes} byte limit")
+            raise ResponseTooLargeError(f"Response exceeds {max_bytes} byte limit")
         chunks.append(chunk)
     return b"".join(chunks)
 
@@ -271,7 +279,7 @@ def fetch_body(
     """Body of a GET, or None on 404, retried as open_retrying does.
 
     A failure raises UpstreamError (RateLimitError, GoneError), a body over
-    `max_bytes` ValueError.
+    `max_bytes` ResponseTooLargeError.
     """
     accept = "application/json" if accept_json else None
     req = urllib.request.Request(url, headers=forge_headers(url, accept, user_agent))
@@ -329,8 +337,9 @@ def download(
     file and two runs never interleave their bytes. Each attempt of
     open_retrying starts the scratch over: a stream cut midway is retried
     like a refused connection. `headers` add to or replace forge_headers().
-    A body past `max_bytes` raises ValueError. `accept` judges the finished
-    scratch by its path: refused, nothing is written and None is returned.
+    A body past `max_bytes` raises ResponseTooLargeError. `accept` judges
+    the finished scratch by its path: refused, nothing is written and None
+    is returned.
     A failure raises as open_retrying raises it.
     """
     request = urllib.request.Request(
@@ -343,7 +352,7 @@ def download(
             while chunk := resp.read(1 << 20):
                 total += len(chunk)
                 if max_bytes is not None and total > max_bytes:
-                    raise ValueError(f"{url}: response exceeds {max_bytes} byte limit")
+                    raise ResponseTooLargeError(f"{url}: response exceeds {max_bytes} byte limit")
                 out.write(chunk)
         return resp.headers
 
