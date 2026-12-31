@@ -619,16 +619,19 @@ class OpenmsxOnEachPlatform(unittest.TestCase):
         "retropie": {"share/systemroms": ("", "openmsx")},
     }
 
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.profile = load_emulator_profiles(str(REPO_ROOT / "emulators"))["openmsx"]
+    # The release each platform ships.
+    BUILDS = {
+        "batocera": "openmsx-21.0", "retrobat": "openmsx-20.0", "retropie": "openmsx-19.1",
+    }
 
     def test_each_platform_hands_openmsx_its_folder(self) -> None:
         for platform, expected in self.EXPECTED.items():
             with self.subTest(platform=platform):
                 cfg = load_platform_config(platform, str(REPO_ROOT / "platforms"))
                 self.assertEqual(
-                    standalone_bindings_for("openmsx", self.profile, platform_launches(cfg, REPO_PROFILES)),
+                    standalone_bindings_for(
+                        self.BUILDS[platform], REPO_PROFILES[self.BUILDS[platform]],
+                        platform_launches(cfg, REPO_PROFILES)),
                     expected,
                 )
 
@@ -637,9 +640,13 @@ class OpenmsxOnEachPlatform(unittest.TestCase):
             with self.subTest(platform=platform):
                 cfg = load_platform_config(platform, str(REPO_ROOT / "platforms"))
                 (view, _standalone), = platform_layouts(
-                    "openmsx", self.profile, platform_launches(cfg, REPO_PROFILES)
+                    self.BUILDS[platform], REPO_PROFILES[self.BUILDS[platform]],
+                    platform_launches(cfg, REPO_PROFILES)
                 )
-                for entry in view["files"]:
+                roms = [entry for entry in view["files"]
+                        if "/systemroms/" in entry["path"] and not entry.get("bundled")]
+                self.assertGreater(len(roms), 300)
+                for entry in roms:
                     self.assertNotIn("unplaced", entry)
                     self.assertTrue(
                         entry["standalone_path"].startswith("openmsx/"), entry["standalone_path"]

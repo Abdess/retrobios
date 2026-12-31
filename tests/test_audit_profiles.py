@@ -278,7 +278,8 @@ class OpenMsxRomsSitInItsSystemroms(unittest.TestCase):
     openMSX's user folder, the pool's first place (src/file/FilePool.cc,
     FileOperations.cc), and RetroBat, which sets OPENMSX_HOME to
     bios/openmsx and declares its ROMs under openMSX/share/systemroms, gets
-    them there."""
+    them there. RetroBat's package is 20.0. The pool is walked in depth, so
+    dumps sharing a name sit in a folder named after their sha1."""
 
     def test_every_entry_is_under_share_systemroms(self):
         from scripts.model.profiles import load_emulator_profiles
@@ -286,7 +287,7 @@ class OpenMsxRomsSitInItsSystemroms(unittest.TestCase):
         from scripts.resolve.standalone import platform_layouts, platform_launches
 
         profiles = load_emulator_profiles(str(REPO_ROOT / "emulators"))
-        profile = profiles["openmsx"]
+        profile = profiles["openmsx-20.0"]
         retrobat = yaml.safe_load((REPO_ROOT / "platforms" / "retrobat.yml").read_text())
         declared_dirs = {
             fe["destination"].rsplit("/", 1)[0].lower()
@@ -296,14 +297,19 @@ class OpenMsxRomsSitInItsSystemroms(unittest.TestCase):
         }
         self.assertEqual(declared_dirs, {"openmsx/share/systemroms"})
         config = load_platform_config("retrobat", str(REPO_ROOT / "platforms"))
-        ((view, _standalone),) = platform_layouts("openmsx", profile, platform_launches(config, profiles))
-        placed = {f["name"]: f for f in view["files"]}
-        for entry in profile["files"]:
-            with self.subTest(name=entry["name"]):
-                self.assertEqual(entry.get("path", "").lower(),
-                                 f"share/systemroms/{entry['name']}".lower())
-                self.assertEqual(placed[entry["name"]].get("standalone_path", "").lower(),
-                                 f"openmsx/share/systemroms/{entry['name']}".lower())
+        ((view, _standalone),) = platform_layouts("openmsx-20.0", profile, platform_launches(config, profiles))
+        placed = {f["path"]: f for f in view["files"]}
+        roms = [entry for entry in profile["files"]
+                if entry.get("sha1") and not entry.get("bundled")
+                and "/software/" not in entry["path"]]
+        self.assertGreater(len(roms), 300)
+        for entry in roms:
+            with self.subTest(name=entry["name"], path=entry["path"]):
+                self.assertRegex(
+                    entry["path"],
+                    rf"^share/systemroms/([0-9a-f]{{8}}/)?{re.escape(entry['name'])}$")
+                self.assertEqual(placed[entry["path"]].get("standalone_path", "").lower(),
+                                 f"openmsx/{entry['path']}".lower())
 
 
 class EmuDeckRunsItsEmulatorsStandalone(unittest.TestCase):
@@ -731,6 +737,9 @@ class PcemUpstreamPinIsTheLastSync(unittest.TestCase):
         self.assertTrue(profile.get("upstream_frozen"))
 
 
+OPENMSX = ("openmsx", "openmsx-21.0", "openmsx-20.0", "openmsx-19.1")
+
+
 class AHashScanLabelNamesNoOtherDump(unittest.TestCase):
     """A core that finds its firmware by content names no file, so each
     entry name is a label. ares labelled its Famicom Disk System revision
@@ -749,12 +758,17 @@ class AHashScanLabelNamesNoOtherDump(unittest.TestCase):
             "beetle_psx reads its first 512 KB under the same name",
         ("duckstation-legacy", "ps1_rom.bin"):
             "the same whole PS3 image, whose first 512 KB src/core/bios.cpp:89 hashes",
-        ("openmsx", "COLECO.ROM"):
-            "share/machines/ColecoVision_SGM.xml:56 names it, tried beside the machine XML",
-        ("openmsx", "fmpac.rom"):
-            "share/machines/Boosted_MSX2_EN.xml:83 names it, tried beside the machine XML",
-        ("openmsx-libretro", "rs232.rom"):
-            "share/extensions/rs232.xml:18-22 names it, tried beside the extension XML",
+        **{(emulator, name): f"{xml} names it, tried beside the XML file"
+           for name, xml, emulators in (
+               ("COLECO.ROM", "share/machines/ColecoVision_SGM.xml", OPENMSX),
+               ("cbios_main_msx1.rom", "Contrib/cbios/C-BIOS_MSX1.xml", OPENMSX[1:]),
+               ("fmpac.rom", "share/machines/Boosted_MSX2_EN.xml", OPENMSX[:3]),
+               ("nms8245_disk.rom", "share/machines/Philips_NMS_8245.xml",
+                (*OPENMSX[1:], "openmsx-libretro")),
+               ("NMS8245SystemROM1.05.bin", "share/machines/Philips_NMS_8245.xml",
+                (*OPENMSX, "openmsx-libretro")),
+               ("rs232.rom", "share/extensions/rs232.xml", (*OPENMSX, "openmsx-libretro")),
+           ) for emulator in emulators},
     }
 
     @staticmethod
