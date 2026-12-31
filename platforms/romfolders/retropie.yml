@@ -4,7 +4,7 @@ platform: retropie
 sources:
   os:
     repo: "https://github.com/RetroPie/RetroPie-Setup"
-    commit: 427e76216633591861791cfb28807ac1039c5ea8
+    commit: 506a49909ffcf5b10219b6abfd7f279740035785
   es:
     repo: "https://github.com/RetroPie/EmulationStation"
     commit: a31c36a77b385a6ea3f6667e75ef468ff79678a6
@@ -12,7 +12,7 @@ sources:
 roms_root:
   path: ~/RetroPie/roms
   from_bios: ../roms
-  source_ref: "os retropie_packages.sh:47-49; os scriptmodules/helpers.sh:1412"
+  source_ref: "os retropie_packages.sh:47-50; os scriptmodules/helpers.sh:1412"
 case_sensitive: true
 case_ref: "os scriptmodules/helpers.sh:1435-1437"
 hidden:
@@ -25,7 +25,7 @@ notes:
   \ A folder appears only once a module calls addSystem for it."
 - "The default is the first module installed that calls addEmulator with 1 (os scriptmodules/helpers.sh:1565-1570).\
   \ Rows give it for a basic install on x86_64, the core section then the main one, in registration order\
-  \ (os scriptmodules/admin/setup.sh:606-611; os scriptmodules/packages.sh:1037-1038; flags from os scriptmodules/system.sh:537,673-683).\
+  \ (os scriptmodules/admin/setup.sh:606-611; os scriptmodules/packages.sh:1037-1038; flags from os scriptmodules/system.sh:537,682-692).\
   \ A system no basic-install module serves takes the first optional (opt, then exp) module."
 folders:
 - folder: 3do
@@ -60,7 +60,7 @@ folders:
   - .zip
   core: amiberry
   emulator: amiberry
-  source_ref: "os platforms.cfg:7; os scriptmodules/emulators/amiberry.sh:111"
+  source_ref: "os platforms.cfg:7; os scriptmodules/emulators/amiberry.sh:118"
 - folder: amstradcpc
   extensions:
   - .cdt
@@ -357,7 +357,7 @@ folders:
   - .rvz
   core: dolphin-gui
   emulator: dolphin-gui
-  source_ref: "os platforms.cfg:97; os scriptmodules/emulators/dolphin.sh:83"
+  source_ref: "os platforms.cfg:97; os scriptmodules/emulators/dolphin.sh:82"
 - folder: intellivision
   extensions:
   - .7z
@@ -770,7 +770,7 @@ folders:
   - .wbfs
   core: dolphin-gui
   emulator: dolphin-gui
-  source_ref: "os platforms.cfg:247; os scriptmodules/emulators/dolphin.sh:85"
+  source_ref: "os platforms.cfg:247; os scriptmodules/emulators/dolphin.sh:84"
 - folder: wonderswan
   extensions:
   - .7z

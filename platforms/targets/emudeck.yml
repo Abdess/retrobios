@@ -1,6 +1,6 @@
 platform: emudeck
 source: https://github.com/dragoonDorise/EmuDeck/tree/dddb30229adbbd54d5ff7283cfd70e11c4322c26
-scraped_at: '2026-11-09T06:02:29Z'
+scraped_at: '2026-12-31T00:04:14Z'
 targets:
   steamos:
     architecture: x86_64
@@ -22,12 +22,14 @@ targets:
     - azahar
     - b2
     - bbkemu
+    - bennugd
     - bigpemu
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -50,6 +52,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - desmume
     - desmume2015
     - dice
@@ -67,6 +70,7 @@ targets:
     - ecwolf
     - eden
     - eduke32
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha
@@ -79,19 +83,23 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
     - fsuae
+    - funacan
     - fuse
     - galaksija
     - gam4980
     - gambatte
     - gametank
+    - gba_ds
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -99,6 +107,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -117,6 +126,8 @@ targets:
     - jumpnbump
     - kronos
     - linuxloader
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -207,6 +218,7 @@ targets:
     - reminiscence
     - remotejoy
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -270,6 +282,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xemu
     - xenia
     - xenia_edge
@@ -297,12 +310,14 @@ targets:
     - azahar
     - b2
     - bbkemu
+    - bennugd
     - bigpemu
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -342,6 +357,7 @@ targets:
     - ecwolf
     - eden
     - eduke32
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha
@@ -354,18 +370,22 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
     - gambatte
     - gametank
+    - gba_ds
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -373,6 +393,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -391,6 +412,8 @@ targets:
     - jumpnbump
     - kronos
     - linuxloader
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -480,6 +503,7 @@ targets:
     - reminiscence
     - remotejoy
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -541,6 +565,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xemu
     - xenia
     - xenia_edge

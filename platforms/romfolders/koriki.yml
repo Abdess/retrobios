@@ -4,19 +4,20 @@ platform: retroarch
 sources:
   os:
     repo: "https://github.com/Rparadise-Team/Koriki"
-    commit: 8513071c9bcffe9603ec3b3b760ad9385906a6a5
+    commit: ede9c3bcefb10c791624ee8d6c612f28c4a8e983
+    tag: v1.7.2
 roms_root:
   path: /mnt/SDCARD/Roms
   from_bios: ../Roms
-  source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:4"
+  source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:6"
 case_sensitive: false
-case_ref: "os src/simplemenu-beta/src/logic/logic.c:566-575"
+case_ref: "os src/simplemenu-beta/src/logic/logic.c:570-579"
 media:
 - name: Imgs
-  source_ref: "os src/simplemenu-beta/src/logic/logic.c:760-775"
+  source_ref: "os base/.simplemenu/config.ini:2; os src/simplemenu-beta/src/logic/logic.c:764-779"
 notes:
-- "SimpleMenu lists only files whose extension is in romExts, compared case-insensitively (os src/simplemenu-beta/src/logic/logic.c:990-1005)."
-- "The first launcher of execs is the active one (os src/simplemenu-beta/src/logic/config.c:1127)."
+- "SimpleMenu lists only files whose extension is in romExts, compared case-insensitively (os src/simplemenu-beta/src/logic/logic.c:994-1009)."
+- "The first launcher of execs is the active one (os src/simplemenu-beta/src/logic/config.c:1178)."
 - The shipped SimpleMenu binary is built from a submodule this tree does not hold. The in-tree copy src/simplemenu-beta
   was read.
 folders:
@@ -59,11 +60,12 @@ folders:
 - folder: ARDUBOY
   name: ARDUINO
   extensions:
+  - .arduboy
   - .hex
-  core: arduous
+  core: ardens
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:19"
-  note: launchers arduous_libretro
+  note: launchers ardens_libretro, arduous_libretro
 - folder: ATARI
   name: ATARI 2600
   extensions:
@@ -195,7 +197,7 @@ folders:
   core: fceumm
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:184"
-  note: launchers fceumm_libretro, nestopia_libretro, nestopia_miyoo_libretro
+  note: launchers fceumm_libretro, nestopia_libretro, nestopia_miyoo_libretro, fceux_standalone
 - folder: FDS
   extensions:
   - .7z
@@ -204,7 +206,7 @@ folders:
   core: fceumm
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:93"
-  note: launchers fceumm_libretro, nestopia_libretro, nestopia_miyoo_libretro
+  note: launchers fceumm_libretro, nestopia_libretro, nestopia_miyoo_libretro, fceux_standalone
 - folder: FIFTYTWOHUNDRED
   name: ATARI 5200
   extensions:
@@ -223,11 +225,12 @@ folders:
   - .gb
   - .gz
   - .zip
-  core: gambatte
+  core: gambatte_plus
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:116"
-  note: launchers gambatte_libretro, gearboy_libretro, sameboy_libretro, tgbdual_libretro, tgbdual_libretro_server,
-    tgbdual_libretro_client, DoubleCherryGB_miyoo_libretro, DoubleCherryGB_libretro
+  note: launchers gambatte_plus_libretro, gambatte_libretro, gearboy_libretro, sameboy_libretro, tgbdual_libretro,
+    tgbdual_libretro_server, tgbdual_libretro_client, DoubleCherryGB_miyoo_libretro, DoubleCherryGB_libretro,
+    gambatte_standalone
 - folder: GBA
   name: GAME BOY ADVANCE
   extensions:
@@ -238,18 +241,19 @@ folders:
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:128"
   note: launchers gpsp_plus_libretro, mgba_plus_libretro, gpsp_libretro, mgba_libretro, mednafen_gba_libretro,
-    meteor_libretro, vbam_libretro, vba_next_libretro
+    meteor_libretro, vbam_libretro, vba_next_libretro, gpsp_standalone
 - folder: GBC
   name: GAME BOY COLOR
   extensions:
   - .7z
   - .gbc
   - .zip
-  core: gambatte
+  core: gambatte_plus
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:122"
-  note: launchers gambatte_libretro, gearboy_libretro, sameboy_libretro, tgbdual_libretro, tgbdual_libretro_server,
-    tgbdual_libretro_client, DoubleCherryGB_miyoo_libretro, DoubleCherryGB_libretro
+  note: launchers gambatte_plus_libretro, gambatte_libretro, gearboy_libretro, sameboy_libretro, tgbdual_libretro,
+    tgbdual_libretro_server, tgbdual_libretro_client, DoubleCherryGB_miyoo_libretro, DoubleCherryGB_libretro,
+    gambatte_standalone
 - folder: GG
   name: GAME GEAR
   extensions:
@@ -352,7 +356,7 @@ folders:
   core: bluemsx
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:201"
-  note: launchers bluemsx_libretro, fmsx_libretro
+  note: launchers bluemsx_libretro, fmsx_libretro, openmsx_standalone
 - folder: NDS
   name: NINTENDO DS
   extensions:
@@ -395,7 +399,7 @@ folders:
   core: race
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:178"
-  note: launchers race_libretro, mednafen_ngp_libretro
+  note: launchers race_libretro, mednafen_ngp_libretro, race_standalone
 - folder: ODYSSEY2
   extensions:
   - .bin
@@ -430,7 +434,7 @@ folders:
   core: mednafen_pce_fast
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:221"
-  note: launchers mednafen_pce_fast_libretro, mednafen_pce_libretro, mednafen_supergrafx_libretro
+  note: launchers mednafen_pce_fast_libretro, mednafen_pce_libretro, mednafen_supergrafx_libretro, temper_standalone
 - folder: PCECD
   name: PC ENGINE CD
   extensions:
@@ -443,7 +447,7 @@ folders:
   core: mednafen_pce_fast
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:226"
-  note: launchers mednafen_pce_fast_libretro, mednafen_pce_libretro, mednafen_supergrafx_libretro
+  note: launchers mednafen_pce_fast_libretro, mednafen_pce_libretro, mednafen_supergrafx_libretro, temper_standalone
 - folder: PICO
   name: PICO-8
   extensions:
@@ -608,7 +612,7 @@ folders:
   core: mednafen_wswan
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:309"
-  note: launchers mednafen_wswan_libretro
+  note: launchers mednafen_wswan_libretro, oswan_standalone
 - folder: X68000
   extensions:
   - .2hd
@@ -643,4 +647,4 @@ folders:
   core: fuse
   emulator: retroarch
   source_ref: "os base/.simplemenu/section_groups/apps%20and%20games.ini:320"
-  note: launchers fuse_libretro
+  note: launchers fuse_libretro, zesarux_standalone

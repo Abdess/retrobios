@@ -11,7 +11,8 @@ params:
 sources:
   os:
     repo: https://github.com/christianhaitian/darkos
-    commit: daecf488075f0194c164578b90617fa7002ce8bd
+    commit: 86bac70b51f6264670b95020aa7d3cf2cede622d
+    tag: v11172026
   es:
     repo: https://github.com/christianhaitian/EmulationStation-fcamod
     commit: c4809d8ef33159385a2d516b4b3aec832f4ce2e8

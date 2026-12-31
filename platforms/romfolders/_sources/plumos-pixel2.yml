@@ -7,7 +7,8 @@ params:
 sources:
   os:
     repo: https://github.com/game-de-it/plumOS-pixel2_v2
-    commit: dec872c042229c1d38443f7e8e3fe962fc369e81
+    commit: b03d294c9df2b27af2279323e14d9abdc693aacf
+    tag: v0.1.5
 roms_root:
   path: /mnt/plumos-user/roms
   from_bios: ../roms

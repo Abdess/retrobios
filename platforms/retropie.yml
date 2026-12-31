@@ -2,7 +2,7 @@ inherits: retroarch
 platform: RetroPie
 version: 4.8.12
 homepage: "https://retropie.org.uk"
-source: "https://codeload.github.com/RetroPie/RetroPie-Setup/tar.gz/427e76216633591861791cfb28807ac1039c5ea8"
+source: "https://codeload.github.com/RetroPie/RetroPie-Setup/tar.gz/506a49909ffcf5b10219b6abfd7f279740035785"
 base_destination: BIOS
 cores:
 - "81"
@@ -389,7 +389,7 @@ launchers:
   build: standalone
   kind: package
   names: []
-  source_ref: "scriptmodules/emulators/amiberry.sh:12, 16, 118"
+  source_ref: "scriptmodules/emulators/amiberry.sh:12, 16, 125"
 - emulator: amiberry
   package: amiberry
   build: standalone
@@ -412,7 +412,7 @@ launchers:
   search_dir: $biosdir/amiga
   passes_to: rom_path in $md_inst/conf/amiberry.conf
   fails_when_missing: false
-  source_ref: "scriptmodules/emulators/amiberry.sh:135"
+  source_ref: "scriptmodules/emulators/amiberry.sh:142"
 - emulator: amiberry
   package: amiberry
   build: standalone
@@ -421,7 +421,7 @@ launchers:
   search_dir: $biosdir/amiga
   passes_to: $md_inst/kickstarts is a symlink to it
   fails_when_missing: false
-  source_ref: "scriptmodules/emulators/amiberry.sh:147"
+  source_ref: "scriptmodules/emulators/amiberry.sh:154"
 - emulator: atari800
   package: atari800
   repo: "git https://github.com/atari800/atari800.git ATARI800_5_2_0"
@@ -499,7 +499,7 @@ launchers:
   build: standalone
   kind: package
   names: []
-  source_ref: "scriptmodules/emulators/dolphin.sh:12, 16, 87-88"
+  source_ref: "scriptmodules/emulators/dolphin.sh:12, 16, 86-87"
 - emulator: dosbox-sdl2
   package: dosbox-sdl2
   repo: "git https://github.com/duganchen/dosbox.git master"
@@ -1644,6 +1644,8 @@ launchers:
   - gamegear
   - mastersystem
   - megadrive
+  - segacd
+  - sega32x
   - sg-1000
   - coleco
   - msx
@@ -1655,10 +1657,12 @@ launchers:
   - channelf
   - snes
   - gba
+  - atari2600
+  - psx
   build: libretro
   kind: package
   names: []
-  source_ref: "scriptmodules/libretrocores/lr-fbneo.sh:12, 16, 103"
+  source_ref: "scriptmodules/libretrocores/lr-fbneo.sh:12, 16, 110"
 - emulator: lr-fbneo
   package: lr-fbneo
   build: libretro
@@ -1668,7 +1672,7 @@ launchers:
   search_dir: $md_inst/metadata
   passes_to: $biosdir/fbneo
   fails_when_missing: false
-  source_ref: "scriptmodules/libretrocores/lr-fbneo.sh:124"
+  source_ref: "scriptmodules/libretrocores/lr-fbneo.sh:133"
 - emulator: lr-fceumm
   package: lr-fceumm
   repo: "git https://github.com/libretro/libretro-fceumm.git master"
@@ -2891,13 +2895,13 @@ launchers:
   source_ref: "scriptmodules/ports/xrick.sh:12, 16, 42"
 - emulator: yquake2
   package: yquake2
-  repo: "git https://github.com/yquake2/yquake2.git QUAKE2_8_70"
+  repo: "git https://github.com/yquake2/yquake2.git QUAKE2_8_81"
   systems:
   - ports
   build: standalone
   kind: package
   names: []
-  source_ref: "scriptmodules/ports/yquake2.sh:12, 15, 86"
+  source_ref: "scriptmodules/ports/yquake2.sh:12, 15, 91"
 - emulator: fs-uae
   package: fs-uae
   build: standalone

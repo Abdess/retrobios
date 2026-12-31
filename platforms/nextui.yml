@@ -1,7 +1,7 @@
 platform: NextUI
-version: '2026-10-20'
+version: '2026-11-12'
 homepage: "https://nextui.loveretro.games"
-source: "https://github.com/LoveRetro/NextUI/tree/5291344b3aceae5fa197437a70824afb41e2d338"
+source: "https://github.com/LoveRetro/NextUI/tree/b6ec1343c0a2636ddaf2502fde52cff237c67377"
 base_destination: ''
 hash_type: sha1
 verification_mode: existence

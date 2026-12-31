@@ -1,11 +1,11 @@
 platform: MyMinUI
-version: '2026-08-09'
+version: '2026-12-30'
 homepage: "https://github.com/Turro75/MyMinUI"
-source: "https://github.com/Turro75/MyMinUI/tree/72ed4f3dd80d96646c11bf9363242565320d9566"
+source: "https://github.com/Turro75/MyMinUI/tree/542db40aebb85164a80446b365377d15c3bd7709"
 base_destination: ''
 hash_type: sha1
 verification_mode: existence
-system_directory_ref: "workspace/all/minarch/minarch.c:3532"
+system_directory_ref: "workspace/all/minarch/minarch.c:3540"
 cores:
 - a5200
 - dosbox_pure
@@ -15,6 +15,7 @@ cores:
 - fuse
 - gambatte
 - gpsp
+- handy
 - mame2003_plus
 - mednafen_ngp
 - mednafen_pce_fast
@@ -153,6 +154,12 @@ core_system_dirs:
     - r36s
     - rg35xx
     source_ref: "skeleton/EXTRAS/Emus/h700/GG.pak/launch.sh:3"
+  Bios/LYNX:
+    cores:
+    - handy
+    devices:
+    - m21
+    source_ref: "skeleton/EXTRAS/Emus/m21/LYNX.pak/launch.sh:3"
   Bios/MAME:
     cores:
     - mame2003_plus
@@ -389,6 +396,8 @@ core_repositories:
   - "https://github.com/libretro/gambatte-libretro"
   gpsp:
   - "https://github.com/libretro/gpsp"
+  handy:
+  - "https://github.com/libretro/libretro-handy"
   mame2003_plus:
   - "https://github.com/libretro/mame2003-plus-libretro"
   mednafen_ngp:

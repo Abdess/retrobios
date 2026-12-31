@@ -3,13 +3,13 @@ platform: romm
 format: romm
 params:
   source: os
-  cores_map: frontend/src/utils/index.ts
+  cores_map: backend/utils/emulatorjs_cores.py
   bios_fixture: backend/models/fixtures/known_bios_files.json
 sources:
   os:
     repo: https://github.com/rommapp/romm
-    commit: 9c74d0143fbb876f2f62260b91c6fd0b3f590226
-    tag: 5.4.1
+    commit: 5c58486bfbf647878f23812c6e1919d7b63fe6ed
+    tag: 5.5.2
 roms_root:
   path: /romm/library/roms
   from_bios: ../roms
@@ -57,4 +57,4 @@ media:
 notes:
   - The default layout is roms/{platform}/{game} and bios/{platform} under /romm/library (os backend/config/config_manager.py:57-58). config.yml can switch to {platform}/roms and {platform}/bios (os backend/config/config_manager.py:1121-1122).
   - RomM has no extension allow-list. Every file is a ROM except the excluded extensions and names, and config.yml extends both lists.
-  - A folder is any IGDB or RomM platform slug. The rows are the slugs RomM plays in the browser (_EJS_CORES_MAP) or keeps BIOS for (known_bios_files.json), and the core is the first EmulatorJS core listed.
+  - A folder is any IGDB or RomM platform slug. The rows are the slugs RomM plays in the browser (EJS_CORES_BY_PLATFORM) or keeps BIOS for (known_bios_files.json), and the core is the first EmulatorJS core listed.

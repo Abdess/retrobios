@@ -12,7 +12,7 @@ params:
 sources:
   os:
     repo: https://github.com/MiyooCFW/buildroot
-    commit: d5912eeb7b636810bafaa34eb0517fd599a0fc71
+    commit: 3497197f39ef3c96de3356eece0371d6b5f00735
   gpsp:
     repo: https://github.com/Apaczer/gpsp
     commit: df382f476ffea69f2ff57376b27eac11b15dcf81

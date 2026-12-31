@@ -9,10 +9,10 @@ params:
 sources:
   os:
     repo: https://github.com/EmuELEC/EmuELEC
-    commit: d4c7b2f143029e4e4d922a077d89eed42c9e37b9
+    commit: 02b45fe53b85c45c75dbad8e44a648092dec2e72
   es:
     repo: https://github.com/EmuELEC/emuelec-emulationstation
-    commit: 3de652c69481de5fad2178ceebb9470950b3e683
+    commit: 09356d0dae6291008a074d8ac4f8c20678d822d2
     note: pinned by packages/sx05re/emuelec-emulationstation/package.mk PKG_VERSION
 roms_root:
   path: /storage/roms

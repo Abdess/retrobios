@@ -6,7 +6,7 @@ params:
 sources:
   os:
     repo: https://github.com/Turro75/MyMinUI
-    commit: 72ed4f3dd80d96646c11bf9363242565320d9566
+    commit: 542db40aebb85164a80446b365377d15c3bd7709
 roms_root:
   path: <SD>/Roms
   from_bios: ../../Roms
@@ -23,6 +23,6 @@ hidden:
   - name: Imgs
     source_ref: os workspace/all/common/utils.c:30-35
 notes:
-  - MyMinUI has no extension filter. Every file of a Roms folder that is not hidden is listed as a game (os workspace/all/minui/minui.c:660-667), so the rows carry no extensions.
+  - MyMinUI has no extension filter. Every file of a Roms folder that is not hidden is listed as a game (os workspace/all/minui/minui.c:1172-1207), so the rows carry no extensions.
   - A Roms folder starts the pak named by the text inside its last parentheses, or by its whole name without parentheses (getEmuName, os workspace/all/common/utils.c:130-157).
   - BIOS sits in Bios/<TAG>/, two levels under the card root, so the roms root is ../../Roms from it.

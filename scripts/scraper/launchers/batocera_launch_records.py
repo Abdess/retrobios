@@ -272,7 +272,7 @@ def _line(node: ast.expr, constants: dict[str, str]) -> str | None:
 
 def _joined_lines(tree: LaunchTree, path: str) -> list[tuple[str, str, ast.expr]]:
     """(directory, passes_to, line) for each line naming a BIOS folder in a
-    list the class joins and writes: `conf.write_text('\\n'.join(lines))`."""
+    list the class joins with newlines and writes to its config file."""
     src = tree.source(path)
     configure = src.routine(tree.dialect.entry)
     inside = re.compile(rf"{re.escape(tree.bios.rstrip('/'))}(?:/[^\s\"';]*)?")

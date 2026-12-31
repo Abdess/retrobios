@@ -212,6 +212,7 @@ def system_name_in(sys_id: str, sections: ConsoleSections) -> str:
 
 # Systems without a console section of their own.
 SYSTEM_NAMES: dict[str, str] = {
+    "2-xl": "2-XL",
     "2ship": "The Legend of Zelda: Majora's Mask",
     "aarch64": "ARM 64-bit (AArch64)",
     "acclaim-zn1": "Acclaim ZN-1",
@@ -422,6 +423,7 @@ SYSTEM_NAMES: dict[str, str] = {
     "namco-na1": "Namco NA-1",
     "namco-nb1": "Namco NB-1",
     "namco-system11": "Namco System 11",
+    "namco-system22": "Namco System 22",
     "namco-system246": "Namco System 246",
     "namco-system256": "Namco System 256",
     "namco-system357": "Namco System 357",
@@ -485,7 +487,6 @@ SYSTEM_NAMES: dict[str, str] = {
     "rott": "Rise of the Triad",
     "rpgmaker": "RPG Maker games",
     "s390x": "IBM z/Architecture (s390x)",
-    "sam-coupe": "MGT SAM Coupe",
     "sammy-atomiswave": "Sammy Atomiswave",
     "sammy-medal": "Sammy medal games",
     "science-of-cambridge-mk14": "Science of Cambridge MK14",
@@ -578,6 +579,8 @@ SYSTEM_NAMES: dict[str, str] = {
     "tomb-raider": "Tomb Raider",
     "tomb-raider-1": "Tomb Raider",
     "tomb-raider-2": "Tomb Raider II",
+    "tomb-raider-3": "Tomb Raider III",
+    "tomb-raider-4": "Tomb Raider: The Last Revelation",
     "transport-tycoon-deluxe": "Transport Tycoon Deluxe",
     "tvgames": "Plug-and-play TV games",
     "tyrian": "Tyrian",

@@ -4,31 +4,31 @@ platform: misterfpga
 sources:
   main:
     repo: "https://github.com/MiSTer-devel/Main_MiSTer"
-    commit: a8ed7e9d4468f7a703af6e81ce42521e21e34f48
+    commit: fc16ab87e32ba6d7ee86ac89c1e1554364ac4ef1
   dist:
     repo: "https://github.com/MiSTer-devel/Distribution_MiSTer"
     commit: ab7a78093e95ac61696559a3403204a92a16fa30
 roms_root:
   path: /media/fat/games
   from_bios: .
-  source_ref: "main file_io.h:171; main file_io.cpp:1150-1170"
+  source_ref: "main file_io.h:171; main file_io.cpp:1155-1175"
 case_sensitive: false
-case_ref: "main file_io.cpp:1715-1790"
+case_ref: "main file_io.cpp:1720-1795"
 hidden:
 - pattern: .*
-  source_ref: "main file_io.cpp:1714-1715,1748-1749,1760-1761"
+  source_ref: "main file_io.cpp:1719-1720,1753-1754,1765-1766"
 - name: boot.rom
-  source_ref: "main file_io.cpp:1765-1772"
+  source_ref: "main file_io.cpp:1770-1777"
 - pattern: "boot[0-9].rom"
-  source_ref: "main file_io.cpp:1765-1772"
+  source_ref: "main file_io.cpp:1770-1777"
 notes:
 - "Games and BIOS share games/<core>/, so the roms root is the BIOS folder's own parent and every row\
-  \ is that core's folder. The folder is the core's name (main user_io.cpp:196-211). The rows are the\
+  \ is that core's folder. The folder is the core's name (main user_io.cpp:192-207). The rows are the\
   \ folders the distribution ships."
 - "Only files whose extension is in the core's CONF_STR filter are listed, and a .zip is browsed as a\
-  \ folder (main file_io.cpp:1774-1785). Each core sets its filter in its own repository, so the rows\
+  \ folder (main file_io.cpp:1779-1790). Each core sets its filter in its own repository, so the rows\
   \ carry no extensions."
-- "USB drives, network and CIFS mounts are searched for a games folder before /media/fat (main file_io.cpp:1060-1145)."
+- "USB drives, network and CIFS mounts are searched for a games folder before /media/fat (main file_io.cpp:1065-1150)."
 folders:
 - folder: 3DO
   emulator: mister-core

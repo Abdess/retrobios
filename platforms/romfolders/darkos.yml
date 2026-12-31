@@ -4,7 +4,8 @@ platform: retroarch
 sources:
   os:
     repo: "https://github.com/christianhaitian/darkos"
-    commit: daecf488075f0194c164578b90617fa7002ce8bd
+    commit: 86bac70b51f6264670b95020aa7d3cf2cede622d
+    tag: v11172026
   es:
     repo: "https://github.com/christianhaitian/EmulationStation-fcamod"
     commit: c4809d8ef33159385a2d516b4b3aec832f4ce2e8
@@ -48,6 +49,21 @@ folders:
   core: opera
   emulator: retroarch
   source_ref: "os Emulationstation/es_systems.cfg.rk3566:486"
+- folder: 3ds
+  extensions:
+  - .3ds
+  - .3dsx
+  - .app
+  - .axf
+  - .cci
+  - .cxi
+  - .elf
+  - .z3dsx
+  - .zcci
+  - .zcxi
+  core: azahar
+  emulator: retroarch
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1348"
 - folder: advision
   extensions:
   - .7z
@@ -172,7 +188,7 @@ folders:
   - .hex
   core: ardens
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2211"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2228"
   offers:
   - emulator: retroarch
     core: ardens
@@ -371,7 +387,7 @@ folders:
   - .zip
   core: vice_x128
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2055"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2072"
 - folder: c16
   extensions:
   - .7z
@@ -408,7 +424,7 @@ folders:
   - .zip
   core: vice_xplus4
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2031"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2048"
 - folder: c64
   extensions:
   - .7z
@@ -445,7 +461,7 @@ folders:
   - .zip
   core: vice_x64
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2043"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2060"
 - folder: cavestory
   extensions:
   - .dll
@@ -483,7 +499,7 @@ folders:
   - .zip
   core: coco3
   emulator: standalone
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2435"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2452"
   offers:
   - emulator: standalone
     core: coco3
@@ -507,7 +523,7 @@ folders:
   - .zip
   core: coolcv
   emulator: retroarch32
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1890"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1907"
   offers:
   - emulator: retroarch32
     core: coolcv
@@ -594,7 +610,7 @@ folders:
   - .wad
   core: standalone
   emulator: standalone
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2167"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2184"
   offers:
   - emulator: standalone
     core: standalone
@@ -616,7 +632,7 @@ folders:
   - .zip
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2123"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2140"
   offers:
   - emulator: retroarch
     core: dosbox_pure
@@ -633,7 +649,7 @@ folders:
   - .zip
   core: dragon32
   emulator: standalone
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2415"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2432"
   offers:
   - emulator: standalone
     core: dragon32
@@ -649,7 +665,7 @@ folders:
   - .m3u
   core: flycast32_rumble
   emulator: retroarch32
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1587"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1604"
   offers:
   - emulator: retroarch32
     core: flycast32_rumble
@@ -677,7 +693,7 @@ folders:
   extensions:
   - .easyrpg
   - .zip
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2231"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2248"
 - folder: enterprise
   extensions:
   - '.128'
@@ -690,7 +706,7 @@ folders:
   - .trn
   core: ep128emu_core
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2367"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2384"
 - folder: famicom
   extensions:
   - .7z
@@ -738,7 +754,7 @@ folders:
   - .mgw
   core: gw
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1321"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1324"
 - folder: gamegear
   extensions:
   - .7z
@@ -747,7 +763,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1641"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1658"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -774,7 +790,7 @@ folders:
   - .zip
   core: standalone
   emulator: standalone
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2460"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2477"
   offers:
   - emulator: standalone
     core: standalone
@@ -805,6 +821,8 @@ folders:
     core: vbam
   - emulator: retroarch
     core: bsnes
+  - emulator: retroarch
+    core: armgba
   - emulator: mednafen
     core: norecord-aspect
   - emulator: mednafen
@@ -822,7 +840,7 @@ folders:
   - .zip
   core: mgba_rumble
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1285"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1287"
   offers:
   - emulator: retroarch
     core: mgba_rumble
@@ -834,6 +852,8 @@ folders:
     core: vba_next
   - emulator: retroarch
     core: gpsp
+  - emulator: retroarch
+    core: armgba
   - emulator: retroarch32
     core: gpsp
   - emulator: mednafen
@@ -853,7 +873,7 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1252"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1253"
   offers:
   - emulator: retroarch
     core: gambatte
@@ -869,6 +889,8 @@ folders:
     core: vbam
   - emulator: retroarch
     core: bsnes
+  - emulator: retroarch
+    core: armgba
   - emulator: mednafen
     core: norecord-aspect
   - emulator: mednafen
@@ -910,7 +932,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1460"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1475"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -948,13 +970,13 @@ folders:
   - .zip
   core: freeintv
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1878"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1895"
 - folder: j2me
   extensions:
   - .jar
   core: freej2me-plus
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2347"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2364"
   offers:
   - emulator: retroarch
     core: freej2me-plus
@@ -969,7 +991,7 @@ folders:
   - .nx
   core: lowresnx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2493"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2510"
 - folder: mame
   name: mame2010
   extensions:
@@ -1007,7 +1029,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1375"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1390"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -1050,7 +1072,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1412"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1427"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -1093,14 +1115,14 @@ folders:
   - .mov
   - .mp4
   - .mpeg
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2573"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2602"
 - folder: msumd
   name: megadrivemsu
   extensions:
   - .md
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1448"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1463"
 - folder: msx
   extensions:
   - .7z
@@ -1113,7 +1135,7 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1939"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1956"
   offers:
   - emulator: retroarch
     core: bluemsx
@@ -1133,7 +1155,7 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1961"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1978"
   offers:
   - emulator: retroarch
     core: bluemsx
@@ -1145,7 +1167,7 @@ folders:
   name: microvision
   extensions:
   - .bin
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2255"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2272"
 - folder: n64
   extensions:
   - .7z
@@ -1227,7 +1249,7 @@ folders:
   - .zip
   core: drastic
   emulator: drastic
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1345"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1360"
   offers:
   - emulator: drastic
     core: drastic
@@ -1241,7 +1263,7 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1696"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1713"
   offers:
   - emulator: retroarch
     core: fbneo
@@ -1260,7 +1282,7 @@ folders:
   - .m3u
   core: neocd
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1719"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1736"
   offers:
   - emulator: retroarch
     core: neocd
@@ -1299,7 +1321,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1740"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1757"
   offers:
   - emulator: retroarch
     core: mednafen_ngp
@@ -1321,7 +1343,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1768"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1785"
   offers:
   - emulator: retroarch
     core: mednafen_ngp
@@ -1347,7 +1369,7 @@ folders:
   - .txt
   core: onscripter
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2267"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2284"
   offers:
   - emulator: retroarch
     core: onscripter
@@ -1356,14 +1378,14 @@ folders:
 - folder: openbor
   extensions:
   - .pak
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1796"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1813"
 - folder: palm
   extensions:
   - .img
   - .prc
   core: mu
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2311"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2328"
 - folder: pc98
   extensions:
   - .cmd
@@ -1373,7 +1395,7 @@ folders:
   - .zip
   core: nekop2
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2091"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2108"
   offers:
   - emulator: retroarch
     core: nekop2
@@ -1439,7 +1461,7 @@ folders:
   - .zip
   core: mednafen_pcfx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2111"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2128"
 - folder: pico
   extensions:
   - .68k
@@ -1459,7 +1481,7 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1672"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1689"
   offers:
   - emulator: retroarch
     core: picodrive
@@ -1472,7 +1494,7 @@ folders:
   - .png
   core: float-scaled
   emulator: float-scaled
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2287"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2304"
   offers:
   - emulator: float-scaled
     core: float-scaled
@@ -1488,7 +1510,7 @@ folders:
   extensions:
   - .pex
   - .pfi
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2323"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2340"
 - folder: pokemonmini
   extensions:
   - .7z
@@ -1500,7 +1522,7 @@ folders:
 - folder: ports
   extensions:
   - .sh
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2517"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2534"
 - folder: psp
   name: ppsspp
   extensions:
@@ -1510,12 +1532,12 @@ folders:
   - .pbp
   core: standalone-vulkan
   emulator: standalone-vulkan
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1836"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1853"
   board_defaults:
     rk3326:
       core: standalone
       emulator: standalone
-      source_ref: "os Emulationstation/es_systems.cfg.rk3326:1801"
+      source_ref: "os Emulationstation/es_systems.cfg.rk3326:1806"
   offers:
   - emulator: standalone-vulkan
     core: standalone-vulkan
@@ -1533,12 +1555,12 @@ folders:
   - .pbp
   core: standalone-vulkan
   emulator: standalone-vulkan
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1858"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1875"
   board_defaults:
     rk3326:
       core: standalone
       emulator: standalone
-      source_ref: "os Emulationstation/es_systems.cfg.rk3326:1821"
+      source_ref: "os Emulationstation/es_systems.cfg.rk3326:1826"
   offers:
   - emulator: standalone-vulkan
     core: standalone-vulkan
@@ -1562,7 +1584,7 @@ folders:
   - .zip
   core: pcsx_rearmed_rumble
   emulator: retroarch32
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1808"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1825"
   offers:
   - emulator: retroarch32
     core: pcsx_rearmed_rumble
@@ -1580,7 +1602,7 @@ folders:
   - .pzp
   core: puzzlescript
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2335"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2352"
 - folder: satellaview
   extensions:
   - .7z
@@ -1600,16 +1622,20 @@ folders:
   - .m3u
   core: standalone-nobios
   emulator: standalone-nobios
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1547"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1562"
   offers:
   - emulator: standalone-nobios
     core: standalone-nobios
   - emulator: standalone-bios
     core: standalone-bios
   - emulator: retroarch32
+    core: yabadabadoo
+  - emulator: retroarch32
     core: yabasanshiro
   - emulator: retroarch32
     core: yabause
+  - emulator: retrorun32
+    core: yabadabadoo
   - emulator: retrorun32
     core: yabasanshiro
   - emulator: retroarch
@@ -1623,7 +1649,7 @@ folders:
   - .scummvm
   core: standalone
   emulator: standalone
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2528"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2545"
   offers:
   - emulator: standalone
     core: standalone
@@ -1638,7 +1664,7 @@ folders:
   - .zip
   core: emuscv
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2243"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2260"
 - folder: sega32x
   extensions:
   - .32x
@@ -1655,7 +1681,7 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1523"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1538"
   offers:
   - emulator: retroarch
     core: picodrive
@@ -1679,7 +1705,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1496"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1511"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -1742,7 +1768,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1363"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1378"
 - folder: sgb
   extensions:
   - .7z
@@ -1752,7 +1778,7 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1333"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1336"
 - folder: snes
   extensions:
   - .7z
@@ -1841,7 +1867,7 @@ folders:
   extensions:
   - .solarus
   - .zip
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2505"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2522"
 - folder: sufami
   extensions:
   - .7z
@@ -1903,7 +1929,7 @@ folders:
   - .zip
   core: potator
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2155"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2172"
 - folder: thomson
   extensions:
   - .fd
@@ -1914,24 +1940,24 @@ folders:
   - .sap
   core: theodore
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2403"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2420"
 - folder: ti99
   extensions:
   - .ctg
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2143"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2160"
 - folder: tic80
   name: tic-80
   extensions:
   - .tic
   core: tic80
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1915"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1932"
 - folder: tigerlcd
   extensions:
   - .zip
   core: mametiger
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2549"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2566"
 - folder: turbografx
   name: turbografx16
   extensions:
@@ -1991,13 +2017,13 @@ folders:
   - .cas
   core: ep128emu_core
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2379"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2396"
 - folder: uzebox
   extensions:
   - .uze
   core: uzem
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2561"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2578"
 - folder: vectrex
   extensions:
   - .7z
@@ -2005,7 +2031,7 @@ folders:
   - .zip
   core: vecx
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1927"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1944"
 - folder: vic20
   extensions:
   - '.20'
@@ -2048,20 +2074,20 @@ folders:
   - .zip
   core: vice_xvic
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2067"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2084"
 - folder: videopac
   extensions:
   - .bin
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2079"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2096"
 - folder: vircon32
   extensions:
   - .v32
   core: vircon32
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2391"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2408"
 - folder: virtualboy
   extensions:
   - .7z
@@ -2099,21 +2125,21 @@ folders:
   - .vms
   core: vemulator
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1629"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1646"
 - folder: wasm4
   name: wasm-4
   extensions:
   - .wasm
   core: wasm4
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2481"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2498"
 - folder: wolf
   extensions:
   - .ecwolf
   - .wolf
   core: standalone
   emulator: standalone
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2190"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2207"
   offers:
   - emulator: standalone
     core: standalone
@@ -2176,7 +2202,7 @@ folders:
   - .zip
   core: x1
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2007"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2024"
 - folder: x68000
   extensions:
   - .2hd
@@ -2193,7 +2219,15 @@ folders:
   - .zip
   core: px68k
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2019"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2036"
+- folder: zeebo
+  extensions:
+  - .7z
+  - .mod
+  - .zip
+  core: zeebx
+  emulator: retroarch
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2590"
 - folder: zx81
   extensions:
   - .p
@@ -2201,7 +2235,7 @@ folders:
   - .zip
   core: "81"
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1983"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2000"
 - folder: zxspectrum
   extensions:
   - .7z
@@ -2220,4 +2254,4 @@ folders:
   - .zip
   core: fuse
   emulator: retroarch
-  source_ref: "os Emulationstation/es_systems.cfg.rk3566:1995"
+  source_ref: "os Emulationstation/es_systems.cfg.rk3566:2012"

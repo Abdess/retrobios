@@ -1,6 +1,6 @@
 platform: rocknix
-source: https://github.com/ROCKNIX/distribution/tree/20261101/projects/ROCKNIX/packages/virtual/emulators/package.mk
-scraped_at: '2026-11-09T20:12:32Z'
+source: https://github.com/ROCKNIX/distribution/tree/20261202/projects/ROCKNIX/packages/virtual/emulators/package.mk
+scraped_at: '2026-12-31T00:04:13Z'
 targets:
   amd64:
     architecture: x86_64
@@ -12,8 +12,7 @@ targets:
     - arduous
     - ares
     - ares-sa
-    - armsx2
-    - armsx2-sa
+    - armgba
     - atari800
     - azahar
     - azahar-sa
@@ -33,19 +32,16 @@ targets:
     - bk
     - bluemsx
     - boom3
-    - boom3_xp
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - cemu
     - cemu-sa
     - crocods
+    - daedalusx64
+    - daedalusx64-sa
     - daphne
     - dolphin
     - dolphin-sa
@@ -164,6 +160,8 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - vitaquake3
     - wasm4
@@ -172,7 +170,6 @@ targets:
     - xemu
     - xemu-sa
     - yabasanshiro
-    - yabasanshiro-sa
   h700:
     architecture: aarch64
     cores:
@@ -181,6 +178,7 @@ targets:
     - a5200
     - amiberry
     - arduous
+    - armgba
     - atari800
     - b2
     - beetle_gba
@@ -197,12 +195,8 @@ targets:
     - bluemsx
     - box64
     - box86
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -329,7 +323,8 @@ targets:
     - x1
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   rk3326:
     architecture: aarch64
     cores:
@@ -338,6 +333,7 @@ targets:
     - a5200
     - amiberry
     - arduous
+    - armgba
     - atari800
     - b2
     - beetle_gba
@@ -354,12 +350,8 @@ targets:
     - bluemsx
     - box64
     - box86
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -486,15 +478,19 @@ targets:
     - x1
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   rk3399:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -515,13 +511,9 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -653,15 +645,19 @@ targets:
     - x1
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   rk3566:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -682,12 +678,8 @@ targets:
     - bluemsx
     - box64
     - box86
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -730,6 +722,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -813,21 +806,27 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
     - x1
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   rk3576:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -848,12 +847,8 @@ targets:
     - bluemsx
     - box64
     - box86
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -896,6 +891,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -979,21 +975,27 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
     - x1
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   rk3588:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -1017,13 +1019,9 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -1151,21 +1149,27 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
     - x1
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   s922x:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -1191,13 +1195,9 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -1238,6 +1238,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -1320,20 +1321,26 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
     - x1
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   sdm845:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -1359,13 +1366,9 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - cemu
     - cemu-sa
@@ -1410,6 +1413,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -1503,6 +1507,8 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
@@ -1510,15 +1516,19 @@ targets:
     - xemu
     - xemu-sa
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   sm4450:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -1544,13 +1554,9 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - cemu
     - cemu-sa
@@ -1595,6 +1601,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -1686,23 +1693,27 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
     - x1
-    - xemu
-    - xemu-sa
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   sm6115:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -1726,13 +1737,9 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - crocods
     - daphne
@@ -1775,6 +1782,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -1860,21 +1868,27 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
     - x1
     - yabadabadoo
     - yabasanshiro
-    - yabasanshiro-sa
-  sm8250:
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
+  sm6450:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -1900,13 +1914,9 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - cemu
     - cemu-sa
@@ -1951,6 +1961,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -2044,6 +2055,8 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
@@ -2051,17 +2064,19 @@ targets:
     - xemu
     - xemu-sa
     - yabasanshiro
-    - yabasanshiro-sa
-  sm8550:
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
+  sm8250:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
-    - ares
-    - ares-sa
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -2087,13 +2102,199 @@ targets:
     - box64
     - box86
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
+    - cap32
+    - cemu
+    - cemu-sa
+    - crocods
+    - daedalusx64
+    - daedalusx64-sa
+    - daphne
+    - desmume
+    - dolphin
+    - dolphin-sa
+    - dosbox_core
+    - dosbox_pure
+    - dsperate
+    - dsperate-sa
+    - duckstation
+    - duckstation-sa
+    - easyrpg
+    - ecwolf
+    - emuscv
+    - fake08
+    - fbalpha2012
+    - fbalpha2019
+    - fbneo
+    - fceumm
+    - flycast
+    - flycast-sa
+    - flycast2021
+    - fmsx
+    - freeintv
+    - freej2me
+    - fuse
+    - gambatte
+    - gearboy
+    - gearcoleco
+    - geargrafx
+    - gearlynx
+    - gearsystem
+    - genesis_plus_gx
+    - genesis_plus_gx_wide
+    - geolith
+    - gpsp
+    - gw
+    - gzdoom
+    - gzdoom-sa
+    - hakux-lr
+    - handy
+    - hatari
+    - hatarisa
+    - heroic
+    - hypseus-singe
+    - jaxe
+    - kronos
+    - mame
+    - mame2003_plus
+    - mame2010
+    - mame2015
+    - mednafen
+    - melonds
+    - melonds-sa
+    - melondsds
+    - mesen
+    - mesen-s
+    - mgba
+    - minivmac
+    - mojozork
+    - moonlight
+    - mu
+    - mupen64plus
+    - mupen64plus-sa
+    - mupen64plus_next
+    - nanoboyadvance
+    - nanoboyadvance-sa
+    - neocd
+    - nestopia
+    - np2kai
+    - o2em
+    - openbor
+    - opera
+    - parallel_n64
+    - pcsx_rearmed
+    - pcsx_rearmed32
+    - pico-8
+    - picodrive
+    - pokemini
+    - portmaster
+    - potator
+    - ppsspp
+    - ppsspp-sa
+    - prboom
+    - prosystem
+    - puae
+    - puae2021
+    - px68k
+    - quasi88
+    - quicknes
+    - race
+    - rpcs3
+    - rpcs3-sa
+    - same_cdi
+    - sameboy
+    - sameduck
+    - scummvm
+    - scummvm-sa
+    - skyemu
+    - skyemu-sa
+    - smsplus
+    - snes9x
+    - snes9x2002
+    - snes9x2005_plus
+    - snes9x2010
+    - steam
+    - stella
+    - supermodel
+    - supermodel-sa
+    - supersnes9x
+    - swanstation
+    - tgbdual
+    - theodore
+    - tic80
+    - touchhle
+    - touchhle-sa
+    - tyrquake
+    - uae4arm
+    - uzem
+    - vba_next
+    - vbam
+    - vecx
+    - vice
+    - vice-sa
+    - vice_x128
+    - vice_x64
+    - vice_xpet
+    - vice_xplus4
+    - vice_xvic
+    - vircon32
+    - virtualjaguar
+    - vita3k
+    - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
+    - vitaquake2
+    - wasm4
+    - wine
+    - x1
+    - xemu
+    - xemu-sa
+    - yabasanshiro
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
+  sm8550:
+    architecture: aarch64
+    cores:
+    - '81'
+    - DoubleCherryGB
+    - a5200
+    - aethersx2
+    - aethersx2-sa
+    - amiberry
+    - arduous
+    - ares
+    - ares-sa
+    - armgba
+    - armsx2
+    - armsx2-sa
+    - atari800
+    - azahar
+    - azahar-sa
+    - b2
+    - beetle_gba
+    - beetle_lynx
+    - beetle_ngp
+    - beetle_pce
+    - beetle_pce_fast
+    - beetle_pcfx
+    - beetle_psx
+    - beetle_saturn
+    - beetle_supafaust
+    - beetle_supergrafx
+    - beetle_vb
+    - beetle_wswan
+    - bigpemu
+    - bigpemu-sa
+    - bk
+    - bluemsx
+    - box64
+    - box86
+    - bsnes
+    - bsnes2014_balanced
+    - bsnes_hd_beta
+    - bsnes_mercury_balanced
     - cap32
     - cemu
     - cemu-sa
@@ -2142,6 +2343,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -2235,6 +2437,8 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
@@ -2242,17 +2446,21 @@ targets:
     - xemu
     - xemu-sa
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   sm8650:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
     - ares
     - ares-sa
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -2277,13 +2485,9 @@ targets:
     - bluemsx
     - box64
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - cemu
     - cemu-sa
@@ -2326,6 +2530,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -2419,6 +2624,8 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
@@ -2426,17 +2633,21 @@ targets:
     - xemu
     - xemu-sa
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa
   sm8750:
     architecture: aarch64
     cores:
     - '81'
     - DoubleCherryGB
     - a5200
+    - aethersx2
+    - aethersx2-sa
     - amiberry
     - arduous
     - ares
     - ares-sa
+    - armgba
     - armsx2
     - armsx2-sa
     - atari800
@@ -2461,13 +2672,9 @@ targets:
     - bluemsx
     - box64
     - bsnes
-    - bsnes2014_accuracy
     - bsnes2014_balanced
-    - bsnes2014_performance
     - bsnes_hd_beta
-    - bsnes_mercury_accuracy
     - bsnes_mercury_balanced
-    - bsnes_mercury_performance
     - cap32
     - cemu
     - cemu-sa
@@ -2510,6 +2717,7 @@ targets:
     - gw
     - gzdoom
     - gzdoom-sa
+    - hakux-lr
     - handy
     - hatari
     - hatarisa
@@ -2603,6 +2811,8 @@ targets:
     - virtualjaguar
     - vita3k
     - vita3k-sa
+    - vita3kplus
+    - vita3kplus-sa
     - vitaquake2
     - wasm4
     - wine
@@ -2610,4 +2820,5 @@ targets:
     - xemu
     - xemu-sa
     - yabasanshiro
-    - yabasanshiro-sa
+    - yabasanshiro-pirry
+    - yabasanshiro-pirry-sa

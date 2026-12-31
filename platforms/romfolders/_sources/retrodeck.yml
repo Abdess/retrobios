@@ -8,8 +8,8 @@ params:
 sources:
   esde:
     repo: https://github.com/RetroDECK/ES-DE
-    commit: 15e1b236eafd2864bd99ffcc9853d2efa2a3916c
-    note: branch retrodeck-main at release retrodeck-main-20260926-172324
+    commit: 8cb4a95e5fb5b1878ad5ae327f72519cbe4487dc
+    note: branch retrodeck-main at release retrodeck-main-20261228-170537
   os:
     repo: https://github.com/RetroDECK/RetroDECK
     commit: 7786a849179eb2ca94e8ca413259e28adbcb1e39

@@ -4,12 +4,12 @@ platform: retrobat
 sources:
   os:
     repo: "https://github.com/RetroBat-Official/retrobat"
-    commit: ec36b1310a72c9ba5cd159525f96bbf0246170aa
-    tag: 8.3.1
+    commit: cb1018ba868809796cb9644e26fb29bfd1fafdbf
+    tag: 8.4.1
   es:
     repo: "https://github.com/RetroBat-Official/emulationstation"
-    commit: 45f37fd74819ee07118ca2e7680a907b25733ac5
-    note: branch retrobat-8.3
+    commit: db10c3caccdbdb70a0f12ff699665d14d672de57
+    note: branch Retrobat-8.4.1
 roms_root:
   path: <RetroBat>\roms
   from_bios: ../roms
@@ -17,48 +17,49 @@ roms_root:
 case_sensitive: false
 hidden:
 - pattern: .*
-  source_ref: "es es-app/src/SystemData.cpp:350"
+  source_ref: "es es-app/src/SystemData.cpp:359"
 media:
 - name: artwork
-  source_ref: "es es-app/src/SystemData.cpp:380"
+  source_ref: "es es-app/src/SystemData.cpp:389"
 - name: media
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: medias
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: images
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: manuals
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: videos
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: assets
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: html_arrm
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: bezels
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: fonts
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: logs
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - name: screenshots
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 - pattern: downloaded_*
-  source_ref: "es es-app/src/SystemData.cpp:400-403"
+  source_ref: "es es-app/src/SystemData.cpp:409-412"
 notes:
 - ~ is the EmulationStation home, <RetroBat>\emulationstation, so ~\..\roms is <RetroBat>\roms beside
   <RetroBat>\bios.
 - Windows folders are case-insensitive.
-- "A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:355)."
-- "Default core: the core marked default, else the first emulator's first core (es es-app/src/SystemData.cpp:1923-1960)."
+- "A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:364)."
+- "Default core: the core marked default, else the first emulator's first core (es es-app/src/SystemData.cpp:1936-1973)."
 folders:
 - folder: 2ship
   extensions:
   - .n64
+  - .v64
   - .z64
   core: 2ship
   emulator: 2ship
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5376"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5607"
 - folder: 3do
   extensions:
   - .chd
@@ -66,7 +67,7 @@ folders:
   - .iso
   core: opera
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1598"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1723"
   offers:
   - emulator: libretro
     core: opera
@@ -82,6 +83,7 @@ folders:
   - .cci
   - .cia
   - .cxi
+  - .decomp
   - .elf
   - .m3u
   - .squashfs
@@ -92,12 +94,14 @@ folders:
   - .zip
   core: azahar
   emulator: azahar
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3031"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3209"
   offers:
   - emulator: azahar
     core: azahar
   - emulator: libretro
     core: azahar
+  - emulator: azahar-plus
+    core: azahar-plus
   - emulator: mandarine
     core: mandarine
   - emulator: citra
@@ -109,7 +113,7 @@ folders:
   - .actionmax
   core: hypseus
   emulator: hypseus
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:246"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:252"
   offers:
   - emulator: hypseus
     core: hypseus
@@ -139,7 +143,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4690"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4892"
   offers:
   - emulator: libretro
     core: mame
@@ -154,7 +158,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4194"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4396"
   offers:
   - emulator: libretro
     core: mame
@@ -167,7 +171,7 @@ folders:
   - .url
   core: windows
   emulator: windows
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3854"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4034"
 - folder: amiga1200
   extensions:
   - .7z
@@ -183,7 +187,7 @@ folders:
   - .zip
   core: puae
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1642"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1767"
   offers:
   - emulator: libretro
     core: puae
@@ -210,7 +214,7 @@ folders:
   - .zip
   core: puae
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1667"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1792"
   offers:
   - emulator: libretro
     core: puae
@@ -238,7 +242,7 @@ folders:
   - .zip
   core: puae
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1618"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1743"
   offers:
   - emulator: libretro
     core: puae
@@ -255,7 +259,6 @@ folders:
   - .7z
   - .ccd
   - .chd
-  - .cso
   - .cue
   - .iso
   - .lha
@@ -265,7 +268,7 @@ folders:
   - .zip
   core: puae
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1690"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1815"
   offers:
   - emulator: libretro
     core: puae
@@ -282,7 +285,6 @@ folders:
   - .7z
   - .ccd
   - .chd
-  - .cso
   - .cue
   - .iso
   - .m3u
@@ -292,7 +294,7 @@ folders:
   - .zip
   core: puae
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1715"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1842"
   offers:
   - emulator: libretro
     core: puae
@@ -317,7 +319,7 @@ folders:
   - .zip
   core: cap32
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1740"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1869"
   offers:
   - emulator: libretro
     core: cap32
@@ -332,7 +334,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4614"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4816"
   offers:
   - emulator: libretro
     core: mame
@@ -340,6 +342,8 @@ folders:
     core: apfm1000
 - folder: apple2
   extensions:
+  - .2mg
+  - .d13
   - .do
   - .dsk
   - .hdv
@@ -350,16 +354,20 @@ folders:
   - .zip
   core: applewin
   emulator: applewin
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1781"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1928"
   offers:
   - emulator: applewin
     core: applewin
+  - emulator: pom2
+    core: pom2
   - emulator: mednafen
     core: apple2
   - emulator: bizhawk
     core: AppleII
   - emulator: libretro
     core: applewin
+  - emulator: libretro
+    core: pom2
   - emulator: libretro
     core: mame
   - emulator: mame64
@@ -373,7 +381,7 @@ folders:
   - .zip
   core: gsplus
   emulator: gsplus
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1818"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1971"
   offers:
   - emulator: gsplus
     core: gsplus
@@ -386,7 +394,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2211"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2364"
   offers:
   - emulator: libretro
     core: mame
@@ -399,7 +407,7 @@ folders:
   - .zip
   core: amiarcadia
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4767"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4969"
   offers:
   - emulator: libretro
     core: amiarcadia
@@ -441,7 +449,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4741"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4943"
   offers:
   - emulator: libretro
     core: mame
@@ -454,7 +462,7 @@ folders:
   - .zip
   core: arduous
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4269"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4471"
   offers:
   - emulator: libretro
     core: arduous
@@ -467,7 +475,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4818"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5020"
   offers:
   - emulator: libretro
     core: mame
@@ -483,7 +491,7 @@ folders:
   - .zip
   core: stella
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1864"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2017"
   offers:
   - emulator: libretro
     core: stella
@@ -497,25 +505,18 @@ folders:
   extensions:
   - .7z
   - .a52
-  - .atr
-  - .atx
   - .bin
-  - .cas
-  - .cdm
+  - .car
   - .rom
-  - .xex
-  - .xfd
   - .zip
   core: a5200
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1890"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2043"
   offers:
   - emulator: libretro
     core: a5200
   - emulator: libretro
     core: atari800
-  - emulator: libretro
-    core: stella2014
   - emulator: altirra
     core: altirra
 - folder: atari7800
@@ -526,7 +527,7 @@ folders:
   - .zip
   core: prosystem
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1912"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2064"
   offers:
   - emulator: libretro
     core: prosystem
@@ -539,8 +540,10 @@ folders:
   - .atr
   - .atx
   - .bin
+  - .car
   - .cas
-  - .cdm
+  - .com
+  - .dcm
   - .m3u
   - .rom
   - .xex
@@ -548,7 +551,7 @@ folders:
   - .zip
   core: atari800
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1844"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1997"
   offers:
   - emulator: libretro
     core: atari800
@@ -557,22 +560,31 @@ folders:
 - folder: atarist
   extensions:
   - .7z
+  - .acsi
+  - .ahd
+  - .ctr
   - .dim
+  - .gem
   - .gemdos
+  - .gz
+  - .ide
   - .ipf
   - .m3u
   - .msa
+  - .scsi
+  - .shd
   - .st
   - .stx
+  - .vhd
   - .zip
-  core: hatari
+  core: hatarib
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1936"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2088"
   offers:
   - emulator: libretro
-    core: hatari
-  - emulator: libretro
     core: hatarib
+  - emulator: libretro
+    core: hatari2014
   - emulator: hatari
     core: hatari
 - folder: atom
@@ -601,7 +613,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4716"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4918"
   offers:
   - emulator: libretro
     core: mame
@@ -615,7 +627,7 @@ folders:
   - .zip
   core: flycast
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:448"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:492"
   offers:
   - emulator: libretro
     core: flycast
@@ -632,7 +644,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4639"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4841"
   offers:
   - emulator: libretro
     core: mame
@@ -646,57 +658,65 @@ folders:
   - .dcb
   core: bennugd
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5188"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5419"
 - folder: bk
   extensions:
   - .bin
   - .zip
   core: bk
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4375"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4577"
 - folder: bstone
   extensions:
   - .bstone
   core: bstone
   emulator: bstone
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3554"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3730"
 - folder: bsyndrome
   extensions:
   - .game
   core: bsyndrome
   emulator: bsyndrome
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5208"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5439"
 - folder: c128
   extensions:
   - .7z
+  - .crt
   - .d64
+  - .d71
   - .d81
-  - .lnx
+  - .g64
   - .m3u
   - .prg
+  - .t64
   - .tap
   - .zip
   core: vice_x128
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2167"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2320"
 - folder: c16
   extensions:
   - .7z
+  - .bin
+  - .crt
   - .d64
   - .m3u
   - .prg
+  - .t64
   - .tap
   - .zip
   core: vice_xplus4
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2070"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2223"
 - folder: c20
   extensions:
+  - .7z
   - .a0
   - .b0
   - .crt
   - .d64
   - .d81
+  - .m3u
   - .nib
   - .prg
   - .t64
@@ -704,7 +724,7 @@ folders:
   - .zip
   core: vice_xvic
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2089"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2242"
 - folder: c64
   extensions:
   - .7z
@@ -721,7 +741,7 @@ folders:
   - .zip
   core: vice_x64
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2108"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2261"
   offers:
   - emulator: libretro
     core: vice_x64
@@ -737,7 +757,7 @@ folders:
   - .zip
   core: jynx
   emulator: jynx
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5014"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5217"
   offers:
   - emulator: jynx
     core: jynx
@@ -750,18 +770,17 @@ folders:
   - .game
   core: cannonball
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5224"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5455"
 - folder: cassettevision
   extensions:
   - .bin777
   - .zip
   core: pd777
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4545"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4747"
 - folder: cave
   extensions:
   - .7z
-  - .fba
   - .zip
   core: fbneo
   emulator: libretro
@@ -779,6 +798,8 @@ folders:
     core: mame2016
   - emulator: libretro
     core: mame
+  - emulator: fbneo
+    core: fbneo
   - emulator: mame64
     core: mame64
   - emulator: demul
@@ -790,7 +811,7 @@ folders:
   - .libretro
   core: nxengine
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3571"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3746"
   offers:
   - emulator: libretro
     core: nxengine
@@ -803,16 +824,21 @@ folders:
   - .cue
   - .gdi
   - .iso
+  - .m3u
   - .nrg
   - .toc
   core: same_cdi
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4153"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4334"
   offers:
   - emulator: libretro
     core: same_cdi
   - emulator: libretro
+    core: zcdi
+  - emulator: libretro
     core: mame
+  - emulator: opencdi
+    core: opencdi
   - emulator: mame64
     core: cdi
 - folder: cdogs
@@ -820,13 +846,13 @@ folders:
   - .game
   core: cdogs
   emulator: cdogs
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5244"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5475"
 - folder: cgenius
   extensions:
   - .cgenius
   core: cgenius
   emulator: cgenius
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5260"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5491"
 - folder: channelf
   extensions:
   - .7z
@@ -835,7 +861,7 @@ folders:
   - .zip
   core: freechaf
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2236"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2389"
   offers:
   - emulator: libretro
     core: freechaf
@@ -848,7 +874,7 @@ folders:
   - .xbe
   core: xemu-chihiro
   emulator: xemu-chihiro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:563"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:626"
   offers:
   - emulator: xemu-chihiro
     core: xemu-chihiro
@@ -872,7 +898,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4892"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5094"
   offers:
   - emulator: libretro
     core: mame
@@ -897,7 +923,7 @@ folders:
   - .zip
   core: gearcoleco
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2036"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2189"
   offers:
   - emulator: libretro
     core: gearcoleco
@@ -920,26 +946,28 @@ folders:
   - .game
   core: corsixth
   emulator: corsixth
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5276"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5507"
 - folder: cplus4
   extensions:
   - .7z
+  - .bin
+  - .crt
   - .d64
   - .m3u
   - .prg
+  - .t64
   - .tap
   - .zip
   core: vice_xplus4
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2129"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2282"
 - folder: cps1
   extensions:
   - .7z
-  - .fba
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:266"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:272"
   offers:
   - emulator: libretro
     core: fbneo
@@ -949,15 +977,20 @@ folders:
     core: fbalpha
   - emulator: libretro
     core: fbalpha2012
+  - emulator: libretro
+    core: mame
+  - emulator: fbneo
+    core: fbneo
+  - emulator: mame64
+    core: mame64
   arcade: true
 - folder: cps2
   extensions:
   - .7z
-  - .fba
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:288"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:297"
   offers:
   - emulator: libretro
     core: fbneo
@@ -967,16 +1000,21 @@ folders:
     core: fbalpha
   - emulator: libretro
     core: fbalpha2012
+  - emulator: libretro
+    core: mame
+  - emulator: fbneo
+    core: fbneo
+  - emulator: mame64
+    core: mame64
   arcade: true
 - folder: cps3
   extensions:
   - .7z
   - .decomp
-  - .fba
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:310"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:322"
   offers:
   - emulator: libretro
     core: fbneo
@@ -986,6 +1024,12 @@ folders:
     core: fbalpha
   - emulator: libretro
     core: fbalpha2012
+  - emulator: libretro
+    core: mame
+  - emulator: fbneo
+    core: fbneo
+  - emulator: mame64
+    core: mame64
   arcade: true
 - folder: crvision
   extensions:
@@ -995,7 +1039,7 @@ folders:
   - .zip
   core: jollycv
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4421"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4623"
   offers:
   - emulator: libretro
     core: jollycv
@@ -1012,7 +1056,7 @@ folders:
   - .squashfs
   core: hypseus
   emulator: hypseus
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:193"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:199"
   offers:
   - emulator: hypseus
     core: hypseus
@@ -1027,21 +1071,21 @@ folders:
   - .win
   core: devilutionx
   emulator: devilutionx
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3315"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3494"
 - folder: dice
   extensions:
   - .dmy
   - .zip
   core: dice
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:332"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:347"
   arcade: true
 - folder: dinothawr
   extensions:
   - .game
   core: dinothawr
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5491"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5720"
 - folder: doom
   extensions:
   - .gzdoom
@@ -1053,7 +1097,7 @@ folders:
   - .wad
   core: uzdoom
   emulator: uzdoom
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3416"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3594"
   offers:
   - emulator: uzdoom
     core: uzdoom
@@ -1067,18 +1111,15 @@ folders:
   - .game
   core: boom3
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3454"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3632"
   offers:
   - emulator: libretro
     core: boom3
-  - emulator: libretro
-    core: boom3_xp
   - emulator: dhewm3
     core: dhewm3
 - folder: dos
   extensions:
   - .bat
-  - .cmd
   - .dos
   - .dosbox
   - .dosz
@@ -1087,7 +1128,7 @@ folders:
   - .zip
   core: dosbox_pure
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3784"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3964"
   offers:
   - emulator: libretro
     core: dosbox_pure
@@ -1108,7 +1149,7 @@ folders:
   - .wav
   core: xroar
   emulator: xroar
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4918"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5120"
 - folder: dreamcast
   extensions:
   - .cdi
@@ -1120,7 +1161,7 @@ folders:
   - .mds
   core: flycast
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:900"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1004"
   offers:
   - emulator: libretro
     core: flycast
@@ -1137,7 +1178,7 @@ folders:
   - .rvz
   core: dusklight
   emulator: dusklight
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5392"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5623"
 - folder: eagames
   extensions:
   - .bat
@@ -1145,7 +1186,7 @@ folders:
   - .url
   core: windows
   emulator: windows
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3918"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4098"
 - folder: easyrpg
   extensions:
   - .7z
@@ -1156,27 +1197,32 @@ folders:
   - .zip
   core: easyrpg
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3335"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3514"
 - folder: ecwolf
   extensions:
   - .exe
   - .pk3
   core: ecwolf
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3355"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3534"
 - folder: eduke32
   extensions:
   - .eduke32
   core: eduke32
   emulator: eduke32
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5507"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5736"
+  offers:
+  - emulator: eduke32
+    core: eduke32
+  - emulator: raze
+    core: raze
 - folder: electron
   extensions:
   - .7z
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4665"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4867"
   offers:
   - emulator: libretro
     core: mame
@@ -1193,7 +1239,7 @@ folders:
   - .zip
   core: ep128emu_core
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2260"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2413"
 - folder: epic
   extensions:
   - .bat
@@ -1201,31 +1247,28 @@ folders:
   - .url
   core: windows
   emulator: windows
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3902"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4082"
 - folder: exodos
   extensions:
   - .lnk
   core: exodos
   emulator: exodos
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3806"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3986"
 - folder: exowin3x
   extensions:
   - .lnk
   core: exodos
   emulator: exodos
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3822"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4002"
 - folder: exowin9x
   extensions:
   - .lnk
   core: exodos
   emulator: exodos
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3838"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4018"
 - folder: fbneo
   extensions:
   - .7z
-  - .bin
-  - .chd
-  - .fba
   - .zip
   core: fbneo
   emulator: libretro
@@ -1250,7 +1293,7 @@ folders:
   - .zip
   core: fceumm
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:928"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1038"
   offers:
   - emulator: libretro
     core: fceumm
@@ -1293,7 +1336,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4589"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4791"
   offers:
   - emulator: libretro
     core: mame
@@ -1307,13 +1350,19 @@ folders:
   - .d77
   - .d88
   - .game
+  - .hdm
+  - .img
   - .iso
   - .m3u
+  - .mfm
   - .xdf
-  core: mame
+  - .zip
+  core: geartowns
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4934"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5136"
   offers:
+  - emulator: libretro
+    core: geartowns
   - emulator: libretro
     core: mame
   - emulator: tsugaru
@@ -1328,7 +1377,7 @@ folders:
   - .zip
   core: bam
   emulator: fpinball
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3969"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4150"
   offers:
   - emulator: fpinball
     core: bam
@@ -1337,10 +1386,12 @@ folders:
 - folder: gaelco
   extensions:
   - .zip
-  core: gaelco
-  emulator: demul
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:540"
+  core: odin
+  emulator: odin
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:599"
   offers:
+  - emulator: odin
+    core: odin
   - emulator: demul
     core: gaelco
   - emulator: libretro
@@ -1349,6 +1400,8 @@ folders:
     core: mame2016
   - emulator: libretro
     core: mame2014
+  - emulator: mame64
+    core: mame64
   arcade: true
 - folder: gamate
   extensions:
@@ -1356,21 +1409,20 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5091"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5320"
   offers:
   - emulator: libretro
     core: mame
   - emulator: mame64
     core: gamate
 - folder: gameandwatch
-  name: gw
   extensions:
   - .7z
   - .mgw
   - .zip
   core: gw
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2741"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2892"
   offers:
   - emulator: libretro
     core: gw
@@ -1386,7 +1438,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4446"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4648"
   offers:
   - emulator: libretro
     core: mame
@@ -1398,19 +1450,21 @@ folders:
   - .ciso
   - .decomp
   - .dol
+  - .gcm
   - .gcz
   - .iso
   - .json
   - .m3u
   - .rvz
   - .squashfs
+  - .tgc
   - .wad
   - .wbfs
   - .wia
   - .zip
   core: dolphin
   emulator: dolphin
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1238"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1356"
   offers:
   - emulator: dolphin
     core: dolphin
@@ -1424,7 +1478,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2702"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2853"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
@@ -1451,7 +1505,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4471"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4673"
   offers:
   - emulator: libretro
     core: mame
@@ -1464,20 +1518,20 @@ folders:
   - .zip
   core: gambatte
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2762"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2913"
   offers:
   - emulator: libretro
     core: gambatte
   - emulator: libretro
     core: mesen-s
   - emulator: libretro
-    core: bsnes
-  - emulator: libretro
     core: tgbdual
   - emulator: libretro
     core: sameboy
   - emulator: libretro
     core: DoubleCherryGB
+  - emulator: libretro
+    core: gearboy
   - emulator: mesen
     core: mesen
   - emulator: jgenesis
@@ -1502,7 +1556,7 @@ folders:
   - .zip
   core: tgbdual
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2811"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2962"
   offers:
   - emulator: libretro
     core: tgbdual
@@ -1510,6 +1564,8 @@ folders:
     core: sameboy
   - emulator: libretro
     core: DoubleCherryGB
+  - emulator: libretro
+    core: gearboy
 - folder: gba
   extensions:
   - .7z
@@ -1518,7 +1574,7 @@ folders:
   - .zip
   core: mgba
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2902"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3056"
   offers:
   - emulator: libretro
     core: mgba
@@ -1542,10 +1598,18 @@ folders:
     core: mGBA
 - folder: gba2players
   extensions:
+  - .7z
   - .gba
-  core: nosgba
-  emulator: nosgba
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2947"
+  - .m3u
+  - .zip
+  core: mgba_splitscreen
+  emulator: libretro
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3101"
+  offers:
+  - emulator: libretro
+    core: mgba_splitscreen
+  - emulator: nosgba
+    core: nosgba
 - folder: gbc
   extensions:
   - .7z
@@ -1553,7 +1617,7 @@ folders:
   - .zip
   core: gambatte
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2833"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2985"
   offers:
   - emulator: libretro
     core: gambatte
@@ -1563,6 +1627,8 @@ folders:
     core: sameboy
   - emulator: libretro
     core: DoubleCherryGB
+  - emulator: libretro
+    core: gearboy
   - emulator: mesen
     core: mesen
   - emulator: jgenesis
@@ -1587,7 +1653,7 @@ folders:
   - .zip
   core: tgbdual
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2880"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3033"
   offers:
   - emulator: libretro
     core: tgbdual
@@ -1595,6 +1661,8 @@ folders:
     core: sameboy
   - emulator: libretro
     core: DoubleCherryGB
+  - emulator: libretro
+    core: gearboy
 - folder: gemrb
   extensions:
   - .auto
@@ -1606,14 +1674,13 @@ folders:
   - .pst
   core: gemrb
   emulator: gemrb
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3376"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3554"
 - folder: ghostship
   extensions:
   - .z64
   core: ghostship
   emulator: ghostship
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5459"
-  note: the list names 2 systems starship
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5688"
 - folder: gmaster
   extensions:
   - .7z
@@ -1621,7 +1688,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4793"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4995"
   offers:
   - emulator: libretro
     core: mame
@@ -1634,14 +1701,14 @@ folders:
   - .url
   core: windows
   emulator: windows
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3886"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4066"
 - folder: gp32
   extensions:
   - .smc
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4496"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4698"
   offers:
   - emulator: libretro
     core: mame
@@ -1656,7 +1723,7 @@ folders:
   - .zip
   core: cap32
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1761"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1908"
   offers:
   - emulator: libretro
     core: cap32
@@ -1667,7 +1734,7 @@ folders:
   - .game
   core: xash3d
   emulator: xash3d
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3538"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3714"
 - folder: hbmame
   extensions:
   - .hb
@@ -1684,9 +1751,14 @@ folders:
 - folder: hikaru
   extensions:
   - .zip
-  core: hikaru
-  emulator: demul
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:523"
+  core: odin
+  emulator: odin
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:579"
+  offers:
+  - emulator: odin
+    core: odin
+  - emulator: demul
+    core: hikaru
   arcade: true
 - folder: ikemen
   extensions:
@@ -1696,7 +1768,7 @@ folders:
   - .win
   core: ikemen
   emulator: ikemen
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3608"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3783"
 - folder: intellivision
   extensions:
   - .7z
@@ -1706,7 +1778,7 @@ folders:
   - .zip
   core: freeintv
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2186"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2339"
   offers:
   - emulator: libretro
     core: freeintv
@@ -1736,7 +1808,7 @@ folders:
   - .zip
   core: virtualjaguar
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1983"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2136"
   offers:
   - emulator: libretro
     core: virtualjaguar
@@ -1756,7 +1828,7 @@ folders:
   - .zip
   core: bigpemu
   emulator: bigpemu
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2010"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2163"
   offers:
   - emulator: bigpemu
     core: bigpemu
@@ -1769,24 +1841,26 @@ folders:
   - .cdg
   core: pocketcdg
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2963"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3122"
 - folder: laseractive
   extensions:
   - .mmi
   core: MegaLD
   emulator: ares
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:173"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:174"
   offers:
   - emulator: ares
     core: MegaLD
   - emulator: ares
     core: NecLD
+  - emulator: libretro
+    core: geargrafx
 - folder: lcdgames
   extensions:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4964"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5167"
   offers:
   - emulator: libretro
     core: mame
@@ -1799,7 +1873,7 @@ folders:
   - .game
   core: linuxloader
   emulator: linuxloader
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:610"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:679"
   offers:
   - emulator: linuxloader
     core: linuxloader
@@ -1813,7 +1887,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4396"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4598"
   offers:
   - emulator: libretro
     core: mame
@@ -1829,13 +1903,13 @@ folders:
   - .zip
   core: love
   emulator: love
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3281"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3460"
 - folder: lowresnx
   extensions:
   - .nx
   core: lowresnx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4313"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4515"
 - folder: lutro
   extensions:
   - .7z
@@ -1845,7 +1919,7 @@ folders:
   - .zip
   core: lutro
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3296"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3475"
 - folder: lynx
   extensions:
   - .7z
@@ -1854,7 +1928,7 @@ folders:
   - .zip
   core: mednafen_lynx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2671"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2821"
   offers:
   - emulator: libretro
     core: mednafen_lynx
@@ -1862,6 +1936,8 @@ folders:
     core: handy
   - emulator: libretro
     core: holani
+  - emulator: libretro
+    core: gearlynx
   - emulator: mednafen
     core: lynx
   - emulator: bizhawk
@@ -1901,11 +1977,10 @@ folders:
   - .7z
   - .bin
   - .sms
-  - .wad
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:671"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:746"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
@@ -1935,14 +2010,13 @@ folders:
   extensions:
   - .7z
   - .chd
-  - .cso
   - .cue
   - .iso
   - .m3u
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:775"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:863"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
@@ -1956,6 +2030,8 @@ folders:
     core: blastem
   - emulator: ares
     core: MegaCD
+  - emulator: ares
+    core: MegaCD32X
   - emulator: kega-fusion
     core: megacd
   - emulator: kega-fusion
@@ -1974,12 +2050,14 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:711"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:792"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
   - emulator: libretro
     core: genesis_plus_gx_wide
+  - emulator: libretro
+    core: genesis_plus_gx_expanded
   - emulator: libretro
     core: picodrive
   - emulator: libretro
@@ -2005,17 +2083,14 @@ folders:
   - .68k
   - .7z
   - .bin
-  - .cue
   - .gen
   - .md
-  - .sg
   - .sgd
   - .smd
-  - .wad
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:752"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:840"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
@@ -2032,7 +2107,7 @@ folders:
   - .zip
   core: sameduck
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4244"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4446"
   offers:
   - emulator: libretro
     core: sameduck
@@ -2040,20 +2115,44 @@ folders:
     core: mame
   - emulator: mame64
     core: megaduck
+- folder: model1
+  extensions:
+  - .7z
+  - .decomp
+  - .zip
+  core: keisho
+  emulator: keisho
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:419"
+  offers:
+  - emulator: keisho
+    core: keisho
+  - emulator: supermodel
+    core: supermodel
+  - emulator: libretro
+    core: mame
+  - emulator: mame64
+    core: mame64
+  arcade: true
 - folder: model2
   extensions:
   - .decomp
   - .zip
   core: multicpu
   emulator: m2emulator
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:402"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:441"
   offers:
   - emulator: m2emulator
     core: multicpu
   - emulator: m2emulator
     core: singlecpu
   - emulator: libretro
+    core: sm2
+  - emulator: libretro
     core: mame
+  - emulator: keisho
+    core: keisho
+  - emulator: supermodel
+    core: supermodel
   - emulator: mame64
     core: mame64
   arcade: true
@@ -2063,18 +2162,21 @@ folders:
   - .zip
   core: supermodel
   emulator: supermodel
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:428"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:470"
   offers:
   - emulator: supermodel
     core: supermodel
+  - emulator: keisho
+    core: keisho
   - emulator: libretro
     core: supermodel
+  - emulator: model3-vulkan
+    core: model3-vulkan
   arcade: true
 - folder: msx1
   extensions:
   - .7z
   - .cas
-  - .col
   - .dsk
   - .m3u
   - .mx1
@@ -2082,13 +2184,11 @@ folders:
   - .ogv
   - .ri
   - .rom
-  - .sc
-  - .sg
   - .wav
   - .zip
   core: bluemsx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2279"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2432"
   offers:
   - emulator: libretro
     core: bluemsx
@@ -2100,7 +2200,6 @@ folders:
   extensions:
   - .7z
   - .cas
-  - .col
   - .dsk
   - .m3u
   - .mx1
@@ -2108,25 +2207,20 @@ folders:
   - .ogv
   - .ri
   - .rom
-  - .sc
-  - .sg
   - .wav
   - .zip
   core: bluemsx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2301"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2454"
   offers:
   - emulator: libretro
     core: bluemsx
-  - emulator: libretro
-    core: fbneo
   - emulator: openmsx
     core: openmsx
 - folder: msx2+
   extensions:
   - .7z
   - .cas
-  - .col
   - .dsk
   - .m3u
   - .mx1
@@ -2134,25 +2228,20 @@ folders:
   - .ogv
   - .ri
   - .rom
-  - .sc
-  - .sg
   - .wav
   - .zip
   core: bluemsx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2323"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2475"
   offers:
   - emulator: libretro
     core: bluemsx
-  - emulator: libretro
-    core: fbneo
   - emulator: openmsx
     core: openmsx
 - folder: msxturbor
   extensions:
   - .7z
   - .cas
-  - .col
   - .dsk
   - .m3u
   - .mx1
@@ -2160,18 +2249,14 @@ folders:
   - .ogv
   - .ri
   - .rom
-  - .sc
-  - .sg
   - .wav
   - .zip
   core: bluemsx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2345"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2496"
   offers:
   - emulator: libretro
     core: bluemsx
-  - emulator: libretro
-    core: fbneo
   - emulator: openmsx
     core: openmsx
 - folder: mugen
@@ -2182,7 +2267,7 @@ folders:
   - .win
   core: mugen
   emulator: mugen
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3627"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3802"
 - folder: multivision
   extensions:
   - .7z
@@ -2194,19 +2279,18 @@ folders:
   - .zip
   core: gearsystem
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:652"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:727"
 - folder: n64
   extensions:
   - .7z
   - .decomp
   - .n64
   - .v64
-  - .wad
   - .z64
   - .zip
   core: mupen64plus_next
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1158"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1275"
   offers:
   - emulator: libretro
     core: mupen64plus_next
@@ -2232,12 +2316,11 @@ folders:
   - .n64
   - .ndd
   - .v64
-  - .wad
   - .z64
   - .zip
   core: mupen64
   emulator: mupen64
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1210"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1328"
   offers:
   - emulator: mupen64
     core: mupen64
@@ -2256,7 +2339,7 @@ folders:
   - .zip
   core: namco2x6
   emulator: pcsx2x6
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3741"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3921"
   offers:
   - emulator: pcsx2x6
     core: namco2x6
@@ -2270,7 +2353,7 @@ folders:
   - .game
   core: namco3xx
   emulator: teknoparrot
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3766"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3946"
   arcade: true
 - folder: naomi
   extensions:
@@ -2282,7 +2365,7 @@ folders:
   - .zip
   core: flycast
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:473"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:521"
   offers:
   - emulator: libretro
     core: flycast
@@ -2298,7 +2381,7 @@ folders:
   - .zip
   core: flycast
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:498"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:550"
   offers:
   - emulator: libretro
     core: flycast
@@ -2311,11 +2394,12 @@ folders:
   extensions:
   - .7z
   - .bin
+  - .decomp
   - .nds
   - .zip
   core: melondsds
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3001"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3160"
   offers:
   - emulator: libretro
     core: melondsds
@@ -2333,6 +2417,14 @@ folders:
     core: desmume
   - emulator: bizhawk
     core: melonDS
+- folder: ndsmultiplayer
+  extensions:
+  - .7z
+  - .nds
+  - .zip
+  core: melondsds_splitscreen
+  emulator: libretro
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3190"
 - folder: neogeo
   extensions:
   - .7z
@@ -2341,7 +2433,7 @@ folders:
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:351"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:366"
   offers:
   - emulator: libretro
     core: fbneo
@@ -2351,6 +2443,8 @@ folders:
     core: fbalpha
   - emulator: libretro
     core: fbalpha2012_neogeo
+  - emulator: fbneo
+    core: fbneo
   - emulator: raine
     core: raine
   - emulator: mame64
@@ -2361,12 +2455,10 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5148"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5380"
   offers:
   - emulator: libretro
     core: mame
-  - emulator: libretro
-    core: mame2016
   - emulator: mame64
     core: mame64
   arcade: true
@@ -2374,17 +2466,17 @@ folders:
   extensions:
   - .7z
   - .chd
-  - .cso
   - .cue
   - .iso
-  - .m3u
   - .zip
   core: neocd
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:380"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:396"
   offers:
   - emulator: libretro
     core: neocd
+  - emulator: libretro
+    core: geolith
   - emulator: libretro
     core: fbneo
   - emulator: raine
@@ -2394,11 +2486,10 @@ folders:
   - .7z
   - .fds
   - .nes
-  - .wad
   - .zip
   core: fceumm
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:954"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1066"
   offers:
   - emulator: libretro
     core: fceumm
@@ -2424,7 +2515,7 @@ folders:
   - .symbian
   core: eka2l1
   emulator: eka2l1
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4178"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4380"
 - folder: ngp
   extensions:
   - .7z
@@ -2433,7 +2524,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3084"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3263"
   offers:
   - emulator: libretro
     core: mednafen_ngp
@@ -2453,7 +2544,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3120"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3299"
   offers:
   - emulator: libretro
     core: mednafen_ngp
@@ -2472,7 +2563,7 @@ folders:
   - .zip
   core: o2em
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2550"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2700"
   offers:
   - emulator: libretro
     core: o2em
@@ -2486,10 +2577,13 @@ folders:
   extensions:
   - .exe
   - .pak
-  core: openbor
-  emulator: openbor
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3646"
+  - .zip
+  core: anybor
+  emulator: libretro
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3821"
   offers:
+  - emulator: libretro
+    core: anybor
   - emulator: openbor
     core: openbor
   - emulator: openbor
@@ -2499,26 +2593,26 @@ folders:
   - .opengoal
   core: opengoal
   emulator: opengoal
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5312"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5543"
 - folder: openjazz
   extensions:
   - .openjazz
   core: openjazz
   emulator: openjazz
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5328"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5559"
 - folder: openlara
   extensions:
   - .croft
   core: openlara
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5292"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5523"
 - folder: oricatmos
   extensions:
   - .dsk
   - .tap
   core: oricutron
   emulator: oricutron
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2387"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2537"
   offers:
   - emulator: oricutron
     core: oricutron
@@ -2530,14 +2624,14 @@ folders:
   - .zip
   core: m2000
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2580"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2730"
 - folder: pb
   name: powerbomberman
   extensions:
   - .pb
   core: powerbomberman
   emulator: powerbomberman
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3592"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3767"
 - folder: pc88
   extensions:
   - .d88
@@ -2545,7 +2639,7 @@ folders:
   - .u88
   core: quasi88
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2411"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2561"
 - folder: pc98
   extensions:
   - .2hd
@@ -2570,7 +2664,7 @@ folders:
   - .zip
   core: np2kai
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2429"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2579"
   offers:
   - emulator: libretro
     core: np2kai
@@ -2586,12 +2680,14 @@ folders:
   - .zip
   core: mednafen_pce
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1317"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1439"
   offers:
   - emulator: libretro
     core: mednafen_pce
   - emulator: libretro
     core: mednafen_pce_fast
+  - emulator: libretro
+    core: geargrafx
   - emulator: libretro
     core: fbneo
   - emulator: mednafen
@@ -2624,12 +2720,14 @@ folders:
   - .zip
   core: mednafen_pce
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1358"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1481"
   offers:
   - emulator: libretro
     core: mednafen_pce
   - emulator: libretro
     core: mednafen_pce_fast
+  - emulator: libretro
+    core: geargrafx
   - emulator: libretro
     core: fbneo
   - emulator: mednafen
@@ -2653,7 +2751,7 @@ folders:
   - .toc
   core: mednafen_pcfx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1439"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1563"
   offers:
   - emulator: libretro
     core: mednafen_pcfx
@@ -2661,19 +2759,30 @@ folders:
     core: pcfx
   - emulator: bizhawk
     core: PCFX
+- folder: pcw
+  extensions:
+  - .7z
+  - .dsk
+  - .m3u
+  - .zip
+  core: zesarpcw
+  emulator: libretro
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1890"
 - folder: pdark
   extensions:
+  - .n64
+  - .v64
   - .z64
   core: pdark
   emulator: pdark
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5344"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5575"
 - folder: pegasus
   extensions:
   - .bin
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4520"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4722"
   offers:
   - emulator: libretro
     core: mame
@@ -2682,11 +2791,11 @@ folders:
 - folder: pet
   extensions:
   - .7z
-  - .a0
-  - .b0
   - .crt
   - .d64
+  - .d80
   - .d81
+  - .d82
   - .m3u
   - .prg
   - .t64
@@ -2694,7 +2803,7 @@ folders:
   - .zip
   core: vice_xpet
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2148"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2301"
 - folder: pico8
   extensions:
   - .exe
@@ -2702,7 +2811,7 @@ folders:
   - .png
   core: retro8
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4089"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4270"
   offers:
   - emulator: libretro
     core: retro8
@@ -2715,7 +2824,7 @@ folders:
   - .table
   core: steam
   emulator: pinballfx
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3989"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4170"
   offers:
   - emulator: pinballfx
     core: steam
@@ -2727,7 +2836,7 @@ folders:
   - .table
   core: steam
   emulator: pinballfx
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4029"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4210"
   offers:
   - emulator: pinballfx
     core: steam
@@ -2739,7 +2848,7 @@ folders:
   - .table
   core: steam
   emulator: pinballfx
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4049"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4230"
   offers:
   - emulator: pinballfx
     core: steam
@@ -2750,12 +2859,22 @@ folders:
   - .table
   core: steam
   emulator: pinballfx
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4009"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4190"
   offers:
   - emulator: pinballfx
     core: steam
   - emulator: pinballfx
     core: nonsteam
+- folder: playdia
+  extensions:
+  - .bin
+  - .cue
+  - .img
+  - .iso
+  - .zip
+  core: playdiaemu
+  emulator: libretro
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4361"
 - folder: pokemini
   extensions:
   - .7z
@@ -2763,13 +2882,13 @@ folders:
   - .zip
   core: pokemini
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2982"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3141"
 - folder: ports
   extensions:
   - .libretro
   core: libretro
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3269"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3448"
 - folder: ps2
   extensions:
   - .7z
@@ -2785,7 +2904,7 @@ folders:
   - .zip
   core: pcsx2
   emulator: pcsx2
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1502"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1626"
   offers:
   - emulator: pcsx2
     core: pcsx2
@@ -2803,26 +2922,29 @@ folders:
   - .lnk
   - .m3u
   - .ps3
+  - .psn
   - .rar
   - .squashfs
   - .zip
   core: rpcs3
   emulator: rpcs3
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1528"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1652"
 - folder: ps4
   extensions:
+  - .decomp
   - .lnk
   - .m3u
   - .ps4
   - .zar
   core: shadps4
   emulator: shadps4
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1543"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1667"
 - folder: psp
   extensions:
   - .7z
   - .chd
   - .cso
+  - .decomp
   - .elf
   - .iso
   - .pbp
@@ -2831,7 +2953,7 @@ folders:
   - .zip
   core: ppsspp
   emulator: ppsspp
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3064"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3243"
   offers:
   - emulator: ppsspp
     core: ppsspp
@@ -2839,12 +2961,14 @@ folders:
     core: ppsspp
 - folder: psvita
   extensions:
+  - .decomp
   - .m3u
   - .psvita
   - .vpk
+  - .zip
   core: vita3k
   emulator: vita3k
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5169"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5400"
 - folder: psx
   extensions:
   - .7z
@@ -2864,7 +2988,7 @@ folders:
   - .zip
   core: mednafen_psx_hw
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1468"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1592"
   offers:
   - emulator: libretro
     core: mednafen_psx_hw
@@ -2880,6 +3004,26 @@ folders:
     core: Nymashock
   - emulator: bizhawk
     core: Octoshock
+- folder: psxarcade
+  extensions:
+  - .7z
+  - .chd
+  - .zip
+  core: arcadeduck
+  emulator: arcadeduck
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3898"
+  offers:
+  - emulator: arcadeduck
+    core: arcadeduck
+  - emulator: psxmame
+    core: psxmame
+  - emulator: zinc
+    core: zinc
+  - emulator: libretro
+    core: mame
+  - emulator: mame64
+    core: mame64
+  arcade: true
 - folder: pv1000
   extensions:
   - .7z
@@ -2887,7 +3031,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4351"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4553"
   offers:
   - emulator: libretro
     core: mame
@@ -2899,7 +3043,7 @@ folders:
   - .quake
   core: tyrquake
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3476"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3653"
   offers:
   - emulator: libretro
     core: tyrquake
@@ -2911,7 +3055,7 @@ folders:
   - .quake2
   core: vitaquake2
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3498"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3674"
   offers:
   - emulator: libretro
     core: vitaquake2
@@ -2928,25 +3072,34 @@ folders:
   - .raze
   core: raze
   emulator: raze
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3438"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3616"
 - folder: recomp
   extensions:
+  - .bat
+  - .decomp
+  - .game
   - .lnk
+  - .m3u
   core: quiverlauncher
   emulator: quiverlauncher
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1194"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1311"
+  offers:
+  - emulator: quiverlauncher
+    core: quiverlauncher
+  - emulator: recomplauncher
+    core: recomplauncher
 - folder: reminiscence
   extensions:
   - .rem
   core: reminiscence
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5563"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5793"
 - folder: rtcw
   extensions:
   - .rtcw
   core: rtcw
   emulator: rtcw
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3522"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3698"
 - folder: samcoupe
   extensions:
   - .dsk
@@ -2955,7 +3108,7 @@ folders:
   - .sbt
   core: simcoupe
   emulator: simcoupe
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2449"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2599"
 - folder: satellaview
   extensions:
   - .7z
@@ -2967,12 +3120,14 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1082"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1198"
   offers:
   - emulator: libretro
     core: snes9x
   - emulator: libretro
     core: mesen-s
+  - emulator: libretro
+    core: bsnes
   - emulator: ares
     core: SuperFamicom
 - folder: saturn
@@ -2981,6 +3136,7 @@ folders:
   - .chd
   - .cso
   - .cue
+  - .decomp
   - .iso
   - .m3u
   - .mds
@@ -2989,7 +3145,7 @@ folders:
   - .zip
   core: kronos
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:839"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:936"
   offers:
   - emulator: libretro
     core: kronos
@@ -3020,7 +3176,7 @@ folders:
   - .zip
   core: scummvm
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3245"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3424"
   offers:
   - emulator: libretro
     core: scummvm
@@ -3032,7 +3188,7 @@ folders:
   - .zip
   core: emuscv
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4564"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4766"
   offers:
   - emulator: libretro
     core: emuscv
@@ -3050,7 +3206,7 @@ folders:
   - .zip
   core: picodrive
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:808"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:899"
   offers:
   - emulator: libretro
     core: picodrive
@@ -3069,10 +3225,12 @@ folders:
   - .zip
   core: kronos
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:871"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:972"
   offers:
   - emulator: libretro
     core: kronos
+  - emulator: libretro
+    core: mednafen_saturn
   - emulator: libretro
     core: mame
   - emulator: libretro
@@ -3101,12 +3259,16 @@ folders:
   - .zip
   core: gearsystem
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:626"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:695"
   offers:
   - emulator: libretro
     core: gearsystem
   - emulator: libretro
     core: genesis_plus_gx
+  - emulator: libretro
+    core: picodrive
+  - emulator: libretro
+    core: fbneo
   - emulator: ares
     core: SG-1000
   - emulator: bizhawk
@@ -3119,12 +3281,18 @@ folders:
   - .zip
   core: mgba
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5117"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5346"
   offers:
   - emulator: libretro
     core: mgba
   - emulator: libretro
+    core: sameboy
+  - emulator: libretro
     core: mesen-s
+  - emulator: libretro
+    core: bsnes
+  - emulator: libretro
+    core: gearboy
   - emulator: mesen
     core: mesen
   - emulator: mgba
@@ -3140,7 +3308,7 @@ folders:
   - .squashfs
   core: bsnes
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1061"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1177"
   offers:
   - emulator: libretro
     core: bsnes
@@ -3152,7 +3320,7 @@ folders:
   - .zip
   core: hypseus
   emulator: hypseus
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:222"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:228"
   offers:
   - emulator: hypseus
     core: hypseus
@@ -3176,7 +3344,7 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:990"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1106"
   offers:
   - emulator: libretro
     core: snes9x
@@ -3210,13 +3378,12 @@ folders:
     core: Snes9x
 - folder: snes-msu1
   extensions:
-  - .m3u
   - .sfc
   - .smc
   - .squashfs
   core: snes9x
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1036"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1152"
   offers:
   - emulator: libretro
     core: snes9x
@@ -3233,17 +3400,18 @@ folders:
 - folder: soh
   extensions:
   - .n64
+  - .v64
   - .z64
   core: soh
   emulator: soh
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5360"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5591"
 - folder: solarus
   extensions:
   - .solarus
   - .zip
   core: solarus
   emulator: solarus
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3666"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3846"
   offers:
   - emulator: solarus
     core: solarus
@@ -3254,19 +3422,19 @@ folders:
   - .rsdk
   core: sonicmania
   emulator: sonicmania
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5420"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5651"
 - folder: sonic3-air
   extensions:
   - .bin
   core: sonic3air
   emulator: sonic3air
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5408"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5639"
 - folder: sonicretro
   extensions:
   - .rsdk
   core: sonicretro
   emulator: sonicretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5437"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5667"
   offers:
   - emulator: sonicretro
     core: sonicretro
@@ -3280,21 +3448,35 @@ folders:
   - .zip
   core: bluemsx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2368"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2518"
 - folder: starship
   extensions:
   - .z64
   core: starship
   emulator: starship
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5475"
-  note: the list names 2 systems starship
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5704"
 - folder: steam
   extensions:
   - .bat
   - .url
   core: windows
   emulator: windows
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3870"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4050"
+- folder: studio2
+  extensions:
+  - .7z
+  - .bin
+  - .rom
+  - .st2
+  - .zip
+  core: mame
+  emulator: libretro
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5269"
+  offers:
+  - emulator: libretro
+    core: mame
+  - emulator: mame64
+    core: studio2
 - folder: sufami
   extensions:
   - .7z
@@ -3306,12 +3488,12 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1108"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1225"
   offers:
   - emulator: libretro
     core: snes9x
   - emulator: libretro
-    core: bsnes
+    core: bsnes-jg
   - emulator: ares
     core: SuperFamicom
 - folder: superbroswar
@@ -3319,16 +3501,17 @@ folders:
   - .sbw
   core: superbroswar
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5543"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5773"
 - folder: supergrafx
   extensions:
   - .7z
   - .fba
   - .pce
+  - .sgx
   - .zip
   core: mednafen_supergrafx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1398"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1522"
   offers:
   - emulator: libretro
     core: mednafen_supergrafx
@@ -3357,15 +3540,19 @@ folders:
   - .zip
   core: potator
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3156"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3335"
 - folder: supracan
   extensions:
+  - .7z
   - .bin
+  - .can
   - .zip
-  core: mame
+  core: v_bear
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5066"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5294"
   offers:
+  - emulator: libretro
+    core: v_bear
   - emulator: libretro
     core: mame
   - emulator: mame64
@@ -3381,7 +3568,7 @@ folders:
   - .xci
   core: eden
   emulator: eden
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1297"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1419"
   offers:
   - emulator: eden
     core: eden
@@ -3403,14 +3590,14 @@ folders:
   - .zip
   core: teknoparrot
   emulator: teknoparrot
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3703"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3883"
   arcade: true
 - folder: theforceengine
   extensions:
   - .game
   core: theforceengine
   emulator: theforceengine
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5527"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5757"
 - folder: thomson
   extensions:
   - .7z
@@ -3423,25 +3610,25 @@ folders:
   - .zip
   core: theodore
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2507"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2657"
 - folder: ti99
   extensions:
   - .rpk
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4842"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5044"
   offers:
   - emulator: libretro
     core: mame
   - emulator: mame64
-    core: mame64
+    core: ti99
 - folder: tic80
   extensions:
   - .tic
   core: tic80
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4110"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4291"
   offers:
   - emulator: libretro
     core: tic80
@@ -3455,7 +3642,7 @@ folders:
   - .zip
   core: dolphin
   emulator: dolphin
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:586"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:649"
   offers:
   - emulator: dolphin
     core: dolphin
@@ -3474,7 +3661,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4867"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5069"
   offers:
   - emulator: libretro
     core: mame
@@ -3486,7 +3673,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4219"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4421"
   offers:
   - emulator: libretro
     core: mame
@@ -3497,7 +3684,7 @@ folders:
   - .uze
   core: uzem
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4289"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4491"
   offers:
   - emulator: libretro
     core: uzem
@@ -3509,7 +3696,7 @@ folders:
   - .zip
   core: amiarcadia
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:5040"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5243"
   offers:
   - emulator: libretro
     core: amiarcadia
@@ -3526,7 +3713,7 @@ folders:
   - .zip
   core: vecx
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2526"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2676"
   offers:
   - emulator: libretro
     core: vecx
@@ -3537,7 +3724,7 @@ folders:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2599"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2749"
   offers:
   - emulator: libretro
     core: mame
@@ -3549,7 +3736,7 @@ folders:
   - .zip
   core: vircon32
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4332"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4534"
 - folder: virtualboy
   extensions:
   - .7z
@@ -3559,7 +3746,7 @@ folders:
   - .zip
   core: mednafen_vb
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1134"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1251"
   offers:
   - emulator: libretro
     core: mednafen_vb
@@ -3573,14 +3760,19 @@ folders:
   - .zip
   core: vpinball
   emulator: vpinball
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3950"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4130"
+  offers:
+  - emulator: vpinball
+    core: vpinball
+  - emulator: vpinball
+    core: vpinball-10.9
 - folder: vsmile
   extensions:
   - .bin
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4989"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:5192"
   offers:
   - emulator: libretro
     core: mame
@@ -3592,7 +3784,7 @@ folders:
   - .zip
   core: wasm4
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4134"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4315"
 - folder: wii
   extensions:
   - .7z
@@ -3611,7 +3803,7 @@ folders:
   - .zip
   core: dolphin
   emulator: dolphin
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1260"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1380"
   offers:
   - emulator: dolphin
     core: dolphin
@@ -3619,6 +3811,7 @@ folders:
     core: dolphin
 - folder: wiiu
   extensions:
+  - .decomp
   - .iso
   - .m3u
   - .rpx
@@ -3627,7 +3820,7 @@ folders:
   - .wux
   core: cemu
   emulator: cemu
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1282"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1404"
 - folder: windows
   name: Windows
   extensions:
@@ -3647,7 +3840,7 @@ folders:
   - .zip
   core: windows
   emulator: windows
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3934"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4114"
 - folder: wswan
   extensions:
   - .7z
@@ -3655,7 +3848,7 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3175"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3354"
   offers:
   - emulator: libretro
     core: mednafen_wswan
@@ -3672,7 +3865,7 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3210"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3389"
   offers:
   - emulator: libretro
     core: mednafen_wswan
@@ -3698,7 +3891,7 @@ folders:
   - .zip
   core: x1
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2488"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2638"
 - folder: x68000
   extensions:
   - .2hd
@@ -3716,7 +3909,7 @@ folders:
   - .zip
   core: px68k
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2468"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2618"
   offers:
   - emulator: libretro
     core: px68k
@@ -3724,15 +3917,18 @@ folders:
     core: xm6pro
 - folder: xbox
   extensions:
+  - .chd
   - .decomp
   - .iso
   - .xbe
   core: xemu
   emulator: xemu
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1558"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1682"
   offers:
   - emulator: xemu
     core: xemu
+  - emulator: xbased
+    core: xbased
   - emulator: cxbx
     core: cxbx
 - folder: xbox360
@@ -3746,7 +3942,7 @@ folders:
   - .zar
   core: xenia-canary
   emulator: xenia-canary
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1574"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:1699"
   offers:
   - emulator: xenia-canary
     core: xenia-canary
@@ -3770,10 +3966,12 @@ folders:
   - .rom
   - .xfd
   - .zip
-  core: mame
+  core: atari800
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:1957"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2109"
   offers:
+  - emulator: libretro
+    core: atari800
   - emulator: libretro
     core: mame
   - emulator: mame64
@@ -3785,7 +3983,7 @@ folders:
   - .table
   core: steam
   emulator: zaccariapinball
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:4069"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:4250"
   offers:
   - emulator: zaccariapinball
     core: steam
@@ -3798,30 +3996,12 @@ folders:
   - .zip
   core: zquestclassic
   emulator: zquestclassic
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3682"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:3862"
   offers:
   - emulator: zquestclassic
     core: zquestclassic
   - emulator: libretro
     core: zc255
-- folder: zinc
-  extensions:
-  - .zip
-  core: arcadeduck
-  emulator: arcadeduck
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:3718"
-  offers:
-  - emulator: arcadeduck
-    core: arcadeduck
-  - emulator: psxmame
-    core: psxmame
-  - emulator: zinc
-    core: zinc
-  - emulator: libretro
-    core: mame
-  - emulator: mame64
-    core: mame64
-  arcade: true
 - folder: zx81
   extensions:
   - .7z
@@ -3835,7 +4015,7 @@ folders:
   - .zip
   core: "81"
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2624"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2774"
   offers:
   - emulator: libretro
     core: "81"
@@ -3856,7 +4036,7 @@ folders:
   - .zip
   core: fuse
   emulator: libretro
-  source_ref: "os system/templates/emulationstation/es_systems.cfg:2645"
+  source_ref: "os system/templates/emulationstation/es_systems.cfg:2795"
   offers:
   - emulator: libretro
     core: fuse

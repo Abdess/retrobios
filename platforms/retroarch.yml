@@ -1,8 +1,8 @@
 platform: RetroArch
 version: v1.22.2
-dat_version: v1.19.0
+dat_version: v1.20.0
 homepage: "https://www.retroarch.com"
-source: "https://github.com/libretro/libretro-database/blob/c4e17d41ec1bb744fb064f7cefeb61b878fc5d64/dat/System.dat"
+source: "https://github.com/libretro/libretro-database/blob/ebd053693daaf0b355afad39ef9a0d4d0c892f2f/dat/System.dat"
 base_destination: system
 hash_type: sha1
 verification_mode: existence
@@ -381,6 +381,32 @@ systems:
       size: 41653
       native_system: Arcade
       native_path: fbneo/spec1282a.zip
+    - name: mie.zip
+      destination: odin/mie.zip
+      required: true
+      sha1: 00f43f5bf58dd79135565d52c4eea7e314ebc810
+      md5: e95415b161121bef35ade12367138c63
+      crc32: e185c03f
+      size: 725
+      native_system: Arcade
+      native_path: odin/mie.zip
+    - name: games.xml
+      destination: sm2-emu/games.xml
+      required: true
+      sha1: e21c396bf7eb540ede7b7c76dd44c0fea8a6d630
+      md5: 312d87a97c2ddefbf2452df0a3791e03
+      crc32: 4e53269d
+      size: 326528
+      native_system: Arcade
+      native_path: sm2-emu/games.xml
+    - name: irrmaze.zip
+      destination: irrmaze.zip
+      required: true
+      sha1: 0a8aa300042cdc8fdeb825ddaa840b59fad63f92
+      md5: 0e369df30a70e45547cef9e4078dc511
+      crc32: 36d7684f
+      size: 5067452
+      native_system: Arcade
     - name: qsound.zip
       destination: qsound.zip
       required: true
@@ -410,9 +436,9 @@ systems:
     - name: ATARIOSB.ROM
       destination: ATARIOSB.ROM
       required: true
-      sha1: f1f0741b1d34fb4350cf7cb8ab3b6ea11cdd8174
-      md5: a3e8d617c95d08031fe1b20d541434b2
-      crc32: 3e28a1fe
+      sha1: db1031585968cfc6ec2ecda5c9a5a52f61444a3b
+      md5: 4177f386a3bac989a981d3fe3388cb6c
+      crc32: 0e86d61d
       size: 10240
       native_system: Atari - 400-800
     - name: ATARIXL.ROM
@@ -476,6 +502,44 @@ systems:
     core: prosystem
     manufacturer: Atari
     docs: "https://docs.libretro.com/library/prosystem/"
+  atari-jaguar:
+    files:
+    - name: "[BIOS] Atari Jaguar CD (World).j64"
+      destination: "[BIOS] Atari Jaguar CD (World).j64"
+      required: true
+      sha1: 73883e7a6e9b132452436f7ab1aeaeb0776428e5
+      md5: 77cd95c7ad06a39f4c59995094aa10f9
+      crc32: 687068d5
+      size: 262144
+      native_system: Atari - Jaguar
+    - name: "[BIOS] Atari Jaguar Developer CD (World).j64"
+      destination: "[BIOS] Atari Jaguar Developer CD (World).j64"
+      required: true
+      sha1: d61b7b5912118f114ef00cf44966a5ef62e455a5
+      md5: 578de34498cb9a40c5368b6f5ca80484
+      crc32: 55a0669c
+      size: 262144
+      native_system: Atari - Jaguar
+    - name: jagboot_m.rom
+      destination: jagboot_m.rom
+      required: true
+      sha1: af643900fea84234e08b616a6d27f03f0a61db96
+      md5: 6e844759720226e58d55ecaf33608a13
+      crc32: ae25bdf5
+      size: 131072
+      native_system: Atari - Jaguar
+    - name: jagboot.rom
+      destination: jagboot.rom
+      required: true
+      sha1: af643900fea84234e08b616a6d27f03f0a61db96
+      md5: 6e844759720226e58d55ecaf33608a13
+      crc32: ae25bdf5
+      size: 131072
+      native_system: Atari - Jaguar
+    native_id: Atari - Jaguar
+    core: virtualjaguar
+    manufacturer: Atari
+    docs: "https://docs.libretro.com/library/virtualjaguar/"
   atari-lynx:
     files:
     - name: lynxboot.img
@@ -504,6 +568,27 @@ systems:
     core: hatari
     manufacturer: Atari
     docs: "https://docs.libretro.com/library/hatari/"
+  bbk-longman-4980:
+    files:
+    - name: 8.BIN
+      destination: BBKEmu/A4980/8.BIN
+      required: true
+      sha1: 062067e6d661c3d3e10d910435be4a59db1bee9f
+      md5: ddfc001a6859d63ed46368ea7fe9f20c
+      crc32: 64cfe419
+      size: 2097152
+      native_system: BBK - Electronic Dictionary
+      native_path: BBKEmu/A4980/8.BIN
+    - name: E.BIN
+      destination: BBKEmu/A4980/E.BIN
+      required: true
+      sha1: b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724
+      md5: 72a16fd0d2453108321edc65cd347c77
+      crc32: f12a8d35
+      size: 2097152
+      native_system: BBK - Electronic Dictionary
+      native_path: BBKEmu/A4980/E.BIN
+    native_id: BBK - Electronic Dictionary
   coleco-colecovision:
     files:
     - name: colecovision.rom
@@ -538,7 +623,27 @@ systems:
       crc32: 3aa93ef3
       size: 8192
       native_system: Coleco - ColecoVision
+    - name: writer.rom
+      destination: writer.rom
+      required: true
+      sha1: d4aec4efe1431e56fe52d83baf9118542c525255
+      md5: 4fe4f6800076ea3d897d4285653447bd
+      crc32: 58d86a2a
+      size: 32768
+      native_system: Coleco - ColecoVision
     native_id: Coleco - ColecoVision
+  commanderx16:
+    files:
+    - name: rom.bin
+      destination: x16/rom.bin
+      required: true
+      sha1: 5fcf5b992b1c67ebac71254a6b579adde9dae09f
+      md5: dba4bfb52a65901682a505f56bf5f921
+      crc32: ee25b0c7
+      size: 262144
+      native_system: Commander X16
+      native_path: x16/rom.bin
+    native_id: Commander X16
   commodore-amiga:
     files:
     - name: kick33180.A500
@@ -646,12 +751,18 @@ systems:
     - name: scpu-dos-1.4.bin
       destination: scpu-dos-1.4.bin
       required: true
+      sha1: 3422a7735f0f959d990ab39512d8815a5d8eab7a
       md5: cda2fcd2e1f0412029383e51dd472095
+      crc32: "78008489"
+      size: 131072
       native_system: Commodore - C128
     - name: scpu-dos-2.04.bin
       destination: scpu-dos-2.04.bin
       required: true
+      sha1: 6aa529a7b1b6de53e8979e407a77b4d5657727f5
       md5: b2869f8678b8b274227f35aad26ba509
+      crc32: f4151454
+      size: 131072
       native_system: Commodore - C128
     - name: JiffyDOS_1541-II.bin
       destination: vice/JiffyDOS_1541-II.bin
@@ -698,6 +809,15 @@ systems:
       size: 8192
       native_system: Commodore - C128
       native_path: vice/JiffyDOS_C64.bin
+    - name: JiffyDOS_SX-64.bin
+      destination: vice/JiffyDOS_SX-64.bin
+      required: true
+      sha1: 942c2150123dc30f40b3df6086132ef0a3c43948
+      md5: f0d3aa7c5a81d1e1d3e8eeda84e9dbbe
+      crc32: 2b5a88f5
+      size: 8192
+      native_system: Commodore - C128
+      native_path: vice/JiffyDOS_SX-64.bin
     native_id: Commodore - C128
     core: vice_x128
     manufacturer: Commodore
@@ -917,6 +1037,15 @@ systems:
       size: 32768
       native_system: Enterprise - 64/128
       native_path: ep128emu/roms/epd19hft.rom
+    - name: epdos16f.rom
+      destination: ep128emu/roms/epdos16f.rom
+      required: true
+      sha1: 9a9eac31e601a1ab0f7a5d2b13175d092fa84bd3
+      md5: 6593dff00ab32a4b1fc084674ededf2b
+      crc32: d34b4781
+      size: 32768
+      native_system: Enterprise - 64/128
+      native_path: ep128emu/roms/epdos16f.rom
     - name: epfileio.rom
       destination: ep128emu/roms/epfileio.rom
       required: true
@@ -935,6 +1064,15 @@ systems:
       size: 32768
       native_system: Enterprise - 64/128
       native_path: ep128emu/roms/exdos13.rom
+    - name: exdos14isdos10uk.rom
+      destination: ep128emu/roms/exdos14isdos10uk.rom
+      required: true
+      sha1: b82e21b6e3214432b6dc13f650e97de88fc90a72
+      md5: f91c4a507cc6895bdd9c43df4f021df3
+      crc32: a0d2808f
+      size: 32768
+      native_system: Enterprise - 64/128
+      native_path: ep128emu/roms/exdos14isdos10uk.rom
     - name: exos20.rom
       destination: ep128emu/roms/exos20.rom
       required: true
@@ -1028,6 +1166,435 @@ systems:
       size: 1024
       native_system: Fairchild Channel F
     native_id: Fairchild Channel F
+  fmtowns:
+    files:
+    - name: FMT_DIC.ROM
+      destination: geartowns/FMT_DIC.ROM
+      required: true
+      sha1: 7564020dba71deee27184824b84dbbbb7c72aa4e
+      md5: 8fa4e553f28cfc0c30a0a1e589799942
+      crc32: 82d1daa2
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/FMT_DIC.ROM
+    - name: FMT_DOS.ROM
+      destination: geartowns/FMT_DOS.ROM
+      required: true
+      sha1: 57fd146478226f7f215caf63154c763a6d52165e
+      md5: 0585b19930d4a7f4c71bcc8a33746588
+      crc32: 112872ee
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/FMT_DOS.ROM
+    - name: FMT_F20.ROM
+      destination: geartowns/FMT_F20.ROM
+      required: true
+      sha1: 1920711cb66340bb741a760de187de2f76040b8c
+      md5: ac0c7021e9bf48ca84b51ab651169a88
+      crc32: 9f55a20c
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/FMT_F20.ROM
+    - name: FMT_FNT.ROM
+      destination: geartowns/FMT_FNT.ROM
+      required: true
+      sha1: a216482ea3162f348fcf77fea78e0b2e4288091a
+      md5: b91300e55b70227ce98b59c5f02fa8dd
+      crc32: dd6fd544
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/FMT_FNT.ROM
+    - name: FMT_SYS.ROM
+      destination: geartowns/FMT_SYS.ROM
+      required: true
+      sha1: 4cd51de4fca9bd7a3d91d09ad636fa6b47a41df5
+      md5: 86fb6f7280689259f0ca839dd3dd6cde
+      crc32: afe4ebcf
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/FMT_SYS.ROM
+    - name: fmtmarty.zip
+      destination: geartowns/fmtmarty.zip
+      required: true
+      sha1: 639fef8ce51774e4e34b7bbb14116ce8a56fa87d
+      md5: 47d639ae07daa23d2b5a198ca3aebcd6
+      crc32: 23d8a749
+      size: 1524715
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty.zip
+    - name: mrom.m36
+      destination: geartowns/fmtmarty/mrom.m36
+      required: true
+      sha1: 5721c5f9657c570638352fa9acac57fa8d0b94bd
+      md5: 6618519b2c104cf9b7e71a48381b44a9
+      crc32: 9c0c060c
+      size: 2097152
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty/mrom.m36
+    - name: mrom.m37
+      destination: geartowns/fmtmarty/mrom.m37
+      required: true
+      sha1: e273b5fa618373bdf7536495cd53c8aac1cce9a5
+      md5: 75a5c7afb4bc8221bab8cf24db417950
+      crc32: fb66bb56
+      size: 2097152
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty/mrom.m37
+    - name: fmt_dic.rom
+      destination: geartowns/fmtmarty2/fmt_dic.rom
+      required: true
+      sha1: 7564020dba71deee27184824b84dbbbb7c72aa4e
+      md5: 8fa4e553f28cfc0c30a0a1e589799942
+      crc32: 82d1daa2
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/fmt_dic.rom
+    - name: fmt_dos.rom
+      destination: geartowns/fmtmarty2/fmt_dos.rom
+      required: true
+      sha1: 57fd146478226f7f215caf63154c763a6d52165e
+      md5: 0585b19930d4a7f4c71bcc8a33746588
+      crc32: 112872ee
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/fmt_dos.rom
+    - name: fmt_fnt.rom
+      destination: geartowns/fmtmarty2/fmt_fnt.rom
+      required: true
+      sha1: a216482ea3162f348fcf77fea78e0b2e4288091a
+      md5: b91300e55b70227ce98b59c5f02fa8dd
+      crc32: dd6fd544
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/fmt_fnt.rom
+    - name: fmt_sys.rom
+      destination: geartowns/fmtmarty2/fmt_sys.rom
+      required: true
+      sha1: 4cd51de4fca9bd7a3d91d09ad636fa6b47a41df5
+      md5: 86fb6f7280689259f0ca839dd3dd6cde
+      crc32: afe4ebcf
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/fmt_sys.rom
+    - name: mar_ex0.rom
+      destination: geartowns/fmtmarty2/mar_ex0.rom
+      required: true
+      sha1: 1611fc4683dab72e56a5d0ee0f757e5878900b31
+      md5: 4f43e0a04fa5eb609ad93d6498fc3ee1
+      crc32: f67540f6
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/mar_ex0.rom
+    - name: mar_ex1.rom
+      destination: geartowns/fmtmarty2/mar_ex1.rom
+      required: true
+      sha1: 167d8ae47312cdaa30b8597144f60f54ce9f74d3
+      md5: 62c7f3fe1827af995d0c82c664611954
+      crc32: 99938a4b
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/mar_ex1.rom
+    - name: mar_ex2.rom
+      destination: geartowns/fmtmarty2/mar_ex2.rom
+      required: true
+      sha1: b2ed2ba42b8132d139480484fe116ba7774e1604
+      md5: a260bc140b96ee43445ca026d0cb452b
+      crc32: c6783422
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/mar_ex2.rom
+    - name: mar_ex3.rom
+      destination: geartowns/fmtmarty2/mar_ex3.rom
+      required: true
+      sha1: 19b669aa6488bdaf8569e89b1b1067e51246a768
+      md5: 655fc5f6f661c6b28c8b877dd2e26ad1
+      crc32: 4aa43e16
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtmarty2/mar_ex3.rom
+    - name: fmtowns.zip
+      destination: geartowns/fmtowns.zip
+      required: true
+      sha1: 8ba3bf533b0b75685f03d8759a7a34c32bfaf896
+      md5: f76521f8e7c5bc104a8614c8aead1192
+      crc32: 2338792b
+      size: 655778
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtowns.zip
+    - name: fmt_dic.rom
+      destination: geartowns/fmtowns/fmt_dic.rom
+      required: true
+      sha1: 3959c4c6be540252cabea06847bcd408f1911cfb
+      md5: 34847786d7de94b5d1133c956ab1d75d
+      crc32: b314c659
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtowns/fmt_dic.rom
+    - name: fmt_dos.rom
+      destination: geartowns/fmtowns/fmt_dos.rom
+      required: true
+      sha1: 57fd146478226f7f215caf63154c763a6d52165e
+      md5: 0585b19930d4a7f4c71bcc8a33746588
+      crc32: 112872ee
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtowns/fmt_dos.rom
+    - name: fmt_fnt.rom
+      destination: geartowns/fmtowns/fmt_fnt.rom
+      required: true
+      sha1: fa5f7a18060afa35678dcbdc3589a1455aba26dc
+      md5: eb44f2093f51eb7159f03e170b13af76
+      crc32: 955c6b75
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtowns/fmt_fnt.rom
+    - name: fmt_sys.rom
+      destination: geartowns/fmtowns/fmt_sys.rom
+      required: true
+      sha1: 15d9cc705f3534fe97a2386e4d4848a1602cc534
+      md5: feaf8c5675151e00cfe3ad27673bff29
+      crc32: 53319e23
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtowns/fmt_sys.rom
+    - name: fmtownsftv.zip
+      destination: geartowns/fmtownsftv.zip
+      required: true
+      sha1: 027ac214a55fc808a9e76302d62542cd7e3ddc69
+      md5: a15964726d9ce9625a843282ef7619ca
+      crc32: a5a3e38b
+      size: 935345
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsftv.zip
+    - name: fmt_dic.rom
+      destination: geartowns/fmtownsftv/fmt_dic.rom
+      required: true
+      sha1: 7564020dba71deee27184824b84dbbbb7c72aa4e
+      md5: 8fa4e553f28cfc0c30a0a1e589799942
+      crc32: 82d1daa2
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsftv/fmt_dic.rom
+    - name: fmt_dos.rom
+      destination: geartowns/fmtownsftv/fmt_dos.rom
+      required: true
+      sha1: 57fd146478226f7f215caf63154c763a6d52165e
+      md5: 0585b19930d4a7f4c71bcc8a33746588
+      crc32: 112872ee
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsftv/fmt_dos.rom
+    - name: fmt_f20.rom
+      destination: geartowns/fmtownsftv/fmt_f20.rom
+      required: true
+      sha1: 1920711cb66340bb741a760de187de2f76040b8c
+      md5: ac0c7021e9bf48ca84b51ab651169a88
+      crc32: 9f55a20c
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsftv/fmt_f20.rom
+    - name: fmt_fnt.rom
+      destination: geartowns/fmtownsftv/fmt_fnt.rom
+      required: true
+      sha1: a216482ea3162f348fcf77fea78e0b2e4288091a
+      md5: b91300e55b70227ce98b59c5f02fa8dd
+      crc32: dd6fd544
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsftv/fmt_fnt.rom
+    - name: fmt_sys.rom
+      destination: geartowns/fmtownsftv/fmt_sys.rom
+      required: true
+      sha1: 4cd51de4fca9bd7a3d91d09ad636fa6b47a41df5
+      md5: 86fb6f7280689259f0ca839dd3dd6cde
+      crc32: afe4ebcf
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsftv/fmt_sys.rom
+    - name: mytownsftv.rom
+      destination: geartowns/fmtownsftv/mytownsftv.rom
+      required: true
+      sha1: bba02edafdfaa6fb1b8122f623259a87a555c307
+      md5: 8a1fcc2c90b207d194a0f02b3093722e
+      crc32: a961aae7
+      size: 32
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsftv/mytownsftv.rom
+    - name: fmtownshr.zip
+      destination: geartowns/fmtownshr.zip
+      required: true
+      sha1: 239c1ade320fc7e09e426e80aee8f05deddc5a50
+      md5: 5e94d2c67c0adb34f41b69e44c26b6cd
+      crc32: 70d3571b
+      size: 717797
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownshr.zip
+    - name: fmt_dic.rom
+      destination: geartowns/fmtownshr/fmt_dic.rom
+      required: true
+      sha1: 7564020dba71deee27184824b84dbbbb7c72aa4e
+      md5: 8fa4e553f28cfc0c30a0a1e589799942
+      crc32: 82d1daa2
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownshr/fmt_dic.rom
+    - name: fmt_dos.rom
+      destination: geartowns/fmtownshr/fmt_dos.rom
+      required: true
+      sha1: 57fd146478226f7f215caf63154c763a6d52165e
+      md5: 0585b19930d4a7f4c71bcc8a33746588
+      crc32: 112872ee
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownshr/fmt_dos.rom
+    - name: fmt_fnt.rom
+      destination: geartowns/fmtownshr/fmt_fnt.rom
+      required: true
+      sha1: a216482ea3162f348fcf77fea78e0b2e4288091a
+      md5: b91300e55b70227ce98b59c5f02fa8dd
+      crc32: dd6fd544
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownshr/fmt_fnt.rom
+    - name: fmthr_sys.rom
+      destination: geartowns/fmtownshr/fmthr_sys.rom
+      required: true
+      sha1: a4ebf2e247a8e15a5f1ff003b657bbe3a67203d8
+      md5: ecc8c37735e591a878d750d5976d7f52
+      crc32: 8aeff982
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownshr/fmthr_sys.rom
+    - name: mytownshr.rom
+      destination: geartowns/fmtownshr/mytownshr.rom
+      required: true
+      sha1: 634d3965606b18a99507f0a520553005661c41ff
+      md5: 72a96dabf0f9e5fe0bb47b08fa456815
+      crc32: c52f0e89
+      size: 32
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownshr/mytownshr.rom
+    - name: fmtownsmx.zip
+      destination: geartowns/fmtownsmx.zip
+      required: true
+      sha1: da6bfb4149c33b0e77d9923356bb9b4f878dd8a5
+      md5: b76030ad7ab04ed7b172cbbdf557b677
+      crc32: cc740dc2
+      size: 937566
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsmx.zip
+    - name: fmtownsiimxbios.m79
+      destination: geartowns/fmtownsmx/fmtownsiimxbios.m79
+      required: true
+      sha1: a35a11ab56b1f11e3f69d70b61648ab83699a2df
+      md5: 2f7d2e474054889bd1e7524f06dd0467
+      crc32: f3fc636e
+      size: 2097152
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsmx/fmtownsiimxbios.m79
+    - name: mytownsmx.rom
+      destination: geartowns/fmtownsmx/mytownsmx.rom
+      required: true
+      sha1: 38e8810bee9ee6b54c3999d27f499b89e4a4c33f
+      md5: b49dbab8ab2bfa387bf81ad519ea0cdf
+      crc32: 16e78766
+      size: 32
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsmx/mytownsmx.rom
+    - name: fmtownsux.zip
+      destination: geartowns/fmtownsux.zip
+      required: true
+      sha1: 803023b68b8f8b03a245082d4acddc0e5708c222
+      md5: 443eeab819ebfb9ef39e928aabbb5567
+      crc32: 472af5d8
+      size: 838046
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsux.zip
+    - name: fmt_dic.rom
+      destination: geartowns/fmtownsux/fmt_dic.rom
+      required: true
+      sha1: 7564020dba71deee27184824b84dbbbb7c72aa4e
+      md5: 8fa4e553f28cfc0c30a0a1e589799942
+      crc32: 82d1daa2
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsux/fmt_dic.rom
+    - name: fmt_fnt.rom
+      destination: geartowns/fmtownsux/fmt_fnt.rom
+      required: true
+      sha1: a216482ea3162f348fcf77fea78e0b2e4288091a
+      md5: b91300e55b70227ce98b59c5f02fa8dd
+      crc32: dd6fd544
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsux/fmt_fnt.rom
+    - name: mytownsux.rom
+      destination: geartowns/fmtownsux/mytownsux.rom
+      required: true
+      sha1: e245f8086df57ce6e48853f0e13525f738e5c4d8
+      md5: 1a15f6c1b58ec7e5f850118610a787a7
+      crc32: 5cc7e6bc
+      size: 32
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsux/mytownsux.rom
+    - name: fmt_dos_a.rom
+      destination: geartowns/fmtownsux/fmt_dos_a.rom
+      required: true
+      sha1: a7e97b25ff72b14121146137db8b45d6c66af2ae
+      md5: 03c8fac9a5f5f5f35fb5de5a5d0d018f
+      crc32: 22270e9f
+      size: 524288
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsux/fmt_dos_a.rom
+    - name: fmt_sys_a.rom
+      destination: geartowns/fmtownsux/fmt_sys_a.rom
+      required: true
+      sha1: be21404098b23465d24c4201a81c96ac01aff7ab
+      md5: 90b5e01d42aaa93e8f4503a5e94e120b
+      crc32: 92f3fa67
+      size: 262144
+      native_system: Fujitsu - FM Towns
+      native_path: geartowns/fmtownsux/fmt_sys_a.rom
+    native_id: Fujitsu - FM Towns
+  supracan:
+    files:
+    - name: internal_68k.bin
+      destination: supracan/internal_68k.bin
+      required: true
+      sha1: a8e75633662978d0a885f16a4ed0f898f278a10a
+      md5: 53c4343e062bb3b337370bbb58e64d16
+      crc32: 8d575662
+      size: 4096
+      native_system: Funtech - Super A'Can
+      native_path: supracan/internal_68k.bin
+    - name: internal_6502_1.bin
+      destination: supracan/internal_6502_1.bin
+      required: true
+      sha1: 8bf17bf311afeb9974bee058ba63eef5e8b6f5c1
+      md5: c5bab9c8148578cda8a7bc6098e7fb52
+      crc32: fc9fb05f
+      size: 8192
+      native_system: Funtech - Super A'Can
+      native_path: supracan/internal_6502_1.bin
+    - name: internal_6502_2.bin
+      destination: supracan/internal_6502_2.bin
+      required: true
+      sha1: ab8f15506308b89d2f8ef01b88aa2595d4e1e779
+      md5: 3938e12dae1845046b3f2fa023a6a56a
+      crc32: bf950ab7
+      size: 8192
+      native_system: Funtech - Super A'Can
+      native_path: supracan/internal_6502_2.bin
+    - name: umc6650.bin
+      destination: supracan/umc6650.bin
+      required: true
+      sha1: f94805457976d60b91e8df18f9f49cccec77be78
+      md5: 9172d579799db373cab42638e9bc01d3
+      crc32: 0ba78597
+      size: 16
+      native_system: Funtech - Super A'Can
+      native_path: supracan/umc6650.bin
+    native_id: Funtech - Super A'Can
   galaksija:
     files:
     - name: CHRGEN.BIN
@@ -1069,6 +1636,18 @@ systems:
       size: 143312
       native_system: Id Software - Doom
     native_id: Id Software - Doom
+  doom3:
+    files:
+    - name: pak399.pk4
+      destination: boom3/pak399.pk4
+      required: true
+      sha1: 0c22420a8c271a36f3aa0663e4f812ca0dd11f51
+      md5: 1f1dd4e66e3b3c4797d85d4045625159
+      crc32: 3cff964a
+      size: 27133160
+      native_system: Id Software - Doom 3
+      native_path: boom3/pak399.pk4
+    native_id: Id Software - Doom 3
   j2me:
     files:
     - name: freej2me-lr.jar
@@ -1158,6 +1737,30 @@ systems:
       md5: cf849d4b36cd8b7782de7887d318182a
       crc32: c3e532d3
       size: 4700395
+      native_system: J2ME
+    - name: freej2me_plus-lr.jar
+      destination: freej2me_plus-lr.jar
+      required: true
+      sha1: a3ae578e02fef51016d26664069f02e0d676891a
+      md5: 09f67f38fd7c8da7a46e9fced6bf6e3f
+      crc32: 420bd413
+      size: 1219093
+      native_system: J2ME
+    - name: squirreljme-0.3.0-test.jar
+      destination: squirreljme-0.3.0-test.jar
+      required: true
+      sha1: 600cf0440594b0c69339ba4b626a47288b342d77
+      md5: 39808674963ed8e7cf42553e6c3e3bc7
+      crc32: 4dc720cc
+      size: 3396757
+      native_system: J2ME
+    - name: squirreljme-test.jar
+      destination: squirreljme-test.jar
+      required: true
+      sha1: 600cf0440594b0c69339ba4b626a47288b342d77
+      md5: 39808674963ed8e7cf42553e6c3e3bc7
+      crc32: 4dc720cc
+      size: 3396757
       native_system: J2ME
     native_id: J2ME
     core: freej2me
@@ -1383,6 +1986,81 @@ systems:
     data_directories:
     - ref: bluemsx
       destination: ''
+  microsoft-xbox:
+    files:
+    - name: chihiro_xbox_bios.bin
+      destination: xemu/Chihiro/chihiro_xbox_bios.bin
+      required: true
+      sha1: b700b0041af8f84835e45d1d1250247bf7077188
+      md5: 4bbbda157dcf922619da1046df10e216
+      crc32: "66232714"
+      size: 524288
+      native_system: Microsoft - Xbox
+      native_path: xemu/Chihiro/chihiro_xbox_bios.bin
+    - name: fpr21042_m29w160et.bin
+      destination: xemu/Chihiro/fpr21042_m29w160et.bin
+      required: true
+      sha1: a13cf9c5cdfe8605d82150b7573652f419b30197
+      md5: afacfb61877401f1611998d2b590dffd
+      crc32: a4fcab0b
+      size: 2097152
+      native_system: Microsoft - Xbox
+      native_path: xemu/Chihiro/fpr21042_m29w160et.bin
+    - name: ic11_24lc024.bin
+      destination: xemu/Chihiro/ic11_24lc024.bin
+      required: true
+      sha1: cc03a0650bfac4bf6cb66e414bbef121cba53efe
+      md5: 2b51c63d9caec283a61a4b90a2ac7c0c
+      crc32: 8dc8374e
+      size: 128
+      native_system: Microsoft - Xbox
+      native_path: xemu/Chihiro/ic11_24lc024.bin
+    - name: ic10_g24lc64.bin
+      destination: xemu/Chihiro/ic10_g24lc64.bin
+      required: true
+      sha1: 3ababd4334d8d57abb22dd98bd2d347df39648d9
+      md5: 0d6ba29a5005639ac7f4d77b7e58b918
+      crc32: cfc5e06f
+      size: 8192
+      native_system: Microsoft - Xbox
+      native_path: xemu/Chihiro/ic10_g24lc64.bin
+    - name: pc20_g24lc64.bin
+      destination: xemu/Chihiro/pc20_g24lc64.bin
+      required: true
+      sha1: 82dad6e2a75bab4a4840dc6939462f1fb9b95101
+      md5: bf1cf24f8549137c0b1ad0fa61473c7e
+      crc32: 7742ab62
+      size: 8192
+      native_system: Microsoft - Xbox
+      native_path: xemu/Chihiro/pc20_g24lc64.bin
+    - name: mcpx_1.0.bin
+      destination: xemu/mcpx_1.0.bin
+      required: true
+      sha1: 5d270675b54eb8071b480e42d22a3015ac211cef
+      md5: d49c52a4102f6df7bcf8d0617ac475ed
+      crc32: 0b07d1f1
+      size: 512
+      native_system: Microsoft - Xbox
+      native_path: xemu/mcpx_1.0.bin
+    - name: Complex_4627v1.03.bin
+      destination: xemu/Complex_4627v1.03.bin
+      required: true
+      sha1: 3944392c954cfb176d4210544e88353b3c5d36b1
+      md5: 39cee882148a87f93cb440b99dde3ceb
+      crc32: 1dbb7b59
+      size: 1048576
+      native_system: Microsoft - Xbox
+      native_path: xemu/Complex_4627v1.03.bin
+    - name: ver1305.bin
+      destination: xemu/Chihiro/ver1305.bin
+      required: true
+      sha1: 45d94d0c39be1cb3db9fab6610a88a550adda4e9
+      md5: 284c29e927164692f4884563859319d5
+      crc32: a738ea1c
+      size: 2097152
+      native_system: Microsoft - Xbox
+      native_path: xemu/Chihiro/ver1305.bin
+    native_id: Microsoft - Xbox
   nec-pc-engine:
     files:
     - name: gecard.pce
@@ -1741,6 +2419,14 @@ systems:
       crc32: 59c8598e
       size: 256
       native_system: Nintendo - Gameboy
+    - name: dmg0_rom.bin
+      destination: dmg0_rom.bin
+      required: true
+      sha1: 8bd501e31921e9601788316dbd3ce9833a97bcbc
+      md5: a8f84a0ac44da5d3f0ee19f9cea80a8c
+      crc32: c2f5cc97
+      size: 256
+      native_system: Nintendo - Gameboy
     native_id: Nintendo - Gameboy
     core: gambatte
     manufacturer: Nintendo
@@ -1783,6 +2469,22 @@ systems:
       sha1: 1293d68bf9643bc4f36954c1e80e38f39864528d
       md5: dbfce9db9deaa2567f6a84fde55f9680
       crc32: 41884e46
+      size: 2304
+      native_system: Nintendo - Gameboy Color
+    - name: cgb0_boot.bin
+      destination: cgb0_boot.bin
+      required: true
+      sha1: df5a0d2d49de38fbd31cc2aab8e62c8550e655c0
+      md5: 7c773f3c0b01cb73bca8e83227287b7f
+      crc32: e8ef5318
+      size: 2304
+      native_system: Nintendo - Gameboy Color
+    - name: cgb_agb_boot.bin
+      destination: cgb_agb_boot.bin
+      required: true
+      sha1: 4ed1d95c9c682a78698f235ce9e9bb3b62bccf9f
+      md5: 8e29ae4f331830d54ae764f3e10cebae
+      crc32: e082c15a
       size: 2304
       native_system: Nintendo - Gameboy Color
     native_id: Nintendo - Gameboy Color
@@ -2049,6 +2751,14 @@ systems:
       md5: 7bfe8c0540ed4bd6a0f1e2a0f0118ced
       crc32: ebb2196c
       size: 1009534
+      native_system: Nintendo - Nintendo Entertainment System
+    - name: nes.pal
+      destination: nes.pal
+      required: true
+      sha1: 37027d92e1015b82a7dc5c43e9f1649a961577ab
+      md5: aaf3666e4ed478e2964b46d6a7aa27ad
+      crc32: 76f51d6b
+      size: 192
       native_system: Nintendo - Nintendo Entertainment System
     native_id: Nintendo - Nintendo Entertainment System
     core: fceumm
@@ -2352,37 +3062,66 @@ systems:
       crc32: f73d5e10
       size: 131072
       native_system: Nintendo - Super Nintendo Entertainment System
+    - name: dsp1.rom
+      destination: dsp1.rom
+      required: true
+      sha1: 188d471fefea71eb53f0ee7064697ff0971b1014
+      md5: 428fdb968d54353d9c9eced1b0586671
+      crc32: e359f184
+      size: 8192
+      native_system: Nintendo - Super Nintendo Entertainment System
+    - name: dsp2.rom
+      destination: dsp2.rom
+      required: true
+      sha1: 198c4b1c3bfc6d69e734c5957af3dbfa26238dfb
+      md5: 9ebbdcec67c0c01d5a0593d3cf167c9e
+      crc32: 9a984974
+      size: 8192
+      native_system: Nintendo - Super Nintendo Entertainment System
+    - name: dsp3.rom
+      destination: dsp3.rom
+      required: true
+      sha1: 558da7cb3bd3876a6ca693661ffc6c110e948cf9
+      md5: 484908d68405d44e2be757b4e1e75d15
+      crc32: d4a38ee7
+      size: 8192
+      native_system: Nintendo - Super Nintendo Entertainment System
+    - name: dsp4.rom
+      destination: dsp4.rom
+      required: true
+      sha1: af6478aecb6f1b67177e79c82ca04c56250a8c72
+      md5: f229fda2d7b33c5a218cba28147ab9b8
+      crc32: e15384c0
+      size: 8192
+      native_system: Nintendo - Super Nintendo Entertainment System
+    - name: st010.rom
+      destination: st010.rom
+      required: true
+      sha1: 6472828403de3589433a906e2c3f3d274c0ff008
+      md5: 636093910fbaff60c8b327be00aefbd9
+      crc32: 8fc29d4c
+      size: 53248
+      native_system: Nintendo - Super Nintendo Entertainment System
+    - name: st011.rom
+      destination: st011.rom
+      required: true
+      sha1: fecbae2cec76c710422486baa186ffa7ca1cf925
+      md5: 5c209ce0283632b6574ad835bf862bee
+      crc32: 84aab2ae
+      size: 53248
+      native_system: Nintendo - Super Nintendo Entertainment System
+    - name: st018.rom
+      destination: st018.rom
+      required: true
+      sha1: 91383b92745cc7cc4f15409ac5bc2c2f699a43f1
+      md5: dafae0e0c71c924075811c595c61a30e
+      crc32: 5c403cc5
+      size: 163840
+      native_system: Nintendo - Super Nintendo Entertainment System
     native_id: Nintendo - Super Nintendo Entertainment System
     core: bsnes
     manufacturer: Nintendo
     docs: "https://docs.libretro.com/library/bsnes/"
-  philips-videopac:
-    files:
-    - name: c52.bin
-      destination: c52.bin
-      required: true
-      sha1: a6120aed50831c9c0d95dbdf707820f601d9452e
-      md5: f1071cdb0b6b10dde94d3bc8a6146387
-      crc32: a318e8d6
-      size: 1024
-      native_system: Phillips - Videopac+
-    - name: g7400.bin
-      destination: g7400.bin
-      required: true
-      sha1: 5130243429b40b01a14e1304d0394b8459a6fbae
-      md5: c500ff71236068e0dc0d0603d265ae76
-      crc32: e20a9f41
-      size: 1024
-      native_system: Phillips - Videopac+
-    - name: jopac.bin
-      destination: jopac.bin
-      required: true
-      sha1: 54b8d2c1317628de51a85fc1c424423a986775e4
-      md5: 279008e4a0db2dc5f1c048853b033828
-      crc32: 11647ca5
-      size: 1024
-      native_system: Phillips - Videopac+
-    native_id: Phillips - Videopac+
   philips-cdi:
     files:
     - name: cdi200.rom
@@ -2445,6 +3184,18 @@ systems:
       native_system: Philips - CD-i
       native_path: same_cdi/bios/cdimono2.zip
     native_id: Philips - CD-i
+  ngage:
+    files:
+    - name: SYM.ROM
+      destination: eka2l1/firmware/SYM.ROM
+      required: true
+      sha1: 34e5be43effe08435b4535b68b45bb9e61d384e9
+      md5: 64a95a4a884cf4cc15a566b856603193
+      crc32: 343a0710
+      size: 18612224
+      native_system: Nokia - N-Gage
+      native_path: eka2l1/firmware/SYM.ROM
+    native_id: Nokia - N-Gage
   palm-os:
     files:
     - name: bootloader-dbvz.rom
@@ -2488,6 +3239,68 @@ systems:
       size: 16777216
       native_system: Palm OS
     native_id: Palm OS
+  laseractive:
+    files:
+    - name: laseractive_dyw_1322a.bin
+      destination: laseractive_dyw_1322a.bin
+      required: true
+      sha1: b1e48d1f5e494a6cbece61cfca4469dea33fba4b
+      md5: d6ccd1da5c4a1b22c64e6eec899e0daf
+      crc32: 3d6f6ed3
+      size: 65536
+      native_system: Pioneer - LaserActive
+    - name: pac-n1.bin
+      destination: pac-n1.bin
+      required: true
+      sha1: 6973e2593e66fd21627fedccec98d4a364afaaff
+      md5: f69f173b251d8bf7649b10a9167a10bf
+      crc32: a8cb694c
+      size: 524288
+      native_system: Pioneer - LaserActive
+    - name: pac-n10.bin
+      destination: pac-n10.bin
+      required: true
+      sha1: f7412aa822d70a55b2ff3d7095137263dc54f6b6
+      md5: f0fb8a4605ac7eefbafd4f2d5a793cc8
+      crc32: 01223dd5
+      size: 524288
+      native_system: Pioneer - LaserActive
+    - name: pce-lp1.bin
+      destination: pce-lp1.bin
+      required: true
+      sha1: c1b9202cbe072db12114b223a9ba5374b30718fb
+      md5: 761fea207d0eafd4cfd78da7c44cac88
+      crc32: 76116a02
+      size: 524288
+      native_system: Pioneer - LaserActive
+    native_id: Pioneer - LaserActive
+  sega-32x:
+    files:
+    - name: 32X_G_BIOS.bin
+      destination: 32X_G_BIOS.bin
+      required: true
+      sha1: dbebd76a448447cb6e524ac3cb0fd19fc065d944
+      md5: 6a5433f6a132a2b683635819a6dcf085
+      crc32: 5c12eae8
+      size: 256
+      native_system: Sega - 32X
+    - name: 32X_M_BIOS.bin
+      destination: 32X_M_BIOS.bin
+      required: true
+      sha1: 1e5b0b2441a4979b6966d942b20cc76c413b8c5e
+      md5: f88354ec482be09aeccd76a97bb75868
+      crc32: dd9c46b8
+      size: 2048
+      native_system: Sega - 32X
+    - name: 32X_S_BIOS.bin
+      destination: 32X_S_BIOS.bin
+      required: true
+      sha1: 4103668c1bbd66c5e24558e73d4f3f92061a109a
+      md5: 7f041b6a55cd7423a6c08a219335269e
+      crc32: bfda1fe5
+      size: 1024
+      native_system: Sega - 32X
+    native_id: Sega - 32X
   sega-dreamcast:
     files:
     - name: dc_boot.bin
@@ -3429,6 +4242,14 @@ systems:
       size: 65536
       native_system: SNK - NeoGeo CD
       native_path: neocd/ng-lo.rom
+    - name: neocd.zip
+      destination: neocd.zip
+      required: true
+      sha1: cef6a6e78989a595700337c15b79155523935333
+      md5: 006a881532f2caffc3fe9fb5593f2ed5
+      crc32: 85e8e171
+      size: 429431
+      native_system: SNK - NeoGeo CD
     native_id: SNK - NeoGeo CD
     core: neocd
     manufacturer: SNK
@@ -4284,6 +5105,17 @@ systems:
       native_system: Sony - PlayStation 2
       native_path: pcsx2/resources/GameIndex.yaml
     native_id: Sony - PlayStation 2
+  sony-playstation-3:
+    files:
+    - name: PS3UPDAT.PUP
+      destination: PS3UPDAT.PUP
+      required: true
+      sha1: 093f8698b54b78dcb701de2043f82639de51d63b
+      md5: 05fe32f5dc8c78acbcd84d36ee7fdc5b
+      crc32: 24bdb2db
+      size: 206126236
+      native_system: Sony - PlayStation 3
+    native_id: Sony - PlayStation 3
   sony-psp:
     files:
     - name: ppge_atlas.zim
@@ -4302,6 +5134,38 @@ systems:
     data_directories:
     - ref: ppsspp-assets
       destination: PPSSPP
+  sony-playstation-vita:
+    files:
+    - name: firmware.pup
+      destination: vita3k/firmware.pup
+      required: true
+      sha1: cc72dfcc964577cc29112ef368c28f55277c237c
+      md5: f2c7b12fe85496ec88a0391b514d6e3b
+      crc32: 39075d41
+      size: 133834240
+      native_system: Sony - PlayStation Vita
+      native_path: vita3k/firmware.pup
+    - name: font.pup
+      destination: vita3k/font.pup
+      required: true
+      sha1: ed3a4cb264fff283209f10ae58c96c6090fed187
+      md5: 59dcf059d3328fb67be7e51f8aa33418
+      crc32: 082ecf86
+      size: 56778752
+      native_system: Sony - PlayStation Vita
+      native_path: vita3k/font.pup
+    native_id: Sony - PlayStation Vita
+  sony-pocketstation:
+    files:
+    - name: pocketstation.bin
+      destination: pocketstation.bin
+      required: true
+      sha1: b29a77bd9f91ce72582015ee6f6b6a740f1cc505
+      md5: 0e4712cdf113190a012c5fb415060ec7
+      crc32: 5b91d3e4
+      size: 16384
+      native_system: Sony - PocketStation
+    native_id: Sony - PocketStation
   ti-83:
     files:
     - name: ti83se.rom
@@ -4332,6 +5196,35 @@ systems:
     core: numero
     manufacturer: Texas Instruments
     docs: "https://docs.libretro.com/library/numero/"
+  tiger-game-com:
+    files:
+    - name: gamecom.zip
+      destination: gamecom.zip
+      required: true
+      sha1: e0f5e2eced447abf9948342b2facc40179f0f527
+      md5: f2087ed09f7fa8d8856cfafb20dd00dc
+      crc32: 9ed23a12
+      size: 145138
+      native_system: Tiger - Game.com
+    - name: external.bin
+      destination: gamecom/external.bin
+      required: true
+      sha1: 97f782e72d738f4d7b861363266bf46b438d9b50
+      md5: 813364d4863b1d7b7b8fd6a97a416bcf
+      crc32: e235a589
+      size: 262144
+      native_system: Tiger - Game.com
+      native_path: gamecom/external.bin
+    - name: internal.bin
+      destination: gamecom/internal.bin
+      required: true
+      sha1: 03368237e8fed4a8724f3b4a1596cf4b17c96d33
+      md5: f7bcefb6daf923c8e5ea2eb69f619efe
+      crc32: a0cec361
+      size: 4096
+      native_system: Tiger - Game.com
+      native_path: gamecom/internal.bin
+    native_id: Tiger - Game.com
   videoton-tvc:
     files:
     - name: tvc22_ext.rom
@@ -4382,6 +5275,138 @@ systems:
       size: 1073060
       native_system: Vircon32
     native_id: Vircon32
+  vm-labs-nuon:
+    files:
+    - name: bios.cof
+      destination: nuance/bios.cof
+      required: true
+      sha1: 515a3d9a9e43b7902d161ba27bf67aecee922e41
+      md5: 23bf80c259f182f582beeb368aba98f5
+      crc32: 8c8f2ab4
+      size: 23938
+      native_system: VM Labs - NUON
+      native_path: nuance/bios.cof
+    - name: minibios.cof
+      destination: nuance/minibios.cof
+      required: true
+      sha1: 5265dbc871ada59dbd384104c578d807438af4c7
+      md5: 1abc7f6265b82742154be881cff2cd3f
+      crc32: d9c10dcd
+      size: 7873
+      native_system: VM Labs - NUON
+      native_path: nuance/minibios.cof
+    - name: minibiosX.cof
+      destination: nuance/minibiosX.cof
+      required: true
+      sha1: e45a96ce18486573c4d30efbc01658ce1ff8cd55
+      md5: ceb37f4e78c1f396b49bb6372c83fd7c
+      crc32: ca21b8ba
+      size: 7873
+      native_system: VM Labs - NUON
+      native_path: nuance/minibiosX.cof
+    native_id: VM Labs - NUON
+  wenquxing:
+    files:
+    - name: cc800.fls
+      destination: WQXEmu/cc800/cc800.fls
+      required: true
+      sha1: 6f1e7f88a8d38cece76a6b27d38d8be537ea5f16
+      md5: 0c34182b12cacb4bcc06489a25f81839
+      crc32: c8222d12
+      size: 524288
+      native_system: Wenquxing
+      native_path: WQXEmu/cc800/cc800.fls
+    - name: obj.bin
+      destination: WQXEmu/cc800/obj.bin
+      required: true
+      sha1: 83f2bdc9278aa09aee90aa8842ab7bcc37701c57
+      md5: f102130d7bd8cbf5d184d7837da1809a
+      crc32: ffb5b31e
+      size: 16777216
+      native_system: Wenquxing
+      native_path: WQXEmu/cc800/obj.bin
+    - name: nc1020.fls
+      destination: WQXEmu/nc1020/nc1020.fls
+      required: true
+      sha1: a5124a6873f5803f380103a40855c0f56a25bbe4
+      md5: 16193afa032ef28b09abdca2399327c9
+      crc32: b93c04dc
+      size: 1048576
+      native_system: Wenquxing
+      native_path: WQXEmu/nc1020/nc1020.fls
+    - name: obj_lu.bin
+      destination: WQXEmu/nc1020/obj_lu.bin
+      required: true
+      sha1: 64b8a315ecbc420ae594ccced43498392988669e
+      md5: ee82e3c9127bc65be33d8b313bc12eae
+      crc32: 9549aba7
+      size: 25165824
+      native_system: Wenquxing
+      native_path: WQXEmu/nc1020/obj_lu.bin
+    - name: nc2000.nand
+      destination: WQXEmu/nc2000/nc2000.nand
+      required: true
+      sha1: 3dbadf2933c2caced96cedd331adaae6f6de97a4
+      md5: d884fb93c79402e2f78162132e706400
+      crc32: adfb1c0a
+      size: 34603008
+      native_system: Wenquxing
+      native_path: WQXEmu/nc2000/nc2000.nand
+    - name: nc2000.nand0
+      destination: WQXEmu/nc2000/nc2000.nand0
+      required: true
+      sha1: 50ac3b08240ea86e4d83104e296238638bfb35fc
+      md5: 96b23f31554d45edc91026f8750b3bc8
+      crc32: 5a57aef5
+      size: 33792
+      native_system: Wenquxing
+      native_path: WQXEmu/nc2000/nc2000.nand0
+    - name: nc2000.nor
+      destination: WQXEmu/nc2000/nc2000.nor
+      required: true
+      sha1: 9c402c01bf06f486604e93edfd948b7599d6a787
+      md5: 7a40d35953868f8d74abdb9abbaede10
+      crc32: 91e685aa
+      size: 524288
+      native_system: Wenquxing
+      native_path: WQXEmu/nc2000/nc2000.nor
+    - name: nc3000.nand
+      destination: WQXEmu/nc3000/nc3000.nand
+      required: true
+      sha1: 94c7593c2094ce755a01eba866c0b7f5960c0be0
+      md5: cd427c68cb734579116616580f44cd02
+      crc32: 2304793d
+      size: 69206016
+      native_system: Wenquxing
+      native_path: WQXEmu/nc3000/nc3000.nand
+    - name: nc3000.nand0
+      destination: WQXEmu/nc3000/nc3000.nand0
+      required: true
+      sha1: a6fdab5bf0b54a2576097757c7fae3b2cb71ea5a
+      md5: b62b5d1f2d8f0ce2a798a4e826bc1502
+      crc32: fd7015ff
+      size: 33792
+      native_system: Wenquxing
+      native_path: WQXEmu/nc3000/nc3000.nand0
+    - name: nc3000.nor
+      destination: WQXEmu/nc3000/nc3000.nor
+      required: true
+      sha1: 81b0343daafc4cccd129cf7b12407cd0ad47cf3a
+      md5: 8787082e64b7caec6ef29a251eb07f04
+      crc32: 81a2bada
+      size: 1048576
+      native_system: Wenquxing
+      native_path: WQXEmu/nc3000/nc3000.nor
+    - name: pc1000.rom
+      destination: WQXEmu/pc1000/pc1000.rom
+      required: true
+      sha1: 0acf61e559cd6aa288c5a638b65fe9c81ddadd60
+      md5: 8f777af9854fa323c3d08248de39b7c1
+      crc32: 4a12ef5d
+      size: 12582912
+      native_system: Wenquxing
+      native_path: WQXEmu/pc1000/pc1000.rom
+    native_id: Wenquxing
   wolfenstein-3d:
     files:
     - name: ecwolf.pk3

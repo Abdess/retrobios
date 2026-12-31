@@ -1,6 +1,6 @@
 platform: batocera
-source: https://github.com/batocera-linux/batocera.linux/tree/batocera-43.1
-scraped_at: '2026-11-09T20:38:15Z'
+source: https://github.com/batocera-linux/batocera.linux/tree/batocera-44
+scraped_at: '2026-12-31T00:14:00Z'
 targets:
   a3gen2:
     architecture: aarch64
@@ -12,9 +12,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -34,6 +34,8 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
+    - duckstation
     - easyrpg
     - ecwolf
     - eduke32
@@ -51,21 +53,24 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
     - hypseus-singe
+    - ioquake3
     - iortcw
     - jazz2-native
     - lightspark
@@ -101,6 +106,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -112,7 +118,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -124,6 +129,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -139,6 +145,7 @@ targets:
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -153,8 +160,6 @@ targets:
     - vice_xvic
     - virtualjaguar
     - vitaquake2
-    - vkquake
-    - vkquake3
     - x1
     - x128
     - x16emu
@@ -181,9 +186,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -202,6 +207,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -223,15 +229,16 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
     - hatarib
@@ -272,6 +279,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -283,7 +291,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -296,6 +303,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -306,19 +314,17 @@ targets:
     - soniccd
     - stella
     - superbroswar
-    - supermodel
-    - supermodel-legacy
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -361,9 +367,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - beetle-saturn
@@ -385,6 +391,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -406,15 +413,16 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
     - hatarib
@@ -458,6 +466,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -469,7 +478,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -482,6 +490,8 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -493,19 +503,18 @@ targets:
     - stella
     - superbroswar
     - supermodel
-    - supermodel-legacy
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -544,7 +553,6 @@ targets:
     architecture: arm
     cores:
     - '81'
-    - a5200
     - arduous
     - atari800
     - bennugd
@@ -561,7 +569,6 @@ targets:
     - fake08
     - fallout1-ce
     - fallout2-ce
-    - fba2x
     - fbalpha
     - fbneo
     - fceumm
@@ -570,15 +577,18 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
+    - gp32emu
     - gpsp
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -622,6 +632,7 @@ targets:
     - samcoupe
     - sameduck
     - scummvm
+    - sh
     - smsplus
     - solarus
     - stella
@@ -656,7 +667,6 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
     - arduous
@@ -672,7 +682,6 @@ targets:
     - devilutionx
     - dice
     - dosbox_pure
-    - dosbox_staging
     - duckstation
     - duckstation-legacy
     - easyrpg
@@ -689,16 +698,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -742,14 +754,15 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
+    - rice
     - samcoupe
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -801,9 +814,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -819,6 +832,7 @@ targets:
     - dice
     - dosbox_pure
     - dosbox_staging
+    - drastic
     - duckstation
     - duckstation-legacy
     - easyrpg
@@ -836,16 +850,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -888,16 +905,17 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
     - reminiscence
+    - rice
     - samcoupe
     - same_cdi
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -948,7 +966,6 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
     - arduous
@@ -978,16 +995,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -995,6 +1015,7 @@ targets:
     - ioquake3
     - lightspark
     - lowresnx
+    - mame
     - mame078plus
     - mednafen_lynx
     - mednafen_ngp
@@ -1029,10 +1050,12 @@ targets:
     - prosystem
     - px68k
     - quasi88
+    - rice
     - samcoupe
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -1087,9 +1110,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -1107,6 +1130,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - duckstation-legacy
     - easyrpg
@@ -1125,16 +1149,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -1168,6 +1195,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcsx_rearmed
     - pd777
@@ -1178,16 +1206,17 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
     - reminiscence
+    - rice
     - samcoupe
     - same_cdi
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -1241,9 +1270,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -1261,6 +1290,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - duckstation-legacy
     - easyrpg
@@ -1279,16 +1309,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -1321,6 +1354,7 @@ targets:
     - openbor7142
     - openbor7530
     - openjazz
+    - pce
     - pce_fast
     - pcsx_rearmed
     - pd777
@@ -1331,16 +1365,17 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
     - reminiscence
+    - rice
     - samcoupe
     - same_cdi
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -1395,9 +1430,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -1415,169 +1450,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
-    - duckstation
-    - easyrpg
-    - ecwolf
-    - eduke32
-    - emuscv
-    - ep128emu-core
-    - fake08
-    - fallout1-ce
-    - fallout2-ce
-    - fbneo
-    - fceumm
-    - flycast
-    - fmsx
-    - freechaf
-    - freeintv
-    - fury
-    - fuse
-    - gambatte
-    - gearcoleco
-    - gearsystem
-    - genesisplusgx
-    - genesisplusgx-expanded
-    - glide64mk2
-    - gliden64
-    - gsplus
-    - gw
-    - gzdoom
-    - handy
-    - hatari
-    - hcl
-    - holani
-    - hurrican
-    - hypseus-singe
-    - ioquake3
-    - iortcw
-    - jazz2-native
-    - lightspark
-    - lowresnx
-    - lutro
-    - mame
-    - mame078plus
-    - mednafen_lynx
-    - mednafen_ngp
-    - mednafen_psx
-    - mednafen_supergrafx
-    - mednafen_wswan
-    - melonds
-    - mgba
-    - minivmac
-    - moonlight
-    - mrboom
-    - mupen64plus
-    - mupen64plus-next
-    - neocd
-    - nestopia
-    - np2kai
-    - nxengine
-    - o2em
-    - odcommander
-    - openbor
-    - openbor4432
-    - openbor6412
-    - openbor7142
-    - openbor7530
-    - openjazz
-    - pce_fast
-    - pcsx_rearmed
-    - pd777
-    - picodrive
-    - pokemini
-    - potator
-    - ppsspp
-    - prboom
-    - prosystem
-    - puae
-    - puae2021
-    - px68k
-    - pygame
-    - quasi88
-    - raze
-    - reminiscence
-    - rice
-    - samcoupe
-    - same_cdi
-    - sameduck
-    - scummvm
-    - sdlpop
-    - smsplus
-    - snes9x
-    - snes9x_next
-    - solarus
-    - stella
-    - superbroswar
-    - swanstation
-    - taradino
-    - tgbdual
-    - theodore
-    - thextech
-    - tic80
-    - tyrian
-    - tyrquake
-    - uae4arm
-    - uzem
-    - vb
-    - vba-m
-    - vecx
-    - vice
-    - vice_x128
-    - vice_x64
-    - vice_x64sc
-    - vice_xpet
-    - vice_xplus4
-    - vice_xscpu64
-    - vice_xvic
-    - vitaquake2
-    - x1
-    - x128
-    - x16emu
-    - x64
-    - x64dtv
-    - xash3d_fwgs
-    - xpet
-    - xplus4
-    - xrick
-    - xscpu64
-    - xvic
-    - yabasanshiro
-    - yquake2
-    - zc210
-    images:
-    - orangepi-zero2
-    - orangepi-zero3
-    - x96-mate
-  h700:
-    architecture: aarch64
-    cores:
-    - '81'
-    - A1200
-    - A4000
-    - A500
-    - A500+
-    - CD32
-    - CDTV
-    - a5200
-    - abuse
-    - amiberry
-    - arduous
-    - atari800
-    - bennugd
-    - bk
-    - bluemsx
-    - bstone
-    - cannonball
-    - cap32
-    - cdogs
-    - cgenius
-    - corsixth
-    - devilutionx
-    - dice
-    - dosbox-x
-    - dosbox_pure
-    - dosbox_staging
-    - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -1598,17 +1471,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -1646,6 +1521,7 @@ targets:
     - openbor7142
     - openbor7530
     - openjazz
+    - pce
     - pce_fast
     - pcsx_rearmed
     - pd777
@@ -1656,7 +1532,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -1669,6 +1544,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -1679,19 +1555,17 @@ targets:
     - soniccd
     - stella
     - superbroswar
-    - supermodel
-    - supermodel-legacy
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -1721,29 +1595,25 @@ targets:
     - yquake2
     - zc210
     images:
-    - anbernic-rg28xx
-    - anbernic-rg34xx
-    - anbernic-rg34xx-sp
-    - anbernic-rg35xx-2024
-    - anbernic-rg35xx-2024-rev6-panel
-    - anbernic-rg35xx-h
-    - anbernic-rg35xx-h-rev6-panel
-    - anbernic-rg35xx-plus
-    - anbernic-rg35xx-plus-rev6-panel
-    - anbernic-rg35xx-pro
-    - anbernic-rg35xx-sp
-    - anbernic-rg35xx-sp-v2-panel
-    - anbernic-rg40xx-h
-    - anbernic-rg40xx-v
-    - anbernic-rgcubexx
-  jh7110:
-    architecture: riscv64
+    - orangepi-zero2
+    - orangepi-zero3
+    - x96-mate
+  h700:
+    architecture: aarch64
     cores:
     - '81'
-    - a5200
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
     - abuse
+    - amiberry
+    - anybor
     - arduous
     - atari800
+    - bennugd
     - bk
     - bluemsx
     - bstone
@@ -1758,8 +1628,212 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - ioquake3
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - pce
+    - pce_fast
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - swanstation
+    - taradino
+    - tgbdual
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - vitaquake2
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - yquake2
+    - zc210
+    images:
+    - anbernic-rg-sp
+    - anbernic-rg28xx
+    - anbernic-rg28xx-ddr3
+    - anbernic-rg34xx
+    - anbernic-rg34xx-ddr3
+    - anbernic-rg34xx-sp
+    - anbernic-rg34xx-sp-ddr3
+    - anbernic-rg34xx-sp-v2-panel
+    - anbernic-rg34xx-sp-v2-panel-ddr3
+    - anbernic-rg35xx-2024
+    - anbernic-rg35xx-2024-ddr3
+    - anbernic-rg35xx-2024-rev6-panel
+    - anbernic-rg35xx-2024-rev6-panel-ddr3
+    - anbernic-rg35xx-h
+    - anbernic-rg35xx-h-ddr3
+    - anbernic-rg35xx-h-rev6-panel
+    - anbernic-rg35xx-h-rev6-panel-ddr3
+    - anbernic-rg35xx-plus
+    - anbernic-rg35xx-plus-ddr3
+    - anbernic-rg35xx-plus-rev6-panel
+    - anbernic-rg35xx-plus-rev6-panel-ddr3
+    - anbernic-rg35xx-pro
+    - anbernic-rg35xx-pro-ddr3
+    - anbernic-rg35xx-sp
+    - anbernic-rg35xx-sp-ddr3
+    - anbernic-rg35xx-sp-v2-panel
+    - anbernic-rg35xx-sp-v2-panel-ddr3
+    - anbernic-rg40xx-h
+    - anbernic-rg40xx-h-ddr3
+    - anbernic-rg40xx-h-v2-panel
+    - anbernic-rg40xx-h-v2-panel-ddr3
+    - anbernic-rg40xx-v
+    - anbernic-rg40xx-v-ddr3
+    - anbernic-rg40xx-v-v2-panel
+    - anbernic-rg40xx-v-v2-panel-ddr3
+    - anbernic-rgcubexx
+    - anbernic-rgcubexx-ddr3
+  jh7110:
+    architecture: riscv64
+    cores:
+    - '81'
+    - abuse
+    - anybor
+    - arduous
+    - atari800
+    - bk
+    - bluemsx
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cgenius
+    - corsixth
+    - devilutionx
+    - dice
+    - dosbox-x
+    - dosbox_pure
+    - dosboxx
     - duckstation
     - easyrpg
+    - ecwolf
     - eduke32
     - emuscv
     - ep128emu-core
@@ -1774,20 +1848,25 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
     - hypseus-singe
+    - ioquake3
+    - iortcw
     - jazz2-native
     - lightspark
     - lowresnx
@@ -1817,6 +1896,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcsx_rearmed
     - pd777
@@ -1827,7 +1907,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -1837,6 +1916,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -1874,165 +1954,6 @@ targets:
     - xrick
     - xscpu64
     - xvic
-    - zc210
-  odin:
-    architecture: aarch64
-    cores:
-    - '81'
-    - A1200
-    - A4000
-    - A500
-    - A500+
-    - CD32
-    - CDTV
-    - a5200
-    - abuse
-    - amiberry
-    - arduous
-    - atari800
-    - bennugd
-    - bk
-    - bluemsx
-    - bstone
-    - cannonball
-    - cap32
-    - cdogs
-    - cgenius
-    - corsixth
-    - devilutionx
-    - dice
-    - dosbox-x
-    - dosbox_pure
-    - dosbox_staging
-    - dosboxx
-    - duckstation
-    - easyrpg
-    - ecwolf
-    - eduke32
-    - emuscv
-    - ep128emu-core
-    - fake08
-    - fallout1-ce
-    - fallout2-ce
-    - fbneo
-    - fceumm
-    - flycast
-    - fmsx
-    - freechaf
-    - freeintv
-    - fury
-    - fuse
-    - gambatte
-    - gearcoleco
-    - gearsystem
-    - genesisplusgx
-    - genesisplusgx-expanded
-    - glide64mk2
-    - gliden64
-    - gsplus
-    - gw
-    - gzdoom
-    - handy
-    - hatari
-    - hcl
-    - holani
-    - hurrican
-    - hypseus-singe
-    - iortcw
-    - jazz2-native
-    - lightspark
-    - lowresnx
-    - lutro
-    - mame
-    - mame078plus
-    - mednafen_lynx
-    - mednafen_ngp
-    - mednafen_psx
-    - mednafen_supergrafx
-    - mednafen_wswan
-    - melonds
-    - mgba
-    - minivmac
-    - moonlight
-    - mrboom
-    - mupen64plus
-    - mupen64plus-next
-    - neocd
-    - nestopia
-    - np2kai
-    - nxengine
-    - o2em
-    - odcommander
-    - openbor
-    - openbor4432
-    - openbor6412
-    - openbor7142
-    - openbor7530
-    - openjazz
-    - opera
-    - pce_fast
-    - pcfx
-    - pcsx_rearmed
-    - pd777
-    - picodrive
-    - pokemini
-    - potator
-    - ppsspp
-    - prboom
-    - prosystem
-    - puae
-    - puae2021
-    - px68k
-    - pygame
-    - quasi88
-    - raze
-    - reminiscence
-    - rice
-    - samcoupe
-    - same_cdi
-    - sameduck
-    - scummvm
-    - sdlpop
-    - smsplus
-    - snes9x
-    - snes9x_next
-    - solarus
-    - stella
-    - superbroswar
-    - swanstation
-    - taradino
-    - tgbdual
-    - theodore
-    - thextech
-    - tic80
-    - tyrian
-    - tyrquake
-    - uae4arm
-    - uzem
-    - vb
-    - vba-m
-    - vecx
-    - vice
-    - vice_x128
-    - vice_x64
-    - vice_x64sc
-    - vice_xpet
-    - vice_xplus4
-    - vice_xscpu64
-    - vice_xvic
-    - vitaquake2
-    - x1
-    - x128
-    - x16emu
-    - x64
-    - x64dtv
-    - xash3d_fwgs
-    - xpet
-    - xplus4
-    - xrick
-    - xscpu64
-    - xvic
-    - yabasanshiro
     - yquake2
     - zc210
   odroidxu4:
@@ -2045,7 +1966,6 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
     - arduous
@@ -2062,7 +1982,6 @@ targets:
     - dice
     - dosbox-x
     - dosbox_pure
-    - dosbox_staging
     - dosboxx
     - duckstation
     - duckstation-legacy
@@ -2080,16 +1999,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -2124,6 +2046,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -2135,14 +2058,15 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
+    - rice
     - samcoupe
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -2194,10 +2118,11 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
+    - armsx2
     - atari800
     - azahar
     - beetle-saturn
@@ -2220,6 +2145,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -2240,17 +2166,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -2283,6 +2211,7 @@ targets:
     - nxengine
     - o2em
     - odcommander
+    - odin
     - openbor
     - openbor4432
     - openbor6412
@@ -2290,6 +2219,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -2301,7 +2231,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -2314,6 +2243,8 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -2324,18 +2255,19 @@ targets:
     - soniccd
     - stella
     - superbroswar
+    - supermodel
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -2382,7 +2314,6 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
     - arduous
@@ -2398,7 +2329,6 @@ targets:
     - devilutionx
     - dice
     - dosbox_pure
-    - dosbox_staging
     - easyrpg
     - emuscv
     - ep128emu-core
@@ -2413,16 +2343,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -2467,14 +2400,15 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
+    - rice
     - samcoupe
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -2530,7 +2464,6 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
     - arduous
@@ -2547,7 +2480,6 @@ targets:
     - dice
     - dosbox-x
     - dosbox_pure
-    - dosbox_staging
     - dosboxx
     - duckstation
     - easyrpg
@@ -2566,16 +2498,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -2613,6 +2548,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -2624,7 +2560,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -2633,6 +2568,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -2689,9 +2625,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -2707,6 +2643,7 @@ targets:
     - dice
     - dosbox_pure
     - dosbox_staging
+    - drastic
     - easyrpg
     - ecwolf
     - eduke32
@@ -2724,17 +2661,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -2779,7 +2718,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -2791,6 +2729,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -2806,6 +2745,7 @@ targets:
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -2834,6 +2774,7 @@ targets:
     - yquake2
     - zc210
     images:
+    - mainline
     - r36s
     - rg351v-v2
     - rk3326
@@ -2847,9 +2788,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -2867,6 +2808,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - duckstation-legacy
     - easyrpg
@@ -2884,16 +2826,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -2928,6 +2873,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -2939,16 +2885,17 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
     - reminiscence
+    - rice
     - samcoupe
     - same_cdi
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -3002,9 +2949,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -3020,6 +2967,7 @@ targets:
     - dice
     - dosbox_pure
     - dosbox_staging
+    - drastic
     - duckstation
     - easyrpg
     - ecwolf
@@ -3038,17 +2986,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -3100,7 +3050,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -3112,6 +3061,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -3127,6 +3077,7 @@ targets:
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -3160,10 +3111,11 @@ targets:
     - orangepi-800
     - orangepi4-lts
     - rg552
+    - rock-4c-plus
     - rock-pi-4
     - rock960
     - rockpro64
-  rk3568:
+  rk3562:
     architecture: aarch64
     cores:
     - '81'
@@ -3173,9 +3125,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -3193,6 +3145,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -3213,17 +3166,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -3262,6 +3217,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -3273,7 +3229,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -3286,6 +3241,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -3296,19 +3252,17 @@ targets:
     - soniccd
     - stella
     - superbroswar
-    - supermodel
-    - supermodel-legacy
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -3338,17 +3292,8 @@ targets:
     - yquake2
     - zc210
     images:
-    - anbernic-rgxx3
-    - firefly-station-m2
-    - firefly-station-p2
-    - odroid-m1
-    - odroid-m1s
-    - orangepi-3b
-    - powkiddy-x55
-    - radxa-zero-3w
-    - rock-3a
-    - rock-3c
-  rk3588-sdio:
+    - kickpi-k3b
+  rk3568:
     architecture: aarch64
     cores:
     - '81'
@@ -3358,9 +3303,201 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
+    - arduous
+    - atari800
+    - bennugd
+    - bk
+    - bluemsx
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cgenius
+    - corsixth
+    - devilutionx
+    - dice
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - swanstation
+    - taradino
+    - tgbdual
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - yquake2
+    - zc210
+    images:
+    - anbernic-rg-ds
+    - anbernic-rg-ds-plus
+    - anbernic-rgxx3
+    - firefly-station-m2
+    - firefly-station-p2
+    - odroid-m1
+    - odroid-m1s
+    - orangepi-3b
+    - powkiddy-x35s
+    - powkiddy-x55
+    - radxa-zero-3w
+    - rock-3a
+    - rock-3c
+  rk3576:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
     - arduous
     - atari800
     - beetle-saturn
@@ -3382,6 +3519,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -3402,17 +3540,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -3453,6 +3593,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -3464,7 +3605,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -3477,6 +3617,198 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - swanstation
+    - taradino
+    - tgbdual
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tsugaru
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - virtualjaguar
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - ymir
+    - yquake2
+    - zc210
+    images:
+    - anbernic-rg-vita-pro
+  rk3588-mainline:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
+    - arduous
+    - atari800
+    - beetle-saturn
+    - bennugd
+    - bk
+    - bluemsx
+    - bsnes
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cgenius
+    - corsixth
+    - devilutionx
+    - dhewm3
+    - dice
+    - dolphin
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mesen
+    - mesen-s
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - parallel_n64
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -3488,19 +3820,225 @@ targets:
     - stella
     - superbroswar
     - supermodel
-    - supermodel-legacy
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - virtualjaguar
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - vpinball
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - ymir
+    - yquake2
+    - zc210
+    images:
+    - coolpi-4b
+    - friendlyelec-cm3588-nas
+    - gameforce-ace
+    - indiedroid-nova
+    - khadas-edge2
+    - odroid-m2
+    - orangepi-5
+    - orangepi-5-plus
+    - orangepi-5b
+    - quartzpro64
+    - rock-5a
+    - rock-5b
+    - rock-5b-plus
+    - rock-5c
+    - rock-5t
+  rk3588-sdio:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
+    - arduous
+    - atari800
+    - beetle-saturn
+    - bennugd
+    - bk
+    - bluemsx
+    - bsnes
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cgenius
+    - corsixth
+    - devilutionx
+    - dhewm3
+    - dice
+    - dolphin
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mesen
+    - mesen-s
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - parallel_n64
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - sm2-emu
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - supermodel
+    - swanstation
+    - taradino
+    - tgbdual
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tsugaru
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -3548,9 +4086,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - beetle-saturn
@@ -3572,6 +4110,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -3592,17 +4131,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -3643,6 +4184,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -3654,7 +4196,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -3667,6 +4208,8 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -3678,19 +4221,18 @@ targets:
     - stella
     - superbroswar
     - supermodel
-    - supermodel-legacy
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -3727,23 +4269,10 @@ targets:
     - zc210
     images:
     - bananapi-m7
-    - coolpi-4b
     - firefly-station-m3
-    - friendlyelec-cm3588-nas
-    - gameforce-ace
-    - indiedroid-nova
-    - khadas-edge-2
     - mekotronics-r58
     - nanopi-m6
-    - orangepi-5
-    - orangepi-5-plus
     - orangepi-5-pro
-    - orangepi-5b
-    - quartzpro64
-    - rock-5a
-    - rock-5b
-    - rock-5b-plus
-    - rock-5c
   s812:
     architecture: arm
     cores:
@@ -3754,7 +4283,6 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
     - arduous
@@ -3771,7 +4299,6 @@ targets:
     - dice
     - dosbox-x
     - dosbox_pure
-    - dosbox_staging
     - dosboxx
     - duckstation
     - duckstation-legacy
@@ -3789,16 +4316,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -3833,6 +4363,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -3844,14 +4375,15 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
+    - rice
     - samcoupe
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -3903,9 +4435,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -3923,6 +4455,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - duckstation-legacy
     - easyrpg
@@ -3940,16 +4473,19 @@ targets:
     - freeintv
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -3983,6 +4519,7 @@ targets:
     - openbor7142
     - openbor7530
     - openjazz
+    - pce
     - pce_fast
     - pcsx_rearmed
     - pd777
@@ -3993,16 +4530,17 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
     - reminiscence
+    - rice
     - samcoupe
     - same_cdi
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -4044,6 +4582,7 @@ targets:
     - yquake2
     - zc210
     images:
+    - fun-r1
     - lepotato
     - lepotatov2
     - minix-neo-u1
@@ -4061,9 +4600,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -4081,6 +4620,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - easyrpg
     - ecwolf
@@ -4099,17 +4639,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -4148,6 +4690,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -4159,7 +4702,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -4171,6 +4713,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -4186,6 +4729,7 @@ targets:
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -4226,9 +4770,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -4246,6 +4790,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - easyrpg
     - ecwolf
@@ -4264,17 +4809,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -4313,6 +4860,7 @@ targets:
     - openbor7530
     - openjazz
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -4324,7 +4872,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -4336,6 +4883,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -4351,6 +4899,7 @@ targets:
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -4392,9 +4941,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -4414,6 +4963,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - easyrpg
     - ecwolf
@@ -4432,17 +4982,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -4483,6 +5035,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -4494,7 +5047,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -4506,6 +5058,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -4521,6 +5074,7 @@ targets:
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -4568,9 +5122,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -4588,6 +5142,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - easyrpg
     - ecwolf
     - eduke32
@@ -4605,17 +5160,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -4653,6 +5210,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -4664,7 +5222,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -4676,6 +5233,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -4691,6 +5249,7 @@ targets:
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -4720,7 +5279,7 @@ targets:
     - zc210
     images:
     - khadas-vim1s
-  sm8250:
+  sdm845:
     architecture: aarch64
     cores:
     - '81'
@@ -4730,32 +5289,28 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
+    - armsx2
     - atari800
-    - azahar
-    - beetle-saturn
     - bennugd
     - bk
     - bluemsx
-    - bsnes
     - bstone
     - cannonball
     - cap32
     - cdogs
     - cgenius
-    - clk
     - corsixth
     - devilutionx
-    - dhewm3
     - dice
-    - dolphin
     - dosbox-x
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -4776,15 +5331,205 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - odin
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - sm2-emu
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - supermodel
+    - swanstation
+    - taradino
+    - tgbdual
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - yquake2
+    - zc210
+    images:
+    - odin
+  sm4450:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
+    - arduous
+    - armsx2
+    - atari800
+    - azahar
+    - beetle-saturn
+    - bennugd
+    - bk
+    - bluemsx
+    - bsnes
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cgenius
+    - corsixth
+    - devilutionx
+    - dhewm3
+    - dice
+    - dolphin
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
     - handy
     - hatari
     - hatarib
@@ -4828,6 +5573,7 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -4839,7 +5585,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -4852,6 +5597,8 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -4869,12 +5616,12 @@ targets:
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -4893,6 +5640,399 @@ targets:
     - vkquake
     - vkquake2
     - vkquake3
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - ymir
+    - yquake2
+    - zc210
+  sm6115:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
+    - arduous
+    - armsx2
+    - atari800
+    - azahar
+    - beetle-saturn
+    - bennugd
+    - bk
+    - bluemsx
+    - bsnes
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cgenius
+    - corsixth
+    - devilutionx
+    - dhewm3
+    - dice
+    - dolphin
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mesen
+    - mesen-s
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - parallel_n64
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - sm2-emu
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - supermodel
+    - swanstation
+    - taradino
+    - tgbdual
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tsugaru
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - vircon32
+    - virtualjaguar
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - ymir
+    - yquake2
+    - zc210
+  sm8250:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
+    - arduous
+    - armsx2
+    - atari800
+    - azahar
+    - beetle-saturn
+    - bennugd
+    - bigpemu
+    - bk
+    - bluemsx
+    - bsnes
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cemu
+    - cgenius
+    - clk
+    - corsixth
+    - devilutionx
+    - dhewm3
+    - dice
+    - dolphin
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mesen
+    - mesen-s
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - odin
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - parallel_n64
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - sm2-emu
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - supermodel
+    - swanstation
+    - taradino
+    - tgbdual
+    - theforceengine
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tsugaru
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - vircon32
+    - virtualjaguar
+    - vita3k
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - vpinball
     - x1
     - x128
     - x16emu
@@ -4919,14 +6059,16 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
+    - armsx2
     - atari800
     - azahar
     - beetle-saturn
     - bennugd
+    - bigpemu
     - bk
     - bluemsx
     - bsnes
@@ -4946,6 +6088,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -4966,15 +6109,16 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
     - hatarib
@@ -5010,6 +6154,7 @@ targets:
     - nxengine
     - o2em
     - odcommander
+    - odin
     - openbor
     - openbor4432
     - openbor6412
@@ -5018,19 +6163,18 @@ targets:
     - openjazz
     - opera
     - parallel_n64
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
     - pd777
     - picodrive
-    - play
     - pokemini
     - potator
     - ppsspp
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -5038,11 +6182,420 @@ targets:
     - redream
     - reminiscence
     - rice
+    - rpcs3
     - samcoupe
     - same_cdi
     - sameduck
     - scummvm
     - sdlpop
+    - sh
+    - sm2-emu
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - supermodel
+    - swanstation
+    - taradino
+    - tgbdual
+    - theforceengine
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tsugaru
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - vircon32
+    - virtualjaguar
+    - vita3k
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - vpinball
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xemu
+    - xemu-chihiro
+    - xenia-edge
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - ymir
+    - yquake2
+    - zc210
+  sm8650:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
+    - arduous
+    - armsx2
+    - atari800
+    - azahar
+    - beetle-saturn
+    - bennugd
+    - bigpemu
+    - bk
+    - bluemsx
+    - bsnes
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cemu
+    - cgenius
+    - clk
+    - corsixth
+    - devilutionx
+    - dhewm3
+    - dice
+    - dolphin
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mesen
+    - mesen-s
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - odin
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - parallel_n64
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - rpcs3
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - sm2-emu
+    - smsplus
+    - snes9x
+    - snes9x_next
+    - solarus
+    - sonic-mania
+    - sonic2013
+    - sonic3-air
+    - soniccd
+    - stella
+    - superbroswar
+    - supermodel
+    - swanstation
+    - taradino
+    - tgbdual
+    - theforceengine
+    - theodore
+    - thextech
+    - tic80
+    - trx
+    - tsugaru
+    - tyrian
+    - tyrquake
+    - uae4arm
+    - uzdoom
+    - uzem
+    - vb
+    - vba-m
+    - vecx
+    - vice
+    - vice_x128
+    - vice_x64
+    - vice_x64sc
+    - vice_xpet
+    - vice_xplus4
+    - vice_xscpu64
+    - vice_xvic
+    - vircon32
+    - virtualjaguar
+    - vita3k
+    - vitaquake2
+    - vkquake
+    - vkquake2
+    - vkquake3
+    - vpinball
+    - x1
+    - x128
+    - x16emu
+    - x64
+    - x64dtv
+    - xash3d_fwgs
+    - xemu
+    - xenia-edge
+    - xpet
+    - xplus4
+    - xrick
+    - xroar
+    - xscpu64
+    - xvic
+    - yabasanshiro
+    - ymir
+    - yquake2
+    - zc210
+  sm8750:
+    architecture: aarch64
+    cores:
+    - '81'
+    - A1200
+    - A4000
+    - A500
+    - A500+
+    - CD32
+    - CDTV
+    - abuse
+    - amiberry
+    - anybor
+    - arduous
+    - armsx2
+    - atari800
+    - azahar
+    - beetle-saturn
+    - bennugd
+    - bk
+    - bluemsx
+    - bsnes
+    - bstone
+    - cannonball
+    - cap32
+    - cdogs
+    - cemu
+    - cgenius
+    - clk
+    - corsixth
+    - devilutionx
+    - dhewm3
+    - dice
+    - dolphin
+    - dosbox-x
+    - dosbox_pure
+    - dosbox_staging
+    - dosboxx
+    - drastic
+    - duckstation
+    - dxx-rebirth
+    - easyrpg
+    - ecwolf
+    - eduke32
+    - emuscv
+    - ep128emu-core
+    - etlegacy
+    - fake08
+    - fallout1-ce
+    - fallout2-ce
+    - fbneo
+    - fceumm
+    - flycast
+    - fmsx
+    - freechaf
+    - freeintv
+    - fury
+    - fuse
+    - gambatte
+    - gametank-emulator
+    - gearcoleco
+    - gearsystem
+    - genesisplusgx
+    - genesisplusgx-expanded
+    - glide64mk2
+    - gliden64
+    - gp32emu
+    - gsplus
+    - gw
+    - handy
+    - hatari
+    - hatarib
+    - hcl
+    - holani
+    - hurrican
+    - hypseus-singe
+    - iortcw
+    - jazz2-native
+    - lightspark
+    - lowresnx
+    - lutro
+    - mame
+    - mame078plus
+    - mednafen_lynx
+    - mednafen_ngp
+    - mednafen_psx
+    - mednafen_supergrafx
+    - mednafen_wswan
+    - melonds
+    - melondsds
+    - mesen
+    - mesen-s
+    - mgba
+    - minivmac
+    - moonlight
+    - mrboom
+    - mupen64plus
+    - mupen64plus-next
+    - neocd
+    - nestopia
+    - np2kai
+    - nxengine
+    - o2em
+    - odcommander
+    - odin
+    - openbor
+    - openbor4432
+    - openbor6412
+    - openbor7142
+    - openbor7530
+    - openjazz
+    - opera
+    - parallel_n64
+    - pce
+    - pce_fast
+    - pcfx
+    - pcsx_rearmed
+    - pd777
+    - picodrive
+    - pokemini
+    - potator
+    - ppsspp
+    - prboom
+    - prosystem
+    - puae
+    - px68k
+    - pygame
+    - quasi88
+    - raze
+    - redream
+    - reminiscence
+    - rice
+    - rpcs3
+    - samcoupe
+    - same_cdi
+    - sameduck
+    - scummvm
+    - sdlpop
+    - sh
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -5060,12 +6613,12 @@ targets:
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -5092,6 +6645,8 @@ targets:
     - x64dtv
     - xash3d_fwgs
     - xemu
+    - xemu-chihiro
+    - xenia-edge
     - xpet
     - xplus4
     - xrick
@@ -5112,9 +6667,9 @@ targets:
     - A500+
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - bennugd
@@ -5132,6 +6687,7 @@ targets:
     - dosbox_pure
     - dosbox_staging
     - dosboxx
+    - drastic
     - duckstation
     - dxx-rebirth
     - easyrpg
@@ -5152,17 +6708,19 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
     - genesisplusgx-expanded
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
+    - hatarib
     - hcl
     - holani
     - hurrican
@@ -5201,6 +6759,7 @@ targets:
     - openbor7530
     - openjazz
     - opera
+    - pce
     - pce_fast
     - pcfx
     - pcsx_rearmed
@@ -5212,7 +6771,6 @@ targets:
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - quasi88
@@ -5225,6 +6783,7 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - smsplus
     - snes9x
     - snes9x_next
@@ -5235,19 +6794,17 @@ targets:
     - soniccd
     - stella
     - superbroswar
-    - supermodel
-    - supermodel-legacy
     - swanstation
     - taradino
     - tgbdual
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tyrian
     - tyrquake
     - uae4arm
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -5291,9 +6848,9 @@ targets:
     - A600
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - azahar
@@ -5348,6 +6905,7 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
@@ -5355,9 +6913,9 @@ targets:
     - genesisplusgx-wide
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
     - hatarib
@@ -5370,7 +6928,7 @@ targets:
     - jazz2-native
     - kronos
     - lightspark
-    - lindbergh-loader
+    - linuxloader
     - lowresnx
     - lutro
     - mame
@@ -5386,23 +6944,25 @@ targets:
     - mesen-s
     - mgba
     - minivmac
-    - model2emu
     - moonlight
     - mrboom
     - mugen
     - mupen64plus
     - mupen64plus-next
+    - nanoboyadvance
     - neocd
     - nestopia
     - np2kai
     - nxengine
     - o2em
     - odcommander
+    - odin
     - openbor
     - openbor4432
     - openbor6412
     - openbor7142
     - openbor7530
+    - opengoal
     - openjazz
     - openjk
     - openjkdf2
@@ -5414,17 +6974,16 @@ targets:
     - pce_fast
     - pcfx
     - pcsx2
+    - pcsx2x6
     - pcsx_rearmed
     - pd777
     - picodrive
-    - play
     - pokemini
     - potator
     - ppsspp
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - pyxel
@@ -5440,7 +6999,9 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - shadps4
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -5460,11 +7021,11 @@ targets:
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -5495,8 +7056,10 @@ targets:
     - x64dtv
     - xash3d_fwgs
     - xemu
+    - xemu-chihiro
     - xenia
     - xenia-canary
+    - xenia-edge
     - xpet
     - xplus4
     - xrick
@@ -5521,9 +7084,9 @@ targets:
     - A600
     - CD32
     - CDTV
-    - a5200
     - abuse
     - amiberry
+    - anybor
     - arduous
     - atari800
     - azahar
@@ -5578,6 +7141,7 @@ targets:
     - fury
     - fuse
     - gambatte
+    - gametank-emulator
     - gearcoleco
     - gearsystem
     - genesisplusgx
@@ -5585,9 +7149,9 @@ targets:
     - genesisplusgx-wide
     - glide64mk2
     - gliden64
+    - gp32emu
     - gsplus
     - gw
-    - gzdoom
     - handy
     - hatari
     - hatarib
@@ -5600,7 +7164,7 @@ targets:
     - jazz2-native
     - kronos
     - lightspark
-    - lindbergh-loader
+    - linuxloader
     - lowresnx
     - lutro
     - mame
@@ -5616,23 +7180,25 @@ targets:
     - mesen-s
     - mgba
     - minivmac
-    - model2emu
     - moonlight
     - mrboom
     - mugen
     - mupen64plus
     - mupen64plus-next
+    - nanoboyadvance
     - neocd
     - nestopia
     - np2kai
     - nxengine
     - o2em
     - odcommander
+    - odin
     - openbor
     - openbor4432
     - openbor6412
     - openbor7142
     - openbor7530
+    - opengoal
     - openjazz
     - openjk
     - openjkdf2
@@ -5644,17 +7210,16 @@ targets:
     - pce_fast
     - pcfx
     - pcsx2
+    - pcsx2x6
     - pcsx_rearmed
     - pd777
     - picodrive
-    - play
     - pokemini
     - potator
     - ppsspp
     - prboom
     - prosystem
     - puae
-    - puae2021
     - px68k
     - pygame
     - pyxel
@@ -5670,7 +7235,9 @@ targets:
     - sameduck
     - scummvm
     - sdlpop
+    - sh
     - shadps4
+    - sm2-emu
     - smsplus
     - snes9x
     - snes9x_next
@@ -5690,11 +7257,11 @@ targets:
     - theodore
     - thextech
     - tic80
-    - tr1x
-    - tr2x
+    - trx
     - tsugaru
     - tyrian
     - tyrquake
+    - uzdoom
     - uzem
     - vb
     - vba-m
@@ -5725,8 +7292,10 @@ targets:
     - x64dtv
     - xash3d_fwgs
     - xemu
+    - xemu-chihiro
     - xenia
     - xenia-canary
+    - xenia-edge
     - xpet
     - xplus4
     - xrick

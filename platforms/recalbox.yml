@@ -1,7 +1,7 @@
 platform: Recalbox
-version: 10.1.1
+version: 10.1.2
 homepage: "https://www.recalbox.com"
-source: "https://gitlab.com/recalbox/recalbox/-/raw/10.1.1/board/recalbox/fsoverlay/recalbox/share_init/system/.emulationstation/es_bios.xml"
+source: "https://gitlab.com/recalbox/recalbox/-/raw/10.1.2/board/recalbox/fsoverlay/recalbox/share_init/system/.emulationstation/es_bios.xml"
 base_destination: bios
 hash_type: md5
 verification_mode: md5
@@ -3848,7 +3848,8 @@ launchers:
   search_dir: /recalbox/share/bios
   passes_to: "[ROM] szTosImageFileName"
   fails_when_missing: false
-  depends_on_option: machine read from the rom path through machines
+  depends_on_option: machine read from the rom path through machines, else option
+    System
   source_ref: "projects/configgen/configgen/generators/hatari/hatariGenerator.py:108-138,\
     \ 151-167"
 - emulator: hatari
@@ -3864,7 +3865,8 @@ launchers:
   search_dir: /recalbox/share/bios
   passes_to: "[ROM] szTosImageFileName"
   fails_when_missing: false
-  depends_on_option: machine read from the rom path through machines
+  depends_on_option: machine read from the rom path through machines, else option
+    System
   source_ref: "projects/configgen/configgen/generators/hatari/hatariGenerator.py:108-138,\
     \ 151-167"
 - emulator: hatari
@@ -3880,7 +3882,8 @@ launchers:
   search_dir: /recalbox/share/bios
   passes_to: "[ROM] szTosImageFileName"
   fails_when_missing: false
-  depends_on_option: machine read from the rom path through machines
+  depends_on_option: machine read from the rom path through machines, else option
+    System
   source_ref: "projects/configgen/configgen/generators/hatari/hatariGenerator.py:108-138,\
     \ 151-167"
 - emulator: hatari
@@ -3896,7 +3899,8 @@ launchers:
   search_dir: /recalbox/share/bios
   passes_to: "[ROM] szTosImageFileName"
   fails_when_missing: false
-  depends_on_option: machine read from the rom path through machines
+  depends_on_option: machine read from the rom path through machines, else option
+    System
   source_ref: "projects/configgen/configgen/generators/hatari/hatariGenerator.py:108-138,\
     \ 151-167"
 - emulator: hatari
@@ -3912,7 +3916,8 @@ launchers:
   search_dir: /recalbox/share/bios
   passes_to: "[ROM] szTosImageFileName"
   fails_when_missing: false
-  depends_on_option: machine read from the rom path through machines
+  depends_on_option: machine read from the rom path through machines, else option
+    System
   source_ref: "projects/configgen/configgen/generators/hatari/hatariGenerator.py:108-138,\
     \ 151-167"
 - emulator: hatari
@@ -3928,7 +3933,8 @@ launchers:
   search_dir: /recalbox/share/bios
   passes_to: "[ROM] szTosImageFileName"
   fails_when_missing: false
-  depends_on_option: machine read from the rom path through machines
+  depends_on_option: machine read from the rom path through machines, else option
+    System
   source_ref: "projects/configgen/configgen/generators/hatari/hatariGenerator.py:108-138,\
     \ 151-167"
 - emulator: hatari
@@ -4220,7 +4226,7 @@ launchers:
   search_dir: /recalbox/share/bios/atari5200
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:434-435"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:437-438"
 - emulator: bsnes
   build: libretro
   kind: passes_path
@@ -4229,7 +4235,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system gb, gbc
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:436-438"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:439-441"
 - emulator: bsnes
   build: libretro
   kind: passes_path
@@ -4238,8 +4244,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system satellaview
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:436,\
-    \ 439-440"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:439,\
+    \ 442-443"
 - emulator: bsnes
   build: libretro
   kind: passes_path
@@ -4248,8 +4254,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system other than gb, gbc, satellaview
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:436,\
-    \ 441-442"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:439,\
+    \ 444-445"
 - emulator: bsneshd
   build: libretro
   kind: passes_path
@@ -4258,7 +4264,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system gb, gbc
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:443-445"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:446-448"
 - emulator: bsneshd
   build: libretro
   kind: passes_path
@@ -4267,8 +4273,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system satellaview
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:443,\
-    \ 446-447"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:446,\
+    \ 449-450"
 - emulator: bsneshd
   build: libretro
   kind: passes_path
@@ -4277,8 +4283,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system other than gb, gbc, satellaview
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:443,\
-    \ 448-449"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:446,\
+    \ 451-452"
 - emulator: cdi2015
   build: libretro
   kind: passes_path
@@ -4286,7 +4292,7 @@ launchers:
   search_dir: /recalbox/share/bios/cdi
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:450-451"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:453-454"
 - emulator: dolphin
   build: libretro
   kind: passes_path
@@ -4294,7 +4300,7 @@ launchers:
   search_dir: /recalbox/share/bios/gamecube
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:452-453"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:455-456"
 - emulator: emuscv
   build: libretro
   kind: passes_path
@@ -4302,7 +4308,7 @@ launchers:
   search_dir: /recalbox/share/bios/scv
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:454-455"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:457-458"
 - emulator: fmsx
   build: libretro
   kind: passes_path
@@ -4310,7 +4316,7 @@ launchers:
   search_dir: /recalbox/share/bios/msx
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:456-457"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:459-460"
 - emulator: freechaf
   build: libretro
   kind: passes_path
@@ -4318,7 +4324,7 @@ launchers:
   search_dir: /recalbox/share/bios/channelf
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:458-459"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:461-462"
 - emulator: freeintv
   build: libretro
   kind: passes_path
@@ -4326,7 +4332,7 @@ launchers:
   search_dir: /recalbox/share/bios/intellivision
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:460-461"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:463-464"
 - emulator: gambatte
   build: libretro
   kind: passes_path
@@ -4334,7 +4340,7 @@ launchers:
   search_dir: /recalbox/share/bios/<system>
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:462-463"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:465-466"
 - emulator: gearsystem
   build: libretro
   kind: passes_path
@@ -4342,7 +4348,7 @@ launchers:
   search_dir: /recalbox/share/bios/<system>
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:464-465"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:467-468"
 - emulator: genesisplusgx
   build: libretro
   kind: passes_path
@@ -4350,7 +4356,7 @@ launchers:
   search_dir: /recalbox/share/bios/<system>
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:466-467"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:469-470"
 - emulator: genesisplusgxwide
   build: libretro
   kind: passes_path
@@ -4358,7 +4364,7 @@ launchers:
   search_dir: /recalbox/share/bios/<system>
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:468-469"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:471-472"
 - emulator: geolith
   build: libretro
   kind: passes_path
@@ -4366,7 +4372,7 @@ launchers:
   search_dir: /recalbox/share/bios/geolith
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:470-471"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:473-474"
 - emulator: gpsp
   build: libretro
   kind: passes_path
@@ -4374,7 +4380,7 @@ launchers:
   search_dir: /recalbox/share/bios/gba
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:472-473"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:475-476"
 - emulator: mednafen_pce_fast
   build: libretro
   kind: passes_path
@@ -4382,7 +4388,7 @@ launchers:
   search_dir: /recalbox/share/bios/<system>
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:474-475"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:477-478"
 - emulator: mednafen_pcfx
   build: libretro
   kind: passes_path
@@ -4390,7 +4396,7 @@ launchers:
   search_dir: /recalbox/share/bios/pcfx
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:476-477"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:479-480"
 - emulator: mednafen_supergrafx
   build: libretro
   kind: passes_path
@@ -4398,7 +4404,7 @@ launchers:
   search_dir: /recalbox/share/bios/<system>
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:478-479"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:481-482"
 - emulator: geargrafx
   build: libretro
   kind: passes_path
@@ -4406,7 +4412,7 @@ launchers:
   search_dir: /recalbox/share/bios/pcenginecd
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:480-481"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:483-484"
 - emulator: mesen_s
   build: libretro
   kind: passes_path
@@ -4415,7 +4421,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system flag SuperGameBoy
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:482-484"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:485-487"
 - emulator: mesen_s
   build: libretro
   kind: passes_path
@@ -4424,8 +4430,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: without system flag SuperGameBoy
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:482,\
-    \ 485-486"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:485,\
+    \ 488-489"
 - emulator: minivmac
   build: libretro
   kind: passes_path
@@ -4433,7 +4439,7 @@ launchers:
   search_dir: /recalbox/share/bios/macintosh
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:487-488"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:490-491"
 - emulator: mu
   build: libretro
   kind: passes_path
@@ -4441,7 +4447,7 @@ launchers:
   search_dir: /recalbox/share/bios/palm
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:489-490"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:492-493"
 - emulator: o2em
   build: libretro
   kind: passes_path
@@ -4449,7 +4455,7 @@ launchers:
   search_dir: /recalbox/share/bios/o2em
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:491-492"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:494-495"
 - emulator: opera
   build: libretro
   kind: passes_path
@@ -4457,7 +4463,7 @@ launchers:
   search_dir: /recalbox/share/bios/3do
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:493-494"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:496-497"
 - emulator: picodrive
   build: libretro
   kind: passes_path
@@ -4465,7 +4471,7 @@ launchers:
   search_dir: /recalbox/share/bios/<system>
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:495-496"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:498-499"
 - emulator: pokemini
   build: libretro
   kind: passes_path
@@ -4473,7 +4479,7 @@ launchers:
   search_dir: /recalbox/share/bios/pokemini
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:497-498"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:500-501"
 - emulator: prosystem
   build: libretro
   kind: passes_path
@@ -4481,7 +4487,7 @@ launchers:
   search_dir: /recalbox/share/bios/atari7800
   passes_to: retroarch system_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:499-500"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:502-503"
 - emulator: sameboy
   build: libretro
   kind: passes_path
@@ -4490,7 +4496,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system flag SuperGameBoy
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:501-503"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:504-506"
 - emulator: sameboy
   build: libretro
   kind: passes_path
@@ -4499,8 +4505,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: without system flag SuperGameBoy
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:501,\
-    \ 504-505"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:504,\
+    \ 507-508"
 - emulator: snes9x
   build: libretro
   kind: passes_path
@@ -4509,7 +4515,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system satellaview
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:506-508"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:509-511"
 - emulator: snes9x
   build: libretro
   kind: passes_path
@@ -4518,8 +4524,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system sufami
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:506,\
-    \ 509-510"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:509,\
+    \ 512-513"
 - emulator: snes9x
   build: libretro
   kind: passes_path
@@ -4528,8 +4534,8 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system other than satellaview, sufami
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:506,\
-    \ 511-512"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:509,\
+    \ 514-515"
 - emulator: libretro
   build: libretro
   kind: passes_path
@@ -4538,7 +4544,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: core with no case of its own
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:513-514"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:516-517"
 - emulator: libretro
   build: libretro
   kind: passes_path
@@ -4548,7 +4554,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: system amiga600, amiga1200, amigacdtv, amigacd32, replacing the
     directory chosen by core
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:516-519"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:519-522"
 - emulator: libretro
   build: libretro
   kind: passes_path
@@ -4557,7 +4563,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system fds, replacing the directory chosen by core
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:520-521"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:523-524"
 - emulator: libretro
   build: libretro
   kind: passes_path
@@ -4566,7 +4572,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system lynx, replacing the directory chosen by core
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:522-523"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:525-526"
 - emulator: libretro
   build: libretro
   kind: passes_path
@@ -4575,7 +4581,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system nds, replacing the directory chosen by core
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:524-525"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:527-528"
 - emulator: libretro
   build: libretro
   kind: passes_path
@@ -4584,7 +4590,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system saturn, replacing the directory chosen by core
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:526-527"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:529-530"
 - emulator: libretro
   build: libretro
   kind: passes_path
@@ -4593,7 +4599,7 @@ launchers:
   passes_to: retroarch system_directory
   fails_when_missing: false
   depends_on_option: system stv, replacing the directory chosen by core
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:528-529"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:531-532"
 - emulator: dolphin
   build: libretro
   kind: passes_path
@@ -4601,7 +4607,7 @@ launchers:
   search_dir: /recalbox/share/bios/dolphin-emu
   passes_to: retroarch core_assets_directory
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:423-424"
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroRetroarch.py:426-427"
 - emulator: hatari
   build: libretro
   kind: names_searched
@@ -4800,7 +4806,7 @@ launchers:
   search_dir: /recalbox/share/bios
   passes_to: written into /tmp/minivmac.cmd, which is loaded as the content
   fails_when_missing: false
-  source_ref: "projects/configgen/configgen/generators/libretro/libretroGenerator.py:877-882,\
+  source_ref: "projects/configgen/configgen/generators/libretro/libretroGenerator.py:882-887,\
     \ projects/configgen/configgen/recalboxFiles.py:174"
 - emulator: o2em
   build: libretro
@@ -4812,7 +4818,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: system odyssey2
   source_ref: "projects/configgen/configgen/generators/libretro/libretroCores.py:350-351,\
-    \ 695, projects/configgen/configgen/generators/libretro/libretroRetroarch.py:491-492"
+    \ 695, projects/configgen/configgen/generators/libretro/libretroRetroarch.py:494-495"
 - emulator: o2em
   build: libretro
   kind: core_option
@@ -4823,4 +4829,4 @@ launchers:
   fails_when_missing: false
   depends_on_option: system videopacplus
   source_ref: "projects/configgen/configgen/generators/libretro/libretroCores.py:354-355,\
-    \ 696, projects/configgen/configgen/generators/libretro/libretroRetroarch.py:491-492"
+    \ 696, projects/configgen/configgen/generators/libretro/libretroRetroarch.py:494-495"

@@ -10,6 +10,7 @@ sources:
   os:
     repo: https://github.com/RetroGFX/UnofficialOS
     commit: 226357964978ec6092c0759b8bac67d5ff24442b
+    tag: '20260624'
   es:
     repo: https://github.com/RetroGFX/emulationstation
     commit: f439343ecfa5e85448fca96db9a3b64a8d685397

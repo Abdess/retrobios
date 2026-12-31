@@ -4,8 +4,8 @@ platform: recalbox
 sources:
   os:
     repo: "https://gitlab.com/recalbox/recalbox"
-    commit: a264d628ead7074b3c523c8b3311543fe2d3f972
-    tag: 10.1.1
+    commit: f66909541113cca2670b3d33bc538866cf15af22
+    tag: 10.1.2
 roms_root:
   path: /recalbox/share/roms
   from_bios: ../roms

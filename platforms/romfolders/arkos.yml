@@ -4,7 +4,8 @@ platform: retroarch
 sources:
   os:
     repo: "https://github.com/lcdyk0517/arkos4clone"
-    commit: c90db18361b53fbb6c66aca892819827e4ae0180
+    commit: c6b25518577e336be1a9a33cf9d66b4807136044
+    tag: "20261126"
     note: third-party copy of an ArkOS image's /etc, the only full es_systems.cfg published
   arkos:
     repo: "https://github.com/christianhaitian/arkos"
@@ -49,7 +50,20 @@ folders:
   - .iso
   core: opera
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:602"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:614"
+- folder: 3ds
+  extensions:
+  - .3ds
+  - .3dsx
+  - .7z
+  - .app
+  - .cci
+  - .cia
+  - .cxi
+  - .zip
+  core: azahar
+  emulator: retroarch
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2924"
 - folder: advision
   extensions:
   - .7z
@@ -182,7 +196,7 @@ folders:
   - .hex
   core: ardens
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2409"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2431"
   offers:
   - emulator: retroarch
     core: ardens
@@ -205,7 +219,7 @@ folders:
   - .zip
   core: stella2014
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:638"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:650"
   offers:
   - emulator: retroarch
     core: stella2014
@@ -218,7 +232,7 @@ folders:
   - .zip
   core: a5200
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:658"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:670"
   offers:
   - emulator: retroarch
     core: a5200
@@ -231,7 +245,7 @@ folders:
   - .zip
   core: prosystem
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:678"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:690"
 - folder: atari800
   extensions:
   - .7z
@@ -240,7 +254,7 @@ folders:
   - .zip
   core: atari800
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:626"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:638"
 - folder: atarijaguar
   name: jaguar
   extensions:
@@ -253,7 +267,7 @@ folders:
   - .rom
   core: virtualjaguar
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:722"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:734"
 - folder: atarilynx
   extensions:
   - .7z
@@ -261,7 +275,7 @@ folders:
   - .zip
   core: handy
   emulator: retroarch32
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:734"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:746"
   offers:
   - emulator: retroarch32
     core: handy
@@ -287,7 +301,7 @@ folders:
   - .zip
   core: hatari
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:690"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:702"
   offers:
   - emulator: retroarch
     core: hatari
@@ -301,7 +315,7 @@ folders:
   - .zip
   core: atari800
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:710"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:722"
 - folder: atomiswave
   name: Sega Atomiswave
   extensions:
@@ -311,7 +325,7 @@ folders:
   - .zip
   core: standalone-r7
   emulator: standalone-r7
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:478"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:490"
   offers:
   - emulator: standalone-r7
     core: standalone-r7
@@ -368,7 +382,7 @@ folders:
   - .gam
   core: bbkemu
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2535"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2557"
 - folder: c128
   extensions:
   - .7z
@@ -405,7 +419,7 @@ folders:
   - .zip
   core: vice_x128
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2253"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2275"
 - folder: c16
   extensions:
   - .7z
@@ -442,7 +456,7 @@ folders:
   - .zip
   core: vice_xplus4
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2229"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2251"
 - folder: c64
   extensions:
   - .7z
@@ -479,7 +493,7 @@ folders:
   - .zip
   core: vice_x64
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2241"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2263"
 - folder: cavestory
   extensions:
   - .dll
@@ -509,7 +523,7 @@ folders:
   - .zip
   core: coco3
   emulator: standalone
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2712"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2734"
   offers:
   - emulator: standalone
     core: coco3
@@ -533,7 +547,7 @@ folders:
   - .zip
   core: coolcv
   emulator: retroarch32
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2088"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2110"
   offers:
   - emulator: retroarch32
     core: coolcv
@@ -620,7 +634,7 @@ folders:
   - .wad
   core: standalone
   emulator: standalone
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2365"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2387"
   offers:
   - emulator: standalone
     core: standalone
@@ -642,7 +656,7 @@ folders:
   - .zip
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2321"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2343"
   offers:
   - emulator: retroarch
     core: dosbox_pure
@@ -659,7 +673,7 @@ folders:
   - .zip
   core: dragon32
   emulator: standalone
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2692"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2714"
   offers:
   - emulator: standalone
     core: dragon32
@@ -675,7 +689,7 @@ folders:
   - .m3u
   core: standalone-r7
   emulator: standalone-r7
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1754"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1770"
   offers:
   - emulator: standalone-r7
     core: standalone-r7
@@ -729,7 +743,7 @@ folders:
   extensions:
   - .easyrpg
   - .zip
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2429"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2451"
 - folder: enterprise
   extensions:
   - '.128'
@@ -742,7 +756,7 @@ folders:
   - .trn
   core: ep128emu_core
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2644"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2666"
 - folder: famicom
   extensions:
   - .7z
@@ -752,7 +766,7 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:977"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:989"
   offers:
   - emulator: retroarch
     core: nestopia
@@ -768,7 +782,7 @@ folders:
   - .zip
   core: fbneo_plus
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1028"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1040"
   offers:
   - emulator: retroarch
     core: fbneo_plus
@@ -790,7 +804,7 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:998"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1010"
   offers:
   - emulator: retroarch
     core: nestopia
@@ -811,13 +825,13 @@ folders:
 - folder: flash
   extensions:
   - .swf
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2511"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2533"
 - folder: gameandwatch
   extensions:
   - .mgw
   core: gw
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1463"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1479"
 - folder: gamegear
   extensions:
   - .7z
@@ -826,7 +840,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1831"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1847"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -853,7 +867,7 @@ folders:
   - .zip
   core: standalone
   emulator: standalone
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2737"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2759"
   offers:
   - emulator: standalone
     core: standalone
@@ -868,7 +882,7 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1359"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1373"
   offers:
   - emulator: retroarch
     core: gambatte
@@ -899,10 +913,12 @@ folders:
   - .gba
   - .gbc
   - .zip
-  core: gpsp_ezode_mod
+  core: armgba
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1425"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1439"
   offers:
+  - emulator: retroarch
+    core: armgba
   - emulator: retroarch
     core: gpsp_ezode_mod
   - emulator: retroarch
@@ -915,6 +931,8 @@ folders:
     core: vba_next
   - emulator: retroarch
     core: gpsp
+  - emulator: retroarch32
+    core: armgba
   - emulator: retroarch32
     core: gpsp_ezode_mod
   - emulator: retroarch32
@@ -936,7 +954,7 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1392"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1406"
   offers:
   - emulator: retroarch
     core: gambatte
@@ -960,6 +978,16 @@ folders:
     core: record-aspect
   - emulator: mednafen
     core: record-full
+- folder: gc
+  extensions:
+  - .7z
+  - .dol
+  - .elf
+  - .gcm
+  - .gcz
+  - .iso
+  - .rvz
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2888"
 - folder: genesis
   extensions:
   - .68k
@@ -979,7 +1007,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1604"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1620"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -1037,13 +1065,13 @@ folders:
   - .zip
   core: freeintv
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2076"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2098"
 - folder: j2me
   extensions:
   - .jar
   core: freej2me
   emulator: freej2me-sa
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2619"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2641"
   offers:
   - emulator: freej2me-sa
     core: freej2me
@@ -1054,17 +1082,23 @@ folders:
 - folder: krkr2
   extensions:
   - .xp3
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2523"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2545"
 - folder: love2d
   extensions:
   - .love
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1320"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1334"
 - folder: lowresnx
   extensions:
   - .nx
   core: lowresnx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2770"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2792"
+- folder: makecode
+  extensions:
+  - .pxt64
+  core: makecode_arcade
+  emulator: retroarch
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:397"
 - folder: mame
   name: mame2010
   extensions:
@@ -1073,7 +1107,7 @@ folders:
   - .zip
   core: mame2010
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:449"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:461"
   offers:
   - emulator: retroarch
     core: mame2010
@@ -1097,7 +1131,7 @@ folders:
   - .zip
   core: mame2000
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:397"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:409"
   offers:
   - emulator: retroarch
     core: mame2000
@@ -1112,7 +1146,7 @@ folders:
   - .zip
   core: mame2003_plus
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:422"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:434"
   offers:
   - emulator: retroarch
     core: mame2003_plus
@@ -1144,7 +1178,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1519"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1535"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -1187,7 +1221,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1556"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1572"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -1230,35 +1264,15 @@ folders:
   - .mov
   - .mp4
   - .mpeg
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2836"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2858"
 - folder: msumd
   name: megadrivemsu
   extensions:
   - .md
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1592"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1608"
 - folder: msx
-  extensions:
-  - .7z
-  - .cas
-  - .dsk
-  - .m3u
-  - .mx1
-  - .mx2
-  - .rom
-  - .zip
-  core: bluemsx
-  emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2137"
-  offers:
-  - emulator: retroarch
-    core: bluemsx
-  - emulator: retroarch
-    core: fmsx
-  - emulator: openmsx
-    core: openmsx
-- folder: msx2
   extensions:
   - .7z
   - .cas
@@ -1278,11 +1292,31 @@ folders:
     core: fmsx
   - emulator: openmsx
     core: openmsx
+- folder: msx2
+  extensions:
+  - .7z
+  - .cas
+  - .dsk
+  - .m3u
+  - .mx1
+  - .mx2
+  - .rom
+  - .zip
+  core: bluemsx
+  emulator: retroarch
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2181"
+  offers:
+  - emulator: retroarch
+    core: bluemsx
+  - emulator: retroarch
+    core: fmsx
+  - emulator: openmsx
+    core: openmsx
 - folder: mv
   name: microvision
   extensions:
   - .bin
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2453"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2475"
 - folder: n64
   extensions:
   - .7z
@@ -1292,10 +1326,12 @@ folders:
   - .zip
   core: parallel_n64
   emulator: retroarch32
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1260"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1272"
   offers:
   - emulator: retroarch32
     core: parallel_n64
+  - emulator: retroarch
+    core: armn64
   - emulator: retroarch
     core: km_ludicrousn64_2k22_xtreme_amped
   - emulator: retroarch
@@ -1319,10 +1355,12 @@ folders:
   - .z64
   core: parallel_n64
   emulator: retroarch32
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1293"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1306"
   offers:
   - emulator: retroarch32
     core: parallel_n64
+  - emulator: retroarch
+    core: armn64
   - emulator: retroarch
     core: km_ludicrousn64_2k22_xtreme_amped
   - emulator: retroarch
@@ -1340,7 +1378,7 @@ folders:
   - .zip
   core: standalone-r7
   emulator: standalone-r7
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:540"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:552"
   offers:
   - emulator: standalone-r7
     core: standalone-r7
@@ -1393,7 +1431,7 @@ folders:
   - .zip
   core: native32emu
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2487"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2509"
 - folder: nds
   extensions:
   - .7z
@@ -1401,7 +1439,7 @@ folders:
   - .zip
   core: drastic
   emulator: drastic
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1487"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1503"
   offers:
   - emulator: drastic
     core: drastic
@@ -1417,7 +1455,7 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1886"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1902"
   offers:
   - emulator: retroarch
     core: fbneo
@@ -1436,7 +1474,7 @@ folders:
   - .m3u
   core: neocd
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1909"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1925"
   offers:
   - emulator: retroarch
     core: neocd
@@ -1451,7 +1489,7 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1094"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1106"
   offers:
   - emulator: retroarch
     core: nestopia
@@ -1477,7 +1515,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1930"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1946"
   offers:
   - emulator: retroarch
     core: mednafen_ngp
@@ -1499,7 +1537,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1958"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1974"
   offers:
   - emulator: retroarch
     core: mednafen_ngp
@@ -1518,14 +1556,14 @@ folders:
   - .bin
   core: o2em
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:821"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:833"
 - folder: onscripter
   extensions:
   - .dat
   - .txt
   core: onscripter-sa
   emulator: onscripter-sa
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2465"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2487"
   offers:
   - emulator: onscripter-sa
     core: onscripter-sa
@@ -1538,7 +1576,7 @@ folders:
   - .pak
   core: OpenBor
   emulator: OpenBor
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1986"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2002"
   offers:
   - emulator: OpenBor
     core: OpenBor
@@ -1550,7 +1588,7 @@ folders:
   - .prc
   core: mu
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2583"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2605"
 - folder: pc98
   extensions:
   - .cmd
@@ -1560,7 +1598,7 @@ folders:
   - .zip
   core: nekop2
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2289"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2311"
   offers:
   - emulator: retroarch
     core: nekop2
@@ -1574,7 +1612,7 @@ folders:
   - .zip
   core: mednafen_pce_fast
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:833"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:845"
   offers:
   - emulator: retroarch
     core: mednafen_pce_fast
@@ -1601,7 +1639,7 @@ folders:
   - .pce
   core: mednafen_pce_fast
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:862"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:874"
   offers:
   - emulator: retroarch
     core: mednafen_pce_fast
@@ -1626,7 +1664,7 @@ folders:
   - .zip
   core: mednafen_pcfx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2309"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2331"
 - folder: pico
   extensions:
   - .68k
@@ -1646,7 +1684,7 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1862"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1878"
   offers:
   - emulator: retroarch
     core: picodrive
@@ -1659,7 +1697,7 @@ folders:
   - .png
   core: float-scaled
   emulator: float-scaled
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2559"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2581"
   offers:
   - emulator: float-scaled
     core: float-scaled
@@ -1675,7 +1713,7 @@ folders:
   extensions:
   - .pex
   - .pfi
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2595"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2617"
 - folder: pokemonmini
   extensions:
   - .7z
@@ -1683,11 +1721,20 @@ folders:
   - .zip
   core: pokemini
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:614"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:626"
 - folder: ports
   extensions:
   - .sh
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2794"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2816"
+- folder: ps2
+  extensions:
+  - .7z
+  - .bin
+  - .chd
+  - .elf
+  - .iso
+  - .zip
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2912"
 - folder: psp
   name: ppsspp
   extensions:
@@ -1695,10 +1742,14 @@ folders:
   - .cso
   - .iso
   - .pbp
-  core: standalone-2021
-  emulator: standalone-2021
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2038"
+  core: standalone-vulkan
+  emulator: standalone-vulkan
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2054"
   offers:
+  - emulator: standalone-vulkan
+    core: standalone-vulkan
+  - emulator: standalone-2021-vulkan
+    core: standalone-2021-vulkan
   - emulator: standalone-2021
     core: standalone-2021
   - emulator: standalone
@@ -1711,10 +1762,12 @@ folders:
   - .cso
   - .iso
   - .pbp
-  core: standalone
-  emulator: standalone
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2058"
+  core: standalone-vulkan
+  emulator: standalone-vulkan
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2078"
   offers:
+  - emulator: standalone-vulkan
+    core: standalone-vulkan
   - emulator: standalone
     core: standalone
   - emulator: retroarch
@@ -1735,7 +1788,7 @@ folders:
   - .zip
   core: pcsx_rearmed_neon
   emulator: retroarch32
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2004"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2020"
   offers:
   - emulator: retroarch32
     core: pcsx_rearmed_neon
@@ -1765,11 +1818,11 @@ folders:
   - .pzp
   core: puzzlescript
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2607"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2629"
 - folder: pymo
   extensions:
   - .pymo
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2547"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2569"
 - folder: satellaview
   extensions:
   - .7z
@@ -1779,7 +1832,7 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1156"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1168"
 - folder: saturn
   extensions:
   - .chd
@@ -1789,7 +1842,7 @@ folders:
   - .m3u
   core: standalone-pirry-nobios
   emulator: standalone-pirry-nobios
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1691"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1707"
   offers:
   - emulator: standalone-pirry-nobios
     core: standalone-pirry-nobios
@@ -1830,7 +1883,7 @@ folders:
   - .scummvm
   core: standalone
   emulator: standalone
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2803"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2825"
   offers:
   - emulator: standalone
     core: standalone
@@ -1845,7 +1898,7 @@ folders:
   - .zip
   core: emuscv
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2441"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2463"
 - folder: sega32x
   extensions:
   - .32x
@@ -1862,7 +1915,7 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1667"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1683"
   offers:
   - emulator: retroarch
     core: picodrive
@@ -1886,7 +1939,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1640"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1656"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
@@ -1906,7 +1959,7 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1054"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1066"
   offers:
   - emulator: retroarch
     core: snes9x
@@ -1955,7 +2008,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1507"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1523"
 - folder: sgb
   extensions:
   - .7z
@@ -1965,7 +2018,7 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1475"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1491"
 - folder: snes
   extensions:
   - .7z
@@ -1975,7 +2028,7 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1168"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1180"
   offers:
   - emulator: retroarch
     core: snes9x
@@ -2022,7 +2075,7 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1220"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1232"
   offers:
   - emulator: retroarch
     core: snes9x
@@ -2061,18 +2114,18 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1208"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1220"
 - folder: solarus
   extensions:
   - .solarus
   - .zip
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2782"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2804"
 - folder: spmp8000
   extensions:
   - .bin
   core: spmp8000emu
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2499"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2521"
 - folder: sufami
   extensions:
   - .7z
@@ -2080,7 +2133,7 @@ folders:
   - .zip
   core: snes9x2010
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1124"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1136"
   offers:
   - emulator: retroarch
     core: snes9x2010
@@ -2114,7 +2167,7 @@ folders:
   - .zip
   core: mednafen_supergrafx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:949"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:961"
   offers:
   - emulator: retroarch
     core: mednafen_supergrafx
@@ -2135,7 +2188,7 @@ folders:
   - .zip
   core: potator
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2353"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2375"
 - folder: thomson
   extensions:
   - .fd
@@ -2146,18 +2199,18 @@ folders:
   - .sap
   core: theodore
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2680"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2702"
 - folder: ti99
   extensions:
   - .ctg
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2341"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2363"
 - folder: tic80
   name: tic-80
   extensions:
   - .tic
   core: tic80
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2113"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2135"
 - folder: turbografx
   name: turbografx16
   extensions:
@@ -2167,7 +2220,7 @@ folders:
   - .zip
   core: mednafen_pce_fast
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:891"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:903"
   offers:
   - emulator: retroarch
     core: mednafen_pce_fast
@@ -2195,7 +2248,7 @@ folders:
   - .zip
   core: mednafen_pce_fast
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:920"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:932"
   offers:
   - emulator: retroarch
     core: mednafen_pce_fast
@@ -2217,13 +2270,13 @@ folders:
   - .cas
   core: ep128emu_core
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2656"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2678"
 - folder: uzebox
   extensions:
   - .uze
   core: uzem
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2824"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2846"
 - folder: vectrex
   extensions:
   - .7z
@@ -2231,7 +2284,7 @@ folders:
   - .zip
   core: vecx
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2125"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2147"
 - folder: vic20
   extensions:
   - '.20'
@@ -2274,20 +2327,20 @@ folders:
   - .zip
   core: vice_xvic
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2265"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2287"
 - folder: videopac
   extensions:
   - .bin
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2277"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2299"
 - folder: vircon32
   extensions:
   - .v32
   core: vircon32
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2668"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2690"
 - folder: virtualboy
   extensions:
   - .7z
@@ -2296,7 +2349,7 @@ folders:
   - .zip
   core: mednafen_vb
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1332"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1346"
   offers:
   - emulator: retroarch
     core: mednafen_vb
@@ -2325,21 +2378,29 @@ folders:
   - .vms
   core: vemulator
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1819"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:1835"
 - folder: wasm4
   name: wasm-4
   extensions:
   - .wasm
   core: wasm4
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2758"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2780"
+- folder: wii
+  extensions:
+  - .7z
+  - .iso
+  - .rvz
+  - .wad
+  - .wbfs
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2900"
 - folder: wolf
   extensions:
   - .ecwolf
   - .wolf
   core: standalone
   emulator: standalone
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2388"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2410"
   offers:
   - emulator: standalone
     core: standalone
@@ -2354,7 +2415,7 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:767"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:779"
   offers:
   - emulator: retroarch
     core: mednafen_wswan
@@ -2375,7 +2436,7 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:794"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:806"
   offers:
   - emulator: retroarch
     core: mednafen_wswan
@@ -2402,7 +2463,7 @@ folders:
   - .zip
   core: x1
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2205"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2227"
 - folder: x68000
   extensions:
   - .2hd
@@ -2419,7 +2480,7 @@ folders:
   - .zip
   core: px68k
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2217"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2239"
 - folder: zx81
   extensions:
   - .p
@@ -2427,7 +2488,7 @@ folders:
   - .zip
   core: "81"
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2181"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2203"
 - folder: zxspectrum
   extensions:
   - .7z
@@ -2446,4 +2507,4 @@ folders:
   - .zip
   core: fuse
   emulator: retroarch
-  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2193"
+  source_ref: "os rootfs/ArkOS/etc/emulationstation/es_systems.cfg:2215"

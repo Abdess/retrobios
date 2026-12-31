@@ -17125,6 +17125,8 @@ libretro_systems:
   - atari2600
   tic80:
   - tic80
+  twixel:
+  - 2-xl
   tyrquake:
   - quake
   uzem:

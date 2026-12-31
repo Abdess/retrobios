@@ -189,18 +189,6 @@ systems:
       sha1: 2f997e8a57528518c82ab3693fdae243dbbcc508
       size: 32768
       native_system: MSX
-    - name: MSX_8020-20bios.rom
-      destination: MSX_8020-20bios.rom
-      required: true
-      sha1: e998f0c441f4f1800ef44e42cd1659150206cf79
-      size: 16384
-      native_system: MSX
-    - name: MSX_4000bios.rom
-      destination: MSX_4000bios.rom
-      required: true
-      sha1: df48902f5f12af8867ae1a87f255145f0e5e0774
-      size: 16384
-      native_system: MSX
     - name: MSX.rom
       destination: MSX.rom
       required: true

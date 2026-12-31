@@ -1,16 +1,17 @@
 platform: Batocera
-version: '43.1'
+version: "44"
 homepage: "https://batocera.org"
-source: "https://raw.githubusercontent.com/batocera-linux/batocera.linux/batocera-43.1/package/batocera/core/batocera-scripts/scripts/batocera-systems"
+source: "https://raw.githubusercontent.com/batocera-linux/batocera.linux/batocera-44/package/batocera/core/batocera-scripts/scripts/batocera-systems"
 base_destination: bios
 hash_type: md5
 verification_mode: md5
 cores:
 - "81"
-- a5200
 - abuse
 - amiberry
+- anybor
 - arduous
+- armsx2
 - atari800
 - azahar
 - beetle-saturn
@@ -42,6 +43,7 @@ cores:
 - dosbox_pure
 - dosbox_staging
 - dosboxx
+- drastic
 - duckstation
 - duckstation-legacy
 - dxx-rebirth
@@ -54,7 +56,6 @@ cores:
 - fake08
 - fallout1-ce
 - fallout2-ce
-- fba2x
 - fbalpha
 - fbneo
 - fceumm
@@ -67,15 +68,16 @@ cores:
 - fury
 - fuse
 - gambatte
+- gametank-emulator
 - gearcoleco
 - gearsystem
 - genesisplusgx
 - genesisplusgx-expanded
 - genesisplusgx-wide
+- gp32emu
 - gpsp
 - gsplus
 - gw
-- gzdoom
 - handy
 - hatari
 - hatarib
@@ -90,7 +92,7 @@ cores:
 - jazz2-native
 - kronos
 - lightspark
-- lindbergh-loader
+- linuxloader
 - lowresnx
 - lutro
 - mame
@@ -106,21 +108,23 @@ cores:
 - mesen-s
 - mgba
 - minivmac
-- model2emu
 - moonlight
 - mrboom
 - mupen64plus
 - mupen64plus-next
+- nanoboyadvance
 - neocd
 - nestopia
 - np2kai
 - nxengine
 - o2em
+- odin
 - openbor
 - openbor4432
 - openbor6412
 - openbor7142
 - openbor7530
+- opengoal
 - openjazz
 - openjk
 - openjkdf2
@@ -132,10 +136,10 @@ cores:
 - pce_fast
 - pcfx
 - pcsx2
+- pcsx2x6
 - pcsx_rearmed
 - pd777
 - picodrive
-- play
 - pocketsnes
 - pokemini
 - potator
@@ -143,7 +147,6 @@ cores:
 - prboom
 - prosystem
 - puae
-- puae2021
 - px68k
 - pygame
 - pyxel
@@ -159,6 +162,7 @@ cores:
 - scummvm
 - sdlpop
 - shadps4
+- sm2-emu
 - smsplus
 - snes9x
 - snes9x_next
@@ -171,7 +175,6 @@ cores:
 - stella2014
 - superbroswar
 - supermodel
-- supermodel-legacy
 - swanstation
 - taradino
 - tgbdual
@@ -179,12 +182,12 @@ cores:
 - theodore
 - thextech
 - tic80
-- tr1x
-- tr2x
+- trx
 - tsugaru
 - tyrian
 - tyrquake
 - uae4arm
+- uzdoom
 - uzem
 - vb
 - vba-m
@@ -214,8 +217,10 @@ cores:
 - x64dtv
 - xash3d_fwgs
 - xemu
+- xemu-chihiro
 - xenia
 - xenia-canary
+- xenia-edge
 - xpet
 - xplus4
 - xrick
@@ -957,21 +962,21 @@ systems:
       destination: bios_CD_E.bin
       required: true
       md5: e66fa1dc5820d254611fdcdba0662372
-      native_system: segacd
+      native_system: megacd
       native_path: bios/bios_CD_E.bin
       native_name: Sega CD
     - name: bios_CD_U.bin
       destination: bios_CD_U.bin
       required: true
       md5: 854b9150240a198070150e4566ae1290
-      native_system: segacd
+      native_system: megacd
       native_path: bios/bios_CD_U.bin
       native_name: Sega CD
     - name: bios_CD_J.bin
       destination: bios_CD_J.bin
       required: true
       md5: 278a9397d192149e84e820ac621a8edd
-      native_system: segacd
+      native_system: megacd
       native_path: bios/bios_CD_J.bin
       native_name: Sega CD
     - name: bios_CD_E.bin
@@ -995,7 +1000,7 @@ systems:
       native_system: megadrive-msu
       native_path: bios/bios_CD_J.bin
       native_name: MSU-MD
-    native_id: segacd
+    native_id: megacd
     name: MSU-MD
   sega-saturn:
     files:
@@ -1055,9 +1060,10 @@ systems:
     - name: scph1001.bin
       destination: scph1001.bin
       required: true
-      md5: dc2b9bf8da62ec93e868cfd29f0d067d
+      md5: dc2b9bf8da62ec93e868cfd29f0d067d,924e392ed05558ffdb115408c263dccf
       native_system: psx
       native_path: bios/scph1001.bin
+      md5_list: true
       native_name: PSX
     - name: scph5500.bin
       destination: scph5500.bin
@@ -1100,17 +1106,6 @@ systems:
       native_name: PS2
     native_id: ps2
     name: PS2
-  sony-playstation-3:
-    files:
-    - name: PS3UPDAT.PUP
-      destination: PS3UPDAT.PUP
-      required: true
-      md5: 05fe32f5dc8c78acbcd84d36ee7fdc5b
-      native_system: ps3
-      native_path: bios/PS3UPDAT.PUP
-      native_name: PS3
-    native_id: ps3
-    name: PS3
   nintendo-fds:
     files:
     - name: disksys.rom
@@ -2077,6 +2072,13 @@ systems:
       native_system: gp32
       native_path: bios/gp32.zip
       native_name: GamePark GP32
+    - name: gp32166m.bin
+      destination: gp32166m.bin
+      required: true
+      md5: f78092f15f6ffe15975901ee4e92c680
+      native_system: gp32
+      native_path: bios/gp32166m.bin
+      native_name: GamePark GP32
     native_id: gp32
     name: GamePark GP32
   laser310:
@@ -2116,6 +2118,18 @@ systems:
       native_name: Super Cassette Vision
     native_id: scv
     name: Super Cassette Vision
+  samcoupe:
+    files:
+    - name: samcoupe.zip
+      destination: samcoupe.zip
+      required: true
+      md5: ad08ed47b07b0d7047fd3d0b5e7d90b3
+      zipped_file: rom31.z5
+      native_system: samcoupe
+      native_path: bios/samcoupe.zip
+      native_name: MGT SAM Coupe
+    native_id: samcoupe
+    name: MGT SAM Coupe
   apple-iigs:
     files:
     - name: ROM1
@@ -2168,6 +2182,14 @@ systems:
       required: true
       md5: 68ff96a624237d233e8d4c701f660dd1
       zipped_file: apple2gs.chr
+      native_system: apple2gs
+      native_path: bios/apple2gs.zip
+      native_name: Apple IIgs
+    - name: apple2gs.zip
+      destination: apple2gs.zip
+      required: true
+      md5: 21fd5e524b0cf65907b4c4a3af30d639
+      zipped_file: 344s0047.bin
       native_system: apple2gs
       native_path: bios/apple2gs.zip
       native_name: Apple IIgs
@@ -2748,6 +2770,55 @@ systems:
       native_system: coco
       native_path: bios/coco_fdc_v11.zip
       native_name: Tandy Color Computer
+    - name: bas10.rom
+      destination: xroar/bas10.rom
+      required: true
+      md5: a74f3d95b395dad7cdca19d560eeea74
+      native_system: coco
+      native_path: bios/xroar/bas10.rom
+      native_name: Tandy Color Computer
+    - name: bas12.rom
+      destination: xroar/bas12.rom
+      required: true
+      md5: c933316c7d939532a13648850c1c2aa6
+      native_system: coco
+      native_path: bios/xroar/bas12.rom
+      native_name: Tandy Color Computer
+    - name: bas13.rom
+      destination: xroar/bas13.rom
+      required: true
+      md5: c2fc43556eb6b7b25bdf5955bd9df825
+      native_system: coco
+      native_path: bios/xroar/bas13.rom
+      native_name: Tandy Color Computer
+    - name: extbas11.rom
+      destination: xroar/extbas11.rom
+      required: true
+      md5: 21070aa0496142b886c562bf76d7c113
+      native_system: coco
+      native_path: bios/xroar/extbas11.rom
+      native_name: Tandy Color Computer
+    - name: coco3.rom
+      destination: xroar/coco3.rom
+      required: true
+      md5: 7233c6c429f3ce1c7392f28a933e0b6f
+      native_system: coco
+      native_path: bios/xroar/coco3.rom
+      native_name: Tandy Color Computer
+    - name: coco3p.rom
+      destination: xroar/coco3p.rom
+      required: true
+      md5: 4ae57e5a8e7494e5485446fefedb580b
+      native_system: coco
+      native_path: bios/xroar/coco3p.rom
+      native_name: Tandy Color Computer
+    - name: disk11.rom
+      destination: xroar/disk11.rom
+      required: true
+      md5: 8cab28f4b7311b8df63c07bb3b59bfd5
+      native_system: coco
+      native_path: bios/xroar/disk11.rom
+      native_name: Tandy Color Computer
     native_id: coco
     name: Tandy Color Computer
   cgenie:
@@ -2797,6 +2868,34 @@ systems:
       native_system: dragon64
       native_path: bios/dragon32.zip
       native_name: Dragon 64
+    - name: d32.rom
+      destination: xroar/d32.rom
+      required: true
+      md5: 3420b96031078a4ef408cad7bf21a33f
+      native_system: dragon64
+      native_path: bios/xroar/d32.rom
+      native_name: Dragon 64
+    - name: d64_1.rom
+      destination: xroar/d64_1.rom
+      required: true
+      md5: 5f0bee59710e55f5880e74890912ed78
+      native_system: dragon64
+      native_path: bios/xroar/d64_1.rom
+      native_name: Dragon 64
+    - name: d64_2.rom
+      destination: xroar/d64_2.rom
+      required: true
+      md5: fd91edce7be5e7c2d88e46b76956a8aa
+      native_system: dragon64
+      native_path: bios/xroar/d64_2.rom
+      native_name: Dragon 64
+    - name: ddos10.rom
+      destination: xroar/ddos10.rom
+      required: true
+      md5: 1c965da49b6c5459b8353630aa1482e7
+      native_system: dragon64
+      native_path: bios/xroar/ddos10.rom
+      native_name: Dragon 64
     native_id: dragon64
     name: Dragon 64
   mc10:
@@ -2828,6 +2927,20 @@ systems:
       zipped_file: alice.rom
       native_system: mc10
       native_path: bios/alice.zip
+      native_name: Tandy MC-10
+    - name: mc10.rom
+      destination: xroar/mc10.rom
+      required: true
+      md5: f29e94ff36577ffb6a787959e45bfe85
+      native_system: mc10
+      native_path: bios/xroar/mc10.rom
+      native_name: Tandy MC-10
+    - name: alice.rom
+      destination: xroar/alice.rom
+      required: true
+      md5: 78af465c2f31cf4e05dec1efda77da01
+      native_system: mc10
+      native_path: bios/xroar/alice.rom
       native_name: Tandy MC-10
     native_id: mc10
     name: Tandy MC-10
@@ -3187,12 +3300,12 @@ systems:
     name: Coleco Adam
   coleco-colecovision:
     files:
-    - name: colecovision.rom
-      destination: colecovision.rom
+    - name: coleco.rom
+      destination: Machines/COL - ColecoVision/coleco.rom
       required: true
       md5: 2c66f5911e5b42b8ebe113403548eee7
       native_system: colecovision
-      native_path: bios/colecovision.rom
+      native_path: bios/Machines/COL - ColecoVision/coleco.rom
       native_name: ColecoVision
     native_id: colecovision
     name: ColecoVision
@@ -5105,6 +5218,24 @@ systems:
       native_name: Phillips CD-i
     native_id: cdi
     name: Phillips CD-i
+  namco-system22:
+    files:
+    - name: namcoc74.zip
+      destination: namcoc74.zip
+      required: true
+      native_system: namco22
+      native_path: bios/namcoc74.zip
+      native_name: Namco System 22
+    - name: namcoc74.zip
+      destination: namcoc74.zip
+      required: true
+      md5: c78a2c4d6071a227e6d49bc009ef7600
+      zipped_file: c74.bin
+      native_system: namco22
+      native_path: bios/namcoc74.zip
+      native_name: Namco System 22
+    native_id: namco22
+    name: Namco System 22
   hikaru:
     files:
     - name: hikaru.zip
@@ -5120,13 +5251,6 @@ systems:
       md5: e95415b161121bef35ade12367138c63
       native_system: hikaru
       native_path: bios/mie.zip
-      native_name: Hikaru
-    - name: jvs13551.zip
-      destination: jvs13551.zip
-      required: true
-      md5: ee643e8c7369fe7feca610d4daa4a57c
-      native_system: hikaru
-      native_path: bios/jvs13551.zip
       native_name: Hikaru
     native_id: hikaru
     name: Hikaru
@@ -5197,16 +5321,17 @@ systems:
     - name: supracan.zip
       destination: supracan.zip
       required: true
-      native_system: supracan
-      native_path: bios/supracan.zip
-      native_name: Supr'A'can
-    - name: supracan.zip
-      destination: supracan.zip
-      required: true
       md5: 53c4343e062bb3b337370bbb58e64d16
       zipped_file: internal_68k.bin
       native_system: supracan
       native_path: bios/supracan.zip
+      native_name: Supr'A'can
+    - name: umc6650.zip
+      destination: umc6650.zip
+      required: true
+      md5: da6cebe6b22a91a34a67074adbbec3a3
+      native_system: supracan
+      native_path: bios/umc6650.zip
       native_name: Supr'A'can
     native_id: supracan
     name: Supr'A'can
@@ -5274,19 +5399,40 @@ systems:
     name: Nintendo GameCube
   chihiro:
     files:
-    - name: mcpx_1.0.bin
-      destination: mcpx_1.0.bin
+    - name: chihiro_xbox_bios.bin
+      destination: chihiro/chihiro_xbox_bios.bin
       required: true
-      md5: d49c52a4102f6df7bcf8d0617ac475ed
+      md5: 4bbbda157dcf922619da1046df10e216
       native_system: chihiro
-      native_path: bios/mcpx_1.0.bin
+      native_path: bios/chihiro/chihiro_xbox_bios.bin
       native_name: Sega Chihiro
-    - name: cerbios.bin
-      destination: cerbios.bin
+    - name: fpr21042_m29w160et.bin
+      destination: chihiro/fpr21042_m29w160et.bin
       required: true
-      md5: f23d7e00ae8fbf88908ed1f9165f35eb
+      md5: afacfb61877401f1611998d2b590dffd
       native_system: chihiro
-      native_path: bios/cerbios.bin
+      native_path: bios/chihiro/fpr21042_m29w160et.bin
+      native_name: Sega Chihiro
+    - name: ic10_g24lc64.bin
+      destination: chihiro/ic10_g24lc64.bin
+      required: true
+      md5: 0d6ba29a5005639ac7f4d77b7e58b918
+      native_system: chihiro
+      native_path: bios/chihiro/ic10_g24lc64.bin
+      native_name: Sega Chihiro
+    - name: ic11_24lc024.bin
+      destination: chihiro/ic11_24lc024.bin
+      required: true
+      md5: 2b51c63d9caec283a61a4b90a2ac7c0c
+      native_system: chihiro
+      native_path: bios/chihiro/ic11_24lc024.bin
+      native_name: Sega Chihiro
+    - name: pc20_g24lc64.bin
+      destination: chihiro/pc20_g24lc64.bin
+      required: true
+      md5: bf1cf24f8549137c0b1ad0fa61473c7e
+      native_system: chihiro
+      native_path: bios/chihiro/pc20_g24lc64.bin
       native_name: Sega Chihiro
     native_id: chihiro
     name: Sega Chihiro
@@ -5305,6 +5451,14 @@ systems:
       md5: c888b36bf0fc222c3585c3fabe556d21
       native_system: oricatmos
       native_path: bios/Oric/colour.rom
+      native_name: Oric Atmos
+    - name: oric1.zip
+      destination: oric1.zip
+      required: true
+      md5: a330779c42ad7d0c4ac6ef9e92788ec6
+      zipped_file: orica/basic11b.rom
+      native_system: oricatmos
+      native_path: bios/oric1.zip
       native_name: Oric Atmos
     native_id: oricatmos
     name: Oric Atmos
@@ -5671,9 +5825,28 @@ systems:
       native_name: Elektronika BK
     native_id: bk
     name: Elektronika BK
+  namco-system246:
+    files:
+    - name: r27v1602f.7d
+      destination: namco2x6/r27v1602f.7d
+      required: true
+      md5: 52cca0058626569c7a9699838baab2d8
+      native_system: namco2x6
+      native_path: bios/namco2x6/r27v1602f.7d
+      native_name: Namco2x6
+    - name: r27v1602f.8g
+      destination: namco2x6/r27v1602f.8g
+      required: true
+      md5: a58676c6bd79229bda967d07b4ec2e16
+      native_system: namco2x6
+      native_path: bios/namco2x6/r27v1602f.8g
+      native_name: Namco2x6
+    native_id: namco2x6
+    name: Namco2x6
 standalone_cores:
 - abuse
 - amiberry
+- armsx2
 - azahar
 - bigpemu
 - bstone
@@ -5692,6 +5865,7 @@ standalone_cores:
 - dosbox-x
 - dosbox_staging
 - dosboxx
+- drastic
 - duckstation
 - duckstation-legacy
 - dxx-rebirth
@@ -5701,12 +5875,11 @@ standalone_cores:
 - etlegacy
 - fallout1-ce
 - fallout2-ce
-- fba2x
 - flycast
 - fsuae
 - fury
+- gametank-emulator
 - gsplus
-- gzdoom
 - hatari
 - hcl
 - hurrican
@@ -5718,24 +5891,26 @@ standalone_cores:
 - kodi
 - lexaloffle
 - lightspark
-- lindbergh-loader
+- linuxloader
 - mame
 - melonds
-- model2emu
 - moonlight
 - mupen64plus
+- nanoboyadvance
+- odin
 - openbor
 - openbor4432
 - openbor6412
 - openbor7142
 - openbor7530
+- opengoal
 - openjazz
 - openjk
 - openjkdf2
 - openmohaa
 - openmsx
 - pcsx2
-- play
+- pcsx2x6
 - ppsspp
 - pygame
 - pyxel
@@ -5747,6 +5922,7 @@ standalone_cores:
 - scummvm
 - sdlpop
 - shadps4
+- sm2-emu
 - solarus
 - sonic-mania
 - sonic2013
@@ -5754,15 +5930,14 @@ standalone_cores:
 - soniccd
 - stella
 - supermodel
-- supermodel-legacy
 - taradino
 - theforceengine
 - thextech
 - tic80
-- tr1x
-- tr2x
+- trx
 - tsugaru
 - tyrian
+- uzdoom
 - vice
 - vita3k
 - vkquake
@@ -5776,8 +5951,10 @@ standalone_cores:
 - x64dtv
 - xash3d_fwgs
 - xemu
+- xemu-chihiro
 - xenia
 - xenia-canary
+- xenia-edge
 - xpet
 - xplus4
 - xroar
@@ -5786,6 +5963,7 @@ standalone_cores:
 - ymir
 - yquake2
 dual_mode_cores:
+- azahar
 - dolphin
 - easyrpg
 - flycast
@@ -5793,7 +5971,6 @@ dual_mode_cores:
 - mame
 - melonds
 - pcsx2
-- play
 - ppsspp
 - scummvm
 - stella
@@ -5802,15 +5979,16 @@ installable_cores:
 - "2048"
 - 3dengine
 - DoubleCherryGB
+- a5200
 - amiarcadia
 - amiberry
 - anarch
 - applewin
 - ardens
-- azahar
 - b2
 - bbkemu
 - boom3_xp
+- boytacean
 - bsnes-jg
 - bsnes2014_accuracy
 - bsnes2014_balanced
@@ -5830,6 +6008,7 @@ installable_cores:
 - coolbaremu
 - craft
 - crocods
+- cubspielecom
 - desmume2015
 - dingooemu
 - dinothawr
@@ -5841,6 +6020,7 @@ installable_cores:
 - doukutsu_rs
 - ecwolf
 - eduke32
+- eka2l1
 - ep128emu_core
 - fbalpha2012
 - fbalpha2012_cps1
@@ -5849,18 +6029,23 @@ installable_cores:
 - fbalpha2012_neogeo
 - fixgb
 - fixnes
+- flashem
 - frodo
 - fsuae
+- funacan
 - galaksija
 - gam4980
 - gametank
+- gba_ds
 - gearboy
+- geardox
 - geargrafx
 - gearlynx
 - geartowns
 - genesis_plus_gx
 - genesis_plus_gx_wide
 - geolith
+- gloopy
 - gme
 - gong
 - hatari2014
@@ -5874,6 +6059,8 @@ installable_cores:
 - jollycv
 - jumpnbump
 - linuxloader
+- lotusgb
+- lotusgba
 - m2000
 - mame2000
 - mame2003
@@ -5915,21 +6102,25 @@ installable_cores:
 - pcee2
 - pcem
 - piece
+- play
 - playdiaemu
 - pocketcdg
 - pokket
 - pokketstation
+- puae2021
 - qemu
 - quicknes
 - race
 - radio
 - remotejoy
 - retro8
+- riverhorse
 - romcleaner
 - rpcs3
 - rust_dos
 - rustynes
 - sameboy
+- shadps4
 - skyemu
 - snes9x2002
 - snes9x2005
@@ -5959,6 +6150,7 @@ installable_cores:
 - vitaquake2-zaero
 - vitaquake3
 - wqxemu
+- x16emu
 - xemu
 - xenia_edge
 - yabause
@@ -5966,8 +6158,8 @@ installable_cores:
 libretro_systems:
   "81":
   - zx81
-  a5200:
-  - atari5200
+  anybor:
+  - openbor
   applewin:
   - apple2
   arduous:
@@ -5975,6 +6167,8 @@ libretro_systems:
   atari800:
   - atari5200
   - atari800
+  azahar:
+  - 3ds
   beetle-saturn:
   - saturn
   bennugd:
@@ -6048,8 +6242,6 @@ libretro_systems:
   - channelf
   freeintv:
   - intellivision
-  freej2me:
-  - j2me
   fuse:
   - zxspectrum
   gambatte:
@@ -6071,13 +6263,14 @@ libretro_systems:
   - pico
   - sg1000
   genesisplusgx-expanded:
+  - megacd
   - megadrive
   genesisplusgx-wide:
   - megadrive
   - megadrive-msu
   - pico
-  gong:
-  - gong
+  gp32emu:
+  - gp32
   gpsp:
   - gba
   gw:
@@ -6104,6 +6297,7 @@ libretro_systems:
   - advision
   - apfm1000
   - apple2
+  - apple2gs
   - arcadia
   - archimedes
   - astrocade
@@ -6113,7 +6307,6 @@ libretro_systems:
   - bk
   - camplynx
   - cave3rd
-  - cdi
   - cgenie
   - coco
   - crvision
@@ -6137,7 +6330,9 @@ libretro_systems:
   - mame
   - mc10
   - megaduck
+  - model1
   - model2
+  - model3
   - mz2000
   - mz2500
   - mz700
@@ -6166,7 +6361,6 @@ libretro_systems:
   - tvgames
   - uzebox
   - vc4000
-  - vectrex
   - vgmplay
   - vis
   - vsmile
@@ -6270,11 +6464,6 @@ libretro_systems:
   - amiga500
   - amigacd32
   - amigacdtv
-  puae2021:
-  - amiga1200
-  - amiga500
-  - amigacd32
-  - amigacdtv
   px68k:
   - x68000
   quasi88:
@@ -6297,8 +6486,6 @@ libretro_systems:
   - sufami
   snes9x_next:
   - snes
-  squirreljme:
-  - j2me
   stella:
   - atari2600
   stella2014:
@@ -6365,7 +6552,7 @@ libretro_systems:
   zc210:
   - zc210
 launchers:
-- emulator: duckstation
+- emulator: duckstation, duckstation-legacy
   build: standalone
   kind: names_searched
   slot: NTSCU
@@ -6380,9 +6567,9 @@ launchers:
   passes_to: "[BIOS] PathNTSCU"
   fails_when_missing: No PSX1 BIOS found
   fails_scope: emulator
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/duckstation/duckstationGenerator.py:115-136,\
-    \ 501-523"
-- emulator: duckstation
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/duckstation.py:53-77,\
+    \ 158-172, 278-295"
+- emulator: duckstation, duckstation-legacy
   build: standalone
   kind: names_searched
   slot: PAL
@@ -6400,9 +6587,9 @@ launchers:
   passes_to: "[BIOS] PathPAL"
   fails_when_missing: No PSX1 BIOS found
   fails_scope: emulator
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/duckstation/duckstationGenerator.py:115-136,\
-    \ 501-523"
-- emulator: duckstation
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/duckstation.py:53-77,\
+    \ 158-172, 278-295"
+- emulator: duckstation, duckstation-legacy
   build: standalone
   kind: names_searched
   slot: NTSCJ
@@ -6419,8 +6606,8 @@ launchers:
   passes_to: "[BIOS] PathNTSCJ"
   fails_when_missing: No PSX1 BIOS found
   fails_scope: emulator
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/duckstation/duckstationGenerator.py:115-136,\
-    \ 501-523"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/duckstation.py:53-77,\
+    \ 158-172, 278-295"
 - emulator: duckstation
   build: standalone
   kind: names_searched
@@ -6433,61 +6620,8 @@ launchers:
   passes_to: "[BIOS] PathNTSCU, PathPAL, PathNTSCJ"
   fails_when_missing: No PSX1 BIOS found
   fails_scope: emulator
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/duckstation/duckstationGenerator.py:115-136,\
-    \ 501-523"
-- emulator: duckstation-legacy
-  build: standalone
-  kind: names_searched
-  slot: NTSCU
-  names:
-  - scph101.bin
-  - scph1001.bin
-  - scph5501.bin
-  - scph7001.bin
-  - scph7501.bin
-  case_insensitive: false
-  search_dir: /userdata/bios
-  passes_to: "[BIOS] PathNTSCU"
-  fails_when_missing: No PSX1 BIOS found
-  fails_scope: emulator
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/duckstation_legacy/duckstationLegacyGenerator.py:99-133"
-- emulator: duckstation-legacy
-  build: standalone
-  kind: names_searched
-  slot: PAL
-  names:
-  - scph1002.bin
-  - scph5502.bin
-  - scph5552.bin
-  - scph7002.bin
-  - scph7502.bin
-  - scph9002.bin
-  - scph102a.bin
-  - scph102b.bin
-  case_insensitive: false
-  search_dir: /userdata/bios
-  passes_to: "[BIOS] PathPAL"
-  fails_when_missing: No PSX1 BIOS found
-  fails_scope: emulator
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/duckstation_legacy/duckstationLegacyGenerator.py:99-133"
-- emulator: duckstation-legacy
-  build: standalone
-  kind: names_searched
-  slot: NTSCJ
-  names:
-  - scph100.bin
-  - scph1000.bin
-  - scph3000.bin
-  - scph3500.bin
-  - scph5500.bin
-  - scph7000.bin
-  - scph7003.bin
-  case_insensitive: false
-  search_dir: /userdata/bios
-  passes_to: "[BIOS] PathNTSCJ"
-  fails_when_missing: No PSX1 BIOS found
-  fails_scope: emulator
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/duckstation_legacy/duckstationLegacyGenerator.py:99-133"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/duckstation.py:53-77,\
+    \ 158-172, 278-295"
 - emulator: hatari
   build: standalone
   kind: names_searched
@@ -6514,8 +6648,8 @@ launchers:
   passes_to: --machine st --tos <file>
   fails_when_missing: No bios found for machine st
   depends_on_option: model, language
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/hatari/hatariGenerator.py:33-55,\
-    \ 67-75, 158-193"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/hatari.py:36-70,\
+    \ 74-92, 112-113, 119-122"
 - emulator: hatari
   build: standalone
   kind: names_searched
@@ -6541,8 +6675,8 @@ launchers:
   passes_to: --machine ste --tos <file>
   fails_when_missing: No bios found for machine ste
   depends_on_option: model, language
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/hatari/hatariGenerator.py:33-55,\
-    \ 67-75, 158-193"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/hatari.py:36-70,\
+    \ 74-92, 112-113, 119-122"
 - emulator: hatari
   build: standalone
   kind: names_searched
@@ -6568,8 +6702,8 @@ launchers:
   passes_to: --machine megaste --tos <file>
   fails_when_missing: No bios found for machine megaste
   depends_on_option: model, language
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/hatari/hatariGenerator.py:33-55,\
-    \ 67-75, 158-193"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/hatari.py:36-70,\
+    \ 74-92, 112-113, 119-122"
 - emulator: hatari
   build: standalone
   kind: names_searched
@@ -6594,8 +6728,8 @@ launchers:
   passes_to: --machine tt --tos <file>
   fails_when_missing: No bios found for machine tt
   depends_on_option: model, language
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/hatari/hatariGenerator.py:33-55,\
-    \ 67-75, 158-193"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/hatari.py:36-70,\
+    \ 74-92, 112-113, 119-122"
 - emulator: hatari
   build: standalone
   kind: names_searched
@@ -6622,21 +6756,45 @@ launchers:
   passes_to: --machine falcon --tos <file>
   fails_when_missing: No bios found for machine falcon
   depends_on_option: model, language
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/hatari/hatariGenerator.py:33-55,\
-    \ 67-75, 158-193"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/hatari.py:36-70,\
+    \ 74-92, 112-113, 119-122"
 - emulator: xemu
   build: standalone
   kind: fixed_name
   names:
-  - cerbios.bin
   - Complex_4627.bin
   - mcpx_1.0.bin
   case_insensitive: false
   search_dir: /userdata/bios
   passes_to: "[sys.files] flashrom_path, [sys.files] bootrom_path"
   fails_when_missing: false
-  depends_on_option: system.name == 'chihiro'
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/xemu/xemuConfig.py:74-80"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/xemu.py:93-95"
+- emulator: xemu-chihiro
+  systems:
+  - chihiro
+  build: standalone
+  kind: fixed_name
+  names:
+  - chihiro_xbox_bios.bin
+  case_insensitive: false
+  search_dir: /userdata/bios/chihiro
+  passes_to: "[chihiro.roms] bios_path"
+  fails_when_missing: false
+  source_ref: "python-src/batocera-launch-xemu-chihiro/batocera_launch_xemu_chihiro/emulator.py:180-182"
+- emulator: xemu-chihiro
+  systems:
+  - chihiro
+  build: standalone
+  kind: fixed_name
+  names:
+  - ver1305.bin
+  case_insensitive: false
+  search_dir: /userdata/bios/chihiro
+  passes_to: "[chihiro.roms] net_firmware_path"
+  fails_when_missing: false
+  depends_on_option: "net_firmware.is_file()"
+  source_ref: "python-src/batocera-launch-xemu-chihiro/batocera_launch_xemu_chihiro/emulator.py:180-181,\
+    \ 185-186"
 - emulator: melonds
   build: standalone
   kind: fixed_name
@@ -6649,8 +6807,8 @@ launchers:
   passes_to: DS.FirmwarePath, DS.BIOS7Path, DS.BIOS9Path
   fails_when_missing: false
   depends_on_option: melonds_console
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/melonds/melondsGenerator.py:51-55,\
-    \ 73-76, 151-152"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/melonds.py:96-100,\
+    \ 118-121, 197-198"
 - emulator: melonds
   build: standalone
   kind: fixed_name
@@ -6664,8 +6822,8 @@ launchers:
   passes_to: DSi.FirmwarePath, DSi.BIOS9Path, DSi.BIOS7Path, DSi.NANDPath
   fails_when_missing: false
   depends_on_option: melonds_console
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/melonds/melondsGenerator.py:61-76,\
-    \ 151-152"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/melonds.py:106-121,\
+    \ 197-198"
 - emulator: mupen64plus
   build: standalone
   kind: fixed_name
@@ -6675,8 +6833,8 @@ launchers:
   search_dir: /userdata/bios
   passes_to: "[64DD] IPL-ROM"
   fails_when_missing: false
-  depends_on_option: system.name == 'n64dd'
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/mupen/mupenConfig.py:188-192"
+  depends_on_option: self.system == 'n64dd'
+  source_ref: "python-src/batocera-launch-mupen64plus/batocera_launch_mupen64plus/emulator.py:317-321"
 - emulator: x16emu
   build: standalone
   kind: fixed_name
@@ -6686,7 +6844,7 @@ launchers:
   search_dir: /userdata/bios
   passes_to: command line -rom
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/x16emu/x16emuGenerator.py:32"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/x16emu.py:52-53"
 - emulator: gsplus
   build: standalone
   kind: fixed_name
@@ -6697,7 +6855,7 @@ launchers:
   passes_to: g_cfg_rom_path
   fails_when_missing: false
   depends_on_option: gsplus_bios_filename
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/gsplus/gsplusGenerator.py:105"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/gsplus.py:148"
 - emulator: lexaloffle
   build: standalone
   kind: fixed_name
@@ -6709,8 +6867,8 @@ launchers:
   passes_to: exec
   fails_when_missing: Lexaloffle official binary not found at /userdata/bios/pico-8/pico8,
     /userdata/bios/pico-8/pico8 is not set as executable
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/lexaloffle/lexaloffleGenerator.py:17,\
-    \ 35, 37, 48-55"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/lexaloffle.py:47-52,\
+    \ 80, 83-97"
 - emulator: lexaloffle
   build: standalone
   kind: passes_path
@@ -6719,8 +6877,8 @@ launchers:
   search_dir: /userdata/bios/pico-8
   passes_to: environment LD_LIBRARY_PATH
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/lexaloffle/lexaloffleGenerator.py:35-36,\
-    \ 89"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/lexaloffle.py:47-52,\
+    \ 80, 114-116, 122"
 - emulator: lexaloffle
   build: standalone
   kind: fixed_name
@@ -6732,8 +6890,8 @@ launchers:
   passes_to: exec
   fails_when_missing: Lexaloffle official binary not found at /userdata/bios/voxatron/vox,
     /userdata/bios/voxatron/vox is not set as executable
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/lexaloffle/lexaloffleGenerator.py:20,\
-    \ 40, 42, 48-55"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/lexaloffle.py:53-58,\
+    \ 80, 83-97"
 - emulator: lexaloffle
   build: standalone
   kind: passes_path
@@ -6742,8 +6900,8 @@ launchers:
   search_dir: /userdata/bios/voxatron
   passes_to: environment LD_LIBRARY_PATH
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/lexaloffle/lexaloffleGenerator.py:40-41,\
-    \ 89"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/lexaloffle.py:53-58,\
+    \ 80, 114-116, 122"
 - emulator: flycast
   build: standalone
   kind: passes_path
@@ -6751,7 +6909,68 @@ launchers:
   search_dir: /userdata/bios/dc
   passes_to: environment FLYCAST_BIOS_PATH
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/flycast/flycastGenerator.py:199"
+  source_ref: "python-src/batocera-launch-flycast/batocera_launch_flycast/emulator.py:254"
+- emulator: amiberry
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: /userdata/bios/amiga
+  passes_to: rom_path
+  fails_when_missing: false
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/amiberry.py:360"
+- emulator: mame
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: <rom directory>;/userdata/bios/mame;/userdata/bios
+  passes_to: command line -rompath
+  fails_when_missing: false
+  depends_on_option: mess_system is None
+  source_ref: "python-src/batocera-launch-mame/batocera_launch_mame/emulator.py:84-85"
+- emulator: mame
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: <rom directory>;/userdata/bios/mame;/userdata/bios;/userdata/roms/mame;/var/run/mame_software
+  passes_to: command line -rompath
+  fails_when_missing: false
+  depends_on_option: "not (mess_system is None) and soft_list in _SUBDIR_SOFT_LIST"
+  source_ref: "python-src/batocera-launch-mame/batocera_launch_mame/emulator.py:84,\
+    \ 87-88"
+- emulator: mame
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: <rom directory>;/userdata/bios/mame;/userdata/bios;/userdata/roms/mame
+  passes_to: command line -rompath
+  fails_when_missing: false
+  depends_on_option: "not (mess_system is None) and not (soft_list in _SUBDIR_SOFT_LIST)"
+  source_ref: "python-src/batocera-launch-mame/batocera_launch_mame/emulator.py:84,\
+    \ 87, 90"
+- emulator: mame
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: /userdata/bios/mame/samples
+  passes_to: command line -samplepath
+  fails_when_missing: false
+  source_ref: "python-src/batocera-launch-mame/batocera_launch_mame/emulator.py:103-104"
+- emulator: mame
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: /var/run/mame_artwork/;/usr/bin/mame/artwork;/userdata/bios/mame/artwork;/userdata/decorations
+  passes_to: command line -artpath
+  fails_when_missing: false
+  source_ref: "python-src/batocera-launch-mame/batocera_launch_mame/emulator.py:105-106"
+- emulator: mame
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: /userdata/bios/mame/artwork/crosshairs
+  passes_to: command line -crosshairpath
+  fails_when_missing: false
+  source_ref: "python-src/batocera-launch-mame/batocera_launch_mame/emulator.py:155-156"
 - emulator: openmsx
   build: standalone
   kind: passes_path
@@ -6760,7 +6979,7 @@ launchers:
   passes_to: "written: filepool add -path /userdata/bios/Machines -types system_rom\
     \ -position 1"
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/openmsx/openmsxGenerator.py:88"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/openmsx.py:102"
 - emulator: openmsx
   build: standalone
   kind: passes_path
@@ -6769,7 +6988,7 @@ launchers:
   passes_to: "written: filepool add -path /userdata/bios/openmsx -types system_rom\
     \ -position 2"
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/openmsx/openmsxGenerator.py:89"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/openmsx.py:103"
 - emulator: xroar
   build: standalone
   kind: passes_path
@@ -6777,15 +6996,7 @@ launchers:
   search_dir: /userdata/bios/xroar
   passes_to: "written: rompath /userdata/bios/xroar"
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/xroar/xroarGenerator.py:31-32"
-- emulator: amiberry
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: /userdata/bios/amiga
-  passes_to: rom_path
-  fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/amiberry/amiberryGenerator.py:56"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/xroar.py:64"
 - emulator: o2em
   build: libretro
   kind: core_option
@@ -6794,8 +7005,8 @@ launchers:
   - o2rom.bin
   passes_to: core option o2em_bios
   fails_when_missing: false
-  depends_on_option: "o2em_bios (default by system.name == 'videopacplus')"
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/libretro/libretroOptions.py:644-645"
+  depends_on_option: "o2em_bios (default by self.system == 'videopacplus')"
+  source_ref: "python-src/batocera-launch-libretro/batocera_launch_libretro/cores/o2em.py:38-39"
 - emulator: neocd
   build: libretro
   kind: core_option
@@ -6804,71 +7015,17 @@ launchers:
   passes_to: core option neocd_bios
   fails_when_missing: false
   depends_on_option: neocd_bios
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/libretro/libretroOptions.py:2040-2041"
+  source_ref: "python-src/batocera-launch-libretro/batocera_launch_libretro/cores/neocd.py:38-39"
 - emulator: shadps4
   build: standalone
   kind: passes_path
   names: []
-  search_dir: /userdata/system/configs/shadps4
-  passes_to: working directory of shadps4Generator.py
+  search_dir: /userdata/system/configs
+  passes_to: environment XDG_DATA_HOME
   fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/shadps4/shadps4Generator.py:46,\
-    \ 228"
-- emulator: mame
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: <romDirname>;/userdata/bios/mame;/userdata/bios
-  passes_to: command line -rompath
-  fails_when_missing: false
-  depends_on_option: messMode == -1
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/mame/mameGenerator.py:129-130"
-- emulator: mame
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: <romDirname>;/userdata/bios/mame;/userdata/bios;/userdata/roms/mame;<softDir>
-  passes_to: command line -rompath
-  fails_when_missing: false
-  depends_on_option: "not (messMode == -1) and softList in subdirSoftList"
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/mame/mameGenerator.py:129,\
-    \ 132-133"
-- emulator: mame
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: <romDirname>;/userdata/bios/mame;/userdata/bios;/userdata/roms/mame
-  passes_to: command line -rompath
-  fails_when_missing: false
-  depends_on_option: "not (messMode == -1) and not (softList in subdirSoftList)"
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/mame/mameGenerator.py:129,\
-    \ 132, 135"
-- emulator: mame
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: /userdata/bios/mame/samples
-  passes_to: command line -samplepath
-  fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/mame/mameGenerator.py:142"
-- emulator: mame
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: /var/run/mame_artwork/;/usr/bin/mame/artwork/;/userdata/bios/mame/artwork;/userdata/decorations
-  passes_to: command line -artpath
-  fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/mame/mameGenerator.py:143"
-- emulator: mame
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: /userdata/bios/mame/artwork/crosshairs
-  passes_to: command line -crosshairpath
-  fails_when_missing: false
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/generators/mame/mameGenerator.py:189"
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/shadps4.py:236,\
+    \ 248"
 configs_root:
   path: /userdata/system/configs
   from_bios: ../system/configs
-  source_ref: "package/batocera/core/batocera-configgen/configgen/configgen/batoceraPaths.py:14,\
-    \ 19-20, 25"
+  source_ref: "python-src/python-batocera-common/batocera_common/paths.py:31-34, 38"

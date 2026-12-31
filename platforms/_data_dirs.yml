@@ -106,7 +106,7 @@ data_directories:
     local_cache: data/lrps2
     description: "LRPS2 GameIndex.yaml + resources"
 
-  # ref: pcee2-libretro/Libretro.cpp:426 - system/pcsx2/resources/
+  # ref: pcee2-libretro/Libretro.cpp:705-719 - system/pcsx2/resources/
   # PCSX2 bin/resources at the upstream revision the pcee2 core is merged up to
   # (pcee2-libretro/upstream.version). patches.zip is a separate release asset
   # of PCSX2/pcsx2_patches and is carried as a file entry of the profile.

@@ -1,7 +1,7 @@
 platform: MiSTer FPGA
-version: '2026-11-04'
+version: '2026-12-30'
 homepage: "https://misterfpga.org"
-source: "https://raw.githubusercontent.com/ajgowans/BiosDB_MiSTer/06aad7b223950c974dcccc48498ab57f6477cfd7/bios_db.json.zip"
+source: "https://raw.githubusercontent.com/ajgowans/BiosDB_MiSTer/379a183f6d785802c8a4008bd2b2dcdcb08afcc3/bios_db.json.zip"
 base_destination: games
 hash_type: md5
 verification_mode: md5
@@ -41,6 +41,255 @@ systems:
     native_id: Apple-IIgs
     name: Apple IIGS
     docs: "https://github.com/MiSTer-devel/Apple-IIgs_MiSTer"
+  apple-macintosh:
+    files:
+    - name: boot0.rom
+      destination: MACPLUS/boot0.rom
+      required: true
+      md5: 8a41e0754ffd1bb00d8183875c55164c
+      size: 131072
+      native_system: MACPLUS
+    - name: boot1.rom
+      destination: MACPLUS/boot1.rom
+      required: true
+      md5: 9fb38bdcc0d53d9d380897ee53dc1322
+      size: 262144
+      native_system: MACPLUS
+    - name: boot2.rom
+      destination: MACPLUS/boot2.rom
+      required: true
+      md5: db7e6d3205a2b48023fba5aa867ac6d6
+      size: 65536
+      native_system: MACPLUS
+    - name: boot3.rom
+      destination: MACPLUS/boot3.rom
+      required: true
+      md5: 886444d7abc1185112391b8656c7e448
+      size: 262144
+      native_system: MACPLUS
+    native_id: MACPLUS
+    name: Apple Macintosh Plus
+    docs: "https://github.com/MiSTer-devel/MacPlus_MiSTer"
+  apple-macintosh-ii:
+    files:
+    - name: boot0.rom
+      destination: MACII/boot0.rom
+      required: true
+      md5: 2a8a4c7f2a38e0ab0771f59a9a0f1ee4
+      size: 262144
+      native_system: MACII
+    - name: boot2.rom
+      destination: MACII/boot2.rom
+      required: true
+      md5: 862b8598cecdbc934658c4cb599a8142
+      size: 1024
+      native_system: MACII
+    - name: boot3.rom
+      destination: MACII/boot3.rom
+      required: true
+      md5: 5a469f8e47720a747080e1f157b492ed
+      size: 4096
+      native_system: MACII
+    native_id: MACII
+    name: Apple Macintosh II
+  apple-macintosh-iici:
+    files:
+    - name: boot0.rom
+      destination: MACIICI/boot0.rom
+      required: true
+      md5: aaca403bed2b3870b2327b42d298b5a3
+      size: 524288
+      native_system: MACIICI
+    - name: boot2.rom
+      destination: MACIICI/boot2.rom
+      required: true
+      md5: 862b8598cecdbc934658c4cb599a8142
+      size: 1024
+      native_system: MACIICI
+    native_id: MACIICI
+    name: Apple Macintosh IIci
+    docs: "https://github.com/MiSTer-devel/MacIIci_MiSTer"
+  apple-macintosh-iicx:
+    files:
+    - name: boot0.rom
+      destination: MACIICX/boot0.rom
+      required: true
+      md5: 2a8a4c7f2a38e0ab0771f59a9a0f1ee4
+      size: 262144
+      native_system: MACIICX
+    - name: boot1.rom
+      destination: MACIICX/boot1.rom
+      required: true
+      md5: b7ac5cca4a1a39ee61d4c4a8506130c0
+      size: 8192
+      native_system: MACIICX
+    - name: boot2.rom
+      destination: MACIICX/boot2.rom
+      required: true
+      md5: 862b8598cecdbc934658c4cb599a8142
+      size: 1024
+      native_system: MACIICX
+    - name: boot3.rom
+      destination: MACIICX/boot3.rom
+      required: true
+      md5: 5a469f8e47720a747080e1f157b492ed
+      size: 4096
+      native_system: MACIICX
+    native_id: MACIICX
+    name: Apple Macintosh IIcx
+  apple-macintosh-iisi:
+    files:
+    - name: boot0.rom
+      destination: MACIISI/boot0.rom
+      required: true
+      md5: 373f0b2150bc391227b7a2e32ac5ff2c
+      size: 524288
+      native_system: MACIISI
+    - name: boot2.rom
+      destination: MACIISI/boot2.rom
+      required: true
+      md5: 5035d321c5d5fa1eab5ce6bf986676e4
+      size: 4352
+      native_system: MACIISI
+    native_id: MACIISI
+    name: Apple Macintosh IIsi
+  apple-macintosh-iivx:
+    files:
+    - name: boot0.rom
+      destination: MacIIvx/boot0.rom
+      required: true
+      md5: a207e03d7da82ac6ec63359915c17904
+      size: 1048576
+      native_system: MacIIvx
+    - name: boot1.rom
+      destination: MacIIvx/boot1.rom
+      required: true
+      md5: 7500a6a958247ee6e092f08715f2fff8
+      size: 32768
+      native_system: MacIIvx
+    - name: boot2.rom
+      destination: MacIIvx/boot2.rom
+      required: true
+      md5: b955ecbdf6d2f979f3683dd1d6884643
+      size: 4352
+      native_system: MacIIvx
+    native_id: MacIIvx
+    name: Apple Macintosh IIvx
+  apple-macintosh-lc:
+    files:
+    - name: boot0.rom
+      destination: MacLC/boot0.rom
+      required: true
+      md5: d873ea4ccdede773660787d9261ff267
+      size: 524288
+      native_system: MacLC
+    native_id: MacLC
+    name: Apple Macintosh LC
+    docs: "https://github.com/MiSTer-devel/MacLC_MiSTer"
+  apple-macintosh-lc-475:
+    files:
+    - name: boot0.rom
+      destination: MacLC475/boot0.rom
+      required: true
+      md5: 76fab51d93f024d805fafd8f5c8f46a3
+      size: 1048576
+      native_system: MacLC475
+    native_id: MacLC475
+    name: Apple Macintosh LC 475
+  apple-macintosh-portable:
+    files:
+    - name: boot0.rom
+      destination: MacPortable/boot0.rom
+      required: true
+      md5: 29cbf05694b611b9d340dceabc91600a
+      size: 262144
+      native_system: MacPortable
+    - name: boot1.rom
+      destination: MacPortable/boot1.rom
+      required: true
+      md5: dd390f7c86a730caac46fd522f8b2665
+      size: 262144
+      native_system: MacPortable
+    - name: boot2.rom
+      destination: MacPortable/boot2.rom
+      required: true
+      md5: 984fdc07ffdeeddd444ac3e8560835a3
+      size: 6144
+      native_system: MacPortable
+    native_id: MacPortable
+    name: Apple Macintosh Portable
+  apple-macintosh-quadra-800:
+    files:
+    - name: boot0.rom
+      destination: MacQuadra800/boot0.rom
+      required: true
+      md5: 94017d3dd800f1ac5aed2e10462fcd45
+      size: 1048576
+      native_system: MacQuadra800
+    native_id: MacQuadra800
+    name: Apple Macintosh Quadra 800
+    docs: "https://github.com/MiSTer-devel/MacQuadra800_MiSTer"
+  apple-macintosh-se-30:
+    files:
+    - name: boot0.rom
+      destination: MACSE30/boot0.rom
+      required: true
+      md5: 2a8a4c7f2a38e0ab0771f59a9a0f1ee4
+      size: 262144
+      native_system: MACSE30
+    - name: boot1.rom
+      destination: MACSE30/boot1.rom
+      required: true
+      md5: b7ac5cca4a1a39ee61d4c4a8506130c0
+      size: 8192
+      native_system: MACSE30
+    - name: boot2.rom
+      destination: MACSE30/boot2.rom
+      required: true
+      md5: 862b8598cecdbc934658c4cb599a8142
+      size: 1024
+      native_system: MACSE30
+    - name: boot3.rom
+      destination: MACSE30/boot3.rom
+      required: true
+      md5: 5a469f8e47720a747080e1f157b492ed
+      size: 4096
+      native_system: MACSE30
+    native_id: MACSE30
+    name: Apple Macintosh SE/30
+    docs: "https://github.com/MiSTer-devel/MacSE30_MiSTer"
+  apple-macintosh-twiggy:
+    files:
+    - name: boot0.rom
+      destination: MacTwiggy/boot0.rom
+      required: true
+      md5: e4faf3ecb169b875a1e66abbd5306b52
+      size: 65536
+      native_system: MacTwiggy
+    native_id: MacTwiggy
+    name: Apple Macintosh Twiggy prototype
+  apple-pippin:
+    files:
+    - name: boot.rom
+      destination: Pippin/boot.rom
+      required: true
+      md5: a52528e9ce8c35df485ebaa8000bfc93
+      size: 4194304
+      native_system: Pippin
+    native_id: Pippin
+    name: Apple Bandai Pippin
+    docs: "https://github.com/MiSTer-devel/BandaiPippin_MiSTer"
+  apple-power-macintosh:
+    files:
+    - name: boot0.rom
+      destination: MacPPC7300/boot0.rom
+      required: true
+      md5: edcf3422d712f61f83c07efc2401cbb8
+      size: 4194304
+      native_system: MacPPC7300
+    native_id: MacPPC7300
+    name: Apple Power Macintosh 7300
+    docs: "https://github.com/MiSTer-devel/MacPPC7300_MiSTer"
   atari-jaguar:
     files:
     - name: boot.rom
@@ -86,6 +335,16 @@ systems:
     native_id: Astrocade
     name: Bally Astrocade
     docs: "https://github.com/MiSTer-devel/Astrocade_MiSTer"
+  be-bebox:
+    files:
+    - name: boot.rom
+      destination: BeBox/boot.rom
+      required: true
+      md5: c0be359276d53a4d1e54f318c85613ee
+      size: 393557
+      native_system: BeBox
+    native_id: BeBox
+    name: Be BeBox
   casio-pv2000:
     files:
     - name: boot0.rom
@@ -97,6 +356,35 @@ systems:
     native_id: Casio_PV-2000
     name: Casio PV-2000
     docs: "https://github.com/MiSTer-devel/Casio_PV-2000_MiSTer"
+  coco:
+    files:
+    - name: boot0.rom
+      destination: CoCo2/boot0.rom
+      required: true
+      md5: f5e679112e6336dc52f63590f3c31549
+      size: 16384
+      native_system: CoCo2
+    - name: boot1.rom
+      destination: CoCo2/boot1.rom
+      required: true
+      md5: 3420b96031078a4ef408cad7bf21a33f
+      size: 16384
+      native_system: CoCo2
+    - name: boot2.rom
+      destination: CoCo2/boot2.rom
+      required: true
+      md5: 09ae1c1b06b1191497c0cfe8d6feb5a6
+      size: 32768
+      native_system: CoCo2
+    - name: boot3.rom
+      destination: CoCo2/boot3.rom
+      required: true
+      md5: 01fab1819c212cf509eed605d66d9941
+      size: 24576
+      native_system: CoCo2
+    native_id: CoCo2
+    name: Tandy Color Computer 2
+    docs: "https://github.com/MiSTer-devel/CoCo2_MiSTer"
   coco3:
     files:
     - name: boot0.rom
@@ -131,6 +419,33 @@ systems:
     native_id: CreatiVision
     name: VTech CreatiVision
     docs: "https://github.com/MiSTer-devel/CreatiVision_MiSTer"
+  dec-alphastation-200:
+    files:
+    - name: boot0.rom
+      destination: DECAlphaStation200/boot0.rom
+      required: true
+      md5: 6f04ff46fa62fa78646a75a431a4ac0e
+      size: 1048576
+      native_system: DECAlphaStation200
+    - name: boot1.rom
+      destination: DECAlphaStation200/boot1.rom
+      required: true
+      md5: 46993885b1c0c1193fd034d566f4a5bd
+      size: 65536
+      native_system: DECAlphaStation200
+    native_id: DECAlphaStation200
+    name: DEC AlphaStation 200
+    docs: "https://github.com/MiSTer-devel/DECAlphaStation200_MiSTer"
+  dynalogic-hyperion:
+    files:
+    - name: boot.rom
+      destination: Hyperion/boot.rom
+      required: true
+      md5: c080dff07d202b7e2178c65bf710fe90
+      size: 20480
+      native_system: Hyperion
+    native_id: Hyperion
+    name: Dynalogic Hyperion
   epoch-scv:
     files:
     - name: boot.rom
@@ -142,6 +457,23 @@ systems:
     native_id: SCV
     name: Epoch Super Cassette Vision
     docs: "https://github.com/MiSTer-devel/SuperCassetteVision_MiSTer"
+  exelvision-exl100:
+    files:
+    - name: boot.rom
+      destination: EXL100/boot.rom
+      required: true
+      md5: 3545099cec8ce7d5dfc28ccc2f542022
+      size: 144896
+      native_system: EXL100
+    - name: boot2.vhd
+      destination: EXL100/boot2.vhd
+      required: true
+      md5: ce338fe6899778aacfc28414f2d9498b
+      size: 16384
+      native_system: EXL100
+    native_id: EXL100
+    name: Exelvision EXL 100
+    docs: "https://github.com/MiSTer-devel/EXL100_MiSTer"
   fm-7:
     files:
     - name: boot.rom
@@ -153,11 +485,29 @@ systems:
     - name: boot1.rom
       destination: FM-7/boot1.rom
       required: true
-      md5: 513893d316e2b45493c6306aca657239
-      size: 131072
+      md5: ca6ec60febc9003eb079923bea694d02
+      size: 196608
       native_system: FM-7
     native_id: FM-7
-    name: fm-7
+    name: Fujitsu FM-7
+    docs: "https://github.com/MiSTer-devel/FM-7_MiSTer"
+  fmtowns:
+    files:
+    - name: mrom.m36
+      destination: Marty/mrom.m36
+      required: true
+      md5: 2ea2d6e18a6ec4cae998be5599fa69de
+      size: 2097152
+      native_system: Marty
+    - name: mrom.m37
+      destination: Marty/mrom.m37
+      required: true
+      md5: 609d6356ac4b950238339772199266ce
+      size: 2097152
+      native_system: Marty
+    native_id: Marty
+    name: Fujitsu FM Towns Marty
+    docs: "https://github.com/MiSTer-devel/Marty_MiSTer"
   gamate:
     files:
     - name: boot.rom
@@ -178,7 +528,127 @@ systems:
       size: 524288
       native_system: GameKing
     native_id: GameKing
-    name: gameking
+    name: TimeTop GameKing
+    docs: "https://github.com/MiSTer-devel/GameKing_MiSTer"
+  hitachi-basic-master-level-3:
+    files:
+    - name: boot0.rom
+      destination: BasicMasterL3/boot0.rom
+      required: true
+      md5: e2ea99b7b37ab66107231dad9dd2ea30
+      size: 163840
+      native_system: BasicMasterL3
+    native_id: BasicMasterL3
+    name: Hitachi Basic Master Level 3
+    docs: "https://github.com/MiSTer-devel/BasicMasterL3_MiSTer"
+  hp-9000-385:
+    files:
+    - name: boot0.rom
+      destination: HP9K385/boot0.rom
+      required: true
+      md5: 10f0c799ea37f6234d844cd18fa51c30
+      size: 131072
+      native_system: HP9K385
+    - name: boot1.rom
+      destination: HP9K385/boot1.rom
+      required: true
+      md5: 7dc57481e2a6c776db325f55cbac81c6
+      size: 32768
+      native_system: HP9K385
+    - name: boot2.rom
+      destination: HP9K385/boot2.rom
+      required: true
+      md5: ac077ce26051c558c57f09dbd204f878
+      size: 2048
+      native_system: HP9K385
+    native_id: HP9K385
+    name: HP 9000 Model 385
+    docs: "https://github.com/MiSTer-devel/HP9K385_MiSTer"
+  hp-9000-425:
+    files:
+    - name: boot0.rom
+      destination: HP9K425/boot0.rom
+      required: true
+      md5: 816ae5ce457bb33db6cb46f616c4cc9a
+      size: 262144
+      native_system: HP9K425
+    - name: boot1.rom
+      destination: HP9K425/boot1.rom
+      required: true
+      md5: eef7cbedd1066187018a41c42da57551
+      size: 32768
+      native_system: HP9K425
+    - name: boot2.rom
+      destination: HP9K425/boot2.rom
+      required: true
+      md5: ac077ce26051c558c57f09dbd204f878
+      size: 2048
+      native_system: HP9K425
+    - name: boot3.rom
+      destination: HP9K425/boot3.rom
+      required: true
+      md5: 051c1cda47b6a725be8b883ec5acc8ec
+      size: 2048
+      native_system: HP9K425
+    native_id: HP9K425
+    name: HP 9000 Model 425
+  hp-9000-715:
+    files:
+    - name: boot.rom
+      destination: HP9K715/boot.rom
+      required: true
+      md5: c11dd65c6ecb716f70021583d080d83c
+      size: 258728
+      native_system: HP9K715
+    native_id: HP9K715
+    name: HP 9000 Model 715
+    docs: "https://github.com/MiSTer-devel/HP9K715_MiSTer"
+  ibm-pc:
+    files:
+    - name: boot0.rom
+      destination: Pentium-PC/boot0.rom
+      required: true
+      md5: bdf5e27d68e6170be59dc2bb2a6d5728
+      size: 262144
+      native_system: Pentium-PC
+    - name: boot1.rom
+      destination: Pentium-PC/boot1.rom
+      required: true
+      md5: aaefabd74b20404619c6bef3d17c3691
+      size: 65536
+      native_system: Pentium-PC
+    - name: boot2.rom
+      destination: Pentium-PC/boot2.rom
+      required: true
+      md5: 30b76c45ca0712418239d2b15c65881a
+      size: 1048576
+      native_system: Pentium-PC
+    native_id: Pentium-PC
+    name: Pentium PC
+    docs: "https://github.com/MiSTer-devel/Pentium-PC_MiSTer"
+  ibm-rs-6000-7248:
+    files:
+    - name: 7248_ARC_v2.11EC.img
+      destination: IBMRS6K7248/7248_ARC_v2.11EC.img
+      required: true
+      md5: 3e1de7e753e24073eeca27f3c4298566
+      size: 1474560
+      native_system: IBMRS6K7248
+    - name: 7248_SMS_v1.07.img
+      destination: IBMRS6K7248/7248_SMS_v1.07.img
+      required: true
+      md5: 77a5682c00c610c18341ea6dbb776a16
+      size: 1474560
+      native_system: IBMRS6K7248
+    - name: boot.rom
+      destination: IBMRS6K7248/boot.rom
+      required: true
+      md5: a064f6f3116026ddc0836050f16bb0f8
+      size: 524288
+      native_system: IBMRS6K7248
+    native_id: IBMRS6K7248
+    name: IBM RS/6000 7248
+    docs: "https://github.com/MiSTer-devel/IBMRS6K7248_MiSTer"
   interact:
     files:
     - name: boot.rom
@@ -205,23 +675,8 @@ systems:
       size: 524288
       native_system: Loopy
     native_id: Loopy
-    name: loopy
-  marty:
-    files:
-    - name: mrom.m36
-      destination: Marty/mrom.m36
-      required: true
-      md5: 2ea2d6e18a6ec4cae998be5599fa69de
-      size: 2097152
-      native_system: Marty
-    - name: mrom.m37
-      destination: Marty/mrom.m37
-      required: true
-      md5: 609d6356ac4b950238339772199266ce
-      size: 2097152
-      native_system: Marty
-    native_id: Marty
-    name: marty
+    name: Casio Loopy
+    docs: "https://github.com/MiSTer-devel/Loopy_MiSTer"
   mattel-intellivision:
     files:
     - name: boot0.rom
@@ -251,6 +706,44 @@ systems:
     native_id: Intellivision
     name: Mattel Intellivision
     docs: "https://github.com/MiSTer-devel/Intv_MiSTer"
+  memotech-mtx512:
+    files:
+    - name: boot.rom
+      destination: MTX512/boot.rom
+      required: true
+      md5: 69573163aba772d60423ceb90832ce95
+      size: 8192
+      native_system: MTX512
+    - name: boot1.rom
+      destination: MTX512/boot1.rom
+      required: true
+      md5: 7199b5024ed705a3af3e9e06fd069137
+      size: 8192
+      native_system: MTX512
+    - name: boot2.rom
+      destination: MTX512/boot2.rom
+      required: true
+      md5: 14ed3cb6e494d01aa320d9d2f1d87ce0
+      size: 8192
+      native_system: MTX512
+    - name: boot3.rom
+      destination: MTX512/boot3.rom
+      required: true
+      md5: c6f33f96f5a08d21ac9b6cbb789452f3
+      size: 24576
+      native_system: MTX512
+    native_id: MTX512
+    name: Memotech MTX512
+  micronique-hector:
+    files:
+    - name: boot.rom
+      destination: Hector/boot.rom
+      required: true
+      md5: 6ae4781c9ffd9d235a05847abce62d50
+      size: 163840
+      native_system: Hector
+    native_id: Hector
+    name: Micronique Hector
   microsoft-msx:
     files:
     - name: boot.rom
@@ -262,6 +755,27 @@ systems:
     native_id: MSX1
     name: MSX1
     docs: "https://github.com/MiSTer-devel/MSX1_MiSTer"
+  myarc-geneve-9640:
+    files:
+    - name: boot.rom
+      destination: Geneve/boot.rom
+      required: true
+      md5: 5516979f7d7a92996477df6ff7134d90
+      size: 655360
+      native_system: Geneve
+    native_id: Geneve
+    name: Myarc Geneve 9640
+  mz2500:
+    files:
+    - name: boot.rom
+      destination: SharpMZ2500/boot.rom
+      required: true
+      md5: d71784cef56eedccc1bec3d264539ed6
+      size: 753664
+      native_system: SharpMZ2500
+    native_id: SharpMZ2500
+    name: Sharp MZ-2500
+    docs: "https://github.com/MiSTer-devel/SharpMZ2500_MiSTer"
   nec-pc-88:
     files:
     - name: boot.rom
@@ -284,6 +798,57 @@ systems:
     native_id: TGFX16-CD
     name: PC Engine CD / TurboGrafx-CD
     docs: "https://github.com/MiSTer-devel/TurboGrafx16_MiSTer"
+  next:
+    files:
+    - name: boot1.rom
+      destination: NeXT/boot1.rom
+      required: true
+      md5: 7430f6efc82ba849d79de4f0d274793b
+      size: 131072
+      native_system: NeXT
+    native_id: NeXT
+    name: NeXT Computer
+    docs: "https://github.com/MiSTer-devel/NeXT_MiSTer"
+  next-color:
+    files:
+    - name: boot0.rom
+      destination: NeXT-Color/boot0.rom
+      required: true
+      md5: dadf3fb6b6b18b2d325eb42b61d83175
+      size: 131072
+      native_system: NeXT-Color
+    native_id: NeXT-Color
+    name: NeXT Color
+    docs: "https://github.com/MiSTer-devel/NeXT-Color_MiSTer"
+  ngage:
+    files:
+    - name: boot0.rom
+      destination: ngage/boot0.rom
+      required: true
+      md5: c625bd182f195baf81e7edc84c20b78e
+      size: 16777216
+      native_system: ngage
+    - name: boot0.vhd
+      destination: ngage/boot0.vhd
+      required: true
+      md5: b33e47f0c12c9dd27a0db888221bba62
+      size: 4194304
+      native_system: ngage
+    - name: boot1.rom
+      destination: ngage/boot1.rom
+      required: true
+      md5: 88ef50f2ab5a08727303a716f2f170f8
+      size: 8388608
+      native_system: ngage
+    - name: boot1.vhd
+      destination: ngage/boot1.vhd
+      required: true
+      md5: 7e5877f804d9d8aeeefd64e7dc1724b4
+      size: 65536
+      native_system: ngage
+    native_id: ngage
+    name: Nokia N-Gage
+    docs: "https://github.com/MiSTer-devel/NGage_MiSTer"
   ngpc:
     files:
     - name: boot0.rom
@@ -299,7 +864,8 @@ systems:
       size: 65536
       native_system: NGPC
     native_id: NGPC
-    name: ngpc
+    name: Neo Geo Pocket Color
+    docs: "https://github.com/MiSTer-devel/NGPC_MiSTer"
   nintendo-64:
     files:
     - name: boot.rom
@@ -312,6 +878,12 @@ systems:
       destination: N64/boot1.rom
       required: true
       md5: d4232dc935cad0650ac2664d52281f3a
+      size: 1984
+      native_system: N64
+    - name: boot2.rom
+      destination: N64/boot2.rom
+      required: true
+      md5: 8c23eb21cc69760919e94574807242eb
       size: 1984
       native_system: N64
     - name: boot3.rom
@@ -407,6 +979,109 @@ systems:
     native_id: SNES
     name: Super NES / Super Famicom
     docs: "https://github.com/MiSTer-devel/SNES_MiSTer"
+  osborne-1:
+    files:
+    - name: boot0.rom
+      destination: Osborne/boot0.rom
+      required: true
+      md5: 6d7e15506677957c38af477c5c716269
+      size: 4096
+      native_system: Osborne
+    - name: boot1.rom
+      destination: Osborne/boot1.rom
+      required: true
+      md5: dea835b1e3906d3271d80e3482032c11
+      size: 2048
+      native_system: Osborne
+    native_id: Osborne
+    name: Osborne 1
+    docs: "https://github.com/MiSTer-devel/Osborne_MiSTer"
+  p2000t:
+    files:
+    - name: boot0.rom
+      destination: P2000T/boot0.rom
+      required: true
+      md5: 2a9c5b22537738b66f4e619734318c15
+      size: 4096
+      native_system: P2000T
+    - name: boot1.rom
+      destination: P2000T/boot1.rom
+      required: true
+      md5: 2191811aa64f8e7f273ce0f462374728
+      size: 16384
+      native_system: P2000T
+    - name: boot2.rom
+      destination: P2000T/boot2.rom
+      required: true
+      md5: 1f3464d4ed305794b57a8bbbb361afcf
+      size: 3072
+      native_system: P2000T
+    native_id: P2000T
+    name: Philips P2000T
+    docs: "https://github.com/MiSTer-devel/P2000T_MiSTer"
+  pc60:
+    files:
+    - name: boot.rom
+      destination: PC6001/boot.rom
+      required: true
+      md5: 02b39b00473e217a5163c4175ee1a63f
+      size: 22528
+      native_system: PC6001
+    - name: boot1.rom
+      destination: PC6001/boot1.rom
+      required: true
+      md5: 13aecb7741c7afbe863bff09d0e6ad84
+      size: 98304
+      native_system: PC6001
+    - name: boot2.rom
+      destination: PC6001/boot2.rom
+      required: true
+      md5: 6a34bc93ba9344fb80ca379ccc2c1821
+      size: 98304
+      native_system: PC6001
+    - name: boot3.rom
+      destination: PC6001/boot3.rom
+      required: true
+      md5: b67de64135bbc4f5f3b52a879aec6cfd
+      size: 147456
+      native_system: PC6001
+    native_id: PC6001
+    name: NEC PC-6001
+    docs: "https://github.com/MiSTer-devel/PC-6001_MiSTer"
+  pc80:
+    files:
+    - name: boot.rom
+      destination: PC8001/boot.rom
+      required: true
+      md5: 39cb2aef90f58ffafb4102f2f84a2bda
+      size: 28672
+      native_system: PC8001
+    - name: boot1.rom
+      destination: PC8001/boot1.rom
+      required: true
+      md5: 5b6a8c13cd5e9cf21221829a2b4b3295
+      size: 163840
+      native_system: PC8001
+    - name: boot2.rom
+      destination: PC8001/boot2.rom
+      required: true
+      md5: 9a855f1d4714892c2db501225399d50a
+      size: 262144
+      native_system: PC8001
+    native_id: PC8001
+    name: NEC PC-8001
+    docs: "https://github.com/MiSTer-devel/PC-8001_MiSTer"
+  pcfx:
+    files:
+    - name: boot.rom
+      destination: PCFX/boot.rom
+      required: true
+      md5: 8eedd3db0d1a3ba496d8f4ce3433bc63
+      size: 1048576
+      native_system: PCFX
+    native_id: PCFX
+    name: NEC PC-FX
+    docs: "https://github.com/MiSTer-devel/PCFX_MiSTer"
   philips-cdi:
     files:
     - name: boot0.rom
@@ -430,6 +1105,17 @@ systems:
     native_id: CD-i
     name: Philips CD-i
     docs: "https://github.com/MiSTer-devel/CDi_MiSTer"
+  philips-vg5k:
+    files:
+    - name: boot.rom
+      destination: VG5000/boot.rom
+      required: true
+      md5: 3ae782f831cd4501215c70c8aaa5fea2
+      size: 16384
+      native_system: VG5000
+    native_id: VG5000
+    name: Philips VG 5000
+    docs: "https://github.com/MiSTer-devel/VG5000_MiSTer"
   pocket-challenge-v2:
     files:
     - name: boot.rom
@@ -447,6 +1133,93 @@ systems:
     native_id: PocketChallengeV2
     name: Benesse Pocket Challenge V2
     docs: "https://github.com/MiSTer-devel/WonderSwan_MiSTer"
+  rca-cosmac-vip:
+    files:
+    - name: boot0.rom
+      destination: COSMAC-VIP/boot0.rom
+      required: true
+      md5: acaa27327d868fded325f212ee97850a
+      size: 512
+      native_system: COSMAC-VIP
+    - name: boot1.rom
+      destination: COSMAC-VIP/boot1.rom
+      required: true
+      md5: 0590cecd0fe4fb3ba50e20762b70baa6
+      size: 512
+      native_system: COSMAC-VIP
+    - name: boot2.rom
+      destination: COSMAC-VIP/boot2.rom
+      required: true
+      md5: 1700849a3e2c06d5fc816ebd011ce579
+      size: 768
+      native_system: COSMAC-VIP
+    - name: boot3.rom
+      destination: COSMAC-VIP/boot3.rom
+      required: true
+      md5: 48072e406c9a40057f220ebc00a72c46
+      size: 2048
+      native_system: COSMAC-VIP
+    native_id: COSMAC-VIP
+    name: RCA COSMAC VIP
+    docs: "https://github.com/MiSTer-devel/COSMAC-VIP_MiSTer"
+  rca-studio-ii:
+    files:
+    - name: boot0.rom
+      destination: Studio-II/boot0.rom
+      required: true
+      md5: b37205bf19b197682f00619d05da194b
+      size: 2048
+      native_system: Studio-II
+    - name: boot1.rom
+      destination: Studio-II/boot1.rom
+      required: true
+      md5: a6b94e449bc9ec58a30e1f75d590c558
+      size: 4096
+      native_system: Studio-II
+    - name: boot2.rom
+      destination: Studio-II/boot2.rom
+      required: true
+      md5: 849a484aa4b2784ece5c35c39d9d51a8
+      size: 4096
+      native_system: Studio-II
+    - name: boot3.rom
+      destination: Studio-II/boot3.rom
+      required: true
+      md5: aeec6fe3934481e20eb7db6d5ff56a54
+      size: 2048
+      native_system: Studio-II
+    - name: chip8.bin
+      destination: Studio-II/chip8.bin
+      required: true
+      md5: 9f037435b6721be9ee91dc93293e52ce
+      size: 768
+      native_system: Studio-II
+    - name: openstudio2.bin
+      destination: Studio-II/openstudio2.bin
+      required: true
+      md5: 000d3330df9fcf05a009fd428efecdce
+      size: 2048
+      native_system: Studio-II
+    native_id: Studio-II
+    name: RCA Studio II
+    docs: "https://github.com/MiSTer-devel/StudioII_MiSTer"
+  sc3000:
+    files:
+    - name: boot0.rom
+      destination: SC3000/boot0.rom
+      required: true
+      md5: 561b362f9aa4cbcb240461abf83c2e0d
+      size: 8192
+      native_system: SC3000
+    - name: boot1.rom
+      destination: SC3000/boot1.rom
+      required: true
+      md5: cba9c69675bb921aa07050fd2a2dbecb
+      size: 16384
+      native_system: SC3000
+    native_id: SC3000
+    name: Sega SC-3000
+    docs: "https://github.com/MiSTer-devel/SC3000_MiSTer"
   sega-mega-cd:
     files:
     - name: cd_bios.rom
@@ -516,6 +1289,34 @@ systems:
     native_id: SharpX1
     name: Sharp X1
     docs: "https://github.com/MiSTer-devel/SharpX1_Mister"
+  silicon-graphics-indy:
+    files:
+    - name: boot.rom
+      destination: SGIIndy/boot.rom
+      required: true
+      md5: 11bb4acd64fb7c79c985d3d09390668b
+      size: 524288
+      native_system: SGIIndy
+    native_id: SGIIndy
+    name: Silicon Graphics Indy
+    docs: "https://github.com/MiSTer-devel/SGIIndy_MiSTer"
+  silicon-graphics-iris-4d:
+    files:
+    - name: boot.rom
+      destination: IRIS4D/boot.rom
+      required: true
+      md5: 937782ab76c170adcf3b86e0613fb18f
+      size: 524288
+      native_system: IRIS4D
+    - name: boot1.rom
+      destination: IRIS4D/boot1.rom
+      required: true
+      md5: 4df9488e4063a8a64150a22fc042c265
+      size: 330
+      native_system: IRIS4D
+    native_id: IRIS4D
+    name: Silicon Graphics IRIS 4D
+    docs: "https://github.com/MiSTer-devel/SGIIRIS4D_MiSTer"
   snk-neogeo:
     files:
     - name: 000-lo.lo
@@ -603,47 +1404,68 @@ systems:
     native_id: PSX
     name: Sony PlayStation
     docs: "https://github.com/MiSTer-devel/PSX_MiSTer"
-  studio-ii:
+  sony-smc-777:
+    files:
+    - name: boot.rom
+      destination: SonySMC777/boot.rom
+      required: true
+      md5: c498b19eb3fbee0748819e702fb49634
+      size: 160768
+      native_system: SonySMC777
+    native_id: SonySMC777
+    name: Sony SMC-777
+    docs: "https://github.com/MiSTer-devel/SonySMC777_MiSTer"
+  spectravideo:
+    files:
+    - name: boot.rom
+      destination: SVI328/boot.rom
+      required: true
+      md5: 352f054ab09605070bdff49d73f335cc
+      size: 32768
+      native_system: SVI328
+    - name: boot1.rom
+      destination: SVI328/boot1.rom
+      required: true
+      md5: 82f7bc9c08f43db1d79bcb565a0de12b
+      size: 4096
+      native_system: SVI328
+    native_id: SVI328
+    name: Spectravideo SVI-328
+    docs: "https://github.com/MiSTer-devel/SVI328_MiSTer"
+  sun-2:
     files:
     - name: boot0.rom
-      destination: Studio-II/boot0.rom
+      destination: Sun-2/boot0.rom
       required: true
-      md5: b37205bf19b197682f00619d05da194b
-      size: 2048
-      native_system: Studio-II
-    - name: boot1.rom
-      destination: Studio-II/boot1.rom
+      md5: 7c3c88f21e215bb41c88abd8b70e2d9e
+      size: 32768
+      native_system: Sun-2
+    native_id: Sun-2
+    name: Sun-2
+    docs: "https://github.com/MiSTer-devel/Sun-2_MiSTer"
+  sun-3:
+    files:
+    - name: boot0.rom
+      destination: Sun-3/boot0.rom
       required: true
-      md5: a6b94e449bc9ec58a30e1f75d590c558
-      size: 4096
-      native_system: Studio-II
-    - name: boot2.rom
-      destination: Studio-II/boot2.rom
+      md5: b28fad5cdf2ed937cfa87d8808514b40
+      size: 65536
+      native_system: Sun-3
+    native_id: Sun-3
+    name: Sun-3
+    docs: "https://github.com/MiSTer-devel/Sun-3_MiSTer"
+  sun-sparcstation:
+    files:
+    - name: SunOBP.rom
+      destination: SunSparcStation/SunOBP.rom
       required: true
-      md5: 849a484aa4b2784ece5c35c39d9d51a8
-      size: 4096
-      native_system: Studio-II
-    - name: boot3.rom
-      destination: Studio-II/boot3.rom
-      required: true
-      md5: aeec6fe3934481e20eb7db6d5ff56a54
-      size: 2048
-      native_system: Studio-II
-    - name: chip8.bin
-      destination: Studio-II/chip8.bin
-      required: true
-      md5: 9f037435b6721be9ee91dc93293e52ce
-      size: 768
-      native_system: Studio-II
-    - name: openstudio2.bin
-      destination: Studio-II/openstudio2.bin
-      required: true
-      md5: 000d3330df9fcf05a009fd428efecdce
-      size: 2048
-      native_system: Studio-II
-    native_id: Studio-II
-    name: studio-ii
-  superacan:
+      md5: 910bd7306fcec38361fc4c3a2be50fa0
+      size: 524288
+      native_system: SunSparcStation
+    native_id: SunSparcStation
+    name: Sun SPARCstation
+    docs: "https://github.com/MiSTer-devel/SunSparcStation20_MiSTer"
+  supracan:
     files:
     - name: boot0.rom
       destination: SuperAcan/boot0.rom
@@ -663,15 +1485,94 @@ systems:
       md5: 3938e12dae1845046b3f2fa023a6a56a
       size: 8192
       native_system: SuperAcan
+    - name: boot3.rom
+      destination: SuperAcan/boot3.rom
+      required: true
+      md5: 9172d579799db373cab42638e9bc01d3
+      size: 16
+      native_system: SuperAcan
     native_id: SuperAcan
-    name: superacan
+    name: Funtech Super A'Can
+    docs: "https://github.com/MiSTer-devel/SuperACan_MiSTer"
   ti99:
     files:
+    - name: 994AGROM.Bin
+      destination: TI-99_4A/994AGROM.Bin
+      required: true
+      md5: ed8ff714542ba850bdec686840a79217
+      size: 24576
+      native_system: TI-99_4A
+    - name: 994aROM.Bin
+      destination: TI-99_4A/994aROM.Bin
+      required: true
+      md5: 6cc4bc2b6b3b0c33698e6a03759a4cab
+      size: 8192
+      native_system: TI-99_4A
+    - name: Disk.Bin
+      destination: TI-99_4A/Disk.Bin
+      required: true
+      md5: 3169cfe66687d5b9ed45a69da5a12817
+      size: 8192
+      native_system: TI-99_4A
+    - name: Editor Assembler.m99
+      destination: TI-99_4A/Editor Assembler.m99
+      required: true
+      md5: 626cbf68fcb882467afe3236a8d91475
+      size: 8292
+      native_system: TI-99_4A
+    - name: Extended BASIC.m99
+      destination: TI-99_4A/Extended BASIC.m99
+      required: true
+      md5: ab825802c2edd9ebd501bca127862d3a
+      size: 49252
+      native_system: TI-99_4A
+    - name: Mini Memory.m99
+      destination: TI-99_4A/Mini Memory.m99
+      required: true
+      md5: 41ebc2bcc6d8201988aaf518ef295b93
+      size: 14436
+      native_system: TI-99_4A
+    - name: Myarc.BIN
+      destination: TI-99_4A/Myarc.BIN
+      required: true
+      md5: d27ac3b0138fca854ba363ad3a403a5a
+      size: 8192
+      native_system: TI-99_4A
+    - name: Myarc80.BIN
+      destination: TI-99_4A/Myarc80.BIN
+      required: true
+      md5: 3bf9734236f299e5cf8572da26026e41
+      size: 8192
+      native_system: TI-99_4A
+    - name: NVRAM.dat
+      destination: TI-99_4A/NVRAM.dat
+      required: true
+      md5: 620f0b67a91f7f74151bc5be745b7110
+      size: 4096
+      native_system: TI-99_4A
+    - name: PCode.BIN
+      destination: TI-99_4A/PCode.BIN
+      required: true
+      md5: 454313269a5870c1babe74cbd08949d2
+      size: 77824
+      native_system: TI-99_4A
+    - name: SpchROM.Bin
+      destination: TI-99_4A/SpchROM.Bin
+      required: true
+      md5: 7adcaf64272248f7a7161cfc02fd5b3f
+      size: 32768
+      native_system: TI-99_4A
     - name: boot0.rom
       destination: TI-99_4A/boot0.rom
       required: true
       md5: a75bb208176c0aed1b6a04b2dcf4770c
       size: 196608
+      native_system: TI-99_4A
+    - name: tipi.bin
+      destination: TI-99_4A/tipi.bin
+      required: true
+      md5: 0c3acb666426ebf368fe306718e9ff80
+      size: 32768
       native_system: TI-99_4A
     native_id: TI-99_4A
     name: Texas Instruments TI-99/4A
@@ -686,6 +1587,30 @@ systems:
       native_system: GameCom
     native_id: GameCom
     name: Tiger Game.com
+    docs: "https://github.com/MiSTer-devel/GameCom_MiSTer"
+  toshiba-pasopia-7:
+    files:
+    - name: boot.rom
+      destination: Pasopia7/boot.rom
+      required: true
+      md5: a6f6ec3e507e4058baf54bce4fdb37f5
+      size: 53248
+      native_system: Pasopia7
+    - name: boot1.rom
+      destination: Pasopia7/boot1.rom
+      required: true
+      md5: 8868938d294bdbf9cf482d447fe352da
+      size: 34816
+      native_system: Pasopia7
+    - name: boot2.rom
+      destination: Pasopia7/boot2.rom
+      required: true
+      md5: 00d4413007d66b30941245ceeff9dccd
+      size: 131072
+      native_system: Pasopia7
+    native_id: Pasopia7
+    name: Toshiba Pasopia 7
+    docs: "https://github.com/MiSTer-devel/Pasopia7_MiSTer"
   videobrain:
     files:
     - name: boot0.rom
@@ -701,7 +1626,29 @@ systems:
       size: 2048
       native_system: VideoBrain
     native_id: VideoBrain
-    name: videobrain
+    name: VideoBrain Family Computer
+    docs: "https://github.com/MiSTer-devel/VideoBrain_MiSTer"
+  vm-labs-nuon:
+    files:
+    - name: boot.rom
+      destination: NUON/boot.rom
+      required: true
+      md5: 8c76a4c60105e5d8f7142c4fbe81f2b5
+      size: 2097152
+      native_system: NUON
+    native_id: NUON
+    name: VM Labs NUON
+  vtech-laser-500:
+    files:
+    - name: boot.rom
+      destination: Laser500/boot.rom
+      required: true
+      md5: 9d5ee22527ff1a845214761d31a3b89a
+      size: 32768
+      native_system: Laser500
+    native_id: Laser500
+    name: VTech Laser 500
+    docs: "https://github.com/MiSTer-devel/Laser500_MiSTer"
   wonderswan:
     files:
     - name: boot.rom
@@ -736,3 +1683,19 @@ systems:
     native_id: WonderSwanColor
     name: Bandai WonderSwan Color
     docs: "https://github.com/MiSTer-devel/WonderSwan_MiSTer"
+  yamaha-dx7:
+    files:
+    - name: boot0.rom
+      destination: DX7/boot0.rom
+      required: true
+      md5: 6580f668fa67e63c22ad2617a0aaebd7
+      size: 16384
+      native_system: DX7
+    - name: boot1.rom
+      destination: DX7/boot1.rom
+      required: true
+      md5: 6a28bd646f9dd2bda483fb4d62009f0a
+      size: 2048
+      native_system: DX7
+    native_id: DX7
+    name: Yamaha DX7

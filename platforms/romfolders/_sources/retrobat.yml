@@ -9,12 +9,12 @@ params:
 sources:
   os:
     repo: https://github.com/RetroBat-Official/retrobat
-    commit: ec36b1310a72c9ba5cd159525f96bbf0246170aa
-    tag: 8.3.1
+    commit: cb1018ba868809796cb9644e26fb29bfd1fafdbf
+    tag: 8.4.1
   es:
     repo: https://github.com/RetroBat-Official/emulationstation
-    commit: 45f37fd74819ee07118ca2e7680a907b25733ac5
-    note: branch retrobat-8.3
+    commit: db10c3caccdbdb70a0f12ff699665d14d672de57
+    note: branch Retrobat-8.4.1
 roms_root:
   path: <RetroBat>\roms
   from_bios: ../roms
@@ -22,37 +22,37 @@ roms_root:
 case_sensitive: false
 hidden:
 - pattern: .*
-  source_ref: es es-app/src/SystemData.cpp:350
+  source_ref: es es-app/src/SystemData.cpp:359
 media:
 - name: artwork
-  source_ref: es es-app/src/SystemData.cpp:380
+  source_ref: es es-app/src/SystemData.cpp:389
 - name: media
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: medias
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: images
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: manuals
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: videos
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: assets
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: html_arrm
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: bezels
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: fonts
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: logs
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - name: screenshots
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 - pattern: downloaded_*
-  source_ref: es es-app/src/SystemData.cpp:400-403
+  source_ref: es es-app/src/SystemData.cpp:409-412
 notes:
 - ~ is the EmulationStation home, <RetroBat>\emulationstation, so ~\..\roms is <RetroBat>\roms beside
   <RetroBat>\bios.
 - Windows folders are case-insensitive.
-- A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:355).
-- 'Default core: the core marked default, else the first emulator''s first core (es es-app/src/SystemData.cpp:1923-1960).'
+- A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:364).
+- 'Default core: the core marked default, else the first emulator''s first core (es es-app/src/SystemData.cpp:1936-1973).'

@@ -1,7 +1,7 @@
 platform: ROCKNIX
-version: "20261101"
+version: "20261202"
 homepage: "https://rocknix.org"
-source: "https://raw.githubusercontent.com/ROCKNIX/distribution/20261101/projects/ROCKNIX/packages/rocknix/sources/scripts/rocknix-systems"
+source: "https://raw.githubusercontent.com/ROCKNIX/distribution/20261202/projects/ROCKNIX/packages/rocknix/sources/scripts/rocknix-systems"
 base_destination: bios
 hash_type: md5
 verification_mode: md5
@@ -9,10 +9,13 @@ cores:
 - "81"
 - DoubleCherryGB
 - a5200
+- aethersx2
+- aethersx2-sa
 - amiberry
 - arduous
 - ares
 - ares-sa
+- armgba
 - armsx2
 - armsx2-sa
 - atari800
@@ -36,15 +39,10 @@ cores:
 - bk
 - bluemsx
 - boom3
-- boom3_xp
 - bsnes
-- bsnes2014_accuracy
 - bsnes2014_balanced
-- bsnes2014_performance
 - bsnes_hd_beta
-- bsnes_mercury_accuracy
 - bsnes_mercury_balanced
-- bsnes_mercury_performance
 - cap32
 - cemu
 - cemu-sa
@@ -93,6 +91,7 @@ cores:
 - gw
 - gzdoom
 - gzdoom-sa
+- hakux-lr
 - handy
 - hatari
 - hatarisa
@@ -184,6 +183,8 @@ cores:
 - virtualjaguar
 - vita3k
 - vita3k-sa
+- vita3kplus
+- vita3kplus-sa
 - vitaquake2
 - vitaquake3
 - wasm4
@@ -192,8 +193,11 @@ cores:
 - xemu-sa
 - yabadabadoo
 - yabasanshiro
-- yabasanshiro-sa
+- yabasanshiro-pirry
+- yabasanshiro-pirry-sa
 standalone_cores:
+- aethersx2
+- aethersx2-sa
 - amiberry
 - ares
 - ares-sa
@@ -251,31 +255,27 @@ standalone_cores:
 - vice-sa
 - vita3k
 - vita3k-sa
+- vita3kplus
+- vita3kplus-sa
 - xemu
 - xemu-sa
-- yabasanshiro
-- yabasanshiro-sa
+- yabasanshiro-pirry
+- yabasanshiro-pirry-sa
 dual_mode_cores:
 - dolphin
 - dolphin-sa
-- duckstation
-- duckstation-sa
 - flycast
 - flycast-sa
 - hatari
 - hatarisa
 - melonds
 - melonds-sa
-- mupen64plus
-- mupen64plus-sa
 - ppsspp
 - ppsspp-sa
 - scummvm
 - scummvm-sa
 - skyemu
 - skyemu-sa
-- yabasanshiro
-- yabasanshiro-sa
 systems:
   microsoft-xbox:
     files:
@@ -284,12 +284,14 @@ systems:
       required: true
       md5: d49c52a4102f6df7bcf8d0617ac475ed
       native_system: xbox
+      native_path: bios/xemu/bios/mcpx_1.0.bin
       native_name: Microsoft Xbox
     - name: Complex_4627v1.03.bin
       destination: xemu/bios/Complex_4627v1.03.bin
       required: true
       md5: 21445c6f28fca7285b0f167ea770d1e5
       native_system: xbox
+      native_path: bios/xemu/bios/Complex_4627v1.03.bin
       native_name: Microsoft Xbox
     native_id: xbox
     name: Microsoft Xbox
@@ -300,18 +302,21 @@ systems:
       required: true
       md5: db92574caab77a7ec99d4605fd6f2450
       native_system: gamecube
+      native_path: bios/GC/EUR/IPL.bin
       native_name: Nintendo GameCube
     - name: IPL.bin
       destination: GC/JAP/IPL.bin
       required: true
       md5: b17148254a5799684c7d783206504926
       native_system: gamecube
+      native_path: bios/GC/JAP/IPL.bin
       native_name: Nintendo GameCube
     - name: IPL.bin
       destination: GC/USA/IPL.bin
       required: true
       md5: b17148254a5799684c7d783206504926
       native_system: gamecube
+      native_path: bios/GC/USA/IPL.bin
       native_name: Nintendo GameCube
     native_id: gamecube
     name: Nintendo GameCube
@@ -322,42 +327,49 @@ systems:
       required: true
       md5: 94bc5094607c5e6598d50472c52f27f2
       native_system: nds
+      native_path: bios/firmware.bin
       native_name: Nintendo DS
     - name: bios7.bin
       destination: bios7.bin
       required: true
       md5: df692a80a5b1bc90728bc3dfc76cd948
       native_system: nds
+      native_path: bios/bios7.bin
       native_name: Nintendo DS
     - name: bios9.bin
       destination: bios9.bin
       required: true
       md5: a392174eb3e572fed6447e956bde4b25
       native_system: nds
+      native_path: bios/bios9.bin
       native_name: Nintendo DS
     - name: dsi_bios7.bin
       destination: dsi_bios7.bin
       required: true
       md5: 559dae4ea78eb9d67702c56c1d791e81
       native_system: nds
+      native_path: bios/dsi_bios7.bin
       native_name: Nintendo DS
     - name: dsi_bios9.bin
       destination: dsi_bios9.bin
       required: true
       md5: 87b665fce118f76251271c3732532777
       native_system: nds
+      native_path: bios/dsi_bios9.bin
       native_name: Nintendo DS
     - name: dsi_firmware.bin
       destination: dsi_firmware.bin
       required: true
       md5: 74f23348012d7b3e1cc216c47192ffeb
       native_system: nds
+      native_path: bios/dsi_firmware.bin
       native_name: Nintendo DS
     - name: dsi_nand.bin
       destination: dsi_nand.bin
       required: true
       md5: d71edf897ddd06bf335feeb68edeb272
       native_system: nds
+      native_path: bios/dsi_nand.bin
       native_name: Nintendo DS
     native_id: nds
     name: Nintendo DS
@@ -368,6 +380,7 @@ systems:
       required: true
       md5: 32fbbd84168d3482956eb3c5051637f5
       native_system: gb
+      native_path: bios/gb_bios.bin
       native_name: Nintendo Gameboy
     native_id: gb
     name: Nintendo Gameboy
@@ -378,6 +391,7 @@ systems:
       required: true
       md5: a860e8c0b6d573d191e4ec7db1b1e4f6
       native_system: gba
+      native_path: bios/gba_bios.bin
       native_name: Nintendo Gameboy Advance
     native_id: gba
     name: Nintendo Gameboy Advance
@@ -388,6 +402,7 @@ systems:
       required: true
       md5: dbfce9db9deaa2567f6a84fde55f9680
       native_system: gbc
+      native_path: bios/gbc_bios.bin
       native_name: Nintendo Gameboy Color
     native_id: gbc
     name: Nintendo Gameboy Color
@@ -398,18 +413,21 @@ systems:
       required: true
       md5: e10c53c2f8b90bab96ead2d368858623
       native_system: dreamcast
+      native_path: bios/dc/dc_boot.bin
       native_name: Sega Dreamcast
     - name: dc_flash.bin
       destination: dc/dc_flash.bin
       required: true
       md5: 0a93f7940c455905bea6e392dfde92a4
       native_system: dreamcast
+      native_path: bios/dc/dc_flash.bin
       native_name: Sega Dreamcast
     - name: naomi_boot.bin
       destination: dc/naomi_boot.bin
       required: true
       md5: 3bffafac42a7767d8dcecf771f5552ba
       native_system: dreamcast
+      native_path: bios/dc/naomi_boot.bin
       native_name: Sega Dreamcast
     native_id: dreamcast
     name: Sega Dreamcast
@@ -420,6 +438,7 @@ systems:
       required: true
       md5: 672e104c3be3a238301aceffc3b23fd6
       native_system: gamegear
+      native_path: bios/bios.gg
       native_name: Sega Game Gear
     native_id: gamegear
     name: Sega Game Gear
@@ -430,6 +449,7 @@ systems:
       required: true
       md5: 840481177270d5642a14ca71ee72844c
       native_system: mastersystem
+      native_path: bios/bios.sms
       native_name: Sega Master System
     native_id: mastersystem
     name: Sega Master System
@@ -440,18 +460,21 @@ systems:
       required: true
       md5: e66fa1dc5820d254611fdcdba0662372
       native_system: segacd
+      native_path: bios/bios_CD_E.bin
       native_name: Sega CD
     - name: bios_CD_U.bin
       destination: bios_CD_U.bin
       required: true
       md5: 2efd74e3232ff260e371b99f84024f7f
       native_system: segacd
+      native_path: bios/bios_CD_U.bin
       native_name: Sega CD
     - name: bios_CD_J.bin
       destination: bios_CD_J.bin
       required: true
       md5: 278a9397d192149e84e820ac621a8edd
       native_system: segacd
+      native_path: bios/bios_CD_J.bin
       native_name: Sega CD
     native_id: segacd
     name: Sega CD
@@ -462,30 +485,35 @@ systems:
       required: true
       md5: 85ec9ca47d8f6807718151cbcca8b964
       native_system: saturn
+      native_path: bios/sega_101.bin
       native_name: Sega Saturn
     - name: mpr-17933.bin
       destination: mpr-17933.bin
       required: true
       md5: 3240872c70984b6cbfda1586cab68dbe
       native_system: saturn
+      native_path: bios/mpr-17933.bin
       native_name: Sega Saturn
     - name: mpr-18811-mx.ic1
       destination: mpr-18811-mx.ic1
       required: true
       md5: 255113ba943c92a54facd25a10fd780c
       native_system: saturn
+      native_path: bios/mpr-18811-mx.ic1
       native_name: Sega Saturn
     - name: mpr-19367-mx.ic1
       destination: mpr-19367-mx.ic1
       required: true
       md5: 1cd19988d1d72a3e7caa0b73234c96b4
       native_system: saturn
+      native_path: bios/mpr-19367-mx.ic1
       native_name: Sega Saturn
     - name: saturn_bios.bin
       destination: saturn_bios.bin
       required: true
       md5: af5828fdff51384f99b3c4926be27762
       native_system: saturn
+      native_path: bios/saturn_bios.bin
       native_name: Sega Saturn
     native_id: saturn
     name: Sega Saturn
@@ -496,42 +524,49 @@ systems:
       required: true
       md5: c53ca5908936d412331790f4426c6c33
       native_system: psx
+      native_path: bios/psxonpsp660.bin
       native_name: PSX
     - name: scph101.bin
       destination: scph101.bin
       required: true
       md5: 6e3735ff4c7dc899ee98981385f6f3d0
       native_system: psx
+      native_path: bios/scph101.bin
       native_name: PSX
     - name: scph1001.bin
       destination: scph1001.bin
       required: true
       md5: dc2b9bf8da62ec93e868cfd29f0d067d
       native_system: psx
+      native_path: bios/scph1001.bin
       native_name: PSX
     - name: scph5500.bin
       destination: scph5500.bin
       required: true
       md5: 8dd7d5296a650fac7319bce665a6a53c
       native_system: psx
+      native_path: bios/scph5500.bin
       native_name: PSX
     - name: scph5501.bin
       destination: scph5501.bin
       required: true
       md5: 490f666e1afb15b7362b406ed1cea246
       native_system: psx
+      native_path: bios/scph5501.bin
       native_name: PSX
     - name: scph5502.bin
       destination: scph5502.bin
       required: true
       md5: 32736f17079d0b2b7024407c39bd3050
       native_system: psx
+      native_path: bios/scph5502.bin
       native_name: PSX
     - name: scph7001.bin
       destination: scph7001.bin
       required: true
       md5: 1e68c231d0896b7eadcad1d7d8e76129
       native_system: psx
+      native_path: bios/scph7001.bin
       native_name: PSX
     native_id: psx
     name: PSX
@@ -542,12 +577,14 @@ systems:
       required: true
       md5: 21038400dc633070a78ad53090c53017
       native_system: ps2
+      native_path: bios/pcsx2/bios/ps2-0230a-20080220.bin
       native_name: PS2
     - name: ps2-0230a-20080220.bin
-      destination: armsx2/ps2-0230a-20080220.bin
+      destination: aethersx2/bios/ps2-0230a-20080220.bin
       required: true
       md5: 21038400dc633070a78ad53090c53017
       native_system: ps2
+      native_path: bios/aethersx2/bios/ps2-0230a-20080220.bin
       native_name: PS2
     native_id: ps2
     name: PS2
@@ -558,6 +595,7 @@ systems:
       required: true
       md5: a2b60b6ac1d2e49e230144345616927c
       native_system: ps3
+      native_path: bios/PS3UPDAT.PUP
       native_name: PS3
     native_id: ps3
     name: PS3
@@ -585,11 +623,12 @@ launchers:
     \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/S922X/retroarch.cfg:714-715,\
     \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/SM4450/retroarch.cfg:780-781,\
     \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/SM6115/retroarch.cfg:780-781,\
+    \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/SM6450/retroarch.cfg:780-781,\
     \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/SM8250/retroarch.cfg:780-781,\
     \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/SM8550/retroarch.cfg:780-781,\
     \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/SM8650/retroarch.cfg:780-781,\
     \ projects/ROCKNIX/packages/emulators/libretro/retroarch/sources/SM8750/retroarch.cfg:780-781,\
-    \ projects/ROCKNIX/packages/emulators/libretro/retroarch/package.mk:130"
+    \ projects/ROCKNIX/packages/emulators/libretro/retroarch/package.mk:127"
 - emulator: amiberry
   build: standalone
   kind: fixed_name
@@ -633,7 +672,7 @@ launchers:
   search_dir: /storage/roms/bios
   passes_to: symlink /usr/config/amiberry/kickstarts -> /storage/roms/bios
   fails_when_missing: false
-  source_ref: "projects/ROCKNIX/packages/emulators/standalone/amiberry/package.mk:36"
+  source_ref: "projects/ROCKNIX/packages/emulators/standalone/amiberry/package.mk:42"
 - emulator: amiberry
   build: standalone
   kind: passes_path
@@ -651,7 +690,7 @@ launchers:
   passes_to: symlink /storage/.config/amiberry/kickstarts -> /storage/roms/bios, copied
     with /usr/config/amiberry
   fails_when_missing: false
-  source_ref: "projects/ROCKNIX/packages/emulators/standalone/amiberry/package.mk:36,\
+  source_ref: "projects/ROCKNIX/packages/emulators/standalone/amiberry/package.mk:42,\
     \ projects/ROCKNIX/packages/emulators/standalone/amiberry/scripts/start_amiberry.sh:12,\
     \ 30, 51"
 - emulator: hatari
@@ -701,8 +740,8 @@ launchers:
   passes_to: melonDS.ini BIOS9Path, BIOS7Path, FirmwarePath, DSiNANDPath
   fails_when_missing: false
   depends_on_option: direct_boot = 0 sets ExternalBIOSEnable=1, otherwise 0
-  device: RK3399, RK3566, RK3576, RK3588, S922X, SDM845, SM4450, SM6115, SM8250, SM8550,
-    SM8650, SM8750
+  device: RK3399, RK3566, RK3576, RK3588, S922X, SDM845, SM4450, SM6115, SM6450, SM8250,
+    SM8550, SM8650, SM8750
   installs:
     path: /storage/.config/melonDS/melonDS.ini
     source_ref: "projects/ROCKNIX/packages/sysutils/systemd/scripts/userconfig-setup:13,\
@@ -747,7 +786,7 @@ launchers:
     \ projects/ROCKNIX/packages/emulators/standalone/dsperate-sa/config/RK3588/dsperate.ini:13-19,\
     \ projects/ROCKNIX/packages/emulators/standalone/dsperate-sa/config/S922X/dsperate.ini:13-19,\
     \ projects/ROCKNIX/packages/emulators/standalone/dsperate-sa/package.mk:21-22,\
-    \ projects/ROCKNIX/packages/emulators/standalone/dsperate-sa/scripts/start_dsperate.sh:190"
+    \ projects/ROCKNIX/packages/emulators/standalone/dsperate-sa/scripts/start_dsperate.sh:206"
 - emulator: nanoboyadvance
   build: standalone
   kind: fixed_name
@@ -785,6 +824,7 @@ launchers:
   overrides: []
   source_ref: "projects/ROCKNIX/packages/emulators/standalone/xemu-sa/config/AMD64/xemu.toml:28-31,\
     \ projects/ROCKNIX/packages/emulators/standalone/xemu-sa/config/SM4450/xemu.toml:29-32,\
+    \ projects/ROCKNIX/packages/emulators/standalone/xemu-sa/config/SM6450/xemu.toml:29-32,\
     \ projects/ROCKNIX/packages/emulators/standalone/xemu-sa/config/SM8250/xemu.toml:29-32,\
     \ projects/ROCKNIX/packages/emulators/standalone/xemu-sa/config/SM8550/xemu.toml:29-32,\
     \ projects/ROCKNIX/packages/emulators/standalone/xemu-sa/config/SM8650/xemu.toml:29-32,\
@@ -936,7 +976,7 @@ launchers:
   overrides: []
   source_ref: "projects/ROCKNIX/packages/emulators/standalone/mednafen/config/common/mednafen.template:570,\
     \ 9818-9820, 9824-9828, 9834-9836, projects/ROCKNIX/packages/emulators/standalone/mednafen/scripts/start_mednafen.sh:19-21"
-- emulator: yabasanshiro
+- emulator: yabasanshiro-pirry
   build: standalone
   kind: names_searched
   names:
@@ -950,9 +990,8 @@ launchers:
   search_dir: "/storage/roms/bios (recursive)"
   passes_to: yabasanshiro -b <first path found>
   fails_when_missing: false
-  depends_on_option: "use_hlebios = 1 (game, then platform)"
-  source_ref: "projects/ROCKNIX/packages/emulators/standalone/yabasanshiro-sa/scripts/start_yabasanshiro.sh:76,\
-    \ 82-92"
+  depends_on_option: "use_hlebios = 0 (game, then platform)"
+  source_ref: "projects/ROCKNIX/packages/emulators/standalone/yabasanshiro-pirry-sa/scripts/start_yabasanshiro-pirry.sh:76-88"
 - emulator: duckstation
   build: standalone
   kind: scans_dir
@@ -976,6 +1015,7 @@ launchers:
     \ projects/ROCKNIX/packages/emulators/standalone/duckstation-sa/config/RK3588/settings.ini:29-32,\
     \ projects/ROCKNIX/packages/emulators/standalone/duckstation-sa/config/S922X/settings.ini:136-139,\
     \ projects/ROCKNIX/packages/emulators/standalone/duckstation-sa/config/SM4450/settings.ini:29-32,\
+    \ projects/ROCKNIX/packages/emulators/standalone/duckstation-sa/config/SM6450/settings.ini:29-32,\
     \ projects/ROCKNIX/packages/emulators/standalone/duckstation-sa/package.mk:33"
 - emulator: armsx2
   build: standalone

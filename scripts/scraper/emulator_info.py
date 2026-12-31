@@ -62,7 +62,7 @@ class When:
 
     `symbol` is a Kconfig symbol (register-if-kconfig), `variable` and
     `values` a make variable and the words it is compared with
-    (register-if-one-of), `negated` the -if-not and -if-none-of forms.
+    (register-if-one-of), `negated` the forms named if-not and if-none-of.
     """
 
     symbol: str = ""

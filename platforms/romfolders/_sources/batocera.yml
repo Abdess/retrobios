@@ -3,45 +3,46 @@ platform: batocera
 format: batocera-es
 params:
   es_systems: package/batocera/emulationstation/batocera-es-system/es_systems.yml
-  configgen_dir: package/batocera/core/batocera-configgen/configs
+  defaults: python-src/batocera-launch/resources/defaults/config.yml
 sources:
   os:
     repo: https://github.com/batocera-linux/batocera.linux
-    commit: 155c2d8d304cbb53db52e9479dcf683392821d5c
-    tag: batocera-43.1
+    commit: a3638a92778e8c4a7d2e69fc329ca77e6c901e90
+    tag: batocera-44
   es:
     repo: https://github.com/batocera-linux/batocera-emulationstation
-    commit: 2c29a330e487210a7d51ad2650bb7b280ea44c86
+    commit: 04b2a9e6cee66e1b89434b8a2cfa23d952875e53
     note: pinned by package/batocera/emulationstation/batocera-emulationstation/batocera-emulationstation.mk
 roms_root:
   path: /userdata/roms
   from_bios: ../roms
-  source_ref: os python-src/batocera-es-system/batocera_es_system/es_systems.py:27,76-80
+  source_ref: os python-src/batocera-es-system/batocera_es_system/es_systems.py:49,99-103
 case_sensitive: null
 hidden:
   - pattern: .*
-    source_ref: es es-core/src/utils/FileSystemUtil.cpp:418; es es-app/src/SystemData.cpp:325
+    source_ref: es es-core/src/utils/FileSystemUtil.cpp:419; es es-app/src/SystemData.cpp:350
 media:
   - name: artwork
-    source_ref: es es-app/src/SystemData.cpp:355
+    source_ref: es es-app/src/SystemData.cpp:380
   - name: media
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - name: medias
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - name: images
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - name: manuals
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - name: videos
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - name: assets
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - name: bezels
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - name: screenshots
-    source_ref: es es-app/src/SystemData.cpp:375
+    source_ref: es es-app/src/SystemData.cpp:400
   - pattern: downloaded_*
-    source_ref: es es-app/src/SystemData.cpp:378
+    source_ref: es es-app/src/SystemData.cpp:403
 notes:
-  - A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:330-336).
-  - The default core is configgen's, the board file before configgen-defaults.yml (os python-src/batocera-es-system/batocera_es_system/shared.py:193-198).
+  - A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:355-361).
+  - The default core is the launcher's, the board file before config.yml (os python-src/batocera-es-system/batocera_es_system/shared.py:183-188).
+  - A folder accepts the extensions any core registered for its system reads (os python-src/batocera-es-system/batocera_es_system/registry.py:730-741; os python-src/batocera-es-system/batocera_es_system/es_systems.py:53-54,105-107).

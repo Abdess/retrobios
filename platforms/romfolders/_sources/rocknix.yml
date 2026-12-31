@@ -9,33 +9,33 @@ params:
 sources:
   os:
     repo: https://github.com/ROCKNIX/distribution
-    commit: cefc14339a4ae18c02bb69888f27835e50664b60
-    tag: '20261101'
+    commit: 1f458414f03e0ae6ce946c742f1580d1421c93b8
+    tag: '20261202'
   es:
     repo: https://github.com/ROCKNIX/emulationstation-next
-    commit: f6c542872e3850c5f432929ead219547a897cd4a
+    commit: 1e0e53678031a465d867695c5631c88481ccdcd6
     note: EmulationStation pinned by the ui/emulationstation package.mk PKG_VERSION
 roms_root:
   path: /storage/roms
   from_bios: ..
-  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:152
+  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:151
 case_sensitive: null
 skip:
 - name: bezels
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:149
+  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:148
 - name: bios
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:152
+  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:151
 - name: music
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:155
+  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:154
 - name: savestates
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:158
+  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:157
 - name: themes
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:161
+  source_ref: os projects/ROCKNIX/packages/virtual/emulators/package.mk:160
 hidden:
 - pattern: .*
   source_ref: es es-app/src/SystemData.cpp:340

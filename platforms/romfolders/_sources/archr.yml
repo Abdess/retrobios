@@ -9,56 +9,52 @@ params:
 sources:
   os:
     repo: https://github.com/archr-linux/Arch-R
-    commit: dbd45d454f0fea1e61c0b35e429f6be18f3e997e
-  es:
-    repo: https://github.com/archr-linux/emulationstation-next
-    commit: f25c4475a348f534de8ff724e9e42808b7a80a12
-    note: EmulationStation pinned by the ui/emulationstation package.mk PKG_VERSION
+    commit: 870721f9185714c6800494750d84864fea504e11
+    tag: v3.3.1
+  fe:
+    repo: https://github.com/archr-linux/archr-launcher
+    commit: 6ac8d09056328652c20a0b5fa05880520d8337c3
+    note: launcher pinned by the ui/archr-launcher package.mk PKG_VERSION
 roms_root:
   path: /storage/roms
   from_bios: ..
-  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:130
+  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:140
 case_sensitive: null
 skip:
 - name: bezels
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:127
+  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:137
 - name: bios
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:130
-- name: music
-  reason: created by the emulators package, holds no game
-  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:133
+  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:140
 - name: savestates
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:136
+  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:146
 - name: themes
   reason: created by the emulators package, holds no game
-  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:139
+  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:149
+- name: screenshots
+  reason: created by the emulators package, holds no game
+  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:153
+- name: retroarch-import
+  reason: created by the emulators package, holds no game
+  source_ref: os projects/ArchR/packages/virtual/emulators/package.mk:158
 hidden:
 - pattern: .*
-  source_ref: es es-app/src/SystemData.cpp:272
-- pattern: ._*
-  source_ref: es es-app/src/SystemData.cpp:266-268
+  source_ref: fe crates/archr-index/src/games.rs:218-220
 media:
-- name: artwork
-  source_ref: es es-app/src/SystemData.cpp:302
 - name: media
-  source_ref: es es-app/src/SystemData.cpp:323
-- name: medias
-  source_ref: es es-app/src/SystemData.cpp:323
+  source_ref: fe crates/archr-index/src/games.rs:195-200
 - name: images
-  source_ref: es es-app/src/SystemData.cpp:323
-- name: manuals
-  source_ref: es es-app/src/SystemData.cpp:323
+  source_ref: fe crates/archr-index/src/games.rs:195-200
 - name: videos
-  source_ref: es es-app/src/SystemData.cpp:323
-- name: assets
-  source_ref: es es-app/src/SystemData.cpp:323
-- pattern: downloaded_*
-  source_ref: es es-app/src/SystemData.cpp:323
+  source_ref: fe crates/archr-index/src/games.rs:195-200
+- name: manuals
+  source_ref: fe crates/archr-index/src/games.rs:195-200
+- name: downloaded_images
+  source_ref: fe crates/archr-index/src/games.rs:195-200
 notes:
 - 'The BIOS folder is /storage/roms/bios, inside the roms root: the scan skips it.'
-- A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:283).
+- A file is a game only when its lowercased extension is in the folder's list (fe crates/archr-index/src/games.rs:250-253).
 - Each folder comes from SYSTEM_PATH of config/emulators/<system>.conf, written by add_es_system for every
   system the emulators package adds.

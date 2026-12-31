@@ -10,17 +10,18 @@ params:
 sources:
   os:
     repo: https://github.com/Rparadise-Team/Koriki
-    commit: 8513071c9bcffe9603ec3b3b760ad9385906a6a5
+    commit: ede9c3bcefb10c791624ee8d6c612f28c4a8e983
+    tag: v1.7.2
 roms_root:
   path: /mnt/SDCARD/Roms
   from_bios: ../Roms
-  source_ref: os base/.simplemenu/section_groups/apps%20and%20games.ini:4
+  source_ref: os base/.simplemenu/section_groups/apps%20and%20games.ini:6
 case_sensitive: false
-case_ref: os src/simplemenu-beta/src/logic/logic.c:566-575
+case_ref: os src/simplemenu-beta/src/logic/logic.c:570-579
 media:
   - name: Imgs
-    source_ref: os src/simplemenu-beta/src/logic/logic.c:760-775
+    source_ref: os base/.simplemenu/config.ini:2; os src/simplemenu-beta/src/logic/logic.c:764-779
 notes:
-  - SimpleMenu lists only files whose extension is in romExts, compared case-insensitively (os src/simplemenu-beta/src/logic/logic.c:990-1005).
-  - The first launcher of execs is the active one (os src/simplemenu-beta/src/logic/config.c:1127).
+  - SimpleMenu lists only files whose extension is in romExts, compared case-insensitively (os src/simplemenu-beta/src/logic/logic.c:994-1009).
+  - The first launcher of execs is the active one (os src/simplemenu-beta/src/logic/config.c:1178).
   - The shipped SimpleMenu binary is built from a submodule this tree does not hold. The in-tree copy src/simplemenu-beta was read.

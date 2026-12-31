@@ -1,7 +1,7 @@
 platform: RetroBat
-version: 8.3.1
+version: 8.4.1
 homepage: "https://www.retrobat.org"
-source: "https://raw.githubusercontent.com/RetroBat-Official/emulatorlauncher/ca486005f598551600d04a33b3156a5d764368d6/batocera-systems/Resources/batocera-systems.json"
+source: "https://raw.githubusercontent.com/RetroBat-Official/emulatorlauncher/e50f0757b661ceaf494328fab30e071d5c3d5ed1/batocera-systems/Resources/batocera-systems.json"
 base_destination: bios
 hash_type: md5
 verification_mode: md5
@@ -14,6 +14,7 @@ cores:
 - amiarcadia
 - amiberry
 - amigaforever
+- anybor
 - applewin
 - arcadeduck
 - arcadeflashweb
@@ -22,6 +23,7 @@ cores:
 - ares
 - atari800
 - azahar
+- azahar-plus
 - b2
 - bennugd
 - bigpemu
@@ -30,7 +32,6 @@ cores:
 - blastem
 - bluemsx
 - boom3
-- boom3_xp
 - bsnes
 - bsnes-jg
 - bsnes_hd_beta
@@ -91,9 +92,12 @@ cores:
 - frodo
 - fuse
 - gambatte
+- gearboy
 - gearcoleco
 - geargrafx
+- gearlynx
 - gearsystem
+- geartowns
 - gemrb
 - genesis_plus_gx
 - genesis_plus_gx_expanded
@@ -108,6 +112,7 @@ cores:
 - gzdoom
 - handy
 - hatari
+- hatari2014
 - hatarib
 - hbmame
 - holani
@@ -119,6 +124,7 @@ cores:
 - jynx
 - jzintv
 - kega-fusion
+- keisho
 - kronos
 - linuxloader
 - love
@@ -152,9 +158,12 @@ cores:
 - mednafen_wswan
 - melonds
 - melondsds
+- melondsds_splitscreen
 - mesen
 - mesen-s
 - mgba
+- mgba_splitscreen
+- model3-vulkan
 - mugen
 - mupen64
 - mupen64plus_next
@@ -166,7 +175,9 @@ cores:
 - np2kai
 - nxengine
 - o2em
+- odin
 - openbor
+- opencdi
 - opengoal
 - openjazz
 - openlara
@@ -185,8 +196,10 @@ cores:
 - picodrive
 - pinballfx
 - play
+- playdiaemu
 - pocketcdg
 - pokemini
+- pom2
 - potator
 - powerbomberman
 - ppsspp
@@ -201,6 +214,7 @@ cores:
 - race
 - raine
 - raze
+- recomplauncher
 - redream
 - reminiscence
 - retro8
@@ -216,6 +230,7 @@ cores:
 - simcoupe
 - simple64
 - singe2
+- sm2
 - snes9x
 - snes9x2005
 - soh
@@ -242,6 +257,7 @@ cores:
 - tyrquake
 - uzdoom
 - uzem
+- v_bear
 - vecx
 - vice_x128
 - vice_x64
@@ -264,6 +280,7 @@ cores:
 - winuae
 - x1
 - xash3d
+- xbased
 - xemu
 - xemu-chihiro
 - xenia
@@ -277,6 +294,8 @@ cores:
 - yuzu
 - zaccariapinball
 - zc255
+- zcdi
+- zesarpcw
 - zesarux
 - zinc
 - zquestclassic
@@ -290,6 +309,7 @@ standalone_cores:
 - arcadeflashweb
 - ares
 - azahar
+- azahar-plus
 - bigpemu
 - bizhawk
 - blastem
@@ -338,6 +358,7 @@ standalone_cores:
 - jynx
 - jzintv
 - kega-fusion
+- keisho
 - kronos
 - linuxloader
 - love
@@ -349,10 +370,13 @@ standalone_cores:
 - melonds
 - mesen
 - mgba
+- model3-vulkan
 - mugen
 - mupen64
 - nosgba
+- odin
 - openbor
+- opencdi
 - opengoal
 - openjazz
 - openmsx
@@ -365,6 +389,7 @@ standalone_cores:
 - pico8
 - pinballfx
 - play
+- pom2
 - powerbomberman
 - ppsspp
 - project64
@@ -372,6 +397,7 @@ standalone_cores:
 - quiverlauncher
 - raine
 - raze
+- recomplauncher
 - redream
 - rpcs3
 - rtcw
@@ -406,6 +432,7 @@ standalone_cores:
 - windows
 - winuae
 - xash3d
+- xbased
 - xemu
 - xemu-chihiro
 - xenia
@@ -429,12 +456,12 @@ dual_mode_cores:
 - dolphin
 - fbneo
 - flycast
-- hatari
 - kronos
 - melonds
 - mesen
 - mgba
 - pcsx2
+- pom2
 - ppsspp
 - scummvm
 - snes9x
@@ -447,26 +474,111 @@ systems:
     files:
     - name: panafz1.bin
       destination: panafz1.bin
-      required: true
+      required: false
       md5: f47264dd47fe30f73ab3c010015c155b
       native_system: 3do
       native_path: bios/panafz1.bin
       native_name: 3DO
+    - name: panafz1j.bin
+      destination: panafz1j.bin
+      required: false
+      md5: a496cfdded3da562759be3561317b605
+      native_system: 3do
+      native_path: bios/panafz1j.bin
+      native_name: 3DO
+    - name: panafz1j-norsa.bin
+      destination: panafz1j-norsa.bin
+      required: false
+      md5: f6c71de7470d16abe4f71b1444883dc8
+      native_system: 3do
+      native_path: bios/panafz1j-norsa.bin
+      native_name: 3DO
     - name: panafz10.bin
       destination: panafz10.bin
-      required: true
+      required: false
       md5: 51f2f43ae2f3508a14d9f56597e2d3ce
       native_system: 3do
       native_path: bios/panafz10.bin
       native_name: 3DO
+    - name: panafz10-norsa.bin
+      destination: panafz10-norsa.bin
+      required: false
+      md5: 1477bda80dc33731a65468c1f5bcbee9
+      native_system: 3do
+      native_path: bios/panafz10-norsa.bin
+      native_name: 3DO
+    - name: panafz10e-anvil.bin
+      destination: panafz10e-anvil.bin
+      required: false
+      md5: a48e6746bd7edec0f40cff078f0bb19f
+      native_system: 3do
+      native_path: bios/panafz10e-anvil.bin
+      native_name: 3DO
+    - name: panafz10e-anvil-norsa.bin
+      destination: panafz10e-anvil-norsa.bin
+      required: false
+      md5: cf11bbb5a16d7af9875cca9de9a15e09
+      native_system: 3do
+      native_path: bios/panafz10e-anvil-norsa.bin
+      native_name: 3DO
     - name: goldstar.bin
       destination: goldstar.bin
-      required: true
+      required: false
       md5: 8639fd5e549bd6238cfee79e3e749114
       native_system: 3do
       native_path: bios/goldstar.bin
       native_name: 3DO
+    - name: sanyotry.bin
+      destination: sanyotry.bin
+      required: false
+      md5: 35fa1a1ebaaeea286dc5cd15487c13ea
+      native_system: 3do
+      native_path: bios/sanyotry.bin
+      native_name: 3DO
+    - name: 3do_arcade_saot.bin
+      destination: 3do_arcade_saot.bin
+      required: false
+      md5: 8970fc987ab89a7f64da9f8a8c4333ff
+      native_system: 3do
+      native_path: bios/3do_arcade_saot.bin
+      native_name: 3DO
+    - name: panafz1-kanji.bin
+      destination: panafz1-kanji.bin
+      required: false
+      md5: b8dc97f778a6245c58e064b0312e8281
+      native_system: 3do
+      native_path: bios/panafz1-kanji.bin
+      native_name: 3DO
+    - name: panafz1j-kanji.bin
+      destination: panafz1j-kanji.bin
+      required: false
+      md5: c23fb5d5e6bb1c240d02cf968972be37
+      native_system: 3do
+      native_path: bios/panafz1j-kanji.bin
+      native_name: 3DO
+    - name: panafz10ja-anvil-kanji.bin
+      destination: panafz10ja-anvil-kanji.bin
+      required: false
+      md5: 428577250f43edc902ea239c50d2240d
+      native_system: 3do
+      native_path: bios/panafz10ja-anvil-kanji.bin
+      native_name: 3DO
     name: 3DO
+  3ds:
+    files:
+    - name: aes_keys.txt
+      destination: aes_keys.txt
+      required: false
+      native_system: 3ds
+      native_path: bios/aes_keys.txt
+      native_name: Nintendo 3DS
+    - name: seeddb.bin
+      destination: seeddb.bin
+      required: false
+      native_system: 3ds
+      native_path: bios/seeddb.bin
+      native_name: Nintendo 3DS
+    name: Nintendo 3DS
   adam:
     files:
     - name: adam.zip
@@ -517,6 +629,25 @@ systems:
       native_system: adam
       native_path: bios/mame/hash/adam_flop.xml
       native_name: Coleco Adam
+    - name: colecovision.rom
+      destination: colecovision.rom
+      required: false
+      md5: 2c66f5911e5b42b8ebe113403548eee7
+      native_system: adam
+      native_path: bios/colecovision.rom
+      native_name: Coleco Adam
+    - name: eos.rom
+      destination: eos.rom
+      required: false
+      native_system: adam
+      native_path: bios/eos.rom
+      native_name: Coleco Adam
+    - name: writer.rom
+      destination: writer.rom
+      required: false
+      native_system: adam
+      native_path: bios/writer.rom
+      native_name: Coleco Adam
     name: Coleco Adam
   entex-advision:
     files:
@@ -535,26 +666,86 @@ systems:
     name: Adventure Vision
   commodore-amiga:
     files:
-    - name: kick33180.A500
-      destination: kick33180.A500
-      required: true
-      md5: 85ad74194e87c08904327de1a9443b7a
-      native_system: amiga500
-      native_path: bios/kick33180.A500
-      native_name: Amiga 500
     - name: kick34005.A500
       destination: kick34005.A500
       required: true
       md5: 82a21c1890cae844b3df741f2762d48d
       native_system: amiga500
       native_path: bios/kick34005.A500
+      group: ks13
+      native_name: Amiga 500
+    - name: amiga-os-130.rom
+      destination: amiga-os-130.rom
+      required: true
+      native_system: amiga500
+      native_path: bios/amiga-os-130.rom
+      group: ks13
+      native_name: Amiga 500
+    - name: kick33180.A500
+      destination: kick33180.A500
+      required: false
+      md5: 85ad74194e87c08904327de1a9443b7a
+      native_system: amiga500
+      native_path: bios/kick33180.A500
+      group: ks12
+      native_name: Amiga 500
+    - name: amiga-os-120.rom
+      destination: amiga-os-120.rom
+      required: false
+      native_system: amiga500
+      native_path: bios/amiga-os-120.rom
+      group: ks12
       native_name: Amiga 500
     - name: kick37175.A500
       destination: kick37175.A500
-      required: true
+      required: false
       md5: dc10d7bdd1b6f450773dfb558477c230
       native_system: amiga500
       native_path: bios/kick37175.A500
+      group: ks204
+      native_name: Amiga 500
+    - name: amiga-os-204.rom
+      destination: amiga-os-204.rom
+      required: false
+      native_system: amiga500
+      native_path: bios/amiga-os-204.rom
+      group: ks204
+      native_name: Amiga 500
+    - name: kick40063.A600
+      destination: kick40063.A600
+      required: false
+      md5: e40a5dfb3d017ba8779faba30cbd1c8e
+      native_system: amiga500
+      native_path: bios/kick40063.A600
+      group: ks31a600
+      native_name: Amiga 500
+    - name: amiga-os-310-a600.rom
+      destination: amiga-os-310-a600.rom
+      required: false
+      native_system: amiga500
+      native_path: bios/amiga-os-310-a600.rom
+      group: ks31a600
+      native_name: Amiga 500
+    - name: kick40068.A1200
+      destination: kick40068.A1200
+      required: false
+      md5: 646773759326fbac3b2311fd8c8793ee
+      native_system: amiga500
+      native_path: bios/kick40068.A1200
+      group: ks31a1200
+      native_name: Amiga 500
+    - name: amiga-os-310-a1200.rom
+      destination: amiga-os-310-a1200.rom
+      required: false
+      native_system: amiga500
+      native_path: bios/amiga-os-310-a1200.rom
+      group: ks31a1200
+      native_name: Amiga 500
+    - name: rom.key
+      destination: rom.key
+      required: false
+      native_system: amiga500
+      native_path: bios/rom.key
       native_name: Amiga 500
     - name: kick40068.A1200
       destination: kick40068.A1200
@@ -562,6 +753,50 @@ systems:
       md5: 646773759326fbac3b2311fd8c8793ee
       native_system: amiga1200
       native_path: bios/kick40068.A1200
+      group: ks31a1200
+      native_name: Amiga 1200
+    - name: amiga-os-310-a1200.rom
+      destination: amiga-os-310-a1200.rom
+      required: true
+      native_system: amiga1200
+      native_path: bios/amiga-os-310-a1200.rom
+      group: ks31a1200
+      native_name: Amiga 1200
+    - name: kick34005.A500
+      destination: kick34005.A500
+      required: false
+      md5: 82a21c1890cae844b3df741f2762d48d
+      native_system: amiga1200
+      native_path: bios/kick34005.A500
+      group: ks13
+      native_name: Amiga 1200
+    - name: amiga-os-130.rom
+      destination: amiga-os-130.rom
+      required: false
+      native_system: amiga1200
+      native_path: bios/amiga-os-130.rom
+      group: ks13
+      native_name: Amiga 1200
+    - name: kick40063.A600
+      destination: kick40063.A600
+      required: false
+      md5: e40a5dfb3d017ba8779faba30cbd1c8e
+      native_system: amiga1200
+      native_path: bios/kick40063.A600
+      group: ks31a600
+      native_name: Amiga 1200
+    - name: amiga-os-310-a600.rom
+      destination: amiga-os-310-a600.rom
+      required: false
+      native_system: amiga1200
+      native_path: bios/amiga-os-310-a600.rom
+      group: ks31a600
+      native_name: Amiga 1200
+    - name: rom.key
+      destination: rom.key
+      required: false
+      native_system: amiga1200
+      native_path: bios/rom.key
       native_name: Amiga 1200
     - name: kick40068.A4000
       destination: kick40068.A4000
@@ -569,13 +804,65 @@ systems:
       md5: 9bdedde6a4f33555b4a270c8ca53297d
       native_system: amiga4000
       native_path: bios/kick40068.A4000
+      group: ks31a4000
       native_name: Amiga 4000
-    - name: kick40060.CD32.ext
-      destination: kick40060.CD32.ext
+    - name: amiga-os-310-a4000.rom
+      destination: amiga-os-310-a4000.rom
       required: true
-      md5: bb72565701b1b6faece07d68ea5da639
+      native_system: amiga4000
+      native_path: bios/amiga-os-310-a4000.rom
+      group: ks31a4000
+      native_name: Amiga 4000
+    - name: kick34005.A500
+      destination: kick34005.A500
+      required: false
+      md5: 82a21c1890cae844b3df741f2762d48d
+      native_system: amiga4000
+      native_path: bios/kick34005.A500
+      group: ks13
+      native_name: Amiga 4000
+    - name: amiga-os-130.rom
+      destination: amiga-os-130.rom
+      required: false
+      native_system: amiga4000
+      native_path: bios/amiga-os-130.rom
+      group: ks13
+      native_name: Amiga 4000
+    - name: kick40068.A1200
+      destination: kick40068.A1200
+      required: false
+      md5: 646773759326fbac3b2311fd8c8793ee
+      native_system: amiga4000
+      native_path: bios/kick40068.A1200
+      group: ks31a1200
+      native_name: Amiga 4000
+    - name: amiga-os-310-a1200.rom
+      destination: amiga-os-310-a1200.rom
+      required: false
+      native_system: amiga4000
+      native_path: bios/amiga-os-310-a1200.rom
+      group: ks31a1200
+      native_name: Amiga 4000
+    - name: rom.key
+      destination: rom.key
+      required: false
+      native_system: amiga4000
+      native_path: bios/rom.key
+      native_name: Amiga 4000
+    - name: kick34005.A500
+      destination: kick34005.A500
+      required: true
+      md5: 82a21c1890cae844b3df741f2762d48d
       native_system: amigacdtv
-      native_path: bios/kick40060.CD32.ext
+      native_path: bios/kick34005.A500
+      group: ks13
+      native_name: Amiga CDTV
+    - name: amiga-os-130.rom
+      destination: amiga-os-130.rom
+      required: true
+      native_system: amigacdtv
+      native_path: bios/amiga-os-130.rom
+      group: ks13
       native_name: Amiga CDTV
     - name: kick34005.CDTV
       destination: kick34005.CDTV
@@ -583,22 +870,72 @@ systems:
       md5: 89da1838a24460e4b93f4f0c5d92d48d
       native_system: amigacdtv
       native_path: bios/kick34005.CDTV
+      group: cdtvext
       native_name: Amiga CDTV
-    - name: kick40060.CD32.ext
-      destination: kick40060.CD32.ext
+    - name: amiga-os-130-cdtv-ext.rom
+      destination: amiga-os-130-cdtv-ext.rom
       required: true
-      md5: bb72565701b1b6faece07d68ea5da639
-      native_system: amigacd32
-      native_path: bios/kick40060.CD32.ext
-      native_name: Amiga CD32
+      native_system: amigacdtv
+      native_path: bios/amiga-os-130-cdtv-ext.rom
+      group: cdtvext
+      native_name: Amiga CDTV
+    - name: rom.key
+      destination: rom.key
+      required: false
+      native_system: amigacdtv
+      native_path: bios/rom.key
+      native_name: Amiga CDTV
     - name: kick40060.CD32
       destination: kick40060.CD32
       required: true
       md5: 5f8924d013dd57a89cf349f4cdedc6b1
       native_system: amigacd32
       native_path: bios/kick40060.CD32
+      group: cd32
       native_name: Amiga CD32
-    name: Amiga CD32
+    - name: amiga-os-310-cd32.rom
+      destination: amiga-os-310-cd32.rom
+      required: true
+      native_system: amigacd32
+      native_path: bios/amiga-os-310-cd32.rom
+      group: cd32
+      native_name: Amiga CD32
+    - name: kick40060.CD32.ext
+      destination: kick40060.CD32.ext
+      required: true
+      md5: bb72565701b1b6faece07d68ea5da639
+      native_system: amigacd32
+      native_path: bios/kick40060.CD32.ext
+      group: cd32ext
+      native_name: Amiga CD32
+    - name: amiga-os-310-cd32-ext.rom
+      destination: amiga-os-310-cd32-ext.rom
+      required: true
+      native_system: amigacd32
+      native_path: bios/amiga-os-310-cd32-ext.rom
+      group: cd32ext
+      native_name: Amiga CD32
+    - name: kick40068.A1200
+      destination: kick40068.A1200
+      required: false
+      md5: 646773759326fbac3b2311fd8c8793ee
+      native_system: amigacd32
+      native_path: bios/kick40068.A1200
+      group: ks31a1200
+      native_name: Amiga CD32
+    - name: amiga-os-310-a1200.rom
+      destination: amiga-os-310-a1200.rom
+      required: false
+      native_system: amigacd32
+      native_path: bios/amiga-os-310-a1200.rom
+      group: ks31a1200
+      native_name: Amiga CD32
+    - name: rom.key
+      destination: rom.key
+      required: false
+      native_system: amigacd32
+      native_path: bios/rom.key
+      native_name: Amiga CD32
   apfm1000:
     files:
     - name: apfm1000.zip
@@ -616,123 +953,249 @@ systems:
     name: APF M-1000
   apple-ii:
     files:
-    - name: apple2.zip
-      destination: apple2.zip
-      required: true
-      native_system: apple2
-      native_path: bios/apple2.zip
-      native_name: Apple II
     - name: apple2e.zip
       destination: apple2e.zip
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/apple2e.zip
       native_name: Apple II
     - name: apple2ee.zip
       destination: apple2ee.zip
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/apple2ee.zip
       native_name: Apple II
+    - name: apple2.zip
+      destination: apple2.zip
+      required: false
+      native_system: apple2
+      native_path: bios/apple2.zip
+      native_name: Apple II
     - name: apple2p.zip
       destination: apple2p.zip
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/apple2p.zip
       native_name: Apple II
     - name: a2diskiing.zip
       destination: a2diskiing.zip
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/a2diskiing.zip
       native_name: Apple II
-    - name: votrsc01a.zip
-      destination: votrsc01a.zip
-      required: true
-      native_system: apple2
-      native_path: bios/votrsc01a.zip
-      native_name: Apple II
-    - name: votrsc01.zip
-      destination: votrsc01.zip
-      required: true
-      native_system: apple2
-      native_path: bios/votrsc01.zip
-      native_name: Apple II
     - name: d2fdc.zip
       destination: d2fdc.zip
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/d2fdc.zip
       native_name: Apple II
-    - name: AppleIIe_DiskII.rom
-      destination: AppleIIe_DiskII.rom
-      required: true
+    - name: votrsc01a.zip
+      destination: votrsc01a.zip
+      required: false
       native_system: apple2
-      native_path: bios/AppleIIe_DiskII.rom
+      native_path: bios/votrsc01a.zip
       native_name: Apple II
-    - name: AppleIIe.rom
-      destination: AppleIIe.rom
-      required: true
+    - name: a2cffa2.zip
+      destination: a2cffa2.zip
+      required: false
       native_system: apple2
-      native_path: bios/AppleIIe.rom
-      native_name: Apple II
-    - name: apple2-int-auto.rom
-      destination: apple2-int-auto.rom
-      required: true
-      native_system: apple2
-      native_path: bios/apple2-int-auto.rom
+      native_path: bios/a2cffa2.zip
       native_name: Apple II
     - name: apple2-asoft-auto.rom
       destination: apple2-asoft-auto.rom
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/apple2-asoft-auto.rom
       native_name: Apple II
-    - name: disk2-13boot.rom
-      destination: disk2-13boot.rom
-      required: true
+    - name: apple2-int-auto.rom
+      destination: apple2-int-auto.rom
+      required: false
       native_system: apple2
-      native_path: bios/disk2-13boot.rom
-      native_name: Apple II
-    - name: disk2-13seq.rom
-      destination: disk2-13seq.rom
-      required: true
-      native_system: apple2
-      native_path: bios/disk2-13seq.rom
+      native_path: bios/apple2-int-auto.rom
       native_name: Apple II
     - name: disk2-16boot.rom
       destination: disk2-16boot.rom
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/disk2-16boot.rom
       native_name: Apple II
     - name: disk2-16seq.rom
       destination: disk2-16seq.rom
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/disk2-16seq.rom
       native_name: Apple II
+    - name: disk2-13boot.rom
+      destination: disk2-13boot.rom
+      required: false
+      native_system: apple2
+      native_path: bios/disk2-13boot.rom
+      native_name: Apple II
+    - name: disk2-13seq.rom
+      destination: disk2-13seq.rom
+      required: false
+      native_system: apple2
+      native_path: bios/disk2-13seq.rom
+      native_name: Apple II
+    - name: AppleIIe.rom
+      destination: AppleIIe.rom
+      required: false
+      native_system: apple2
+      native_path: bios/AppleIIe.rom
+      native_name: Apple II
+    - name: AppleIIe_DiskII.rom
+      destination: AppleIIe_DiskII.rom
+      required: false
+      native_system: apple2
+      native_path: bios/AppleIIe_DiskII.rom
+      native_name: Apple II
+    - name: apple2e.rom
+      destination: pom2/apple2e.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2e.rom
+      native_name: Apple II
+    - name: apple2e_char.rom
+      destination: pom2/apple2e_char.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2e_char.rom
+      native_name: Apple II
+    - name: disk2.rom
+      destination: pom2/disk2.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/disk2.rom
+      native_name: Apple II
+    - name: diskii_p6.rom
+      destination: pom2/diskii_p6.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/diskii_p6.rom
+      native_name: Apple II
+    - name: apple2o.rom
+      destination: pom2/apple2o.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2o.rom
+      native_name: Apple II
+    - name: apple2.rom
+      destination: pom2/apple2.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2.rom
+      native_name: Apple II
+    - name: apple2p.rom
+      destination: pom2/apple2p.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2p.rom
+      native_name: Apple II
+    - name: apple2_char.rom
+      destination: pom2/apple2_char.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2_char.rom
+      native_name: Apple II
+    - name: apple2e_unenh.rom
+      destination: pom2/apple2e_unenh.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2e_unenh.rom
+      native_name: Apple II
+    - name: 342-0135-b.64.rom
+      destination: pom2/342-0135-b.64.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/342-0135-b.64.rom
+      native_name: Apple II
+    - name: apple2e_char_2k.rom
+      destination: pom2/apple2e_char_2k.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2e_char_2k.rom
+      native_name: Apple II
+    - name: 342-0133-a.chr.rom
+      destination: pom2/342-0133-a.chr.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/342-0133-a.chr.rom
+      native_name: Apple II
+    - name: apple2c-32Kv0.rom
+      destination: pom2/apple2c-32Kv0.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2c-32Kv0.rom
+      native_name: Apple II
+    - name: apple2c-16K.rom
+      destination: pom2/apple2c-16K.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2c-16K.rom
+      native_name: Apple II
+    - name: 3420033a.256
+      destination: pom2/3420033a.256
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/3420033a.256
+      native_name: Apple II
+    - name: apple2cp.rom
+      destination: pom2/apple2cp.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2cp.rom
+      native_name: Apple II
+    - name: apple2c-plus.rom
+      destination: pom2/apple2c-plus.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/apple2c-plus.rom
+      native_name: Apple II
+    - name: disk2_13.rom
+      destination: pom2/disk2_13.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/disk2_13.rom
+      native_name: Apple II
+    - name: diskii_p6_13.rom
+      destination: pom2/diskii_p6_13.rom
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/diskii_p6_13.rom
+      native_name: Apple II
+    - name: mouse_341-0270-c.bin
+      destination: pom2/mouse_341-0270-c.bin
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/mouse_341-0270-c.bin
+      native_name: Apple II
+    - name: mouse_341-0269.bin
+      destination: pom2/mouse_341-0269.bin
+      required: false
+      native_system: apple2
+      native_path: bios/pom2/mouse_341-0269.bin
+      native_name: Apple II
     - name: apple2_cass.xml
       destination: mame/hash/apple2_cass.xml
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/mame/hash/apple2_cass.xml
       native_name: Apple II
     - name: apple2_flop_clcracked.xml
       destination: mame/hash/apple2_flop_clcracked.xml
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/mame/hash/apple2_flop_clcracked.xml
       native_name: Apple II
     - name: apple2_flop_misc.xml
       destination: mame/hash/apple2_flop_misc.xml
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/mame/hash/apple2_flop_misc.xml
       native_name: Apple II
     - name: apple2_flop_orig.xml
       destination: mame/hash/apple2_flop_orig.xml
-      required: true
+      required: false
       native_system: apple2
       native_path: bios/mame/hash/apple2_flop_orig.xml
       native_name: Apple II
@@ -745,28 +1208,56 @@ systems:
       md5: 20a0334c447cb069a040ae5be1d938df
       native_system: apple2gs
       native_path: bios/APPLE2GS.ROM
+      group: gsplus
+      native_name: Apple II GS
+    - name: ROM
+      destination: ROM
+      required: true
+      native_system: apple2gs
+      native_path: bios/ROM
+      group: gsplus
+      native_name: Apple II GS
+    - name: ROM.01
+      destination: ROM.01
+      required: true
+      native_system: apple2gs
+      native_path: bios/ROM.01
+      group: gsplus
+      native_name: Apple II GS
+    - name: ROM.03
+      destination: ROM.03
+      required: true
+      native_system: apple2gs
+      native_path: bios/ROM.03
+      group: gsplus
       native_name: Apple II GS
     - name: apple2gs.zip
       destination: apple2gs.zip
-      required: true
+      required: false
       native_system: apple2gs
       native_path: bios/apple2gs.zip
       native_name: Apple II GS
+    - name: votrsc01a.zip
+      destination: votrsc01a.zip
+      required: false
+      native_system: apple2gs
+      native_path: bios/votrsc01a.zip
+      native_name: Apple II GS
     - name: apple2gs_flop_clcracked.xml
       destination: mame/hash/apple2gs_flop_clcracked.xml
-      required: true
+      required: false
       native_system: apple2gs
       native_path: bios/mame/hash/apple2gs_flop_clcracked.xml
       native_name: Apple II GS
     - name: apple2gs_flop_misc.xml
       destination: mame/hash/apple2gs_flop_misc.xml
-      required: true
+      required: false
       native_system: apple2gs
       native_path: bios/mame/hash/apple2gs_flop_misc.xml
       native_name: Apple II GS
     - name: apple2gs_flop_orig.xml
       destination: mame/hash/apple2gs_flop_orig.xml
-      required: true
+      required: false
       native_system: apple2gs
       native_path: bios/mame/hash/apple2gs_flop_orig.xml
       native_name: Apple II GS
@@ -779,21 +1270,15 @@ systems:
       native_system: aquarius
       native_path: bios/aquarius.zip
       native_name: Aquarius
-    - name: aquariusp.zip
-      destination: aquariusp.zip
-      required: true
-      native_system: aquarius
-      native_path: bios/aquariusp.zip
-      native_name: Aquarius
     - name: aquarius2.zip
       destination: aquarius2.zip
-      required: true
+      required: false
       native_system: aquarius
       native_path: bios/aquarius2.zip
       native_name: Aquarius
     - name: aquarius_ar.zip
       destination: aquarius_ar.zip
-      required: true
+      required: false
       native_system: aquarius
       native_path: bios/aquarius_ar.zip
       native_name: Aquarius
@@ -812,12 +1297,6 @@ systems:
     name: Aquarius
   emerson-arcadia-2001:
     files:
-    - name: ar_bios.zip
-      destination: ar_bios.zip
-      required: true
-      native_system: arcadia
-      native_path: bios/ar_bios.zip
-      native_name: Arcadia 2001
     - name: arcadia.xml
       destination: mame/hash/arcadia.xml
       required: true
@@ -845,6 +1324,18 @@ systems:
       native_system: archimedes
       native_path: bios/mame/hash/archimedes.xml
       native_name: Acorn Archimedes
+    - name: aa5000.zip
+      destination: aa5000.zip
+      required: false
+      native_system: archimedes
+      native_path: bios/aa5000.zip
+      native_name: Acorn Archimedes
+    - name: aa3010.zip
+      destination: aa3010.zip
+      required: false
+      native_system: archimedes
+      native_path: bios/aa3010.zip
+      native_name: Acorn Archimedes
     name: Acorn Archimedes
   astrocde:
     files:
@@ -865,28 +1356,28 @@ systems:
     files:
     - name: ATARIXL.ROM
       destination: ATARIXL.ROM
-      required: true
+      required: false
       md5: 06daac977823773a3eea3422fd26a703
       native_system: atari800
       native_path: bios/ATARIXL.ROM
       native_name: Atari 800
     - name: ATARIBAS.ROM
       destination: ATARIBAS.ROM
-      required: true
+      required: false
       md5: 0bac0c6a50104045d902df4503a4c30b
       native_system: atari800
       native_path: bios/ATARIBAS.ROM
       native_name: Atari 800
     - name: ATARIOSA.ROM
       destination: ATARIOSA.ROM
-      required: true
+      required: false
       md5: eb1f32f5d9f382db1bbfb8d7f9cb343a
       native_system: atari800
       native_path: bios/ATARIOSA.ROM
       native_name: Atari 800
     - name: ATARIOSB.ROM
       destination: ATARIOSB.ROM
-      required: true
+      required: false
       md5: a3e8d617c95d08031fe1b20d541434b2
       native_system: atari800
       native_path: bios/ATARIOSB.ROM
@@ -896,7 +1387,7 @@ systems:
     files:
     - name: 5200.rom
       destination: 5200.rom
-      required: true
+      required: false
       md5: 281f20ea4320404ec820fb7ec0693b38
       native_system: atari5200
       native_path: bios/5200.rom
@@ -906,28 +1397,21 @@ systems:
     files:
     - name: "7800 BIOS (E).rom"
       destination: "7800 BIOS (E).rom"
-      required: true
+      required: false
       md5: 397bb566584be7b9764e7a68974c4263
       native_system: atari7800
       native_path: "bios/7800 BIOS (E).rom"
       native_name: Atari 7800
     - name: "7800 BIOS (U).rom"
       destination: "7800 BIOS (U).rom"
-      required: true
+      required: false
       md5: 0763f1ffb006ddbe32e52d497ee848ae
       native_system: atari7800
       native_path: "bios/7800 BIOS (U).rom"
       native_name: Atari 7800
-    - name: ProSystem.dat
-      destination: ProSystem.dat
-      required: true
-      md5: ce6a86574d0c9de9075705f14e99d090
-      native_system: atari7800
-      native_path: bios/ProSystem.dat
-      native_name: Atari 7800
     - name: A78_highscore.bin
       destination: A78_highscore.bin
-      required: true
+      required: false
       native_system: atari7800
       native_path: bios/A78_highscore.bin
       native_name: Atari 7800
@@ -936,69 +1420,39 @@ systems:
     files:
     - name: tos.img
       destination: tos.img
-      required: true
+      required: false
       native_system: atarist
       native_path: bios/tos.img
       native_name: Atari ST
     - name: emutos.img
       destination: hatari/tos/emutos.img
-      required: true
+      required: false
       native_system: atarist
       native_path: bios/hatari/tos/emutos.img
       native_name: Atari ST
     - name: tos102.img
       destination: hatari/tos/tos102.img
-      required: true
+      required: false
       native_system: atarist
       native_path: bios/hatari/tos/tos102.img
       native_name: Atari ST
     - name: tos106.img
       destination: hatari/tos/tos106.img
-      required: true
+      required: false
       native_system: atarist
       native_path: bios/hatari/tos/tos106.img
       native_name: Atari ST
     - name: tos104.img
       destination: hatari/tos/tos104.img
-      required: true
+      required: false
       native_system: atarist
       native_path: bios/hatari/tos/tos104.img
       native_name: Atari ST
     - name: tos206.img
       destination: hatari/tos/tos206.img
-      required: true
+      required: false
       native_system: atarist
       native_path: bios/hatari/tos/tos206.img
-      native_name: Atari ST
-    - name: emutos.img
-      destination: hatarib/emutos.img
-      required: true
-      native_system: atarist
-      native_path: bios/hatarib/emutos.img
-      native_name: Atari ST
-    - name: tos102.img
-      destination: hatarib/tos102.img
-      required: true
-      native_system: atarist
-      native_path: bios/hatarib/tos102.img
-      native_name: Atari ST
-    - name: tos106.img
-      destination: hatarib/tos106.img
-      required: true
-      native_system: atarist
-      native_path: bios/hatarib/tos106.img
-      native_name: Atari ST
-    - name: tos104.img
-      destination: hatarib/tos104.img
-      required: true
-      native_system: atarist
-      native_path: bios/hatarib/tos104.img
-      native_name: Atari ST
-    - name: tos206.img
-      destination: hatarib/tos206.img
-      required: true
-      native_system: atarist
-      native_path: bios/hatarib/tos206.img
       native_name: Atari ST
     name: Atari ST
   atom:
@@ -1042,13 +1496,36 @@ systems:
       native_system: naomi
       native_path: bios/dc/naomi.zip
       native_name: Naomi
+    - name: airlbios.zip
+      destination: dc/airlbios.zip
+      required: false
+      native_system: naomi
+      native_path: bios/dc/airlbios.zip
+      native_name: Naomi
+    - name: f355bios.zip
+      destination: dc/f355bios.zip
+      required: false
+      native_system: naomi
+      native_path: bios/dc/f355bios.zip
+      native_name: Naomi
+    - name: f355dlx.zip
+      destination: dc/f355dlx.zip
+      required: false
+      native_system: naomi
+      native_path: bios/dc/f355dlx.zip
+      native_name: Naomi
+    - name: hod2bios.zip
+      destination: dc/hod2bios.zip
+      required: false
+      native_system: naomi
+      native_path: bios/dc/hod2bios.zip
+      native_name: Naomi
     - name: naomi2.zip
       destination: dc/naomi2.zip
       required: true
       native_system: naomi2
       native_path: bios/dc/naomi2.zip
       native_name: Naomi2
-    name: Naomi2
   bbcmicro:
     files:
     - name: bbcb.zip
@@ -1071,37 +1548,37 @@ systems:
       native_name: BBC
     - name: bbc_tube_80186.zip
       destination: bbc_tube_80186.zip
-      required: true
+      required: false
       native_system: bbcmicro
       native_path: bios/bbc_tube_80186.zip
       native_name: BBC
     - name: bbcm.zip
       destination: bbcm.zip
-      required: true
+      required: false
       native_system: bbcmicro
       native_path: bios/bbcm.zip
       native_name: BBC
     - name: bbcmc.zip
       destination: bbcmc.zip
-      required: true
+      required: false
       native_system: bbcmicro
       native_path: bios/bbcmc.zip
       native_name: BBC
     - name: bbc_bitstik1.zip
       destination: bbc_bitstik1.zip
-      required: true
+      required: false
       native_system: bbcmicro
       native_path: bios/bbc_bitstik1.zip
       native_name: BBC
     - name: bbc_bitstik2.zip
       destination: bbc_bitstik2.zip
-      required: true
+      required: false
       native_system: bbcmicro
       native_path: bios/bbc_bitstik2.zip
       native_name: BBC
     - name: bbc.zip
       destination: mame/samples/bbc.zip
-      required: true
+      required: false
       native_system: bbcmicro
       native_path: bios/mame/samples/bbc.zip
       native_name: BBC
@@ -1156,47 +1633,12 @@ systems:
     name: BBC
   elektronika-bk:
     files:
-    - name: B11M_BOS.ROM
-      destination: bk/B11M_BOS.ROM
+    - name: MONIT10.ROM
+      destination: bk/MONIT10.ROM
       required: true
-      md5: fe4627d1e3a1535874085050733263e7
+      md5: 95f8c41c6abf7640e35a6a03cecebd01
       native_system: bk
-      native_path: bios/bk/B11M_BOS.ROM
-      native_name: Elektronika BK
-    - name: B11M_EXT.ROM
-      destination: bk/B11M_EXT.ROM
-      required: true
-      md5: dc52f365d56fa1951f5d35b1101b9e3f
-      native_system: bk
-      native_path: bios/bk/B11M_EXT.ROM
-      native_name: Elektronika BK
-    - name: BAS11M_0.ROM
-      destination: bk/BAS11M_0.ROM
-      required: true
-      md5: 946f6f23ded03c0e26187f0b3ca75993
-      native_system: bk
-      native_path: bios/bk/BAS11M_0.ROM
-      native_name: Elektronika BK
-    - name: BAS11M_1.ROM
-      destination: bk/BAS11M_1.ROM
-      required: true
-      md5: 1e6637f32aa7d1de03510030cac40bcf
-      native_system: bk
-      native_path: bios/bk/BAS11M_1.ROM
-      native_name: Elektronika BK
-    - name: DISK_327.ROM
-      destination: bk/DISK_327.ROM
-      required: true
-      md5: 5015228eeeb238e65da8edcd1b6dfac7
-      native_system: bk
-      native_path: bios/bk/DISK_327.ROM
-      native_name: Elektronika BK
-    - name: BASIC10.ROM
-      destination: bk/BASIC10.ROM
-      required: true
-      md5: 3fa774326d75410a065659aea80252f0
-      native_system: bk
-      native_path: bios/bk/BASIC10.ROM
+      native_path: bios/bk/MONIT10.ROM
       native_name: Elektronika BK
     - name: FOCAL10.ROM
       destination: bk/FOCAL10.ROM
@@ -1205,12 +1647,47 @@ systems:
       native_system: bk
       native_path: bios/bk/FOCAL10.ROM
       native_name: Elektronika BK
-    - name: MONIT10.ROM
-      destination: bk/MONIT10.ROM
-      required: true
-      md5: 95f8c41c6abf7640e35a6a03cecebd01
+    - name: BASIC10.ROM
+      destination: bk/BASIC10.ROM
+      required: false
+      md5: 3fa774326d75410a065659aea80252f0
       native_system: bk
-      native_path: bios/bk/MONIT10.ROM
+      native_path: bios/bk/BASIC10.ROM
+      native_name: Elektronika BK
+    - name: DISK_327.ROM
+      destination: bk/DISK_327.ROM
+      required: false
+      md5: 5015228eeeb238e65da8edcd1b6dfac7
+      native_system: bk
+      native_path: bios/bk/DISK_327.ROM
+      native_name: Elektronika BK
+    - name: B11M_BOS.ROM
+      destination: bk/B11M_BOS.ROM
+      required: false
+      md5: fe4627d1e3a1535874085050733263e7
+      native_system: bk
+      native_path: bios/bk/B11M_BOS.ROM
+      native_name: Elektronika BK
+    - name: B11M_EXT.ROM
+      destination: bk/B11M_EXT.ROM
+      required: false
+      md5: dc52f365d56fa1951f5d35b1101b9e3f
+      native_system: bk
+      native_path: bios/bk/B11M_EXT.ROM
+      native_name: Elektronika BK
+    - name: BAS11M_0.ROM
+      destination: bk/BAS11M_0.ROM
+      required: false
+      md5: 946f6f23ded03c0e26187f0b3ca75993
+      native_system: bk
+      native_path: bios/bk/BAS11M_0.ROM
+      native_name: Elektronika BK
+    - name: BAS11M_1.ROM
+      destination: bk/BAS11M_1.ROM
+      required: false
+      md5: 1e6637f32aa7d1de03510030cac40bcf
+      native_system: bk
+      native_path: bios/bk/BAS11M_1.ROM
       native_name: Elektronika BK
     name: Elektronika BK
   loopy:
@@ -1228,49 +1705,130 @@ systems:
       native_path: bios/mame/hash/casloopy.xml
       native_name: Casio Loopy
     name: Casio Loopy
+  c64:
+    files:
+    - name: JiffyDOS_C64.bin
+      destination: vice/JiffyDOS_C64.bin
+      required: false
+      md5: be09394f0576cf81fa8bacf634daf9a2
+      native_system: c64
+      native_path: bios/vice/JiffyDOS_C64.bin
+      native_name: Commodore 64
+    - name: JiffyDOS_1541-II.bin
+      destination: vice/JiffyDOS_1541-II.bin
+      required: false
+      md5: 1b1e985ea5325a1f46eb7fd9681707bf
+      native_system: c64
+      native_path: bios/vice/JiffyDOS_1541-II.bin
+      native_name: Commodore 64
+    - name: JiffyDOS_1571_repl310654.bin
+      destination: vice/JiffyDOS_1571_repl310654.bin
+      required: false
+      md5: 41c6cc528e9515ffd0ed9b180f8467c0
+      native_system: c64
+      native_path: bios/vice/JiffyDOS_1571_repl310654.bin
+      native_name: Commodore 64
+    - name: JiffyDOS_1581.bin
+      destination: vice/JiffyDOS_1581.bin
+      required: false
+      md5: 20b6885c6dc2d42c38754a365b043d71
+      native_system: c64
+      native_path: bios/vice/JiffyDOS_1581.bin
+      native_name: Commodore 64
+    name: Commodore 64
+  commodore-c128:
+    files:
+    - name: JiffyDOS_C128.bin
+      destination: vice/JiffyDOS_C128.bin
+      required: false
+      md5: cbbd1bbcb5e4fd8046b6030ab71fc021
+      native_system: c128
+      native_path: bios/vice/JiffyDOS_C128.bin
+      native_name: Commodore 128
+    - name: JiffyDOS_C64.bin
+      destination: vice/JiffyDOS_C64.bin
+      required: false
+      md5: be09394f0576cf81fa8bacf634daf9a2
+      native_system: c128
+      native_path: bios/vice/JiffyDOS_C64.bin
+      native_name: Commodore 128
+    - name: JiffyDOS_1541-II.bin
+      destination: vice/JiffyDOS_1541-II.bin
+      required: false
+      md5: 1b1e985ea5325a1f46eb7fd9681707bf
+      native_system: c128
+      native_path: bios/vice/JiffyDOS_1541-II.bin
+      native_name: Commodore 128
+    - name: JiffyDOS_1571_repl310654.bin
+      destination: vice/JiffyDOS_1571_repl310654.bin
+      required: false
+      md5: 41c6cc528e9515ffd0ed9b180f8467c0
+      native_system: c128
+      native_path: bios/vice/JiffyDOS_1571_repl310654.bin
+      native_name: Commodore 128
+    - name: JiffyDOS_1581.bin
+      destination: vice/JiffyDOS_1581.bin
+      required: false
+      md5: 20b6885c6dc2d42c38754a365b043d71
+      native_system: c128
+      native_path: bios/vice/JiffyDOS_1581.bin
+      native_name: Commodore 128
+    name: Commodore 128
   cdi:
     files:
-    - name: cdibios.zip
-      destination: cdibios.zip
-      required: true
-      native_system: cdi
-      native_path: bios/cdibios.zip
-      native_name: Philips CD-I
     - name: cdimono1.zip
       destination: cdimono1.zip
       required: true
       native_system: cdi
       native_path: bios/cdimono1.zip
-      native_name: Philips CD-I
-    - name: cdimono2.zip
-      destination: cdimono2.zip
-      required: true
-      native_system: cdi
-      native_path: bios/cdimono2.zip
-      native_name: Philips CD-I
-    - name: cdi.xml
-      destination: mame/hash/cdi.xml
-      required: true
-      native_system: cdi
-      native_path: bios/mame/hash/cdi.xml
-      native_name: Philips CD-I
-    - name: cdibios.zip
-      destination: same_cdi/bios/cdibios.zip
-      required: true
-      native_system: cdi
-      native_path: bios/same_cdi/bios/cdibios.zip
+      group: cdi
       native_name: Philips CD-I
     - name: cdimono1.zip
       destination: same_cdi/bios/cdimono1.zip
       required: true
       native_system: cdi
       native_path: bios/same_cdi/bios/cdimono1.zip
+      group: cdi
       native_name: Philips CD-I
-    - name: cdimono2.zip
-      destination: same_cdi/bios/cdimono2.zip
-      required: true
+    - name: cdi.xml
+      destination: mame/hash/cdi.xml
+      required: false
       native_system: cdi
-      native_path: bios/same_cdi/bios/cdimono2.zip
+      native_path: bios/mame/hash/cdi.xml
+      native_name: Philips CD-I
+    - name: cdi200.rom
+      destination: cdi200.rom
+      required: false
+      md5: 2969341396aa61e0143dc2351aaa6ef6
+      native_system: cdi
+      native_path: bios/cdi200.rom
+      native_name: Philips CD-I
+    - name: cdi220b.rom
+      destination: cdi220b.rom
+      required: false
+      md5: ac0d468be366779c9df633be98da250a
+      native_system: cdi
+      native_path: bios/cdi220b.rom
+      native_name: Philips CD-I
+    - name: vmpega.rom
+      destination: vmpega.rom
+      required: false
+      md5: 53ba3bf7443187a657baa272d01d3771
+      native_system: cdi
+      native_path: bios/vmpega.rom
+      native_name: Philips CD-I
+    - name: cdi490a.rom
+      destination: cdi490a.rom
+      required: false
+      native_system: cdi
+      native_path: bios/cdi490a.rom
+      native_name: Philips CD-I
+    - name: impega.rom
+      destination: impega.rom
+      required: false
+      md5: 05130da2e9fbb72d6e761534973d09fc
+      native_system: cdi
+      native_path: bios/impega.rom
       native_name: Philips CD-I
     name: Philips CD-I
   fairchild-channel-f:
@@ -1281,13 +1839,7 @@ systems:
       md5: ac9804d4c0e9d07e33472e3726ed15c3
       native_system: channelf
       native_path: bios/sl31253.bin
-      native_name: Fairchild ChannelF
-    - name: sl31254.bin
-      destination: sl31254.bin
-      required: true
-      md5: da98f4bb3242ab80d76629021bb27585
-      native_system: channelf
-      native_path: bios/sl31254.bin
+      group: psu1
       native_name: Fairchild ChannelF
     - name: sl90025.bin
       destination: sl90025.bin
@@ -1295,6 +1847,14 @@ systems:
       md5: 95d339631d867c8f1d15a5f2ec26069d
       native_system: channelf
       native_path: bios/sl90025.bin
+      group: psu1
+      native_name: Fairchild ChannelF
+    - name: sl31254.bin
+      destination: sl31254.bin
+      required: true
+      md5: da98f4bb3242ab80d76629021bb27585
+      native_system: channelf
+      native_path: bios/sl31254.bin
       native_name: Fairchild ChannelF
     name: Fairchild ChannelF
   chihiro:
@@ -1310,6 +1870,21 @@ systems:
       required: true
       native_system: chihiro
       native_path: bios/chihiro/fpr21042_m29w160et.bin
+      group: chihiromediaboard
+      native_name: Sega Chihiro
+    - name: fpr-23887_29lv160te.ic4
+      destination: chihiro/fpr-23887_29lv160te.ic4
+      required: true
+      native_system: chihiro
+      native_path: bios/chihiro/fpr-23887_29lv160te.ic4
+      group: chihiromediaboard
+      native_name: Sega Chihiro
+    - name: fpr-23887.bin
+      destination: chihiro/fpr-23887.bin
+      required: true
+      native_system: chihiro
+      native_path: bios/chihiro/fpr-23887.bin
+      group: chihiromediaboard
       native_name: Sega Chihiro
     - name: ic10_g24lc64.bin
       destination: chihiro/ic10_g24lc64.bin
@@ -1377,13 +1952,6 @@ systems:
     name: Color Computer
   coleco-colecovision:
     files:
-    - name: coleco.rom
-      destination: coleco.rom
-      required: true
-      md5: 2c66f5911e5b42b8ebe113403548eee7
-      native_system: colecovision
-      native_path: bios/coleco.rom
-      native_name: ColecoVision
     - name: colecovision.rom
       destination: colecovision.rom
       required: true
@@ -1392,13 +1960,37 @@ systems:
       native_path: bios/colecovision.rom
       native_name: ColecoVision
     - name: coleco.rom
+      destination: coleco.rom
+      required: false
+      md5: 2c66f5911e5b42b8ebe113403548eee7
+      native_system: colecovision
+      native_path: bios/coleco.rom
+      native_name: ColecoVision
+    - name: coleco.rom
       destination: openMSX/share/systemroms/coleco.rom
-      required: true
+      required: false
       md5: 2c66f5911e5b42b8ebe113403548eee7
       native_system: colecovision
       native_path: bios/openMSX/share/systemroms/coleco.rom
       native_name: ColecoVision
     name: ColecoVision
+  capcom-cps2:
+    files:
+    - name: qsound.zip
+      destination: qsound.zip
+      required: false
+      native_system: cps2
+      native_path: bios/qsound.zip
+      group: qsound
+      native_name: CPS-2
+    - name: qsound.zip
+      destination: roms/cps2/qsound.zip
+      required: false
+      native_system: cps2
+      native_path: roms/cps2/qsound.zip
+      group: qsound
+      native_name: CPS-2
+    name: CPS-2
   crvision:
     files:
     - name: bioscv.rom
@@ -1410,36 +2002,55 @@ systems:
       native_name: Creativision
     - name: crvision.zip
       destination: crvision.zip
-      required: true
+      required: false
       native_system: crvision
       native_path: bios/crvision.zip
       native_name: Creativision
     - name: crvision.xml
       destination: mame/hash/crvision.xml
-      required: true
+      required: false
       native_system: crvision
       native_path: bios/mame/hash/crvision.xml
       native_name: Creativision
     name: Creativision
+  dos:
+    files:
+    - name: MT32_CONTROL.ROM
+      destination: scummvm/extra/MT32_CONTROL.ROM
+      required: false
+      md5: 5626206284b22c2734f3e9efefcd2675
+      native_system: dos
+      native_path: bios/scummvm/extra/MT32_CONTROL.ROM
+      native_name: DOS
+    - name: MT32_PCM.ROM
+      destination: scummvm/extra/MT32_PCM.ROM
+      required: false
+      md5: 89e42e386e82e0cacb4a2704a03706ca
+      native_system: dos
+      native_path: bios/scummvm/extra/MT32_PCM.ROM
+      native_name: DOS
+    name: DOS
   dragon32:
     files:
-    - name: d32.rom
-      destination: dragon/d32.rom
-      required: true
-      md5: 3420b96031078a4ef408cad7bf21a33f
-      native_system: dragon32
-      native_path: bios/dragon/d32.rom
-      native_name: Dragon
     - name: d64_1.rom
       destination: dragon/d64_1.rom
       required: true
       md5: 5f0bee59710e55f5880e74890912ed78
       native_system: dragon32
       native_path: bios/dragon/d64_1.rom
+      group: dragon
+      native_name: Dragon
+    - name: d32.rom
+      destination: dragon/d32.rom
+      required: true
+      md5: 3420b96031078a4ef408cad7bf21a33f
+      native_system: dragon32
+      native_path: bios/dragon/d32.rom
+      group: dragon
       native_name: Dragon
     - name: d64_2.rom
       destination: dragon/d64_2.rom
-      required: true
+      required: false
       md5: fd91edce7be5e7c2d88e46b76956a8aa
       native_system: dragon32
       native_path: bios/dragon/d64_2.rom
@@ -1463,7 +2074,7 @@ systems:
       native_name: Dreamcast
     - name: dc.zip
       destination: dc/dc.zip
-      required: true
+      required: false
       native_system: dreamcast
       native_path: bios/dc/dc.zip
       native_name: Dreamcast
@@ -1513,6 +2124,192 @@ systems:
       native_path: bios/mame/hash/electron_flop.xml
       native_name: Acorn Electron
     name: Acorn Electron
+  arcade:
+    files:
+    - name: neogeo.zip
+      destination: neogeo.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/neogeo.zip
+      native_name: FinalBurn Neo
+    - name: pgm.zip
+      destination: pgm.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/pgm.zip
+      native_name: FinalBurn Neo
+    - name: skns.zip
+      destination: skns.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/skns.zip
+      native_name: FinalBurn Neo
+    - name: decocass.zip
+      destination: decocass.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/decocass.zip
+      native_name: FinalBurn Neo
+    - name: isgsm.zip
+      destination: isgsm.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/isgsm.zip
+      native_name: FinalBurn Neo
+    - name: atarisy1.zip
+      destination: atarisy1.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/atarisy1.zip
+      native_name: FinalBurn Neo
+    - name: bubsys.zip
+      destination: bubsys.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/bubsys.zip
+      native_name: FinalBurn Neo
+    - name: cchip.zip
+      destination: cchip.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/cchip.zip
+      native_name: FinalBurn Neo
+    - name: midssio.zip
+      destination: midssio.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/midssio.zip
+      native_name: FinalBurn Neo
+    - name: namcoc69.zip
+      destination: namcoc69.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/namcoc69.zip
+      native_name: FinalBurn Neo
+    - name: namcoc70.zip
+      destination: namcoc70.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/namcoc70.zip
+      native_name: FinalBurn Neo
+    - name: namcoc75.zip
+      destination: namcoc75.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/namcoc75.zip
+      native_name: FinalBurn Neo
+    - name: nmk004.zip
+      destination: nmk004.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/nmk004.zip
+      native_name: FinalBurn Neo
+    - name: ym2608.zip
+      destination: ym2608.zip
+      required: false
+      native_system: fbneo
+      native_path: bios/ym2608.zip
+      native_name: FinalBurn Neo
+    - name: tms32031.zip
+      destination: tms32031.zip
+      required: false
+      native_system: gaelco
+      native_path: bios/tms32031.zip
+      group: tms32031
+      native_name: Gaelco
+    - name: tms320c31.zip
+      destination: tms320c31.zip
+      required: false
+      native_system: gaelco
+      native_path: bios/tms320c31.zip
+      group: tms32031
+      native_name: Gaelco
+    - name: tms32031.zip
+      destination: roms/gaelco/tms32031.zip
+      required: false
+      native_system: gaelco
+      native_path: roms/gaelco/tms32031.zip
+      group: tms32031
+      native_name: Gaelco
+    - name: tms320c31.zip
+      destination: roms/gaelco/tms320c31.zip
+      required: false
+      native_system: gaelco
+      native_path: roms/gaelco/tms320c31.zip
+      group: tms32031
+      native_name: Gaelco
+    - name: coh1000c.zip
+      destination: coh1000c.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1000c.zip
+      native_name: PSX Arcade
+    - name: coh3002c.zip
+      destination: coh3002c.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh3002c.zip
+      native_name: PSX Arcade
+    - name: coh1000t.zip
+      destination: coh1000t.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1000t.zip
+      native_name: PSX Arcade
+    - name: coh1002m.zip
+      destination: coh1002m.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1002m.zip
+      native_name: PSX Arcade
+    - name: coh1001l.zip
+      destination: coh1001l.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1001l.zip
+      native_name: PSX Arcade
+    - name: coh1002e.zip
+      destination: coh1002e.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1002e.zip
+      native_name: PSX Arcade
+    - name: coh1002v.zip
+      destination: coh1002v.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1002v.zip
+      native_name: PSX Arcade
+    - name: coh1000a.zip
+      destination: coh1000a.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1000a.zip
+      native_name: PSX Arcade
+    - name: coh1000w.zip
+      destination: coh1000w.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh1000w.zip
+      native_name: PSX Arcade
+    - name: coh3002t.zip
+      destination: coh3002t.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/coh3002t.zip
+      native_name: PSX Arcade
+    - name: konamigv.zip
+      destination: konamigv.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/konamigv.zip
+      native_name: PSX Arcade
+    - name: sys573.zip
+      destination: sys573.zip
+      required: false
+      native_system: psxarcade
+      native_path: bios/sys573.zip
+      native_name: PSX Arcade
   nintendo-fds:
     files:
     - name: disksys.rom
@@ -1523,16 +2320,16 @@ systems:
       native_path: bios/disksys.rom
       native_name: Nintendo Family Computer Disk System
     name: Nintendo Family Computer Disk System
-  wolfenstein3d:
+  nes:
     files:
-    - name: ecwolf.pk3
-      destination: ecwolf.pk3
-      required: true
-      md5: dbaa5c4e20a11000d1c4db3a2a28f374
-      native_system: ecwolf
-      native_path: bios/ecwolf.pk3
-      native_name: ECWolf
-    name: ECWolf
+    - name: disksys.rom
+      destination: disksys.rom
+      required: false
+      md5: ca30b50f880eb660a320674ed365ef7a
+      native_system: nes
+      native_path: bios/disksys.rom
+      native_name: Nintendo Entertainment System
+    name: Nintendo Entertainment System
   fm7:
     files:
     - name: fm7.zip
@@ -1543,60 +2340,142 @@ systems:
       native_name: FM-7
     - name: fm77av.zip
       destination: fm77av.zip
-      required: true
+      required: false
       native_system: fm7
       native_path: bios/fm77av.zip
       native_name: FM-7
     - name: fm7_cass.xml
       destination: mame/hash/fm7_cass.xml
-      required: true
+      required: false
       native_system: fm7
       native_path: bios/mame/hash/fm7_cass.xml
       native_name: FM-7
     - name: fm7_disk.xml
       destination: mame/hash/fm7_disk.xml
-      required: true
+      required: false
       native_system: fm7
       native_path: bios/mame/hash/fm7_disk.xml
       native_name: FM-7
     - name: fm77av.xml
       destination: mame/hash/fm77av.xml
-      required: true
+      required: false
       native_system: fm7
       native_path: bios/mame/hash/fm77av.xml
       native_name: FM-7
     name: FM-7
   fmtowns:
     files:
-    - name: FMT_DIC.ROM
-      destination: fmtowns/FMT_DIC.ROM
+    - name: FMT_SYS.ROM
+      destination: geartowns/FMT_SYS.ROM
       required: true
-      md5: 34847786d7de94b5d1133c956ab1d75d
+      md5: feaf8c5675151e00cfe3ad27673bff29
       native_system: fmtowns
-      native_path: bios/fmtowns/FMT_DIC.ROM
-      native_name: FMTowns
-    - name: FMT_DOS.ROM
-      destination: fmtowns/FMT_DOS.ROM
-      required: true
-      md5: 0585b19930d4a7f4c71bcc8a33746588
-      native_system: fmtowns
-      native_path: bios/fmtowns/FMT_DOS.ROM
-      native_name: FMTowns
-    - name: FMT_FNT.ROM
-      destination: fmtowns/FMT_FNT.ROM
-      required: true
-      md5: eb44f2093f51eb7159f03e170b13af76
-      native_system: fmtowns
-      native_path: bios/fmtowns/FMT_FNT.ROM
-      native_name: FMTowns
+      native_path: bios/geartowns/FMT_SYS.ROM
+      group: fmt_sys
+      native_name: FM Towns
     - name: FMT_SYS.ROM
       destination: fmtowns/FMT_SYS.ROM
       required: true
       md5: feaf8c5675151e00cfe3ad27673bff29
       native_system: fmtowns
       native_path: bios/fmtowns/FMT_SYS.ROM
-      native_name: FMTowns
-    name: FMTowns
+      group: fmt_sys
+      native_name: FM Towns
+    - name: fmtowns.zip
+      destination: fmtowns.zip
+      required: true
+      native_system: fmtowns
+      native_path: bios/fmtowns.zip
+      group: fmt_sys
+      native_name: FM Towns
+    - name: FMT_DOS.ROM
+      destination: geartowns/FMT_DOS.ROM
+      required: true
+      md5: 0585b19930d4a7f4c71bcc8a33746588
+      native_system: fmtowns
+      native_path: bios/geartowns/FMT_DOS.ROM
+      group: fmt_dos
+      native_name: FM Towns
+    - name: FMT_DOS.ROM
+      destination: fmtowns/FMT_DOS.ROM
+      required: true
+      md5: 0585b19930d4a7f4c71bcc8a33746588
+      native_system: fmtowns
+      native_path: bios/fmtowns/FMT_DOS.ROM
+      group: fmt_dos
+      native_name: FM Towns
+    - name: fmtowns.zip
+      destination: fmtowns.zip
+      required: true
+      native_system: fmtowns
+      native_path: bios/fmtowns.zip
+      group: fmt_dos
+      native_name: FM Towns
+    - name: FMT_FNT.ROM
+      destination: geartowns/FMT_FNT.ROM
+      required: true
+      md5: eb44f2093f51eb7159f03e170b13af76
+      native_system: fmtowns
+      native_path: bios/geartowns/FMT_FNT.ROM
+      group: fmt_fnt
+      native_name: FM Towns
+    - name: FMT_FNT.ROM
+      destination: fmtowns/FMT_FNT.ROM
+      required: true
+      md5: eb44f2093f51eb7159f03e170b13af76
+      native_system: fmtowns
+      native_path: bios/fmtowns/FMT_FNT.ROM
+      group: fmt_fnt
+      native_name: FM Towns
+    - name: fmtowns.zip
+      destination: fmtowns.zip
+      required: true
+      native_system: fmtowns
+      native_path: bios/fmtowns.zip
+      group: fmt_fnt
+      native_name: FM Towns
+    - name: FMT_DIC.ROM
+      destination: geartowns/FMT_DIC.ROM
+      required: true
+      md5: 34847786d7de94b5d1133c956ab1d75d
+      native_system: fmtowns
+      native_path: bios/geartowns/FMT_DIC.ROM
+      group: fmt_dic
+      native_name: FM Towns
+    - name: FMT_DIC.ROM
+      destination: fmtowns/FMT_DIC.ROM
+      required: true
+      md5: 34847786d7de94b5d1133c956ab1d75d
+      native_system: fmtowns
+      native_path: bios/fmtowns/FMT_DIC.ROM
+      group: fmt_dic
+      native_name: FM Towns
+    - name: fmtowns.zip
+      destination: fmtowns.zip
+      required: true
+      native_system: fmtowns
+      native_path: bios/fmtowns.zip
+      group: fmt_dic
+      native_name: FM Towns
+    - name: fmtownsux.zip
+      destination: fmtownsux.zip
+      required: false
+      native_system: fmtowns
+      native_path: bios/fmtownsux.zip
+      native_name: FM Towns
+    - name: fmtownshr.zip
+      destination: fmtownshr.zip
+      required: false
+      native_system: fmtowns
+      native_path: bios/fmtownshr.zip
+      native_name: FM Towns
+    - name: fmtmarty.zip
+      destination: fmtmarty.zip
+      required: false
+      native_system: fmtowns
+      native_path: bios/fmtmarty.zip
+      native_name: FM Towns
+    name: FM Towns
   gamate:
     files:
     - name: gamate.zip
@@ -1627,6 +2506,40 @@ systems:
       native_path: bios/mame/hash/gamecom.xml
       native_name: Game.com
     name: Game.com
+  nintendo-gamecube:
+    files:
+    - name: IPL.bin
+      destination: emulators/dolphin-emu/User/GC/EUR/IPL.bin
+      required: false
+      md5: 0cdda509e2da83c85bfe423dd87346cc
+      native_system: gamecube
+      native_path: emulators/dolphin-emu/User/GC/EUR/IPL.bin
+      native_name: GameCube
+    - name: IPL.bin
+      destination: emulators/dolphin-emu/User/GC/USA/IPL.bin
+      required: false
+      md5: 019e39822a9ca3029124f74dd4d55ac4
+      native_system: gamecube
+      native_path: emulators/dolphin-emu/User/GC/USA/IPL.bin
+      native_name: GameCube
+    - name: IPL.bin
+      destination: emulators/dolphin-emu/User/GC/JAP/IPL.bin
+      required: false
+      md5: fc924a7c879b661abc37cec4f018fdf3
+      native_system: gamecube
+      native_path: emulators/dolphin-emu/User/GC/JAP/IPL.bin
+      native_name: GameCube
+    name: GameCube
+  sega-game-gear:
+    files:
+    - name: bios.gg
+      destination: bios.gg
+      required: false
+      md5: 672e104c3be3a238301aceffc3b23fd6
+      native_system: gamegear
+      native_path: bios/bios.gg
+      native_name: Game Gear
+    name: Game Gear
   gamepock:
     files:
     - name: gamepock.zip
@@ -1646,7 +2559,7 @@ systems:
     files:
     - name: gb_bios.bin
       destination: gb_bios.bin
-      required: true
+      required: false
       md5: 32fbbd84168d3482956eb3c5051637f5
       native_system: gb
       native_path: bios/gb_bios.bin
@@ -1656,7 +2569,7 @@ systems:
     files:
     - name: gba_bios.bin
       destination: gba_bios.bin
-      required: true
+      required: false
       md5: a860e8c0b6d573d191e4ec7db1b1e4f6
       native_system: gba
       native_path: bios/gba_bios.bin
@@ -1666,7 +2579,7 @@ systems:
     files:
     - name: gbc_bios.bin
       destination: gbc_bios.bin
-      required: true
+      required: false
       md5: dbfce9db9deaa2567f6a84fde55f9680
       native_system: gbc
       native_path: bios/gbc_bios.bin
@@ -1709,12 +2622,46 @@ systems:
       required: true
       native_system: hikaru
       native_path: bios/hikaru.zip
+      group: hikaru
+      native_name: Hikaru
+    - name: hikaru.zip
+      destination: roms/hikaru/hikaru.zip
+      required: true
+      native_system: hikaru
+      native_path: roms/hikaru/hikaru.zip
+      group: hikaru
       native_name: Hikaru
     - name: mie.zip
       destination: mie.zip
       required: true
       native_system: hikaru
       native_path: bios/mie.zip
+      group: mie
+      native_name: Hikaru
+    - name: mie.zip
+      destination: roms/hikaru/mie.zip
+      required: true
+      native_system: hikaru
+      native_path: roms/hikaru/mie.zip
+      group: mie
+      native_name: Hikaru
+    - name: jvs13551.zip
+      destination: jvs13551.zip
+      required: false
+      native_system: hikaru
+      native_path: bios/jvs13551.zip
+      native_name: Hikaru
+    - name: 18wheelr.zip
+      destination: 18wheelr.zip
+      required: false
+      native_system: hikaru
+      native_path: bios/18wheelr.zip
+      native_name: Hikaru
+    - name: srally2.zip
+      destination: srally2.zip
+      required: false
+      native_system: hikaru
+      native_path: bios/srally2.zip
       native_name: Hikaru
     name: Hikaru
   mattel-intellivision:
@@ -1733,6 +2680,12 @@ systems:
       native_system: intellivision
       native_path: bios/grom.bin
       native_name: Mattel Intellivision
+    - name: ecs.bin
+      destination: ecs.bin
+      required: false
+      native_system: intellivision
+      native_path: bios/ecs.bin
+      native_name: Mattel Intellivision
     name: Mattel Intellivision
   j2me:
     files:
@@ -1748,12 +2701,18 @@ systems:
     files:
     - name: "[BIOS] Atari Jaguar (World).j64"
       destination: "[BIOS] Atari Jaguar (World).j64"
-      required: true
+      required: false
       md5: bcfe348c565d9dedb173822ee6850dea
       native_system: jaguar
       native_path: "bios/[BIOS] Atari Jaguar (World).j64"
       native_name: Jaguar
-    name: Jaguar
+    - name: "[BIOS] Atari Jaguar CD (World).j64"
+      destination: "[BIOS] Atari Jaguar CD (World).j64"
+      required: false
+      md5: 77cd95c7ad06a39f4c59995094aa10f9
+      native_system: jaguarcd
+      native_path: "bios/[BIOS] Atari Jaguar CD (World).j64"
+      native_name: Jaguar CD
   laseractive:
     files:
     - name: "[BIOS] LaserActive PAC-N1 (Japan) (v1.02).bin"
@@ -1762,34 +2721,72 @@ systems:
       md5: f69f173b251d8bf7649b10a9167a10bf
       native_system: laseractive
       native_path: "bios/laseractive/[BIOS] LaserActive PAC-N1 (Japan) (v1.02).bin"
-      native_name: Pioneer Laseractive
+      group: laseractive
+      native_name: Pioneer LaserActive
     - name: "[BIOS] LaserActive PAC-N10 (US) (v1.02).bin"
       destination: "laseractive/[BIOS] LaserActive PAC-N10 (US) (v1.02).bin"
       required: true
       md5: f0fb8a4605ac7eefbafd4f2d5a793cc8
       native_system: laseractive
       native_path: "bios/laseractive/[BIOS] LaserActive PAC-N10 (US) (v1.02).bin"
-      native_name: Pioneer Laseractive
+      group: laseractive
+      native_name: Pioneer LaserActive
     - name: "[BIOS] LaserActive PCE-LP1 (Japan) (v1.02).bin"
       destination: "laseractive/[BIOS] LaserActive PCE-LP1 (Japan) (v1.02).bin"
       required: true
       md5: 761fea207d0eafd4cfd78da7c44cac88
       native_system: laseractive
       native_path: "bios/laseractive/[BIOS] LaserActive PCE-LP1 (Japan) (v1.02).bin"
-      native_name: Pioneer Laseractive
+      group: laseractive
+      native_name: Pioneer LaserActive
     - name: "[BIOS] LaserActive PAC-S10 (US) (v1.04).bin"
       destination: "laseractive/[BIOS] LaserActive PAC-S10 (US) (v1.04).bin"
       required: true
       native_system: laseractive
       native_path: "bios/laseractive/[BIOS] LaserActive PAC-S10 (US) (v1.04).bin"
-      native_name: Pioneer Laseractive
+      group: laseractive
+      native_name: Pioneer LaserActive
+    - name: "[BIOS] LaserActive PAC-S10 (US) (v1.02).bin"
+      destination: "laseractive/[BIOS] LaserActive PAC-S10 (US) (v1.02).bin"
+      required: true
+      native_system: laseractive
+      native_path: "bios/laseractive/[BIOS] LaserActive PAC-S10 (US) (v1.02).bin"
+      group: laseractive
+      native_name: Pioneer LaserActive
     - name: "[BIOS] LaserActive PAC-S1 (Japan) (v1.05).bin"
       destination: "laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.05).bin"
       required: true
       native_system: laseractive
       native_path: "bios/laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.05).bin"
-      native_name: Pioneer Laseractive
-    name: Pioneer Laseractive
+      group: laseractive
+      native_name: Pioneer LaserActive
+    - name: "[BIOS] LaserActive PAC-S1 (Japan) (v1.02).bin"
+      destination: "laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.02).bin"
+      required: true
+      native_system: laseractive
+      native_path: "bios/laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.02).bin"
+      group: laseractive
+      native_name: Pioneer LaserActive
+    - name: "[BIOS] LaserActive PAC-S1 (Japan) (v1.01).bin"
+      destination: "laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.01).bin"
+      required: true
+      native_system: laseractive
+      native_path: "bios/laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.01).bin"
+      group: laseractive
+      native_name: Pioneer LaserActive
+    - name: syscard1.pce
+      destination: syscard1.pce
+      required: false
+      native_system: laseractive
+      native_path: bios/syscard1.pce
+      native_name: Pioneer LaserActive
+    - name: gexpress.pce
+      destination: gexpress.pce
+      required: false
+      native_system: laseractive
+      native_path: bios/gexpress.pce
+      native_name: Pioneer LaserActive
+    name: Pioneer LaserActive
   atari-lynx:
     files:
     - name: lynxboot.img
@@ -1804,19 +2801,19 @@ systems:
     files:
     - name: lynx48k.zip
       destination: lynx48k.zip
-      required: true
+      required: false
       native_system: camplynx
       native_path: bios/lynx48k.zip
       native_name: Camputers Lynx
     - name: lynx96k.zip
       destination: lynx96k.zip
-      required: true
+      required: false
       native_system: camplynx
       native_path: bios/lynx96k.zip
       native_name: Camputers Lynx
     - name: lynx128k.zip
       destination: lynx128k.zip
-      required: true
+      required: false
       native_system: camplynx
       native_path: bios/lynx128k.zip
       native_name: Camputers Lynx
@@ -1873,314 +2870,366 @@ systems:
     files:
     - name: "[BIOS] Sega Master System (USA, Europe) (v1.3).sms"
       destination: "[BIOS] Sega Master System (USA, Europe) (v1.3).sms"
-      required: true
+      required: false
+      md5: 840481177270d5642a14ca71ee72844c
       native_system: mastersystem
       native_path: "bios/[BIOS] Sega Master System (USA, Europe) (v1.3).sms"
       native_name: Master System
     - name: "[BIOS] Sega Master System (Japan) (v2.1).sms"
       destination: "[BIOS] Sega Master System (Japan) (v2.1).sms"
-      required: true
+      required: false
+      md5: 24a519c53f67b00640d0048ef7089105
       native_system: mastersystem
       native_path: "bios/[BIOS] Sega Master System (Japan) (v2.1).sms"
       native_name: Master System
+    - name: bios_E.sms
+      destination: bios_E.sms
+      required: false
+      md5: 840481177270d5642a14ca71ee72844c
+      native_system: mastersystem
+      native_path: bios/bios_E.sms
+      native_name: Master System
+    - name: bios_U.sms
+      destination: bios_U.sms
+      required: false
+      md5: 840481177270d5642a14ca71ee72844c
+      native_system: mastersystem
+      native_path: bios/bios_U.sms
+      native_name: Master System
+    - name: bios_J.sms
+      destination: bios_J.sms
+      required: false
+      md5: 24a519c53f67b00640d0048ef7089105
+      native_system: mastersystem
+      native_path: bios/bios_J.sms
+      native_name: Master System
+    - name: bios.sms
+      destination: bios.sms
+      required: false
+      md5: 840481177270d5642a14ca71ee72844c
+      native_system: mastersystem
+      native_path: bios/bios.sms
+      native_name: Master System
     name: Master System
+  sega-model1:
+    files:
+    - name: model1io.zip
+      destination: roms/model1/model1io.zip
+      required: false
+      native_system: model1
+      native_path: roms/model1/model1io.zip
+      native_name: Sega Model 1
+    - name: model1io2.zip
+      destination: roms/model1/model1io2.zip
+      required: false
+      native_system: model1
+      native_path: roms/model1/model1io2.zip
+      native_name: Sega Model 1
+    name: Sega Model 1
+  model2:
+    files:
+    - name: games.xml
+      destination: sm2-emu/games.xml
+      required: false
+      native_system: model2
+      native_path: bios/sm2-emu/games.xml
+      native_name: Sega Model 2
+    name: Sega Model 2
   microsoft-msx:
     files:
-    - name: MSX.ROM
-      destination: MSX.ROM
-      required: true
-      md5: 364a1a579fe5cb8dba54519bcfcdac0d
-      native_system: msx
-      native_path: bios/MSX.ROM
-      native_name: MSX
-    - name: DISK.ROM
-      destination: DISK.ROM
-      required: true
-      md5: 80dcd1ad1a4cf65d64b7ba10504e8190
-      native_system: msx
-      native_path: bios/DISK.ROM
-      native_name: MSX
-    - name: FMPAC.ROM
-      destination: FMPAC.ROM
-      required: true
-      md5: 6f69cc8b5ed761b03afd78000dfb0e19
-      native_system: msx
-      native_path: bios/FMPAC.ROM
-      native_name: MSX
-    - name: MSXDOS2.ROM
-      destination: MSXDOS2.ROM
-      required: true
-      md5: 6418d091cd6907bbcf940324339e43bb
-      native_system: msx
-      native_path: bios/MSXDOS2.ROM
-      native_name: MSX
-    - name: PAINTER.ROM
-      destination: PAINTER.ROM
-      required: true
-      md5: 403cdea1cbd2bb24fae506941f8f655e
-      native_system: msx
-      native_path: bios/PAINTER.ROM
-      native_name: MSX
-    - name: KANJI.ROM
-      destination: KANJI.ROM
-      required: true
-      md5: febe8782b466d7c3b16de6d104826b34
-      native_system: msx
-      native_path: bios/KANJI.ROM
-      native_name: MSX
-    - name: cf-3300_basic-bios1.rom
-      destination: openMSX/share/systemroms/cf-3300_basic-bios1.rom
-      required: true
-      md5: f873f1260b14f1468fa118778ae1c3d2
-      native_system: msx
-      native_path: bios/openMSX/share/systemroms/cf-3300_basic-bios1.rom
-      native_name: MSX
-    - name: cf-3300_disk.rom
-      destination: openMSX/share/systemroms/cf-3300_disk.rom
-      required: true
-      md5: 318b6aa76da71c54ccad7734356e1902
-      native_system: msx
-      native_path: bios/openMSX/share/systemroms/cf-3300_disk.rom
-      native_name: MSX
     - name: vg8020_basic-bios1.rom
       destination: openMSX/share/systemroms/vg8020_basic-bios1.rom
-      required: true
+      required: false
       md5: a0452dbf5ace7d2e49d0a8029efed09a
-      native_system: msx
+      native_system: msx1
       native_path: bios/openMSX/share/systemroms/vg8020_basic-bios1.rom
+      native_name: MSX
+    - name: fs-a1gt_firmware.rom
+      destination: openMSX/share/systemroms/fs-a1gt_firmware.rom
+      required: false
+      md5: af17a344bcc177b97a4888c4c559f3ae
+      native_system: msx1
+      native_path: bios/openMSX/share/systemroms/fs-a1gt_firmware.rom
+      native_name: MSX
+    - name: fs-a1gt_kanjifont.rom
+      destination: openMSX/share/systemroms/fs-a1gt_kanjifont.rom
+      required: false
+      md5: acf53887c2d2783dc059a9b442c86b90
+      native_system: msx1
+      native_path: bios/openMSX/share/systemroms/fs-a1gt_kanjifont.rom
       native_name: MSX
     - name: px-7_basic-bios1.rom
       destination: openMSX/share/systemroms/px-7_basic-bios1.rom
-      required: true
+      required: false
       md5: 9218f6dd89f7ba01e3090d44721b4260
-      native_system: msx
+      native_system: msx1
       native_path: bios/openMSX/share/systemroms/px-7_basic-bios1.rom
       native_name: MSX
     - name: px-7_pbasic.rom
       destination: openMSX/share/systemroms/px-7_pbasic.rom
-      required: true
+      required: false
       md5: 281809cafe63437fc4bffb3033fbd0db
-      native_system: msx
+      native_system: msx1
       native_path: bios/openMSX/share/systemroms/px-7_pbasic.rom
+      native_name: MSX
+    - name: cf-3300_basic-bios1.rom
+      destination: openMSX/share/systemroms/cf-3300_basic-bios1.rom
+      required: false
+      md5: f873f1260b14f1468fa118778ae1c3d2
+      native_system: msx1
+      native_path: bios/openMSX/share/systemroms/cf-3300_basic-bios1.rom
+      native_name: MSX
+    - name: cf-3300_disk.rom
+      destination: openMSX/share/systemroms/cf-3300_disk.rom
+      required: false
+      md5: 318b6aa76da71c54ccad7734356e1902
+      native_system: msx1
+      native_path: bios/openMSX/share/systemroms/cf-3300_disk.rom
       native_name: MSX
     - name: fmpac.rom
       destination: openMSX/share/systemroms/fmpac.rom
-      required: true
+      required: false
       md5: 6f69cc8b5ed761b03afd78000dfb0e19
-      native_system: msx
+      native_system: msx1
       native_path: bios/openMSX/share/systemroms/fmpac.rom
       native_name: MSX
     - name: yrw801.rom
       destination: openMSX/share/systemroms/yrw801.rom
-      required: true
+      required: false
       md5: 42af93619160ef2116416f74a6cb12f2
-      native_system: msx
+      native_system: msx1
       native_path: bios/openMSX/share/systemroms/yrw801.rom
       native_name: MSX
-    - name: MSX2.ROM
-      destination: MSX2.ROM
-      required: true
-      md5: ec3a01c91f24fbddcbcab0ad301bc9ef
-      native_system: msx2
-      native_path: bios/MSX2.ROM
-      native_name: MSX2
-    - name: MSX2EXT.ROM
-      destination: MSX2EXT.ROM
-      required: true
-      md5: 2183c2aff17cf4297bdb496de78c2e8a
-      native_system: msx2
-      native_path: bios/MSX2EXT.ROM
-      native_name: MSX2
-    - name: fs-5500_basic-bios2.rom
-      destination: openMSX/share/systemroms/fs-5500_basic-bios2.rom
-      required: true
-      md5: 5bf4fdfd3c3ffea3e573b386550cb3fa
-      native_system: msx2
-      native_path: bios/openMSX/share/systemroms/fs-5500_basic-bios2.rom
-      native_name: MSX2
-    - name: fs-5500_disk.rom
-      destination: openMSX/share/systemroms/fs-5500_disk.rom
-      required: true
-      md5: 86269da485e852d9f581ac27f4ba32ff
-      native_system: msx2
-      native_path: bios/openMSX/share/systemroms/fs-5500_disk.rom
-      native_name: MSX2
-    - name: fs-5500_kanjibasic.rom
-      destination: openMSX/share/systemroms/fs-5500_kanjibasic.rom
-      required: true
-      md5: afbe6ba903453902540ae988cc89dc7b
-      native_system: msx2
-      native_path: bios/openMSX/share/systemroms/fs-5500_kanjibasic.rom
-      native_name: MSX2
-    - name: fs-5500_kanjifont.rom
-      destination: openMSX/share/systemroms/fs-5500_kanjifont.rom
-      required: true
-      md5: 090539674630c1338a90a1df943a93e2
-      native_system: msx2
-      native_path: bios/openMSX/share/systemroms/fs-5500_kanjifont.rom
-      native_name: MSX2
-    - name: fs-5500_msx2sub.rom
-      destination: openMSX/share/systemroms/fs-5500_msx2sub.rom
-      required: true
-      md5: dcd5e2388115172f2fb48875b2089dbf
-      native_system: msx2
-      native_path: bios/openMSX/share/systemroms/fs-5500_msx2sub.rom
-      native_name: MSX2
-    - name: fs-5500_superimp.rom
-      destination: openMSX/share/systemroms/fs-5500_superimp.rom
-      required: true
-      md5: 7eb6ae0fbe9736b20dda8dcbd5064f67
-      native_system: msx2
-      native_path: bios/openMSX/share/systemroms/fs-5500_superimp.rom
-      native_name: MSX2
+    - name: msx.zip
+      destination: fbneo/msx.zip
+      required: false
+      native_system: msx1
+      native_path: bios/fbneo/msx.zip
+      native_name: MSX
     - name: nms8245_basic-bios2.rom
       destination: openMSX/share/systemroms/nms8245_basic-bios2.rom
-      required: true
+      required: false
       md5: ec3a01c91f24fbddcbcab0ad301bc9ef
       native_system: msx2
       native_path: bios/openMSX/share/systemroms/nms8245_basic-bios2.rom
       native_name: MSX2
     - name: nms8245_disk.rom
       destination: openMSX/share/systemroms/nms8245_disk.rom
-      required: true
+      required: false
       md5: 3525ea046ddedc66991790eeae32acfd
       native_system: msx2
       native_path: bios/openMSX/share/systemroms/nms8245_disk.rom
       native_name: MSX2
     - name: nms8245_disk_1.06.rom
       destination: openMSX/share/systemroms/nms8245_disk_1.06.rom
-      required: true
+      required: false
       md5: 57509815f93e2817d3eb57e20286c7fb
       native_system: msx2
       native_path: bios/openMSX/share/systemroms/nms8245_disk_1.06.rom
       native_name: MSX2
     - name: nms8245_msx2sub.rom
       destination: openMSX/share/systemroms/nms8245_msx2sub.rom
-      required: true
+      required: false
       md5: 248514aba82a0ec7fe2a9106862b05cd
       native_system: msx2
       native_path: bios/openMSX/share/systemroms/nms8245_msx2sub.rom
       native_name: MSX2
+    - name: fs-5500_basic-bios2.rom
+      destination: openMSX/share/systemroms/fs-5500_basic-bios2.rom
+      required: false
+      md5: 5bf4fdfd3c3ffea3e573b386550cb3fa
+      native_system: msx2
+      native_path: bios/openMSX/share/systemroms/fs-5500_basic-bios2.rom
+      native_name: MSX2
+    - name: fs-5500_disk.rom
+      destination: openMSX/share/systemroms/fs-5500_disk.rom
+      required: false
+      md5: 86269da485e852d9f581ac27f4ba32ff
+      native_system: msx2
+      native_path: bios/openMSX/share/systemroms/fs-5500_disk.rom
+      native_name: MSX2
+    - name: fs-5500_kanjibasic.rom
+      destination: openMSX/share/systemroms/fs-5500_kanjibasic.rom
+      required: false
+      md5: afbe6ba903453902540ae988cc89dc7b
+      native_system: msx2
+      native_path: bios/openMSX/share/systemroms/fs-5500_kanjibasic.rom
+      native_name: MSX2
+    - name: fs-5500_kanjifont.rom
+      destination: openMSX/share/systemroms/fs-5500_kanjifont.rom
+      required: false
+      md5: 090539674630c1338a90a1df943a93e2
+      native_system: msx2
+      native_path: bios/openMSX/share/systemroms/fs-5500_kanjifont.rom
+      native_name: MSX2
+    - name: fs-5500_msx2sub.rom
+      destination: openMSX/share/systemroms/fs-5500_msx2sub.rom
+      required: false
+      md5: dcd5e2388115172f2fb48875b2089dbf
+      native_system: msx2
+      native_path: bios/openMSX/share/systemroms/fs-5500_msx2sub.rom
+      native_name: MSX2
+    - name: fs-5500_superimp.rom
+      destination: openMSX/share/systemroms/fs-5500_superimp.rom
+      required: false
+      md5: 7eb6ae0fbe9736b20dda8dcbd5064f67
+      native_system: msx2
+      native_path: bios/openMSX/share/systemroms/fs-5500_superimp.rom
+      native_name: MSX2
     - name: fmpac.rom
       destination: openMSX/share/systemroms/fmpac.rom
-      required: true
+      required: false
       md5: 6f69cc8b5ed761b03afd78000dfb0e19
       native_system: msx2
       native_path: bios/openMSX/share/systemroms/fmpac.rom
       native_name: MSX2
     - name: yrw801.rom
       destination: openMSX/share/systemroms/yrw801.rom
-      required: true
+      required: false
       md5: 42af93619160ef2116416f74a6cb12f2
       native_system: msx2
       native_path: bios/openMSX/share/systemroms/yrw801.rom
       native_name: MSX2
-    - name: MSX2P.ROM
-      destination: MSX2P.ROM
-      required: true
-      md5: 847cc025ffae665487940ff2639540e5
-      native_system: msx2+
-      native_path: bios/MSX2P.ROM
-      native_name: MSX2+
-    - name: MSX2PEXT.ROM
-      destination: MSX2PEXT.ROM
-      required: true
-      md5: 7c8243c71d8f143b2531f01afa6a05dc
-      native_system: msx2+
-      native_path: bios/MSX2PEXT.ROM
-      native_name: MSX2+
     - name: fs-a1wsx_basic-bios2p.rom
       destination: openMSX/share/systemroms/fs-a1wsx_basic-bios2p.rom
-      required: true
+      required: false
       md5: c5c26c3e8bc6c485424818057f0507b9
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fs-a1wsx_basic-bios2p.rom
       native_name: MSX2+
     - name: fs-a1wsx_disk.rom
       destination: openMSX/share/systemroms/fs-a1wsx_disk.rom
-      required: true
+      required: false
       md5: 00aa02b6077de40a0b51d71a3c3e1d5f
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fs-a1wsx_disk.rom
       native_name: MSX2+
     - name: fs-a1wsx_firmware.rom
       destination: openMSX/share/systemroms/fs-a1wsx_firmware.rom
-      required: true
+      required: false
       md5: fa8e7d4b999af058fe2864a5f2e014ec
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fs-a1wsx_firmware.rom
       native_name: MSX2+
     - name: fs-a1wsx_fmbasic.rom
       destination: openMSX/share/systemroms/fs-a1wsx_fmbasic.rom
-      required: true
+      required: false
       md5: 0c40e7db1c1fcc2405e4d0cdd215adb4
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fs-a1wsx_fmbasic.rom
       native_name: MSX2+
     - name: fs-a1wsx_kanjibasic.rom
       destination: openMSX/share/systemroms/fs-a1wsx_kanjibasic.rom
-      required: true
+      required: false
       md5: 9dfdebfaa6b547222a40aab8bb2e29f8
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fs-a1wsx_kanjibasic.rom
       native_name: MSX2+
     - name: fs-a1wsx_kanjifont.rom
       destination: openMSX/share/systemroms/fs-a1wsx_kanjifont.rom
-      required: true
+      required: false
       md5: acf53887c2d2783dc059a9b442c86b90
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fs-a1wsx_kanjifont.rom
       native_name: MSX2+
     - name: fs-a1wsx_msx2psub.rom
       destination: openMSX/share/systemroms/fs-a1wsx_msx2psub.rom
-      required: true
+      required: false
       md5: 7c8243c71d8f143b2531f01afa6a05dc
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fs-a1wsx_msx2psub.rom
       native_name: MSX2+
     - name: fmpac.rom
       destination: openMSX/share/systemroms/fmpac.rom
-      required: true
+      required: false
       md5: 6f69cc8b5ed761b03afd78000dfb0e19
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/fmpac.rom
       native_name: MSX2+
     - name: yrw801.rom
       destination: openMSX/share/systemroms/yrw801.rom
-      required: true
+      required: false
       md5: 42af93619160ef2116416f74a6cb12f2
       native_system: msx2+
       native_path: bios/openMSX/share/systemroms/yrw801.rom
       native_name: MSX2+
     - name: fs-a1gt_firmware.rom
       destination: openMSX/share/systemroms/fs-a1gt_firmware.rom
-      required: true
+      required: false
       md5: af17a344bcc177b97a4888c4c559f3ae
       native_system: msxturbor
       native_path: bios/openMSX/share/systemroms/fs-a1gt_firmware.rom
       native_name: MSX Turbo R
     - name: fs-a1gt_kanjifont.rom
       destination: openMSX/share/systemroms/fs-a1gt_kanjifont.rom
-      required: true
+      required: false
       md5: acf53887c2d2783dc059a9b442c86b90
       native_system: msxturbor
       native_path: bios/openMSX/share/systemroms/fs-a1gt_kanjifont.rom
       native_name: MSX Turbo R
+    - name: fs-a1wsx_basic-bios2p.rom
+      destination: openMSX/share/systemroms/fs-a1wsx_basic-bios2p.rom
+      required: false
+      md5: c5c26c3e8bc6c485424818057f0507b9
+      native_system: msxturbor
+      native_path: bios/openMSX/share/systemroms/fs-a1wsx_basic-bios2p.rom
+      native_name: MSX Turbo R
+    - name: fs-a1wsx_disk.rom
+      destination: openMSX/share/systemroms/fs-a1wsx_disk.rom
+      required: false
+      md5: 00aa02b6077de40a0b51d71a3c3e1d5f
+      native_system: msxturbor
+      native_path: bios/openMSX/share/systemroms/fs-a1wsx_disk.rom
+      native_name: MSX Turbo R
+    - name: fs-a1wsx_firmware.rom
+      destination: openMSX/share/systemroms/fs-a1wsx_firmware.rom
+      required: false
+      md5: fa8e7d4b999af058fe2864a5f2e014ec
+      native_system: msxturbor
+      native_path: bios/openMSX/share/systemroms/fs-a1wsx_firmware.rom
+      native_name: MSX Turbo R
+    - name: fs-a1wsx_fmbasic.rom
+      destination: openMSX/share/systemroms/fs-a1wsx_fmbasic.rom
+      required: false
+      md5: 0c40e7db1c1fcc2405e4d0cdd215adb4
+      native_system: msxturbor
+      native_path: bios/openMSX/share/systemroms/fs-a1wsx_fmbasic.rom
+      native_name: MSX Turbo R
+    - name: fs-a1wsx_kanjibasic.rom
+      destination: openMSX/share/systemroms/fs-a1wsx_kanjibasic.rom
+      required: false
+      md5: 9dfdebfaa6b547222a40aab8bb2e29f8
+      native_system: msxturbor
+      native_path: bios/openMSX/share/systemroms/fs-a1wsx_kanjibasic.rom
+      native_name: MSX Turbo R
+    - name: fs-a1wsx_kanjifont.rom
+      destination: openMSX/share/systemroms/fs-a1wsx_kanjifont.rom
+      required: false
+      md5: acf53887c2d2783dc059a9b442c86b90
+      native_system: msxturbor
+      native_path: bios/openMSX/share/systemroms/fs-a1wsx_kanjifont.rom
+      native_name: MSX Turbo R
+    - name: fs-a1wsx_msx2psub.rom
+      destination: openMSX/share/systemroms/fs-a1wsx_msx2psub.rom
+      required: false
+      md5: 7c8243c71d8f143b2531f01afa6a05dc
+      native_system: msxturbor
+      native_path: bios/openMSX/share/systemroms/fs-a1wsx_msx2psub.rom
+      native_name: MSX Turbo R
     - name: fmpac.rom
       destination: openMSX/share/systemroms/fmpac.rom
-      required: true
+      required: false
       md5: 6f69cc8b5ed761b03afd78000dfb0e19
       native_system: msxturbor
       native_path: bios/openMSX/share/systemroms/fmpac.rom
       native_name: MSX Turbo R
     - name: yrw801.rom
       destination: openMSX/share/systemroms/yrw801.rom
-      required: true
+      required: false
       md5: 42af93619160ef2116416f74a6cb12f2
       native_system: msxturbor
       native_path: bios/openMSX/share/systemroms/yrw801.rom
       native_name: MSX Turbo R
-    name: MSX Turbo R
   nintendo-64dd:
     files:
     - name: IPL_JAP.n64
@@ -2192,14 +3241,14 @@ systems:
       native_name: Nintendo 64 DD
     - name: IPL_USA.n64
       destination: Mupen64plus/IPL_USA.n64
-      required: true
+      required: false
       md5: 37c36e4286d36892a9fc70eafe4104be
       native_system: n64dd
       native_path: bios/Mupen64plus/IPL_USA.n64
       native_name: Nintendo 64 DD
     - name: IPL_DEV.n64
       destination: Mupen64plus/IPL_DEV.n64
-      required: true
+      required: false
       md5: aad37b1492886b892f1821f37fd3ae34
       native_system: n64dd
       native_path: bios/Mupen64plus/IPL_DEV.n64
@@ -2207,60 +3256,96 @@ systems:
     name: Nintendo 64 DD
   namco-system246:
     files:
-    - name: r27v1602f.7d
-      destination: pcsx2/bios/r27v1602f.7d
-      required: true
-      native_system: namco2x6
-      native_path: bios/pcsx2/bios/r27v1602f.7d
-      native_name: Namco2x6
     - name: r27v1602f.8g
       destination: pcsx2/bios/r27v1602f.8g
       required: true
       native_system: namco2x6
       native_path: bios/pcsx2/bios/r27v1602f.8g
+      group: namco2x6
+      native_name: Namco2x6
+    - name: r27v1602f.7d
+      destination: pcsx2/bios/r27v1602f.7d
+      required: true
+      native_system: namco2x6
+      native_path: bios/pcsx2/bios/r27v1602f.7d
+      group: namco2x6
       native_name: Namco2x6
     name: Namco2x6
+  namco-system357:
+    files:
+    - name: PS3UPDAT.PUP
+      destination: PS3UPDAT.PUP
+      required: false
+      native_system: namco3xx
+      native_path: bios/PS3UPDAT.PUP
+      native_name: Namco 357/369
+    name: Namco 357/369
   nintendo-ds:
     files:
     - name: firmware.bin
       destination: firmware.bin
-      required: true
+      required: false
       native_system: nds
       native_path: bios/firmware.bin
       native_name: Nintendo DS
     - name: bios7.bin
       destination: bios7.bin
-      required: true
+      required: false
       md5: df692a80a5b1bc90728bc3dfc76cd948
       native_system: nds
       native_path: bios/bios7.bin
       native_name: Nintendo DS
     - name: bios9.bin
       destination: bios9.bin
-      required: true
+      required: false
       md5: a392174eb3e572fed6447e956bde4b25
       native_system: nds
       native_path: bios/bios9.bin
       native_name: Nintendo DS
     - name: dsi_bios9.bin
       destination: dsi_bios9.bin
-      required: true
+      required: false
       native_system: nds
       native_path: bios/dsi_bios9.bin
       native_name: Nintendo DS
     - name: dsi_bios7.bin
       destination: dsi_bios7.bin
-      required: true
+      required: false
       native_system: nds
       native_path: bios/dsi_bios7.bin
       native_name: Nintendo DS
     - name: dsi_firmware.bin
       destination: dsi_firmware.bin
-      required: true
+      required: false
       native_system: nds
       native_path: bios/dsi_firmware.bin
       native_name: Nintendo DS
-    name: Nintendo DS
+    - name: dsi_nand.bin
+      destination: dsi_nand.bin
+      required: false
+      native_system: nds
+      native_path: bios/dsi_nand.bin
+      native_name: Nintendo DS
+    - name: firmware.bin
+      destination: firmware.bin
+      required: false
+      native_system: ndsmultiplayer
+      native_path: bios/firmware.bin
+      native_name: Nintendo DS Multiplayer
+    - name: bios7.bin
+      destination: bios7.bin
+      required: false
+      md5: df692a80a5b1bc90728bc3dfc76cd948
+      native_system: ndsmultiplayer
+      native_path: bios/bios7.bin
+      native_name: Nintendo DS Multiplayer
+    - name: bios9.bin
+      destination: bios9.bin
+      required: false
+      md5: a392174eb3e572fed6447e956bde4b25
+      native_system: ndsmultiplayer
+      native_path: bios/bios9.bin
+      native_name: Nintendo DS Multiplayer
   snk-neogeo:
     files:
     - name: neogeo.zip
@@ -2268,90 +3353,126 @@ systems:
       required: true
       native_system: neogeo
       native_path: bios/neogeo.zip
+      group: neogeo
+      native_name: NeoGeo
+    - name: neogeo.zip
+      destination: roms/neogeo/neogeo.zip
+      required: true
+      native_system: neogeo
+      native_path: roms/neogeo/neogeo.zip
+      group: neogeo
+      native_name: NeoGeo
+    - name: aes.zip
+      destination: aes.zip
+      required: false
+      native_system: neogeo
+      native_path: bios/aes.zip
+      native_name: NeoGeo
+    - name: irrmaze.zip
+      destination: irrmaze.zip
+      required: false
+      native_system: neogeo
+      native_path: bios/irrmaze.zip
       native_name: NeoGeo
     name: NeoGeo
   neogeo64:
     files:
-    - name: neogeo.zip
-      destination: neogeo.zip
+    - name: hng64.zip
+      destination: hng64.zip
       required: true
       native_system: neogeo64
-      native_path: bios/neogeo.zip
+      native_path: bios/hng64.zip
       native_name: Hyper NeoGeo 64
     name: Hyper NeoGeo 64
   snk-neogeo-cd:
     files:
-    - name: neogeo.zip
-      destination: neogeo.zip
-      required: true
-      native_system: neogeocd
-      native_path: bios/neogeo.zip
-      native_name: NeoGeo CD
-    - name: neocdz.zip
-      destination: neocdz.zip
-      required: true
-      native_system: neogeocd
-      native_path: bios/neocdz.zip
-      native_name: NeoGeo CD
     - name: neocd_f.rom
       destination: neocd/neocd_f.rom
       required: true
       native_system: neogeocd
       native_path: bios/neocd/neocd_f.rom
+      group: neocd
       native_name: NeoGeo CD
     - name: neocd_sf.rom
       destination: neocd/neocd_sf.rom
       required: true
       native_system: neogeocd
       native_path: bios/neocd/neocd_sf.rom
+      group: neocd
       native_name: NeoGeo CD
     - name: neocd_t.rom
       destination: neocd/neocd_t.rom
       required: true
       native_system: neogeocd
       native_path: bios/neocd/neocd_t.rom
+      group: neocd
       native_name: NeoGeo CD
     - name: neocd_st.rom
       destination: neocd/neocd_st.rom
       required: true
       native_system: neogeocd
       native_path: bios/neocd/neocd_st.rom
+      group: neocd
       native_name: NeoGeo CD
     - name: neocd_z.rom
       destination: neocd/neocd_z.rom
       required: true
       native_system: neogeocd
       native_path: bios/neocd/neocd_z.rom
+      group: neocd
       native_name: NeoGeo CD
     - name: neocd_sz.rom
       destination: neocd/neocd_sz.rom
       required: true
       native_system: neogeocd
       native_path: bios/neocd/neocd_sz.rom
+      group: neocd
       native_name: NeoGeo CD
     - name: front-sp1.bin
       destination: neocd/front-sp1.bin
       required: true
       native_system: neogeocd
       native_path: bios/neocd/front-sp1.bin
+      group: neocd
       native_name: NeoGeo CD
     - name: top-sp1.bin
       destination: neocd/top-sp1.bin
       required: true
       native_system: neogeocd
       native_path: bios/neocd/top-sp1.bin
+      group: neocd
       native_name: NeoGeo CD
     - name: neocd.bin
       destination: neocd/neocd.bin
       required: true
       native_system: neogeocd
       native_path: bios/neocd/neocd.bin
+      group: neocd
       native_name: NeoGeo CD
     - name: uni-bioscd.rom
       destination: neocd/uni-bioscd.rom
       required: true
       native_system: neogeocd
       native_path: bios/neocd/uni-bioscd.rom
+      group: neocd
+      native_name: NeoGeo CD
+    - name: neocdz.zip
+      destination: neocdz.zip
+      required: false
+      native_system: neogeocd
+      native_path: bios/neocdz.zip
+      native_name: NeoGeo CD
+    - name: neocd.zip
+      destination: neocd.zip
+      required: false
+      native_system: neogeocd
+      native_path: bios/neocd.zip
+      native_name: NeoGeo CD
+    - name: neogeo.zip
+      destination: neogeo.zip
+      required: false
+      native_system: neogeocd
+      native_path: bios/neogeo.zip
       native_name: NeoGeo CD
     name: NeoGeo CD
   ngage:
@@ -2363,23 +3484,67 @@ systems:
       native_system: ngage
       native_path: bios/eka2l1/data/roms/NEM-4/SYM.ROM
       native_name: Nokia N-gage
+    - name: SYM.ROM
+      destination: eka2l1/data/roms/RH-29/SYM.ROM
+      required: false
+      native_system: ngage
+      native_path: bios/eka2l1/data/roms/RH-29/SYM.ROM
+      native_name: Nokia N-gage
+    - name: SYM.ROM
+      destination: eka2l1/data/roms/RM-84/SYM.ROM
+      required: false
+      native_system: ngage
+      native_path: bios/eka2l1/data/roms/RM-84/SYM.ROM
+      native_name: Nokia N-gage
+    - name: SYM.ROM
+      destination: eka2l1/data/roms/RM-320/SYM.ROM
+      required: false
+      native_system: ngage
+      native_path: bios/eka2l1/data/roms/RM-320/SYM.ROM
+      native_name: Nokia N-gage
+    - name: SYM.ROM
+      destination: eka2l1/data/roms/RM-409/SYM.ROM
+      required: false
+      native_system: ngage
+      native_path: bios/eka2l1/data/roms/RM-409/SYM.ROM
+      native_name: Nokia N-gage
+    - name: SYM.ROM
+      destination: eka2l1/data/roms/RM-588/SYM.ROM
+      required: false
+      native_system: ngage
+      native_path: bios/eka2l1/data/roms/RM-588/SYM.ROM
+      native_name: Nokia N-gage
+    - name: SYM.ROM
+      destination: eka2l1/data/roms/RAE-6/SYM.ROM
+      required: false
+      native_system: ngage
+      native_path: bios/eka2l1/data/roms/RAE-6/SYM.ROM
+      native_name: Nokia N-gage
+    - name: SYM.ROM
+      destination: eka2l1/data/roms/RM-707/SYM.ROM
+      required: false
+      native_system: ngage
+      native_path: bios/eka2l1/data/roms/RM-707/SYM.ROM
+      native_name: Nokia N-gage
     name: Nokia N-gage
   ngp:
     files:
     - name: "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
       destination: "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
-      required: true
+      required: false
+      md5: d87d876c4391935c9d48ef352a3ff02d
       native_system: ngp
       native_path: "bios/[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
       native_name: Neo Geo Pocket
     name: Neo Geo Pocket
   ngpc:
     files:
-    - name: "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
-      destination: "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
-      required: true
+    - name: "[BIOS] SNK Neo Geo Pocket Color (Japan, Europe) (En,Ja).ngp"
+      destination: "[BIOS] SNK Neo Geo Pocket Color (Japan, Europe) (En,Ja).ngp"
+      required: false
+      md5: 3655aacebb43a963607d4cf821fc1301
       native_system: ngpc
-      native_path: "bios/[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
+      native_path: "bios/[BIOS] SNK Neo Geo Pocket Color (Japan, Europe) (En,Ja).ngp"
       native_name: Neo Geo Pocket Color
     name: Neo Geo Pocket Color
   magnavox-odyssey2:
@@ -2509,24 +3674,34 @@ systems:
       destination: syscard3.pce
       required: true
       md5: 38179df8f4ac870017db21ebcbf53114
-      native_system: pcengine
-      native_path: bios/syscard3.pce
-      native_name: PC Engine
-    - name: syscard3.pce
-      destination: syscard3.pce
-      required: true
-      md5: 38179df8f4ac870017db21ebcbf53114
       native_system: pcenginecd
       native_path: bios/syscard3.pce
       native_name: PC Engine CD
-    - name: syscard3.pce
-      destination: syscard3.pce
-      required: true
-      md5: 38179df8f4ac870017db21ebcbf53114
-      native_system: supergrafx
-      native_path: bios/syscard3.pce
-      native_name: Supergrafx
-    name: Supergrafx
+    - name: syscard1.pce
+      destination: syscard1.pce
+      required: false
+      native_system: pcenginecd
+      native_path: bios/syscard1.pce
+      native_name: PC Engine CD
+    - name: syscard2.pce
+      destination: syscard2.pce
+      required: false
+      native_system: pcenginecd
+      native_path: bios/syscard2.pce
+      native_name: PC Engine CD
+    - name: pce_scdsys.zip
+      destination: pce_scdsys.zip
+      required: false
+      native_system: pcenginecd
+      native_path: bios/pce_scdsys.zip
+      native_name: PC Engine CD
+    - name: gexpress.pce
+      destination: gexpress.pce
+      required: false
+      native_system: pcenginecd
+      native_path: bios/gexpress.pce
+      native_name: PC Engine CD
+    name: PC Engine CD
   nec-pc-fx:
     files:
     - name: pcfx.rom
@@ -2538,7 +3713,7 @@ systems:
       native_name: PC-FX
     - name: fx-scsi.rom
       destination: fx-scsi.rom
-      required: true
+      required: false
       native_system: pcfx
       native_path: bios/fx-scsi.rom
       native_name: PC-FX
@@ -2562,7 +3737,7 @@ systems:
     files:
     - name: bios.min
       destination: bios.min
-      required: true
+      required: false
       md5: 1e4fb124a3a886865acb574f388c803d
       native_system: pokemini
       native_path: bios/bios.min
@@ -2647,6 +3822,36 @@ systems:
       group: ps2
       native_name: PS2
     name: PS2
+  sony-playstation-3:
+    files:
+    - name: PS3UPDAT.PUP
+      destination: PS3UPDAT.PUP
+      required: false
+      native_system: ps3
+      native_path: bios/PS3UPDAT.PUP
+      native_name: Playstation 3
+    name: Playstation 3
+  sony-playstation-vita:
+    files:
+    - name: PSP2UPDAT.PUP
+      destination: vita3k/PSP2UPDAT.PUP
+      required: false
+      native_system: psvita
+      native_path: bios/vita3k/PSP2UPDAT.PUP
+      native_name: PlayStation Vita
+    - name: PSP2UPDAT_FONT.PUP
+      destination: vita3k/PSP2UPDAT_FONT.PUP
+      required: false
+      native_system: psvita
+      native_path: bios/vita3k/PSP2UPDAT_FONT.PUP
+      native_name: PlayStation Vita
+    - name: PSP2UPDAT_PREINST.PUP
+      destination: vita3k/PSP2UPDAT_PREINST.PUP
+      required: false
+      native_system: psvita
+      native_path: bios/vita3k/PSP2UPDAT_PREINST.PUP
+      native_name: PlayStation Vita
+    name: PlayStation Vita
   sony-playstation:
     files:
     - name: psxonpsp660.bin
@@ -2655,8 +3860,41 @@ systems:
       md5: c53ca5908936d412331790f4426c6c33
       native_system: psx
       native_path: bios/psxonpsp660.bin
-      native_name: PSX
-    name: PSX
+      group: psx
+      native_name: Playstation
+    - name: ps1_rom.bin
+      destination: ps1_rom.bin
+      required: true
+      md5: 81bbe60ba7a3d1cea1d48c14cbcc647b
+      native_system: psx
+      native_path: bios/ps1_rom.bin
+      group: psx
+      native_name: Playstation
+    - name: scph5500.bin
+      destination: scph5500.bin
+      required: true
+      md5: 8dd7d5296a650fac7319bce665a6a53c
+      native_system: psx
+      native_path: bios/scph5500.bin
+      group: psx
+      native_name: Playstation
+    - name: scph5501.bin
+      destination: scph5501.bin
+      required: true
+      md5: 490f666e1afb15b7362b406ed1cea246
+      native_system: psx
+      native_path: bios/scph5501.bin
+      group: psx
+      native_name: Playstation
+    - name: scph5502.bin
+      destination: scph5502.bin
+      required: true
+      md5: 32736f17079d0b2b7024407c39bd3050
+      native_system: psx
+      native_path: bios/scph5502.bin
+      group: psx
+      native_name: Playstation
+    name: Playstation
   pv1000:
     files:
     - name: pv1000.xml
@@ -2684,6 +3922,7 @@ systems:
       md5: 85ec9ca47d8f6807718151cbcca8b964
       native_system: saturn
       native_path: bios/sega_101.bin
+      group: saturn
       native_name: Sega Saturn
     - name: mpr-17933.bin
       destination: mpr-17933.bin
@@ -2691,20 +3930,7 @@ systems:
       md5: 3240872c70984b6cbfda1586cab68dbe
       native_system: saturn
       native_path: bios/mpr-17933.bin
-      native_name: Sega Saturn
-    - name: mpr-18811-mx.ic1
-      destination: mpr-18811-mx.ic1
-      required: true
-      md5: 255113ba943c92a54facd25a10fd780c
-      native_system: saturn
-      native_path: bios/mpr-18811-mx.ic1
-      native_name: Sega Saturn
-    - name: mpr-19367-mx.ic1
-      destination: mpr-19367-mx.ic1
-      required: true
-      md5: 1cd19988d1d72a3e7caa0b73234c96b4
-      native_system: saturn
-      native_path: bios/mpr-19367-mx.ic1
+      group: saturn
       native_name: Sega Saturn
     - name: saturn_bios.bin
       destination: saturn_bios.bin
@@ -2712,27 +3938,41 @@ systems:
       md5: af5828fdff51384f99b3c4926be27762
       native_system: saturn
       native_path: bios/saturn_bios.bin
+      group: saturn
       native_name: Sega Saturn
-    - name: saturn_bios.bin
-      destination: kronos/saturn_bios.bin
-      required: true
-      md5: af5828fdff51384f99b3c4926be27762
+    - name: mpr-18811-mx.ic1
+      destination: mpr-18811-mx.ic1
+      required: false
+      md5: 255113ba943c92a54facd25a10fd780c
       native_system: saturn
-      native_path: bios/kronos/saturn_bios.bin
+      native_path: bios/mpr-18811-mx.ic1
+      native_name: Sega Saturn
+    - name: mpr-19367-mx.ic1
+      destination: mpr-19367-mx.ic1
+      required: false
+      md5: 1cd19988d1d72a3e7caa0b73234c96b4
+      native_system: saturn
+      native_path: bios/mpr-19367-mx.ic1
+      native_name: Sega Saturn
+    - name: mpeg_card.bin
+      destination: mpeg_card.bin
+      required: false
+      native_system: saturn
+      native_path: bios/mpeg_card.bin
       native_name: Sega Saturn
     name: Sega Saturn
   scummvm:
     files:
     - name: MT32_CONTROL.ROM
       destination: scummvm/extra/MT32_CONTROL.ROM
-      required: true
+      required: false
       md5: 5626206284b22c2734f3e9efefcd2675
       native_system: scummvm
       native_path: bios/scummvm/extra/MT32_CONTROL.ROM
       native_name: ScummVM
     - name: MT32_PCM.ROM
       destination: scummvm/extra/MT32_PCM.ROM
-      required: true
+      required: false
       md5: 89e42e386e82e0cacb4a2704a03706ca
       native_system: scummvm
       native_path: bios/scummvm/extra/MT32_PCM.ROM
@@ -2740,12 +3980,6 @@ systems:
     name: ScummVM
   scv:
     files:
-    - name: scv.zip
-      destination: scv.zip
-      required: true
-      native_system: scv
-      native_path: bios/scv.zip
-      native_name: Super Cassette Vision
     - name: upd7801g.s01
       destination: upd7801g.s01
       required: true
@@ -2753,9 +3987,15 @@ systems:
       native_system: scv
       native_path: bios/upd7801g.s01
       native_name: Super Cassette Vision
+    - name: scv.zip
+      destination: scv.zip
+      required: false
+      native_system: scv
+      native_path: bios/scv.zip
+      native_name: Super Cassette Vision
     - name: scv.xml
       destination: mame/hash/scv.xml
-      required: true
+      required: false
       native_system: scv
       native_path: bios/mame/hash/scv.xml
       native_name: Super Cassette Vision
@@ -2764,19 +4004,22 @@ systems:
     files:
     - name: 32X_G_BIOS.BIN
       destination: 32X_G_BIOS.BIN
-      required: true
+      required: false
+      md5: 6a5433f6a132a2b683635819a6dcf085
       native_system: sega32x
       native_path: bios/32X_G_BIOS.BIN
       native_name: Sega 32X
     - name: 32X_M_BIOS.BIN
       destination: 32X_M_BIOS.BIN
-      required: true
+      required: false
+      md5: f88354ec482be09aeccd76a97bb75868
       native_system: sega32x
       native_path: bios/32X_M_BIOS.BIN
       native_name: Sega 32X
     - name: 32X_S_BIOS.BIN
       destination: 32X_S_BIOS.BIN
-      required: true
+      required: false
+      md5: 7f041b6a55cd7423a6c08a219335269e
       native_system: sega32x
       native_path: bios/32X_S_BIOS.BIN
       native_name: Sega 32X
@@ -2789,62 +4032,214 @@ systems:
       md5: e66fa1dc5820d254611fdcdba0662372
       native_system: megacd
       native_path: bios/bios_CD_E.bin
-      native_name: Sega CD
+      group: megacdbios
+      native_name: Mega-CD
     - name: bios_CD_U.bin
       destination: bios_CD_U.bin
       required: true
       md5: 854b9150240a198070150e4566ae1290
       native_system: megacd
       native_path: bios/bios_CD_U.bin
-      native_name: Sega CD
+      group: megacdbios
+      native_name: Mega-CD
     - name: bios_CD_J.bin
       destination: bios_CD_J.bin
       required: true
       md5: 278a9397d192149e84e820ac621a8edd
       native_system: megacd
       native_path: bios/bios_CD_J.bin
-      native_name: Sega CD
-    name: Sega CD
+      group: megacdbios
+      native_name: Mega-CD
+    name: Mega-CD
+  sega-mega-drive:
+    files:
+    - name: bios_MD.bin
+      destination: bios_MD.bin
+      required: false
+      md5: 45e298905a08f9cfb38fd504cd6dbc84
+      native_system: megadrive
+      native_path: bios/bios_MD.bin
+      native_name: MegaDrive
+    - name: sk.bin
+      destination: sk.bin
+      required: false
+      md5: 4ea493ea4e9f6c9ebfccbdb15110367e
+      native_system: megadrive
+      native_path: bios/sk.bin
+      native_name: MegaDrive
+    - name: sk2chip.bin
+      destination: sk2chip.bin
+      required: false
+      md5: b4e76e416b887f4e7413ba76fa735f16
+      native_system: megadrive
+      native_path: bios/sk2chip.bin
+      native_name: MegaDrive
+    - name: areplay.bin
+      destination: areplay.bin
+      required: false
+      md5: a0028b3043f9d59ceeb03da5b073b30d
+      native_system: megadrive
+      native_path: bios/areplay.bin
+      native_name: MegaDrive
+    - name: ggenie.bin
+      destination: ggenie.bin
+      required: false
+      md5: e8af7fe115a75c849f6aab3701e7799b
+      native_system: megadrive
+      native_path: bios/ggenie.bin
+      native_name: MegaDrive
+    name: MegaDrive
+  sega-mega-cd:
+    files:
+    - name: bios_CD_U.bin
+      destination: bios_CD_U.bin
+      required: true
+      md5: 854b9150240a198070150e4566ae1290
+      native_system: megadrive-msu
+      native_path: bios/bios_CD_U.bin
+      group: megacdbios
+      native_name: MSU-MD
+    - name: bios_CD_E.bin
+      destination: bios_CD_E.bin
+      required: true
+      md5: e66fa1dc5820d254611fdcdba0662372
+      native_system: megadrive-msu
+      native_path: bios/bios_CD_E.bin
+      group: megacdbios
+      native_name: MSU-MD
+    - name: bios_CD_J.bin
+      destination: bios_CD_J.bin
+      required: true
+      md5: 278a9397d192149e84e820ac621a8edd
+      native_system: megadrive-msu
+      native_path: bios/bios_CD_J.bin
+      group: megacdbios
+      native_name: MSU-MD
+    name: MSU-MD
   segastv:
     files:
     - name: stvbios.zip
-      destination: kronos/stvbios.zip
+      destination: stvbios.zip
       required: true
       native_system: segastv
-      native_path: bios/kronos/stvbios.zip
+      native_path: bios/stvbios.zip
+      native_name: Sega ST-V
+    - name: epr-20091.ic8
+      destination: epr-20091.ic8
+      required: false
+      native_system: segastv
+      native_path: bios/epr-20091.ic8
+      native_name: Sega ST-V
+    - name: epr-17952a.ic8
+      destination: epr-17952a.ic8
+      required: false
+      native_system: segastv
+      native_path: bios/epr-17952a.ic8
+      native_name: Sega ST-V
+    - name: epr-17954a.ic8
+      destination: epr-17954a.ic8
+      required: false
+      native_system: segastv
+      native_path: bios/epr-17954a.ic8
       native_name: Sega ST-V
     name: Sega ST-V
   nintendo-sgb:
     files:
     - name: sgb_boot.bin
       destination: sgb_boot.bin
-      required: true
+      required: false
       md5: d574d4f9c12f305074798f54c091a8b4
       native_system: sgb
       native_path: bios/sgb_boot.bin
       native_name: Super Game Boy
     - name: sgb2_boot.bin
       destination: sgb2_boot.bin
-      required: true
+      required: false
       md5: e0430bca9925fb9882148fd2dc2418c1
       native_system: sgb
       native_path: bios/sgb2_boot.bin
       native_name: Super Game Boy
     - name: SGB1.sfc
       destination: SGB1.sfc
-      required: true
+      required: false
       md5: b15ddb15721c657d82c5bab6db982ee9
       native_system: sgb
       native_path: bios/SGB1.sfc
       native_name: Super Game Boy
     - name: SGB2.sfc
       destination: SGB2.sfc
-      required: true
+      required: false
       md5: 8ecd73eb4edf7ed7e81aef1be80031d5
       native_system: sgb
       native_path: bios/SGB2.sfc
       native_name: Super Game Boy
     name: Super Game Boy
+  nintendo-snes:
+    files:
+    - name: dsp1.rom
+      destination: dsp1.rom
+      required: false
+      native_system: snes
+      native_path: bios/dsp1.rom
+      native_name: Super Nintendo
+    - name: dsp1b.rom
+      destination: dsp1b.rom
+      required: false
+      native_system: snes
+      native_path: bios/dsp1b.rom
+      native_name: Super Nintendo
+    - name: dsp2.rom
+      destination: dsp2.rom
+      required: false
+      native_system: snes
+      native_path: bios/dsp2.rom
+      native_name: Super Nintendo
+    - name: dsp3.rom
+      destination: dsp3.rom
+      required: false
+      native_system: snes
+      native_path: bios/dsp3.rom
+      native_name: Super Nintendo
+    - name: dsp4.rom
+      destination: dsp4.rom
+      required: false
+      native_system: snes
+      native_path: bios/dsp4.rom
+      native_name: Super Nintendo
+    - name: st010.rom
+      destination: st010.rom
+      required: false
+      native_system: snes
+      native_path: bios/st010.rom
+      native_name: Super Nintendo
+    - name: st011.rom
+      destination: st011.rom
+      required: false
+      native_system: snes
+      native_path: bios/st011.rom
+      native_name: Super Nintendo
+    - name: st018.rom
+      destination: st018.rom
+      required: false
+      native_system: snes
+      native_path: bios/st018.rom
+      native_name: Super Nintendo
+    name: Super Nintendo
+  rca-studio-ii:
+    files:
+    - name: studio2.zip
+      destination: studio2.zip
+      required: true
+      native_system: studio2
+      native_path: bios/studio2.zip
+      native_name: Studio II
+    - name: studio2.xml
+      destination: mame/hash/studio2.xml
+      required: true
+      native_system: studio2
+      native_path: bios/mame/hash/studio2.xml
+      native_name: Studio II
+    name: Studio II
   nintendo-sufami-turbo:
     files:
     - name: STBIOS.bin
@@ -2901,7 +4296,7 @@ systems:
     files:
     - name: segaboot.gcm
       destination: triforce/segaboot.gcm
-      required: true
+      required: false
       native_system: triforce
       native_path: bios/triforce/segaboot.gcm
       native_name: Triforce
@@ -2980,13 +4375,16 @@ systems:
       native_system: vsmile
       native_path: bios/mame/hash/vsmilem_cart.xml
       native_name: V. Smile
-    - name: vsmileb_cart.xml
-      destination: mame/hash/vsmileb_cart.xml
-      required: true
-      native_system: vsmile
-      native_path: bios/mame/hash/vsmileb_cart.xml
-      native_name: V. Smile
     name: V. Smile
+  wiiu:
+    files:
+    - name: keys.txt
+      destination: cemu/keys.txt
+      required: false
+      native_system: wiiu
+      native_path: bios/cemu/keys.txt
+      native_name: Wii U
+    name: Wii U
   sharp-x1:
     files:
     - name: IPLROM.X1
@@ -2996,12 +4394,12 @@ systems:
       native_system: x1
       native_path: bios/xmil/IPLROM.X1
       native_name: Sharp x1
-    - name: iplrom.x1t
-      destination: xmil/iplrom.x1t
-      required: true
+    - name: IPLROM.X1T
+      destination: xmil/IPLROM.X1T
+      required: false
       md5: 56c28adcf1f3a2f87cf3d57c378013f5
       native_system: x1
-      native_path: bios/xmil/iplrom.x1t
+      native_path: bios/xmil/IPLROM.X1T
       native_name: Sharp x1
     name: Sharp x1
   sharp-x68000:
@@ -3037,18 +4435,51 @@ systems:
       native_system: xbox
       native_path: bios/Complex_4627.bin
       native_name: XBox
+    - name: Cerbios.bin
+      destination: Cerbios.bin
+      required: false
+      native_system: xbox
+      native_path: bios/Cerbios.bin
+      native_name: XBox
+    - name: Complex_4627v1.03.bin
+      destination: Complex_4627v1.03.bin
+      required: false
+      native_system: xbox
+      native_path: bios/Complex_4627v1.03.bin
+      native_name: XBox
     name: XBox
   xegs:
     files:
+    - name: ATARIXL.ROM
+      destination: ATARIXL.ROM
+      required: false
+      md5: 06daac977823773a3eea3422fd26a703
+      native_system: xegs
+      native_path: bios/ATARIXL.ROM
+      native_name: Atari XEGS
+    - name: BB01R4_OS.ROM
+      destination: BB01R4_OS.ROM
+      required: false
+      md5: b7a2a04677d34f069eeb643d5238bf86
+      native_system: xegs
+      native_path: bios/BB01R4_OS.ROM
+      native_name: Atari XEGS
+    - name: XEGAME.ROM
+      destination: XEGAME.ROM
+      required: false
+      md5: d7eb37aec6960cba36bc500e0e5d00bc
+      native_system: xegs
+      native_path: bios/XEGAME.ROM
+      native_name: Atari XEGS
     - name: xegs.zip
       destination: xegs.zip
-      required: true
+      required: false
       native_system: xegs
       native_path: bios/xegs.zip
       native_name: Atari XEGS
     - name: xegs.xml
       destination: mame/hash/xegs.xml
-      required: true
+      required: false
       native_system: xegs
       native_path: bios/mame/hash/xegs.xml
       native_name: Atari XEGS
@@ -3072,6 +4503,8 @@ libretro_systems:
   - amiga500
   - amigacd32
   - amigacdtv
+  anybor:
+  - openbor
   applewin:
   - apple2
   ardens:
@@ -3081,6 +4514,7 @@ libretro_systems:
   atari800:
   - atari5200
   - atari800
+  - xegs
   azahar:
   - 3ds
   b2:
@@ -3098,16 +4532,15 @@ libretro_systems:
   - spectravideo
   boom3:
   - doom3
-  boom3_xp:
-  - doom3
   bsnes:
-  - gb
+  - satellaview
+  - sgb
   - sgb-msu1
   - snes
   - snes-msu1
-  - sufami
   bsnes-jg:
   - snes
+  - sufami
   bsnes_hd_beta:
   - sgb-msu1
   - snes
@@ -3178,13 +4611,11 @@ libretro_systems:
   - mastersystem
   - megadrive
   - msx1
-  - msx2
-  - msx2+
-  - msxturbor
   - neogeo
   - neogeocd
   - pcengine
   - pcenginecd
+  - sg1000
   - supergrafx
   - zx81
   - zxspectrum
@@ -3210,16 +4641,29 @@ libretro_systems:
   gambatte:
   - gb
   - gbc
+  gearboy:
+  - gb
+  - gb2players
+  - gbc
+  - gbc2players
+  - sgb
   gearcoleco:
   - adam
   - colecovision
   geargrafx:
+  - laseractive
+  - pcengine
+  - pcenginecd
   - supergrafx
+  gearlynx:
+  - lynx
   gearsystem:
   - gamegear
   - mastersystem
   - multivision
   - sg1000
+  geartowns:
+  - fmtowns
   genesis_plus_gx:
   - gamegear
   - mastersystem
@@ -3228,6 +4672,7 @@ libretro_systems:
   - megadrive-msu
   - sg1000
   genesis_plus_gx_expanded:
+  - megadrive
   - megadrive-msu
   genesis_plus_gx_wide:
   - megacd
@@ -3235,14 +4680,15 @@ libretro_systems:
   - megadrive-msu
   geolith:
   - neogeo
+  - neogeocd
   gpsp:
   - gba
   gw:
-  - gw
+  - gameandwatch
   - lcdgames
   handy:
   - lynx
-  hatari:
+  hatari2014:
   - atarist
   hatarib:
   - atarist
@@ -3279,29 +4725,35 @@ libretro_systems:
   - cave
   - cdi
   - coco
+  - cps1
+  - cps2
+  - cps3
   - crvision
   - electron
   - fm7
   - fmtowns
   - gaelco
   - gamate
+  - gameandwatch
   - gamecom
   - gamepock
   - gmaster
   - gp32
-  - gw
   - hbmame
   - lcdgames
   - mame
   - megaduck
+  - model1
   - model2
   - neogeo64
   - odyssey2
   - oricatmos
   - pegasus
+  - psxarcade
   - pv1000
   - scv
   - segastv
+  - studio2
   - supracan
   - ti99
   - tutor
@@ -3310,7 +4762,6 @@ libretro_systems:
   - vg5k
   - vsmile
   - xegs
-  - zinc
   mame2000:
   - mame
   mame2003:
@@ -3333,7 +4784,6 @@ libretro_systems:
   - cave
   - gaelco
   - mame
-  - neogeo64
   - segastv
   mednafen_gba:
   - gba
@@ -3354,6 +4804,7 @@ libretro_systems:
   - psx
   mednafen_saturn:
   - saturn
+  - segastv
   mednafen_snes:
   - snes
   mednafen_supergrafx:
@@ -3367,6 +4818,8 @@ libretro_systems:
   - nds
   melondsds:
   - nds
+  melondsds_splitscreen:
+  - ndsmultiplayer
   mesen:
   - fds
   - nes
@@ -3379,6 +4832,8 @@ libretro_systems:
   mgba:
   - gba
   - sgb
+  mgba_splitscreen:
+  - gba2players
   mupen64plus_next:
   - n64
   - n64dd
@@ -3416,10 +4871,15 @@ libretro_systems:
   - megacd
   - megadrive
   - sega32x
+  - sg1000
+  playdiaemu:
+  - playdia
   pocketcdg:
   - karaoke
   pokemini:
   - pokemini
+  pom2:
+  - apple2
   potator:
   - supervision
   ppsspp:
@@ -3452,10 +4912,13 @@ libretro_systems:
   - gb2players
   - gbc
   - gbc2players
+  - sgb
   sameduck:
   - megaduck
   scummvm:
   - scummvm
+  sm2:
+  - model2
   snes9x:
   - satellaview
   - snes
@@ -3467,7 +4930,6 @@ libretro_systems:
   - atari2600
   stella2014:
   - atari2600
-  - atari5200
   superbroswar:
   - superbroswar
   supermodel:
@@ -3487,6 +4949,8 @@ libretro_systems:
   - quake
   uzem:
   - uzebox
+  v_bear:
+  - supracan
   vecx:
   - vectrex
   vice_x128:
@@ -3525,6 +4989,10 @@ libretro_systems:
   - saturn
   zc255:
   - zeldaclassic
+  zcdi:
+  - cdi
+  zesarpcw:
+  - pcw
 launchers:
 - emulator: amiberry
   build: standalone
@@ -3533,13 +5001,15 @@ launchers:
   - kick34005.A500
   - kick34005.A500.rom
   - amiga-os-130.rom
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[o].rom"
   - "Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
   - "Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick34005.A500, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:69-74, 532-536, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:69-76, 548-552, 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3553,7 +5023,7 @@ launchers:
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick33180.A500, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:76-81, 532-536, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:78-83, 548-552, 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3567,7 +5037,7 @@ launchers:
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick37175.A500, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:83-88, 532-536, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:85-90, 548-552, 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3581,7 +5051,7 @@ launchers:
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick40063.A600, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:90-95, 532-536, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:92-97, 548-552, 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3589,14 +5059,16 @@ launchers:
   - kick40068.A1200
   - kick40068.A1200.rom
   - amiga-os-310-a1200.rom
+  - "Kickstart v3.1 r40.068 (1993-12)(Commodore)(A1200)[!].rom"
+  - "Kickstart - 391774-01 (USA, Europe) (v3.1 Rev 40.068) (A1200).rom"
   - "Kickstart v3.1 rev 40.68 (1993)(Commodore)(A1200)[!].rom"
   - "Kickstart v3.1 rev 40.68 (1993)(Commodore)(A1200).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick40068.A1200, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:97-111, 532-536,\
-    \ 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:99-117, 548-552,\
+    \ 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3604,13 +5076,14 @@ launchers:
   - kick40068.A4000
   - kick40068.A4000.rom
   - amiga-os-310-a4000.rom
+  - "Kickstart v3.1 r40.068 (1993-12)(Commodore)(A4000)[!].rom"
   - "Kickstart v3.1 rev 40.68 (1993)(Commodore)(A4000).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick40068.A4000, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:113-127, 532-536,\
-    \ 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:119-135, 548-552,\
+    \ 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3618,13 +5091,15 @@ launchers:
   - kick40060.CD32
   - kick40060.CD32.rom
   - amiga-os-310-cd32.rom
+  - "Kickstart v3.1 r40.060 (1993-05)(Commodore)(CD32)[!].rom"
+  - "Kickstart v3.1 r40.60 (1993)(Commodore)(CD32).rom"
   - "Kickstart v3.1 rev 40.60 (1993)(Commodore)(CD32).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick40060.CD32, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:129-134, 138-143,\
-    \ 532-536, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:137-144, 149-156,\
+    \ 548-552, 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3632,13 +5107,14 @@ launchers:
   - kick40060.CD32.ext
   - kick40060.CD32.ext.rom
   - amiga-os-310-cd32-ext.rom
+  - "CD32 Extended-ROM r40.60 (1993)(Commodore)(CD32).rom"
   - "CD32 Extended-ROM rev 40.60 (1993)(Commodore)(CD32).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick40060.CD32.ext, kickstart_ext_rom_file
   fails_when_missing: warning, kickstart_ext_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:129-145, 541-545,\
-    \ 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:137-159, 557-561,\
+    \ 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3646,13 +5122,15 @@ launchers:
   - kick34005.A500
   - kick34005.A500.rom
   - amiga-os-130.rom
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[o].rom"
   - "Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick34005.A500, kickstart_rom_file
   fails_when_missing: warning, kickstart_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:147-151, 532-536,\
-    \ 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:161-167, 548-552,\
+    \ 690-715"
 - emulator: amiberry
   build: standalone
   kind: names_searched
@@ -3666,8 +5144,8 @@ launchers:
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: copied to <amiberry roms>/kick34005.CDTV, kickstart_ext_rom_file
   fails_when_missing: warning, kickstart_ext_rom_file not written
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:147-154, 541-545,\
-    \ 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:161-170, 557-561,\
+    \ 690-715"
 - emulator: amiberry
   build: standalone
   kind: passes_path
@@ -3675,7 +5153,7 @@ launchers:
   search_dir: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs"
   passes_to: "written: rom_path in amiberry.conf"
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:185, 309-311, 341"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:201, 325-327, 357"
 - emulator: amiberry
   build: standalone
   kind: passes_path
@@ -3683,7 +5161,7 @@ launchers:
   search_dir: "<AppConfig.GetFullPath(\"amiberry\")>/WHDBoot"
   passes_to: "written: whdboot_path in amiberry.conf"
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:185, 326, 341"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:201, 342, 357"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3691,6 +5169,8 @@ launchers:
   - kick34005.A500
   - kick34005.A500.rom
   - amiga-os-130.rom
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[o].rom"
   - "Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
   - "Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV).rom"
   case_insensitive: true
@@ -3698,8 +5178,8 @@ launchers:
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick34005.A500"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:69-74, 185, 309-311,\
-    \ 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:69-76, 201, 325-327,\
+    \ 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3714,8 +5194,8 @@ launchers:
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick33180.A500"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:76-81, 185, 309-311,\
-    \ 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:78-83, 201, 325-327,\
+    \ 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3730,8 +5210,8 @@ launchers:
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick37175.A500"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:83-88, 185, 309-311,\
-    \ 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:85-90, 201, 325-327,\
+    \ 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3746,8 +5226,8 @@ launchers:
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick40063.A600"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:90-95, 185, 309-311,\
-    \ 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:92-97, 201, 325-327,\
+    \ 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3755,6 +5235,8 @@ launchers:
   - kick40068.A1200
   - kick40068.A1200.rom
   - amiga-os-310-a1200.rom
+  - "Kickstart v3.1 r40.068 (1993-12)(Commodore)(A1200)[!].rom"
+  - "Kickstart - 391774-01 (USA, Europe) (v3.1 Rev 40.068) (A1200).rom"
   - "Kickstart v3.1 rev 40.68 (1993)(Commodore)(A1200)[!].rom"
   - "Kickstart v3.1 rev 40.68 (1993)(Commodore)(A1200).rom"
   case_insensitive: true
@@ -3762,8 +5244,8 @@ launchers:
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick40068.A1200"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:97-111, 185, 309-311,\
-    \ 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:99-117, 201, 325-327,\
+    \ 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3771,14 +5253,15 @@ launchers:
   - kick40068.A4000
   - kick40068.A4000.rom
   - amiga-os-310-a4000.rom
+  - "Kickstart v3.1 r40.068 (1993-12)(Commodore)(A4000)[!].rom"
   - "Kickstart v3.1 rev 40.68 (1993)(Commodore)(A4000).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick40068.A4000"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:113-127, 185, 309-311,\
-    \ 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:119-135, 201, 325-327,\
+    \ 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3786,14 +5269,16 @@ launchers:
   - kick40060.CD32
   - kick40060.CD32.rom
   - amiga-os-310-cd32.rom
+  - "Kickstart v3.1 r40.060 (1993-05)(Commodore)(CD32)[!].rom"
+  - "Kickstart v3.1 r40.60 (1993)(Commodore)(CD32).rom"
   - "Kickstart v3.1 rev 40.60 (1993)(Commodore)(CD32).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick40060.CD32"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:129-134, 138-143,\
-    \ 185, 309-311, 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:137-144, 149-156,\
+    \ 201, 325-327, 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3801,14 +5286,15 @@ launchers:
   - kick40060.CD32.ext
   - kick40060.CD32.ext.rom
   - amiga-os-310-cd32-ext.rom
+  - "CD32 Extended-ROM r40.60 (1993)(Commodore)(CD32).rom"
   - "CD32 Extended-ROM rev 40.60 (1993)(Commodore)(CD32).rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick40060.CD32.ext"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:129-145, 185, 309-311,\
-    \ 541, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:137-159, 201, 325-327,\
+    \ 557, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3816,14 +5302,16 @@ launchers:
   - kick34005.A500
   - kick34005.A500.rom
   - amiga-os-130.rom
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
+  - "Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[o].rom"
   - "Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV)[!].rom"
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick34005.A500"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:147-151, 185, 309-311,\
-    \ 532, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:161-167, 201, 325-327,\
+    \ 548, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3838,8 +5326,8 @@ launchers:
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/kick34005.CDTV"
   fails_when_missing: false
   depends_on_option: first name found, the target is absent, smaller or older
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:147-154, 185, 309-311,\
-    \ 541, 639-667, 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:161-170, 201, 325-327,\
+    \ 557, 655-683, 690-715"
 - emulator: amiberry
   build: standalone
   kind: copies
@@ -3850,8 +5338,8 @@ launchers:
   passes_to: "<AppConfig.GetFullPath(\"amiberry\")>/ROMs/rom.key"
   fails_when_missing: false
   depends_on_option: the target is absent or its size differs
-  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:185, 309-311, 616-637,\
-    \ 674-699"
+  source_ref: "emulatorLauncher/Generators/Amiberry.Generator.cs:201, 325-327, 632-653,\
+    \ 690-715"
 - emulator: arcadeduck
   build: standalone
   kind: names_searched
@@ -3899,7 +5387,7 @@ launchers:
   search_dir: bios/laseractive
   passes_to: "settings.bml LaserActiveSEGAPAC/Firmware/BIOS.Japan (first found)"
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Ares.Generator.cs:531-542"
+  source_ref: "emulatorLauncher/Generators/Ares.Generator.cs:554-565"
 - emulator: ares
   build: standalone
   kind: names_searched
@@ -3910,7 +5398,7 @@ launchers:
   search_dir: bios/laseractive
   passes_to: "settings.bml LaserActiveSEGAPAC/Firmware/BIOS.US (first found)"
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Ares.Generator.cs:537-544"
+  source_ref: "emulatorLauncher/Generators/Ares.Generator.cs:560-567"
 - emulator: bizhawk
   build: standalone
   kind: fixed_name
@@ -4068,7 +5556,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: core in capsimgCore, rom extension ".ipf", the target does not
     exist
-  source_ref: "emulatorLauncher/Generators/LibRetro.Generator.cs:1018-1027, 2750"
+  source_ref: "emulatorLauncher/Generators/LibRetro.Generator.cs:1049-1058, 2757"
 - emulator: chihiro
   build: standalone
   kind: passes_path
@@ -4182,7 +5670,7 @@ launchers:
   search_dir: bios
   passes_to: "User/Config/Dolphin.ini [GBA] BIOS, written without an existence check"
   fails_when_missing: path written without an existence check
-  source_ref: "emulatorLauncher/Generators/Dolphin.Generator.cs:742-743"
+  source_ref: "emulatorLauncher/Generators/Dolphin.Generator.cs:745-746"
 - emulator: dolphin
   build: standalone
   kind: copies
@@ -4196,7 +5684,7 @@ launchers:
     triforce, test menu will not be available.' when the target is absent too"
   depends_on_option: _triforce, !_crediar, first name found, the target is absent,
     smaller or older
-  source_ref: "emulatorLauncher/Generators/Dolphin.Generator.cs:782-783, 1048-1083"
+  source_ref: "emulatorLauncher/Generators/Dolphin.Generator.cs:784-785, 979-1014"
 - emulator: dosbox-pure
   build: standalone
   kind: copies
@@ -4210,7 +5698,7 @@ launchers:
   passes_to: <emulator>/system/<name>
   fails_when_missing: false
   depends_on_option: the target does not exist
-  source_ref: "emulatorLauncher/Generators/DosBoxPure.Generator.cs:125, 130-148"
+  source_ref: "emulatorLauncher/Generators/DosBoxPure.Generator.cs:143, 148-166"
 - emulator: dosbox-staging
   build: standalone
   kind: copies
@@ -4243,7 +5731,7 @@ launchers:
   passes_to: "settings.ini [BIOS] SearchDirectory = bios"
   fails_when_missing: false
   depends_on_option: duck_bios unset
-  source_ref: "emulatorLauncher/Generators/Duckstation.Generator.cs:195, 204-208"
+  source_ref: "emulatorLauncher/Generators/Duckstation.Generator.cs:206, 215-219"
 - emulator: duckstation
   build: standalone
   kind: core_option
@@ -4259,8 +5747,8 @@ launchers:
   passes_to: "settings.ini [BIOS] PathNTSCJ = PathNTSCU = PathPAL = <value>"
   fails_when_missing: not checked by the launcher
   depends_on_option: duck_bios
-  choices_from: ".emulationstation/es_features.cfg:12489-12497"
-  source_ref: "emulatorLauncher/Generators/Duckstation.Generator.cs:197-202"
+  choices_from: ".emulationstation/es_features.cfg:12917-12925"
+  source_ref: "emulatorLauncher/Generators/Duckstation.Generator.cs:208-213"
 - emulator: eka2l1
   build: standalone
   kind: passes_path
@@ -4330,7 +5818,7 @@ launchers:
     \ exists"
   fails_when_missing: bios_path not written
   depends_on_option: system == "game_boy_advance"
-  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:257-263"
+  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:265-271"
 - emulator: jgenesis
   build: standalone
   kind: fixed_name
@@ -4342,7 +5830,7 @@ launchers:
   fails_when_missing: bios_path not written
   depends_on_option: system == "genesis" || system == "sega_cd" || system == "sega_32x",
     system == "sega_cd"
-  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:282-283, 317, 323-324"
+  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:290-291, 325, 331-332"
 - emulator: jgenesis
   build: standalone
   kind: fixed_name
@@ -4354,7 +5842,7 @@ launchers:
   fails_when_missing: jp_bios_path not written
   depends_on_option: system == "genesis" || system == "sega_cd" || system == "sega_32x",
     system == "sega_cd"
-  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:282-283, 318, 325-326"
+  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:290-291, 326, 333-334"
 - emulator: jgenesis
   build: standalone
   kind: fixed_name
@@ -4366,7 +5854,7 @@ launchers:
   fails_when_missing: eu_bios_path not written
   depends_on_option: system == "genesis" || system == "sega_cd" || system == "sega_32x",
     system == "sega_cd"
-  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:282-283, 319, 327-328"
+  source_ref: "emulatorLauncher/Generators/Jgenesis.Generator.cs:290-291, 327, 335-336"
 - emulator: kega-fusion
   build: standalone
   kind: fixed_name
@@ -4445,7 +5933,7 @@ launchers:
   passes_to: "melonDS.toml [DS] FirmwarePath, only if the file exists"
   fails_when_missing: FirmwarePath not written
   depends_on_option: melonds_externalBIOS on
-  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:167, 174-175"
+  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:166, 173-174"
 - emulator: melonds
   build: standalone
   kind: fixed_name
@@ -4456,7 +5944,7 @@ launchers:
   passes_to: "melonDS.toml [DS] BIOS7Path, only if the file exists"
   fails_when_missing: BIOS7Path not written
   depends_on_option: melonds_externalBIOS on
-  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:168, 177-178"
+  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:167, 176-177"
 - emulator: melonds
   build: standalone
   kind: fixed_name
@@ -4467,7 +5955,7 @@ launchers:
   passes_to: "melonDS.toml [DS] BIOS9Path, only if the file exists"
   fails_when_missing: BIOS9Path not written
   depends_on_option: melonds_externalBIOS on
-  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:169, 180-181"
+  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:168, 179-180"
 - emulator: mupen64
   build: standalone
   kind: fixed_name
@@ -4478,7 +5966,7 @@ launchers:
   passes_to: "Config/mupen64plus.cfg [Rosalie's Mupen GUI Core 64DD] 64DD_JapaneseIPL,\
     \ only if the file exists"
   fails_when_missing: 64DD_JapaneseIPL not written
-  source_ref: "emulatorLauncher/Generators/Mupen64.Generator.cs:228-230"
+  source_ref: "emulatorLauncher/Generators/Mupen64.Generator.cs:232-234"
 - emulator: mupen64
   build: standalone
   kind: fixed_name
@@ -4489,7 +5977,7 @@ launchers:
   passes_to: "Config/mupen64plus.cfg [Rosalie's Mupen GUI Core 64DD] 64DD_AmericanIPL,\
     \ only if the file exists"
   fails_when_missing: 64DD_AmericanIPL not written
-  source_ref: "emulatorLauncher/Generators/Mupen64.Generator.cs:232-234"
+  source_ref: "emulatorLauncher/Generators/Mupen64.Generator.cs:236-238"
 - emulator: mupen64
   build: standalone
   kind: fixed_name
@@ -4500,7 +5988,7 @@ launchers:
   passes_to: "Config/mupen64plus.cfg [Rosalie's Mupen GUI Core 64DD] 64DD_DevelopmentIPL,\
     \ only if the file exists"
   fails_when_missing: 64DD_DevelopmentIPL not written
-  source_ref: "emulatorLauncher/Generators/Mupen64.Generator.cs:236-238"
+  source_ref: "emulatorLauncher/Generators/Mupen64.Generator.cs:240-242"
 - emulator: project64
   build: standalone
   kind: fixed_name
@@ -4543,16 +6031,6 @@ launchers:
   search_dir: bios
   passes_to: "config.ini [ports.qt] gb.bios, only if the file exists"
   fails_when_missing: gb.bios not written
-  source_ref: "emulatorLauncher/Generators/mGBA.Generator.cs:112-114"
-- emulator: mgba
-  build: standalone
-  kind: fixed_name
-  names:
-  - sgb2_boot.bin
-  case_insensitive: true
-  search_dir: bios
-  passes_to: "config.ini [ports.qt] sgb.bios, only if the file exists"
-  fails_when_missing: sgb.bios not written
   source_ref: "emulatorLauncher/Generators/mGBA.Generator.cs:116-118"
 - emulator: mgba
   build: standalone
@@ -4563,7 +6041,7 @@ launchers:
   search_dir: bios
   passes_to: "config.ini [ports.qt] gbc.bios, only if the file exists"
   fails_when_missing: gbc.bios not written
-  source_ref: "emulatorLauncher/Generators/mGBA.Generator.cs:120-122"
+  source_ref: "emulatorLauncher/Generators/mGBA.Generator.cs:126-128"
 - emulator: mgba
   build: standalone
   kind: fixed_name
@@ -4573,7 +6051,7 @@ launchers:
   search_dir: bios
   passes_to: "config.ini [ports.qt] gba.bios, only if the file exists"
   fails_when_missing: gba.bios not written
-  source_ref: "emulatorLauncher/Generators/mGBA.Generator.cs:124-126"
+  source_ref: "emulatorLauncher/Generators/mGBA.Generator.cs:130-132"
 - emulator: hatari
   build: standalone
   kind: fixed_name
@@ -4600,7 +6078,7 @@ launchers:
   passes_to: "hatari.cfg [ROM] szTosImageFileName=<bios>/hatari/tos/<value>"
   fails_when_missing: ApplicationException 'Missing TOS file <tosName> in 'bios' folder.'
   depends_on_option: hatari_tos
-  choices_from: ".emulationstation/es_features.cfg:13768-13774"
+  choices_from: ".emulationstation/es_features.cfg:14383-14389"
   source_ref: "emulatorLauncher/Generators/Hatari.Generator.cs:410-415, 454"
 - emulator: hatari
   build: standalone
@@ -4641,8 +6119,8 @@ launchers:
   passes_to: hatari_tosimage = <value>, if the file is there | default
   fails_when_missing: hatari_tosimage = default
   depends_on_option: hatari2014_tos
-  choices_from: ".emulationstation/es_features.cfg:7095-7102"
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3409-3417"
+  choices_from: ".emulationstation/es_features.cfg:7472-7479"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3437-3445"
 - emulator: hatarib
   build: libretro
   kind: fixed_name
@@ -4655,8 +6133,8 @@ launchers:
   depends_on_option: hatarib_tos unset or tosimg; <etos1024k> instead for a hard disk
     image under a TOS other than EmuTOS, or for autostart or GEMDOS under TOS older
     than 1.04
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3434-3435, 3447-3450,\
-    \ 3481-3496"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3462-3463, 3475-3478,\
+    \ 3509-3524"
 - emulator: hatarib
   build: libretro
   kind: core_option
@@ -4670,8 +6148,8 @@ launchers:
   passes_to: hatarib_tos = hatarib/<value>
   fails_when_missing: hatarib_tos = <etos1024k>, or <tos.img> when bios holds it
   depends_on_option: hatarib_tos
-  choices_from: ".emulationstation/es_features.cfg:7125-7134"
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3434-3435, 3457-3474"
+  choices_from: ".emulationstation/es_features.cfg:7503-7512"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3462-3463, 3485-3502"
 - emulator: hatarib
   build: libretro
   kind: copies
@@ -4685,7 +6163,7 @@ launchers:
   passes_to: bios/hatarib/<value>
   fails_when_missing: false
   depends_on_option: hatarib_tos, the target does not exist
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3434-3435, 3457-3460"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3462-3463, 3485-3488"
 - emulator: jzintv
   build: standalone
   kind: fixed_name
@@ -4697,7 +6175,7 @@ launchers:
   passes_to: command line -e <bios>/exec.bin -g <bios>/grom.bin
   fails_when_missing: ApplicationException 'grom.bin or exec.bin not found in bios
     folder!'
-  source_ref: "emulatorLauncher/Generators/Jzintv.Generator.cs:35-44"
+  source_ref: "emulatorLauncher/Generators/Jzintv.Generator.cs:54-63"
 - emulator: jzintv
   build: standalone
   kind: fixed_name
@@ -4709,7 +6187,7 @@ launchers:
   fails_when_missing: "warning '[WARN] ECS option enabled but ecs.bin not found in\
     \ bios folder!', -s0 passed"
   depends_on_option: jzintv_useECS on, no <rom>.commands and no roms/intellivision/default.commands
-  source_ref: "emulatorLauncher/Generators/Jzintv.Generator.cs:47-52, 65-79"
+  source_ref: "emulatorLauncher/Generators/Jzintv.Generator.cs:66-71, 82-96"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4720,7 +6198,7 @@ launchers:
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(AppConfig[\"bios\"]) && Directory.Exists(AppConfig[\"\
     bios\"])"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:93-96"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:96-99"
 - emulator: hbmame
   build: standalone
   kind: passes_path
@@ -4730,7 +6208,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(samplePath) && Directory.Exists(samplePath)"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:30, 101, 106-107"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:31, 104, 109-110"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4740,7 +6218,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(samplePath) && Directory.Exists(samplePath)"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:30, 101, 106-107"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:31, 104, 109-110"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4751,7 +6229,7 @@ launchers:
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(artPath) && Directory.Exists(artPath),\
     \ disable_artwork on"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:111, 118-120"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:114, 121-123"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4764,7 +6242,7 @@ launchers:
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(artPath) && Directory.Exists(artPath),\
     \ not (disable_artwork on)"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:111-112, 118, 121-122"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:114-115, 121, 124-125"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4776,7 +6254,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(iniPath) && Directory.Exists(iniPath)"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:74-76, 167-168"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:77-79, 170-171"
 - emulator: hbmame
   build: standalone
   kind: passes_path
@@ -4786,7 +6264,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(hashPath) && Directory.Exists(hashPath)"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:30, 172, 177-178"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:31, 175, 180-181"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4796,47 +6274,31 @@ launchers:
   fails_when_missing: false
   depends_on_option: "messMode == null || messMode.Name == \"mame\" || messMode.Name\
     \ == \"hbmame\", !string.IsNullOrEmpty(hashPath) && Directory.Exists(hashPath)"
-  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:30, 172, 177-178"
+  source_ref: "emulatorLauncher/Generators/Mame64.Generator.cs:31, 175, 180-181"
 - emulator: mame64
   build: standalone
   kind: passes_path
   names: []
-  search_dir: bios/mess;bios;<rom directory>
-  passes_to: command line -rp bios/mess;bios;<rom directory>
+  search_dir: "bios;<rom directory>, or bios/mess;bios;<rom directory> when Directory.Exists(Path.Combine(bios,\
+    \ \"mess\"))"
+  passes_to: "command line -rp bios;<rom directory>, or bios/mess;bios;<rom directory>\
+    \ when Directory.Exists(Path.Combine(bios, \"mess\"))"
   fails_when_missing: false
   depends_on_option: "!string.IsNullOrEmpty(AppConfig[\"bios\"]) && Directory.Exists(AppConfig.GetFullPath(\"\
-    bios\")), Directory.Exists(Path.Combine(bios, \"mess\"))"
-  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 661, 664-665"
+    bios\"))"
+  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 661, 664-667, 673"
 - emulator: mame
   build: libretro
   kind: passes_path
   names: []
-  search_dir: bios/mess;bios;<rom directory>
-  passes_to: command line -rp bios/mess;bios;<rom directory>
+  search_dir: "bios;<rom directory>, or bios/mess;bios;<rom directory> when Directory.Exists(Path.Combine(bios,\
+    \ \"mess\"))"
+  passes_to: "command line -rp bios;<rom directory>, or bios/mess;bios;<rom directory>\
+    \ when Directory.Exists(Path.Combine(bios, \"mess\"))"
   fails_when_missing: false
   depends_on_option: "!string.IsNullOrEmpty(AppConfig[\"bios\"]) && Directory.Exists(AppConfig.GetFullPath(\"\
-    bios\")), Directory.Exists(Path.Combine(bios, \"mess\"))"
-  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 661, 664-665"
-- emulator: mame64
-  build: standalone
-  kind: passes_path
-  names: []
-  search_dir: bios;<rom directory>
-  passes_to: command line -rp bios;<rom directory>
-  fails_when_missing: false
-  depends_on_option: "!string.IsNullOrEmpty(AppConfig[\"bios\"]) && Directory.Exists(AppConfig.GetFullPath(\"\
-    bios\")), !Directory.Exists(Path.Combine(bios, \"mess\"))"
-  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 661, 666-667"
-- emulator: mame
-  build: libretro
-  kind: passes_path
-  names: []
-  search_dir: bios;<rom directory>
-  passes_to: command line -rp bios;<rom directory>
-  fails_when_missing: false
-  depends_on_option: "!string.IsNullOrEmpty(AppConfig[\"bios\"]) && Directory.Exists(AppConfig.GetFullPath(\"\
-    bios\")), !Directory.Exists(Path.Combine(bios, \"mess\"))"
-  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 661, 666-667"
+    bios\"))"
+  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 661, 664-667, 673"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4844,7 +6306,7 @@ launchers:
   search_dir: bios/mame/ini
   passes_to: command line -inipath bios/mame/ini
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 703-704"
+  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 708-709"
 - emulator: mame64
   build: standalone
   kind: passes_path
@@ -4852,7 +6314,7 @@ launchers:
   search_dir: bios/mame/hash
   passes_to: command line -hash bios/mame/hash
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 706-707"
+  source_ref: "emulatorLauncher/Generators/MessSystem.cs:613, 711-712"
 - emulator: melonds
   build: standalone
   kind: fixed_name
@@ -4867,8 +6329,8 @@ launchers:
   fails_when_missing: ApplicationException 'Cannot run dsi system, dsi bios files
     are missing'
   depends_on_option: melonds_console == "dsi" || rom extension ".bin"
-  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:34, 134-137, 187-191,\
-    \ 221-227"
+  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:33, 133-136, 186-190,\
+    \ 210-217"
 - emulator: melonds
   build: standalone
   kind: scans_dir
@@ -4888,19 +6350,32 @@ launchers:
   fails_when_missing: falls back to dsi_nand.bin
   depends_on_option: melonds_console == "dsi", melonds_nandregion set, rom extension
     not ".bin"
-  choices_from: ".emulationstation/es_features.cfg:16816-16823"
-  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:193-202"
+  choices_from: ".emulationstation/es_features.cfg:17551-17558"
+  source_ref: "emulatorLauncher/Generators/MelonDS.Generator.cs:192-201"
+- emulator: mesen
+  build: standalone
+  kind: copies
+  names:
+  - disksys.rom
+  case_insensitive: true
+  search_dir: bios
+  passes_to: <mesen>/Firmware/disksys.rom
+  fails_when_missing: false
+  depends_on_option: the target does not exist
+  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:220-245"
 - emulator: mesen
   build: standalone
   kind: copies
   names:
   - syscard3.pce
+  - gexpress.pce
   case_insensitive: true
   search_dir: bios
-  passes_to: "<mesen>/Firmware/[BIOS] Super CD-ROM System (Japan) (v3.0).pce"
+  passes_to: "<mesen>/Firmware/[BIOS] Super CD-ROM System (Japan) (v3.0).pce, <mesen>/Firmware/[BIOS]\
+    \ Games Express CD Card (Japan).pce"
   fails_when_missing: "ApplicationException 'PCE CD firmware is missing (syscard3.pce)'"
   depends_on_option: the target does not exist
-  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:254-269"
+  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:265-286"
 - emulator: mesen
   build: standalone
   kind: copies
@@ -4913,7 +6388,7 @@ launchers:
   fails_when_missing: "ApplicationException 'Super Gameboy firmware is missing (SGB1.sfc\
     \ and/or SGB2.sfc)'"
   depends_on_option: the target does not exist
-  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:281-304"
+  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:298-327"
 - emulator: mesen
   build: standalone
   kind: copies
@@ -4924,7 +6399,7 @@ launchers:
   passes_to: <mesen>/Firmware/gba_bios.bin
   fails_when_missing: false
   depends_on_option: the target does not exist
-  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:307-324"
+  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:330-347"
 - emulator: mesen
   build: standalone
   kind: copies
@@ -4935,7 +6410,27 @@ launchers:
   passes_to: <mesen>/Firmware/bios.col
   fails_when_missing: "ApplicationException 'Colecovision firmware is missing (colecovision.rom)'"
   depends_on_option: the target does not exist
-  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:326-346"
+  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:349-369"
+- emulator: mesen
+  build: standalone
+  kind: copies
+  names:
+  - dsp1.rom
+  - dsp1b.rom
+  - dsp2.rom
+  - dsp3.rom
+  - dsp4.rom
+  - st010.rom
+  - st011.rom
+  - st018.rom
+  case_insensitive: true
+  search_dir: bios
+  passes_to: <mesen>/Firmware/dsp1.rom, <mesen>/Firmware/dsp1b.rom, <mesen>/Firmware/dsp2.rom,
+    <mesen>/Firmware/dsp3.rom, <mesen>/Firmware/dsp4.rom, <mesen>/Firmware/st010.rom,
+    <mesen>/Firmware/st011.rom, <mesen>/Firmware/st018.rom
+  fails_when_missing: false
+  depends_on_option: the target does not exist
+  source_ref: "emulatorLauncher/Generators/Mesen.Generator.cs:371-390"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -4947,7 +6442,7 @@ launchers:
   passes_to: -machine National_CF-3300
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 459"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 480"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -4963,7 +6458,7 @@ launchers:
   passes_to: -machine National_FS-5500F2
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 460"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 481"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -4975,7 +6470,7 @@ launchers:
   passes_to: -machine Panasonic_FS-A1GT
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 461"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 482"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -4992,7 +6487,7 @@ launchers:
   passes_to: -machine Panasonic_FS-A1WSX
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 462"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 483"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -5006,7 +6501,7 @@ launchers:
   passes_to: -machine Philips_NMS_8245
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 463"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 484"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -5017,7 +6512,7 @@ launchers:
   passes_to: -machine Philips_VG_8020
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 464"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 485"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -5029,7 +6524,7 @@ launchers:
   passes_to: -machine Pioneer_PX-7
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 465"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 486"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -5040,7 +6535,7 @@ launchers:
   passes_to: -machine ColecoVision_SGM
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 466"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 487"
 - emulator: openmsx
   build: standalone
   kind: fixed_name
@@ -5053,7 +6548,7 @@ launchers:
   passes_to: -machine Spectravideo_SVI-738_SE
   fails_when_missing: ApplicationException '<machine> machine has missing BIOS file
     '<c>' in 'bios\openmsx\share\systemroms' folder.'
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:156-159, 467"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:177-180, 488"
 - emulator: openmsx
   build: standalone
   kind: passes_path
@@ -5061,7 +6556,7 @@ launchers:
   search_dir: bios/openmsx
   passes_to: environment OPENMSX_HOME
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:51, 255"
+  source_ref: "emulatorLauncher/Generators/OpenMSX.Generator.cs:52, 276"
 - emulator: kronos
   build: standalone
   kind: fixed_name
@@ -5070,9 +6565,10 @@ launchers:
   case_insensitive: true
   search_dir: bios
   passes_to: "kronos.ini [1.0] General\\Bios, only if the file exists"
-  fails_when_missing: General\Bios not written
+  fails_when_missing: sega_101.bin, then mpr-17933.bin, instead, else General\Bios
+    not written
   depends_on_option: kronos_force_bios unset
-  source_ref: "emulatorLauncher/Generators/Kronos.Generator.cs:161, 169-170"
+  source_ref: "emulatorLauncher/Generators/Kronos.Generator.cs:175, 187-188"
 - emulator: kronos
   build: standalone
   kind: core_option
@@ -5083,10 +6579,24 @@ launchers:
   case_insensitive: true
   search_dir: bios
   passes_to: "kronos.ini [1.0] General\\Bios = <bios>/<value>, only if the file exists"
-  fails_when_missing: General\Bios not written
+  fails_when_missing: sega_101.bin, then mpr-17933.bin, instead, else General\Bios
+    not written
   depends_on_option: kronos_force_bios
-  choices_from: ".emulationstation/es_features.cfg:14519-14524"
-  source_ref: "emulatorLauncher/Generators/Kronos.Generator.cs:162-170"
+  choices_from: ".emulationstation/es_features.cfg:15225-15230"
+  source_ref: "emulatorLauncher/Generators/Kronos.Generator.cs:176-182, 187-188"
+- emulator: kronos
+  build: standalone
+  kind: names_searched
+  names:
+  - sega_101.bin
+  - mpr-17933.bin
+  case_insensitive: true
+  search_dir: bios
+  passes_to: "kronos.ini [1.0] General\\Bios = <first found>, only if the file exists"
+  fails_when_missing: General\Bios not written
+  depends_on_option: saturn_bios.bin absent with kronos_force_bios unset or the kronos_force_bios
+    file absent, kronos_force_bios not hle
+  source_ref: "emulatorLauncher/Generators/Kronos.Generator.cs:184-188"
 - emulator: ssf
   build: standalone
   kind: core_option
@@ -5099,8 +6609,8 @@ launchers:
   passes_to: "SSF.ini [Peripheral] SaturnBIOS = <bios>/<value>, only if the file exists"
   fails_when_missing: SaturnBIOS not written
   depends_on_option: use_external_bios
-  choices_from: ".emulationstation/es_features.cfg:20762-20767"
-  source_ref: "emulatorLauncher/Generators/SSF.Generator.cs:76-83"
+  choices_from: ".emulationstation/es_features.cfg:21499-21504"
+  source_ref: "emulatorLauncher/Generators/SSF.Generator.cs:93-100"
 - emulator: yabasanshiro
   build: standalone
   kind: fixed_name
@@ -5109,9 +6619,10 @@ launchers:
   case_insensitive: true
   search_dir: bios
   passes_to: "yabause.ini [0.9.11] General\\Bios, only if the file exists"
-  fails_when_missing: General\Bios not written
+  fails_when_missing: sega_101.bin, then mpr-17933.bin, instead, else General\Bios
+    not written
   depends_on_option: yabasanshiro_force_bios unset
-  source_ref: "emulatorLauncher/Generators/Yabasanshiro.Generator.cs:122, 130-131"
+  source_ref: "emulatorLauncher/Generators/Yabasanshiro.Generator.cs:136, 148-149"
 - emulator: yabasanshiro
   build: standalone
   kind: core_option
@@ -5123,21 +6634,25 @@ launchers:
   search_dir: bios
   passes_to: "yabause.ini [0.9.11] General\\Bios = <bios>/<value>, only if the file\
     \ exists"
-  fails_when_missing: General\Bios not written
+  fails_when_missing: sega_101.bin, then mpr-17933.bin, instead, else General\Bios
+    not written
   depends_on_option: yabasanshiro_force_bios
-  choices_from: ".emulationstation/es_features.cfg:22724-22729"
-  source_ref: "emulatorLauncher/Generators/Yabasanshiro.Generator.cs:123-131"
-- emulator: ymir
+  choices_from: ".emulationstation/es_features.cfg:23642-23647"
+  source_ref: "emulatorLauncher/Generators/Yabasanshiro.Generator.cs:137-143, 148-149"
+- emulator: yabasanshiro
   build: standalone
-  kind: fixed_name
+  kind: names_searched
   names:
-  - saturn_bios.bin
+  - sega_101.bin
+  - mpr-17933.bin
   case_insensitive: true
   search_dir: bios
-  passes_to: "Ymir.toml [System.IPL] Path, written without an existence check"
-  fails_when_missing: path written without an existence check
-  depends_on_option: ymir_force_bios unset
-  source_ref: "emulatorLauncher/Generators/Ymir.Generator.cs:118, 125"
+  passes_to: "yabause.ini [0.9.11] General\\Bios = <first found>, only if the file\
+    \ exists"
+  fails_when_missing: General\Bios not written
+  depends_on_option: saturn_bios.bin absent with yabasanshiro_force_bios unset or
+    the yabasanshiro_force_bios file absent, yabasanshiro_force_bios not hle
+  source_ref: "emulatorLauncher/Generators/Yabasanshiro.Generator.cs:145-149"
 - emulator: ymir
   build: standalone
   kind: core_option
@@ -5147,12 +6662,11 @@ launchers:
   - mpr-17933.bin
   case_insensitive: true
   search_dir: bios
-  passes_to: "Ymir.toml [System.IPL] Path = <bios>/<value>, written without an existence\
-    \ check"
-  fails_when_missing: path written without an existence check
+  passes_to: "Ymir.toml [System.IPL] Path = <bios>/<value>, only if the file exists"
+  fails_when_missing: Path not written
   depends_on_option: ymir_force_bios
-  choices_from: ".emulationstation/es_features.cfg:22784-22788"
-  source_ref: "emulatorLauncher/Generators/Ymir.Generator.cs:120-125"
+  choices_from: ".emulationstation/es_features.cfg:23696-23700"
+  source_ref: "emulatorLauncher/Generators/Ymir.Generator.cs:133-139"
 - emulator: ymir
   build: standalone
   kind: passes_path
@@ -5160,7 +6674,23 @@ launchers:
   search_dir: bios
   passes_to: "Ymir.toml [General.PathOverrides] IPLROMImages = bios"
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Ymir.Generator.cs:143, 150"
+  source_ref: "emulatorLauncher/Generators/Ymir.Generator.cs:158, 165"
+- emulator: ymir
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: bios
+  passes_to: "Ymir.toml [General.PathOverrides] ROMCartImages = bios"
+  fails_when_missing: false
+  source_ref: "emulatorLauncher/Generators/Ymir.Generator.cs:158, 170"
+- emulator: ymir
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: bios/cdb
+  passes_to: "Ymir.toml [General.PathOverrides] CDBlockROMImages = bios/cdb"
+  fails_when_missing: false
+  source_ref: "emulatorLauncher/Generators/Ymir.Generator.cs:158, 168, 171"
 - emulator: pcsx2
   build: standalone
   kind: names_searched
@@ -5230,8 +6760,8 @@ launchers:
   fails_when_missing: ApplicationException 'BIOS file <pcsx2Bios> does not exist in
     '<ps2BiosFolder>'.'
   depends_on_option: lrps2_bios
-  choices_from: ".emulationstation/es_features.cfg:5875-5881"
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3695-3704"
+  choices_from: ".emulationstation/es_features.cfg:6185-6191"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3736-3745"
 - emulator: pcsx2
   build: libretro
   kind: scans_dir
@@ -5243,7 +6773,7 @@ launchers:
   passes_to: pcsx2_bios = <chosen name>
   fails_when_missing: ApplicationException 'No valid PS2 BIOS file found in '<ps2BiosFolder>'.'
   depends_on_option: lrps2_bios unset
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3662-3683, 3708-3713"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:3703-3724, 3749-3754"
 - emulator: pico8
   build: standalone
   kind: fixed_name
@@ -5252,8 +6782,9 @@ launchers:
   case_insensitive: true
   search_dir: "<AppConfig.GetFullPath(\"pico8\")>"
   passes_to: exec
-  fails_when_missing: returns no process when the binary is absent
-  source_ref: "emulatorLauncher/Generators/Pico8.Generator.cs:14-18, 56-57"
+  fails_when_missing: "ApplicationException 'PICO-8 is not included with RetroBat:\
+    \ copy pico8.exe and its files to the 'emulators\\pico8' folder.'"
+  source_ref: "emulatorLauncher/Generators/Pico8.Generator.cs:28-32, 54-55"
 - emulator: citron
   build: standalone
   kind: passes_path
@@ -5269,7 +6800,7 @@ launchers:
   search_dir: "<AppConfig.GetFullPath(\"eden\")>/user"
   passes_to: PORTABLE_DIR, the portable folder beside eden.exe
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Eden.Generator.cs:28, 35-36"
+  source_ref: "emulatorLauncher/Generators/Eden.Generator.cs:31, 38-39"
 - emulator: ryujinx
   build: standalone
   kind: passes_path
@@ -5278,7 +6809,7 @@ launchers:
   passes_to: DefaultPortableDir, the portable folder beside Ryujinx.exe
   fails_when_missing: false
   depends_on_option: unless saves/switch/ryujinx/portable exists, passed with -r
-  source_ref: "emulatorLauncher/Generators/Ryujinx.Generator.cs:31, 73-75"
+  source_ref: "emulatorLauncher/Generators/Ryujinx.Generator.cs:34, 81-83"
 - emulator: shadps4
   build: standalone
   kind: passes_path
@@ -5314,7 +6845,7 @@ launchers:
   passes_to: PSX+U, PSX+J, PSX+E
   fails_when_missing: false
   depends_on_option: bizhawk_psx_original_bios off
-  source_ref: "emulatorLauncher/Generators/Bizhawk.Generator.cs:612-653"
+  source_ref: "emulatorLauncher/Generators/Bizhawk.Generator.cs:622-663"
 - emulator: bizhawk
   build: standalone
   kind: fixed_name
@@ -5326,7 +6857,7 @@ launchers:
   search_dir: bios
   passes_to: PSX+U, PSX+J, PSX+E
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Bizhawk.Generator.cs:612-653"
+  source_ref: "emulatorLauncher/Generators/Bizhawk.Generator.cs:622-663"
 - emulator: mednafen
   build: standalone
   kind: names_searched
@@ -5338,7 +6869,7 @@ launchers:
   passes_to: psx.bios_eu, psx.bios_jp, psx.bios_na
   fails_when_missing: false
   depends_on_option: mednafen_psx_original_bios off
-  source_ref: "emulatorLauncher/Generators/Mednafen.Generator.cs:443-470"
+  source_ref: "emulatorLauncher/Generators/Mednafen.Generator.cs:464-491"
 - emulator: mednafen
   build: standalone
   kind: fixed_name
@@ -5350,7 +6881,7 @@ launchers:
   search_dir: bios
   passes_to: psx.bios_eu, psx.bios_jp, psx.bios_na
   fails_when_missing: names written without an existence check
-  source_ref: "emulatorLauncher/Generators/Mednafen.Generator.cs:443-470"
+  source_ref: "emulatorLauncher/Generators/Mednafen.Generator.cs:464-491"
 - emulator: mednafen_psx_hw
   build: libretro
   kind: names_searched
@@ -5362,7 +6893,7 @@ launchers:
   passes_to: beetle_psx_hw_override_bios
   fails_when_missing: false
   depends_on_option: beetle_psx_original_bios off
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:4389-4400"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:4452-4463"
 - emulator: swanstation
   build: libretro
   kind: names_searched
@@ -5374,7 +6905,7 @@ launchers:
   passes_to: swanstation_BIOS_PathNTSCJ, swanstation_BIOS_PathNTSCU, swanstation_BIOS_PathPAL
   fails_when_missing: false
   depends_on_option: swanstation_original_bios off
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:6310-6337"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:6703-6730"
 - emulator: swanstation
   build: libretro
   kind: fixed_name
@@ -5386,7 +6917,7 @@ launchers:
   search_dir: bios
   passes_to: swanstation_BIOS_PathNTSCJ, swanstation_BIOS_PathNTSCU, swanstation_BIOS_PathPAL
   fails_when_missing: names written without an existence check
-  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:6310-6337"
+  source_ref: "emulatorLauncher/Generators/LibRetro.CoreOptions.cs:6703-6730"
 - emulator: psxmame
   build: standalone
   kind: passes_path
@@ -5427,9 +6958,9 @@ launchers:
     game
   fails_when_missing: ApplicationException 'PS3 firmware is not installed in rpcs3
     emulator, either place it in \bios folder, or launch the emulator and install
-    the firware.'
+    the firmware.'
   depends_on_option: <emulator>/dev_flash/vsh/etc/version.txt absent
-  source_ref: "emulatorLauncher/Generators/Rpcs3.Generator.cs:195-218"
+  source_ref: "emulatorLauncher/Generators/Rpcs3.Generator.cs:210-233"
 - emulator: snes9x
   build: standalone
   kind: passes_path
@@ -5437,19 +6968,18 @@ launchers:
   search_dir: bios
   passes_to: "snes9x.conf [Settings\\Win\\Files] Dir:Bios = bios"
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Snes9x.Generator.cs:126-134"
+  source_ref: "emulatorLauncher/Generators/Snes9x.Generator.cs:147-155"
 - emulator: tsugaru
   build: standalone
   kind: passes_path
   names:
   - FMT_SYS.ROM
   case_insensitive: true
-  search_dir: bios/fmtowns, then bios/fmtownsux, then <emulator>/roms, then <emulator>/fmtownsux
+  search_dir: bios/fmtowns, then bios/fmtownsux, then bios/geartowns, then bios/geartowns/fmtowns,
+    then bios/geartowns/fmtownsux, then <emulator>/roms, then <emulator>/fmtownsux
   passes_to: "command line: first argument <folder found>, -CMOS <folder found>/CMOS.DAT"
   fails_when_missing: "info '[TsugaruGenerator] Bios path not found', no launch"
-  depends_on_option: "bios/fmtowns is a directory (biosPath stays null otherwise when\
-    \ FMT_SYS.ROM is checked)"
-  source_ref: "emulatorLauncher/Generators/Tsugaru.Generator.cs:37-56"
+  source_ref: "emulatorLauncher/Generators/Tsugaru.Generator.cs:38-59"
 - emulator: flycast
   build: standalone
   kind: passes_path
@@ -5458,6 +6988,14 @@ launchers:
   passes_to: "emu.cfg [config] Dreamcast.BiosPath = bios/dc"
   fails_when_missing: false
   source_ref: "emulatorLauncher/Generators/Flycast.Generator.cs:149, 167"
+- emulator: flycast
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: bios/dc/textures
+  passes_to: "emu.cfg [config] Dreamcast.TexturePath = bios/dc/textures"
+  fails_when_missing: false
+  source_ref: "emulatorLauncher/Generators/Flycast.Generator.cs:149, 180"
 - emulator: scummvm
   build: standalone
   kind: passes_path
@@ -5466,7 +7004,7 @@ launchers:
   passes_to: "<exe>.ini [scummvm] themepath = bios/scummvm/theme"
   fails_when_missing: false
   depends_on_option: "Directory.Exists(themePath)"
-  source_ref: "emulatorLauncher/Generators/ScummVm.Generator.cs:267-268, 273"
+  source_ref: "emulatorLauncher/Generators/ScummVm.Generator.cs:269-270, 275"
 - emulator: scummvm
   build: standalone
   kind: passes_path
@@ -5475,7 +7013,7 @@ launchers:
   passes_to: "<exe>.ini [scummvm] extrapath = bios/scummvm/extra"
   fails_when_missing: false
   depends_on_option: "Directory.Exists(extraPath)"
-  source_ref: "emulatorLauncher/Generators/ScummVm.Generator.cs:267-269, 277"
+  source_ref: "emulatorLauncher/Generators/ScummVm.Generator.cs:269-271, 279"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5489,9 +7027,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'Kickstart introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.Kickstart)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1045-1049, 1090-1113"
+  fails_when_missing: "ApplicationException 'Kickstart not found for <key>. Copy one\
+    \ of these files to \\bios: <string.Join(\", \", candidate.Kickstart)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1067-1071, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5503,9 +7041,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'Kickstart introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.Kickstart)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1051-1053, 1090-1113"
+  fails_when_missing: "ApplicationException 'Kickstart not found for <key>. Copy one\
+    \ of these files to \\bios: <string.Join(\", \", candidate.Kickstart)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1073-1075, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5518,9 +7056,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'Kickstart introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.Kickstart)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1055-1058, 1090-1113"
+  fails_when_missing: "ApplicationException 'Kickstart not found for <key>. Copy one\
+    \ of these files to \\bios: <string.Join(\", \", candidate.Kickstart)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1077-1080, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5533,9 +7071,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'Kickstart introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.Kickstart)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1060-1063, 1090-1113"
+  fails_when_missing: "ApplicationException 'Kickstart not found for <key>. Copy one\
+    \ of these files to \\bios: <string.Join(\", \", candidate.Kickstart)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1082-1085, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5547,9 +7085,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'Kickstart introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.Kickstart)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1065-1067, 1090-1113"
+  fails_when_missing: "ApplicationException 'Kickstart not found for <key>. Copy one\
+    \ of these files to \\bios: <string.Join(\", \", candidate.Kickstart)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1087-1089, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5562,9 +7100,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'Kickstart introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.Kickstart)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1069-1073, 1090-1113"
+  fails_when_missing: "ApplicationException 'Kickstart not found for <key>. Copy one\
+    \ of these files to \\bios: <string.Join(\", \", candidate.Kickstart)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1091-1095, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5576,9 +7114,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_ext_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'ROM étendu introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.KickstartExt)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:211-214, 1069-1076, 1090-1113"
+  fails_when_missing: "ApplicationException 'Extended ROM not found for <key>. Copy\
+    \ one of these files to \\bios: <string.Join(\", \", candidate.KickstartExt)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:211-214, 1091-1098, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5591,9 +7129,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'Kickstart introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.Kickstart)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1078-1082, 1090-1113"
+  fails_when_missing: "ApplicationException 'Kickstart not found for <key>. Copy one\
+    \ of these files to \\bios: <string.Join(\", \", candidate.Kickstart)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:204-207, 1100-1104, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: names_searched
@@ -5606,9 +7144,9 @@ launchers:
   case_insensitive: true
   search_dir: bios, bios/amiga, bios/Amiga
   passes_to: game .uae kickstart_ext_rom_file=<found path>
-  fails_when_missing: "ApplicationException 'ROM étendu introuvable pour <key>. Placez\
-    \ l'un de ces fichiers dans \\bios : <string.Join(\", \", candidate.KickstartExt)>'"
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:211-214, 1078-1086, 1090-1113"
+  fails_when_missing: "ApplicationException 'Extended ROM not found for <key>. Copy\
+    \ one of these files to \\bios: <string.Join(\", \", candidate.KickstartExt)>'"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:211-214, 1100-1108, 1112-1135"
 - emulator: winuae
   build: standalone
   kind: copies
@@ -5622,7 +7160,7 @@ launchers:
   passes_to: <WHDBoot>/Devs/Kickstarts/<name>
   fails_when_missing: false
   depends_on_option: the system's Kickstart candidates
-  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:1002-1011, 1026-1032"
+  source_ref: "emulatorLauncher/Generators/Uae.Generator.cs:1024-1033, 1048-1054"
 - emulator: xemu
   build: standalone
   kind: fixed_name
@@ -5646,7 +7184,7 @@ launchers:
   fails_when_missing: path written without an existence check
   depends_on_option: "xemu_flashrom, not (emulator == \"xemu-chihiro\" || system ==\
     \ \"chihiro\")"
-  choices_from: ".emulationstation/es_features.cfg:22081-22085"
+  choices_from: ".emulationstation/es_features.cfg:23001-23005"
   source_ref: "emulatorLauncher/Generators/Xemu.Generator.cs:48, 284-289"
 - emulator: xemu
   build: standalone
@@ -5736,7 +7274,7 @@ launchers:
   fails_when_missing: false
   depends_on_option: "!string.IsNullOrEmpty(biosRoot), Directory.Exists(biosPath),\
     \ the target does not exist"
-  source_ref: "emulatorLauncher/Generators/Xm6pro.Generator.cs:118-141"
+  source_ref: "emulatorLauncher/Generators/Xm6pro.Generator.cs:126-149"
 - emulator: xroar
   build: standalone
   kind: passes_path
@@ -5744,7 +7282,7 @@ launchers:
   search_dir: bios/dragon
   passes_to: command line -rompath bios/dragon
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Xroar.Generator.cs:76-80"
+  source_ref: "emulatorLauncher/Generators/Xroar.Generator.cs:70-74"
 - emulator: xroar
   build: standalone
   kind: passes_path
@@ -5763,8 +7301,8 @@ launchers:
   - coco3h
   - coco3p
   - coco3ph
-  choices_from: ".emulationstation/es_features.cfg:22650-22659"
-  source_ref: "emulatorLauncher/Generators/Xroar.Generator.cs:76-80"
+  choices_from: ".emulationstation/es_features.cfg:23578-23587"
+  source_ref: "emulatorLauncher/Generators/Xroar.Generator.cs:70-74"
 - emulator: xroar
   build: standalone
   kind: passes_path
@@ -5772,4 +7310,4 @@ launchers:
   search_dir: bios/dragon
   passes_to: xroar.conf rompath ".\\..\\..\\bios\\dragon"
   fails_when_missing: false
-  source_ref: "emulatorLauncher/Generators/Xroar.Generator.cs:176, 191"
+  source_ref: "emulatorLauncher/Generators/Xroar.Generator.cs:170, 185"

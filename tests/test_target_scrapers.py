@@ -362,7 +362,7 @@ class DownloadedCoresReachTheirBoards(unittest.TestCase):
         rpi4 = load_target_config("batocera", "bcm2711", root)
         resolved = resolve_platform_cores(self.config, self.profiles, rpi4)
         self.assertNotIn("amiberry", resolved)
-        self.assertIn("amiberry-7.1.1-332", resolved)
+        self.assertIn("amiberry-8.3.0", resolved)
 
     def test_the_list_names_the_boards_of_each_downloaded_core(self):
         from packs import manifestcores

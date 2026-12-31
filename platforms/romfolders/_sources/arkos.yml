@@ -9,7 +9,8 @@ params:
 sources:
   os:
     repo: https://github.com/lcdyk0517/arkos4clone
-    commit: c90db18361b53fbb6c66aca892819827e4ae0180
+    commit: c6b25518577e336be1a9a33cf9d66b4807136044
+    tag: '20261126'
     note: third-party copy of an ArkOS image's /etc, the only full es_systems.cfg published
   arkos:
     repo: https://github.com/christianhaitian/arkos

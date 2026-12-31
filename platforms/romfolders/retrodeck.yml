@@ -4,8 +4,8 @@ platform: retrodeck
 sources:
   esde:
     repo: "https://github.com/RetroDECK/ES-DE"
-    commit: 15e1b236eafd2864bd99ffcc9853d2efa2a3916c
-    note: branch retrodeck-main at release retrodeck-main-20260926-172324
+    commit: 8cb4a95e5fb5b1878ad5ae327f72519cbe4487dc
+    note: branch retrodeck-main at release retrodeck-main-20261228-170537
   os:
     repo: "https://github.com/RetroDECK/RetroDECK"
     commit: 7786a849179eb2ca94e8ca413259e28adbcb1e39
@@ -22,6 +22,12 @@ notes:
 - "Extensions are matched as written (esde es-app/src/SystemData.cpp:666), kept here lowercased."
 - "Default emulator: the first <command> of each system."
 folders:
+- folder: 2-xl
+  extensions:
+  - .zip
+  core: twixel
+  emulator: retroarch
+  source_ref: "esde resources/systems/linux/es_systems.xml:5"
 - folder: 3do
   extensions:
   - .7z
@@ -32,7 +38,7 @@ folders:
   - .zip
   core: opera
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:5"
+  source_ref: "esde resources/systems/linux/es_systems.xml:14"
 - folder: adam
   extensions:
   - .1dd
@@ -56,14 +62,14 @@ folders:
   - .zip
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:14"
+  source_ref: "esde resources/systems/linux/es_systems.xml:23"
   searched_by:
   - emulator: mame
     reads:
     - adam
     machines:
     - adam
-    source_ref: "esde resources/systems/linux/es_systems.xml:18,19,20,21"
+    source_ref: "esde resources/systems/linux/es_systems.xml:27,28,29,30"
 - folder: amiga
   extensions:
   - .7z
@@ -87,20 +93,20 @@ folders:
   - .zip
   core: puae
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:38"
+  source_ref: "esde resources/systems/linux/es_systems.xml:47"
   offers:
   - emulator: retroarch
     core: puae
-    source_ref: "esde resources/systems/linux/es_systems.xml:42"
+    source_ref: "esde resources/systems/linux/es_systems.xml:51"
   - emulator: retroarch
     core: puae2021
-    source_ref: "esde resources/systems/linux/es_systems.xml:43"
+    source_ref: "esde resources/systems/linux/es_systems.xml:52"
   - emulator: retroarch
     core: fsuae
-    source_ref: "esde resources/systems/linux/es_systems.xml:44"
+    source_ref: "esde resources/systems/linux/es_systems.xml:53"
   - emulator: retroarch
     core: amiberry
-    source_ref: "esde resources/systems/linux/es_systems.xml:47"
+    source_ref: "esde resources/systems/linux/es_systems.xml:56"
 - folder: amiga1200
   extensions:
   - .7z
@@ -124,20 +130,20 @@ folders:
   - .zip
   core: puae
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:53"
+  source_ref: "esde resources/systems/linux/es_systems.xml:62"
   offers:
   - emulator: retroarch
     core: puae
-    source_ref: "esde resources/systems/linux/es_systems.xml:57"
+    source_ref: "esde resources/systems/linux/es_systems.xml:66"
   - emulator: retroarch
     core: puae2021
-    source_ref: "esde resources/systems/linux/es_systems.xml:58"
+    source_ref: "esde resources/systems/linux/es_systems.xml:67"
   - emulator: retroarch
     core: fsuae
-    source_ref: "esde resources/systems/linux/es_systems.xml:59"
+    source_ref: "esde resources/systems/linux/es_systems.xml:68"
   - emulator: retroarch
     core: amiberry
-    source_ref: "esde resources/systems/linux/es_systems.xml:61"
+    source_ref: "esde resources/systems/linux/es_systems.xml:70"
 - folder: amiga600
   extensions:
   - .7z
@@ -161,20 +167,20 @@ folders:
   - .zip
   core: puae
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:68"
+  source_ref: "esde resources/systems/linux/es_systems.xml:77"
   offers:
   - emulator: retroarch
     core: puae
-    source_ref: "esde resources/systems/linux/es_systems.xml:72"
+    source_ref: "esde resources/systems/linux/es_systems.xml:81"
   - emulator: retroarch
     core: puae2021
-    source_ref: "esde resources/systems/linux/es_systems.xml:73"
+    source_ref: "esde resources/systems/linux/es_systems.xml:82"
   - emulator: retroarch
     core: fsuae
-    source_ref: "esde resources/systems/linux/es_systems.xml:74"
+    source_ref: "esde resources/systems/linux/es_systems.xml:83"
   - emulator: retroarch
     core: amiberry
-    source_ref: "esde resources/systems/linux/es_systems.xml:76"
+    source_ref: "esde resources/systems/linux/es_systems.xml:85"
 - folder: amigacd32
   extensions:
   - .7z
@@ -198,17 +204,17 @@ folders:
   - .zip
   core: puae
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:83"
+  source_ref: "esde resources/systems/linux/es_systems.xml:92"
   offers:
   - emulator: retroarch
     core: puae
-    source_ref: "esde resources/systems/linux/es_systems.xml:87"
+    source_ref: "esde resources/systems/linux/es_systems.xml:96"
   - emulator: retroarch
     core: puae2021
-    source_ref: "esde resources/systems/linux/es_systems.xml:88"
+    source_ref: "esde resources/systems/linux/es_systems.xml:97"
   - emulator: retroarch
     core: amiberry
-    source_ref: "esde resources/systems/linux/es_systems.xml:90"
+    source_ref: "esde resources/systems/linux/es_systems.xml:99"
 - folder: amstradcpc
   extensions:
   - .7z
@@ -224,24 +230,24 @@ folders:
   - .zip
   core: cap32
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:97"
+  source_ref: "esde resources/systems/linux/es_systems.xml:106"
   offers:
   - emulator: retroarch
     core: cap32
-    source_ref: "esde resources/systems/linux/es_systems.xml:101"
+    source_ref: "esde resources/systems/linux/es_systems.xml:110"
   - emulator: retroarch
     core: crocods
-    source_ref: "esde resources/systems/linux/es_systems.xml:102"
+    source_ref: "esde resources/systems/linux/es_systems.xml:111"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:105"
+    source_ref: "esde resources/systems/linux/es_systems.xml:114"
   searched_by:
   - emulator: mame
     reads:
     - amstradcpc
     machines:
     - cpc6128
-    source_ref: "esde resources/systems/linux/es_systems.xml:105"
+    source_ref: "esde resources/systems/linux/es_systems.xml:114"
 - folder: apple2
   extensions:
   - .7z
@@ -252,17 +258,17 @@ folders:
   - .zip
   core: applewin
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:139"
+  source_ref: "esde resources/systems/linux/es_systems.xml:148"
   offers:
   - emulator: retroarch
     core: applewin
-    source_ref: "esde resources/systems/linux/es_systems.xml:143"
+    source_ref: "esde resources/systems/linux/es_systems.xml:152"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:146"
+    source_ref: "esde resources/systems/linux/es_systems.xml:155"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:147"
+    source_ref: "esde resources/systems/linux/es_systems.xml:156"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -270,13 +276,13 @@ folders:
     - apple2
     machines:
     - apple2e
-    source_ref: "esde resources/systems/linux/es_systems.xml:146"
+    source_ref: "esde resources/systems/linux/es_systems.xml:155"
   - emulator: mame
     reads:
     - apple2
     machines:
     - apple2e
-    source_ref: "esde resources/systems/linux/es_systems.xml:147"
+    source_ref: "esde resources/systems/linux/es_systems.xml:156"
 - folder: apple2gs
   extensions:
   - .2mg
@@ -284,14 +290,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:153"
+  source_ref: "esde resources/systems/linux/es_systems.xml:162"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:157"
+    source_ref: "esde resources/systems/linux/es_systems.xml:166"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:158"
+    source_ref: "esde resources/systems/linux/es_systems.xml:167"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -299,13 +305,13 @@ folders:
     - apple2gs
     machines:
     - apple2gs
-    source_ref: "esde resources/systems/linux/es_systems.xml:157"
+    source_ref: "esde resources/systems/linux/es_systems.xml:166"
   - emulator: mame
     reads:
     - apple2gs
     machines:
     - apple2gs
-    source_ref: "esde resources/systems/linux/es_systems.xml:158"
+    source_ref: "esde resources/systems/linux/es_systems.xml:167"
 - folder: arcade
   extensions:
   - .7z
@@ -320,56 +326,56 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:163"
+  source_ref: "esde resources/systems/linux/es_systems.xml:172"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:167"
+    source_ref: "esde resources/systems/linux/es_systems.xml:176"
   - emulator: retroarch
     core: mame2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:168"
-  - emulator: retroarch
-    core: mame2003_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:169"
-  - emulator: retroarch
-    core: mame2003
-    source_ref: "esde resources/systems/linux/es_systems.xml:170"
-  - emulator: retroarch
-    core: mame2000
-    source_ref: "esde resources/systems/linux/es_systems.xml:171"
-  - emulator: retroarch
-    core: hbmame
-    source_ref: "esde resources/systems/linux/es_systems.xml:172"
-  - emulator: mame
-    core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:173"
-  - emulator: retroarch
-    core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:175"
-  - emulator: retroarch
-    core: fbalpha2012
     source_ref: "esde resources/systems/linux/es_systems.xml:177"
   - emulator: retroarch
-    core: geolith
+    core: mame2003_plus
     source_ref: "esde resources/systems/linux/es_systems.xml:178"
   - emulator: retroarch
-    core: flycast
+    core: mame2003
     source_ref: "esde resources/systems/linux/es_systems.xml:179"
   - emulator: retroarch
-    core: kronos
+    core: mame2000
+    source_ref: "esde resources/systems/linux/es_systems.xml:180"
+  - emulator: retroarch
+    core: hbmame
+    source_ref: "esde resources/systems/linux/es_systems.xml:181"
+  - emulator: mame
+    core: mame
     source_ref: "esde resources/systems/linux/es_systems.xml:182"
   - emulator: retroarch
+    core: fbneo
+    source_ref: "esde resources/systems/linux/es_systems.xml:184"
+  - emulator: retroarch
+    core: fbalpha2012
+    source_ref: "esde resources/systems/linux/es_systems.xml:186"
+  - emulator: retroarch
+    core: geolith
+    source_ref: "esde resources/systems/linux/es_systems.xml:187"
+  - emulator: retroarch
+    core: flycast
+    source_ref: "esde resources/systems/linux/es_systems.xml:188"
+  - emulator: retroarch
+    core: kronos
+    source_ref: "esde resources/systems/linux/es_systems.xml:191"
+  - emulator: retroarch
     core: dice
-    source_ref: "esde resources/systems/linux/es_systems.xml:183"
+    source_ref: "esde resources/systems/linux/es_systems.xml:192"
   - emulator: retroarch
     core: supermodel
-    source_ref: "esde resources/systems/linux/es_systems.xml:185"
+    source_ref: "esde resources/systems/linux/es_systems.xml:194"
   searched_by:
   - emulator: mame
     reads:
     - arcade
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:173"
+    source_ref: "esde resources/systems/linux/es_systems.xml:182"
 - folder: arcadia
   extensions:
   - .7z
@@ -378,17 +384,17 @@ folders:
   - .zip
   core: amiarcadia
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:198"
+  source_ref: "esde resources/systems/linux/es_systems.xml:207"
   offers:
   - emulator: retroarch
     core: amiarcadia
-    source_ref: "esde resources/systems/linux/es_systems.xml:202"
+    source_ref: "esde resources/systems/linux/es_systems.xml:211"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:203"
+    source_ref: "esde resources/systems/linux/es_systems.xml:212"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:204"
+    source_ref: "esde resources/systems/linux/es_systems.xml:213"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -396,13 +402,13 @@ folders:
     - arcadia
     machines:
     - arcadia
-    source_ref: "esde resources/systems/linux/es_systems.xml:203"
+    source_ref: "esde resources/systems/linux/es_systems.xml:212"
   - emulator: mame
     reads:
     - arcadia
     machines:
     - arcadia
-    source_ref: "esde resources/systems/linux/es_systems.xml:204"
+    source_ref: "esde resources/systems/linux/es_systems.xml:213"
 - folder: archimedes
   extensions:
   - .1dd
@@ -438,7 +444,7 @@ folders:
   - .zip
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:209"
+  source_ref: "esde resources/systems/linux/es_systems.xml:218"
   searched_by:
   - emulator: mame
     reads:
@@ -448,7 +454,7 @@ folders:
     - aa3000
     - aa310
     - aa540
-    source_ref: "esde resources/systems/linux/es_systems.xml:213,214,215,216"
+    source_ref: "esde resources/systems/linux/es_systems.xml:222,223,224,225"
 - folder: arduboy
   extensions:
   - .7z
@@ -457,28 +463,28 @@ folders:
   - .zip
   core: arduous
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:221"
+  source_ref: "esde resources/systems/linux/es_systems.xml:230"
   offers:
   - emulator: retroarch
     core: arduous
-    source_ref: "esde resources/systems/linux/es_systems.xml:225"
+    source_ref: "esde resources/systems/linux/es_systems.xml:234"
   - emulator: retroarch
     core: ardens
-    source_ref: "esde resources/systems/linux/es_systems.xml:226"
+    source_ref: "esde resources/systems/linux/es_systems.xml:235"
 - folder: astrocde
   extensions:
   - .7z
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:231"
+  source_ref: "esde resources/systems/linux/es_systems.xml:240"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:235"
+    source_ref: "esde resources/systems/linux/es_systems.xml:244"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:236"
+    source_ref: "esde resources/systems/linux/es_systems.xml:245"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -486,13 +492,13 @@ folders:
     - astrocde
     machines:
     - astrocde
-    source_ref: "esde resources/systems/linux/es_systems.xml:235"
+    source_ref: "esde resources/systems/linux/es_systems.xml:244"
   - emulator: mame
     reads:
     - astrocde
     machines:
     - astrocde
-    source_ref: "esde resources/systems/linux/es_systems.xml:236"
+    source_ref: "esde resources/systems/linux/es_systems.xml:245"
 - folder: atari2600
   extensions:
   - .7z
@@ -501,20 +507,20 @@ folders:
   - .zip
   core: stella
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:241"
+  source_ref: "esde resources/systems/linux/es_systems.xml:250"
   offers:
   - emulator: retroarch
     core: stella
-    source_ref: "esde resources/systems/linux/es_systems.xml:245"
+    source_ref: "esde resources/systems/linux/es_systems.xml:254"
   - emulator: retroarch
     core: stella2014
-    source_ref: "esde resources/systems/linux/es_systems.xml:246"
+    source_ref: "esde resources/systems/linux/es_systems.xml:255"
   - emulator: retroarch
     core: stella2023
-    source_ref: "esde resources/systems/linux/es_systems.xml:247"
+    source_ref: "esde resources/systems/linux/es_systems.xml:256"
   - emulator: retroarch
     core: tia
-    source_ref: "esde resources/systems/linux/es_systems.xml:249"
+    source_ref: "esde resources/systems/linux/es_systems.xml:258"
 - folder: atari5200
   extensions:
   - .7z
@@ -531,14 +537,14 @@ folders:
   - .zip
   core: a5200
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:257"
+  source_ref: "esde resources/systems/linux/es_systems.xml:266"
   offers:
   - emulator: retroarch
     core: a5200
-    source_ref: "esde resources/systems/linux/es_systems.xml:261"
+    source_ref: "esde resources/systems/linux/es_systems.xml:270"
   - emulator: retroarch
     core: atari800
-    source_ref: "esde resources/systems/linux/es_systems.xml:262"
+    source_ref: "esde resources/systems/linux/es_systems.xml:271"
 - folder: atari7800
   extensions:
   - .7z
@@ -547,17 +553,17 @@ folders:
   - .zip
   core: prosystem
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:268"
+  source_ref: "esde resources/systems/linux/es_systems.xml:277"
   offers:
   - emulator: retroarch
     core: prosystem
-    source_ref: "esde resources/systems/linux/es_systems.xml:272"
+    source_ref: "esde resources/systems/linux/es_systems.xml:281"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:273"
+    source_ref: "esde resources/systems/linux/es_systems.xml:282"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:274"
+    source_ref: "esde resources/systems/linux/es_systems.xml:283"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -565,13 +571,13 @@ folders:
     - atari7800
     machines:
     - a7800
-    source_ref: "esde resources/systems/linux/es_systems.xml:273"
+    source_ref: "esde resources/systems/linux/es_systems.xml:282"
   - emulator: mame
     reads:
     - atari7800
     machines:
     - a7800
-    source_ref: "esde resources/systems/linux/es_systems.xml:274"
+    source_ref: "esde resources/systems/linux/es_systems.xml:283"
 - folder: atari800
   extensions:
   - .7z
@@ -589,7 +595,7 @@ folders:
   - .zip
   core: atari800
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:280"
+  source_ref: "esde resources/systems/linux/es_systems.xml:289"
 - folder: atarijaguar
   extensions:
   - .7z
@@ -606,21 +612,21 @@ folders:
   - .zip
   core: virtualjaguar
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:290"
+  source_ref: "esde resources/systems/linux/es_systems.xml:299"
   offers:
   - emulator: retroarch
     core: virtualjaguar
-    source_ref: "esde resources/systems/linux/es_systems.xml:295"
+    source_ref: "esde resources/systems/linux/es_systems.xml:304"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:299"
+    source_ref: "esde resources/systems/linux/es_systems.xml:308"
   searched_by:
   - emulator: mame
     reads:
     - atarijaguar
     machines:
     - jaguar
-    source_ref: "esde resources/systems/linux/es_systems.xml:299"
+    source_ref: "esde resources/systems/linux/es_systems.xml:308"
 - folder: atarilynx
   extensions:
   - .7z
@@ -630,17 +636,17 @@ folders:
   - .zip
   core: handy
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:318"
+  source_ref: "esde resources/systems/linux/es_systems.xml:327"
   offers:
   - emulator: retroarch
     core: handy
-    source_ref: "esde resources/systems/linux/es_systems.xml:322"
+    source_ref: "esde resources/systems/linux/es_systems.xml:331"
   - emulator: retroarch
     core: mednafen_lynx
-    source_ref: "esde resources/systems/linux/es_systems.xml:323"
+    source_ref: "esde resources/systems/linux/es_systems.xml:332"
   - emulator: retroarch
     core: holani
-    source_ref: "esde resources/systems/linux/es_systems.xml:325"
+    source_ref: "esde resources/systems/linux/es_systems.xml:334"
 - folder: atarist
   extensions:
   - .7z
@@ -653,14 +659,14 @@ folders:
   - .zip
   core: hatari
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:330"
+  source_ref: "esde resources/systems/linux/es_systems.xml:339"
   offers:
   - emulator: retroarch
     core: hatari
-    source_ref: "esde resources/systems/linux/es_systems.xml:334"
+    source_ref: "esde resources/systems/linux/es_systems.xml:343"
   - emulator: retroarch
     core: hatari2014
-    source_ref: "esde resources/systems/linux/es_systems.xml:335"
+    source_ref: "esde resources/systems/linux/es_systems.xml:344"
 - folder: atarixe
   extensions:
   - .7z
@@ -678,7 +684,7 @@ folders:
   - .zip
   core: atari800
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:341"
+  source_ref: "esde resources/systems/linux/es_systems.xml:350"
 - folder: atomiswave
   extensions:
   - .7z
@@ -689,7 +695,7 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:351"
+  source_ref: "esde resources/systems/linux/es_systems.xml:360"
 - folder: bbcmicro
   extensions:
   - .7z
@@ -699,21 +705,21 @@ folders:
   - .zip
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:362"
+  source_ref: "esde resources/systems/linux/es_systems.xml:371"
   offers:
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:366"
+    source_ref: "esde resources/systems/linux/es_systems.xml:375"
   - emulator: retroarch
     core: b2
-    source_ref: "esde resources/systems/linux/es_systems.xml:367"
+    source_ref: "esde resources/systems/linux/es_systems.xml:376"
   searched_by:
   - emulator: mame
     reads:
     - bbcmicro
     machines:
     - bbcb
-    source_ref: "esde resources/systems/linux/es_systems.xml:366"
+    source_ref: "esde resources/systems/linux/es_systems.xml:375"
 - folder: c64
   extensions:
   - .7z
@@ -750,23 +756,23 @@ folders:
   - .zip
   core: vice_x64sc
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:372"
+  source_ref: "esde resources/systems/linux/es_systems.xml:381"
   offers:
   - emulator: retroarch
     core: vice_x64sc
-    source_ref: "esde resources/systems/linux/es_systems.xml:376"
+    source_ref: "esde resources/systems/linux/es_systems.xml:385"
   - emulator: retroarch
     core: vice_x64
-    source_ref: "esde resources/systems/linux/es_systems.xml:378"
+    source_ref: "esde resources/systems/linux/es_systems.xml:387"
   - emulator: retroarch
     core: vice_xscpu64
-    source_ref: "esde resources/systems/linux/es_systems.xml:379"
+    source_ref: "esde resources/systems/linux/es_systems.xml:388"
   - emulator: retroarch
     core: vice_x128
-    source_ref: "esde resources/systems/linux/es_systems.xml:380"
+    source_ref: "esde resources/systems/linux/es_systems.xml:389"
   - emulator: retroarch
     core: frodo
-    source_ref: "esde resources/systems/linux/es_systems.xml:381"
+    source_ref: "esde resources/systems/linux/es_systems.xml:390"
 - folder: cdimono1
   extensions:
   - .chd
@@ -774,24 +780,24 @@ folders:
   - .iso
   core: same_cdi
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:386"
+  source_ref: "esde resources/systems/linux/es_systems.xml:395"
   offers:
   - emulator: retroarch
     core: same_cdi
-    source_ref: "esde resources/systems/linux/es_systems.xml:390"
+    source_ref: "esde resources/systems/linux/es_systems.xml:399"
   - emulator: retroarch
     core: cdi2015
-    source_ref: "esde resources/systems/linux/es_systems.xml:391"
+    source_ref: "esde resources/systems/linux/es_systems.xml:400"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:392"
+    source_ref: "esde resources/systems/linux/es_systems.xml:401"
   searched_by:
   - emulator: mame
     reads:
     - cdimono1
     machines:
     - cdimono1
-    source_ref: "esde resources/systems/linux/es_systems.xml:392"
+    source_ref: "esde resources/systems/linux/es_systems.xml:401"
 - folder: cdtv
   extensions:
   - .7z
@@ -815,17 +821,17 @@ folders:
   - .zip
   core: puae
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:397"
+  source_ref: "esde resources/systems/linux/es_systems.xml:406"
   offers:
   - emulator: retroarch
     core: puae
-    source_ref: "esde resources/systems/linux/es_systems.xml:401"
+    source_ref: "esde resources/systems/linux/es_systems.xml:410"
   - emulator: retroarch
     core: puae2021
-    source_ref: "esde resources/systems/linux/es_systems.xml:402"
+    source_ref: "esde resources/systems/linux/es_systems.xml:411"
   - emulator: retroarch
     core: amiberry
-    source_ref: "esde resources/systems/linux/es_systems.xml:404"
+    source_ref: "esde resources/systems/linux/es_systems.xml:413"
 - folder: chailove
   extensions:
   - .7z
@@ -834,7 +840,7 @@ folders:
   - .zip
   core: chailove
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:411"
+  source_ref: "esde resources/systems/linux/es_systems.xml:420"
 - folder: channelf
   extensions:
   - .7z
@@ -843,17 +849,17 @@ folders:
   - .zip
   core: freechaf
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:420"
+  source_ref: "esde resources/systems/linux/es_systems.xml:429"
   offers:
   - emulator: retroarch
     core: freechaf
-    source_ref: "esde resources/systems/linux/es_systems.xml:424"
+    source_ref: "esde resources/systems/linux/es_systems.xml:433"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:425"
+    source_ref: "esde resources/systems/linux/es_systems.xml:434"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:426"
+    source_ref: "esde resources/systems/linux/es_systems.xml:435"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -861,13 +867,13 @@ folders:
     - channelf
     machines:
     - channelf
-    source_ref: "esde resources/systems/linux/es_systems.xml:425"
+    source_ref: "esde resources/systems/linux/es_systems.xml:434"
   - emulator: mame
     reads:
     - channelf
     machines:
     - channelf
-    source_ref: "esde resources/systems/linux/es_systems.xml:426"
+    source_ref: "esde resources/systems/linux/es_systems.xml:435"
 - folder: coco
   extensions:
   - .cas
@@ -876,21 +882,21 @@ folders:
   - .rom
   core: xroar
   emulator: xroar
-  source_ref: "esde resources/systems/linux/es_systems.xml:431"
+  source_ref: "esde resources/systems/linux/es_systems.xml:440"
   offers:
   - emulator: xroar
     core: xroar
-    source_ref: "esde resources/systems/linux/es_systems.xml:435,436"
+    source_ref: "esde resources/systems/linux/es_systems.xml:444,445"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:437,438"
+    source_ref: "esde resources/systems/linux/es_systems.xml:446,447"
   searched_by:
   - emulator: mame
     reads:
     - coco
     machines:
     - coco
-    source_ref: "esde resources/systems/linux/es_systems.xml:437,438"
+    source_ref: "esde resources/systems/linux/es_systems.xml:446,447"
 - folder: colecovision
   extensions:
   - .7z
@@ -910,20 +916,20 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:443"
+  source_ref: "esde resources/systems/linux/es_systems.xml:452"
   offers:
   - emulator: retroarch
     core: bluemsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:447"
+    source_ref: "esde resources/systems/linux/es_systems.xml:456"
   - emulator: retroarch
     core: gearcoleco
-    source_ref: "esde resources/systems/linux/es_systems.xml:448"
+    source_ref: "esde resources/systems/linux/es_systems.xml:457"
   - emulator: retroarch
     core: jollycv
-    source_ref: "esde resources/systems/linux/es_systems.xml:449"
+    source_ref: "esde resources/systems/linux/es_systems.xml:458"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:450"
+    source_ref: "esde resources/systems/linux/es_systems.xml:459"
 - folder: consolearcade
   extensions:
   - .7z
@@ -937,205 +943,205 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:460"
+  source_ref: "esde resources/systems/linux/es_systems.xml:469"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:464"
+    source_ref: "esde resources/systems/linux/es_systems.xml:473"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:465"
+    source_ref: "esde resources/systems/linux/es_systems.xml:474"
   - emulator: retroarch
     core: flycast
-    source_ref: "esde resources/systems/linux/es_systems.xml:466"
+    source_ref: "esde resources/systems/linux/es_systems.xml:475"
   - emulator: retroarch
     core: kronos
-    source_ref: "esde resources/systems/linux/es_systems.xml:469"
+    source_ref: "esde resources/systems/linux/es_systems.xml:478"
   - emulator: os-shell
     core: os-shell
-    source_ref: "esde resources/systems/linux/es_systems.xml:474"
+    source_ref: "esde resources/systems/linux/es_systems.xml:483"
   - emulator: rpcs3
     core: rpcs3
-    source_ref: "esde resources/systems/linux/es_systems.xml:475"
+    source_ref: "esde resources/systems/linux/es_systems.xml:484"
   - emulator: xemu
     core: xemu
-    source_ref: "esde resources/systems/linux/es_systems.xml:477"
+    source_ref: "esde resources/systems/linux/es_systems.xml:486"
   searched_by:
   - emulator: mame
     reads:
     - consolearcade
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:465"
+    source_ref: "esde resources/systems/linux/es_systems.xml:474"
 - folder: cps
   extensions:
   - .7z
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:483"
+  source_ref: "esde resources/systems/linux/es_systems.xml:492"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:487"
-  - emulator: retroarch
-    core: mame2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:488"
-  - emulator: retroarch
-    core: mame2003_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:489"
-  - emulator: retroarch
-    core: mame2003
-    source_ref: "esde resources/systems/linux/es_systems.xml:490"
-  - emulator: retroarch
-    core: mame2000
-    source_ref: "esde resources/systems/linux/es_systems.xml:491"
-  - emulator: mame
-    core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:492"
-  - emulator: retroarch
-    core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:493"
-  - emulator: retroarch
-    core: fbalpha2012
-    source_ref: "esde resources/systems/linux/es_systems.xml:495"
-  - emulator: retroarch
-    core: fbalpha2012_cps1
     source_ref: "esde resources/systems/linux/es_systems.xml:496"
   - emulator: retroarch
-    core: fbalpha2012_cps2
+    core: mame2010
     source_ref: "esde resources/systems/linux/es_systems.xml:497"
   - emulator: retroarch
-    core: fbalpha2012_cps3
+    core: mame2003_plus
     source_ref: "esde resources/systems/linux/es_systems.xml:498"
+  - emulator: retroarch
+    core: mame2003
+    source_ref: "esde resources/systems/linux/es_systems.xml:499"
+  - emulator: retroarch
+    core: mame2000
+    source_ref: "esde resources/systems/linux/es_systems.xml:500"
+  - emulator: mame
+    core: mame
+    source_ref: "esde resources/systems/linux/es_systems.xml:501"
+  - emulator: retroarch
+    core: fbneo
+    source_ref: "esde resources/systems/linux/es_systems.xml:502"
+  - emulator: retroarch
+    core: fbalpha2012
+    source_ref: "esde resources/systems/linux/es_systems.xml:504"
+  - emulator: retroarch
+    core: fbalpha2012_cps1
+    source_ref: "esde resources/systems/linux/es_systems.xml:505"
+  - emulator: retroarch
+    core: fbalpha2012_cps2
+    source_ref: "esde resources/systems/linux/es_systems.xml:506"
+  - emulator: retroarch
+    core: fbalpha2012_cps3
+    source_ref: "esde resources/systems/linux/es_systems.xml:507"
   searched_by:
   - emulator: mame
     reads:
     - cps
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:492"
+    source_ref: "esde resources/systems/linux/es_systems.xml:501"
 - folder: cps1
   extensions:
   - .7z
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:503"
+  source_ref: "esde resources/systems/linux/es_systems.xml:512"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:507"
+    source_ref: "esde resources/systems/linux/es_systems.xml:516"
   - emulator: retroarch
     core: mame2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:508"
+    source_ref: "esde resources/systems/linux/es_systems.xml:517"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:509"
+    source_ref: "esde resources/systems/linux/es_systems.xml:518"
   - emulator: retroarch
     core: mame2003
-    source_ref: "esde resources/systems/linux/es_systems.xml:510"
+    source_ref: "esde resources/systems/linux/es_systems.xml:519"
   - emulator: retroarch
     core: mame2000
-    source_ref: "esde resources/systems/linux/es_systems.xml:511"
+    source_ref: "esde resources/systems/linux/es_systems.xml:520"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:512"
+    source_ref: "esde resources/systems/linux/es_systems.xml:521"
   - emulator: retroarch
     core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:513"
+    source_ref: "esde resources/systems/linux/es_systems.xml:522"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "esde resources/systems/linux/es_systems.xml:515"
+    source_ref: "esde resources/systems/linux/es_systems.xml:524"
   - emulator: retroarch
     core: fbalpha2012_cps1
-    source_ref: "esde resources/systems/linux/es_systems.xml:516"
+    source_ref: "esde resources/systems/linux/es_systems.xml:525"
   searched_by:
   - emulator: mame
     reads:
     - cps1
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:512"
+    source_ref: "esde resources/systems/linux/es_systems.xml:521"
 - folder: cps2
   extensions:
   - .7z
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:521"
+  source_ref: "esde resources/systems/linux/es_systems.xml:530"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:525"
+    source_ref: "esde resources/systems/linux/es_systems.xml:534"
   - emulator: retroarch
     core: mame2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:526"
+    source_ref: "esde resources/systems/linux/es_systems.xml:535"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:527"
+    source_ref: "esde resources/systems/linux/es_systems.xml:536"
   - emulator: retroarch
     core: mame2003
-    source_ref: "esde resources/systems/linux/es_systems.xml:528"
+    source_ref: "esde resources/systems/linux/es_systems.xml:537"
   - emulator: retroarch
     core: mame2000
-    source_ref: "esde resources/systems/linux/es_systems.xml:529"
+    source_ref: "esde resources/systems/linux/es_systems.xml:538"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:530"
+    source_ref: "esde resources/systems/linux/es_systems.xml:539"
   - emulator: retroarch
     core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:531"
+    source_ref: "esde resources/systems/linux/es_systems.xml:540"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "esde resources/systems/linux/es_systems.xml:533"
+    source_ref: "esde resources/systems/linux/es_systems.xml:542"
   - emulator: retroarch
     core: fbalpha2012_cps2
-    source_ref: "esde resources/systems/linux/es_systems.xml:534"
+    source_ref: "esde resources/systems/linux/es_systems.xml:543"
   searched_by:
   - emulator: mame
     reads:
     - cps2
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:530"
+    source_ref: "esde resources/systems/linux/es_systems.xml:539"
 - folder: cps3
   extensions:
   - .7z
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:539"
+  source_ref: "esde resources/systems/linux/es_systems.xml:548"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:543"
+    source_ref: "esde resources/systems/linux/es_systems.xml:552"
   - emulator: retroarch
     core: mame2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:544"
+    source_ref: "esde resources/systems/linux/es_systems.xml:553"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:545"
+    source_ref: "esde resources/systems/linux/es_systems.xml:554"
   - emulator: retroarch
     core: mame2003
-    source_ref: "esde resources/systems/linux/es_systems.xml:546"
+    source_ref: "esde resources/systems/linux/es_systems.xml:555"
   - emulator: retroarch
     core: mame2000
-    source_ref: "esde resources/systems/linux/es_systems.xml:547"
+    source_ref: "esde resources/systems/linux/es_systems.xml:556"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:548"
+    source_ref: "esde resources/systems/linux/es_systems.xml:557"
   - emulator: retroarch
     core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:549"
+    source_ref: "esde resources/systems/linux/es_systems.xml:558"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "esde resources/systems/linux/es_systems.xml:551"
+    source_ref: "esde resources/systems/linux/es_systems.xml:560"
   - emulator: retroarch
     core: fbalpha2012_cps3
-    source_ref: "esde resources/systems/linux/es_systems.xml:552"
+    source_ref: "esde resources/systems/linux/es_systems.xml:561"
   searched_by:
   - emulator: mame
     reads:
     - cps3
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:548"
+    source_ref: "esde resources/systems/linux/es_systems.xml:557"
 - folder: crvision
   extensions:
   - .7z
@@ -1144,17 +1150,17 @@ folders:
   - .zip
   core: jollycv
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:557"
+  source_ref: "esde resources/systems/linux/es_systems.xml:566"
   offers:
   - emulator: retroarch
     core: jollycv
-    source_ref: "esde resources/systems/linux/es_systems.xml:561"
+    source_ref: "esde resources/systems/linux/es_systems.xml:570"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:562"
+    source_ref: "esde resources/systems/linux/es_systems.xml:571"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:563"
+    source_ref: "esde resources/systems/linux/es_systems.xml:572"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -1162,13 +1168,13 @@ folders:
     - crvision
     machines:
     - crvision
-    source_ref: "esde resources/systems/linux/es_systems.xml:562"
+    source_ref: "esde resources/systems/linux/es_systems.xml:571"
   - emulator: mame
     reads:
     - crvision
     machines:
     - crvision
-    source_ref: "esde resources/systems/linux/es_systems.xml:563"
+    source_ref: "esde resources/systems/linux/es_systems.xml:572"
 - folder: daphne
   extensions:
   - .7z
@@ -1180,23 +1186,23 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:568"
+  source_ref: "esde resources/systems/linux/es_systems.xml:577"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:575"
+    source_ref: "esde resources/systems/linux/es_systems.xml:584"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:576"
+    source_ref: "esde resources/systems/linux/es_systems.xml:585"
   - emulator: retroarch
     core: dirksimple
-    source_ref: "esde resources/systems/linux/es_systems.xml:577"
+    source_ref: "esde resources/systems/linux/es_systems.xml:586"
   searched_by:
   - emulator: mame
     reads:
     - daphne
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:576"
+    source_ref: "esde resources/systems/linux/es_systems.xml:585"
 - folder: desktop
   extensions:
   - .appimage
@@ -1204,7 +1210,7 @@ folders:
   - .sh
   core: os-shell
   emulator: os-shell
-  source_ref: "esde resources/systems/linux/es_systems.xml:583"
+  source_ref: "esde resources/systems/linux/es_systems.xml:592"
 - folder: doom
   extensions:
   - .desktop
@@ -1218,20 +1224,20 @@ folders:
   - .wad
   core: gzdoom
   emulator: gzdoom
-  source_ref: "esde resources/systems/linux/es_systems.xml:595"
+  source_ref: "esde resources/systems/linux/es_systems.xml:604"
   offers:
   - emulator: gzdoom
     core: gzdoom
-    source_ref: "esde resources/systems/linux/es_systems.xml:599"
+    source_ref: "esde resources/systems/linux/es_systems.xml:608"
   - emulator: retroarch
     core: prboom
-    source_ref: "esde resources/systems/linux/es_systems.xml:601"
+    source_ref: "esde resources/systems/linux/es_systems.xml:610"
   - emulator: retroarch
     core: boom3
-    source_ref: "esde resources/systems/linux/es_systems.xml:603"
+    source_ref: "esde resources/systems/linux/es_systems.xml:612"
   - emulator: retroarch
     core: boom3_xp
-    source_ref: "esde resources/systems/linux/es_systems.xml:604"
+    source_ref: "esde resources/systems/linux/es_systems.xml:613"
 - folder: dos
   extensions:
   - .7z
@@ -1246,20 +1252,20 @@ folders:
   - .zip
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:610"
+  source_ref: "esde resources/systems/linux/es_systems.xml:619"
   offers:
   - emulator: retroarch
     core: dosbox_pure
-    source_ref: "esde resources/systems/linux/es_systems.xml:614"
+    source_ref: "esde resources/systems/linux/es_systems.xml:623"
   - emulator: retroarch
     core: dosbox_core
-    source_ref: "esde resources/systems/linux/es_systems.xml:616"
+    source_ref: "esde resources/systems/linux/es_systems.xml:625"
   - emulator: retroarch
     core: dosbox_svn
-    source_ref: "esde resources/systems/linux/es_systems.xml:617"
+    source_ref: "esde resources/systems/linux/es_systems.xml:626"
   - emulator: retroarch
     core: virtualxt
-    source_ref: "esde resources/systems/linux/es_systems.xml:621"
+    source_ref: "esde resources/systems/linux/es_systems.xml:630"
 - folder: dragon32
   extensions:
   - .7z
@@ -1270,14 +1276,14 @@ folders:
   - .zip
   core: xroar
   emulator: xroar
-  source_ref: "esde resources/systems/linux/es_systems.xml:626"
+  source_ref: "esde resources/systems/linux/es_systems.xml:635"
   offers:
   - emulator: xroar
     core: xroar
-    source_ref: "esde resources/systems/linux/es_systems.xml:630,631"
+    source_ref: "esde resources/systems/linux/es_systems.xml:639,640"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:632,633,634,635"
+    source_ref: "esde resources/systems/linux/es_systems.xml:641,642,643,644"
   searched_by:
   - emulator: mame
     reads:
@@ -1285,7 +1291,7 @@ folders:
     machines:
     - dragon32
     - dragon64
-    source_ref: "esde resources/systems/linux/es_systems.xml:632,633,634,635"
+    source_ref: "esde resources/systems/linux/es_systems.xml:641,642,643,644"
 - folder: dreamcast
   extensions:
   - .7z
@@ -1301,14 +1307,14 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:640"
+  source_ref: "esde resources/systems/linux/es_systems.xml:649"
 - folder: easyrpg
   extensions:
   - .easyrpg
   - .zip
   core: easyrpg
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:652"
+  source_ref: "esde resources/systems/linux/es_systems.xml:661"
 - folder: electron
   extensions:
   - .1dd
@@ -1340,14 +1346,14 @@ folders:
   - .zip
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:662"
+  source_ref: "esde resources/systems/linux/es_systems.xml:671"
   searched_by:
   - emulator: mame
     reads:
     - electron
     machines:
     - electron64
-    source_ref: "esde resources/systems/linux/es_systems.xml:666,667,668"
+    source_ref: "esde resources/systems/linux/es_systems.xml:675,676,677"
 - folder: famicom
   extensions:
   - .3dsen
@@ -1359,26 +1365,26 @@ folders:
   - .zip
   core: mesen
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:696"
+  source_ref: "esde resources/systems/linux/es_systems.xml:705"
   offers:
   - emulator: retroarch
     core: mesen
-    source_ref: "esde resources/systems/linux/es_systems.xml:700"
+    source_ref: "esde resources/systems/linux/es_systems.xml:709"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:702"
+    source_ref: "esde resources/systems/linux/es_systems.xml:711"
   - emulator: retroarch
     core: nestopia
-    source_ref: "esde resources/systems/linux/es_systems.xml:703"
+    source_ref: "esde resources/systems/linux/es_systems.xml:712"
   - emulator: retroarch
     core: fceumm
-    source_ref: "esde resources/systems/linux/es_systems.xml:705"
+    source_ref: "esde resources/systems/linux/es_systems.xml:714"
   - emulator: retroarch
     core: quicknes
-    source_ref: "esde resources/systems/linux/es_systems.xml:706"
+    source_ref: "esde resources/systems/linux/es_systems.xml:715"
   - emulator: retroarch
     core: rustynes
-    source_ref: "esde resources/systems/linux/es_systems.xml:707"
+    source_ref: "esde resources/systems/linux/es_systems.xml:716"
 - folder: fba
   extensions:
   - .7z
@@ -1386,30 +1392,30 @@ folders:
   - .zip
   core: fbalpha2012
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:721"
+  source_ref: "esde resources/systems/linux/es_systems.xml:730"
   offers:
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "esde resources/systems/linux/es_systems.xml:725"
+    source_ref: "esde resources/systems/linux/es_systems.xml:734"
   - emulator: retroarch
     core: fbalpha2012_neogeo
-    source_ref: "esde resources/systems/linux/es_systems.xml:726"
+    source_ref: "esde resources/systems/linux/es_systems.xml:735"
   - emulator: retroarch
     core: fbalpha2012_cps1
-    source_ref: "esde resources/systems/linux/es_systems.xml:727"
+    source_ref: "esde resources/systems/linux/es_systems.xml:736"
   - emulator: retroarch
     core: fbalpha2012_cps2
-    source_ref: "esde resources/systems/linux/es_systems.xml:728"
+    source_ref: "esde resources/systems/linux/es_systems.xml:737"
   - emulator: retroarch
     core: fbalpha2012_cps3
-    source_ref: "esde resources/systems/linux/es_systems.xml:729"
+    source_ref: "esde resources/systems/linux/es_systems.xml:738"
 - folder: fbneo
   extensions:
   - .7z
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:734"
+  source_ref: "esde resources/systems/linux/es_systems.xml:743"
 - folder: fds
   extensions:
   - .7z
@@ -1420,30 +1426,30 @@ folders:
   - .zip
   core: mesen
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:744"
+  source_ref: "esde resources/systems/linux/es_systems.xml:753"
   offers:
   - emulator: retroarch
     core: mesen
-    source_ref: "esde resources/systems/linux/es_systems.xml:748"
+    source_ref: "esde resources/systems/linux/es_systems.xml:757"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:750"
+    source_ref: "esde resources/systems/linux/es_systems.xml:759"
   - emulator: retroarch
     core: nestopia
-    source_ref: "esde resources/systems/linux/es_systems.xml:751"
+    source_ref: "esde resources/systems/linux/es_systems.xml:760"
   - emulator: retroarch
     core: fceumm
-    source_ref: "esde resources/systems/linux/es_systems.xml:753"
+    source_ref: "esde resources/systems/linux/es_systems.xml:762"
   - emulator: retroarch
     core: rustynes
-    source_ref: "esde resources/systems/linux/es_systems.xml:754"
+    source_ref: "esde resources/systems/linux/es_systems.xml:763"
 - folder: flash
   extensions:
   - .ruf
   - .swf
   core: ruffle
   emulator: ruffle
-  source_ref: "esde resources/systems/linux/es_systems.xml:761"
+  source_ref: "esde resources/systems/linux/es_systems.xml:770"
 - folder: fm7
   extensions:
   - .1dd
@@ -1464,7 +1470,7 @@ folders:
   - .zip
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:771"
+  source_ref: "esde resources/systems/linux/es_systems.xml:780"
   searched_by:
   - emulator: mame
     reads:
@@ -1472,7 +1478,7 @@ folders:
     machines:
     - fm7
     - fm77av
-    source_ref: "esde resources/systems/linux/es_systems.xml:775,776,777,778,779,780"
+    source_ref: "esde resources/systems/linux/es_systems.xml:784,785,786,787,788,789"
 - folder: fmtowns
   extensions:
   - .cdr
@@ -1482,14 +1488,14 @@ folders:
   - .iso
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:785"
+  source_ref: "esde resources/systems/linux/es_systems.xml:794"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:789"
+    source_ref: "esde resources/systems/linux/es_systems.xml:798"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:790"
+    source_ref: "esde resources/systems/linux/es_systems.xml:799"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -1497,13 +1503,13 @@ folders:
     - fmtowns
     machines:
     - fmtownshr
-    source_ref: "esde resources/systems/linux/es_systems.xml:789"
+    source_ref: "esde resources/systems/linux/es_systems.xml:798"
   - emulator: mame
     reads:
     - fmtowns
     machines:
     - fmtownshr
-    source_ref: "esde resources/systems/linux/es_systems.xml:790"
+    source_ref: "esde resources/systems/linux/es_systems.xml:799"
 - folder: gamate
   extensions:
   - .7z
@@ -1511,14 +1517,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:807"
+  source_ref: "esde resources/systems/linux/es_systems.xml:816"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:811"
+    source_ref: "esde resources/systems/linux/es_systems.xml:820"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:812"
+    source_ref: "esde resources/systems/linux/es_systems.xml:821"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -1526,13 +1532,13 @@ folders:
     - gamate
     machines:
     - gamate
-    source_ref: "esde resources/systems/linux/es_systems.xml:811"
+    source_ref: "esde resources/systems/linux/es_systems.xml:820"
   - emulator: mame
     reads:
     - gamate
     machines:
     - gamate
-    source_ref: "esde resources/systems/linux/es_systems.xml:812"
+    source_ref: "esde resources/systems/linux/es_systems.xml:821"
 - folder: gameandwatch
   extensions:
   - .7z
@@ -1540,23 +1546,23 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:817"
+  source_ref: "esde resources/systems/linux/es_systems.xml:826"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:821"
+    source_ref: "esde resources/systems/linux/es_systems.xml:830"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:822,823"
+    source_ref: "esde resources/systems/linux/es_systems.xml:831,832"
   - emulator: retroarch
     core: gw
-    source_ref: "esde resources/systems/linux/es_systems.xml:824"
+    source_ref: "esde resources/systems/linux/es_systems.xml:833"
   searched_by:
   - emulator: mame
     reads:
     - gameandwatch
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:822,823"
+    source_ref: "esde resources/systems/linux/es_systems.xml:831,832"
 - folder: gamecom
   extensions:
   - .7z
@@ -1564,14 +1570,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:829"
+  source_ref: "esde resources/systems/linux/es_systems.xml:838"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:833"
+    source_ref: "esde resources/systems/linux/es_systems.xml:842"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:834"
+    source_ref: "esde resources/systems/linux/es_systems.xml:843"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -1579,13 +1585,13 @@ folders:
     - gamecom
     machines:
     - gamecom
-    source_ref: "esde resources/systems/linux/es_systems.xml:833"
+    source_ref: "esde resources/systems/linux/es_systems.xml:842"
   - emulator: mame
     reads:
     - gamecom
     machines:
     - gamecom
-    source_ref: "esde resources/systems/linux/es_systems.xml:834"
+    source_ref: "esde resources/systems/linux/es_systems.xml:843"
 - folder: gamegear
   extensions:
   - .68k
@@ -1609,29 +1615,29 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:839"
+  source_ref: "esde resources/systems/linux/es_systems.xml:848"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:843"
+    source_ref: "esde resources/systems/linux/es_systems.xml:852"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:844"
+    source_ref: "esde resources/systems/linux/es_systems.xml:853"
   - emulator: retroarch
     core: gearsystem
-    source_ref: "esde resources/systems/linux/es_systems.xml:845"
+    source_ref: "esde resources/systems/linux/es_systems.xml:854"
   - emulator: retroarch
     core: smsplus
-    source_ref: "esde resources/systems/linux/es_systems.xml:846"
+    source_ref: "esde resources/systems/linux/es_systems.xml:855"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:847"
+    source_ref: "esde resources/systems/linux/es_systems.xml:856"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:848"
+    source_ref: "esde resources/systems/linux/es_systems.xml:857"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:852"
+    source_ref: "esde resources/systems/linux/es_systems.xml:861"
 - folder: gb
   extensions:
   - .7z
@@ -1647,44 +1653,44 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:860"
+  source_ref: "esde resources/systems/linux/es_systems.xml:869"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "esde resources/systems/linux/es_systems.xml:864"
+    source_ref: "esde resources/systems/linux/es_systems.xml:873"
   - emulator: retroarch
     core: sameboy
-    source_ref: "esde resources/systems/linux/es_systems.xml:865"
-  - emulator: retroarch
-    core: gearboy
-    source_ref: "esde resources/systems/linux/es_systems.xml:867"
-  - emulator: retroarch
-    core: tgbdual
-    source_ref: "esde resources/systems/linux/es_systems.xml:869"
-  - emulator: retroarch
-    core: DoubleCherryGB
-    source_ref: "esde resources/systems/linux/es_systems.xml:870"
-  - emulator: retroarch
-    core: irogb
-    source_ref: "esde resources/systems/linux/es_systems.xml:871"
-  - emulator: retroarch
-    core: mesen-s
-    source_ref: "esde resources/systems/linux/es_systems.xml:872"
-  - emulator: retroarch
-    core: mesen2
     source_ref: "esde resources/systems/linux/es_systems.xml:874"
   - emulator: retroarch
-    core: bsnes
-    source_ref: "esde resources/systems/linux/es_systems.xml:875"
-  - emulator: retroarch
-    core: mgba
+    core: gearboy
     source_ref: "esde resources/systems/linux/es_systems.xml:876"
   - emulator: retroarch
-    core: vbam
+    core: tgbdual
     source_ref: "esde resources/systems/linux/es_systems.xml:878"
   - emulator: retroarch
-    core: skyemu
+    core: DoubleCherryGB
+    source_ref: "esde resources/systems/linux/es_systems.xml:879"
+  - emulator: retroarch
+    core: irogb
     source_ref: "esde resources/systems/linux/es_systems.xml:880"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "esde resources/systems/linux/es_systems.xml:881"
+  - emulator: retroarch
+    core: mesen2
+    source_ref: "esde resources/systems/linux/es_systems.xml:883"
+  - emulator: retroarch
+    core: bsnes
+    source_ref: "esde resources/systems/linux/es_systems.xml:884"
+  - emulator: retroarch
+    core: mgba
+    source_ref: "esde resources/systems/linux/es_systems.xml:885"
+  - emulator: retroarch
+    core: vbam
+    source_ref: "esde resources/systems/linux/es_systems.xml:887"
+  - emulator: retroarch
+    core: skyemu
+    source_ref: "esde resources/systems/linux/es_systems.xml:889"
 - folder: gba
   extensions:
   - .7z
@@ -1700,29 +1706,29 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:891"
+  source_ref: "esde resources/systems/linux/es_systems.xml:900"
   offers:
   - emulator: retroarch
     core: mgba
-    source_ref: "esde resources/systems/linux/es_systems.xml:895"
+    source_ref: "esde resources/systems/linux/es_systems.xml:904"
   - emulator: retroarch
     core: vbam
-    source_ref: "esde resources/systems/linux/es_systems.xml:897"
+    source_ref: "esde resources/systems/linux/es_systems.xml:906"
   - emulator: retroarch
     core: vba_next
-    source_ref: "esde resources/systems/linux/es_systems.xml:899"
+    source_ref: "esde resources/systems/linux/es_systems.xml:908"
   - emulator: retroarch
     core: gpsp
-    source_ref: "esde resources/systems/linux/es_systems.xml:900"
+    source_ref: "esde resources/systems/linux/es_systems.xml:909"
   - emulator: retroarch
     core: noods
-    source_ref: "esde resources/systems/linux/es_systems.xml:901"
+    source_ref: "esde resources/systems/linux/es_systems.xml:910"
   - emulator: retroarch
     core: skyemu
-    source_ref: "esde resources/systems/linux/es_systems.xml:903"
+    source_ref: "esde resources/systems/linux/es_systems.xml:912"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:908"
+    source_ref: "esde resources/systems/linux/es_systems.xml:917"
 - folder: gbc
   extensions:
   - .7z
@@ -1738,44 +1744,44 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:913"
+  source_ref: "esde resources/systems/linux/es_systems.xml:922"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "esde resources/systems/linux/es_systems.xml:917"
+    source_ref: "esde resources/systems/linux/es_systems.xml:926"
   - emulator: retroarch
     core: sameboy
-    source_ref: "esde resources/systems/linux/es_systems.xml:918"
-  - emulator: retroarch
-    core: gearboy
-    source_ref: "esde resources/systems/linux/es_systems.xml:920"
-  - emulator: retroarch
-    core: tgbdual
-    source_ref: "esde resources/systems/linux/es_systems.xml:922"
-  - emulator: retroarch
-    core: DoubleCherryGB
-    source_ref: "esde resources/systems/linux/es_systems.xml:923"
-  - emulator: retroarch
-    core: irogb
-    source_ref: "esde resources/systems/linux/es_systems.xml:924"
-  - emulator: retroarch
-    core: mesen-s
-    source_ref: "esde resources/systems/linux/es_systems.xml:925"
-  - emulator: retroarch
-    core: mesen2
     source_ref: "esde resources/systems/linux/es_systems.xml:927"
   - emulator: retroarch
-    core: bsnes
-    source_ref: "esde resources/systems/linux/es_systems.xml:928"
-  - emulator: retroarch
-    core: mgba
+    core: gearboy
     source_ref: "esde resources/systems/linux/es_systems.xml:929"
   - emulator: retroarch
-    core: vbam
+    core: tgbdual
     source_ref: "esde resources/systems/linux/es_systems.xml:931"
   - emulator: retroarch
-    core: skyemu
+    core: DoubleCherryGB
+    source_ref: "esde resources/systems/linux/es_systems.xml:932"
+  - emulator: retroarch
+    core: irogb
     source_ref: "esde resources/systems/linux/es_systems.xml:933"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "esde resources/systems/linux/es_systems.xml:934"
+  - emulator: retroarch
+    core: mesen2
+    source_ref: "esde resources/systems/linux/es_systems.xml:936"
+  - emulator: retroarch
+    core: bsnes
+    source_ref: "esde resources/systems/linux/es_systems.xml:937"
+  - emulator: retroarch
+    core: mgba
+    source_ref: "esde resources/systems/linux/es_systems.xml:938"
+  - emulator: retroarch
+    core: vbam
+    source_ref: "esde resources/systems/linux/es_systems.xml:940"
+  - emulator: retroarch
+    core: skyemu
+    source_ref: "esde resources/systems/linux/es_systems.xml:942"
 - folder: gc
   extensions:
   - .7z
@@ -1796,17 +1802,17 @@ folders:
   - .zip
   core: dolphin
   emulator: dolphin
-  source_ref: "esde resources/systems/linux/es_systems.xml:944"
+  source_ref: "esde resources/systems/linux/es_systems.xml:953"
   offers:
   - emulator: dolphin
     core: dolphin
-    source_ref: "esde resources/systems/linux/es_systems.xml:948"
+    source_ref: "esde resources/systems/linux/es_systems.xml:957"
   - emulator: retroarch
     core: dolphin
-    source_ref: "esde resources/systems/linux/es_systems.xml:949"
+    source_ref: "esde resources/systems/linux/es_systems.xml:958"
   - emulator: primehack
     core: primehack
-    source_ref: "esde resources/systems/linux/es_systems.xml:950"
+    source_ref: "esde resources/systems/linux/es_systems.xml:959"
 - folder: genesis
   extensions:
   - .32x
@@ -1829,20 +1835,20 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:956"
+  source_ref: "esde resources/systems/linux/es_systems.xml:965"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:960"
+    source_ref: "esde resources/systems/linux/es_systems.xml:969"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:961"
+    source_ref: "esde resources/systems/linux/es_systems.xml:970"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:962"
+    source_ref: "esde resources/systems/linux/es_systems.xml:971"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:963"
+    source_ref: "esde resources/systems/linux/es_systems.xml:972"
 - folder: gmaster
   extensions:
   - .7z
@@ -1850,14 +1856,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:972"
+  source_ref: "esde resources/systems/linux/es_systems.xml:981"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:976"
+    source_ref: "esde resources/systems/linux/es_systems.xml:985"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:977"
+    source_ref: "esde resources/systems/linux/es_systems.xml:986"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -1865,13 +1871,13 @@ folders:
     - gmaster
     machines:
     - gmaster
-    source_ref: "esde resources/systems/linux/es_systems.xml:976"
+    source_ref: "esde resources/systems/linux/es_systems.xml:985"
   - emulator: mame
     reads:
     - gmaster
     machines:
     - gmaster
-    source_ref: "esde resources/systems/linux/es_systems.xml:977"
+    source_ref: "esde resources/systems/linux/es_systems.xml:986"
 - folder: gx4000
   extensions:
   - .7z
@@ -1888,24 +1894,24 @@ folders:
   - .zip
   core: cap32
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:982"
+  source_ref: "esde resources/systems/linux/es_systems.xml:991"
   offers:
   - emulator: retroarch
     core: cap32
-    source_ref: "esde resources/systems/linux/es_systems.xml:986"
+    source_ref: "esde resources/systems/linux/es_systems.xml:995"
   - emulator: retroarch
     core: crocods
-    source_ref: "esde resources/systems/linux/es_systems.xml:987"
+    source_ref: "esde resources/systems/linux/es_systems.xml:996"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:988"
+    source_ref: "esde resources/systems/linux/es_systems.xml:997"
   searched_by:
   - emulator: mame
     reads:
     - gx4000
     machines:
     - gx4000
-    source_ref: "esde resources/systems/linux/es_systems.xml:988"
+    source_ref: "esde resources/systems/linux/es_systems.xml:997"
 - folder: intellivision
   extensions:
   - .7z
@@ -1915,17 +1921,17 @@ folders:
   - .zip
   core: freeintv
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:993"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1002"
   offers:
   - emulator: retroarch
     core: freeintv
-    source_ref: "esde resources/systems/linux/es_systems.xml:997"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1006"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:998"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1007"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:999"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1008"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -1933,13 +1939,13 @@ folders:
     - intellivision
     machines:
     - intv
-    source_ref: "esde resources/systems/linux/es_systems.xml:998"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1007"
   - emulator: mame
     reads:
     - intellivision
     machines:
     - intv
-    source_ref: "esde resources/systems/linux/es_systems.xml:999"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1008"
 - folder: j2me
   extensions:
   - .7z
@@ -1947,7 +1953,7 @@ folders:
   - .zip
   core: squirreljme
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1004"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1013"
 - folder: laserdisc
   extensions:
   - .7z
@@ -1959,23 +1965,23 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1024"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1033"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1031"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1040"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1032"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1041"
   - emulator: retroarch
     core: dirksimple
-    source_ref: "esde resources/systems/linux/es_systems.xml:1033"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1042"
   searched_by:
   - emulator: mame
     reads:
     - laserdisc
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:1032"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1041"
 - folder: lcdgames
   extensions:
   - .7z
@@ -1983,29 +1989,29 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1038"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1047"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1042"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1051"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1043,1044"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1052,1053"
   - emulator: retroarch
     core: gw
-    source_ref: "esde resources/systems/linux/es_systems.xml:1045"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1054"
   searched_by:
   - emulator: mame
     reads:
     - lcdgames
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:1043,1044"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1052,1053"
 - folder: lowresnx
   extensions:
   - .nx
   core: lowresnx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1050"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1059"
 - folder: lutro
   extensions:
   - .7z
@@ -2014,14 +2020,14 @@ folders:
   - .zip
   core: lutro
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1070"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1079"
 - folder: macintosh
   extensions:
   - .dsk
   - .game
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:1079"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1088"
   searched_by:
   - emulator: mame
     reads:
@@ -2029,7 +2035,7 @@ folders:
     machines:
     - macse
     - macplus
-    source_ref: "esde resources/systems/linux/es_systems.xml:1083,1084,1085,1086"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1092,1093,1094,1095"
 - folder: mame
   extensions:
   - .7z
@@ -2044,56 +2050,56 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1093"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1102"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1097"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1106"
   - emulator: retroarch
     core: mame2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:1098"
-  - emulator: retroarch
-    core: mame2003_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:1099"
-  - emulator: retroarch
-    core: mame2003
-    source_ref: "esde resources/systems/linux/es_systems.xml:1100"
-  - emulator: retroarch
-    core: mame2000
-    source_ref: "esde resources/systems/linux/es_systems.xml:1101"
-  - emulator: retroarch
-    core: hbmame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1102"
-  - emulator: mame
-    core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1103"
-  - emulator: retroarch
-    core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:1105"
-  - emulator: retroarch
-    core: fbalpha2012
     source_ref: "esde resources/systems/linux/es_systems.xml:1107"
   - emulator: retroarch
-    core: geolith
+    core: mame2003_plus
     source_ref: "esde resources/systems/linux/es_systems.xml:1108"
   - emulator: retroarch
-    core: flycast
+    core: mame2003
     source_ref: "esde resources/systems/linux/es_systems.xml:1109"
   - emulator: retroarch
-    core: kronos
+    core: mame2000
+    source_ref: "esde resources/systems/linux/es_systems.xml:1110"
+  - emulator: retroarch
+    core: hbmame
+    source_ref: "esde resources/systems/linux/es_systems.xml:1111"
+  - emulator: mame
+    core: mame
     source_ref: "esde resources/systems/linux/es_systems.xml:1112"
   - emulator: retroarch
+    core: fbneo
+    source_ref: "esde resources/systems/linux/es_systems.xml:1114"
+  - emulator: retroarch
+    core: fbalpha2012
+    source_ref: "esde resources/systems/linux/es_systems.xml:1116"
+  - emulator: retroarch
+    core: geolith
+    source_ref: "esde resources/systems/linux/es_systems.xml:1117"
+  - emulator: retroarch
+    core: flycast
+    source_ref: "esde resources/systems/linux/es_systems.xml:1118"
+  - emulator: retroarch
+    core: kronos
+    source_ref: "esde resources/systems/linux/es_systems.xml:1121"
+  - emulator: retroarch
     core: dice
-    source_ref: "esde resources/systems/linux/es_systems.xml:1113"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1122"
   - emulator: retroarch
     core: supermodel
-    source_ref: "esde resources/systems/linux/es_systems.xml:1115"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1124"
   searched_by:
   - emulator: mame
     reads:
     - mame
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:1103"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1112"
 - folder: mark3
   extensions:
   - .68k
@@ -2117,29 +2123,29 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1139"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1148"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1143"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1152"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:1144"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1153"
   - emulator: retroarch
     core: smsplus
-    source_ref: "esde resources/systems/linux/es_systems.xml:1145"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1154"
   - emulator: retroarch
     core: gearsystem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1146"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1155"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1147"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1156"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1148"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1157"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1152"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1161"
 - folder: mastersystem
   extensions:
   - .68k
@@ -2163,29 +2169,29 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1160"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1169"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1164"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1173"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:1165"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1174"
   - emulator: retroarch
     core: smsplus
-    source_ref: "esde resources/systems/linux/es_systems.xml:1166"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1175"
   - emulator: retroarch
     core: gearsystem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1167"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1176"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1168"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1177"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1169"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1178"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1173"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1182"
 - folder: megacd
   extensions:
   - .68k
@@ -2207,23 +2213,23 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1181"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1190"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1185"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1194"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:1186"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1195"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1187"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1196"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1188"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1197"
   - emulator: retroarch
     core: clownmdemu
-    source_ref: "esde resources/systems/linux/es_systems.xml:1190"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1199"
 - folder: megacdjp
   extensions:
   - .68k
@@ -2245,23 +2251,23 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1197"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1206"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1201"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1210"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:1202"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1211"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1203"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1212"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1204"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1213"
   - emulator: retroarch
     core: clownmdemu
-    source_ref: "esde resources/systems/linux/es_systems.xml:1206"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1215"
 - folder: megadrive
   extensions:
   - .32x
@@ -2284,23 +2290,23 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1213"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1222"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1217"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1226"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:1218"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1227"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1219"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1228"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1220"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1229"
   - emulator: retroarch
     core: genesis-plus-gx-expanded-rom-size-paprium
-    source_ref: "esde resources/systems/linux/es_systems.xml:1221"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1230"
 - folder: megadrivejp
   extensions:
   - .32x
@@ -2323,23 +2329,23 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1230"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1239"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1234"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1243"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:1235"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1244"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1236"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1245"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1237"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1246"
   - emulator: retroarch
     core: genesis-plus-gx-expanded-rom-size-paprium
-    source_ref: "esde resources/systems/linux/es_systems.xml:1238"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1247"
 - folder: megaduck
   extensions:
   - .7z
@@ -2347,17 +2353,17 @@ folders:
   - .zip
   core: sameduck
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1247"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1256"
   offers:
   - emulator: retroarch
     core: sameduck
-    source_ref: "esde resources/systems/linux/es_systems.xml:1251"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1260"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1252"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1261"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1253"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1262"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -2365,13 +2371,13 @@ folders:
     - megaduck
     machines:
     - megaduck
-    source_ref: "esde resources/systems/linux/es_systems.xml:1252"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1261"
   - emulator: mame
     reads:
     - megaduck
     machines:
     - megaduck
-    source_ref: "esde resources/systems/linux/es_systems.xml:1253"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1262"
 - folder: mess
   extensions:
   - .7z
@@ -2379,27 +2385,27 @@ folders:
   - .zip
   core: mess2015
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1258"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1267"
 - folder: model2
   extensions:
   - .7z
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1267"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1276"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1271"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1280"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1272"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1281"
   searched_by:
   - emulator: mame
     reads:
     - model2
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:1272"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1281"
 - folder: moto
   extensions:
   - .7z
@@ -2412,7 +2418,7 @@ folders:
   - .zip
   core: theodore
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1294"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1303"
 - folder: msx
   extensions:
   - .7z
@@ -2437,14 +2443,14 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1303"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1312"
   offers:
   - emulator: retroarch
     core: bluemsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1307"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1316"
   - emulator: retroarch
     core: fmsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1308"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1317"
 - folder: msx1
   extensions:
   - .7z
@@ -2469,14 +2475,14 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1317"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1326"
   offers:
   - emulator: retroarch
     core: bluemsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1321"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1330"
   - emulator: retroarch
     core: fmsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1322"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1331"
 - folder: msx2
   extensions:
   - .7z
@@ -2501,14 +2507,14 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1331"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1340"
   offers:
   - emulator: retroarch
     core: bluemsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1335"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1344"
   - emulator: retroarch
     core: fmsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1336"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1345"
 - folder: msxturbor
   extensions:
   - .7z
@@ -2533,13 +2539,13 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1345"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1354"
 - folder: mugen
   extensions:
   - .mugen
   core: os-shell
   emulator: os-shell
-  source_ref: "esde resources/systems/linux/es_systems.xml:1356"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1365"
 - folder: multivision
   extensions:
   - .7z
@@ -2551,7 +2557,7 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1365"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1374"
 - folder: n3ds
   extensions:
   - .3ds
@@ -2569,23 +2575,23 @@ folders:
   - .zip
   core: azahar
   emulator: azahar
-  source_ref: "esde resources/systems/linux/es_systems.xml:1375"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1384"
   offers:
   - emulator: azahar
     core: azahar
-    source_ref: "esde resources/systems/linux/es_systems.xml:1379"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1388"
   - emulator: retroarch
     core: azahar
-    source_ref: "esde resources/systems/linux/es_systems.xml:1380"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1389"
   - emulator: retroarch
     core: citra
-    source_ref: "esde resources/systems/linux/es_systems.xml:1383"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1392"
   - emulator: retroarch
     core: citra2018
-    source_ref: "esde resources/systems/linux/es_systems.xml:1384"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1393"
   - emulator: retroarch
     core: panda3ds
-    source_ref: "esde resources/systems/linux/es_systems.xml:1385"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1394"
 - folder: n64
   extensions:
   - .7z
@@ -2602,14 +2608,14 @@ folders:
   - .zip
   core: mupen64plus_next
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1394"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1403"
   offers:
   - emulator: retroarch
     core: mupen64plus_next
-    source_ref: "esde resources/systems/linux/es_systems.xml:1398"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1407"
   - emulator: retroarch
     core: parallel_n64
-    source_ref: "esde resources/systems/linux/es_systems.xml:1400"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1409"
 - folder: n64dd
   extensions:
   - .7z
@@ -2623,14 +2629,14 @@ folders:
   - .zip
   core: parallel_n64
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1412"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1421"
   offers:
   - emulator: retroarch
     core: parallel_n64
-    source_ref: "esde resources/systems/linux/es_systems.xml:1416"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1425"
   - emulator: retroarch
     core: mupen64plus_next
-    source_ref: "esde resources/systems/linux/es_systems.xml:1417"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1426"
 - folder: naomi
   extensions:
   - .7z
@@ -2641,7 +2647,7 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1424"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1433"
 - folder: naomi2
   extensions:
   - .7z
@@ -2652,7 +2658,7 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1435"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1444"
 - folder: naomigd
   extensions:
   - .7z
@@ -2663,7 +2669,7 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1446"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1455"
 - folder: nds
   extensions:
   - .7z
@@ -2675,23 +2681,23 @@ folders:
   - .zip
   core: desmume
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1457"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1466"
   offers:
   - emulator: retroarch
     core: desmume
-    source_ref: "esde resources/systems/linux/es_systems.xml:1461"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1470"
   - emulator: retroarch
     core: desmume2015
-    source_ref: "esde resources/systems/linux/es_systems.xml:1462"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1471"
   - emulator: retroarch
     core: melondsds
-    source_ref: "esde resources/systems/linux/es_systems.xml:1463"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1472"
   - emulator: retroarch
     core: melonds
-    source_ref: "esde resources/systems/linux/es_systems.xml:1464"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1473"
   - emulator: melonds
     core: melonds
-    source_ref: "esde resources/systems/linux/es_systems.xml:1465"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1474"
 - folder: neogeo
   extensions:
   - .7z
@@ -2699,80 +2705,80 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1474"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1483"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:1478"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1487"
   - emulator: retroarch
     core: geolith
-    source_ref: "esde resources/systems/linux/es_systems.xml:1480"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1489"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1481"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1490"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1482"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1491"
   searched_by:
   - emulator: mame
     reads:
     - neogeo
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:1482"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1491"
 - folder: neogeocd
   extensions:
   - .chd
   - .cue
   core: neocd
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1487"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1496"
   offers:
   - emulator: retroarch
     core: neocd
-    source_ref: "esde resources/systems/linux/es_systems.xml:1491"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1500"
   - emulator: retroarch
     core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:1492"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1501"
   - emulator: retroarch
     core: geolith
-    source_ref: "esde resources/systems/linux/es_systems.xml:1494"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1503"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1495"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1504"
   searched_by:
   - emulator: mame
     reads:
     - neogeocd
     machines:
     - neocdz
-    source_ref: "esde resources/systems/linux/es_systems.xml:1495"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1504"
 - folder: neogeocdjp
   extensions:
   - .chd
   - .cue
   core: neocd
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1500"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1509"
   offers:
   - emulator: retroarch
     core: neocd
-    source_ref: "esde resources/systems/linux/es_systems.xml:1504"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1513"
   - emulator: retroarch
     core: fbneo
-    source_ref: "esde resources/systems/linux/es_systems.xml:1505"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1514"
   - emulator: retroarch
     core: geolith
-    source_ref: "esde resources/systems/linux/es_systems.xml:1507"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1516"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1508"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1517"
   searched_by:
   - emulator: mame
     reads:
     - neogeocdjp
     machines:
     - neocdz
-    source_ref: "esde resources/systems/linux/es_systems.xml:1508"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1517"
 - folder: nes
   extensions:
   - .3dsen
@@ -2784,26 +2790,26 @@ folders:
   - .zip
   core: mesen
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1513"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1522"
   offers:
   - emulator: retroarch
     core: mesen
-    source_ref: "esde resources/systems/linux/es_systems.xml:1517"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1526"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1519"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1528"
   - emulator: retroarch
     core: nestopia
-    source_ref: "esde resources/systems/linux/es_systems.xml:1520"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1529"
   - emulator: retroarch
     core: fceumm
-    source_ref: "esde resources/systems/linux/es_systems.xml:1522"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1531"
   - emulator: retroarch
     core: quicknes
-    source_ref: "esde resources/systems/linux/es_systems.xml:1523"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1532"
   - emulator: retroarch
     core: rustynes
-    source_ref: "esde resources/systems/linux/es_systems.xml:1524"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1533"
 - folder: ngp
   extensions:
   - .7z
@@ -2814,14 +2820,14 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1552"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1561"
   offers:
   - emulator: retroarch
     core: mednafen_ngp
-    source_ref: "esde resources/systems/linux/es_systems.xml:1556"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1565"
   - emulator: retroarch
     core: race
-    source_ref: "esde resources/systems/linux/es_systems.xml:1557"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1566"
 - folder: ngpc
   extensions:
   - .7z
@@ -2832,14 +2838,14 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1564"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1573"
   offers:
   - emulator: retroarch
     core: mednafen_ngp
-    source_ref: "esde resources/systems/linux/es_systems.xml:1568"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1577"
   - emulator: retroarch
     core: race
-    source_ref: "esde resources/systems/linux/es_systems.xml:1569"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1578"
 - folder: odyssey2
   extensions:
   - .7z
@@ -2847,17 +2853,17 @@ folders:
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1576"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1585"
   offers:
   - emulator: retroarch
     core: o2em
-    source_ref: "esde resources/systems/linux/es_systems.xml:1580"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1589"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1581"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1590"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1582"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1591"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -2865,20 +2871,20 @@ folders:
     - odyssey2
     machines:
     - odyssey2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1581"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1590"
   - emulator: mame
     reads:
     - odyssey2
     machines:
     - odyssey2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1582"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1591"
 - folder: openbor
   extensions:
   - .bor
   - .openbor
   core: openbor
   emulator: openbor
-  source_ref: "esde resources/systems/linux/es_systems.xml:1587"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1596"
 - folder: oric
   extensions:
   - .dsk
@@ -2887,14 +2893,14 @@ folders:
   - .wav
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:1597"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1606"
   searched_by:
   - emulator: mame
     reads:
     - oric
     machines:
     - oric1
-    source_ref: "esde resources/systems/linux/es_systems.xml:1601"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1610"
 - folder: palm
   extensions:
   - .7z
@@ -2904,7 +2910,7 @@ folders:
   - .zip
   core: mu
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1607"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1616"
 - folder: pc
   extensions:
   - .7z
@@ -2919,20 +2925,20 @@ folders:
   - .zip
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1616"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1625"
   offers:
   - emulator: retroarch
     core: dosbox_pure
-    source_ref: "esde resources/systems/linux/es_systems.xml:1620"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1629"
   - emulator: retroarch
     core: dosbox_core
-    source_ref: "esde resources/systems/linux/es_systems.xml:1622"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1631"
   - emulator: retroarch
     core: dosbox_svn
-    source_ref: "esde resources/systems/linux/es_systems.xml:1623"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1632"
   - emulator: retroarch
     core: virtualxt
-    source_ref: "esde resources/systems/linux/es_systems.xml:1627"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1636"
 - folder: pc88
   extensions:
   - .88d
@@ -2943,7 +2949,7 @@ folders:
   - .u88
   core: quasi88
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1632"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1641"
 - folder: pc98
   extensions:
   - .2hd
@@ -2968,14 +2974,14 @@ folders:
   - .zip
   core: np2kai
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1642"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1651"
   offers:
   - emulator: retroarch
     core: np2kai
-    source_ref: "esde resources/systems/linux/es_systems.xml:1646"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1655"
   - emulator: retroarch
     core: nekop2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1647"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1656"
 - folder: pcengine
   extensions:
   - .7z
@@ -2992,23 +2998,23 @@ folders:
   - .zip
   core: mednafen_pce
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1669"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1678"
   offers:
   - emulator: retroarch
     core: mednafen_pce
-    source_ref: "esde resources/systems/linux/es_systems.xml:1673"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1682"
   - emulator: retroarch
     core: mednafen_pce_fast
-    source_ref: "esde resources/systems/linux/es_systems.xml:1674"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1683"
   - emulator: retroarch
     core: mednafen_supergrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1675"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1684"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1676"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1685"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1680"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1689"
 - folder: pcenginecd
   extensions:
   - .7z
@@ -3024,23 +3030,23 @@ folders:
   - .zip
   core: mednafen_pce
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1686"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1695"
   offers:
   - emulator: retroarch
     core: mednafen_pce
-    source_ref: "esde resources/systems/linux/es_systems.xml:1690"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1699"
   - emulator: retroarch
     core: mednafen_pce_fast
-    source_ref: "esde resources/systems/linux/es_systems.xml:1691"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1700"
   - emulator: retroarch
     core: mednafen_supergrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1692"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1701"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1693"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1702"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1697"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1706"
 - folder: pcfx
   extensions:
   - .7z
@@ -3052,21 +3058,21 @@ folders:
   - .zip
   core: mednafen_pcfx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1703"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1712"
 - folder: pico8
   extensions:
   - .p8
   - .png
   core: pico-8
   emulator: pico-8
-  source_ref: "esde resources/systems/linux/es_systems.xml:1713"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1722"
   offers:
   - emulator: pico-8
     core: pico-8
-    source_ref: "esde resources/systems/linux/es_systems.xml:1717,1718"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1726,1727"
   - emulator: retroarch
     core: retro8
-    source_ref: "esde resources/systems/linux/es_systems.xml:1719"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1728"
 - folder: plus4
   extensions:
   - .7z
@@ -3103,7 +3109,7 @@ folders:
   - .zip
   core: vice_xplus4
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1724"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1733"
 - folder: pokemini
   extensions:
   - .7z
@@ -3111,13 +3117,13 @@ folders:
   - .zip
   core: pokemini
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1734"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1743"
 - folder: portmaster
   extensions:
   - .sh
   core: portmaster
   emulator: portmaster
-  source_ref: "esde resources/systems/linux/es_systems.xml:1760"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1769"
 - folder: ports
   extensions:
   - .appimage
@@ -3129,29 +3135,29 @@ folders:
   - .sh
   core: ecwolf
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1743"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1752"
   offers:
   - emulator: retroarch
     core: ecwolf
-    source_ref: "esde resources/systems/linux/es_systems.xml:1749"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1758"
   - emulator: retroarch
     core: cannonball
-    source_ref: "esde resources/systems/linux/es_systems.xml:1750"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1759"
   - emulator: retroarch
     core: craft
-    source_ref: "esde resources/systems/linux/es_systems.xml:1751"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1760"
   - emulator: retroarch
     core: mrboom
-    source_ref: "esde resources/systems/linux/es_systems.xml:1752"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1761"
   - emulator: retroarch
     core: nxengine
-    source_ref: "esde resources/systems/linux/es_systems.xml:1753"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1762"
   - emulator: retroarch
     core: openlara
-    source_ref: "esde resources/systems/linux/es_systems.xml:1754"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1763"
   - emulator: retroarch
     core: superbroswar
-    source_ref: "esde resources/systems/linux/es_systems.xml:1755"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1764"
 - folder: primehack
   extensions:
   - .7z
@@ -3172,7 +3178,7 @@ folders:
   - .zip
   core: primehack
   emulator: primehack
-  source_ref: "esde resources/systems/linux/es_systems.xml:1769"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1778"
 - folder: ps2
   extensions:
   - .bin
@@ -3193,17 +3199,17 @@ folders:
   - .zso
   core: pcsx2
   emulator: pcsx2
-  source_ref: "esde resources/systems/linux/es_systems.xml:1778"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1787"
   offers:
   - emulator: pcsx2
     core: pcsx2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1782"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1791"
   - emulator: retroarch
     core: pcee2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1783"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1792"
   - emulator: retroarch
     core: pcsx2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1784,1784"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1793,1793"
 - folder: ps3
   extensions:
   - .desktop
@@ -3212,14 +3218,14 @@ folders:
   - .ps3dir
   core: os-shell
   emulator: os-shell
-  source_ref: "esde resources/systems/linux/es_systems.xml:1793"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1802"
   offers:
   - emulator: os-shell
     core: os-shell
-    source_ref: "esde resources/systems/linux/es_systems.xml:1797"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1806"
   - emulator: rpcs3
     core: rpcs3
-    source_ref: "esde resources/systems/linux/es_systems.xml:1798,1799,1799"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1807,1808,1808"
 - folder: psp
   extensions:
   - .7z
@@ -3232,20 +3238,20 @@ folders:
   - .zip
   core: ppsspp
   emulator: ppsspp
-  source_ref: "esde resources/systems/linux/es_systems.xml:1820"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1829"
   offers:
   - emulator: ppsspp
     core: ppsspp
-    source_ref: "esde resources/systems/linux/es_systems.xml:1824"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1833"
   - emulator: retroarch
     core: ppsspp
-    source_ref: "esde resources/systems/linux/es_systems.xml:1825"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1834"
 - folder: psvita
   extensions:
   - .psvita
   core: vita3k
   emulator: vita3k
-  source_ref: "esde resources/systems/linux/es_systems.xml:1830"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1839"
 - folder: psx
   extensions:
   - .7z
@@ -3271,23 +3277,23 @@ folders:
   - .znx
   core: swanstation
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1839"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1848"
   offers:
   - emulator: retroarch
     core: swanstation
-    source_ref: "esde resources/systems/linux/es_systems.xml:1843"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1852"
   - emulator: retroarch
     core: mednafen_psx
-    source_ref: "esde resources/systems/linux/es_systems.xml:1844"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1853"
   - emulator: retroarch
     core: mednafen_psx_hw
-    source_ref: "esde resources/systems/linux/es_systems.xml:1845"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1854"
   - emulator: retroarch
     core: pcsx_rearmed
-    source_ref: "esde resources/systems/linux/es_systems.xml:1846"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1855"
   - emulator: duckstation
     core: duckstation
-    source_ref: "esde resources/systems/linux/es_systems.xml:1847"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1856"
 - folder: pv1000
   extensions:
   - .7z
@@ -3295,14 +3301,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1854"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1863"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1858"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1867"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1859"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1868"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -3310,13 +3316,13 @@ folders:
     - pv1000
     machines:
     - pv1000
-    source_ref: "esde resources/systems/linux/es_systems.xml:1858"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1867"
   - emulator: mame
     reads:
     - pv1000
     machines:
     - pv1000
-    source_ref: "esde resources/systems/linux/es_systems.xml:1859"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1868"
 - folder: quake
   extensions:
   - .desktop
@@ -3325,29 +3331,29 @@ folders:
   - .sh
   core: tyrquake
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1864"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1873"
   offers:
   - emulator: retroarch
     core: tyrquake
-    source_ref: "esde resources/systems/linux/es_systems.xml:1868"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1877"
   - emulator: retroarch
     core: vitaquake2
-    source_ref: "esde resources/systems/linux/es_systems.xml:1869"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1878"
   - emulator: retroarch
     core: vitaquake2-rogue
-    source_ref: "esde resources/systems/linux/es_systems.xml:1870"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1879"
   - emulator: retroarch
     core: vitaquake2-xatrix
-    source_ref: "esde resources/systems/linux/es_systems.xml:1871"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1880"
   - emulator: retroarch
     core: vitaquake2-zaero
-    source_ref: "esde resources/systems/linux/es_systems.xml:1872"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1881"
   - emulator: retroarch
     core: vitaquake3
-    source_ref: "esde resources/systems/linux/es_systems.xml:1873"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1882"
   - emulator: ironwail
     core: ironwail
-    source_ref: "esde resources/systems/linux/es_systems.xml:1874"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1883"
 - folder: satellaview
   extensions:
   - .7z
@@ -3361,35 +3367,35 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1891"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1900"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "esde resources/systems/linux/es_systems.xml:1895"
-  - emulator: retroarch
-    core: snes9x2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:1896"
-  - emulator: retroarch
-    core: snes9x2005_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:1897"
-  - emulator: retroarch
-    core: bsnes
-    source_ref: "esde resources/systems/linux/es_systems.xml:1899"
-  - emulator: retroarch
-    core: bsnes_hd_beta
-    source_ref: "esde resources/systems/linux/es_systems.xml:1900"
-  - emulator: retroarch
-    core: bsnes-jg
-    source_ref: "esde resources/systems/linux/es_systems.xml:1901"
-  - emulator: retroarch
-    core: bsnes_mercury_accuracy
-    source_ref: "esde resources/systems/linux/es_systems.xml:1902"
-  - emulator: retroarch
-    core: mesen-s
     source_ref: "esde resources/systems/linux/es_systems.xml:1904"
   - emulator: retroarch
-    core: mesen2
+    core: snes9x2010
+    source_ref: "esde resources/systems/linux/es_systems.xml:1905"
+  - emulator: retroarch
+    core: snes9x2005_plus
     source_ref: "esde resources/systems/linux/es_systems.xml:1906"
+  - emulator: retroarch
+    core: bsnes
+    source_ref: "esde resources/systems/linux/es_systems.xml:1908"
+  - emulator: retroarch
+    core: bsnes_hd_beta
+    source_ref: "esde resources/systems/linux/es_systems.xml:1909"
+  - emulator: retroarch
+    core: bsnes-jg
+    source_ref: "esde resources/systems/linux/es_systems.xml:1910"
+  - emulator: retroarch
+    core: bsnes_mercury_accuracy
+    source_ref: "esde resources/systems/linux/es_systems.xml:1911"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "esde resources/systems/linux/es_systems.xml:1913"
+  - emulator: retroarch
+    core: mesen2
+    source_ref: "esde resources/systems/linux/es_systems.xml:1915"
 - folder: saturn
   extensions:
   - .7z
@@ -3404,20 +3410,20 @@ folders:
   - .zip
   core: mednafen_saturn
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1912"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1921"
   offers:
   - emulator: retroarch
     core: mednafen_saturn
-    source_ref: "esde resources/systems/linux/es_systems.xml:1916"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1925"
   - emulator: retroarch
     core: kronos
-    source_ref: "esde resources/systems/linux/es_systems.xml:1917"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1926"
   - emulator: retroarch
     core: yabasanshiro
-    source_ref: "esde resources/systems/linux/es_systems.xml:1919"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1928"
   - emulator: retroarch
     core: yabause
-    source_ref: "esde resources/systems/linux/es_systems.xml:1920"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1929"
 - folder: saturnjp
   extensions:
   - .7z
@@ -3432,27 +3438,27 @@ folders:
   - .zip
   core: mednafen_saturn
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1926"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1935"
   offers:
   - emulator: retroarch
     core: mednafen_saturn
-    source_ref: "esde resources/systems/linux/es_systems.xml:1930"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1939"
   - emulator: retroarch
     core: kronos
-    source_ref: "esde resources/systems/linux/es_systems.xml:1931"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1940"
   - emulator: retroarch
     core: yabasanshiro
-    source_ref: "esde resources/systems/linux/es_systems.xml:1933"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1942"
   - emulator: retroarch
     core: yabause
-    source_ref: "esde resources/systems/linux/es_systems.xml:1934"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1943"
 - folder: scummvm
   extensions:
   - .scummvm
   - .svm
   core: scummvm
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1940"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1949"
 - folder: scv
   extensions:
   - '.0'
@@ -3461,14 +3467,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1951"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1960"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1955"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1964"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:1956"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1965"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -3476,13 +3482,13 @@ folders:
     - scv
     machines:
     - scv
-    source_ref: "esde resources/systems/linux/es_systems.xml:1955"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1964"
   - emulator: mame
     reads:
     - scv
     machines:
     - scv
-    source_ref: "esde resources/systems/linux/es_systems.xml:1956"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1965"
 - folder: sega32x
   extensions:
   - .32x
@@ -3500,14 +3506,14 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1961"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1970"
   offers:
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1965"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1974"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1966"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1975"
 - folder: sega32xjp
   extensions:
   - .32x
@@ -3525,14 +3531,14 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1973"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1982"
   offers:
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1977"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1986"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1978"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1987"
 - folder: sega32xna
   extensions:
   - .32x
@@ -3550,14 +3556,14 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1985"
+  source_ref: "esde resources/systems/linux/es_systems.xml:1994"
   offers:
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:1989"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1998"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:1990"
+    source_ref: "esde resources/systems/linux/es_systems.xml:1999"
 - folder: segacd
   extensions:
   - .68k
@@ -3579,23 +3585,23 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:1997"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2006"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2001"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2010"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:2002"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2011"
   - emulator: retroarch
     core: picodrive
-    source_ref: "esde resources/systems/linux/es_systems.xml:2003"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2012"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:2004"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2013"
   - emulator: retroarch
     core: clownmdemu
-    source_ref: "esde resources/systems/linux/es_systems.xml:2006"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2015"
 - folder: sfc
   extensions:
   - .7z
@@ -3615,38 +3621,38 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2013"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2022"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "esde resources/systems/linux/es_systems.xml:2017"
-  - emulator: retroarch
-    core: snes9x2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:2018"
-  - emulator: retroarch
-    core: snes9x2005_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:2019"
-  - emulator: retroarch
-    core: bsnes
-    source_ref: "esde resources/systems/linux/es_systems.xml:2021"
-  - emulator: retroarch
-    core: bsnes_hd_beta
-    source_ref: "esde resources/systems/linux/es_systems.xml:2022"
-  - emulator: retroarch
-    core: bsnes-jg
-    source_ref: "esde resources/systems/linux/es_systems.xml:2023"
-  - emulator: retroarch
-    core: bsnes_mercury_accuracy
-    source_ref: "esde resources/systems/linux/es_systems.xml:2024"
-  - emulator: retroarch
-    core: mednafen_supafaust
     source_ref: "esde resources/systems/linux/es_systems.xml:2026"
   - emulator: retroarch
-    core: mesen-s
+    core: snes9x2010
     source_ref: "esde resources/systems/linux/es_systems.xml:2027"
   - emulator: retroarch
+    core: snes9x2005_plus
+    source_ref: "esde resources/systems/linux/es_systems.xml:2028"
+  - emulator: retroarch
+    core: bsnes
+    source_ref: "esde resources/systems/linux/es_systems.xml:2030"
+  - emulator: retroarch
+    core: bsnes_hd_beta
+    source_ref: "esde resources/systems/linux/es_systems.xml:2031"
+  - emulator: retroarch
+    core: bsnes-jg
+    source_ref: "esde resources/systems/linux/es_systems.xml:2032"
+  - emulator: retroarch
+    core: bsnes_mercury_accuracy
+    source_ref: "esde resources/systems/linux/es_systems.xml:2033"
+  - emulator: retroarch
+    core: mednafen_supafaust
+    source_ref: "esde resources/systems/linux/es_systems.xml:2035"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "esde resources/systems/linux/es_systems.xml:2036"
+  - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2029"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2038"
 - folder: sg-1000
   extensions:
   - .68k
@@ -3670,26 +3676,26 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2038"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2047"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2042"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2051"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "esde resources/systems/linux/es_systems.xml:2043"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2052"
   - emulator: retroarch
     core: gearsystem
-    source_ref: "esde resources/systems/linux/es_systems.xml:2044"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2053"
   - emulator: retroarch
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:2045"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2054"
   - emulator: blastem
     core: blastem
-    source_ref: "esde resources/systems/linux/es_systems.xml:2046"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2055"
   - emulator: retroarch
     core: bluemsx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2047"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2056"
 - folder: sgb
   extensions:
   - .7z
@@ -3699,20 +3705,20 @@ folders:
   - .zip
   core: mesen-s
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2054"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2063"
   offers:
   - emulator: retroarch
     core: mesen-s
-    source_ref: "esde resources/systems/linux/es_systems.xml:2058"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2067"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2060"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2069"
   - emulator: retroarch
     core: sameboy
-    source_ref: "esde resources/systems/linux/es_systems.xml:2061"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2070"
   - emulator: retroarch
     core: mgba
-    source_ref: "esde resources/systems/linux/es_systems.xml:2062"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2071"
 - folder: snes
   extensions:
   - .7z
@@ -3732,38 +3738,38 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2068"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2077"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "esde resources/systems/linux/es_systems.xml:2072"
-  - emulator: retroarch
-    core: snes9x2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:2073"
-  - emulator: retroarch
-    core: snes9x2005_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:2074"
-  - emulator: retroarch
-    core: bsnes
-    source_ref: "esde resources/systems/linux/es_systems.xml:2076"
-  - emulator: retroarch
-    core: bsnes_hd_beta
-    source_ref: "esde resources/systems/linux/es_systems.xml:2077"
-  - emulator: retroarch
-    core: bsnes-jg
-    source_ref: "esde resources/systems/linux/es_systems.xml:2078"
-  - emulator: retroarch
-    core: bsnes_mercury_accuracy
-    source_ref: "esde resources/systems/linux/es_systems.xml:2079"
-  - emulator: retroarch
-    core: mednafen_supafaust
     source_ref: "esde resources/systems/linux/es_systems.xml:2081"
   - emulator: retroarch
-    core: mesen-s
+    core: snes9x2010
     source_ref: "esde resources/systems/linux/es_systems.xml:2082"
   - emulator: retroarch
+    core: snes9x2005_plus
+    source_ref: "esde resources/systems/linux/es_systems.xml:2083"
+  - emulator: retroarch
+    core: bsnes
+    source_ref: "esde resources/systems/linux/es_systems.xml:2085"
+  - emulator: retroarch
+    core: bsnes_hd_beta
+    source_ref: "esde resources/systems/linux/es_systems.xml:2086"
+  - emulator: retroarch
+    core: bsnes-jg
+    source_ref: "esde resources/systems/linux/es_systems.xml:2087"
+  - emulator: retroarch
+    core: bsnes_mercury_accuracy
+    source_ref: "esde resources/systems/linux/es_systems.xml:2088"
+  - emulator: retroarch
+    core: mednafen_supafaust
+    source_ref: "esde resources/systems/linux/es_systems.xml:2090"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "esde resources/systems/linux/es_systems.xml:2091"
+  - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2084"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2093"
 - folder: snesna
   extensions:
   - .7z
@@ -3783,44 +3789,44 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2093"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2102"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "esde resources/systems/linux/es_systems.xml:2097"
-  - emulator: retroarch
-    core: snes9x2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:2098"
-  - emulator: retroarch
-    core: snes9x2005_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:2099"
-  - emulator: retroarch
-    core: bsnes
-    source_ref: "esde resources/systems/linux/es_systems.xml:2101"
-  - emulator: retroarch
-    core: bsnes_hd_beta
-    source_ref: "esde resources/systems/linux/es_systems.xml:2102"
-  - emulator: retroarch
-    core: bsnes-jg
-    source_ref: "esde resources/systems/linux/es_systems.xml:2103"
-  - emulator: retroarch
-    core: bsnes_mercury_accuracy
-    source_ref: "esde resources/systems/linux/es_systems.xml:2104"
-  - emulator: retroarch
-    core: mednafen_supafaust
     source_ref: "esde resources/systems/linux/es_systems.xml:2106"
   - emulator: retroarch
-    core: mesen-s
+    core: snes9x2010
     source_ref: "esde resources/systems/linux/es_systems.xml:2107"
   - emulator: retroarch
+    core: snes9x2005_plus
+    source_ref: "esde resources/systems/linux/es_systems.xml:2108"
+  - emulator: retroarch
+    core: bsnes
+    source_ref: "esde resources/systems/linux/es_systems.xml:2110"
+  - emulator: retroarch
+    core: bsnes_hd_beta
+    source_ref: "esde resources/systems/linux/es_systems.xml:2111"
+  - emulator: retroarch
+    core: bsnes-jg
+    source_ref: "esde resources/systems/linux/es_systems.xml:2112"
+  - emulator: retroarch
+    core: bsnes_mercury_accuracy
+    source_ref: "esde resources/systems/linux/es_systems.xml:2113"
+  - emulator: retroarch
+    core: mednafen_supafaust
+    source_ref: "esde resources/systems/linux/es_systems.xml:2115"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "esde resources/systems/linux/es_systems.xml:2116"
+  - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2109"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2118"
 - folder: solarus
   extensions:
   - .solarus
   core: solarus
   emulator: solarus
-  source_ref: "esde resources/systems/linux/es_systems.xml:2118"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2127"
 - folder: spectravideo
   extensions:
   - .7z
@@ -3837,30 +3843,30 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2127"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2136"
 - folder: stv
   extensions:
   - .7z
   - .zip
   core: kronos
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2147"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2156"
   offers:
   - emulator: retroarch
     core: kronos
-    source_ref: "esde resources/systems/linux/es_systems.xml:2151"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2160"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2152"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2161"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2153"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2162"
   searched_by:
   - emulator: mame
     reads:
     - stv
     any_machine: true
-    source_ref: "esde resources/systems/linux/es_systems.xml:2153"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2162"
 - folder: sufami
   extensions:
   - .7z
@@ -3873,29 +3879,29 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2159"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2168"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "esde resources/systems/linux/es_systems.xml:2163"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2172"
   - emulator: retroarch
     core: snes9x2010
-    source_ref: "esde resources/systems/linux/es_systems.xml:2164"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2173"
   - emulator: retroarch
     core: snes9x2005_plus
-    source_ref: "esde resources/systems/linux/es_systems.xml:2165"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2174"
   - emulator: retroarch
     core: bsnes
-    source_ref: "esde resources/systems/linux/es_systems.xml:2167"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2176"
   - emulator: retroarch
     core: bsnes_hd_beta
-    source_ref: "esde resources/systems/linux/es_systems.xml:2168"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2177"
   - emulator: retroarch
     core: bsnes-jg
-    source_ref: "esde resources/systems/linux/es_systems.xml:2169"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2178"
   - emulator: retroarch
     core: bsnes_mercury_accuracy
-    source_ref: "esde resources/systems/linux/es_systems.xml:2170"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2179"
 - folder: supergrafx
   extensions:
   - .7z
@@ -3908,20 +3914,20 @@ folders:
   - .zip
   core: mednafen_supergrafx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2177"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2186"
   offers:
   - emulator: retroarch
     core: mednafen_supergrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2181"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2190"
   - emulator: retroarch
     core: mednafen_pce
-    source_ref: "esde resources/systems/linux/es_systems.xml:2182"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2191"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2183"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2192"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2187"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2196"
 - folder: supervision
   extensions:
   - .7z
@@ -3930,17 +3936,17 @@ folders:
   - .zip
   core: potator
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2193"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2202"
   offers:
   - emulator: retroarch
     core: potator
-    source_ref: "esde resources/systems/linux/es_systems.xml:2197"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2206"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2198"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2207"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2199"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2208"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -3948,13 +3954,13 @@ folders:
     - supervision
     machines:
     - svision
-    source_ref: "esde resources/systems/linux/es_systems.xml:2198"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2207"
   - emulator: mame
     reads:
     - supervision
     machines:
     - svision
-    source_ref: "esde resources/systems/linux/es_systems.xml:2199"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2208"
 - folder: supracan
   extensions:
   - .7z
@@ -3962,14 +3968,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2204"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2213"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2208"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2217"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2209"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2218"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -3977,13 +3983,13 @@ folders:
     - supracan
     machines:
     - supracan
-    source_ref: "esde resources/systems/linux/es_systems.xml:2208"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2217"
   - emulator: mame
     reads:
     - supracan
     machines:
     - supracan
-    source_ref: "esde resources/systems/linux/es_systems.xml:2209"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2218"
 - folder: switch
   extensions:
   - .nca
@@ -3993,14 +3999,14 @@ folders:
   - .xci
   core: ryubing
   emulator: ryubing
-  source_ref: "esde resources/systems/linux/es_systems.xml:2214"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2223"
   offers:
   - emulator: ryubing
     core: ryubing
-    source_ref: "esde resources/systems/linux/es_systems.xml:2218"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2227"
   - emulator: eden
     core: eden
-    source_ref: "esde resources/systems/linux/es_systems.xml:2219"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2228"
 - folder: tanodragon
   extensions:
   - .7z
@@ -4011,21 +4017,21 @@ folders:
   - .zip
   core: xroar
   emulator: xroar
-  source_ref: "esde resources/systems/linux/es_systems.xml:2238"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2247"
   offers:
   - emulator: xroar
     core: xroar
-    source_ref: "esde resources/systems/linux/es_systems.xml:2242"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2251"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2243,2244"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2252,2253"
   searched_by:
   - emulator: mame
     reads:
     - dragon32
     machines:
     - tanodr64
-    source_ref: "esde resources/systems/linux/es_systems.xml:2243,2244"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2252,2253"
 - folder: tg-cd
   extensions:
   - .7z
@@ -4041,23 +4047,23 @@ folders:
   - .zip
   core: mednafen_pce
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2266"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2275"
   offers:
   - emulator: retroarch
     core: mednafen_pce
-    source_ref: "esde resources/systems/linux/es_systems.xml:2270"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2279"
   - emulator: retroarch
     core: mednafen_pce_fast
-    source_ref: "esde resources/systems/linux/es_systems.xml:2271"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2280"
   - emulator: retroarch
     core: mednafen_supergrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2272"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2281"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2273"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2282"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2277"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2286"
 - folder: tg16
   extensions:
   - .7z
@@ -4073,23 +4079,23 @@ folders:
   - .zip
   core: mednafen_pce
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2249"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2258"
   offers:
   - emulator: retroarch
     core: mednafen_pce
-    source_ref: "esde resources/systems/linux/es_systems.xml:2253"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2262"
   - emulator: retroarch
     core: mednafen_pce_fast
-    source_ref: "esde resources/systems/linux/es_systems.xml:2254"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2263"
   - emulator: retroarch
     core: mednafen_supergrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2255"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2264"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2256"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2265"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2260"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2269"
 - folder: ti99
   extensions:
   - .7z
@@ -4097,21 +4103,21 @@ folders:
   - .zip
   core: mame
   emulator: mame
-  source_ref: "esde resources/systems/linux/es_systems.xml:2283"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2292"
   searched_by:
   - emulator: mame
     reads:
     - ti99
     machines:
     - ti99_4a
-    source_ref: "esde resources/systems/linux/es_systems.xml:2287"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2296"
 - folder: tic80
   extensions:
   - .png
   - .tic
   core: tic80
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2293"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2302"
 - folder: to8
   extensions:
   - .7z
@@ -4124,7 +4130,7 @@ folders:
   - .zip
   core: theodore
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2303"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2312"
 - folder: triforce
   extensions:
   - .7z
@@ -4145,7 +4151,7 @@ folders:
   - .zip
   core: dolphin
   emulator: dolphin
-  source_ref: "esde resources/systems/linux/es_systems.xml:2312"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2321"
 - folder: uzebox
   extensions:
   - .7z
@@ -4153,7 +4159,7 @@ folders:
   - .zip
   core: uzem
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2348"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2357"
 - folder: vectrex
   extensions:
   - .7z
@@ -4164,17 +4170,17 @@ folders:
   - .zip
   core: vecx
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2357"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2366"
   offers:
   - emulator: retroarch
     core: vecx
-    source_ref: "esde resources/systems/linux/es_systems.xml:2361"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2370"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2362"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2371"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2363"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2372"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -4182,13 +4188,13 @@ folders:
     - vectrex
     machines:
     - vectrex
-    source_ref: "esde resources/systems/linux/es_systems.xml:2362"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2371"
   - emulator: mame
     reads:
     - vectrex
     machines:
     - vectrex
-    source_ref: "esde resources/systems/linux/es_systems.xml:2363"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2372"
 - folder: vic20
   extensions:
   - .7z
@@ -4228,7 +4234,7 @@ folders:
   - .zip
   core: vice_xvic
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2368"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2377"
 - folder: videopac
   extensions:
   - .7z
@@ -4236,17 +4242,17 @@ folders:
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2378"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2387"
   offers:
   - emulator: retroarch
     core: o2em
-    source_ref: "esde resources/systems/linux/es_systems.xml:2382"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2391"
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2383"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2392"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2384"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2393"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -4254,13 +4260,13 @@ folders:
     - videopac
     machines:
     - videopac
-    source_ref: "esde resources/systems/linux/es_systems.xml:2383"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2392"
   - emulator: mame
     reads:
     - videopac
     machines:
     - videopac
-    source_ref: "esde resources/systems/linux/es_systems.xml:2384"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2393"
 - folder: vircon32
   extensions:
   - .7z
@@ -4268,7 +4274,7 @@ folders:
   - .zip
   core: vircon32
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2389"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2398"
 - folder: virtualboy
   extensions:
   - .7z
@@ -4278,7 +4284,7 @@ folders:
   - .zip
   core: mednafen_vb
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2399"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2408"
 - folder: vsmile
   extensions:
   - .7z
@@ -4286,14 +4292,14 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2420"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2429"
   offers:
   - emulator: retroarch
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2424"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2433"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2425"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2434"
   searched_by:
   - emulator: retroarch
     core: mame
@@ -4301,13 +4307,13 @@ folders:
     - vsmile
     machines:
     - vsmile
-    source_ref: "esde resources/systems/linux/es_systems.xml:2424"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2433"
   - emulator: mame
     reads:
     - vsmile
     machines:
     - vsmile
-    source_ref: "esde resources/systems/linux/es_systems.xml:2425"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2434"
 - folder: wasm4
   extensions:
   - .7z
@@ -4315,7 +4321,7 @@ folders:
   - .zip
   core: wasm4
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2431"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2440"
 - folder: wii
   extensions:
   - .7z
@@ -4336,17 +4342,17 @@ folders:
   - .zip
   core: dolphin
   emulator: dolphin
-  source_ref: "esde resources/systems/linux/es_systems.xml:2440"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2449"
   offers:
   - emulator: dolphin
     core: dolphin
-    source_ref: "esde resources/systems/linux/es_systems.xml:2444"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2453"
   - emulator: retroarch
     core: dolphin
-    source_ref: "esde resources/systems/linux/es_systems.xml:2445"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2454"
   - emulator: primehack
     core: primehack
-    source_ref: "esde resources/systems/linux/es_systems.xml:2446"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2455"
 - folder: wiiu
   extensions:
   - .elf
@@ -4358,14 +4364,14 @@ folders:
   - .wux
   core: cemu
   emulator: cemu
-  source_ref: "esde resources/systems/linux/es_systems.xml:2451"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2460"
   offers:
   - emulator: cemu
     core: cemu
-    source_ref: "esde resources/systems/linux/es_systems.xml:2455"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2464"
   - emulator: retroarch
     core: cemu
-    source_ref: "esde resources/systems/linux/es_systems.xml:2456"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2465"
 - folder: windows3x
   extensions:
   - .7z
@@ -4377,7 +4383,7 @@ folders:
   - .zip
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2475"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2484"
 - folder: windows9x
   extensions:
   - .7z
@@ -4389,7 +4395,7 @@ folders:
   - .zip
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2490"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2499"
 - folder: wonderswan
   extensions:
   - .7z
@@ -4398,14 +4404,14 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2505"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2514"
   offers:
   - emulator: retroarch
     core: mednafen_wswan
-    source_ref: "esde resources/systems/linux/es_systems.xml:2509"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2518"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2514"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2523"
 - folder: wonderswancolor
   extensions:
   - .7z
@@ -4415,14 +4421,14 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2519"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2528"
   offers:
   - emulator: retroarch
     core: mednafen_wswan
-    source_ref: "esde resources/systems/linux/es_systems.xml:2523"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2532"
   - emulator: retroarch
     core: mesen2
-    source_ref: "esde resources/systems/linux/es_systems.xml:2527"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2536"
 - folder: x1
   extensions:
   - .2d
@@ -4440,21 +4446,21 @@ folders:
   - .zip
   core: x1
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2532"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2541"
   offers:
   - emulator: retroarch
     core: x1
-    source_ref: "esde resources/systems/linux/es_systems.xml:2536"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2545"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2537,2538"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2546,2547"
   searched_by:
   - emulator: mame
     reads:
     - x1
     machines:
     - x1
-    source_ref: "esde resources/systems/linux/es_systems.xml:2537,2538"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2546,2547"
 - folder: x68000
   extensions:
   - .2hd
@@ -4472,28 +4478,28 @@ folders:
   - .zip
   core: px68k
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2543"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2552"
   offers:
   - emulator: retroarch
     core: px68k
-    source_ref: "esde resources/systems/linux/es_systems.xml:2547"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2556"
   - emulator: mame
     core: mame
-    source_ref: "esde resources/systems/linux/es_systems.xml:2548"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2557"
   searched_by:
   - emulator: mame
     reads:
     - x68000
     machines:
     - x68000
-    source_ref: "esde resources/systems/linux/es_systems.xml:2548"
+    source_ref: "esde resources/systems/linux/es_systems.xml:2557"
 - folder: xbox
   extensions:
   - .iso
   - .xiso
   core: xemu
   emulator: xemu
-  source_ref: "esde resources/systems/linux/es_systems.xml:2557"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2566"
 - folder: zmachine
   extensions:
   - .dat
@@ -4509,7 +4515,7 @@ folders:
   - .zlb
   core: mojozork
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2592"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2601"
 - folder: zx81
   extensions:
   - .7z
@@ -4518,7 +4524,7 @@ folders:
   - .zip
   core: "81"
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2602"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2611"
 - folder: zxspectrum
   extensions:
   - .7z
@@ -4539,4 +4545,4 @@ folders:
   - .zip
   core: fuse
   emulator: retroarch
-  source_ref: "esde resources/systems/linux/es_systems.xml:2623"
+  source_ref: "esde resources/systems/linux/es_systems.xml:2632"

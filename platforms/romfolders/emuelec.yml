@@ -4,10 +4,10 @@ platform: emuelec
 sources:
   os:
     repo: "https://github.com/EmuELEC/EmuELEC"
-    commit: d4c7b2f143029e4e4d922a077d89eed42c9e37b9
+    commit: 02b45fe53b85c45c75dbad8e44a648092dec2e72
   es:
     repo: "https://github.com/EmuELEC/emuelec-emulationstation"
-    commit: 3de652c69481de5fad2178ceebb9470950b3e683
+    commit: 09356d0dae6291008a074d8ac4f8c20678d822d2
     note: pinned by packages/sx05re/emuelec-emulationstation/package.mk PKG_VERSION
 roms_root:
   path: /storage/roms
@@ -54,31 +54,7 @@ folders:
   - .zip
   core: opera
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2818"
-- folder: 3ds
-  extensions:
-  - .3ds
-  - .3dsx
-  - .app
-  - .axf
-  - .cci
-  - .cxi
-  - .elf
-  - .z3dsx
-  - .zcci
-  - .zcxi
-  core: azahar
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:6040"
-- folder: advision
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5135"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2540"
 - folder: amiga
   extensions:
   - .adf
@@ -92,7 +68,7 @@ folders:
   - .zip
   core: puae
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:947"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:820"
   offers:
   - emulator: AMIBERRY
     core: AMIBERRY-LITE
@@ -114,7 +90,7 @@ folders:
   - .zip
   core: puae
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:999"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:872"
   offers:
   - emulator: AMIBERRY
     core: AMIBERRY-LITE
@@ -152,44 +128,16 @@ folders:
   core: cap32
   emulator: libretro
   source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:18"
-- folder: apfm1000
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5044"
 - folder: apple
   name: apple2
   extensions:
-  - .2img
-  - .2mg
-  - .apl
-  - .bin
   - .cmd
-  - .do
-  - .dsk
-  - .gz
-  - .hdv
-  - .m3u
-  - .nib
-  - .po
-  - .woz
-  - .zip
-  core: applewin
+  core: mame
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:244"
-  offers:
-  - emulator: libretro
-    core: applewin
-  - emulator: libretro
-    core: mame
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:215"
 - folder: arcade
   extensions:
   - .7z
-  - .bighard
   - .cmd
   - .zip
   core: mame2003_plus
@@ -211,73 +159,6 @@ folders:
   - emulator: FBNEOSA
     core: FbneoSA
   arcade: true
-- folder: arcadia
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .zip
-  core: amiarcadia
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4760"
-  offers:
-  - emulator: libretro
-    core: amiarcadia
-  - emulator: libretro
-    core: mame
-- folder: archimedes
-  extensions:
-  - '.360'
-  - .7z
-  - .adf
-  - .adl
-  - .adm
-  - .apd
-  - .asd
-  - .bbc
-  - .chd
-  - .cmd
-  - .cqi
-  - .cqm
-  - .d77
-  - .d88
-  - .dfi
-  - .dsd
-  - .dsk
-  - .hfe
-  - .ima
-  - .imd
-  - .img
-  - .ipf
-  - .jfd
-  - .ldd
-  - .mfi
-  - .mfm
-  - .msa
-  - .ssd
-  - .st
-  - .td0
-  - .ufi
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4909"
-- folder: arduboy
-  extensions:
-  - .7z
-  - .hex
-  - .zip
-  core: arduous
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4422"
-- folder: astrocde
-  extensions:
-  - .7z
-  - .bin
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4733"
 - folder: atari2600
   extensions:
   - .7z
@@ -286,7 +167,7 @@ folders:
   - .zip
   core: STELLASA
   emulator: STELLASA
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:338"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:265"
   offers:
   - emulator: STELLASA
     core: STELLASA
@@ -307,7 +188,7 @@ folders:
   - .zip
   core: a5200
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:374"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:301"
   offers:
   - emulator: libretro
     core: a5200
@@ -321,7 +202,7 @@ folders:
   - .zip
   core: prosystem
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:412"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:339"
 - folder: atari800
   extensions:
   - .7z
@@ -339,39 +220,15 @@ folders:
   - .zip
   core: atari800
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:440"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:367"
 - folder: atarijaguar
   extensions:
   - .j64
   - .jag
   - .zip
-  core: bigpemu
-  emulator: bigpemu
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:550"
-  offers:
-  - emulator: bigpemu
-    core: bigpemu
-  - emulator: libretro
-    core: virtualjaguar
-- folder: atarijaguarcd
-  extensions:
-  - .abs
-  - .bigpimg
-  - .cdi
-  - .cof
-  - .cue
-  - .j64
-  - .jag
-  - .rom
-  - .zip
-  core: bigpemu
-  emulator: bigpemu
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:586"
-  offers:
-  - emulator: bigpemu
-    core: bigpemu
-  - emulator: libretro
-    core: virtualjaguar
+  core: virtualjaguar
+  emulator: libretro
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:477"
 - folder: atarilynx
   extensions:
   - .7z
@@ -379,7 +236,7 @@ folders:
   - .zip
   core: handy
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:477"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:404"
   offers:
   - emulator: libretro
     core: handy
@@ -399,7 +256,7 @@ folders:
   - .zip
   core: hatari
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:510"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:437"
   offers:
   - emulator: HATARISA
     core: HATARISA
@@ -414,7 +271,7 @@ folders:
   - .zip
   core: flycast
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3158"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2880"
   offers:
   - emulator: libretro
     core: flycast
@@ -429,53 +286,13 @@ folders:
   - emulator: retrorun
     core: flycast_32b
   arcade: true
-- folder: bbc
-  extensions:
-  - '.360'
-  - .7z
-  - .adf
-  - .adl
-  - .adm
-  - .ads
-  - .bbc
-  - .bin
-  - .cqi
-  - .cqm
-  - .d77
-  - .d88
-  - .dfi
-  - .dsd
-  - .dsk
-  - .fsd
-  - .hfe
-  - .ima
-  - .imd
-  - .img
-  - .ipf
-  - .ldd
-  - .mfi
-  - .mfm
-  - .ssd
-  - .tap
-  - .td0
-  - .ufi
-  - .wav
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4499"
-  offers:
-  - emulator: libretro
-    core: mame
-  - emulator: libretro
-    core: b2
 - folder: bk
   extensions:
   - .bin
   - .zip
   core: bk
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:6099"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4035"
 - folder: c128
   extensions:
   - .7z
@@ -489,7 +306,7 @@ folders:
   - .zip
   core: vice_x128
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:879"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:752"
 - folder: c16
   extensions:
   - .d64
@@ -500,7 +317,7 @@ folders:
   - .zip
   core: vice_xplus4
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1048"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:921"
 - folder: c64
   extensions:
   - .7z
@@ -513,97 +330,21 @@ folders:
   - .zip
   core: vice_x64
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:912"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:785"
   offers:
   - emulator: libretro
     core: vice_x64
   - emulator: libretro
     core: vice_x64sc
-- folder: cassettevision
-  extensions:
-  - .bin
-  - .zip
-  core: pd777
-  emulator: libretro
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
 - folder: cdi
-  name: philips-cdi
+  name: phillips-cdi
   extensions:
   - .chd
   - .cue
   - .iso
   core: same_cdi
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2710"
-- folder: channelf
-  extensions:
-  - .bin
-  - .chf
-  - .rom
-  - .zip
-  core: freechaf
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4394"
-- folder: chip8
-  extensions:
-  - .ch8
-  core: jaxe
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5465"
-- folder: coco
-  extensions:
-  - .7z
-  - .asc
-  - .bas
-  - .bin
-  - .c10
-  - .cas
-  - .ccc
-  - .cmd
-  - .dmk
-  - .dsk
-  - .jvc
-  - .k7
-  - .os9
-  - .rom
-  - .vdk
-  - .wav
-  - .zip
-  core: xroar
-  emulator: xroar
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5630"
-  offers:
-  - emulator: xroar
-    core: xroar
-  - emulator: libretro
-    core: mame
-- folder: coco3
-  extensions:
-  - .7z
-  - .asc
-  - .bas
-  - .bin
-  - .c10
-  - .cas
-  - .ccc
-  - .cmd
-  - .dmk
-  - .dsk
-  - .jvc
-  - .k7
-  - .os9
-  - .rom
-  - .vdk
-  - .wav
-  - .zip
-  core: xroar
-  emulator: xroar
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5679"
-  offers:
-  - emulator: xroar
-    core: xroar
-  - emulator: libretro
-    core: mame
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2432"
 - folder: coleco
   name: colecovision
   extensions:
@@ -614,21 +355,19 @@ folders:
   - .zip
   core: bluemsx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:844"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:720"
   offers:
   - emulator: libretro
     core: bluemsx
   - emulator: libretro
     core: gearcoleco
-  - emulator: libretro
-    core: jollycv
 - folder: cps1
   extensions:
   - .7z
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:682"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:558"
   offers:
   - emulator: AdvanceMame
     core: AdvanceMame
@@ -651,7 +390,7 @@ folders:
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:736"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:612"
   offers:
   - emulator: AdvanceMame
     core: AdvanceMame
@@ -674,7 +413,7 @@ folders:
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:790"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:666"
   offers:
   - emulator: AdvanceMame
     core: AdvanceMame
@@ -691,94 +430,18 @@ folders:
   - emulator: FBNEOSA
     core: FbneoSA
   arcade: true
-- folder: crvision
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .rom
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4820"
-  offers:
-  - emulator: libretro
-    core: mame
-  - emulator: libretro
-    core: jollycv
 - folder: daphne
   extensions:
   - .daphne
   core: HYPSEUS
   emulator: HYPSEUS
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1197"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1066"
   offers:
   - emulator: HYPSEUS
     core: HYPSEUS
   - emulator: libretro
     core: daphne
   arcade: true
-- folder: dice
-  extensions:
-  - .dmy
-  - .zip
-  core: dice
-  emulator: libretro
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
-- folder: dragon32
-  extensions:
-  - .7z
-  - .asc
-  - .bas
-  - .bin
-  - .c10
-  - .cas
-  - .ccc
-  - .cmd
-  - .dmk
-  - .dsk
-  - .jvc
-  - .k7
-  - .os9
-  - .rom
-  - .vdk
-  - .wav
-  - .zip
-  core: xroar
-  emulator: xroar
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5532"
-  offers:
-  - emulator: xroar
-    core: xroar
-  - emulator: libretro
-    core: mame
-- folder: dragon64
-  extensions:
-  - .7z
-  - .asc
-  - .bas
-  - .bin
-  - .c10
-  - .cas
-  - .ccc
-  - .cmd
-  - .dmk
-  - .dsk
-  - .jvc
-  - .k7
-  - .os9
-  - .rom
-  - .vdk
-  - .wav
-  - .zip
-  core: xroar
-  emulator: xroar
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5581"
-  offers:
-  - emulator: xroar
-    core: xroar
-  - emulator: libretro
-    core: mame
 - folder: dreamcast
   extensions:
   - .7z
@@ -789,7 +452,7 @@ folders:
   - .zip
   core: flycast
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3098"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2820"
   offers:
   - emulator: libretro
     core: flycast
@@ -803,51 +466,12 @@ folders:
     core: flycast
   - emulator: retrorun
     core: flycast_32b
-- folder: dreamm
-  extensions:
-  - .dreamm
-  core: dreamm
-  emulator: dreamm
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:6088"
 - folder: easyrpg
   extensions:
   - .ldb
   core: easyrpg
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4234"
-- folder: electron
-  extensions:
-  - .7z
-  - .adf
-  - .adl
-  - .adm
-  - .ads
-  - .bbc
-  - .bin
-  - .cmd
-  - .cqi
-  - .cqm
-  - .csw
-  - .d77
-  - .d88
-  - .dfi
-  - .dsd
-  - .dsk
-  - .hfe
-  - .imd
-  - .img
-  - .ldd
-  - .mfi
-  - .mfm
-  - .rom
-  - .ssd
-  - .td0
-  - .uef
-  - .wav
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4965"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3876"
 - folder: famicom
   extensions:
   - .7z
@@ -858,7 +482,7 @@ folders:
   - .zip
   core: nestopia
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2052"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1774"
   offers:
   - emulator: libretro
     core: nestopia
@@ -872,11 +496,10 @@ folders:
   name: fbn
   extensions:
   - .7z
-  - .bighard
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1291"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1160"
   offers:
   - emulator: libretro
     core: fbneo
@@ -894,7 +517,7 @@ folders:
   - .zip
   core: nestopia
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2091"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1813"
   offers:
   - emulator: libretro
     core: nestopia
@@ -904,67 +527,19 @@ folders:
     core: fceumm_mod
   - emulator: libretro
     core: mesen
-- folder: flash
-  extensions:
-  - .swf
-  core: ruffle
-  emulator: ruffle
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5777"
-- folder: fm7
-  extensions:
-  - .1dd
-  - .7z
-  - .cmd
-  - .cqi
-  - .cqm
-  - .d77
-  - .d88
-  - .dfi
-  - .dsk
-  - .hfe
-  - .imd
-  - .mfi
-  - .mfm
-  - .t77
-  - .td0
-  - .wav
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5490"
 - folder: fmtownsux
   name: fmtowns
   extensions:
-  - .ccd
-  - .chd
   - .cmd
-  - .cue
-  - .d77
-  - .d88
-  - .hdm
-  - .img
-  - .iso
-  - .m3u
-  - .mdf
-  - .mds
-  - .xdf
-  - .zip
-  core: tsugaru
-  emulator: tsugaru
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:192"
-  offers:
-  - emulator: libretro
-    core: mame
-  - emulator: libretro
-    core: geartowns
-  - emulator: tsugaru
-    core: tsugaru
+  core: mame
+  emulator: libretro
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:190"
 - folder: freej2me
   extensions:
   - .jar
   core: freej2me
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4317"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3959"
 - folder: gameandwatch
   extensions:
   - .7z
@@ -972,17 +547,7 @@ folders:
   - .zip
   core: gw
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2393"
-- folder: gamecom
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .tgc
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5072"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2115"
 - folder: gamecube
   extensions:
   - .ciso
@@ -993,7 +558,7 @@ folders:
   - .wbfs
   core: dolphin
   emulator: dolphin
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1261"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1130"
 - folder: gamegear
   extensions:
   - .7z
@@ -1002,7 +567,7 @@ folders:
   - .zip
   core: gearsystem
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3217"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2939"
   offers:
   - emulator: libretro
     core: gearsystem
@@ -1019,7 +584,7 @@ folders:
   - .zip
   core: gearsystem
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3251"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2973"
   offers:
   - emulator: libretro
     core: gearsystem
@@ -1034,7 +599,7 @@ folders:
   - .zip
   core: gambatte
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2127"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1849"
   offers:
   - emulator: libretro
     core: gambatte
@@ -1059,7 +624,7 @@ folders:
   - .zip
   core: mgba
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2175"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1897"
   offers:
   - emulator: libretro
     core: mgba
@@ -1076,7 +641,7 @@ folders:
   - .zip
   core: mgba
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2211"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1933"
   offers:
   - emulator: libretro
     core: mgba
@@ -1094,7 +659,7 @@ folders:
   - .zip
   core: gambatte
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2247"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1969"
   offers:
   - emulator: libretro
     core: gambatte
@@ -1120,7 +685,7 @@ folders:
   - .zip
   core: gambatte
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2296"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2018"
   offers:
   - emulator: libretro
     core: gambatte
@@ -1145,7 +710,7 @@ folders:
   - .zip
   core: gambatte
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2345"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2067"
   offers:
   - emulator: libretro
     core: gambatte
@@ -1176,7 +741,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3285"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3007"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
@@ -1184,8 +749,6 @@ folders:
     core: genesis_plus_gx_cart_special
   - emulator: libretro
     core: genesis_plus_gx_wide
-  - emulator: libretro
-    core: clownmdemu
   - emulator: libretro
     core: picodrive
 - folder: genh
@@ -1201,7 +764,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3330"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3049"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
@@ -1210,33 +773,7 @@ folders:
   - emulator: libretro
     core: genesis_plus_gx_cart_special
   - emulator: libretro
-    core: clownmdemu
-  - emulator: libretro
     core: picodrive
-- folder: gmaster
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4852"
-- folder: gp32
-  extensions:
-  - .cmd
-  - .fpk
-  - .fxe
-  - .smc
-  - .zip
-  core: gp32emu
-  emulator: libretro
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
-  offers:
-  - emulator: libretro
-    core: gp32emu
-  - emulator: libretro
-    core: mame
 - folder: ikemen
   extensions:
   - .exe
@@ -1244,7 +781,7 @@ folders:
   - .pc
   core: ikemen
   emulator: ikemen
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3745"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3449"
 - folder: intellivision
   extensions:
   - .7z
@@ -1254,88 +791,26 @@ folders:
   - .zip
   core: freeintv
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1544"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1296"
   offers:
   - emulator: libretro
     core: freeintv
   - emulator: jzintv
     core: jzintv
-- folder: iphone
-  extensions:
-  - .app
-  - .ipa
-  core: touchhle
-  emulator: touchhle
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:287"
 - folder: karaoke
   extensions:
   - .cdg
   core: pocketcdg
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4368"
-- folder: lowresnx
-  extensions:
-  - .7z.
-  - .nx
-  - .zip
-  core: lowresnx
-  emulator: libretro
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
-- folder: macintosh
-  extensions:
-  - .1dd
-  - .2mg
-  - '.360'
-  - .7z
-  - .cdr
-  - .chd
-  - .cqi
-  - .cqm
-  - .cue
-  - .d77
-  - .d88
-  - .dc42
-  - .dfi
-  - .dsk
-  - .gdi
-  - .hd
-  - .hda
-  - .hdi
-  - .hdv
-  - .hfe
-  - .hfv
-  - .ima
-  - .imd
-  - .img
-  - .ipf
-  - .iso
-  - .mfi
-  - .mfm
-  - .nrg
-  - .td0
-  - .toc
-  - .ufi
-  - .woz
-  - .zip
-  core: basilisk2
-  emulator: basilisk2
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4581"
-  offers:
-  - emulator: basilisk2
-    core: basilisk2
-  - emulator: libretro
-    core: mame
-  - emulator: libretro
-    core: minivmac
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4010"
 - folder: mame
   extensions:
   - .7z
-  - .bighard
   - .cmd
   - .zip
   core: AdvanceMame
   emulator: AdvanceMame
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:137"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:136"
   offers:
   - emulator: AdvanceMame
     core: AdvanceMame
@@ -1352,7 +827,6 @@ folders:
   - emulator: FBNEOSA
     core: FbneoSA
   arcade: true
-  note: the list names 3 systems mame
 - folder: mastersystem
   extensions:
   - .7z
@@ -1361,43 +835,14 @@ folders:
   - .zip
   core: gearsystem
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3375"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3091"
   offers:
   - emulator: libretro
     core: gearsystem
   - emulator: libretro
     core: genesis_plus_gx
   - emulator: libretro
-    core: clownmdemu
-  - emulator: libretro
     core: picodrive
-- folder: mc10
-  extensions:
-  - .7z
-  - .asc
-  - .bas
-  - .bin
-  - .c10
-  - .cas
-  - .ccc
-  - .cmd
-  - .dmk
-  - .dsk
-  - .jvc
-  - .k7
-  - .os9
-  - .rom
-  - .vdk
-  - .wav
-  - .zip
-  core: xroar
-  emulator: xroar
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5728"
-  offers:
-  - emulator: xroar
-    core: xroar
-  - emulator: libretro
-    core: mame
 - folder: megadrive
   extensions:
   - .68k
@@ -1411,14 +856,12 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3412"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3125"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
   - emulator: libretro
     core: genesis_plus_gx_cart_special
-  - emulator: libretro
-    core: clownmdemu
   - emulator: libretro
     core: genesis_plus_gx_wide
   - emulator: libretro
@@ -1436,14 +879,12 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3494"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3201"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
   - emulator: libretro
     core: genesis_plus_gx_wide
-  - emulator: libretro
-    core: clownmdemu
   - emulator: libretro
     core: genesis_plus_gx_cart_special
   - emulator: libretro
@@ -1459,12 +900,10 @@ folders:
   - .zip
   core: genesis_plus_gx_wide
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3457"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3167"
   offers:
   - emulator: libretro
     core: genesis_plus_gx_wide
-  - emulator: libretro
-    core: clownmdemu
   - emulator: libretro
     core: genesis_plus_gx
 - folder: megaduck
@@ -1474,22 +913,7 @@ folders:
   - .zip
   core: sameduck
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3539"
-- folder: microvsn
-  name: mvem
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5314"
-  offers:
-  - emulator: libretro
-    core: mame
-  - emulator: mvem
-    core: mvem
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3243"
 - folder: mplayer
   extensions:
   - .3g2
@@ -1537,7 +961,7 @@ folders:
   - .ytb
   core: mpv
   emulator: mpv
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1581"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1333"
   offers:
   - emulator: mpv
     core: mpv
@@ -1553,12 +977,10 @@ folders:
   - .mx2
   - .rom
   - .zip
-  core: openmsx
-  emulator: openmsx
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1331"
+  core: bluemsx
+  emulator: libretro
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1199"
   offers:
-  - emulator: openmsx
-    core: openmsx
   - emulator: libretro
     core: bluemsx
   - emulator: libretro
@@ -1573,77 +995,14 @@ folders:
   - .mx2
   - .rom
   - .zip
-  core: openmsx
-  emulator: openmsx
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1374"
-  offers:
-  - emulator: openmsx
-    core: openmsx
-  - emulator: libretro
-    core: bluemsx
-  - emulator: libretro
-    core: fmsx
-- folder: msx2+
-  extensions:
-  - .7z
-  - .cas
-  - .dsk
-  - .m3u
-  - .mx1
-  - .mx2
-  - .rom
-  - .zip
-  core: openmsx
-  emulator: openmsx
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1417"
-  offers:
-  - emulator: openmsx
-    core: openmsx
-  - emulator: libretro
-    core: bluemsx
-  - emulator: libretro
-    core: fmsx
-- folder: msxlaserdisc
-  extensions:
-  - .ogv
-  core: openmsx-ld
-  emulator: openmsx-ld
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1492"
-- folder: msxturbor
-  extensions:
-  - .7z
-  - .cas
-  - .dsk
-  - .m3u
-  - .mx1
-  - .mx2
-  - .rom
-  - .zip
-  core: openmsx
-  emulator: openmsx
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1460"
-- folder: mtx512
-  extensions:
-  - .cmd
-  - .mtx
-  - .zip
-  core: memu
-  emulator: memu
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
-  offers:
-  - emulator: memu
-    core: memu
-  - emulator: libretro
-    core: mame
-- folder: multivision
-  extensions:
-  - .7z
-  - .bin
-  - .sg
-  - .zip
-  core: picodrive
+  core: bluemsx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5321"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1234"
+  offers:
+  - emulator: libretro
+    core: bluemsx
+  - emulator: libretro
+    core: fmsx
 - folder: n64
   extensions:
   - .7z
@@ -1653,7 +1012,7 @@ folders:
   - .zip
   core: mupen64plus_next
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1895"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1647"
   offers:
   - emulator: libretro
     core: mupen64plus_next
@@ -1676,7 +1035,7 @@ folders:
   - .zip
   core: flycast
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3566"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3270"
   offers:
   - emulator: libretro
     core: flycast
@@ -1691,28 +1050,6 @@ folders:
   - emulator: retrorun
     core: flycast_32b
   arcade: true
-- folder: native32
-  extensions:
-  - .sgm
-  - .smf
-  - .ssl
-  - .zip
-  core: native32emu
-  emulator: libretro
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
-- folder: nds
-  extensions:
-  - .7z
-  - .nds
-  - .zip
-  core: melonds
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1944"
-  offers:
-  - emulator: libretro
-    core: melonds
-  - emulator: libretro
-    core: desmume
 - folder: neocd
   extensions:
   - .7z
@@ -1722,7 +1059,7 @@ folders:
   - .zip
   core: neocd
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2917"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2639"
   offers:
   - emulator: libretro
     core: neocd
@@ -1735,7 +1072,7 @@ folders:
   - .zip
   core: fbneo
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2873"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2595"
   offers:
   - emulator: libretro
     core: fbneo
@@ -1757,7 +1094,7 @@ folders:
   - .zip
   core: nestopia
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1974"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1696"
   offers:
   - emulator: libretro
     core: nestopia
@@ -1777,7 +1114,7 @@ folders:
   - .zip
   core: nestopia
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2013"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1735"
   offers:
   - emulator: libretro
     core: nestopia
@@ -1787,16 +1124,6 @@ folders:
     core: fceumm_mod
   - emulator: libretro
     core: mesen
-- folder: ngage
-  extensions:
-  - .ngage
-  - .sis
-  - .symbian
-  - .uid
-  - .zip
-  core: eka2l1
-  emulator: eka2l1
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4011"
 - folder: ngp
   extensions:
   - .7z
@@ -1804,7 +1131,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2949"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2671"
 - folder: ngpc
   extensions:
   - .7z
@@ -1812,7 +1139,7 @@ folders:
   - .zip
   core: mednafen_ngp
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2976"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2698"
 - folder: odyssey2
   extensions:
   - .7z
@@ -1820,63 +1147,30 @@ folders:
   - .zip
   core: o2em
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1517"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1269"
 - folder: openbor
   extensions:
   - .pak
   core: OpenBOR
   emulator: OPENBOR
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2764"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2486"
   offers:
   - emulator: OPENBOR
     core: OpenBOR
   - emulator: OPENBOR
     core: OpenBORff
-- folder: oricatmos
-  name: oricutron
-  extensions:
-  - .cmd
-  - .dsk
-  - .tap
-  - .zip
-  core: oricutron
-  emulator: oricutron
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
-  offers:
-  - emulator: oricutron
-    core: oricutron
-  - emulator: libretro
-    core: mame
-- folder: p2000t
-  name: m2000
-  extensions:
-  - .cas
-  core: m2000
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4556"
-- folder: palm
-  extensions:
-  - .7z
-  - .img
-  - .pdb
-  - .prc
-  - .zip
-  core: mu
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4880"
 - folder: pc
   extensions:
   - .bat
   - .com
   - .cue
   - .exe
-  - .img
   - .iso
   - .sh
   - .zip
   core: dosbox_pure
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1107"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:980"
   offers:
   - emulator: DOSBOXSDL2
     core: DOSBOXSDL2
@@ -1884,16 +1178,6 @@ folders:
     core: dosbox_pure
   - emulator: libretro
     core: dosbox_svn
-  - emulator: libretro
-    core: virtualxt
-- folder: pc88
-  extensions:
-  - .d88
-  - .m3u
-  - .u88
-  core: quasi88
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5017"
 - folder: pc98
   name: pc-9800
   extensions:
@@ -1916,7 +1200,7 @@ folders:
   - .zip
   core: np2kai
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1153"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1022"
   offers:
   - emulator: libretro
     core: np2kai
@@ -1930,7 +1214,7 @@ folders:
   - .zip
   core: mednafen_pce_fast
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1683"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1435"
   offers:
   - emulator: libretro
     core: mednafen_pce_fast
@@ -1951,7 +1235,7 @@ folders:
   - .zip
   core: mednafen_pce_fast
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1717"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1469"
   offers:
   - emulator: libretro
     core: mednafen_pce_fast
@@ -1968,37 +1252,27 @@ folders:
   - .zip
   core: mednafen_pcfx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1756"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1508"
 - folder: pgm2
   extensions:
   - .zip
   core: mame
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:313"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:240"
   arcade: true
-- folder: pico
-  extensions:
-  - .7z
-  - .bin
-  - .md
-  - .zip
-  core: genesis_plus_gx
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5378"
-  note: the list names 2 systems pico8
 - folder: pico-8
+  name: pico8
   extensions:
   - .p8
   - .png
   core: Pico-8
   emulator: Pico-8
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4090"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3765"
   offers:
   - emulator: Pico-8
     core: Pico-8
   - emulator: libretro
     core: fake08
-  note: the list names 2 systems pico8
 - folder: pokemini
   extensions:
   - .7z
@@ -2006,7 +1280,7 @@ folders:
   - .zip
   core: pokemini
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2737"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2459"
 - folder: ports/doom
   name: prboom
   extensions:
@@ -2016,7 +1290,7 @@ folders:
   - .wad
   core: Chocolate-Doom
   emulator: Chocolate-Doom
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4124"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3799"
   offers:
   - emulator: libretro
     core: prboom
@@ -2037,7 +1311,7 @@ folders:
   - .wl6
   core: ecwolf
   emulator: ECWolf
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4259"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3901"
 - folder: ports/gmloader
   name: gmloader
   extensions:
@@ -2045,14 +1319,14 @@ folders:
   - .zip
   core: gmloader
   emulator: gmloader
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4342"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3984"
 - folder: ports_scripts
   name: ports
   extensions:
   - .sh
   core: ports
   emulator: ports
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2848"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2570"
 - folder: psp
   extensions:
   - .cso
@@ -2060,7 +1334,7 @@ folders:
   - .pbp
   core: PPSSPPSDL
   emulator: PPSSPPSDL
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3957"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3661"
 - folder: pspminis
   extensions:
   - .cso
@@ -2068,7 +1342,7 @@ folders:
   - .pbp
   core: PPSSPPSDL
   emulator: PPSSPPSDL
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3984"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3688"
 - folder: psx
   extensions:
   - .7z
@@ -2086,7 +1360,7 @@ folders:
   - .zip
   core: pcsx_rearmed_32b
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3906"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3610"
   offers:
   - emulator: libretro
     core: pcsx_rearmed_32b
@@ -2096,31 +1370,6 @@ folders:
     core: swanstation
   - emulator: Duckstation
     core: duckstation
-- folder: puzzlescript
-  extensions:
-  - .pz
-  core: puzzlescript
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5406"
-- folder: redshift
-  extensions:
-  - .png
-  core: exa
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4449"
-- folder: samcoupe
-  extensions:
-  - .cpm
-  - .dsk
-  - .mgt
-  - .sad
-  - .sbt
-  - .sdf
-  - .td0
-  - .zip
-  core: simcoupe
-  emulator: simcoupe
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
 - folder: satellaview
   extensions:
   - .7z
@@ -2132,7 +1381,7 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2649"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2371"
   offers:
   - emulator: libretro
     core: snes9x
@@ -2148,7 +1397,7 @@ folders:
   - .zip
   core: yabasanshiroSA1_5
   emulator: yabasanshiro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3687"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3391"
   offers:
   - emulator: libretro
     core: yabasanshiro
@@ -2166,25 +1415,18 @@ folders:
   - .zip
   core: bluemsx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3625"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3329"
 - folder: scummvm
   extensions:
   - .scummvm
   core: SCUMMVMSA
   emulator: SCUMMVMSA
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3003"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2725"
   offers:
   - emulator: SCUMMVMSA
     core: SCUMMVMSA
   - emulator: libretro
     core: scummvm
-- folder: scv
-  extensions:
-  - '.0'
-  - .bin
-  core: emuscv
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4707"
 - folder: sega32x
   extensions:
   - .32x
@@ -2195,7 +1437,7 @@ folders:
   - .zip
   core: picodrive
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3036"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2758"
 - folder: segacd
   extensions:
   - .7z
@@ -2206,7 +1448,7 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3065"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2787"
   offers:
   - emulator: libretro
     core: genesis_plus_gx
@@ -2228,7 +1470,7 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2420"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2142"
   offers:
   - emulator: libretro
     core: snes9x
@@ -2250,7 +1492,7 @@ folders:
   - .zip
   core: gearsystem
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3653"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3357"
   offers:
   - emulator: libretro
     core: gearsystem
@@ -2274,7 +1516,7 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2471"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2193"
   offers:
   - emulator: libretro
     core: snes9x
@@ -2304,7 +1546,7 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2522"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2244"
   offers:
   - emulator: libretro
     core: snes9x
@@ -2334,7 +1576,7 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2573"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2295"
   offers:
   - emulator: libretro
     core: snes9x
@@ -2342,21 +1584,12 @@ folders:
     core: mednafen_supafaust
   - emulator: libretro
     core: mesen-s
-- folder: socrates
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5193"
 - folder: solarus
   extensions:
   - .solarus
   core: solarus
   emulator: Solarus
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4065"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3740"
 - folder: sufami
   extensions:
   - .7z
@@ -2368,7 +1601,7 @@ folders:
   - .zip
   core: snes9x
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2615"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2337"
   offers:
   - emulator: libretro
     core: snes9x
@@ -2385,7 +1618,7 @@ folders:
   - .zip
   core: mednafen_supergrafx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1785"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1537"
   offers:
   - emulator: libretro
     core: mednafen_supergrafx
@@ -2401,7 +1634,7 @@ folders:
   - .zip
   core: potator
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4289"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3931"
 - folder: tg16
   extensions:
   - .7z
@@ -2410,7 +1643,7 @@ folders:
   - .zip
   core: mednafen_pce_fast
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1822"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1574"
   offers:
   - emulator: libretro
     core: mednafen_pce_fast
@@ -2431,7 +1664,7 @@ folders:
   - .zip
   core: mednafen_pce_fast
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1856"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1608"
   offers:
   - emulator: libretro
     core: mednafen_pce_fast
@@ -2439,94 +1672,19 @@ folders:
     core: mednafen_supergrafx
   - emulator: libretro
     core: geargrafx
-- folder: thomson
-  name: theodore
-  extensions:
-  - .fd
-  - .k7
-  - .m5
-  - .m7
-  - .rom
-  - .sap
-  - .zip
-  core: theodore
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4651"
-- folder: ti83
-  extensions:
-  - .8xk
-  - .8xp
-  core: numero
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5221"
-- folder: ti99
-  extensions:
-  - .7z
-  - .cmd
-  - .ctg
-  - .rpk
-  - .wav
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
-  offers:
-  - emulator: libretro
-    core: mame
-  - emulator: ti99sim
-    core: ti99sim
 - folder: tic-80
   extensions:
   - .tic
   core: tic80
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4209"
-- folder: tutor
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .wav
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5349"
-- folder: tvgc
-  extensions:
-  - .tvc
-  - .zip
-  core: amiarcadia
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4791"
-  offers:
-  - emulator: libretro
-    core: amiarcadia
-  - emulator: libretro
-    core: mame
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3851"
 - folder: uzebox
   extensions:
   - .hex
   - .uze
   core: uzem
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4040"
-- folder: vc4000
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .pgm
-  - .rom
-  - .tvc
-  - .zip
-  core: amiarcadia
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5101"
-  offers:
-  - emulator: libretro
-    core: amiarcadia
-  - emulator: libretro
-    core: mame
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3715"
 - folder: vectrex
   extensions:
   - .7z
@@ -2536,7 +1694,7 @@ folders:
   - .zip
   core: vecx
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1654"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1406"
 - folder: vic20
   extensions:
   - .d64
@@ -2546,21 +1704,14 @@ folders:
   - .zip
   core: vice_xvic
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1078"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:951"
 - folder: videopac
   extensions:
   - .bin
   - .zip
   core: o2em
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2792"
-- folder: vircon32
-  extensions:
-  - .v32
-  - .zip
-  core: vircon32
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4682"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2514"
 - folder: virtualboy
   extensions:
   - .7z
@@ -2568,24 +1719,7 @@ folders:
   - .zip
   core: mednafen_vb
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2683"
-- folder: vsmile
-  extensions:
-  - .7z
-  - .bin
-  - .cmd
-  - .u1
-  - .u3
-  - .zip
-  core: mame
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5163"
-- folder: wasm4
-  extensions:
-  - .wasm
-  core: wasm4
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:4474"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:2405"
 - folder: wii
   extensions:
   - .ciso
@@ -2597,7 +1731,7 @@ folders:
   - .wbfs
   core: dolphin
   emulator: dolphin
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1230"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:1099"
 - folder: wonderswan
   extensions:
   - .7z
@@ -2605,7 +1739,7 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:628"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:504"
 - folder: wonderswancolor
   extensions:
   - .7z
@@ -2613,7 +1747,7 @@ folders:
   - .zip
   core: mednafen_wswan
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:655"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:531"
 - folder: x1
   extensions:
   - .2d
@@ -2631,16 +1765,7 @@ folders:
   - .zip
   core: x1
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3809"
-- folder: x16
-  extensions:
-  - .bas
-  - .crt
-  - .img
-  - .prg
-  core: x16emu
-  emulator: x16emu
-  source_ref: os packages/sx05re/emuelec-emulationstation/config/es_systems.json
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3513"
 - folder: x68000
   extensions:
   - .2hd
@@ -2658,22 +1783,7 @@ folders:
   - .zip
   core: px68k
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3772"
-- folder: zmachine
-  extensions:
-  - .dat
-  - .z1
-  - .z2
-  - .z3
-  - .z4
-  - .z5
-  - .z6
-  - .z7
-  - .z8
-  - .zip
-  core: mojozork
-  emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:5431"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3476"
 - folder: zx81
   extensions:
   - .7z
@@ -2682,7 +1792,7 @@ folders:
   - .zip
   core: "81"
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3878"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3582"
 - folder: zxspectrum
   extensions:
   - .7z
@@ -2695,4 +1805,4 @@ folders:
   - .zip
   core: fuse
   emulator: libretro
-  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3846"
+  source_ref: "os packages/sx05re/emuelec-emulationstation/config/es_systems.json:3550"

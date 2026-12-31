@@ -4,10 +4,11 @@ platform: retroarch
 sources:
   os:
     repo: "https://github.com/MustardOS/internal"
-    commit: f41f4a89334feecf91a81c7736d4f2c80b1ae10c
+    commit: db2a3bd08b718320e9f237ba3d8262373473f042
+    tag: 2606.0_Andromeda
   fe:
     repo: "https://github.com/MustardOS/frontend"
-    commit: c128dfc13bd60cb8af66e7562bc8e8e5505e1f60
+    commit: 876f00d5499a2f6a5e76e52c2b711b478980feb2
     note: newest frontend commit at or before the internal pin date
 roms_root:
   path: /mnt/mmc/ROMS
@@ -55,7 +56,7 @@ hidden:
 - pattern: '*.xml*'
   source_ref: "os share/info/skip.ini:19"
 notes:
-- "core.json lists no extensions. The skip.ini globs are matched lowercased with fnmatch (fe common/base/strutil.c:31-104),\
+- "core.json lists no extensions. The skip.ini globs are matched lowercased with fnmatch (fe common/base/strutil.c:32-104),\
   \ and every other file is listed."
 - "A folder gets its core when its name, lowercased without space, '-', '_' and '+', is one of a system's\
   \ friendly names (fe common/content/core/common.c:396-398). assign.json is built from every friendly\
@@ -677,8 +678,8 @@ folders:
   - nintendo64
   - nintendonintendo64
   - nintendonintendo64dd
-  core: mupen64plus - standalone - glidemk2 - full
-  emulator: external
+  core: mupen64plus_next
+  emulator: retroarch
   source_ref: "os share/info/manifest/core.json:2002"
   note: a folder matches when its name, lowercased without ' -_+', is one of the friendly names
 - folder: nintendonintendoentertainmentsystem

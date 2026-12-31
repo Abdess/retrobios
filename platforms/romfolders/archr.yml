@@ -4,57 +4,53 @@ platform: retroarch
 sources:
   os:
     repo: "https://github.com/archr-linux/Arch-R"
-    commit: dbd45d454f0fea1e61c0b35e429f6be18f3e997e
-  es:
-    repo: "https://github.com/archr-linux/emulationstation-next"
-    commit: f25c4475a348f534de8ff724e9e42808b7a80a12
-    note: EmulationStation pinned by the ui/emulationstation package.mk PKG_VERSION
+    commit: 870721f9185714c6800494750d84864fea504e11
+    tag: v3.3.1
+  fe:
+    repo: "https://github.com/archr-linux/archr-launcher"
+    commit: 6ac8d09056328652c20a0b5fa05880520d8337c3
+    note: launcher pinned by the ui/archr-launcher package.mk PKG_VERSION
 roms_root:
   path: /storage/roms
   from_bios: ..
-  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:130"
+  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:140"
 case_sensitive: null
 skip:
 - name: bezels
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:127"
+  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:137"
 - name: bios
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:130"
-- name: music
-  reason: created by the emulators package, holds no game
-  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:133"
+  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:140"
 - name: savestates
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:136"
+  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:146"
 - name: themes
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:139"
+  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:149"
+- name: screenshots
+  reason: created by the emulators package, holds no game
+  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:153"
+- name: retroarch-import
+  reason: created by the emulators package, holds no game
+  source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:158"
 hidden:
 - pattern: .*
-  source_ref: "es es-app/src/SystemData.cpp:272"
-- pattern: ._*
-  source_ref: "es es-app/src/SystemData.cpp:266-268"
+  source_ref: "fe crates/archr-index/src/games.rs:218-220"
 media:
-- name: artwork
-  source_ref: "es es-app/src/SystemData.cpp:302"
 - name: media
-  source_ref: "es es-app/src/SystemData.cpp:323"
-- name: medias
-  source_ref: "es es-app/src/SystemData.cpp:323"
+  source_ref: "fe crates/archr-index/src/games.rs:195-200"
 - name: images
-  source_ref: "es es-app/src/SystemData.cpp:323"
-- name: manuals
-  source_ref: "es es-app/src/SystemData.cpp:323"
+  source_ref: "fe crates/archr-index/src/games.rs:195-200"
 - name: videos
-  source_ref: "es es-app/src/SystemData.cpp:323"
-- name: assets
-  source_ref: "es es-app/src/SystemData.cpp:323"
-- pattern: downloaded_*
-  source_ref: "es es-app/src/SystemData.cpp:323"
+  source_ref: "fe crates/archr-index/src/games.rs:195-200"
+- name: manuals
+  source_ref: "fe crates/archr-index/src/games.rs:195-200"
+- name: downloaded_images
+  source_ref: "fe crates/archr-index/src/games.rs:195-200"
 notes:
 - "The BIOS folder is /storage/roms/bios, inside the roms root: the scan skips it."
-- "A file is a game only when its lowercased extension is in the folder's list (es es-app/src/SystemData.cpp:283)."
+- "A file is a game only when its lowercased extension is in the folder's list (fe crates/archr-index/src/games.rs:250-253)."
 - Each folder comes from SYSTEM_PATH of config/emulators/<system>.conf, written by add_es_system for every
   system the emulators package adds.
 folders:
@@ -66,8 +62,8 @@ folders:
   - .iso
   core: opera
   emulator: retroarch
-  source_ref: "os config/emulators/3do.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:150;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:149"
+  source_ref: "os config/emulators/3do.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:172;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:171"
 - folder: 3ds
   extensions:
   - .3ds
@@ -84,8 +80,22 @@ folders:
   - .zcxi
   core: azahar-sa
   emulator: azahar
-  source_ref: "os config/emulators/3ds.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:156;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:155"
+  source_ref: "os config/emulators/3ds.conf:6,13; os projects/ArchR/packages/virtual/emulators/package.mk:178,183;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:177"
+  board_defaults:
+    DEVICE=RK3326|RK3562:
+      core: azahar
+      emulator: retroarch
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:182"
+  offers:
+  - emulator: azahar
+    core: azahar-sa
+    when: DEVICE SDM845|SM8250|SM8550|SM8650|S922X|RK3588
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:177"
+  - emulator: retroarch
+    core: azahar
+    when: DEVICE RK3326|RK3562
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:182"
 - folder: amiga
   extensions:
   - .adf
@@ -100,28 +110,28 @@ folders:
   - .zip
   core: puae
   emulator: retroarch
-  source_ref: "os config/emulators/amiga.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:177;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:167"
+  source_ref: "os config/emulators/amiga.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:204;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:194"
   board_defaults:
-    DEVICE=H700|RK3326|RK3399|RK3566|RK3588|SDM845|SM8250|SM8550|SM8650:
+    DEVICE=H700|RK3326|RK3562|RK3399|RK3566|RK3588|SDM845|SM8250|SM8550|SM8650:
       core: puae2021
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:163"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:190"
   offers:
   - emulator: retroarch
     core: puae2021
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:163,168"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:190,195"
   - emulator: retroarch
     core: puae
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:164,167"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:191,194"
   - emulator: amiberry
     core: amiberry
     when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:173"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:200"
   - emulator: retroarch
     core: uae4arm
     when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:174"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:201"
 - folder: amigacd32
   extensions:
   - .chd
@@ -130,24 +140,24 @@ folders:
   - .lha
   core: puae
   emulator: retroarch
-  source_ref: "os config/emulators/amigacd32.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:195;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:186"
+  source_ref: "os config/emulators/amigacd32.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:222;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:213"
   board_defaults:
-    DEVICE=H700|RK3326|RK3399|RK3566|RK3588|SDM845|SM8250|SM8550|SM8650:
+    DEVICE=H700|RK3326|RK3562|RK3399|RK3566|RK3588|SDM845|SM8250|SM8550|SM8650:
       core: puae2021
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:182"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:209"
   offers:
   - emulator: retroarch
     core: puae2021
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:182,187"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:209,214"
   - emulator: retroarch
     core: puae
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:183,186"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:210,213"
   - emulator: retroarch
     core: uae4arm
     when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:192"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:219"
 - folder: amstradcpc
   extensions:
   - .7z
@@ -162,53 +172,53 @@ folders:
   - .zip
   core: crocods
   emulator: retroarch
-  source_ref: "os config/emulators/amstradcpc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:200;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:198"
+  source_ref: "os config/emulators/amstradcpc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:227;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:225"
   offers:
   - emulator: retroarch
     core: crocods
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:198"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:225"
   - emulator: retroarch
     core: cap32
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:199"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:226"
 - folder: arcade
   extensions:
   - .7z
   - .zip
   core: mame2003_plus
   emulator: retroarch
-  source_ref: "os config/emulators/arcade.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:210;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:203"
+  source_ref: "os config/emulators/arcade.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:237;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:230"
   offers:
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:203"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:230"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:204"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:231"
   - emulator: retroarch
     core: mame2015
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:205"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:232"
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:206"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:233"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:207"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:234"
   - emulator: retroarch
     core: fbalpha2019
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:208"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:235"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:209"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:236"
   arcade: true
 - folder: arduboy
   extensions:
   - .hex
   core: arduous
   emulator: retroarch
-  source_ref: "os config/emulators/arduboy.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:214;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:213"
+  source_ref: "os config/emulators/arduboy.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:241;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:240"
 - folder: atari2600
   extensions:
   - .7z
@@ -217,8 +227,8 @@ folders:
   - .zip
   core: stella
   emulator: retroarch
-  source_ref: "os config/emulators/atari2600.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:218;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:217"
+  source_ref: "os config/emulators/atari2600.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:245;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:244"
 - folder: atari5200
   extensions:
   - .7z
@@ -235,15 +245,15 @@ folders:
   - .zip
   core: a5200
   emulator: retroarch
-  source_ref: "os config/emulators/atari5200.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:223;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:221"
+  source_ref: "os config/emulators/atari5200.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:250;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:248"
   offers:
   - emulator: retroarch
     core: a5200
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:221"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:248"
   - emulator: retroarch
     core: atari800
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:222"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:249"
 - folder: atari7800
   extensions:
   - .7z
@@ -252,8 +262,8 @@ folders:
   - .zip
   core: prosystem
   emulator: retroarch
-  source_ref: "os config/emulators/atari7800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:227;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:226"
+  source_ref: "os config/emulators/atari7800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:254;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:253"
 - folder: atari800
   extensions:
   - .7z
@@ -270,8 +280,8 @@ folders:
   - .zip
   core: atari800
   emulator: retroarch
-  source_ref: "os config/emulators/atari800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:231;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:230"
+  source_ref: "os config/emulators/atari800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:258;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:257"
 - folder: atarijaguar
   extensions:
   - .abs
@@ -283,21 +293,21 @@ folders:
   - .rom
   core: virtualjaguar
   emulator: retroarch
-  source_ref: "os config/emulators/atarijaguar.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:696;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:689"
+  source_ref: "os config/emulators/atarijaguar.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:724;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:717"
   board_defaults:
     DEVICE=SM8250|SM8550|SM8650|SDM845:
       core: bigpemu-sa
       emulator: bigpemu
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:692"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:720"
   offers:
   - emulator: retroarch
     core: virtualjaguar
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:689"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:717"
   - emulator: bigpemu
     core: bigpemu-sa
     when: DEVICE SM8250|SM8550|SM8650|SDM845
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:692"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:720"
 - folder: atarilynx
   extensions:
   - .7z
@@ -307,19 +317,19 @@ folders:
   - .zip
   core: handy
   emulator: retroarch
-  source_ref: "os config/emulators/atarilynx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:706;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:699"
+  source_ref: "os config/emulators/atarilynx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:734;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:727"
   offers:
   - emulator: retroarch
     core: handy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:699"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:727"
   - emulator: retroarch
     core: beetle_lynx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:700"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:728"
   - emulator: mednafen
     core: lynx
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:703"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:731"
 - folder: atarist
   extensions:
   - .7z
@@ -332,15 +342,15 @@ folders:
   - .zip
   core: hatari
   emulator: retroarch
-  source_ref: "os config/emulators/atarist.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:236;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:234"
+  source_ref: "os config/emulators/atarist.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:264;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:261"
   offers:
   - emulator: retroarch
     core: hatari
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:234"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:261"
   - emulator: hatarisa
-    core: hatarisa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:235"
+    core: hatari-sa
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:263"
 - folder: atomiswave
   extensions:
   - .7z
@@ -350,28 +360,28 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "os config/emulators/atomiswave.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:256;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:252"
+  source_ref: "os config/emulators/atomiswave.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:284;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:280"
   board_defaults:
-    DEVICE=H700|RK3326|RK3399|RK3566|RK3588:
+    DEVICE=H700|RK3326|RK3562|RK3399|RK3566|RK3588:
       core: flycast2021
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:242"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:270"
     DEVICE=SDM845|SM8250|SM8550|SM8650|S922X:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:247"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:275"
   offers:
   - emulator: retroarch
     core: flycast2021
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588; DEVICE SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:242,249"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588; DEVICE SDM845|SM8250|SM8550|SM8650|S922X
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:270,277"
   - emulator: retroarch
     core: flycast
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:243,248,252"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:271,276,280"
   - emulator: flycast
     core: flycast-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:244,247,253"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:272,275,281"
   arcade: true
 - folder: bbcmicro
   extensions:
@@ -379,17 +389,8 @@ folders:
   - .ssd
   core: b2
   emulator: retroarch
-  source_ref: "os config/emulators/bbcmicro.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:146;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:145"
-- folder: bk
-  extensions:
-  - .bin
-  - .dsk
-  - .img
-  core: bk
-  emulator: retroarch
-  source_ref: "os config/emulators/bk.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:363;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:362"
+  source_ref: "os config/emulators/bbcmicro.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:168;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:167"
 - folder: c128
   extensions:
   - .bin
@@ -420,15 +421,15 @@ folders:
   - .zip
   core: vice_x128
   emulator: retroarch
-  source_ref: "os config/emulators/c128.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:271;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:269"
+  source_ref: "os config/emulators/c128.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:299;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:297"
   offers:
   - emulator: retroarch
     core: vice_x128
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:269"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:297"
   - emulator: vicesa
     core: x128
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:270"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:298"
 - folder: c16
   extensions:
   - .bin
@@ -459,15 +460,15 @@ folders:
   - .zip
   core: vice_xplus4
   emulator: retroarch
-  source_ref: "os config/emulators/c16.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:276;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:274"
+  source_ref: "os config/emulators/c16.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:304;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:302"
   offers:
   - emulator: retroarch
     core: vice_xplus4
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:274"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:302"
   - emulator: vicesa
     core: xplus4
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:275"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:303"
 - folder: c64
   extensions:
   - .bin
@@ -498,15 +499,15 @@ folders:
   - .zip
   core: vice_x64
   emulator: retroarch
-  source_ref: "os config/emulators/c64.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:281;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:279"
+  source_ref: "os config/emulators/c64.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:309;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:307"
   offers:
   - emulator: retroarch
     core: vice_x64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:279"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:307"
   - emulator: vicesa
     core: x64sc
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:280"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:308"
 - folder: cdi
   extensions:
   - .chd
@@ -514,8 +515,8 @@ folders:
   - .iso
   core: same_cdi
   emulator: retroarch
-  source_ref: "os config/emulators/cdi.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1334;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1333"
+  source_ref: "os config/emulators/cdi.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1395;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1394"
 - folder: channelf
   extensions:
   - .7z
@@ -524,8 +525,8 @@ folders:
   - .zip
   core: freechaf
   emulator: retroarch
-  source_ref: "os config/emulators/channelf.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:260;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:259"
+  source_ref: "os config/emulators/channelf.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:288;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:287"
 - folder: chip-8
   extensions:
   - .ch8
@@ -533,8 +534,8 @@ folders:
   - .xo8
   core: jaxe
   emulator: retroarch
-  source_ref: "os config/emulators/chip-8.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1063;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1062"
+  source_ref: "os config/emulators/chip-8.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1124;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1123"
 - folder: coleco
   name: colecovision
   extensions:
@@ -545,43 +546,39 @@ folders:
   - .zip
   core: gearcoleco
   emulator: retroarch
-  source_ref: "os config/emulators/colecovision.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:266;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:263"
+  source_ref: "os config/emulators/colecovision.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:294;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:291"
   offers:
   - emulator: retroarch
     core: gearcoleco
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:263"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:291"
   - emulator: retroarch
     core: bluemsx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:264"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:292"
   - emulator: retroarch
     core: smsplus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:265"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:293"
 - folder: cps1
   extensions:
   - .7z
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/cps1.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:302;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:293"
+  source_ref: "os config/emulators/cps1.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:325;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:321"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:293"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:321"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:294"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:322"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:295"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:323"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:296"
-  - emulator: AdvanceMame
-    core: AdvanceMame
-    when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:299"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:324"
   arcade: true
 - folder: cps2
   extensions:
@@ -589,25 +586,21 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/cps2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:314;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:305"
+  source_ref: "os config/emulators/cps2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:332;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:328"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:305"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:328"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:306"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:329"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:307"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:330"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:308"
-  - emulator: AdvanceMame
-    core: AdvanceMame
-    when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:311"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:331"
   arcade: true
 - folder: cps3
   extensions:
@@ -615,25 +608,21 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/cps3.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:326;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:317"
+  source_ref: "os config/emulators/cps3.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:339;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:335"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:317"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:335"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:318"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:336"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:319"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:337"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:320"
-  - emulator: AdvanceMame
-    core: AdvanceMame
-    when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:323"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:338"
   arcade: true
 - folder: daphne
   extensions:
@@ -641,23 +630,23 @@ folders:
   - .singe
   core: hypseus-singe
   emulator: hypseus-singe
-  source_ref: "os config/emulators/daphne.conf:5,6; os projects/ArchR/packages/virtual/emulators/package.mk:331;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:329"
+  source_ref: "os config/emulators/daphne.conf:5,6; os projects/ArchR/packages/virtual/emulators/package.mk:344;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:342"
   offers:
   - emulator: hypseus-singe
     core: hypseus-singe
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:329"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:342"
   - emulator: retroarch
     core: daphne
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:330"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:343"
   arcade: true
 - folder: doom
   extensions:
   - .doom
-  core: gzdoom-sa
+  core: gzdoom-arch
   emulator: gzdoom
-  source_ref: "os config/emulators/doom.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1405;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1404"
+  source_ref: "os config/emulators/doom.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1466;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1465"
 - folder: dreamcast
   extensions:
   - .cdi
@@ -667,28 +656,32 @@ folders:
   - .m3u
   core: flycast
   emulator: retroarch
-  source_ref: "os config/emulators/dreamcast.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:351;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:346"
+  source_ref: "os config/emulators/dreamcast.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:371;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:366"
   board_defaults:
-    DEVICE=H700|RK3326|RK3399|RK3566|RK3588:
+    DEVICE=RK3326:
+      core: flycast-sa
+      emulator: flycast
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:351"
+    DEVICE=H700|RK3562|RK3399|RK3566|RK3588:
       core: flycast2021
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:336"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:356"
     DEVICE=SDM845|SM8250|SM8550|SM8650|S922X:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:341"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:361"
   offers:
-  - emulator: retroarch
-    core: flycast2021
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588; DEVICE SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:336,343"
-  - emulator: retroarch
-    core: flycast
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:337,342,346"
   - emulator: flycast
     core: flycast-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:338,341,347"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:351,358,361,367"
+  - emulator: retroarch
+    core: flycast2021
+    when: DEVICE H700|RK3562|RK3399|RK3566|RK3588; DEVICE RK3326; DEVICE SDM845|SM8250|SM8550|SM8650|S922X
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:352,356,363"
+  - emulator: retroarch
+    core: flycast
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:353,357,362,366"
 - folder: easyrpg
   extensions:
   - .easyrpg
@@ -696,8 +689,8 @@ folders:
   - .zip
   core: easyrpg
   emulator: retroarch
-  source_ref: "os config/emulators/easyrpg.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:355;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:354"
+  source_ref: "os config/emulators/easyrpg.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:375;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:374"
 - folder: famicom
   extensions:
   - .7z
@@ -707,25 +700,25 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/famicom.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:375;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:366"
+  source_ref: "os config/emulators/famicom.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:391;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:382"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:366"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:382"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:367"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:383"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:368"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:384"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:369"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:385"
   - emulator: mednafen
     core: nes
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:372"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:388"
 - folder: fbneo
   name: fbn
   extensions:
@@ -733,30 +726,30 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/fbn.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:397;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:390"
+  source_ref: "os config/emulators/fbn.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:413;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:406"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:390"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:406"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:391"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:407"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:392"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:408"
   - emulator: retroarch
     core: mame2015
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:393"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:409"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:394"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:410"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:395"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:411"
   - emulator: retroarch
     core: fbalpha2019
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:396"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:412"
   arcade: true
 - folder: fds
   extensions:
@@ -765,25 +758,25 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/fds.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:387;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:378"
+  source_ref: "os config/emulators/fds.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:403;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:394"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:378"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:394"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:379"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:395"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:380"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:396"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:381"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:397"
   - emulator: mednafen
     core: nes
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:384"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:400"
 - folder: gameandwatch
   extensions:
   - .7z
@@ -791,15 +784,15 @@ folders:
   - .zip
   core: gw
   emulator: retroarch
-  source_ref: "os config/emulators/gameandwatch.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:411;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:409"
+  source_ref: "os config/emulators/gameandwatch.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:427;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:425"
   offers:
   - emulator: retroarch
     core: gw
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:409"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:425"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:410"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:426"
 - folder: gamecube
   extensions:
   - .ciso
@@ -812,29 +805,29 @@ folders:
   - .wbfs
   core: dolphin
   emulator: retroarch
-  source_ref: "os config/emulators/gamecube.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:592,597,603;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:602"
+  source_ref: "os config/emulators/gamecube.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:620,625,631;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:630"
   board_defaults:
     DEVICE=RK3399|SDM845|SM8250|SM8550|SM8650:
       core: dolphin-qt-gc
       emulator: dolphin
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:588"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:616"
     DEVICE=RK3566|RK3588|S922X:
       core: dolphin-sa-gc
       emulator: dolphin
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:595"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:623"
   offers:
   - emulator: dolphin
     core: dolphin-qt-gc
     when: DEVICE RK3399|SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:588"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:616"
   - emulator: dolphin
     core: dolphin-sa-gc
     when: DEVICE RK3399|SDM845|SM8250|SM8550|SM8650; DEVICE RK3566|RK3588|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:589,595"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:617,623"
   - emulator: retroarch
     core: dolphin
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:590,596,602"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:618,624,630"
 - folder: gamegear
   extensions:
   - .7z
@@ -843,25 +836,25 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "os config/emulators/gamegear.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:666;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:657"
+  source_ref: "os config/emulators/gamegear.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:694;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:685"
   offers:
   - emulator: retroarch
     core: gearsystem
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:657"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:685"
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:658"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:686"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:659"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:687"
   - emulator: retroarch
     core: smsplus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:660"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:688"
   - emulator: mednafen
     core: gg
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:663"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:691"
 - folder: gamegearh
   name: ggh
   extensions:
@@ -871,25 +864,25 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "os config/emulators/ggh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:678;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:669"
+  source_ref: "os config/emulators/ggh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:706;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:697"
   offers:
   - emulator: retroarch
     core: gearsystem
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:669"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:697"
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:670"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:698"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:671"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:699"
   - emulator: retroarch
     core: smsplus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:672"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:700"
   - emulator: mednafen
     core: gg
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:675"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:703"
 - folder: gb
   extensions:
   - .7z
@@ -898,41 +891,47 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os config/emulators/gb.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:433;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:414"
+  source_ref: "os config/emulators/gb.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:451;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:430"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:414"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:430"
   - emulator: retroarch
     core: sameboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:415"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:431"
   - emulator: retroarch
     core: gearboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:416"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:432"
   - emulator: retroarch
     core: tgbdual
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:417"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:433"
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:418"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:434"
+  - emulator: retroarch
+    core: arq_gba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:435"
+  - emulator: retroarch
+    core: armgba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:436"
   - emulator: retroarch
     core: vbam
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:419"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:437"
   - emulator: retroarch
     core: DoubleCherryGB
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:420"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:438"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:421"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:439"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:424"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:442"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:429"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:447"
 - folder: gba
   extensions:
   - .7z
@@ -940,45 +939,51 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os config/emulators/gba.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:495;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:466"
+  source_ref: "os config/emulators/gba.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:517;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:486"
   board_defaults:
-    DEVICE=RK3326:
+    DEVICE=RK3326|RK3562:
       core: gpsp
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:462"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:482"
   offers:
   - emulator: retroarch
     core: gpsp
-    when: DEVICE H700|RK3566|S922X; DEVICE RK3326; DEVICE RK3399|RK3588|SM8250|SM8550|SDM845
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:462,475,478"
+    when: DEVICE H700|RK3566|S922X; DEVICE RK3326|RK3562; DEVICE RK3399|RK3588|SM8250|SM8550|SDM845
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:482,497,500"
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:463,466"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:483,486"
+  - emulator: retroarch
+    core: arq_gba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:489"
+  - emulator: retroarch
+    core: armgba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:490"
   - emulator: retroarch
     core: vbam
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:469"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:491"
   - emulator: retroarch
     core: vba_next
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:470"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:492"
   - emulator: retroarch
     core: beetle_gba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:471"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:493"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:472"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:494"
   - emulator: nanoboyadvance
     core: nanoboyadvance-sa
     when: DEVICE RK3399|RK3588|SM8250|SM8550|SDM845; DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:479,482"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:501,504"
   - emulator: mednafen
     core: gba
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:487"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:509"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:492"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:514"
 - folder: gbah
   extensions:
   - .7z
@@ -986,36 +991,42 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os config/emulators/gbah.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:517;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:498"
+  source_ref: "os config/emulators/gbah.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:541;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:520"
   offers:
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:498"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:520"
+  - emulator: retroarch
+    core: arq_gba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:521"
+  - emulator: retroarch
+    core: armgba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:522"
   - emulator: retroarch
     core: vbam
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:499"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:523"
   - emulator: retroarch
     core: vba_next
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:500"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:524"
   - emulator: retroarch
     core: beetle_gba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:501"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:525"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:502"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:526"
   - emulator: retroarch
     core: gpsp
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:505"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:529"
   - emulator: mednafen
     core: gba
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650; DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:506,509"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650; DEVICE SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:530,533"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:514"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:538"
 - folder: gbav
   extensions:
   - .7z
@@ -1023,36 +1034,36 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os config/emulators/gbav.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:539;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:520"
+  source_ref: "os config/emulators/gbav.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:563;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:544"
   offers:
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:520"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:544"
   - emulator: retroarch
     core: vbam
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:521"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:545"
   - emulator: retroarch
     core: vba_next
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:522"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:546"
   - emulator: retroarch
     core: beetle_gba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:523"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:547"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:524"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:548"
   - emulator: retroarch
     core: gpsp
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:527"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:551"
   - emulator: mednafen
     core: gba
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550; DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:528,531"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550; DEVICE SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:552,555"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:536"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:560"
 - folder: gbc
   extensions:
   - .7z
@@ -1061,41 +1072,47 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os config/emulators/gbc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:560;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:542"
+  source_ref: "os config/emulators/gbc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:586;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:566"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:542"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:566"
   - emulator: retroarch
     core: sameboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:543"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:567"
   - emulator: retroarch
     core: gearboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:544"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:568"
   - emulator: retroarch
     core: tgbdual
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:545"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:569"
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:546"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:570"
+  - emulator: retroarch
+    core: arq_gba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:571"
+  - emulator: retroarch
+    core: armgba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:572"
   - emulator: retroarch
     core: vbam
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:547"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:573"
   - emulator: retroarch
     core: DoubleCherryGB
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:548"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:574"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:549"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:575"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:552"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:578"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:557"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:583"
 - folder: gbch
   extensions:
   - .7z
@@ -1104,41 +1121,47 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os config/emulators/gbch.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:581;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:563"
+  source_ref: "os config/emulators/gbch.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:609;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:589"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:563"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:589"
   - emulator: retroarch
     core: sameboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:564"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:590"
   - emulator: retroarch
     core: gearboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:565"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:591"
   - emulator: retroarch
     core: tgbdual
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:566"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:592"
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:567"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:593"
+  - emulator: retroarch
+    core: arq_gba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:594"
+  - emulator: retroarch
+    core: armgba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:595"
   - emulator: retroarch
     core: vbam
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:568"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:596"
   - emulator: retroarch
     core: DoubleCherryGB
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:569"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:597"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:570"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:598"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:573"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:601"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:578"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:606"
 - folder: gbh
   extensions:
   - .7z
@@ -1146,41 +1169,47 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os config/emulators/gbh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:454;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:436"
+  source_ref: "os config/emulators/gbh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:474;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:454"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:436"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:454"
   - emulator: retroarch
     core: sameboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:437"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:455"
   - emulator: retroarch
     core: gearboy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:438"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:456"
   - emulator: retroarch
     core: tgbdual
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:439"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:457"
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:440"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:458"
+  - emulator: retroarch
+    core: arq_gba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:459"
+  - emulator: retroarch
+    core: armgba
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:460"
   - emulator: retroarch
     core: vbam
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:441"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:461"
   - emulator: retroarch
     core: DoubleCherryGB
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:442"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:462"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:443"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:463"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:446"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:466"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:451"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:471"
 - folder: genesis
   extensions:
   - .7z
@@ -1192,22 +1221,22 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/genesis.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1088;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1080"
+  source_ref: "os config/emulators/genesis.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1149;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1141"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1080"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1141"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1081"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1142"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1082"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1143"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1085"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1146"
 - folder: genh
   extensions:
   - .7z
@@ -1219,22 +1248,22 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/genh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1099;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1091"
+  source_ref: "os config/emulators/genh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1160;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1152"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1091"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1152"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1092"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1153"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1093"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1154"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1096"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1157"
 - folder: gp32
   extensions:
   - .7z
@@ -1242,8 +1271,8 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "os config/emulators/gp32.conf:5,6; os projects/ArchR/packages/virtual/emulators/package.mk:1389;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1388"
+  source_ref: "os config/emulators/gp32.conf:5,6; os projects/ArchR/packages/virtual/emulators/package.mk:1450;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1449"
 - folder: intellivision
   extensions:
   - .7z
@@ -1253,23 +1282,23 @@ folders:
   - .zip
   core: freeintv
   emulator: retroarch
-  source_ref: "os config/emulators/intellivision.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:682;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:681"
+  source_ref: "os config/emulators/intellivision.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:710;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:709"
 - folder: ios
   extensions:
   - .app
   - .ipa
   core: touchhle-sa
   emulator: touchhle
-  source_ref: "os config/emulators/ios.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:359;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:358"
+  source_ref: "os config/emulators/ios.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:379;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:378"
 - folder: j2me
   extensions:
   - .jar
   core: freej2me
   emulator: retroarch
-  source_ref: "os config/emulators/j2me.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:686;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:685"
+  source_ref: "os config/emulators/j2me.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:714;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:713"
 - folder: mac
   name: macintosh
   extensions:
@@ -1280,38 +1309,38 @@ folders:
   - .zip
   core: minivmac
   emulator: retroarch
-  source_ref: "os config/emulators/macintosh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:406;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:405"
+  source_ref: "os config/emulators/macintosh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:422;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:421"
 - folder: mame
   extensions:
   - .7z
   - .zip
   core: mame2003_plus
   emulator: retroarch
-  source_ref: "os config/emulators/mame.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:720;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:713"
+  source_ref: "os config/emulators/mame.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:748;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:741"
   offers:
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:713"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:741"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:714"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:742"
   - emulator: retroarch
     core: mame2015
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:715"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:743"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:716"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:744"
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:717"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:745"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:718"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:746"
   - emulator: retroarch
     core: fbalpha2019
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:719"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:747"
   arcade: true
 - folder: mastersystem
   extensions:
@@ -1321,25 +1350,25 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "os config/emulators/mastersystem.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1111;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1102"
+  source_ref: "os config/emulators/mastersystem.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1172;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1163"
   offers:
   - emulator: retroarch
     core: gearsystem
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1102"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1163"
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1103"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1164"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1104"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1165"
   - emulator: retroarch
     core: smsplus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1105"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1166"
   - emulator: mednafen
     core: sms
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1108"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1169"
 - folder: megacd
   extensions:
   - .chd
@@ -1348,15 +1377,15 @@ folders:
   - .m3u
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/megacd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1077;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1075"
+  source_ref: "os config/emulators/megacd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1138;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1136"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1075"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1136"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1076"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1137"
 - folder: megadrive
   extensions:
   - .7z
@@ -1368,22 +1397,22 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/megadrive.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1122;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1114"
+  source_ref: "os config/emulators/megadrive.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1183;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1175"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1114"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1175"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1115"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1176"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1116"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1177"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1119"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1180"
 - folder: megadrive-japan
   extensions:
   - .7z
@@ -1395,22 +1424,22 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/megadrive-japan.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:731;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:723"
+  source_ref: "os config/emulators/megadrive-japan.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:759;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:751"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:723"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:751"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:724"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:752"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:725"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:753"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:728"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:756"
 - folder: megadriveh
   extensions:
   - .7z
@@ -1422,22 +1451,22 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/megadriveh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1133;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1125"
+  source_ref: "os config/emulators/megadriveh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1194;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1186"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1125"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1186"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1126"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1187"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1127"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1188"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1130"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1191"
 - folder: megaduck
   extensions:
   - .7z
@@ -1445,15 +1474,15 @@ folders:
   - .zip
   core: sameduck
   emulator: retroarch
-  source_ref: "os config/emulators/megaduck.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1137;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1136"
+  source_ref: "os config/emulators/megaduck.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1198;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1197"
 - folder: moonlight
   extensions:
   - .sh
   core: moonlight
   emulator: moonlight
-  source_ref: "os config/emulators/moonlight.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1419;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1418"
+  source_ref: "os config/emulators/moonlight.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1478;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1477"
 - folder: moto
   extensions:
   - .fd
@@ -1464,8 +1493,8 @@ folders:
   - .sap
   core: theodore
   emulator: retroarch
-  source_ref: "os config/emulators/moto.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1381;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1380"
+  source_ref: "os config/emulators/moto.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1442;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1441"
 - folder: mplayer
   extensions:
   - .3g2
@@ -1509,17 +1538,10 @@ folders:
   - .wmv
   - .wv
   - .ytb
-  core: mplayer
-  emulator: mplayer
-  source_ref: "os config/emulators/mplayer.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1411;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1408"
-  offers:
-  - emulator: mplayer
-    core: mplayer
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1408"
-  - emulator: retroarch
-    core: ffmpeg
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1410"
+  core: archplayer
+  emulator: archplayer
+  source_ref: "os config/emulators/mplayer.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1470;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1469"
 - folder: msx
   extensions:
   - .7z
@@ -1529,17 +1551,17 @@ folders:
   - .mx2
   - .rom
   - .zip
-  core: bluemsx
+  core: fmsx
   emulator: retroarch
-  source_ref: "os config/emulators/msx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:759;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:757"
+  source_ref: "os config/emulators/msx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:789;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:787"
   offers:
   - emulator: retroarch
-    core: bluemsx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:757"
-  - emulator: retroarch
     core: fmsx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:758"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:787"
+  - emulator: retroarch
+    core: bluemsx
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:788"
 - folder: msx2
   extensions:
   - .7z
@@ -1549,17 +1571,33 @@ folders:
   - .mx2
   - .rom
   - .zip
-  core: bluemsx
+  core: fmsx
   emulator: retroarch
-  source_ref: "os config/emulators/msx2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:764;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:762"
+  source_ref: "os config/emulators/msx2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:794;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:792"
   offers:
   - emulator: retroarch
-    core: bluemsx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:762"
-  - emulator: retroarch
     core: fmsx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:763"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:792"
+  - emulator: retroarch
+    core: bluemsx
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:793"
+- folder: music
+  extensions:
+  - .aac
+  - .flac
+  - .m3u
+  - .m3u8
+  - .m4a
+  - .mp3
+  - .ogg
+  - .opus
+  - .wav
+  - .wma
+  core: archplayer
+  emulator: archplayer
+  source_ref: "os config/emulators/music.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1474;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1473"
 - folder: n64
   extensions:
   - .7z
@@ -1569,26 +1607,31 @@ folders:
   - .zip
   core: mupen64plus_next
   emulator: retroarch
-  source_ref: "os config/emulators/n64.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:839;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:826"
+  source_ref: "os config/emulators/n64.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:885;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:867"
+  board_defaults:
+    DEVICE=RK3326|RK3562:
+      core: mupen64plus-arch
+      emulator: mupen64plus
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:863"
   offers:
+  - emulator: mupen64plus
+    core: mupen64plus-arch
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:863,877"
   - emulator: retroarch
     core: mupen64plus_next
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:826"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:864,867"
   - emulator: retroarch
     core: mupen64plus
     when: "if [ \"${PREFER_GLES}\" = \"yes\" ]; then"
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:829"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:872"
   - emulator: retroarch
     core: parallel_n64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:831"
-  - emulator: mupen64plus
-    core: mupen64plus-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:832"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:874"
   - emulator: daedalusx64
     core: daedalusx64-sa
     when: DEVICE SDM845|SM8250|SM8550
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:835"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:881"
 - folder: naomi
   extensions:
   - .7z
@@ -1598,73 +1641,77 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "os config/emulators/naomi.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:783;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:779"
+  source_ref: "os config/emulators/naomi.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:813;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:809"
   board_defaults:
-    DEVICE=H700|RK3326|RK3399|RK3566|RK3588:
+    DEVICE=H700|RK3326|RK3562|RK3399|RK3566|RK3588:
       core: flycast2021
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:769"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:799"
     DEVICE=SDM845|SM8250|SM8550|SM8650|S922X:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:774"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:804"
   offers:
   - emulator: retroarch
     core: flycast2021
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588; DEVICE SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:769,776"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588; DEVICE SDM845|SM8250|SM8550|SM8650|S922X
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:799,806"
   - emulator: retroarch
     core: flycast
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:770,775,779"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:800,805,809"
   - emulator: flycast
     core: flycast-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:771,774,780"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:801,804,810"
   arcade: true
 - folder: nds
   extensions:
   - .7z
   - .nds
   - .zip
-  core: drastic-sa
+  core: drastic-arch
   emulator: drastic
-  source_ref: "os config/emulators/nds.conf:3,7; os projects/ArchR/packages/virtual/emulators/package.mk:893;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:887"
+  source_ref: "os config/emulators/nds.conf:3,7; os projects/ArchR/packages/virtual/emulators/package.mk:954;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:903"
   board_defaults:
     DEVICE=SDM845|SM8250|SM8550:
       core: melonds-sa
       emulator: melonds
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:862"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:923"
     DEVICE=SM8650:
       core: melonds-sa
       emulator: melonds
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:871"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:932"
   offers:
+  - emulator: dsperate
+    core: dsperate-arch
+    when: DEVICE H700|RK3326|RK3562, DEVICE RK3326; DEVICE H700|RK3326|RK3562, DEVICE RK3562
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:895,900"
   - emulator: drastic
-    core: drastic-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:844,853,879,887"
+    core: drastic-arch
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:896,899,903,914,940,948"
   - emulator: melonds
     core: melonds-sa
-    when: DEVICE H700|RK3326; DEVICE RK3399|RK3566|RK3588; DEVICE S922X; DEVICE SDM845|SM8250|SM8550;
+    when: DEVICE H700|RK3326|RK3562; DEVICE RK3399|RK3566|RK3588; DEVICE S922X; DEVICE SDM845|SM8250|SM8550;
       DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:845,856,862,871,882"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:906,917,923,932,943"
   - emulator: retroarch
     core: melonds
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:846,854,864,873,880,888"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:907,915,925,934,941,949"
   - emulator: retroarch
     core: melondsds
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:847,855,865,874,881,889"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:908,916,926,935,942,950"
   - emulator: retroarch
     core: desmume
-    when: DEVICE H700|RK3326; DEVICE RK3399|RK3566|RK3588; DEVICE SDM845|SM8250|SM8550
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:848,857,866"
+    when: DEVICE H700|RK3326|RK3562; DEVICE RK3399|RK3566|RK3588; DEVICE SDM845|SM8250|SM8550
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:909,918,927"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:849,858,867,875,883,890"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:910,919,928,936,944,951"
   - emulator: skyemu
     core: skyemu-sa
     when: DEVICE SDM845|SM8250|SM8550; DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:863,872"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:924,933"
 - folder: ndsiware
   extensions:
   - .7z
@@ -1672,15 +1719,15 @@ folders:
   - .zip
   core: melondsds
   emulator: retroarch
-  source_ref: "os config/emulators/ndsiware.conf:3,7; os projects/ArchR/packages/virtual/emulators/package.mk:906;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:902"
+  source_ref: "os config/emulators/ndsiware.conf:3,7; os projects/ArchR/packages/virtual/emulators/package.mk:967;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:963"
   offers:
   - emulator: retroarch
     core: melondsds
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:898,902"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:959,963"
   - emulator: melonds
     core: melonds-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:899,903"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:960,964"
 - folder: neocd
   extensions:
   - .chd
@@ -1688,15 +1735,15 @@ folders:
   - .iso
   core: neocd
   emulator: retroarch
-  source_ref: "os config/emulators/neocd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:803;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:801"
+  source_ref: "os config/emulators/neocd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:833;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:831"
   offers:
   - emulator: retroarch
     core: neocd
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:801"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:831"
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:802"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:832"
 - folder: neogeo
   extensions:
   - .7z
@@ -1704,34 +1751,34 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/neogeo.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:798;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:786"
+  source_ref: "os config/emulators/neogeo.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:828;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:816"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:786"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:816"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:787"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:817"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:788"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:818"
   - emulator: retroarch
     core: fbalpha2019
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:789"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:819"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:790"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:820"
   - emulator: retroarch
     core: mame2015
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:791"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:821"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:792"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:822"
   - emulator: retroarch
     core: geolith
     when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:795"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:825"
 - folder: nes
   extensions:
   - .7z
@@ -1741,25 +1788,25 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/nes.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:918;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:909"
+  source_ref: "os config/emulators/nes.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:979;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:970"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:909"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:970"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:910"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:971"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:911"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:972"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:912"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:973"
   - emulator: mednafen
     core: nes
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:915"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:976"
 - folder: nesh
   extensions:
   - .7z
@@ -1769,25 +1816,25 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/nesh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:930;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:921"
+  source_ref: "os config/emulators/nesh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:991;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:982"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:921"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:982"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:922"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:983"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:923"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:984"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:924"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:985"
   - emulator: mednafen
     core: nesh
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:927"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:988"
 - folder: ngp
   extensions:
   - .7z
@@ -1796,19 +1843,19 @@ folders:
   - .zip
   core: beetle_ngp
   emulator: retroarch
-  source_ref: "os config/emulators/ngp.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:813;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:806"
+  source_ref: "os config/emulators/ngp.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:843;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:836"
   offers:
   - emulator: retroarch
     core: beetle_ngp
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:806"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:836"
   - emulator: retroarch
     core: race
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:807"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:837"
   - emulator: mednafen
     core: ngp
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:810"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:840"
 - folder: ngpc
   extensions:
   - .7z
@@ -1817,19 +1864,19 @@ folders:
   - .zip
   core: beetle_ngp
   emulator: retroarch
-  source_ref: "os config/emulators/ngpc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:823;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:816"
+  source_ref: "os config/emulators/ngpc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:853;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:846"
   offers:
   - emulator: retroarch
     core: beetle_ngp
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:816"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:846"
   - emulator: retroarch
     core: race
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:817"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:847"
   - emulator: mednafen
     core: ngp
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:820"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:850"
 - folder: odyssey
   name: odyssey2
   extensions:
@@ -1838,15 +1885,15 @@ folders:
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "os config/emulators/odyssey2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:934;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:933"
+  source_ref: "os config/emulators/odyssey2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:995;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:994"
 - folder: openbor
   extensions:
   - .pak
   core: OpenBOR
   emulator: OpenBOR
-  source_ref: "os config/emulators/openbor.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:938;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:937"
+  source_ref: "os config/emulators/openbor.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:999;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:998"
 - folder: palm
   extensions:
   - .img
@@ -1856,8 +1903,8 @@ folders:
   - .zip
   core: mu
   emulator: retroarch
-  source_ref: "os config/emulators/palm.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1385;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1384"
+  source_ref: "os config/emulators/palm.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1446;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1445"
 - folder: pc
   extensions:
   - .bat
@@ -1866,15 +1913,15 @@ folders:
   - .exe
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "os config/emulators/pc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:744;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:742"
+  source_ref: "os config/emulators/pc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:772;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:770"
   offers:
   - emulator: retroarch
     core: dosbox_pure
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:742"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:770"
   - emulator: retroarch
     core: dosbox_core
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:743"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:771"
 - folder: pc88
   name: pc-8800
   extensions:
@@ -1883,8 +1930,8 @@ folders:
   - .u88
   core: quasi88
   emulator: retroarch
-  source_ref: "os config/emulators/pc-8800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:942;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:941"
+  source_ref: "os config/emulators/pc-8800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1003;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1002"
 - folder: pc98
   name: pc-9800
   extensions:
@@ -1906,8 +1953,8 @@ folders:
   - .zip
   core: np2kai
   emulator: retroarch
-  source_ref: "os config/emulators/pc-9800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:946;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:945"
+  source_ref: "os config/emulators/pc-9800.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1007;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1006"
 - folder: pcengine
   extensions:
   - .7z
@@ -1916,26 +1963,26 @@ folders:
   - .zip
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/pcengine.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:958;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:949"
+  source_ref: "os config/emulators/pcengine.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1019;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1010"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:949"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1010"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:950"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1011"
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:951"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1012"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:954"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1015"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:955"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1016"
 - folder: pcenginecd
   extensions:
   - .ccd
@@ -1945,26 +1992,26 @@ folders:
   - .toc
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/pcenginecd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:970;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:961"
+  source_ref: "os config/emulators/pcenginecd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1031;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1022"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:961"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1022"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:962"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1023"
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:963"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1024"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:966"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1027"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:967"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1028"
 - folder: pcfx
   extensions:
   - .ccd
@@ -1973,16 +2020,16 @@ folders:
   - .toc
   core: beetle_pcfx
   emulator: retroarch
-  source_ref: "os config/emulators/pcfx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:979;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:973"
+  source_ref: "os config/emulators/pcfx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1040;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1034"
   offers:
   - emulator: retroarch
     core: beetle_pcfx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:973"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1034"
   - emulator: mednafen
     core: pcfx
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:976"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1037"
 - folder: pet
   extensions:
   - '.20'
@@ -2017,23 +2064,23 @@ folders:
   - .zip
   core: vice_xpet
   emulator: retroarch
-  source_ref: "os config/emulators/pet.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:285;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:284"
+  source_ref: "os config/emulators/pet.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:313;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:312"
 - folder: pico-8
   extensions:
   - .p8
   - .png
   core: pico8
   emulator: pico-8
-  source_ref: "os config/emulators/pico-8.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:984;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:982"
+  source_ref: "os config/emulators/pico-8.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1045;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1043"
   offers:
   - emulator: pico-8
     core: pico8
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:982"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1043"
   - emulator: retroarch
     core: fake08
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:983"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1044"
 - folder: pokemini
   extensions:
   - .7z
@@ -2041,16 +2088,16 @@ folders:
   - .zip
   core: pokemini
   emulator: retroarch
-  source_ref: "os config/emulators/pokemini.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1053;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1052"
+  source_ref: "os config/emulators/pokemini.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1114;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1113"
 - folder: ports
   extensions:
   - .appimage
   - .sh
   core: portmaster
   emulator: portmaster
-  source_ref: "os config/emulators/ports.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1397;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1394"
+  source_ref: "os config/emulators/ports.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1458;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1455"
 - folder: ps2
   extensions:
   - .bin
@@ -2064,8 +2111,8 @@ folders:
   - .nrg
   core: aethersx2-sa
   emulator: aethersx2
-  source_ref: "os config/emulators/ps2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1026;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1025"
+  source_ref: "os config/emulators/ps2.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1087;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1086"
 - folder: ps3
   extensions:
   - .m3u
@@ -2073,42 +2120,42 @@ folders:
   - .psn
   core: rpcs3-sa
   emulator: rpcs3
-  source_ref: "os config/emulators/ps3.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1035;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1034"
+  source_ref: "os config/emulators/ps3.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1096;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1095"
 - folder: psp
   extensions:
   - .chd
   - .cso
   - .iso
   - .pbp
-  core: ppsspp-sa
+  core: ppsspp-arch
   emulator: ppsspp
-  source_ref: "os config/emulators/psp.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1043;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1041"
+  source_ref: "os config/emulators/psp.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1104;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1102"
   offers:
   - emulator: ppsspp
-    core: ppsspp-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1041"
+    core: ppsspp-arch
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1102"
   - emulator: retroarch
     core: ppsspp
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1042"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1103"
 - folder: pspminis
   extensions:
   - .chd
   - .cso
   - .iso
   - .pbp
-  core: ppsspp-sa
+  core: ppsspp-arch
   emulator: ppsspp
-  source_ref: "os config/emulators/pspminis.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1049;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1047"
+  source_ref: "os config/emulators/pspminis.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1110;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1108"
   offers:
   - emulator: ppsspp
-    core: ppsspp-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1047"
+    core: ppsspp-arch
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1108"
   - emulator: retroarch
     core: ppsspp
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1048"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1109"
 - folder: psx
   extensions:
   - .bin
@@ -2124,41 +2171,41 @@ folders:
   - .toc
   core: pcsx_rearmed32
   emulator: retroarch
-  source_ref: "os config/emulators/psx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1020;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:989"
+  source_ref: "os config/emulators/psx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1081;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1050"
   board_defaults:
     DEVICE=RK3399|RK3588:
       core: pcsx_rearmed
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:993"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1054"
     DEVICE=S922X:
       core: pcsx_rearmed
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1014"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1075"
   offers:
   - emulator: retroarch
     core: pcsx_rearmed32
-    when: DEVICE H700|RK3326; DEVICE RK3399|RK3588; DEVICE RK3566; DEVICE SDM845|SM8250|SM8550
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:989,994,999,1003"
+    when: DEVICE H700|RK3326|RK3562; DEVICE RK3399|RK3588; DEVICE RK3566; DEVICE SDM845|SM8250|SM8550
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1050,1055,1060,1064"
   - emulator: retroarch
     core: pcsx_rearmed
-    when: DEVICE H700|RK3326; DEVICE RK3399|RK3588; DEVICE RK3566; DEVICE S922X; DEVICE SDM845|SM8250|SM8550;
+    when: DEVICE H700|RK3326|RK3562; DEVICE RK3399|RK3588; DEVICE RK3566; DEVICE S922X; DEVICE SDM845|SM8250|SM8550;
       DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:990,993,1000,1004,1009,1014"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1051,1054,1061,1065,1070,1075"
   - emulator: retroarch
     core: beetle_psx
     when: DEVICE RK3399|RK3588; DEVICE S922X; DEVICE SDM845|SM8250|SM8550; DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:995,1005,1010,1015"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1056,1066,1071,1076"
   - emulator: mednafen
     core: psx
     when: DEVICE RK3399|RK3588; DEVICE SDM845|SM8250|SM8550; DEVICE SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:996,1006,1011"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1057,1067,1072"
   - emulator: duckstation
     core: duckstation-sa
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1018"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1079"
   - emulator: retroarch
     core: swanstation
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1019"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1080"
 - folder: satellaview
   extensions:
   - .7z
@@ -2171,76 +2218,57 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/satellaview.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1282;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1278"
+  source_ref: "os config/emulators/satellaview.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1343;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1339"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1278"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1339"
   - emulator: retroarch
     core: snes9x2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1279"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1340"
   - emulator: retroarch
     core: snes9x2002
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1280"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1341"
   - emulator: retroarch
     core: snes9x2005_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1281"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1342"
 - folder: saturn
   extensions:
   - .chd
   - .cue
   - .iso
   - .zip
-  core: yabasanshiro-sa
+  core: yabasanshiro-arch
   emulator: yabasanshiro
-  source_ref: "os config/emulators/saturn.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1163;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1142"
+  source_ref: "os config/emulators/saturn.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1224;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1203"
   board_defaults:
     TARGET_ARCH=x86_64:
       core: yabasanshiro
       emulator: retroarch
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1146"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1207"
   offers:
   - emulator: yabasanshiro
-    core: yabasanshiro-sa
+    core: yabasanshiro-arch
     when: TARGET_ARCH aarch64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1142"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1203"
   - emulator: retroarch
     core: yabasanshiro
     when: TARGET_ARCH aarch64; TARGET_ARCH x86_64
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1143,1146"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1204,1207"
   - emulator: retroarch
     core: beetle_saturn
     when: DEVICE RK3588; DEVICE S922X; DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1151,1155,1160"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1212,1216,1221"
   - emulator: mednafen
     core: ss
     when: DEVICE RK3588; DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1152,1157"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1213,1218"
   - emulator: retroarch
     core: kronos
     when: DEVICE SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1156"
-- folder: screenshots
-  name: imageviewer
-  extensions:
-  - .avi
-  - .bmp
-  - .gif
-  - .hdr
-  - .jpeg
-  - .jpg
-  - .mkv
-  - .mp4
-  - .pdf
-  - .pgm
-  - .pic
-  - .png
-  - .ppm
-  - .psd
-  - .tga
-  source_ref: "os config/emulators/imageviewer.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1425"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1217"
 - folder: scv
   extensions:
   - '.0'
@@ -2250,8 +2278,8 @@ folders:
   - .zip
   core: emuscv
   emulator: retroarch
-  source_ref: "os config/emulators/scv.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1373;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1372"
+  source_ref: "os config/emulators/scv.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1434;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1433"
 - folder: sega32x
   extensions:
   - .32x
@@ -2262,8 +2290,8 @@ folders:
   - .zip
   core: picodrive
   emulator: retroarch
-  source_ref: "os config/emulators/sega32x.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1067;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1066"
+  source_ref: "os config/emulators/sega32x.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1128;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1127"
 - folder: segacd
   extensions:
   - .chd
@@ -2272,22 +2300,22 @@ folders:
   - .m3u
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/segacd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1072;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1070"
+  source_ref: "os config/emulators/segacd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1133;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1131"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1070"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1131"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1071"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1132"
 - folder: segamodel3
   extensions:
   - .zip
   core: supermodel-sa
   emulator: supermodel
-  source_ref: "os config/emulators/segamodel3.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:737;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:736"
+  source_ref: "os config/emulators/segamodel3.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:765;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:764"
   arcade: true
 - folder: sfc
   extensions:
@@ -2299,35 +2327,35 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/sfc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1275;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1256"
+  source_ref: "os config/emulators/sfc.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1336;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1317"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1256"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1317"
   - emulator: retroarch
     core: snes9x2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1257"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1318"
   - emulator: retroarch
     core: snes9x2002
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1258"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1319"
   - emulator: retroarch
     core: snes9x2005_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1259"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1320"
   - emulator: retroarch
     core: beetle_supafaust
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1260"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1321"
   - emulator: retroarch
     core: bsnes_mercury_performance
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1263"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1324"
   - emulator: retroarch
     core: bsnes
     when: DEVICE RK3399|RK3588|SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1266"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1327"
   - emulator: retroarch
     core: bsnes_hd_beta
     when: DEVICE RK3399|RK3588|SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1267"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1328"
 - folder: sg-1000
   extensions:
   - .7z
@@ -2336,18 +2364,18 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "os config/emulators/sg-1000.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1177;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1174"
+  source_ref: "os config/emulators/sg-1000.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1238;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1235"
   offers:
   - emulator: retroarch
     core: gearsystem
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1174"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1235"
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1175"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1236"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1176"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1237"
 - folder: sgfx
   name: supergrafx
   extensions:
@@ -2360,23 +2388,23 @@ folders:
   - .zip
   core: beetle_supergrafx
   emulator: retroarch
-  source_ref: "os config/emulators/supergrafx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1209;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1201"
+  source_ref: "os config/emulators/supergrafx.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1270;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1262"
   offers:
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1201"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1262"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1202"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1263"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1205"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1266"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1206"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1267"
 - folder: snes
   extensions:
   - .7z
@@ -2387,45 +2415,45 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/snes.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1231;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1212"
+  source_ref: "os config/emulators/snes.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1292;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1273"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1212"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1273"
   - emulator: retroarch
     core: snes9x2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1213"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1274"
   - emulator: retroarch
     core: snes9x2002
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1214"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1275"
   - emulator: retroarch
     core: snes9x2005_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1215"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1276"
   - emulator: retroarch
     core: beetle_supafaust
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1216"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1277"
   - emulator: retroarch
     core: bsnes_mercury_accuracy
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1217,1239,1261"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1278,1300,1322"
   - emulator: retroarch
     core: bsnes_mercury_balanced
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1218,1240,1262"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1279,1301,1323"
   - emulator: retroarch
     core: bsnes_mercury_performance
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1219"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1280"
   - emulator: retroarch
     core: bsnes
     when: DEVICE RK3399|RK3588|SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1222"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1283"
   - emulator: retroarch
     core: bsnes_hd_beta
     when: DEVICE RK3399|RK3588|SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1223"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1284"
   - emulator: mednafen
     core: snes_faust
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1228,1272"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1289,1333"
 - folder: snesh
   extensions:
   - .7z
@@ -2436,39 +2464,39 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/snesh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1253;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1234"
+  source_ref: "os config/emulators/snesh.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1314;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1295"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1234"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1295"
   - emulator: retroarch
     core: snes9x2010
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1235"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1296"
   - emulator: retroarch
     core: snes9x2002
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1236"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1297"
   - emulator: retroarch
     core: snes9x2005_plus
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1237"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1298"
   - emulator: retroarch
     core: beetle_supafaust
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1238"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1299"
   - emulator: retroarch
     core: bsnes_mercury_performance
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1241"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1302"
   - emulator: retroarch
     core: bsnes
     when: DEVICE RK3399|RK3588|SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1244"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1305"
   - emulator: retroarch
     core: bsnes_hd_beta
     when: DEVICE RK3399|RK3588|SDM845|SM8250|SM8550|SM8650|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1245"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1306"
   - emulator: mednafen
     core: snes_faust
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1250"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1311"
 - folder: snesmsu1
   extensions:
   - .7z
@@ -2479,26 +2507,26 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/snesmsu1.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:754;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:747"
+  source_ref: "os config/emulators/snesmsu1.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:782;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:775"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:747"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:775"
   - emulator: retroarch
     core: beetle_supafaust
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:748"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:776"
   - emulator: mednafen
     core: snes_faust
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:751"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:779"
 - folder: st-v
   extensions:
   - .zip
   core: ss
   emulator: mednafen
-  source_ref: "os config/emulators/st-v.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1171;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1168"
+  source_ref: "os config/emulators/st-v.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1232;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1229"
   arcade: true
 - folder: sufami
   extensions:
@@ -2507,8 +2535,8 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/sufami.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1286;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1285"
+  source_ref: "os config/emulators/sufami.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1347;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1346"
 - folder: supervision
   extensions:
   - .7z
@@ -2516,8 +2544,8 @@ folders:
   - .zip
   core: potator
   emulator: retroarch
-  source_ref: "os config/emulators/supervision.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1290;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1289"
+  source_ref: "os config/emulators/supervision.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1351;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1350"
 - folder: tg16
   extensions:
   - .7z
@@ -2526,26 +2554,26 @@ folders:
   - .zip
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/tg16.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1310;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1301"
+  source_ref: "os config/emulators/tg16.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1371;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1362"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1301"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1362"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1302"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1363"
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1303"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1364"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1306"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1367"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1307"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1368"
 - folder: tg16cd
   extensions:
   - .ccd
@@ -2555,33 +2583,33 @@ folders:
   - .toc
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/tg16cd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1322;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1313"
+  source_ref: "os config/emulators/tg16cd.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1383;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1374"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1313"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1374"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1314"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1375"
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1315"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1376"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1318"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1379"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1319"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1380"
 - folder: tic-80
   extensions:
   - .tic
   core: tic80
   emulator: retroarch
-  source_ref: "os config/emulators/tic-80.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1294;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1293"
+  source_ref: "os config/emulators/tic-80.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1355;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1354"
 - folder: triforce
   extensions:
   - .ciso
@@ -2594,16 +2622,16 @@ folders:
   - .wbfs
   core: dolphin-qt-gc
   emulator: dolphin
-  source_ref: "os config/emulators/triforce.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:612;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:610"
+  source_ref: "os config/emulators/triforce.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:640;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:638"
   arcade: true
 - folder: uzebox
   extensions:
   - .uze
   core: uzem
   emulator: retroarch
-  source_ref: "os config/emulators/uzebox.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1326;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1325"
+  source_ref: "os config/emulators/uzebox.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1387;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1386"
 - folder: vectrex
   extensions:
   - .7z
@@ -2613,8 +2641,8 @@ folders:
   - .zip
   core: vecx
   emulator: retroarch
-  source_ref: "os config/emulators/vectrex.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1330;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1329"
+  source_ref: "os config/emulators/vectrex.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1391;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1390"
 - folder: vic20
   extensions:
   - '.20'
@@ -2649,15 +2677,15 @@ folders:
   - .zip
   core: vice_xvic
   emulator: retroarch
-  source_ref: "os config/emulators/vic20.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:290;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:288"
+  source_ref: "os config/emulators/vic20.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:318;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:316"
   offers:
   - emulator: retroarch
     core: vice_xvic
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:288"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:316"
   - emulator: vicesa
     core: xvic
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:289"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:317"
 - folder: videopac
   extensions:
   - .7z
@@ -2665,15 +2693,15 @@ folders:
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "os config/emulators/videopac.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1338;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1337"
+  source_ref: "os config/emulators/videopac.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1399;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1398"
 - folder: vircon32
   extensions:
   - .v32
   core: vircon32
   emulator: retroarch
-  source_ref: "os config/emulators/vircon32.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1377;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1376"
+  source_ref: "os config/emulators/vircon32.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1438;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1437"
 - folder: virtualboy
   extensions:
   - .7z
@@ -2681,24 +2709,24 @@ folders:
   - .zip
   core: beetle_vb
   emulator: retroarch
-  source_ref: "os config/emulators/virtualboy.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1347;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1341"
+  source_ref: "os config/emulators/virtualboy.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1408;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1402"
   offers:
   - emulator: retroarch
     core: beetle_vb
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1341"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1402"
   - emulator: mednafen
     core: vb
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1344"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1405"
 - folder: wasm4
   extensions:
   - .wasm
   - .wat
   core: wasm4
   emulator: retroarch
-  source_ref: "os config/emulators/wasm4.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1298;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1297"
+  source_ref: "os config/emulators/wasm4.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1359;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1358"
 - folder: wii
   extensions:
   - .ciso
@@ -2712,29 +2740,29 @@ folders:
   - .wbfs
   core: dolphin
   emulator: retroarch
-  source_ref: "os config/emulators/wii.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:626,634,642;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:640"
+  source_ref: "os config/emulators/wii.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:654,662,670;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:668"
   board_defaults:
     DEVICE=RK3399|SDM845|SM8250|SM8550|SM8650:
       core: dolphin-qt-wii
       emulator: dolphin
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:620"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:648"
     DEVICE=RK3566|RK3588|S922X:
       core: dolphin-sa-wii
       emulator: dolphin
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:630"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:658"
   offers:
   - emulator: dolphin
     core: dolphin-qt-wii
     when: DEVICE RK3399|SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:620"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:648"
   - emulator: dolphin
     core: dolphin-sa-wii
     when: DEVICE RK3399|SDM845|SM8250|SM8550|SM8650; DEVICE RK3566|RK3588|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:622,630"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:650,658"
   - emulator: retroarch
     core: dolphin
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:624,632,640"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:652,660,668"
 - folder: wiiu
   extensions:
   - .rpx
@@ -2743,8 +2771,8 @@ folders:
   - .wux
   core: cemu-sa
   emulator: cemu
-  source_ref: "os config/emulators/wiiu.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:651;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:650"
+  source_ref: "os config/emulators/wiiu.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:679;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:678"
 - folder: wiiware
   extensions:
   - .ciso
@@ -2758,36 +2786,36 @@ folders:
   - .wbfs
   core: dolphin
   emulator: retroarch
-  source_ref: "os config/emulators/wiiware.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:627,635,643;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:641"
+  source_ref: "os config/emulators/wiiware.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:655,663,671;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:669"
   board_defaults:
     DEVICE=RK3399|SDM845|SM8250|SM8550|SM8650:
       core: dolphin-qt-wii
       emulator: dolphin
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:621"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:649"
     DEVICE=RK3566|RK3588|S922X:
       core: dolphin-sa-wii
       emulator: dolphin
-      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:631"
+      source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:659"
   offers:
   - emulator: dolphin
     core: dolphin-qt-wii
     when: DEVICE RK3399|SDM845|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:621"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:649"
   - emulator: dolphin
     core: dolphin-sa-wii
     when: DEVICE RK3399|SDM845|SM8250|SM8550|SM8650; DEVICE RK3566|RK3588|S922X
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:623,631"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:651,659"
   - emulator: retroarch
     core: dolphin
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:625,633,641"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:653,661,669"
 - folder: windows
   extensions:
   - .sh
   core: wine
   emulator: wine
-  source_ref: "os config/emulators/windows.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1401;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1400"
+  source_ref: "os config/emulators/windows.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1462;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1461"
 - folder: wonderswan
   extensions:
   - .7z
@@ -2796,16 +2824,16 @@ folders:
   - .zip
   core: beetle_wswan
   emulator: retroarch
-  source_ref: "os config/emulators/wonderswan.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1356;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1350"
+  source_ref: "os config/emulators/wonderswan.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1417;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1411"
   offers:
   - emulator: retroarch
     core: beetle_wswan
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1350"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1411"
   - emulator: mednafen
     core: wswan
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1353"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1414"
 - folder: wonderswancolor
   extensions:
   - .7z
@@ -2814,16 +2842,16 @@ folders:
   - .zip
   core: beetle_wswan
   emulator: retroarch
-  source_ref: "os config/emulators/wonderswancolor.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1365;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1359"
+  source_ref: "os config/emulators/wonderswancolor.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1426;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1420"
   offers:
   - emulator: retroarch
     core: beetle_wswan
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1359"
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1420"
   - emulator: mednafen
     core: wswan
-    when: DEVICE H700|RK3326|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
-    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1362"
+    when: DEVICE H700|RK3326|RK3562|RK3399|RK3566|RK3588|SM8250|SM8550|SM8650
+    source_ref: "os projects/ArchR/packages/virtual/emulators/package.mk:1423"
 - folder: x1
   extensions:
   - .2d
@@ -2841,8 +2869,8 @@ folders:
   - .zip
   core: x1
   emulator: retroarch
-  source_ref: "os config/emulators/x1.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1181;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1180"
+  source_ref: "os config/emulators/x1.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1242;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1241"
 - folder: x68000
   extensions:
   - .2hd
@@ -2859,15 +2887,15 @@ folders:
   - .zip
   core: px68k
   emulator: retroarch
-  source_ref: "os config/emulators/x68000.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1369;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1368"
+  source_ref: "os config/emulators/x68000.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1430;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1429"
 - folder: xbox
   extensions:
   - .iso
   core: xemu-sa
   emulator: xemu
-  source_ref: "os config/emulators/xbox.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1187;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1186"
+  source_ref: "os config/emulators/xbox.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1248;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1247"
 - folder: zmachine
   extensions:
   - .dat
@@ -2880,8 +2908,8 @@ folders:
   - .zip
   core: mojozork
   emulator: retroarch
-  source_ref: "os config/emulators/zmachine.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:710;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:709"
+  source_ref: "os config/emulators/zmachine.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:738;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:737"
 - folder: zx81
   extensions:
   - .7z
@@ -2891,8 +2919,8 @@ folders:
   - .zip
   core: "81"
   emulator: retroarch
-  source_ref: "os config/emulators/zx81.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1198;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1197"
+  source_ref: "os config/emulators/zx81.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1259;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1258"
 - folder: zxspectrum
   extensions:
   - .7z
@@ -2906,5 +2934,5 @@ folders:
   - .zip
   core: fuse
   emulator: retroarch
-  source_ref: "os config/emulators/zxspectrum.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1194;\
-    \ os projects/ArchR/packages/virtual/emulators/package.mk:1193"
+  source_ref: "os config/emulators/zxspectrum.conf:6,7; os projects/ArchR/packages/virtual/emulators/package.mk:1255;\
+    \ os projects/ArchR/packages/virtual/emulators/package.mk:1254"

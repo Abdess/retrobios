@@ -325,22 +325,22 @@ class CommittedData(unittest.TestCase):
 # the files of every GBA core, FBNeo's 3,472 data files among them.
 KNOWN_UNRESOLVED = {
     # Not an emulator: a frontend, a shell, a player, a launcher, a store.
-    **dict.fromkeys(["crisp game lib", "exodos", "external", "ffplay", "flatpak", "gmloader",
-                     "heroic", "idtech", "libretro", "mplayer", "mreader landscape", "mugen",
-                     "native", "odcommander", "os-shell", "port", "portmaster", "ports",
+    **dict.fromkeys(["archplayer", "crisp game lib", "exodos", "external", "ffplay", "flatpak",
+                     "gmloader", "heroic", "idtech", "libretro", "mplayer", "mreader landscape",
+                     "mugen", "native", "odcommander", "os-shell", "port", "portmaster", "ports",
                      "powerbomberman", "quiverlauncher", "sh", "steam", "vaixterm", "wasabi",
                      "windows", "wine", "wine-tkg"], "not an emulator"),
     # A launcher mode or an argument: the program depends on the folder.
-    **dict.fromkeys(["standalone", "standalone-2021", "standalone-nobios",
-                     "standalone-pirry-nobios", "standalone-r7", "standalone-vulkan", "Normal",
-                     "coco3", "dragon32"], "launcher mode, the program depends on the folder"),
+    **dict.fromkeys(["standalone", "standalone-nobios", "standalone-pirry-nobios",
+                     "standalone-r7", "standalone-vulkan", "Normal", "coco3", "dragon32"],
+                    "launcher mode, the program depends on the folder"),
     # An emulator no profile documents yet.
-    **dict.fromkeys(["exa", "gloopy", "gp32emu", "km_ludicrousn64_2k22_xtreme_amped",
-                     "libgametank", "ludicrousn64_xtreme32", "mametiger", "memu", "onscripter-sa",
-                     "ryubing", "zc250x"], "no profile yet"),
+    **dict.fromkeys(["km_ludicrousn64_2k22_xtreme_amped", "libgametank",
+                     "ludicrousn64_xtreme32", "mametiger", "onscripter-sa", "ryubing", "zc250x"],
+                    "no profile yet"),
     # The program's profile declares no system of the folder, or the folder
     # has none: MAME documents no GameKing ROM.
-    **dict.fromkeys(["gameking", "gamekin3", "ctvboy", "gaelco", "namco3xx"],
+    **dict.fromkeys(["gameking", "gamekin3", "ctvboy"],
                     "the program's profile lacks the system"),
     # Not settled: two builds by host, a binary the OS tree lacks, a fork
     # whose required files differ, a shell variable the scraper kept.

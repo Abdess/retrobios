@@ -1,6 +1,6 @@
 platform: retroarch
 source: https://buildbot.libretro.com/nightly/
-scraped_at: '2026-11-09T04:38:04Z'
+scraped_at: '2026-12-30T23:05:43Z'
 targets:
   linux-x86_64:
     architecture: x86_64
@@ -20,11 +20,13 @@ targets:
     - azahar
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -46,6 +48,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - desmume
     - desmume2015
     - dice
@@ -61,6 +64,7 @@ targets:
     - easyrpg
     - ecwolf
     - eduke32
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha
@@ -73,19 +77,23 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
     - fsuae
+    - funacan
     - fuse
     - galaksija
     - gam4980
     - gambatte
     - gametank
+    - gba_ds
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -93,6 +101,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -111,6 +120,8 @@ targets:
     - jumpnbump
     - kronos
     - linuxloader
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -199,6 +210,7 @@ targets:
     - reminiscence
     - remotejoy
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -207,6 +219,7 @@ targets:
     - sameboy
     - sameduck
     - scummvm
+    - shadps4
     - skyemu
     - smsplus
     - snes9x
@@ -259,6 +272,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xemu
     - xenia_edge
     - xrick
@@ -285,6 +299,7 @@ targets:
     - blastem
     - bluemsx
     - boom3
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -303,6 +318,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - desmume
     - dice
     - dingooemu
@@ -325,12 +341,14 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
     - fsuae
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -338,6 +356,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -345,6 +364,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -492,6 +512,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -516,6 +537,7 @@ targets:
     - blastem
     - bluemsx
     - boom3
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -536,6 +558,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - desmume
     - desmume2015
     - dice
@@ -550,6 +573,7 @@ targets:
     - easyrpg
     - ecwolf
     - eduke32
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha2012
@@ -561,19 +585,23 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
     - fsuae
+    - funacan
     - fuse
     - galaksija
     - gam4980
     - gambatte
     - gametank
+    - gba_ds
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -581,6 +609,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -598,6 +627,8 @@ targets:
     - jumpnbump
     - kronos
     - linuxloader
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -652,9 +683,11 @@ targets:
     - openlara
     - openmsx
     - opera
+    - panda3ds
     - parallel_dc
     - parallel_n64
     - pcee2
+    - pcem
     - pcsx2
     - pcsx_rearmed
     - pd777
@@ -680,12 +713,14 @@ targets:
     - reminiscence
     - remotejoy
     - retro8
+    - riverhorse
     - rpcs3
     - rust_dos
     - rustynes
     - same_cdi
     - sameduck
     - scummvm
+    - shadps4
     - skyemu
     - smsplus
     - snes9x
@@ -736,11 +771,13 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xemu
     - xenia_edge
     - xrick
     - yabasanshiro
     - yabause
+    - ymir
   linux-armhf:
     architecture: armhf
     cores:
@@ -963,11 +1000,13 @@ targets:
     - azahar
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -1004,6 +1043,7 @@ targets:
     - easyrpg
     - ecwolf
     - eduke32
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha
@@ -1016,18 +1056,22 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
     - gambatte
     - gametank
+    - gba_ds
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -1035,6 +1079,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -1053,6 +1098,8 @@ targets:
     - jumpnbump
     - kronos
     - linuxloader
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -1140,6 +1187,7 @@ targets:
     - reminiscence
     - remotejoy
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -1148,6 +1196,7 @@ targets:
     - sameboy
     - sameduck
     - scummvm
+    - shadps4
     - skyemu
     - smsplus
     - snes9x
@@ -1199,6 +1248,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xemu
     - xenia_edge
     - xrick
@@ -1221,11 +1271,13 @@ targets:
     - atari800
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -1266,11 +1318,13 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -1278,6 +1332,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -1285,6 +1340,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -1429,6 +1485,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -1451,10 +1508,12 @@ targets:
     - azahar
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -1475,6 +1534,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - daphne
     - desmume
     - desmume2015
@@ -1491,6 +1551,7 @@ targets:
     - easyrpg
     - ecwolf
     - eduke32
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha
@@ -1504,18 +1565,22 @@ targets:
     - ffmpeg
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
     - gambatte
     - gametank
+    - gba_ds
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -1523,6 +1588,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -1539,9 +1605,12 @@ targets:
     - jaxe
     - jollycv
     - jumpnbump
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
+    - mame
     - mame2000
     - mame2003
     - mame2003_midway
@@ -1598,6 +1667,7 @@ targets:
     - parallel_dc
     - parallel_n64
     - pcee2
+    - pcem
     - pcsx2
     - pcsx_rearmed
     - pd777
@@ -1623,6 +1693,7 @@ targets:
     - radio
     - reminiscence
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -1679,9 +1750,12 @@ targets:
     - vitaquake2-rogue
     - vitaquake2-xatrix
     - vitaquake2-zaero
+    - vitaquake3
     - wasm4
     - wqxemu
     - x1
+    - x16emu
+    - xemu
     - xenia_edge
     - xrick
     - yabasanshiro
@@ -1703,10 +1777,12 @@ targets:
     - atari800
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -1724,6 +1800,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - daphne
     - desmume
     - desmume2015
@@ -1752,11 +1829,13 @@ targets:
     - ffmpeg
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -1764,6 +1843,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -1771,6 +1851,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -1788,6 +1869,7 @@ targets:
     - lowresnx
     - lutro
     - m2000
+    - mame
     - mame2000
     - mame2003
     - mame2003_midway
@@ -1840,6 +1922,7 @@ targets:
     - opera
     - parallel_dc
     - parallel_n64
+    - pcem
     - pcsx_rearmed
     - pd777
     - picodrive
@@ -1864,6 +1947,7 @@ targets:
     - radio
     - reminiscence
     - retro8
+    - riverhorse
     - romcleaner
     - rust_dos
     - rustynes
@@ -1917,9 +2001,11 @@ targets:
     - vitaquake2-rogue
     - vitaquake2-xatrix
     - vitaquake2-zaero
+    - vitaquake3
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -1940,10 +2026,12 @@ targets:
     - atari800
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -1964,6 +2052,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - daphne
     - desmume
     - desmume2015
@@ -1992,11 +2081,13 @@ targets:
     - ffmpeg
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -2004,6 +2095,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -2011,6 +2103,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -2028,6 +2121,7 @@ targets:
     - lowresnx
     - lutro
     - m2000
+    - mame
     - mame2000
     - mame2003
     - mame2003_midway
@@ -2080,9 +2174,11 @@ targets:
     - oberon
     - openlara
     - opera
+    - panda3ds
     - parallel_dc
     - parallel_n64
     - pcee2
+    - pcem
     - pcsx2
     - pcsx_rearmed
     - pd777
@@ -2108,6 +2204,7 @@ targets:
     - radio
     - reminiscence
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -2163,9 +2260,12 @@ targets:
     - vitaquake2-rogue
     - vitaquake2-xatrix
     - vitaquake2-zaero
+    - vitaquake3
     - wasm4
     - wqxemu
     - x1
+    - x16emu
+    - xemu
     - xenia_edge
     - xrick
     - yabasanshiro
@@ -2187,10 +2287,12 @@ targets:
     - atari800
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -2208,6 +2310,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - daphne
     - desmume
     - desmume2015
@@ -2236,11 +2339,13 @@ targets:
     - ffmpeg
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -2248,6 +2353,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -2255,6 +2361,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -2323,6 +2430,7 @@ targets:
     - opera
     - parallel_dc
     - parallel_n64
+    - pcem
     - pcsx_rearmed
     - pd777
     - picodrive
@@ -2397,9 +2505,11 @@ targets:
     - vitaquake2-rogue
     - vitaquake2-xatrix
     - vitaquake2-zaero
+    - vitaquake3
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -2421,11 +2531,13 @@ targets:
     - azahar
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -2444,6 +2556,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - daphne
     - desmume
     - desmume2015
@@ -2459,6 +2572,7 @@ targets:
     - doukutsu_rs
     - easyrpg
     - ecwolf
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha2012
@@ -2471,11 +2585,13 @@ targets:
     - ffmpeg
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -2483,6 +2599,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -2490,6 +2607,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -2507,6 +2625,8 @@ targets:
     - jaxe
     - jollycv
     - jumpnbump
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -2562,6 +2682,7 @@ targets:
     - parallel_dc
     - parallel_n64
     - pcee2
+    - pcem
     - pcsx2
     - pcsx_rearmed
     - pd777
@@ -2588,6 +2709,7 @@ targets:
     - reminiscence
     - remotejoy
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -2646,6 +2768,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -2669,11 +2792,13 @@ targets:
     - azahar
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -2694,6 +2819,7 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - desmume
     - dice
     - dingooemu
@@ -2706,6 +2832,7 @@ targets:
     - easyrpg
     - ecwolf
     - eduke32
+    - eka2l1
     - emuscv
     - ep128emu_core
     - fbalpha2012
@@ -2717,18 +2844,22 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
     - gambatte
     - gametank
+    - gba_ds
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -2736,6 +2867,7 @@ targets:
     - genesis_plus_gx
     - genesis_plus_gx_wide
     - geolith
+    - gloopy
     - gme
     - gong
     - gpsp
@@ -2751,6 +2883,8 @@ targets:
     - jaxe
     - jollycv
     - jumpnbump
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -2806,6 +2940,7 @@ targets:
     - parallel_dc
     - parallel_n64
     - pcee2
+    - pcem
     - pcsx2
     - pcsx_rearmed
     - pd777
@@ -2832,6 +2967,7 @@ targets:
     - reminiscence
     - remotejoy
     - retro8
+    - riverhorse
     - romcleaner
     - rpcs3
     - rust_dos
@@ -2890,6 +3026,7 @@ targets:
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -2917,6 +3054,7 @@ targets:
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -2935,13 +3073,16 @@ targets:
     - coolbaremu
     - craft
     - crocods
+    - cubspielecom
     - desmume
     - dice
     - dingooemu
     - dinothawr
     - dirksimple
     - dolphin
+    - dosbox
     - dosbox_pure
+    - dosbox_svn
     - doukutsu_rs
     - easyrpg
     - ecwolf
@@ -2956,11 +3097,13 @@ targets:
     - fceumm
     - fixgb
     - fixnes
+    - flashem
     - flycast
     - fmsx
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -2968,6 +3111,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -2990,6 +3134,8 @@ targets:
     - jaxe
     - jollycv
     - jumpnbump
+    - lotusgb
+    - lotusgba
     - lowresnx
     - lutro
     - m2000
@@ -3042,6 +3188,7 @@ targets:
     - parallel_dc
     - parallel_n64
     - pcee2
+    - pcem
     - pcsx2
     - pcsx_rearmed
     - pd777
@@ -3116,9 +3263,11 @@ targets:
     - vitaquake2-rogue
     - vitaquake2-xatrix
     - vitaquake2-zaero
+    - vitaquake3
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -3146,6 +3295,7 @@ targets:
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
     - bsnes
     - bsnes-jg
     - bsnes2014_accuracy
@@ -3170,7 +3320,9 @@ targets:
     - dinothawr
     - dirksimple
     - dolphin
+    - dosbox
     - dosbox_pure
+    - dosbox_svn
     - doukutsu_rs
     - easyrpg
     - ecwolf
@@ -3191,6 +3343,7 @@ targets:
     - freechaf
     - freeintv
     - frodo
+    - funacan
     - fuse
     - galaksija
     - gam4980
@@ -3198,6 +3351,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -3271,6 +3425,7 @@ targets:
     - opera
     - parallel_dc
     - pcee2
+    - pcem
     - pcsx2
     - pcsx_rearmed
     - pd777
@@ -3344,9 +3499,11 @@ targets:
     - vitaquake2-rogue
     - vitaquake2-xatrix
     - vitaquake2-zaero
+    - vitaquake3
     - wasm4
     - wqxemu
     - x1
+    - x16emu
     - xrick
     - yabasanshiro
     - yabause
@@ -3363,6 +3520,7 @@ targets:
     - ardens
     - arduous
     - atari800
+    - bbkemu
     - bk
     - bluemsx
     - boom3
@@ -3373,10 +3531,14 @@ targets:
     - cap32
     - chailove
     - clownmdemu
+    - coolbaremu
     - crocods
+    - cubspielecom
     - desmume
     - dice
+    - dingooemu
     - dinothawr
+    - dosbox
     - dosbox_core
     - dosbox_pure
     - dosbox_svn
@@ -3400,6 +3562,7 @@ targets:
     - gametank
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -3413,6 +3576,7 @@ targets:
     - handy
     - hatari
     - hatarib
+    - hyperscanemu
     - jaxe
     - jumpnbump
     - lowresnx
@@ -3441,6 +3605,7 @@ targets:
     - mrboom
     - mu
     - mupen64plus_next
+    - native32emu
     - neocd
     - nestopia
     - np2kai
@@ -3449,9 +3614,11 @@ targets:
     - o2em
     - opera
     - parallel_dc
+    - pcem
     - pcsx_rearmed
     - pd777
     - picodrive
+    - playdiaemu
     - pocketcdg
     - pokemini
     - potator
@@ -3472,6 +3639,7 @@ targets:
     - smsplus
     - snes9x
     - snes9x2010
+    - spmp8000emu
     - squirreljme
     - stella
     - stella2014
@@ -3506,6 +3674,7 @@ targets:
     - vitaquake2-zaero
     - vitaquake3
     - wasm4
+    - wqxemu
     - x1
     - xrick
     - yabause
@@ -3524,8 +3693,10 @@ targets:
     - bk
     - bluemsx
     - cap32
+    - chailove
     - clownmdemu
     - crocods
+    - cubspielecom
     - dice
     - dosbox_svn
     - ecwolf
@@ -3644,9 +3815,11 @@ targets:
     - bluemsx
     - cannonball
     - cap32
+    - chailove
     - clownmdemu
     - crocods
     - dice
+    - dosbox_svn
     - ecwolf
     - fbalpha2012
     - fbalpha2012_cps1
@@ -3664,6 +3837,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -3746,9 +3920,11 @@ targets:
     - bluemsx
     - cannonball
     - cap32
+    - chailove
     - clownmdemu
     - crocods
     - dice
+    - dosbox_svn
     - ecwolf
     - fbalpha2012
     - fbalpha2012_cps1
@@ -3864,6 +4040,7 @@ targets:
     - bluemsx
     - cannonball
     - cap32
+    - chailove
     - clownmdemu
     - crocods
     - dosbox_svn
@@ -3887,6 +4064,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -4057,7 +4235,9 @@ targets:
     - atari800
     - bk
     - bluemsx
+    - chailove
     - crocods
+    - dosbox_svn
     - ecwolf
     - fceumm
     - fmsx
@@ -4144,6 +4324,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -4234,6 +4415,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -4317,6 +4499,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -4383,6 +4566,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -4459,6 +4643,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -4535,11 +4720,14 @@ targets:
     - atari800
     - b2
     - bbkemu
+    - bennugd
     - bk
     - blastem
     - bluemsx
     - boom3
     - boom3_xp
+    - boytacean
+    - bsnes
     - bsnes-jg
     - bsnes2014_performance
     - bsnes_cplusplus98
@@ -4589,6 +4777,7 @@ targets:
     - gambatte
     - gearboy
     - gearcoleco
+    - geardox
     - geargrafx
     - gearlynx
     - gearsystem
@@ -4727,6 +4916,7 @@ targets:
     - vitaquake2-rogue
     - vitaquake2-xatrix
     - vitaquake2-zaero
+    - vitaquake3
     - wasm4
     - wqxemu
     - x1
@@ -4745,6 +4935,7 @@ targets:
     - pcsx2
     - rustynes
     - uzdoom
+    - vitaquake3
   playstation-vita:
     architecture: armv7
     cores:

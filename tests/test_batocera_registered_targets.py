@@ -250,6 +250,7 @@ SYSTEMS_TEXT = '''#!/usr/bin/env python3
 systems = {
     "megacd": { "name": "Sega Mega-CD", "biosFiles": [ { "md5": "2efd74e3232ff260e371b99f84024f7f", "file": "bios/bios_CD_U.bin" } ] },
     "namco2x6": { "name": "Namco2x6", "biosFiles": [ { "md5": "", "file": "bios/namco2x6/r27v1602f.7d" } ] },
+    "namco22": { "name": "Namco System 22", "biosFiles": [ { "md5": "", "file": "bios/namcoc74.zip" } ] },
 }
 
 def checkBios(systems, prefix):
@@ -308,7 +309,10 @@ class ThePlatformScrapeFollowsTheTree(unittest.TestCase):
             "python-src/python-batocera-common/batocera_common/paths.py:"))
 
     def test_the_new_keys_are_filed_under_our_systems(self):
-        self.assertEqual(sorted(self.config["systems"]), ["namco-system246", "sega-mega-cd"])
+        self.assertEqual(
+            sorted(self.config["systems"]), ["namco-system22", "namco-system246", "sega-mega-cd"]
+        )
+        self.assertEqual(self.config["systems"]["namco-system22"]["native_id"], "namco22")
         self.assertEqual(self.config["systems"]["sega-mega-cd"]["native_id"], "megacd")
 
     def test_the_defaults_are_read_where_the_layout_keeps_them(self):

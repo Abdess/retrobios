@@ -4,33 +4,33 @@ platform: rocknix
 sources:
   os:
     repo: "https://github.com/ROCKNIX/distribution"
-    commit: cefc14339a4ae18c02bb69888f27835e50664b60
-    tag: "20261101"
+    commit: 1f458414f03e0ae6ce946c742f1580d1421c93b8
+    tag: "20261202"
   es:
     repo: "https://github.com/ROCKNIX/emulationstation-next"
-    commit: f6c542872e3850c5f432929ead219547a897cd4a
+    commit: 1e0e53678031a465d867695c5631c88481ccdcd6
     note: EmulationStation pinned by the ui/emulationstation package.mk PKG_VERSION
 roms_root:
   path: /storage/roms
   from_bios: ..
-  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:152"
+  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:151"
 case_sensitive: null
 skip:
 - name: bezels
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:149"
+  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:148"
 - name: bios
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:152"
+  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:151"
 - name: music
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:155"
+  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:154"
 - name: savestates
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:158"
+  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:157"
 - name: themes
   reason: created by the emulators package, holds no game
-  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:161"
+  source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:160"
 hidden:
 - pattern: .*
   source_ref: "es es-app/src/SystemData.cpp:340"
@@ -67,8 +67,8 @@ folders:
   - .iso
   core: opera
   emulator: retroarch
-  source_ref: "os config/emulators/3do.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:172;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:171"
+  source_ref: "os config/emulators/3do.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:171;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:170"
 - folder: 3ds
   extensions:
   - .3ds
@@ -85,8 +85,8 @@ folders:
   - .zcxi
   core: azahar-sa
   emulator: azahar
-  source_ref: "os config/emulators/3ds.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:178;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:177"
+  source_ref: "os config/emulators/3ds.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:177;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:176"
 - folder: amiga
   extensions:
   - .adf
@@ -101,27 +101,27 @@ folders:
   - .zip
   core: puae
   emulator: retroarch
-  source_ref: "os config/emulators/amiga.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:196;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:191"
+  source_ref: "os config/emulators/amiga.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:195;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:190"
   board_defaults:
-    DEVICE=H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|SDM845:
+    DEVICE=H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|SDM845:
       core: puae2021
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:186"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:185"
   offers:
   - emulator: retroarch
     core: puae2021
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:186,192"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:185,191"
   - emulator: retroarch
     core: puae
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:187,191"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:186,190"
   - emulator: retroarch
     core: uae4arm
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:188"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:187"
   - emulator: amiberry
     core: amiberry
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:195"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:194"
 - folder: amigacd32
   extensions:
   - .chd
@@ -130,23 +130,23 @@ folders:
   - .lha
   core: puae
   emulator: retroarch
-  source_ref: "os config/emulators/amigacd32.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:210;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:205"
+  source_ref: "os config/emulators/amigacd32.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:209;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:204"
   board_defaults:
-    DEVICE=H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|SDM845:
+    DEVICE=H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|SDM845:
       core: puae2021
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:201"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:200"
   offers:
   - emulator: retroarch
     core: puae2021
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:201,206"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:200,205"
   - emulator: retroarch
     core: puae
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:202,205"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:201,204"
   - emulator: retroarch
     core: uae4arm
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:209"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:208"
 - folder: amstradcpc
   extensions:
   - .7z
@@ -161,57 +161,57 @@ folders:
   - .zip
   core: crocods
   emulator: retroarch
-  source_ref: "os config/emulators/amstradcpc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:215;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:213"
+  source_ref: "os config/emulators/amstradcpc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:214;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:212"
   offers:
   - emulator: retroarch
     core: crocods
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:213"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:212"
   - emulator: retroarch
     core: cap32
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:214"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:213"
 - folder: arcade
   extensions:
   - .7z
   - .zip
   core: mame2003_plus
   emulator: retroarch
-  source_ref: "os config/emulators/arcade.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:230;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:218"
+  source_ref: "os config/emulators/arcade.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:229;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:217"
   offers:
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:218"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:217"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:219"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:218"
   - emulator: retroarch
     core: mame2015
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:220"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:219"
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:221"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:220"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:222"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:221"
   - emulator: retroarch
     core: fbalpha2019
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:223"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:222"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:224"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:223"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:227"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:226"
   arcade: true
 - folder: arduboy
   extensions:
   - .hex
   core: arduous
   emulator: retroarch
-  source_ref: "os config/emulators/arduboy.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:234;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:233"
+  source_ref: "os config/emulators/arduboy.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:233;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:232"
 - folder: atari2600
   extensions:
   - .7z
@@ -220,8 +220,8 @@ folders:
   - .zip
   core: stella
   emulator: retroarch
-  source_ref: "os config/emulators/atari2600.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:238;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:237"
+  source_ref: "os config/emulators/atari2600.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:237;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:236"
 - folder: atari5200
   extensions:
   - .7z
@@ -238,15 +238,15 @@ folders:
   - .zip
   core: a5200
   emulator: retroarch
-  source_ref: "os config/emulators/atari5200.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:243;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:241"
+  source_ref: "os config/emulators/atari5200.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:242;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:240"
   offers:
   - emulator: retroarch
     core: a5200
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:241"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:240"
   - emulator: retroarch
     core: atari800
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:242"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:241"
 - folder: atari7800
   extensions:
   - .7z
@@ -255,8 +255,8 @@ folders:
   - .zip
   core: prosystem
   emulator: retroarch
-  source_ref: "os config/emulators/atari7800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:247;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:246"
+  source_ref: "os config/emulators/atari7800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:246;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:245"
 - folder: atari800
   extensions:
   - .7z
@@ -273,8 +273,8 @@ folders:
   - .zip
   core: atari800
   emulator: retroarch
-  source_ref: "os config/emulators/atari800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:251;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:250"
+  source_ref: "os config/emulators/atari800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:250;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:249"
 - folder: atarijaguar
   extensions:
   - .abs
@@ -286,16 +286,16 @@ folders:
   - .rom
   core: virtualjaguar
   emulator: retroarch
-  source_ref: "os config/emulators/atarijaguar.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:759;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:752"
+  source_ref: "os config/emulators/atarijaguar.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:761;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:754"
   offers:
   - emulator: retroarch
     core: virtualjaguar
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:752"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:754"
   - emulator: bigpemu
     core: bigpemu-sa
-    when: DEVICE S922X|SM4450|SM8250|SM8550|SM8650|SM8750|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:755"
+    when: DEVICE S922X|SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:757"
 - folder: atarilynx
   extensions:
   - .7z
@@ -305,22 +305,22 @@ folders:
   - .zip
   core: handy
   emulator: retroarch
-  source_ref: "os config/emulators/atarilynx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:770;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:762"
+  source_ref: "os config/emulators/atarilynx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:772;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:764"
   offers:
   - emulator: retroarch
     core: handy
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:762"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:764"
   - emulator: retroarch
     core: beetle_lynx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:763"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:765"
   - emulator: retroarch
     core: gearlynx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:764"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:766"
   - emulator: mednafen
     core: lynx
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:767"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:769"
 - folder: atarist
   extensions:
   - .7z
@@ -333,15 +333,15 @@ folders:
   - .zip
   core: hatari
   emulator: retroarch
-  source_ref: "os config/emulators/atarist.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:256;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:254"
+  source_ref: "os config/emulators/atarist.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:255;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:253"
   offers:
   - emulator: retroarch
     core: hatari
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:254"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:253"
   - emulator: hatarisa
     core: hatarisa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:255"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:254"
 - folder: atomiswave
   extensions:
   - .7z
@@ -351,32 +351,32 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "os config/emulators/atomiswave.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:280;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:276"
+  source_ref: "os config/emulators/atomiswave.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:279;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:275"
   board_defaults:
     DEVICE=H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115:
       core: flycast2021
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:262"
-    DEVICE=SM4450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845:
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:261"
+    DEVICE=SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:267"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:266"
     DEVICE=AMD64:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:272"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:271"
   offers:
   - emulator: retroarch
     core: flycast2021
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115; DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:262,269"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115; DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:261,268"
   - emulator: retroarch
     core: flycast
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:263,268,273,276"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:262,267,272,275"
   - emulator: flycast
     core: flycast-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:264,267,272,277"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:263,266,271,276"
   arcade: true
 - folder: bbcmicro
   extensions:
@@ -384,8 +384,8 @@ folders:
   - .ssd
   core: b2
   emulator: retroarch
-  source_ref: "os config/emulators/bbcmicro.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:168;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:167"
+  source_ref: "os config/emulators/bbcmicro.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:167;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:166"
 - folder: bk
   extensions:
   - .7z
@@ -396,8 +396,8 @@ folders:
   - .zip
   core: bk
   emulator: retroarch
-  source_ref: "os config/emulators/bk.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:380;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:379"
+  source_ref: "os config/emulators/bk.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:379;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:378"
 - folder: c128
   extensions:
   - .bin
@@ -428,15 +428,15 @@ folders:
   - .zip
   core: vice_x128
   emulator: retroarch
-  source_ref: "os config/emulators/c128.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:300;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:298"
+  source_ref: "os config/emulators/c128.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:299;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:297"
   offers:
   - emulator: retroarch
     core: vice_x128
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:298"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:297"
   - emulator: vicesa
     core: x128
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:299"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:298"
 - folder: c16
   extensions:
   - .bin
@@ -467,15 +467,15 @@ folders:
   - .zip
   core: vice_xplus4
   emulator: retroarch
-  source_ref: "os config/emulators/c16.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:305;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:303"
+  source_ref: "os config/emulators/c16.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:304;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:302"
   offers:
   - emulator: retroarch
     core: vice_xplus4
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:303"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:302"
   - emulator: vicesa
     core: xplus4
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:304"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:303"
 - folder: c64
   extensions:
   - .bin
@@ -506,15 +506,15 @@ folders:
   - .zip
   core: vice_x64
   emulator: retroarch
-  source_ref: "os config/emulators/c64.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:310;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:308"
+  source_ref: "os config/emulators/c64.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:309;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:307"
   offers:
   - emulator: retroarch
     core: vice_x64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:308"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:307"
   - emulator: vicesa
     core: x64sc
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:309"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:308"
 - folder: cdi
   extensions:
   - .chd
@@ -522,8 +522,8 @@ folders:
   - .iso
   core: same_cdi
   emulator: retroarch
-  source_ref: "os config/emulators/cdi.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1593;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1592"
+  source_ref: "os config/emulators/cdi.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1595;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1594"
 - folder: channelf
   extensions:
   - .7z
@@ -532,8 +532,8 @@ folders:
   - .zip
   core: freechaf
   emulator: retroarch
-  source_ref: "os config/emulators/channelf.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:284;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:283"
+  source_ref: "os config/emulators/channelf.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:283;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:282"
 - folder: chip-8
   extensions:
   - .ch8
@@ -553,46 +553,46 @@ folders:
   - .zip
   core: gearcoleco
   emulator: retroarch
-  source_ref: "os config/emulators/colecovision.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:295;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:287"
+  source_ref: "os config/emulators/colecovision.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:294;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:286"
   offers:
   - emulator: retroarch
     core: gearcoleco
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:287"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:286"
   - emulator: retroarch
     core: bluemsx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:288"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:287"
   - emulator: retroarch
     core: smsplus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:289"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:288"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:292"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:291"
 - folder: cps1
   extensions:
   - .7z
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/cps1.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:327;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:322"
+  source_ref: "os config/emulators/cps1.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:326;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:321"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:322"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:321"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:323"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:322"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:324"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:323"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:325"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:324"
   - emulator: AdvanceMame
     core: AdvanceMame
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:326"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:325"
   arcade: true
 - folder: cps2
   extensions:
@@ -600,24 +600,24 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/cps2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:335;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:330"
+  source_ref: "os config/emulators/cps2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:334;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:329"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:330"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:329"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:331"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:330"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:332"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:331"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:333"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:332"
   - emulator: AdvanceMame
     core: AdvanceMame
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:334"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:333"
   arcade: true
 - folder: cps3
   extensions:
@@ -625,24 +625,24 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/cps3.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:343;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:338"
+  source_ref: "os config/emulators/cps3.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:342;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:337"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:338"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:337"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:339"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:338"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:340"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:339"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:341"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:340"
   - emulator: AdvanceMame
     core: AdvanceMame
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:342"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:341"
   arcade: true
 - folder: daphne
   extensions:
@@ -650,15 +650,15 @@ folders:
   - .singe
   core: hypseus-singe
   emulator: hypseus-singe
-  source_ref: "os config/emulators/daphne.conf:5,6; os projects/ROCKNIX/packages/virtual/emulators/package.mk:348;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:346"
+  source_ref: "os config/emulators/daphne.conf:5,6; os projects/ROCKNIX/packages/virtual/emulators/package.mk:347;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:345"
   offers:
   - emulator: hypseus-singe
     core: hypseus-singe
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:346"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:345"
   - emulator: retroarch
     core: daphne
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:347"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:346"
   arcade: true
 - folder: doom
   extensions:
@@ -668,15 +668,15 @@ folders:
   - .wad
   core: gzdoom-sa
   emulator: gzdoom
-  source_ref: "os config/emulators/doom.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1671;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1669"
+  source_ref: "os config/emulators/doom.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1673;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1671"
   offers:
   - emulator: gzdoom
     core: gzdoom-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1669"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1671"
   - emulator: retroarch
     core: prboom
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1670"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1672"
 - folder: dreamcast
   extensions:
   - .cdi
@@ -686,32 +686,32 @@ folders:
   - .m3u
   core: flycast
   emulator: retroarch
-  source_ref: "os config/emulators/dreamcast.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:372;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:367"
+  source_ref: "os config/emulators/dreamcast.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:371;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:366"
   board_defaults:
     DEVICE=H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115:
       core: flycast2021
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:353"
-    DEVICE=SM4450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845:
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:352"
+    DEVICE=SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:358"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:357"
     DEVICE=AMD64:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:363"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:362"
   offers:
   - emulator: retroarch
     core: flycast2021
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115; DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:353,360"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115; DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:352,359"
   - emulator: retroarch
     core: flycast
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:354,359,364,367"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:353,358,363,366"
   - emulator: flycast
     core: flycast-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:355,358,363,368"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:354,357,362,367"
 - folder: easyrpg
   extensions:
   - .easyrpg
@@ -719,8 +719,8 @@ folders:
   - .zip
   core: easyrpg
   emulator: retroarch
-  source_ref: "os config/emulators/easyrpg.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:376;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:375"
+  source_ref: "os config/emulators/easyrpg.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:375;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:374"
 - folder: famicom
   extensions:
   - .7z
@@ -730,29 +730,29 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/famicom.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:397;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:383"
+  source_ref: "os config/emulators/famicom.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:396;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:382"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:383"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:382"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:384"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:383"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:385"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:384"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:386"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:385"
   - emulator: mednafen
     core: nes
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:389"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:388"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:394"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:393"
 - folder: fbneo
   name: fbn
   extensions:
@@ -760,30 +760,30 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/fbn.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:424;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:417"
+  source_ref: "os config/emulators/fbn.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:423;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:416"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:417"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:416"
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:418"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:417"
   - emulator: retroarch
     core: mame2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:419"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:418"
   - emulator: retroarch
     core: mame2015
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:420"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:419"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:421"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:420"
   - emulator: retroarch
     core: fbalpha2012
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:422"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:421"
   - emulator: retroarch
     core: fbalpha2019
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:423"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:422"
   arcade: true
 - folder: fds
   extensions:
@@ -792,29 +792,29 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/fds.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:414;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:400"
+  source_ref: "os config/emulators/fds.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:413;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:399"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:400"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:399"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:401"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:400"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:402"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:401"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:403"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:402"
   - emulator: mednafen
     core: nes
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:406"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:405"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:411"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:410"
 - folder: gameandwatch
   extensions:
   - .7z
@@ -822,15 +822,15 @@ folders:
   - .zip
   core: gw
   emulator: retroarch
-  source_ref: "os config/emulators/gameandwatch.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:438;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:436"
+  source_ref: "os config/emulators/gameandwatch.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:437;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:435"
   offers:
   - emulator: retroarch
     core: gw
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:436"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:435"
   - emulator: retroarch
     core: mame
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:437"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:436"
 - folder: gamecube
   extensions:
   - .ciso
@@ -843,21 +843,21 @@ folders:
   - .wbfs
   core: dolphin-sa-gc
   emulator: dolphin
-  source_ref: "os config/emulators/gamecube.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:652;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:648"
+  source_ref: "os config/emulators/gamecube.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:654;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:650"
   offers:
   - emulator: dolphin
     core: dolphin-sa-gc
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:648"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:650"
   - emulator: dolphin
     core: dolphin-qt-gc
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:649"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:651"
   - emulator: retroarch
     core: dolphin
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:650"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:652"
 - folder: gamegear
   extensions:
   - .7z
@@ -866,29 +866,29 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "os config/emulators/gamegear.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:704;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:690"
+  source_ref: "os config/emulators/gamegear.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:706;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:692"
   offers:
   - emulator: retroarch
     core: gearsystem
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:690"
-  - emulator: retroarch
-    core: genesis_plus_gx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:691"
-  - emulator: retroarch
-    core: picodrive
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:692"
   - emulator: retroarch
-    core: smsplus
+    core: genesis_plus_gx
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:693"
+  - emulator: retroarch
+    core: picodrive
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:694"
+  - emulator: retroarch
+    core: smsplus
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:695"
   - emulator: mednafen
     core: gg
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:696"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:698"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:701"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:703"
 - folder: gamegearh
   name: ggh
   extensions:
@@ -898,29 +898,29 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "os config/emulators/ggh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:721;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:707"
+  source_ref: "os config/emulators/ggh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:723;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:709"
   offers:
   - emulator: retroarch
     core: gearsystem
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:707"
-  - emulator: retroarch
-    core: genesis_plus_gx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:708"
-  - emulator: retroarch
-    core: picodrive
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:709"
   - emulator: retroarch
-    core: smsplus
+    core: genesis_plus_gx
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:710"
+  - emulator: retroarch
+    core: picodrive
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:711"
+  - emulator: retroarch
+    core: smsplus
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:712"
   - emulator: mednafen
     core: gg
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:713"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:715"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:718"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:720"
 - folder: gb
   extensions:
   - .7z
@@ -930,10 +930,13 @@ folders:
   core: gambatte
   emulator: retroarch
   source_ref: "os config/emulators/gb.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:472;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:441"
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:440"
   offers:
   - emulator: retroarch
     core: gambatte
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:440"
+  - emulator: retroarch
+    core: armgba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:441"
   - emulator: retroarch
     core: sameboy
@@ -964,15 +967,15 @@ folders:
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:450"
   - emulator: retroarch
     core: bsnes
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:453"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:458"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:463"
   - emulator: ares
     core: ares-sa
@@ -985,44 +988,47 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os config/emulators/gba.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:540;\
+  source_ref: "os config/emulators/gba.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:541;\
     \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:508"
   offers:
   - emulator: retroarch
     core: mgba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:508"
   - emulator: retroarch
-    core: vbam
+    core: armgba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:509"
   - emulator: retroarch
-    core: vba_next
+    core: vbam
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:510"
   - emulator: retroarch
-    core: beetle_gba
+    core: vba_next
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:511"
   - emulator: retroarch
-    core: skyemu
+    core: beetle_gba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:512"
   - emulator: retroarch
+    core: skyemu
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:513"
+  - emulator: retroarch
     core: gpsp
-    when: DEVICE H700|RK3326|RK3576|RK3566|S922X; DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:515,518"
+    when: DEVICE H700|RK3326|RK3576|RK3566|S922X; DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:516,519"
   - emulator: nanoboyadvance
     core: nanoboyadvance-sa
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:519,522"
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750|AMD64
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:520,523"
   - emulator: mednafen
     core: gba
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:527"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:528"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:532"
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:533"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:537"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:538"
 - folder: gbah
   extensions:
   - .7z
@@ -1030,40 +1036,41 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os config/emulators/gbah.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:567;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:543"
+  source_ref: "os config/emulators/gbah.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:568;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:544"
   offers:
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:543"
-  - emulator: retroarch
-    core: vbam
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:544"
   - emulator: retroarch
-    core: vba_next
+    core: vbam
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:545"
   - emulator: retroarch
-    core: beetle_gba
+    core: vba_next
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:546"
   - emulator: retroarch
-    core: skyemu
+    core: beetle_gba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:547"
   - emulator: retroarch
+    core: skyemu
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:548"
+  - emulator: retroarch
     core: gpsp
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:550"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:551"
   - emulator: mednafen
     core: gba
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:551,554"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SDM845; DEVICE
+      SM8650|SM8750|AMD64
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:552,555"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:559"
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:560"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:564"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:565"
 - folder: gbav
   extensions:
   - .7z
@@ -1071,36 +1078,37 @@ folders:
   - .zip
   core: mgba
   emulator: retroarch
-  source_ref: "os config/emulators/gbav.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:589;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:570"
+  source_ref: "os config/emulators/gbav.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:590;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:571"
   offers:
   - emulator: retroarch
     core: mgba
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:570"
-  - emulator: retroarch
-    core: vbam
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:571"
   - emulator: retroarch
-    core: vba_next
+    core: vbam
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:572"
   - emulator: retroarch
-    core: beetle_gba
+    core: vba_next
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:573"
   - emulator: retroarch
-    core: skyemu
+    core: beetle_gba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:574"
   - emulator: retroarch
+    core: skyemu
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:575"
+  - emulator: retroarch
     core: gpsp
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:577"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:578"
   - emulator: mednafen
     core: gba
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:578,581"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SDM845; DEVICE
+      SM8650|SM8750|AMD64
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:579,582"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:586"
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:587"
 - folder: gbc
   extensions:
   - .7z
@@ -1109,48 +1117,51 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os config/emulators/gbc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:616;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:592"
+  source_ref: "os config/emulators/gbc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:618;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:593"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:592"
-  - emulator: retroarch
-    core: sameboy
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:593"
   - emulator: retroarch
-    core: gearboy
+    core: armgba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:594"
   - emulator: retroarch
-    core: tgbdual
+    core: sameboy
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:595"
   - emulator: retroarch
-    core: mgba
+    core: gearboy
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:596"
   - emulator: retroarch
-    core: vbam
+    core: tgbdual
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:597"
   - emulator: retroarch
-    core: DoubleCherryGB
+    core: mgba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:598"
   - emulator: retroarch
-    core: skyemu
+    core: vbam
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:599"
   - emulator: retroarch
-    core: mesen-s
+    core: DoubleCherryGB
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:600"
+  - emulator: retroarch
+    core: skyemu
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:601"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:602"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:603"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:605"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:608"
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:610"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:613"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:615"
 - folder: gbch
   extensions:
   - .7z
@@ -1159,48 +1170,48 @@ folders:
   - .zip
   core: gambatte
   emulator: retroarch
-  source_ref: "os config/emulators/gbch.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:643;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:619"
+  source_ref: "os config/emulators/gbch.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:645;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:621"
   offers:
   - emulator: retroarch
     core: gambatte
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:619"
-  - emulator: retroarch
-    core: sameboy
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:620"
-  - emulator: retroarch
-    core: gearboy
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:621"
   - emulator: retroarch
-    core: tgbdual
+    core: sameboy
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:622"
   - emulator: retroarch
-    core: mgba
+    core: gearboy
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:623"
   - emulator: retroarch
-    core: vbam
+    core: tgbdual
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:624"
   - emulator: retroarch
-    core: DoubleCherryGB
+    core: mgba
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:625"
   - emulator: retroarch
-    core: skyemu
+    core: vbam
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:626"
   - emulator: retroarch
-    core: mesen-s
+    core: DoubleCherryGB
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:627"
+  - emulator: retroarch
+    core: skyemu
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:628"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:629"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:630"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:632"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:635"
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:637"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:640"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:642"
 - folder: gbh
   extensions:
   - .7z
@@ -1243,15 +1254,15 @@ folders:
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:484"
   - emulator: retroarch
     core: bsnes
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:487"
   - emulator: mednafen
     core: gb
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:492"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:497"
   - emulator: ares
     core: ares-sa
@@ -1282,7 +1293,7 @@ folders:
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1271"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1274"
   - emulator: ares
     core: ares-sa
@@ -1313,7 +1324,7 @@ folders:
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1287"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1290"
   - emulator: ares
     core: ares-sa
@@ -1326,15 +1337,15 @@ folders:
   - .zip
   core: mame
   emulator: retroarch
-  source_ref: "os config/emulators/gp32.conf:5,6; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1658;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1657"
+  source_ref: "os config/emulators/gp32.conf:5,6; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1660;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1659"
 - folder: heroic
   extensions:
   - .sh
   core: heroic
   emulator: heroic
-  source_ref: "os config/emulators/heroic.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:739;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:735"
+  source_ref: "os config/emulators/heroic.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:741;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:737"
 - folder: intellivision
   extensions:
   - .7z
@@ -1344,23 +1355,23 @@ folders:
   - .zip
   core: freeintv
   emulator: retroarch
-  source_ref: "os config/emulators/intellivision.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:745;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:744"
+  source_ref: "os config/emulators/intellivision.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:747;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:746"
 - folder: ios
   extensions:
   - .app
   - .ipa
   core: touchhle-sa
   emulator: touchhle
-  source_ref: "os config/emulators/ios.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:726;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:724"
+  source_ref: "os config/emulators/ios.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:728;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:726"
 - folder: j2me
   extensions:
   - .jar
   core: freej2me
   emulator: retroarch
-  source_ref: "os config/emulators/j2me.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:749;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:748"
+  source_ref: "os config/emulators/j2me.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:751;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:750"
 - folder: mac
   name: macintosh
   extensions:
@@ -1371,38 +1382,38 @@ folders:
   - .zip
   core: minivmac
   emulator: retroarch
-  source_ref: "os config/emulators/macintosh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:433;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:432"
+  source_ref: "os config/emulators/macintosh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:432;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:431"
 - folder: mame
   extensions:
   - .7z
   - .zip
   core: mame2003_plus
   emulator: retroarch
-  source_ref: "os config/emulators/mame.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:784;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:777"
+  source_ref: "os config/emulators/mame.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:786;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:779"
   offers:
   - emulator: retroarch
     core: mame2003_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:777"
-  - emulator: retroarch
-    core: mame2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:778"
-  - emulator: retroarch
-    core: mame2015
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:779"
   - emulator: retroarch
-    core: mame
+    core: mame2010
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:780"
   - emulator: retroarch
-    core: fbneo
+    core: mame2015
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:781"
   - emulator: retroarch
-    core: fbalpha2012
+    core: mame
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:782"
   - emulator: retroarch
-    core: fbalpha2019
+    core: fbneo
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:783"
+  - emulator: retroarch
+    core: fbalpha2012
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:784"
+  - emulator: retroarch
+    core: fbalpha2019
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:785"
   arcade: true
 - folder: mastersystem
   extensions:
@@ -1429,7 +1440,7 @@ folders:
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1304"
   - emulator: mednafen
     core: sms
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1307"
   - emulator: ares
     core: ares-sa
@@ -1481,7 +1492,7 @@ folders:
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1320"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1323"
 - folder: megadrive-japan
   extensions:
@@ -1494,22 +1505,22 @@ folders:
   - .zip
   core: genesis_plus_gx
   emulator: retroarch
-  source_ref: "os config/emulators/megadrive-japan.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:795;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:787"
+  source_ref: "os config/emulators/megadrive-japan.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:797;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:789"
   offers:
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:787"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:789"
   - emulator: retroarch
     core: genesis_plus_gx_wide
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:788"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:790"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:789"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:791"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:792"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:794"
 - folder: megadriveh
   extensions:
   - .7z
@@ -1535,7 +1546,7 @@ folders:
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1331"
   - emulator: mednafen
     core: md
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1334"
 - folder: megaduck
   extensions:
@@ -1551,8 +1562,8 @@ folders:
   - .sh
   core: moonlight
   emulator: moonlight
-  source_ref: "os config/emulators/moonlight.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1685;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1684"
+  source_ref: "os config/emulators/moonlight.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1687;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1686"
 - folder: moto
   extensions:
   - .fd
@@ -1563,8 +1574,8 @@ folders:
   - .sap
   core: theodore
   emulator: retroarch
-  source_ref: "os config/emulators/moto.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1650;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1649"
+  source_ref: "os config/emulators/moto.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1652;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1651"
 - folder: mplayer
   extensions:
   - .3g2
@@ -1610,15 +1621,15 @@ folders:
   - .ytb
   core: mplayer
   emulator: mplayer
-  source_ref: "os config/emulators/mplayer.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1677;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1674"
+  source_ref: "os config/emulators/mplayer.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1679;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1676"
   offers:
   - emulator: mplayer
     core: mplayer
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1674"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1676"
   - emulator: retroarch
     core: ffmpeg
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1676"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1678"
 - folder: msx
   extensions:
   - .7z
@@ -1630,19 +1641,19 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "os config/emulators/msx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:829;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:822"
+  source_ref: "os config/emulators/msx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:831;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:824"
   offers:
   - emulator: retroarch
     core: bluemsx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:822"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:824"
   - emulator: retroarch
     core: fmsx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:823"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:825"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:826,836"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:828,838"
 - folder: msx2
   extensions:
   - .7z
@@ -1654,15 +1665,15 @@ folders:
   - .zip
   core: bluemsx
   emulator: retroarch
-  source_ref: "os config/emulators/msx2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:839;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:832"
+  source_ref: "os config/emulators/msx2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:841;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:834"
   offers:
   - emulator: retroarch
     core: bluemsx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:832"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:834"
   - emulator: retroarch
     core: fmsx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:833"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:835"
 - folder: n64
   extensions:
   - .7z
@@ -1672,34 +1683,30 @@ folders:
   - .zip
   core: mupen64plus_next
   emulator: retroarch
-  source_ref: "os config/emulators/n64.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:941;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:918"
+  source_ref: "os config/emulators/n64.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:939;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:920"
   offers:
   - emulator: retroarch
     core: mupen64plus_next
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:918"
-  - emulator: retroarch
-    core: mupen64plus
-    when: "if [ \"${PREFER_GLES}\" = \"yes\" ]; then"
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:921"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:920"
   - emulator: retroarch
     core: parallel_n64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:923"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:921"
   - emulator: mupen64plus
     core: mupen64plus-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:924"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:922"
   - emulator: daedalusx64
     core: daedalusx64-sa
-    when: DEVICE SM4450|SM8250|SDM845; DEVICE SM8550
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:927,931"
+    when: DEVICE AMD64|SM8550; DEVICE SM4450|SM6450|SM8250|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:925,929"
   - emulator: gopher64
     core: gopher64-sa
-    when: DEVICE SM8550; DEVICE SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:932,937"
+    when: DEVICE AMD64|SM8550; DEVICE SM8650|SM8750
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:930,935"
   - emulator: ares
     core: ares-sa
-    when: DEVICE SM8550; DEVICE SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:933,938"
+    when: DEVICE AMD64|SM8550; DEVICE SM8650|SM8750
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:931,936"
 - folder: n64dd
   extensions:
   - .7z
@@ -1710,22 +1717,22 @@ folders:
   - .zip
   core: mupen64plus_next
   emulator: retroarch
-  source_ref: "os config/emulators/n64dd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:952;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:944"
+  source_ref: "os config/emulators/n64dd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:950;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:942"
   offers:
   - emulator: retroarch
     core: mupen64plus_next
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:944"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:942"
   - emulator: retroarch
     core: parallel_n64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:945"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:943"
   - emulator: mupen64plus
     core: mupen64plus-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:946"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:944"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:949"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:947"
 - folder: naomi
   extensions:
   - .7z
@@ -1735,32 +1742,32 @@ folders:
   - .zip
   core: flycast
   emulator: retroarch
-  source_ref: "os config/emulators/naomi.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:862;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:858"
+  source_ref: "os config/emulators/naomi.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:864;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:860"
   board_defaults:
     DEVICE=H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115:
       core: flycast2021
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:844"
-    DEVICE=SM4450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845:
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:846"
+    DEVICE=SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:849"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:851"
     DEVICE=AMD64:
       core: flycast-sa
       emulator: flycast
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:854"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:856"
   offers:
   - emulator: retroarch
     core: flycast2021
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115; DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:844,851"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM6115; DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:846,853"
   - emulator: retroarch
     core: flycast
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:845,850,855,858"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:847,852,857,860"
   - emulator: flycast
     core: flycast-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:846,849,854,859"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:848,851,856,861"
   arcade: true
 - folder: nds
   extensions:
@@ -1769,50 +1776,50 @@ folders:
   - .zip
   core: drastic-sa
   emulator: drastic
-  source_ref: "os config/emulators/nds.conf:3,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1019;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1012"
+  source_ref: "os config/emulators/nds.conf:3,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1017;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1010"
   board_defaults:
-    DEVICE=SM4450|SM8250|SM8550|SDM845:
+    DEVICE=SM4450|SM6450|SM8250|SM8550|SDM845:
       core: melonds-sa
       emulator: melonds
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:975"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:973"
     DEVICE=SM8650|SM8750:
       core: melonds-sa
       emulator: melonds
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:986"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:984"
     DEVICE=AMD64:
       core: melonds-sa
       emulator: melonds
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:995"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:993"
   offers:
   - emulator: drastic
     core: drastic-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:957,965,976,1003,1012"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:955,963,974,1001,1010"
   - emulator: retroarch
     core: melonds
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:958,966,978,988,997,1004,1013"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:956,964,976,986,995,1002,1011"
   - emulator: retroarch
     core: melondsds
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:959,967,979,989,998,1005,1014"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:957,965,977,987,996,1003,1012"
   - emulator: retroarch
     core: desmume
-    when: DEVICE H700|RK3326; DEVICE RK3399|RK3566|RK3576|RK3588|SM6115; DEVICE SM4450|SM8250|SM8550|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:960,969,980"
+    when: DEVICE H700|RK3326; DEVICE RK3399|RK3566|RK3576|RK3588|SM6115; DEVICE SM4450|SM6450|SM8250|SM8550|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:958,967,978"
   - emulator: retroarch
     core: skyemu
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:961,970,981,990,999,1007,1015"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:959,968,979,988,997,1005,1013"
   - emulator: dsperate
     core: dsperate-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:962,971,982,991,1008,1016"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:960,969,980,989,1006,1014"
   - emulator: melonds
     core: melonds-sa
-    when: DEVICE AMD64; DEVICE RK3399|RK3566|RK3576|RK3588|SM6115; DEVICE S922X; DEVICE SM4450|SM8250|SM8550|SDM845;
+    when: DEVICE AMD64; DEVICE RK3399|RK3566|RK3576|RK3588|SM6115; DEVICE S922X; DEVICE SM4450|SM6450|SM8250|SM8550|SDM845;
       DEVICE SM8650|SM8750
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:968,975,986,995,1006"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:966,973,984,993,1004"
   - emulator: skyemu
     core: skyemu-sa
-    when: DEVICE AMD64; DEVICE SM4450|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:977,987,996"
+    when: DEVICE AMD64; DEVICE SM4450|SM6450|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:975,985,994"
 - folder: ndsiware
   extensions:
   - .7z
@@ -1820,18 +1827,18 @@ folders:
   - .zip
   core: melondsds
   emulator: retroarch
-  source_ref: "os config/emulators/ndsiware.conf:3,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1037;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1032"
+  source_ref: "os config/emulators/ndsiware.conf:3,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1035;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1030"
   offers:
   - emulator: retroarch
     core: melondsds
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1024,1028,1032"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1022,1026,1030"
   - emulator: dsperate
     core: dsperate-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1025,1034"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1023,1032"
   - emulator: melonds
     core: melonds-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1029,1033"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1027,1031"
 - folder: neocd
   extensions:
   - .chd
@@ -1839,18 +1846,18 @@ folders:
   - .iso
   core: neocd
   emulator: retroarch
-  source_ref: "os config/emulators/neocd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:885;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:882"
+  source_ref: "os config/emulators/neocd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:887;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:884"
   offers:
   - emulator: retroarch
     core: neocd
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:882"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:884"
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:883"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:885"
   - emulator: retroarch
     core: geolith
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:884"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:886"
 - folder: neogeo
   extensions:
   - .7z
@@ -1858,37 +1865,37 @@ folders:
   - .zip
   core: fbneo
   emulator: retroarch
-  source_ref: "os config/emulators/neogeo.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:879;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:865"
+  source_ref: "os config/emulators/neogeo.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:881;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:867"
   offers:
   - emulator: retroarch
     core: fbneo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:865"
-  - emulator: retroarch
-    core: mame2003_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:866"
-  - emulator: retroarch
-    core: fbalpha2012
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:867"
   - emulator: retroarch
-    core: fbalpha2019
+    core: mame2003_plus
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:868"
   - emulator: retroarch
-    core: mame2010
+    core: fbalpha2012
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:869"
   - emulator: retroarch
-    core: mame2015
+    core: fbalpha2019
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:870"
   - emulator: retroarch
-    core: mame
+    core: mame2010
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:871"
   - emulator: retroarch
-    core: geolith
+    core: mame2015
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:872"
+  - emulator: retroarch
+    core: mame
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:873"
+  - emulator: retroarch
+    core: geolith
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:874"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:875"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:877"
 - folder: nes
   extensions:
   - .7z
@@ -1898,29 +1905,29 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/nes.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1054;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1040"
+  source_ref: "os config/emulators/nes.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1052;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1038"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1040"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1038"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1041"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1039"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1042"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1040"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1043"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1041"
   - emulator: mednafen
     core: nes
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1046"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1044"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1051"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1049"
 - folder: nesh
   extensions:
   - .7z
@@ -1930,29 +1937,29 @@ folders:
   - .zip
   core: nestopia
   emulator: retroarch
-  source_ref: "os config/emulators/nesh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1071;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1057"
+  source_ref: "os config/emulators/nesh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1069;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1055"
   offers:
   - emulator: retroarch
     core: nestopia
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1057"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1055"
   - emulator: retroarch
     core: fceumm
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1058"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1056"
   - emulator: retroarch
     core: quicknes
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1059"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1057"
   - emulator: retroarch
     core: mesen
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1060"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1058"
   - emulator: mednafen
     core: nesh
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1063"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1061"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1068"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1066"
 - folder: ngp
   extensions:
   - .7z
@@ -1961,23 +1968,23 @@ folders:
   - .zip
   core: beetle_ngp
   emulator: retroarch
-  source_ref: "os config/emulators/ngp.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:900;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:888"
+  source_ref: "os config/emulators/ngp.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:902;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:890"
   offers:
   - emulator: retroarch
     core: beetle_ngp
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:888"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:890"
   - emulator: retroarch
     core: race
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:889"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:891"
   - emulator: mednafen
     core: ngp
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:892"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:894"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:897"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:899"
 - folder: ngpc
   extensions:
   - .7z
@@ -1986,23 +1993,23 @@ folders:
   - .zip
   core: beetle_ngp
   emulator: retroarch
-  source_ref: "os config/emulators/ngpc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:915;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:903"
+  source_ref: "os config/emulators/ngpc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:917;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:905"
   offers:
   - emulator: retroarch
     core: beetle_ngp
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:903"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:905"
   - emulator: retroarch
     core: race
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:904"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:906"
   - emulator: mednafen
     core: ngp
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:907"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:909"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:912"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:914"
 - folder: odyssey
   name: odyssey2
   extensions:
@@ -2011,15 +2018,15 @@ folders:
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "os config/emulators/odyssey2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1075;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1074"
+  source_ref: "os config/emulators/odyssey2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1073;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1072"
 - folder: openbor
   extensions:
   - .pak
   core: OpenBOR
   emulator: OpenBOR
-  source_ref: "os config/emulators/openbor.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1079;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1078"
+  source_ref: "os config/emulators/openbor.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1077;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1076"
 - folder: palm
   extensions:
   - .img
@@ -2029,8 +2036,8 @@ folders:
   - .zip
   core: mu
   emulator: retroarch
-  source_ref: "os config/emulators/palm.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1654;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1653"
+  source_ref: "os config/emulators/palm.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1656;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1655"
 - folder: pc
   extensions:
   - .bat
@@ -2039,15 +2046,15 @@ folders:
   - .exe
   core: dosbox_pure
   emulator: retroarch
-  source_ref: "os config/emulators/pc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:808;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:806"
+  source_ref: "os config/emulators/pc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:810;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:808"
   offers:
   - emulator: retroarch
     core: dosbox_pure
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:806"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:808"
   - emulator: retroarch
     core: dosbox_core
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:807"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:809"
 - folder: pc88
   name: pc-8800
   extensions:
@@ -2056,8 +2063,8 @@ folders:
   - .u88
   core: quasi88
   emulator: retroarch
-  source_ref: "os config/emulators/pc-8800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1083;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1082"
+  source_ref: "os config/emulators/pc-8800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1081;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1080"
 - folder: pc98
   name: pc-9800
   extensions:
@@ -2079,8 +2086,8 @@ folders:
   - .zip
   core: np2kai
   emulator: retroarch
-  source_ref: "os config/emulators/pc-9800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1087;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1086"
+  source_ref: "os config/emulators/pc-9800.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1085;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1084"
 - folder: pcengine
   extensions:
   - .7z
@@ -2089,33 +2096,33 @@ folders:
   - .zip
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/pcengine.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1105;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1090"
+  source_ref: "os config/emulators/pcengine.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1103;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1088"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1090"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1088"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1091"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1089"
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1092"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1090"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1093"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1091"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1096"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1094"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1097"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1095"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1102"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1100"
 - folder: pcenginecd
   extensions:
   - .ccd
@@ -2125,33 +2132,33 @@ folders:
   - .toc
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/pcenginecd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1123;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1108"
+  source_ref: "os config/emulators/pcenginecd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1121;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1106"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1108"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1106"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1109"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1107"
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1110"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1108"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1111"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1109"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1114"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1112"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1115"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1113"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1120"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1118"
 - folder: pcfx
   extensions:
   - .ccd
@@ -2160,16 +2167,16 @@ folders:
   - .toc
   core: beetle_pcfx
   emulator: retroarch
-  source_ref: "os config/emulators/pcfx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1132;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1126"
+  source_ref: "os config/emulators/pcfx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1130;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1124"
   offers:
   - emulator: retroarch
     core: beetle_pcfx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1126"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1124"
   - emulator: mednafen
     core: pcfx
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1129"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1127"
 - folder: pet
   extensions:
   - '.20'
@@ -2204,23 +2211,23 @@ folders:
   - .zip
   core: vice_xpet
   emulator: retroarch
-  source_ref: "os config/emulators/pet.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:314;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:313"
+  source_ref: "os config/emulators/pet.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:313;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:312"
 - folder: pico-8
   extensions:
   - .p8
   - .png
   core: pico8
   emulator: pico-8
-  source_ref: "os config/emulators/pico-8.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1137;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1135"
+  source_ref: "os config/emulators/pico-8.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1135;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1133"
   offers:
   - emulator: pico-8
     core: pico8
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1135"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1133"
   - emulator: retroarch
     core: fake08
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1136"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1134"
 - folder: pokemini
   extensions:
   - .7z
@@ -2236,8 +2243,8 @@ folders:
   - .sh
   core: portmaster
   emulator: portmaster
-  source_ref: "os config/emulators/ports.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1662;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1661"
+  source_ref: "os config/emulators/ports.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1664;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1663"
 - folder: ps2
   extensions:
   - .bin
@@ -2251,8 +2258,17 @@ folders:
   - .nrg
   core: armsx2-sa
   emulator: armsx2
-  source_ref: "os config/emulators/ps2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1189;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1188"
+  source_ref: "os config/emulators/ps2.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1182;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1180"
+  offers:
+  - emulator: armsx2
+    core: armsx2-sa
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1180"
+  - emulator: aethersx2
+    core: aethersx2-sa
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1181"
 - folder: ps3
   extensions:
   - .m3u
@@ -2260,8 +2276,8 @@ folders:
   - .psn
   core: rpcs3-sa
   emulator: rpcs3
-  source_ref: "os config/emulators/ps3.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1198;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1197"
+  source_ref: "os config/emulators/ps3.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1192;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1191"
 - folder: psp
   extensions:
   - .chd
@@ -2270,15 +2286,15 @@ folders:
   - .pbp
   core: ppsspp-sa
   emulator: ppsspp
-  source_ref: "os config/emulators/psp.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1206;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1204"
+  source_ref: "os config/emulators/psp.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1200;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1198"
   offers:
   - emulator: ppsspp
     core: ppsspp-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1204"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1198"
   - emulator: retroarch
     core: ppsspp
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1205"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1199"
 - folder: pspminis
   extensions:
   - .chd
@@ -2287,24 +2303,33 @@ folders:
   - .pbp
   core: ppsspp-sa
   emulator: ppsspp
-  source_ref: "os config/emulators/pspminis.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1212;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1210"
+  source_ref: "os config/emulators/pspminis.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1206;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1204"
   offers:
   - emulator: ppsspp
     core: ppsspp-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1210"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1204"
   - emulator: retroarch
     core: ppsspp
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1211"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1205"
 - folder: psvita
   extensions:
   - .pkg
   - .psvita
   - .zip
-  core: vita3k-sa
+  core: vita3kplus-sa
   emulator: vita3k
-  source_ref: "os config/emulators/psvita.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1218;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1217"
+  source_ref: "os config/emulators/psvita.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1213;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1211"
+  offers:
+  - emulator: vita3k
+    core: vita3kplus-sa
+    when: DEVICE RK3566|RK3576|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1211"
+  - emulator: vita3k
+    core: vita3k-sa
+    when: DEVICE RK3566|RK3576|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1212"
 - folder: psx
   extensions:
   - .bin
@@ -2320,55 +2345,51 @@ folders:
   - .toc
   core: pcsx_rearmed32
   emulator: retroarch
-  source_ref: "os config/emulators/psx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1183;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1142"
+  source_ref: "os config/emulators/psx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1175;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1140"
   board_defaults:
     DEVICE=RK3399|RK3588|SM6115:
       core: pcsx_rearmed
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1147"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1144"
     DEVICE=SM8650|SM8750:
       core: pcsx_rearmed
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1166"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1160"
     DEVICE=S922X:
       core: pcsx_rearmed
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1172"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1165"
     DEVICE=AMD64:
       core: pcsx_rearmed
       emulator: retroarch
-      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1177"
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1169"
   offers:
   - emulator: retroarch
     core: pcsx_rearmed32
-    when: DEVICE H700|RK3326; DEVICE RK3399|RK3588|SM6115; DEVICE RK3576|RK3566; DEVICE SM4450|SM8250|SM8550|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1142,1148,1154,1159"
+    when: DEVICE H700|RK3326; DEVICE RK3399|RK3588|SM6115; DEVICE RK3576|RK3566; DEVICE SM4450|SM6450|SM8250|SM8550|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1140,1145,1150,1154"
   - emulator: retroarch
     core: pcsx_rearmed
     when: DEVICE AMD64; DEVICE H700|RK3326; DEVICE RK3399|RK3588|SM6115; DEVICE RK3576|RK3566; DEVICE
-      S922X; DEVICE SM4450|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1143,1147,1155,1160,1166,1172,1177"
-  - emulator: retroarch
-    core: duckstation
-    when: DEVICE H700|RK3326; DEVICE RK3399|RK3588|SM6115; DEVICE RK3576|RK3566; DEVICE S922X; DEVICE
-      SM4450|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1144,1151,1156,1163,1169,1174"
+      S922X; DEVICE SM4450|SM6450|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1141,1144,1151,1155,1160,1165,1169"
   - emulator: retroarch
     core: beetle_psx
-    when: DEVICE AMD64; DEVICE RK3399|RK3588|SM6115; DEVICE S922X; DEVICE SM4450|SM8250|SM8550|SDM845;
+    when: DEVICE AMD64; DEVICE RK3399|RK3588|SM6115; DEVICE S922X; DEVICE SM4450|SM6450|SM8250|SM8550|SDM845;
       DEVICE SM8650|SM8750
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1149,1161,1167,1173,1178"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1146,1156,1161,1166,1170"
   - emulator: mednafen
     core: psx
-    when: DEVICE AMD64; DEVICE RK3399|RK3588|SM6115; DEVICE SM4450|SM8250|SM8550|SDM845; DEVICE SM8650|SM8750
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1150,1162,1168,1179"
+    when: DEVICE AMD64; DEVICE RK3399|RK3588|SM6115; DEVICE SM4450|SM6450|SM8250|SM8550|SDM845; DEVICE
+      SM8650|SM8750
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1147,1157,1162,1171"
   - emulator: duckstation
     core: duckstation-sa
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1181"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1173"
   - emulator: retroarch
     core: swanstation
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1182"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1174"
 - folder: satellaview
   extensions:
   - .7z
@@ -2381,63 +2402,64 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/satellaview.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1533;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1522"
+  source_ref: "os config/emulators/satellaview.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1535;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1524"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1522"
-  - emulator: retroarch
-    core: snes9x2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1523"
-  - emulator: retroarch
-    core: snes9x2002
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1524"
   - emulator: retroarch
-    core: snes9x2005_plus
+    core: snes9x2010
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1525"
   - emulator: retroarch
-    core: supersnes9x
+    core: snes9x2002
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1526"
   - emulator: retroarch
-    core: mesen-s
+    core: snes9x2005_plus
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1527"
+  - emulator: retroarch
+    core: supersnes9x
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1528"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1529"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1530"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1532"
 - folder: saturn
   extensions:
   - .chd
   - .cue
   - .iso
   - .zip
-  core: yabasanshiro-sa
+  core: yabasanshiro-pirry-sa
   emulator: yabasanshiro
-  source_ref: "os config/emulators/saturn.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1361;\
+  source_ref: "os config/emulators/saturn.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1365;\
     \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1344"
   offers:
   - emulator: yabasanshiro
-    core: yabasanshiro-sa
+    core: yabasanshiro-pirry-sa
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1344"
   - emulator: retroarch
     core: yabasanshiro
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1345"
   - emulator: retroarch
     core: yabadabadoo
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1346"
+    when: DEVICE H700|RK3326|RK3399|RK3566|RK3576|RK3588|SM6115|SM4450
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1348"
   - emulator: retroarch
     core: beetle_saturn
-    when: DEVICE RK3588|SM6115; DEVICE S922X|AMD64; DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1349,1353,1358"
+    when: DEVICE RK3588|SM6115; DEVICE S922X|AMD64; DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1353,1357,1362"
   - emulator: mednafen
     core: ss
-    when: DEVICE RK3588|SM6115; DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1350,1355"
+    when: DEVICE RK3588|SM6115; DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1354,1359"
   - emulator: retroarch
     core: kronos
-    when: DEVICE SM4450|SM8250|SM8550|SM8650|SM8750|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1354"
+    when: DEVICE SM4450|SM6450|SM8250|SM8550|SM8650|SM8750|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1358"
 - folder: screenshots
   name: imageviewer
   extensions:
@@ -2456,7 +2478,7 @@ folders:
   - .ppm
   - .psd
   - .tga
-  source_ref: "os config/emulators/imageviewer.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1691"
+  source_ref: "os config/emulators/imageviewer.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1693"
 - folder: scv
   extensions:
   - '.0'
@@ -2466,8 +2488,8 @@ folders:
   - .zip
   core: emuscv
   emulator: retroarch
-  source_ref: "os config/emulators/scv.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1642;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1641"
+  source_ref: "os config/emulators/scv.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1644;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1643"
 - folder: sega32x
   extensions:
   - .32x
@@ -2514,8 +2536,8 @@ folders:
   - .zip
   core: supermodel-sa
   emulator: supermodel
-  source_ref: "os config/emulators/segamodel3.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:801;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:800"
+  source_ref: "os config/emulators/segamodel3.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:803;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:802"
   arcade: true
 - folder: sfc
   extensions:
@@ -2527,64 +2549,52 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/sfc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1519;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1490"
+  source_ref: "os config/emulators/sfc.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1521;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1496"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1490"
-  - emulator: retroarch
-    core: snes9x2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1491"
-  - emulator: retroarch
-    core: snes9x2002
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1492"
-  - emulator: retroarch
-    core: snes9x2005_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1493"
-  - emulator: retroarch
-    core: supersnes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1494"
-  - emulator: retroarch
-    core: beetle_supafaust
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1495"
-  - emulator: retroarch
-    core: bsnes_mercury_accuracy
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1496"
   - emulator: retroarch
-    core: bsnes_mercury_balanced
+    core: snes9x2010
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1497"
   - emulator: retroarch
-    core: bsnes_mercury_performance
+    core: snes9x2002
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1498"
   - emulator: retroarch
-    core: bsnes2014_accuracy
+    core: snes9x2005_plus
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1499"
   - emulator: retroarch
-    core: bsnes2014_balanced
+    core: supersnes9x
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1500"
   - emulator: retroarch
-    core: bsnes2014_performance
+    core: beetle_supafaust
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1501"
   - emulator: retroarch
-    core: mesen-s
+    core: bsnes_mercury_balanced
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1502"
   - emulator: retroarch
+    core: bsnes2014_balanced
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1503"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1504"
+  - emulator: retroarch
     core: bsnes
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1505"
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1507"
   - emulator: retroarch
     core: bsnes_hd_beta
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1506"
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1508"
   - emulator: mednafen
     core: snes_faust
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1511"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1513"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1516"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1518"
 - folder: sg-1000
   extensions:
   - .7z
@@ -2593,22 +2603,22 @@ folders:
   - .zip
   core: gearsystem
   emulator: retroarch
-  source_ref: "os config/emulators/sg-1000.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1380;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1372"
+  source_ref: "os config/emulators/sg-1000.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1384;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1376"
   offers:
   - emulator: retroarch
     core: gearsystem
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1372"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1376"
   - emulator: retroarch
     core: genesis_plus_gx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1373"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1377"
   - emulator: retroarch
     core: picodrive
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1374"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1378"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1377"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1381"
 - folder: sgfx
   name: supergrafx
   extensions:
@@ -2621,30 +2631,30 @@ folders:
   - .zip
   core: beetle_supergrafx
   emulator: retroarch
-  source_ref: "os config/emulators/supergrafx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1423;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1409"
+  source_ref: "os config/emulators/supergrafx.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1437;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1423"
   offers:
   - emulator: retroarch
     core: beetle_supergrafx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1409"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1423"
   - emulator: retroarch
     core: beetle_pce
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1410"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1424"
   - emulator: retroarch
     core: geargrafx
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1411"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1425"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1414"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1428"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1415"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1429"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1420"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1434"
 - folder: snes
   extensions:
   - .7z
@@ -2655,64 +2665,52 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/snes.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1455;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1426"
+  source_ref: "os config/emulators/snes.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1465;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1440"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1426"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1440"
   - emulator: retroarch
     core: snes9x2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1427"
-  - emulator: retroarch
-    core: snes9x2002
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1428"
-  - emulator: retroarch
-    core: snes9x2005_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1429"
-  - emulator: retroarch
-    core: supersnes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1430"
-  - emulator: retroarch
-    core: beetle_supafaust
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1431"
-  - emulator: retroarch
-    core: bsnes_mercury_accuracy
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1432"
-  - emulator: retroarch
-    core: bsnes_mercury_balanced
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1433"
-  - emulator: retroarch
-    core: bsnes_mercury_performance
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1434"
-  - emulator: retroarch
-    core: bsnes2014_accuracy
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1435"
-  - emulator: retroarch
-    core: bsnes2014_balanced
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1436"
-  - emulator: retroarch
-    core: bsnes2014_performance
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1437"
-  - emulator: retroarch
-    core: mesen-s
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1438"
-  - emulator: retroarch
-    core: bsnes
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1441"
   - emulator: retroarch
-    core: bsnes_hd_beta
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    core: snes9x2002
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1442"
+  - emulator: retroarch
+    core: snes9x2005_plus
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1443"
+  - emulator: retroarch
+    core: supersnes9x
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1444"
+  - emulator: retroarch
+    core: beetle_supafaust
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1445"
+  - emulator: retroarch
+    core: bsnes_mercury_balanced
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1446"
+  - emulator: retroarch
+    core: bsnes2014_balanced
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1447"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1448"
+  - emulator: retroarch
+    core: bsnes
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1451"
+  - emulator: retroarch
+    core: bsnes_hd_beta
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1452"
   - emulator: mednafen
     core: snes_faust
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1447"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1457"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1452"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1462"
 - folder: snesh
   extensions:
   - .7z
@@ -2723,64 +2721,52 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/snesh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1487;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1458"
+  source_ref: "os config/emulators/snesh.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1493;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1468"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1458"
-  - emulator: retroarch
-    core: snes9x2010
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1459"
-  - emulator: retroarch
-    core: snes9x2002
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1460"
-  - emulator: retroarch
-    core: snes9x2005_plus
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1461"
-  - emulator: retroarch
-    core: supersnes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1462"
-  - emulator: retroarch
-    core: beetle_supafaust
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1463"
-  - emulator: retroarch
-    core: bsnes_mercury_accuracy
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1464"
-  - emulator: retroarch
-    core: bsnes_mercury_balanced
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1465"
-  - emulator: retroarch
-    core: bsnes_mercury_performance
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1466"
-  - emulator: retroarch
-    core: bsnes2014_accuracy
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1467"
-  - emulator: retroarch
-    core: bsnes2014_balanced
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1468"
   - emulator: retroarch
-    core: bsnes2014_performance
+    core: snes9x2010
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1469"
   - emulator: retroarch
-    core: mesen-s
+    core: snes9x2002
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1470"
   - emulator: retroarch
-    core: bsnes
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    core: snes9x2005_plus
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1471"
+  - emulator: retroarch
+    core: supersnes9x
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1472"
+  - emulator: retroarch
+    core: beetle_supafaust
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1473"
   - emulator: retroarch
-    core: bsnes_hd_beta
-    when: DEVICE RK3399|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    core: bsnes_mercury_balanced
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1474"
+  - emulator: retroarch
+    core: bsnes2014_balanced
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1475"
+  - emulator: retroarch
+    core: mesen-s
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1476"
+  - emulator: retroarch
+    core: bsnes
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1479"
+  - emulator: retroarch
+    core: bsnes_hd_beta
+    when: DEVICE RK3399|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1480"
   - emulator: mednafen
     core: snes_faust
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1479"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1485"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1484"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1490"
 - folder: snesmsu1
   extensions:
   - .7z
@@ -2791,29 +2777,29 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/snesmsu1.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:819;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:811"
+  source_ref: "os config/emulators/snesmsu1.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:821;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:813"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:811"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:813"
   - emulator: retroarch
     core: supersnes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:812"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:814"
   - emulator: retroarch
     core: beetle_supafaust
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:813"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:815"
   - emulator: mednafen
     core: snes_faust
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:816"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:818"
 - folder: st-v
   extensions:
   - .zip
   core: ss
   emulator: mednafen
-  source_ref: "os config/emulators/st-v.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1369;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1366"
+  source_ref: "os config/emulators/st-v.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1373;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1370"
   arcade: true
 - folder: sufami
   extensions:
@@ -2822,19 +2808,19 @@ folders:
   - .zip
   core: snes9x
   emulator: retroarch
-  source_ref: "os config/emulators/sufami.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1543;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1536"
+  source_ref: "os config/emulators/sufami.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1545;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1538"
   offers:
   - emulator: retroarch
     core: snes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1536"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1538"
   - emulator: retroarch
     core: supersnes9x
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1537"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1539"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1540"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1542"
 - folder: supervision
   extensions:
   - .7z
@@ -2842,8 +2828,8 @@ folders:
   - .zip
   core: potator
   emulator: retroarch
-  source_ref: "os config/emulators/supervision.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1547;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1546"
+  source_ref: "os config/emulators/supervision.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1549;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1548"
 - folder: tg16
   extensions:
   - .7z
@@ -2852,29 +2838,29 @@ folders:
   - .zip
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/tg16.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1568;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1558"
+  source_ref: "os config/emulators/tg16.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1570;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1560"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1558"
-  - emulator: retroarch
-    core: beetle_pce
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1559"
-  - emulator: retroarch
-    core: beetle_supergrafx
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1560"
   - emulator: retroarch
-    core: geargrafx
+    core: beetle_pce
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1561"
+  - emulator: retroarch
+    core: beetle_supergrafx
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1562"
+  - emulator: retroarch
+    core: geargrafx
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1563"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1564"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1566"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1565"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1567"
 - folder: tg16cd
   extensions:
   - .ccd
@@ -2884,36 +2870,36 @@ folders:
   - .toc
   core: beetle_pce_fast
   emulator: retroarch
-  source_ref: "os config/emulators/tg16cd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1581;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1571"
+  source_ref: "os config/emulators/tg16cd.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1583;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1573"
   offers:
   - emulator: retroarch
     core: beetle_pce_fast
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1571"
-  - emulator: retroarch
-    core: beetle_pce
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1572"
-  - emulator: retroarch
-    core: beetle_supergrafx
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1573"
   - emulator: retroarch
-    core: geargrafx
+    core: beetle_pce
     source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1574"
+  - emulator: retroarch
+    core: beetle_supergrafx
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1575"
+  - emulator: retroarch
+    core: geargrafx
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1576"
   - emulator: mednafen
     core: pce
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1577"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1579"
   - emulator: mednafen
     core: pce_fast
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1578"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1580"
 - folder: tic-80
   extensions:
   - .tic
   core: tic80
   emulator: retroarch
-  source_ref: "os config/emulators/tic-80.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1551;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1550"
+  source_ref: "os config/emulators/tic-80.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1553;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1552"
 - folder: triforce
   extensions:
   - .ciso
@@ -2926,25 +2912,25 @@ folders:
   - .wbfs
   core: dolphin-sa-gc
   emulator: dolphin
-  source_ref: "os config/emulators/triforce.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:662;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:659"
+  source_ref: "os config/emulators/triforce.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:664;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:661"
   offers:
   - emulator: dolphin
     core: dolphin-sa-gc
-    when: DEVICE RK3399|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:659"
+    when: DEVICE RK3399|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:661"
   - emulator: dolphin
     core: dolphin-qt-gc
-    when: DEVICE RK3399|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:660"
+    when: DEVICE RK3399|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:662"
   arcade: true
 - folder: uzebox
   extensions:
   - .uze
   core: uzem
   emulator: retroarch
-  source_ref: "os config/emulators/uzebox.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1585;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1584"
+  source_ref: "os config/emulators/uzebox.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1587;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1586"
 - folder: vectrex
   extensions:
   - .7z
@@ -2954,8 +2940,8 @@ folders:
   - .zip
   core: vecx
   emulator: retroarch
-  source_ref: "os config/emulators/vectrex.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1589;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1588"
+  source_ref: "os config/emulators/vectrex.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1591;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1590"
 - folder: vic20
   extensions:
   - '.20'
@@ -2990,15 +2976,15 @@ folders:
   - .zip
   core: vice_xvic
   emulator: retroarch
-  source_ref: "os config/emulators/vic20.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:319;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:317"
+  source_ref: "os config/emulators/vic20.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:318;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:316"
   offers:
   - emulator: retroarch
     core: vice_xvic
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:317"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:316"
   - emulator: vicesa
     core: xvic
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:318"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:317"
 - folder: videopac
   extensions:
   - .7z
@@ -3006,15 +2992,15 @@ folders:
   - .zip
   core: o2em
   emulator: retroarch
-  source_ref: "os config/emulators/videopac.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1597;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1596"
+  source_ref: "os config/emulators/videopac.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1599;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1598"
 - folder: vircon32
   extensions:
   - .v32
   core: vircon32
   emulator: retroarch
-  source_ref: "os config/emulators/vircon32.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1646;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1645"
+  source_ref: "os config/emulators/vircon32.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1648;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1647"
 - folder: virtualboy
   extensions:
   - .7z
@@ -3022,24 +3008,24 @@ folders:
   - .zip
   core: beetle_vb
   emulator: retroarch
-  source_ref: "os config/emulators/virtualboy.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1606;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1600"
+  source_ref: "os config/emulators/virtualboy.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1608;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1602"
   offers:
   - emulator: retroarch
     core: beetle_vb
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1600"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1602"
   - emulator: mednafen
     core: vb
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1603"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1605"
 - folder: wasm4
   extensions:
   - .wasm
   - .wat
   core: wasm4
   emulator: retroarch
-  source_ref: "os config/emulators/wasm4.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1555;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1554"
+  source_ref: "os config/emulators/wasm4.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1557;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1556"
 - folder: wii
   extensions:
   - .ciso
@@ -3053,21 +3039,21 @@ folders:
   - .wbfs
   core: dolphin-sa-wii
   emulator: dolphin
-  source_ref: "os config/emulators/wii.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:675;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:669"
+  source_ref: "os config/emulators/wii.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:677;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:671"
   offers:
   - emulator: dolphin
     core: dolphin-sa-wii
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:669"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:671"
   - emulator: dolphin
     core: dolphin-qt-wii
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:671"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:673"
   - emulator: retroarch
     core: dolphin
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:673"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:675"
 - folder: wiiu
   extensions:
   - .rpx
@@ -3076,8 +3062,8 @@ folders:
   - .wux
   core: cemu-sa
   emulator: cemu
-  source_ref: "os config/emulators/wiiu.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:684;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:683"
+  source_ref: "os config/emulators/wiiu.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:686;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:685"
 - folder: wiiware
   extensions:
   - .ciso
@@ -3091,28 +3077,28 @@ folders:
   - .wbfs
   core: dolphin-sa-wii
   emulator: dolphin
-  source_ref: "os config/emulators/wiiware.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:676;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:670"
+  source_ref: "os config/emulators/wiiware.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:678;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:672"
   offers:
   - emulator: dolphin
     core: dolphin-sa-wii
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:670"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:672"
   - emulator: dolphin
     core: dolphin-qt-wii
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:672"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:674"
   - emulator: retroarch
     core: dolphin
-    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:674"
+    when: DEVICE RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|S922X|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:676"
 - folder: windows
   extensions:
   - .sh
   core: wine
   emulator: wine
-  source_ref: "os config/emulators/windows.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1666;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1665"
+  source_ref: "os config/emulators/windows.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1668;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1667"
 - folder: wonderswan
   extensions:
   - .7z
@@ -3121,20 +3107,20 @@ folders:
   - .zip
   core: beetle_wswan
   emulator: retroarch
-  source_ref: "os config/emulators/wonderswan.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1620;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1609"
+  source_ref: "os config/emulators/wonderswan.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1622;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1611"
   offers:
   - emulator: retroarch
     core: beetle_wswan
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1609"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1611"
   - emulator: mednafen
     core: wswan
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1612"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1614"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1617"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1619"
 - folder: wonderswancolor
   extensions:
   - .7z
@@ -3143,20 +3129,20 @@ folders:
   - .zip
   core: beetle_wswan
   emulator: retroarch
-  source_ref: "os config/emulators/wonderswancolor.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1634;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1623"
+  source_ref: "os config/emulators/wonderswancolor.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1636;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1625"
   offers:
   - emulator: retroarch
     core: beetle_wswan
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1623"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1625"
   - emulator: mednafen
     core: wswan
-    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1626"
+    when: DEVICE H700|RK3326|RK3399|RK3576|RK3566|RK3588|SM4450|SM6450|SM6115|SM8250|SM8550|SM8650|SM8750|AMD64|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1628"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1631"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1633"
 - folder: x1
   extensions:
   - .2d
@@ -3174,8 +3160,8 @@ folders:
   - .zip
   core: x1
   emulator: retroarch
-  source_ref: "os config/emulators/x1.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1384;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1383"
+  source_ref: "os config/emulators/x1.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1388;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1387"
 - folder: x68000
   extensions:
   - .2hd
@@ -3192,15 +3178,34 @@ folders:
   - .zip
   core: px68k
   emulator: retroarch
-  source_ref: "os config/emulators/x68000.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1638;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1637"
+  source_ref: "os config/emulators/x68000.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1640;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1639"
 - folder: xbox
   extensions:
+  - .chd
   - .iso
-  core: xemu-sa
-  emulator: xemu
-  source_ref: "os config/emulators/xbox.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1390;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1389"
+  core: hakux-lr
+  emulator: retroarch
+  source_ref: "os config/emulators/xbox.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1394,1399,1404;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1393"
+  board_defaults:
+    DEVICE=SM6450|SM8250|SM8550|SM8650|SM8750|SDM845:
+      core: xemu-sa
+      emulator: xemu
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1397"
+    DEVICE=AMD64:
+      core: xemu-sa
+      emulator: xemu
+      source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1403"
+  offers:
+  - emulator: retroarch
+    core: hakux-lr
+    when: DEVICE RK3566|RK3576|S922X|SM4450|SM6115; DEVICE SM6450|SM8250|SM8550|SM8650|SM8750|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1393,1398"
+  - emulator: xemu
+    core: xemu-sa
+    when: DEVICE AMD64; DEVICE SM6450|SM8250|SM8550|SM8650|SM8750|SDM845
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1397,1403"
 - folder: zmachine
   extensions:
   - .dat
@@ -3213,8 +3218,8 @@ folders:
   - .zip
   core: mojozork
   emulator: retroarch
-  source_ref: "os config/emulators/zmachine.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:774;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:773"
+  source_ref: "os config/emulators/zmachine.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:776;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:775"
 - folder: zx81
   extensions:
   - .7z
@@ -3224,8 +3229,8 @@ folders:
   - .zip
   core: "81"
   emulator: retroarch
-  source_ref: "os config/emulators/zx81.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1406;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1405"
+  source_ref: "os config/emulators/zx81.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1420;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1419"
 - folder: zxspectrum
   extensions:
   - .7z
@@ -3239,13 +3244,13 @@ folders:
   - .zip
   core: fuse
   emulator: retroarch
-  source_ref: "os config/emulators/zxspectrum.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1402;\
-    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1396"
+  source_ref: "os config/emulators/zxspectrum.conf:6,7; os projects/ROCKNIX/packages/virtual/emulators/package.mk:1416;\
+    \ os projects/ROCKNIX/packages/virtual/emulators/package.mk:1410"
   offers:
   - emulator: retroarch
     core: fuse
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1396"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1410"
   - emulator: ares
     core: ares-sa
     when: DEVICE SM8550|SM8650|SM8750|AMD64
-    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1399"
+    source_ref: "os projects/ROCKNIX/packages/virtual/emulators/package.mk:1413"

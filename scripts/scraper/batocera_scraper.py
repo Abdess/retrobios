@@ -372,7 +372,7 @@ def configgen_cores(
     for GameCube). `dropped` names what es_systems.yml files under an
     emulator without being one. The list is es_systems.yml, or the same
     mapping built from the files Batocera 44's packages register
-    (BuildSelection.offered); the defaults file keeps its shape in both.
+    (BuildSelection.offered). The defaults file keeps its shape in both.
 
     `built` says whether some board builds a name (boards_build). What it
     answers no for is not run: KNULLI's es_systems lists citron and shadps4,
@@ -502,6 +502,7 @@ BATOCERA_44_SLUGS = {
     "megacd": "sega-mega-cd",
     # Namco System 246 and 256, as RetroBat's list is filed.
     "namco2x6": "namco-system246",
+    "namco22": "namco-system22",
 }
 
 
