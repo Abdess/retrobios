@@ -350,6 +350,7 @@ SYSTEM_NAMES: dict[str, str] = {
     "fpinball": "Future Pinball tables",
     "fruitmachine": "Fruit machines",
     "fury": "Ion Fury game",
+    "gaelco-3d": "Gaelco 3D boards",
     "gaelco-powervr": "Gaelco PowerVR boards",
     "galaksija": "Galaksija computer",
     "game": "Picross puzzle (libretro sample)",

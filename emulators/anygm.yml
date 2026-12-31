@@ -2,9 +2,9 @@ emulator: "AnyGM"
 type: libretro
 core_classification: game_engine
 source: "https://github.com/retrodiv/AnyGM-libretro"
-profiled_date: "2026-11-09"
-source_commit: "12c024740e2982db65e2dbe304dbb66744513572"
-core_version: "0.1.667"
+profiled_date: "2026-12-31"
+source_commit: "959649bd1849c39c3641c5d04da9272629785818"
+core_version: "0.1.1087"
 version_basis:
   kind: file
   path: "src/api/anygm.h"
@@ -18,22 +18,32 @@ systems:
 notes: |
   A runtime for GameMaker games written for libretro, with one engine for the
   classic editor projects (Game Maker 5.3 to 8.1) and the Studio 1.x and 2.x
-  data containers. The content is the game itself, and no GameMaker runner
-  is read.
-  ref: src/adapters/libretro/libretro_entry.c:226-233
+  data containers. The content is the game itself, or an .anygm text file
+  that names it, and no GameMaker runner is read.
+  ref: src/adapters/libretro/libretro_entry.c:309-316
 
   The only file read from the system directory is AnyGM.ini, an optional
-  configuration written by the user with content transforms and per-game
-  overrides. Absent, the defaults apply. When the frontend names no save
+  configuration written by the user with content transforms and overrides
+  for every game. Absent, the defaults apply. When the frontend names no save
   directory, the core writes its saves under <system>/AnyGM.
-  ref: src/adapters/libretro/libretro_entry.c:330-345, src/adapters/libretro/libretro_entry.c:418-421,
-       src/api/anygm.h:318-326, src/content/container/content_router.c:2027-2050
+  ref: src/adapters/libretro/libretro_entry.c:452-467, src/adapters/libretro/libretro_entry.c:597-600,
+       src/api/anygm.h:327-335, src/content/container/content_router.c:2436-2460
 
-exclusion_note: >
-  The system directory is asked for, and the only file read from it is
-  AnyGM.ini, written by the user and optional. Saves and the extraction cache
-  go under it only when the frontend names no save directory. Nothing in it
-  is a file to obtain (src/adapters/libretro/libretro_entry.c:330-351,
-  src/content/container/content_router.c:2027-2052).
+  A build made with FFmpeg 7.1 or later headers plays the videos of a game
+  through five FFmpeg shared libraries opened when a video starts: avutil,
+  swresample, swscale, avcodec and avformat, in the major versions of those
+  headers. On Windows each is looked for beside the core, then by the system
+  loader, elsewhere by the system loader alone. Without them the video is
+  skipped and the game receives its video_end event.
+  ref: src/media/gml_video_provider.c:57-78, src/media/gml_video_provider.c:84-98,
+       src/media/gml_video_provider.c:126-146, src/media/gml_video_ffmpeg_version.h:14-20,
+       src/runtime/builtins/gml_builtin_video.c:76-92
 
-files: []
+files:
+  - name: "AnyGM.ini"
+    path: "AnyGM.ini"
+    required: false
+    unsourceable: "content transforms and overrides the user writes for their own games"
+    description: "Content transform and override configuration"
+    note: "Read before the content is opened. Absent, the defaults apply. A file that cannot be read or parsed makes the load fail."
+    source_ref: "src/content/container/content_router.c:2436-2460"

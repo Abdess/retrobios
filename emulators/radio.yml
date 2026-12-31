@@ -5,9 +5,9 @@ core_classification: pure_libretro
 source: "https://git.libretro.com/libretro/libretro-radio"
 upstream: "https://github.com/fpscan/libretro-radio"
 author: "fpscan, gadsby"
-profiled_date: "2026-09-17"
-source_commit: "5d7d786ad1d8703a52184ff2ee39712c46ed67c9"
-upstream_commit: "5d7d786ad1d8703a52184ff2ee39712c46ed67c9"
+profiled_date: "2026-12-31"
+source_commit: "8523d4913145c6e798d8b6d9d6c37130000b9de3"
+upstream_commit: "8523d4913145c6e798d8b6d9d6c37130000b9de3"
 core_version: "1.1"
 version_basis:
   kind: file
@@ -27,7 +27,7 @@ notes: |
   stations of the radio-browser.info API over plain HTTP, and last eight
   SomaFM streams compiled into the core. Each step runs only while the list
   is still empty, so the first source that yields a station wins.
-  ref: libretro-radio.c:2409-2488
+  ref: libretro-radio.c:2751-2847
 
   Content is an .m3u or .txt playlist, or a single .mp3 or .wav file. A
   playlist is read line by line: an EXTINF line names the next entry, any
@@ -36,30 +36,30 @@ notes: |
   each is given a fake FM frequency for the tuner. A playlist that parses to
   zero entries counts as no content and the chain above continues, which is
   what the zero-byte empty.m3u in the repository is for. Local audio is
-  opened from the path the playlist or the frontend gives, and a WAV must be
-  PCM or float with a fmt and a data chunk.
-  ref: libretro-radio.c:1965-1971, libretro-radio.c:37,
-       libretro-radio.c:2221-2291, libretro-radio.c:2419-2435,
-       libretro-radio.c:746-797, libretro-radio.c:800-871
+  opened from the path the playlist or the frontend gives, and a WAV must
+  carry a fmt and a data chunk, in PCM of 8, 16, 24 or 32 bits or 32-bit
+  float, with one to eight channels.
+  ref: libretro-radio.c:2286-2292, libretro-radio.c:45,
+       libretro-radio.c:2566-2659, libretro-radio.c:2765-2789,
+       libretro-radio.c:929-993, libretro-radio.c:996-1086
 
-  Streaming is a hand-written HTTP/1.0 client over an AF_INET socket: the
+  Streaming is a hand-written HTTP/1.0 client over an IPv4 or IPv6 socket: the
   URL scheme is stripped, an https:// entry is joined in clear on the port
   it names or 80, ICY status lines are accepted and up to five redirects
   are followed. No TLS library, certificate store or font file is read: the
   8x8 glyphs are a table in the binary. MP3 decoding is libmad, compiled in
   from the libretro-deps submodule.
-  ref: libretro-radio.c:517-548, libretro-radio.c:564-743,
-       libretro-radio.c:81, Makefile:30-45, .gitlab-ci.yml:13-17
+  ref: libretro-radio.c:453-523,
+       libretro-radio.c:690-734, libretro-radio.c:761-926,
+       libretro-radio.c:89, Makefile:30-45, .gitlab-ci.yml:13-17
 
   The presets are the loaded list seen through the Active Preset core
   option, which selects entries 1 to 100 by index, and a list longer than that
-  is still walked with up and down on the pad. retro_load_game accepts a
-  null game, but retro_set_environment only sets the pixel format and the
-  variables and never announces SET_SUPPORT_NO_GAME, so the frontend still
-  demands a content path and the .info supports_no_game only shows the
-  Start Core entry.
-  ref: libretro-radio.c:977-991, libretro-radio.c:1984-1999,
-       libretro-radio.c:2068-2073
+  is still walked with up and down on the pad. retro_set_environment
+  announces SET_SUPPORT_NO_GAME and retro_load_game accepts a null game, so
+  the core also starts without content.
+  ref: libretro-radio.c:1196-1213, libretro-radio.c:2305-2342,
+       libretro-radio.c:2425-2430
 
   The GitLab project is the copy the buildbot builds through its own CI,
   from the same tree as the author's GitHub repository, and the Makefile
@@ -82,4 +82,4 @@ files:
       radio-browser.info API and then to the eight built-in SomaFM streams.
       A file put here replaces those two fallbacks for every start without
       content.
-    source_ref: "source libretro-radio.c:2437-2461, source libretro-radio.c:2278-2291, source libretro-radio.c:2464-2481"
+    source_ref: "source libretro-radio.c:2791-2815, source libretro-radio.c:2646-2659, source libretro-radio.c:2818-2835"

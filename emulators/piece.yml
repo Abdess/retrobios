@@ -3,8 +3,8 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/autch/piece-emu"
 upstream: "https://github.com/autch/piece-emu"
-profiled_date: "2026-11-09"
-source_commit: "9aedad032c5d06a8c6d7cf74142a2b9ac32d77ac"
+profiled_date: "2026-12-31"
+source_commit: "7b203ba09da811b47e187fa2bf90a07fd8df55ca"
 core_version: "0.3"
 version_basis:
   kind: file
@@ -26,25 +26,25 @@ notes: |
   the SYSTEMINFO block, then the raw flash contents at the stored offset
   (src/pfi_format.h:22-47). retro_get_system_info sets need_fullpath to
   false, so the frontend hands the file over as a memory blob
-  (src/libretro/piece_libretro.cpp:231). retro_load_game checks the
+  (src/libretro/piece_libretro.cpp:255). retro_load_game checks the
   PFI signature and SYSTEMINFO.size == 32, sizes SRAM and flash from
   SYSTEMINFO, copies the flash bytes into an SST39VF flash device and
   starts the CPU at the reset vector read from flash base 0xC00000
-  (src/libretro/piece_libretro.cpp:271-362,
-  src/debug/pfi_loader_blob.cpp:20-49, 58-91). The P/ECE kernel, its PFFS file
+  (src/libretro/piece_libretro.cpp:295-386,
+  src/debug/pfi_loader_blob.cpp:20-50, 59-92). The P/ECE kernel, its PFFS file
   system and the installed applications (.pex) all live in that flash
   image. The bus maps internal IRAM, external SRAM, external flash and
-  I/O only (src/core/bus.hpp:75-79 and src/core/bus.hpp:239). The core
+  I/O only (src/core/bus.hpp:77-81 and src/core/bus.hpp:322). The core
   carries no embedded boot code, and retro_set_environment registers
-  core options and nothing else (src/libretro/piece_libretro.cpp:204-218).
+  core options and nothing else (src/libretro/piece_libretro.cpp:228-242).
   No environment call asks for the system directory.
 
   RETRO_MEMORY_SAVE_RAM exposes the whole flash as a PFI image (original
   header, then the flash bytes, re-copied sector by sector when the
   kernel writes), so the frontend's .srm is itself a bootable .pfi
-  (src/libretro/piece_libretro.cpp:334-352, 538-564, 614-624). A stored
+  (src/libretro/piece_libretro.cpp:358-376, 566-592, 642-652). A stored
   .srm with a valid header replaces the flash on the first frame
-  (src/libretro/piece_libretro.cpp:398-420).
+  (src/libretro/piece_libretro.cpp:422-444).
 
   A .pfi is produced from the official Aquaplus PieceSystem 1.20 updater
   with the bundled mkpfi. mkpfi checks the "Piece Kernel Program"
@@ -62,7 +62,7 @@ platform_details:
     header_size: 40
     flash_base: "0xC00000"
     sector_size: 4096
-    source_ref: "src/pfi_format.h:22-47, src/debug/pfi_loader_blob.cpp:20-91"
+    source_ref: "src/pfi_format.h:22-47, src/debug/pfi_loader_blob.cpp:20-92"
   kernel_source:
     name: "PieceSystem 1.20 updater"
     url: "https://aquaplus.jp/piece/dl/update120.exe"

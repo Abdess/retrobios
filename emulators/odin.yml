@@ -1,34 +1,36 @@
 emulator: "Odin"
-type: libretro
+type: standalone + libretro
 core_classification: community_fork
 source: "https://git.libretro.com/libretro/odin-libretro"
 upstream: "https://github.com/Tovarichtch/Odin"
 source_branch: "libretro"
-profiled_date: "2026-11-09"
-source_commit: "7cc427e4cc048e86753275f664bf0e59bbd002bf"
-upstream_commit: "6ebf2b40ccbca9534d1a0e58b7602db11e4485d9"
-core_version: "v0.1.1-46-g7cc427e"
+profiled_date: "2026-12-31"
+source_commit: "4fe651b5a7ed4b976f4b327e092349ecfe67d41e"
+upstream_commit: "a8b7f6bf9ce5b5984238afb4ee57e7ad0626be2a"
+core_version: "v0.1.2-57-g4fe651b"
 version_basis:
   kind: tag
-  tag: "v0.1.1"
-  distance: 46
-display_name: "Sega - Hikaru / Gaelco PowerVR (Odin)"
+  tag: "v0.1.2"
+  distance: 57
+display_name: "Sega - Hikaru / Gaelco (Odin)"
 cores:
   - "odin"
 systems:
   - sega-hikaru
   - gaelco-powervr
+  - gaelco-3d
 
 notes: |
-  Odin, a low-level emulator of the Sega Hikaru board and of Gaelco's PowerVR
-  boards (ATV Track, Smashing Drive, Gaelco Football), with a libretro frontend
-  by WizzardSK on top of Tovarichtch/Odin. The port's libretro branch holds the
-  upstream HEAD 6ebf2b40 as merge base. The ROM loader, the game list and the
-  board code are the upstream ones. The only difference in odin-games.json is
-  the direction of one Virtual-On lever.
-  retro_get_system_info reports library_version "libretro" unless the build
-  defines ODIN_LIBRETRO_VERSION, which the CMake files never do.
-  ref: src/odin/libretro/libretro_odin.cpp:1926-1936
+  Odin, a low-level emulator of the Sega Hikaru board, of Gaelco's PowerVR
+  boards (ATV Track, Smashing Drive, Gaelco Football), of Gaelco's 3D boards
+  (Radikal Bikers, Football Power, Speed Up, Surf Planet) and of the TMS320C82
+  board of Rolling Extreme, with a libretro frontend by WizzardSK on top of
+  Tovarichtch/Odin. The port's libretro branch has upstream a8b7f6bf as merge
+  base. The ROM loader, the game list and the board code are the upstream ones.
+  retro_get_system_info reports the last release tag and the commit of the
+  build, "v0.1.2 (libretro core 4fe651b)".
+  ref: src/odin/libretro/libretro_odin.cpp:1927-1937, src/odin/libretro/libretro.cmake:141-162,
+       src/odin/host/app/games.hpp:455-469
 
   The content is a MAME set, recognised by its stem in the game list. The
   list is odin-games.json, embedded in the core and written to
@@ -36,8 +38,8 @@ notes: |
   The mesh program lists under <system>/odin/shaders/ are written the same way,
   and <system>/odin/cache/ is filled by the renderer. None of these is a file
   the user supplies.
-  ref: src/odin/libretro/games_json.S:9, src/odin/libretro/libretro_odin.cpp:1019-1041,
-       src/odin/libretro/libretro_odin.cpp:1059-1090, src/odin/libretro/libretro_odin.cpp:1989-1993
+  ref: src/odin/libretro/games_json.S:9, src/odin/libretro/libretro_odin.cpp:975-997,
+       src/odin/libretro/libretro_odin.cpp:1015-1046, src/odin/libretro/libretro_odin.cpp:1994-1998
 
   Each file of a section is looked for in the content's folder (a folder
   named after the game, then <game>.zip or .7z), then for the set the list
@@ -48,26 +50,38 @@ notes: |
   file whose CRC32 differs is loaded with an error line in the log.
   ref: src/odin/host/app/rom_files.cpp:296-314, src/odin/host/app/rom_files.cpp:316-347,
        src/odin/host/app/rom_files.cpp:349-380, src/odin/host/app/rom_files.cpp:416-436,
-       src/odin/libretro/libretro_odin.cpp:2004-2006
+       src/odin/libretro/libretro_odin.cpp:2009-2011
+
+  The program looks in the folder -B or the bios key of odin.ini names, else in
+  the bios folder beside it, where the core looks in <system>/odin, and in the
+  folder of the games instead of the content's.
+  ref: src/odin/host/app/options.cpp:172-220, src/odin/host/app/options.cpp:285-288,
+       src/odin/host/app/library.cpp:49
 
   A section of type alternative loads the first of its files found. A missing
   section stops the load unless the list marks it optional, and the frontend is
   told which sets miss files.
-  ref: src/odin/host/app/games.cpp:138-149, src/odin/host/app/games.cpp:1281-1316,
-       src/odin/libretro/libretro_odin.cpp:2007-2021
+  ref: src/odin/host/app/games.cpp:138-149, src/odin/host/app/games.cpp:1335-1370,
+       src/odin/libretro/libretro_odin.cpp:2012-2026
 
   Every Hikaru game needs mie (315-6146) and the hikaru set: one of three boot
   ROMs and the two EEPROM images 93c46.ic115 and x76f100.ic85. The I/O board
   program (jvs13551 for 837-13551, 18wheelr for NASCAR Arcade's 837-13741) and
   NASCAR Arcade's drive board program (srally2) are optional: without them
   the board's imitation of that part runs.
-  ref: odin-games.json:56-93, odin-games.json:583-628,
+  ref: odin-games.json:57-94, odin-games.json:588-633,
        src/odin/machine/boards/hikaru/hikaru.cpp:216-233,
        src/odin/machine/boards/hikaru/mie_board.cpp:75-95,
        src/odin/machine/boards/hikaru/hikaru.cpp:496-511
 
-  The Gaelco games read only their own sets, none shared.
-  ref: odin-games.json:853-1184
+  Every Radikal Bikers, Football Power, Speed Up and Surf Planet version needs
+  c31boot.bin, the boot ROM inside the TMS320C31, looked for in the set
+  tms320c31, then in the set tms32031. ATV Track, Smashing Drive, Gaelco
+  Football and Rolling Extreme read only their own sets and those of their
+  parent.
+  ref: odin-games.json:859-1192, odin-games.json:1337-1344, odin-games.json:1562-1569,
+       odin-games.json:2034-2041, odin-games.json:2553-2560, odin-games.json:3080-3164,
+       src/odin/machine/boards/gaelco3d/gaelco3d.cpp:414
 
 archive_prefix: "odin"
 
@@ -78,11 +92,12 @@ groups:
 files:
   - name: "hikaru.zip"
     path: "odin/hikaru.zip"
+    standalone_path: "hikaru.zip"
     system: sega-hikaru
     required: true
     category: bios_zip
     note: "Hikaru BIOS set. Holds the boot ROM and the two EEPROM images every Hikaru game loads. Also read as hikaru.7z or a hikaru/ folder, in system/odin or beside the game."
-    source_ref: "odin-games.json:71-93, src/odin/host/app/rom_files.cpp:349-380"
+    source_ref: "odin-games.json:72-94, src/odin/host/app/rom_files.cpp:349-380"
 
   - name: "epr-23400a.ic94"
     archive: hikaru.zip
@@ -93,7 +108,7 @@ files:
     crc32: "2aa906a7"
     validation: [size, crc32]
     note: "Boot ROM v0.96, tried first of the three. One of the three is required. The list names it hikaru_0.96.bin, the name a loose file in a hikaru/ folder is matched by."
-    source_ref: "odin-games.json:85-93, src/odin/host/app/games.cpp:138-149, src/odin/machine/boards/hikaru/hikaru.cpp:218-221"
+    source_ref: "odin-games.json:86-94, src/odin/host/app/games.cpp:138-149, src/odin/machine/boards/hikaru/hikaru.cpp:218-221"
 
   - name: "epr-23400.ic94"
     archive: hikaru.zip
@@ -104,7 +119,7 @@ files:
     crc32: "3d557104"
     validation: [size, crc32]
     note: "Boot ROM v0.92, listed as hikaru_0.92.bin."
-    source_ref: "odin-games.json:85-93, src/odin/host/app/games.cpp:138-149"
+    source_ref: "odin-games.json:86-94, src/odin/host/app/games.cpp:138-149"
 
   - name: "epr-21904.ic94"
     archive: hikaru.zip
@@ -115,7 +130,7 @@ files:
     crc32: "d96298b6"
     validation: [size, crc32]
     note: "Boot ROM v0.84, listed as hikaru_0.84.bin."
-    source_ref: "odin-games.json:85-93, src/odin/host/app/games.cpp:138-149"
+    source_ref: "odin-games.json:86-94, src/odin/host/app/games.cpp:138-149"
 
   - name: "93c46.ic115"
     archive: hikaru.zip
@@ -125,7 +140,7 @@ files:
     crc32: "737dc714"
     validation: [size, crc32]
     note: "Main board 93C46 EEPROM image. Its section is not optional, so a set without it does not load."
-    source_ref: "odin-games.json:71-77, src/odin/host/app/games.cpp:1305-1312, src/odin/machine/boards/hikaru/hikaru.cpp:298-303"
+    source_ref: "odin-games.json:72-78, src/odin/host/app/games.cpp:1359-1366, src/odin/machine/boards/hikaru/hikaru.cpp:298-303"
 
   - name: "x76f100.ic85"
     archive: hikaru.zip
@@ -135,15 +150,16 @@ files:
     crc32: "194c6c18"
     validation: [size, crc32]
     note: "ROM board X76F100 EEPROM image. Its section is not optional, so a set without it does not load."
-    source_ref: "odin-games.json:78-84, src/odin/host/app/games.cpp:1305-1312, src/odin/machine/boards/hikaru/hikaru.cpp:304-308"
+    source_ref: "odin-games.json:79-85, src/odin/host/app/games.cpp:1359-1366, src/odin/machine/boards/hikaru/hikaru.cpp:304-308"
 
   - name: "mie.zip"
     path: "odin/mie.zip"
+    standalone_path: "mie.zip"
     system: sega-hikaru
     required: true
     category: bios_zip
     note: "MIE MCU firmware set. Also read as mie.7z or a mie/ folder, in system/odin or beside the game."
-    source_ref: "odin-games.json:56-62, src/odin/host/app/rom_files.cpp:349-380"
+    source_ref: "odin-games.json:57-63, src/odin/host/app/rom_files.cpp:349-380"
 
   - name: "315-6146.bin"
     archive: mie.zip
@@ -153,16 +169,17 @@ files:
     crc32: "9b197e35"
     validation: [size, crc32]
     note: "MIE Z80 program. The board refuses an image that is not 2048 bytes."
-    source_ref: "odin-games.json:56-62, src/odin/machine/boards/hikaru/hikaru.cpp:230-234"
+    source_ref: "odin-games.json:57-63, src/odin/machine/boards/hikaru/hikaru.cpp:230-234"
 
   - name: "jvs13551.zip"
     path: "odin/jvs13551.zip"
+    standalone_path: "jvs13551.zip"
     system: sega-hikaru
     required: false
     hle_fallback: true
     category: bios_zip
     note: "837-13551 JVS I/O board set, for every Hikaru game but NASCAR Arcade. Without it the I/O board is imitated."
-    source_ref: "odin-games.json:63-70, src/odin/machine/boards/hikaru/mie_board.cpp:75-95"
+    source_ref: "odin-games.json:64-71, src/odin/machine/boards/hikaru/mie_board.cpp:75-95"
 
   - name: "315-6215.bin"
     archive: jvs13551.zip
@@ -173,16 +190,17 @@ files:
     crc32: "98202738"
     validation: [size, crc32]
     note: "TMP90PH44 program of the 837-13551 I/O board, run when its size is the chip's ROM size."
-    source_ref: "odin-games.json:63-70, src/odin/machine/boards/hikaru/mie_board.cpp:83-85"
+    source_ref: "odin-games.json:64-71, src/odin/machine/boards/hikaru/mie_board.cpp:83-85"
 
   - name: "18wheelr.zip"
     path: "odin/18wheelr.zip"
+    standalone_path: "18wheelr.zip"
     system: sega-hikaru
     required: false
     hle_fallback: true
     category: bios_zip
     note: "MAME set of 18 Wheeler, read for the program of the 837-13741 I/O board NASCAR Arcade uses. Without it that board is imitated."
-    source_ref: "odin-games.json:590-597, src/odin/machine/boards/hikaru/mie_board.cpp:75-95"
+    source_ref: "odin-games.json:595-602, src/odin/machine/boards/hikaru/mie_board.cpp:75-95"
 
   - name: "epr-21868.ic7"
     archive: 18wheelr.zip
@@ -193,16 +211,17 @@ files:
     crc32: "c306a51f"
     validation: [size, crc32]
     note: "837-13741 I/O board EPROM."
-    source_ref: "odin-games.json:590-597, src/odin/machine/boards/hikaru/mie_board.cpp:86-88"
+    source_ref: "odin-games.json:595-602, src/odin/machine/boards/hikaru/mie_board.cpp:86-88"
 
   - name: "srally2.zip"
     path: "odin/srally2.zip"
+    standalone_path: "srally2.zip"
     system: sega-hikaru
     required: false
     hle_fallback: true
     category: bios_zip
     note: "MAME set of Sega Rally 2, read for the program of the 838-13366 drive board NASCAR Arcade's steering wheel uses. Without it the drive board is imitated."
-    source_ref: "odin-games.json:598-605, src/odin/machine/boards/hikaru/hikaru.cpp:496-511"
+    source_ref: "odin-games.json:603-610, src/odin/machine/boards/hikaru/hikaru.cpp:496-511"
 
   - name: "epr-20512.bin"
     archive: srally2.zip
@@ -213,4 +232,24 @@ files:
     crc32: "cf64350d"
     validation: [size, crc32]
     note: "838-13366 drive board program, run when its size is the board's ROM size."
-    source_ref: "odin-games.json:598-605, src/odin/machine/boards/hikaru/hikaru.cpp:500-502"
+    source_ref: "odin-games.json:603-610, src/odin/machine/boards/hikaru/hikaru.cpp:500-502"
+
+  - name: "tms320c31.zip"
+    path: "odin/tms320c31.zip"
+    standalone_path: "tms320c31.zip"
+    aliases: ["tms32031.zip"]
+    system: gaelco-3d
+    required: true
+    category: bios_zip
+    note: "TMS320C31 device set, for every Radikal Bikers, Football Power, Speed Up and Surf Planet version. The set tms32031 is searched after tms320c31. Also read as .7z or a folder, in system/odin or beside the game."
+    source_ref: "odin-games.json:1337-1344, src/odin/host/app/rom_files.cpp:349-380"
+
+  - name: "c31boot.bin"
+    archive: tms320c31.zip
+    system: gaelco-3d
+    required: true
+    size: 16384
+    crc32: "bddc2763"
+    validation: [size, crc32]
+    note: "Boot ROM of the TMS320C31. Its section is not optional, so a set without it does not load."
+    source_ref: "odin-games.json:1337-1344, src/odin/host/app/games.cpp:1359-1366, src/odin/machine/boards/gaelco3d/gaelco3d.cpp:414"
