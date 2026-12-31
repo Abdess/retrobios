@@ -96,6 +96,9 @@ bios/Other/fbneo/fbneo/samples/sfz3mix.zip
 bios/Other/fbneo/fbneo/samples/twotiger.zip
 bios/Other/cspect/cspect-next-8gb.zip
 
+# BBK 9288T NAND image (264MB, fetched from large-files release)
+bios/BBK/9288T/bbkemu/9288T/nand.bin
+
 # Wenquxing NC3000 NAND image (66MB, fetched from large-files release)
 bios/Wenquxing/NC3000/WQXEmu/nc3000/nc3000.nand
 

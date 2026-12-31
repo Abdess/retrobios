@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T12:10:36Z",
-  "total_files": 23114,
-  "total_size": 18038475322,
+  "generated_at": "2026-12-31T12:18:37Z",
+  "total_files": 23118,
+  "total_size": 18336270906,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -33000,6 +33000,16 @@
       "crc32": "8bcf073d",
       "adler32": "eb96caab"
     },
+    "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77": {
+      "path": "bios/BBK/9288T/bbkemu/9288T/nand.bin",
+      "name": "nand.bin",
+      "size": 276824064,
+      "sha1": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
+      "md5": "f5e765fce7fa4d3f1f610e5c3cbdecc6",
+      "sha256": "e1c8fb5632744d911091f1fd21e77e9484310c792a4d5a08c6d3c2f2b75c76e1",
+      "crc32": "e7cd373a",
+      "adler32": "b43dd434"
+    },
     "062067e6d661c3d3e10d910435be4a59db1bee9f": {
       "path": "bios/BBK/A4980/bbkemu/4980/8.BIN",
       "name": "8.BIN",
@@ -33020,6 +33030,16 @@
       "crc32": "f12a8d35",
       "adler32": "1ac5f9d1"
     },
+    "60de772e8404daff0fa8f671b57d59a4bc321c59": {
+      "path": "bios/BBK/A4988/bbkemu/4988/4.BIN",
+      "name": "4.BIN",
+      "size": 16777216,
+      "sha1": "60de772e8404daff0fa8f671b57d59a4bc321c59",
+      "md5": "77c0a8d135bd1abd68c04e0bfc7212b9",
+      "sha256": "3e69c10da360609d006f8d0fb6dc7abd74040a50afe7915847a3f031675084f9",
+      "crc32": "6b78b0f3",
+      "adler32": "fe3ff0b2"
+    },
     "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06": {
       "path": "bios/BBK/A4988/bbkemu/4988/8.BIN",
       "name": "8.BIN",
@@ -33029,6 +33049,26 @@
       "sha256": "d59c588faf4b15c6bb4a4c3b63269df5edd0d9a3ee2d024159f2c68a4dcecf2b",
       "crc32": "3c9f50ad",
       "adler32": "6493e72b"
+    },
+    "069370b4d866803a5850e46134b95baf1c3bfc0f": {
+      "path": "bios/BBK/A4988/bbkemu/4988/A.BIN",
+      "name": "A.BIN",
+      "size": 2097152,
+      "sha1": "069370b4d866803a5850e46134b95baf1c3bfc0f",
+      "md5": "da9b9d5040b5a4e730a631303dbc9326",
+      "sha256": "5e65aeda70e4a88e3f2d3b625cdb3f1738fb64729dbccbccd54f7690a53baaba",
+      "crc32": "c8e38eab",
+      "adler32": "9650f5f7"
+    },
+    "b98f29eb47dafd86171fa109b521049feea50b27": {
+      "path": "bios/BBK/A4988/bbkemu/4988/C.BIN",
+      "name": "C.BIN",
+      "size": 2097152,
+      "sha1": "b98f29eb47dafd86171fa109b521049feea50b27",
+      "md5": "b6eafe59b04d9f46959695bd98f48828",
+      "sha256": "c5c92c6aa8574bd5fabd6a3e8499fb8364a4f17d2ed728749981e22a5ec56466",
+      "crc32": "52670a5c",
+      "adler32": "b4bbd949"
     },
     "159b7e65f3f3dd67f435085be1e154316ba139e0": {
       "path": "bios/BBK/A4988/bbkemu/4988/E.BIN",
@@ -240046,9 +240086,13 @@
       "e5ea0f216fb446f1c4a4f476bc5f03d4": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "ac6ca0f0ed42a1603dfd409c4bf8eb89": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "c4551d5effaed8f5658fc27e7b643441": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "f5e765fce7fa4d3f1f610e5c3cbdecc6": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
       "ddfc001a6859d63ed46368ea7fe9f20c": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "72a16fd0d2453108321edc65cd347c77": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
+      "77c0a8d135bd1abd68c04e0bfc7212b9": "60de772e8404daff0fa8f671b57d59a4bc321c59",
       "e3a8eef6edd12e1d60178cb7a5ef3371": "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06",
+      "da9b9d5040b5a4e730a631303dbc9326": "069370b4d866803a5850e46134b95baf1c3bfc0f",
+      "b6eafe59b04d9f46959695bd98f48828": "b98f29eb47dafd86171fa109b521049feea50b27",
       "f812738e5ae75de0f4faae78a3829866": "159b7e65f3f3dd67f435085be1e154316ba139e0",
       "ea26b08e67511a34460c103b8b669154": "dddb2d3b42e8d99911c6bfd523f0020a08f44f9d",
       "7d25a26e5c4841b364cfe6b1735eaf03": "b902c941997c9d150a560435bf517c6a28137ecc",
@@ -269763,6 +269807,10 @@
       "tt.img": [
         "4f0b344231719e80c2a4d4ade3769d7f0d0629b6"
       ],
+      "nand.bin": [
+        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
+        "98737d0dbdb6fa31ac5d9b87dcfb4a929a79ce45"
+      ],
       "8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f",
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06",
@@ -269771,6 +269819,15 @@
       "E.BIN": [
         "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
         "159b7e65f3f3dd67f435085be1e154316ba139e0"
+      ],
+      "4.BIN": [
+        "60de772e8404daff0fa8f671b57d59a4bc321c59"
+      ],
+      "A.BIN": [
+        "069370b4d866803a5850e46134b95baf1c3bfc0f"
+      ],
+      "C.BIN": [
+        "b98f29eb47dafd86171fa109b521049feea50b27"
       ],
       "astro.bin": [
         "b902c941997c9d150a560435bf517c6a28137ecc"
@@ -296031,9 +296088,6 @@
         "085771a6748da1d7d8765f3cbae6a60cc2071700",
         "a9cd6c37e1da95584eab7f4227da2c98abdb7321"
       ],
-      "nand.bin": [
-        "98737d0dbdb6fa31ac5d9b87dcfb4a929a79ce45"
-      ],
       "rootca.pem": [
         "b5229455dd26c1f53c73060e9089b391389e1f75"
       ],
@@ -319380,12 +319434,21 @@
       "fs-a1st_kanjifont.rom": [
         "5aff2d9b6efc723bc395b0f96f0adfa83cc54a49"
       ],
+      "fs-a1wx_kanjifont.rom": [
+        "5aff2d9b6efc723bc395b0f96f0adfa83cc54a49"
+      ],
       "MOONSOUND.rom": [
         "32760893ce06dbe3930627755ba065cc3d8ec6ca"
       ],
       "MSX.rom": [
         "e998f0c441f4f1800ef44e42cd1659150206cf79",
         "409e82adac40f6bdd18eb6c84e8b2fbdc7fb5498"
+      ],
+      "perfect_msx1_basic-bios1.rom": [
+        "e998f0c441f4f1800ef44e42cd1659150206cf79"
+      ],
+      "vg8020-20_basic-bios1.rom": [
+        "e998f0c441f4f1800ef44e42cd1659150206cf79"
       ],
       "msx.rom": [
         "e998f0c441f4f1800ef44e42cd1659150206cf79"
@@ -319399,10 +319462,19 @@
       "nms8250_basic-bios2.rom": [
         "6103b39f1e38d1aa2d84b1c3219c44f1abb5436e"
       ],
+      "nms8220_basic-bios2.rom": [
+        "6103b39f1e38d1aa2d84b1c3219c44f1abb5436e"
+      ],
+      "vg8235-20_basic-bios2.rom": [
+        "6103b39f1e38d1aa2d84b1c3219c44f1abb5436e"
+      ],
       "MSX2EXT.rom": [
         "5c1f9c7fb655e43d38e5dd1fcc6b942b2ff68b02"
       ],
       "nms8250_msx2sub.rom": [
+        "5c1f9c7fb655e43d38e5dd1fcc6b942b2ff68b02"
+      ],
+      "vg8235-20_msx2sub.rom": [
         "5c1f9c7fb655e43d38e5dd1fcc6b942b2ff68b02"
       ],
       "MSX2PEXT.rom": [
@@ -319414,7 +319486,28 @@
       "hb-f1xv_msx2sub.rom": [
         "fe0254cbfc11405b79e7c86c7769bd6322b04995"
       ],
+      "phc-35j_msx2psub.rom": [
+        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
+      ],
+      "fs-a1fx_msx2psub.rom": [
+        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
+      ],
+      "fs-a1wx_msx2psub.rom": [
+        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
+      ],
+      "phc-70fd_msx2psub.rom": [
+        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
+      ],
+      "phc-70fd2_msx2psub.rom": [
+        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
+      ],
+      "hb-f1xdj_msx2sub.rom": [
+        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
+      ],
       "MSXJ.rom": [
+        "df48902f5f12af8867ae1a87f255145f0e5e0774"
+      ],
+      "fs-4000_basic-bios1.rom": [
         "df48902f5f12af8867ae1a87f255145f0e5e0774"
       ],
       "MSXKANJI.rom": [
@@ -319423,7 +319516,13 @@
       "hb-f1xv_kanjibasic.rom": [
         "dcc3a67732aa01c4f2ee8d1ad886444a4dbafe06"
       ],
+      "phc-35j_kanjibasic.rom": [
+        "dcc3a67732aa01c4f2ee8d1ad886444a4dbafe06"
+      ],
       "NATIONALDISK.rom": [
+        "78cd7f847e77fd8cd51a647efb2725ba93f4c471"
+      ],
+      "fs-4700f_disk.rom": [
         "78cd7f847e77fd8cd51a647efb2725ba93f4c471"
       ],
       "PANASONICDISK.rom": [
@@ -321239,6 +321338,105 @@
         "302afb5d8be26c758309ca3df611ae69cced2821"
       ],
       "MSX_jpn.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "v-10_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "v-20jp_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mx-10_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "pv-16_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "pv-7_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "fm-x_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mb-h1_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mb-h2_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mb-h50_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "ml-8000_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "ml-f110_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "ml-f120_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "cf-2000_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "px-v60_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mpc-10_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mpc-10mkii_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mpc3_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mpc-6_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "phc-30n_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "hb-10_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "hb-101_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "hb-201_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "hb-701_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "hb-75_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "hx-10d_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "HX22-IC2.BIN": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "hc-7_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "cx11_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "cx5f_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "yis-503_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "pct-55_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mb-h21_basic-bios1.rom": [
+        "302afb5d8be26c758309ca3df611ae69cced2821"
+      ],
+      "mpc1_basic-bios1.rom": [
         "302afb5d8be26c758309ca3df611ae69cced2821"
       ],
       "amiga-os-300-a1200.rom": [
@@ -324587,14 +324785,405 @@
       "Pak7.pk3": [
         "492ab480a8dbefb888acbf6f3ee5bc1277945e28"
       ],
+      "phc-70fd2_basic-bios2p.rom": [
+        "e90f80a61d94c617850c415e12ad70ac41e66bb7"
+      ],
+      "fs-a1fx_basic-bios2p.rom": [
+        "e90f80a61d94c617850c415e12ad70ac41e66bb7"
+      ],
+      "fs-a1wx_basic-bios2p.rom": [
+        "e90f80a61d94c617850c415e12ad70ac41e66bb7"
+      ],
+      "phc-70fd_basic-bios2p.rom": [
+        "e90f80a61d94c617850c415e12ad70ac41e66bb7"
+      ],
+      "msxaudio13.NMS-1205.rom": [
+        "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a"
+      ],
+      "Generic_msxaudio.rom": [
+        "7f115ff923a1cc0d1944cf280168add946fde854"
+      ],
+      "Generic_msxdos22.rom": [
+        "c36c9e0f96738a340381e23b4f97245388801a46"
+      ],
+      "msxdos22.rom": [
+        "c36c9e0f96738a340381e23b4f97245388801a46"
+      ],
+      "ax170_basic-bios1.rom": [
+        "5e094fca95ab8e91873ee372a3f1239b9a48a48d"
+      ],
+      "ax170_arabic.rom": [
+        "0287b2ec897b9196788cd9f10c99e1487d7adbbb"
+      ],
+      "ax370_basic-bios2.rom": [
+        "35195ab67c289a0b470883464df66bc6ea5b00d3"
+      ],
+      "ax350ii_basic-bios2.rom": [
+        "35195ab67c289a0b470883464df66bc6ea5b00d3"
+      ],
+      "ax370_swp.rom": [
+        "4b4508131dca6d811694ae6379f41364c477de58"
+      ],
+      "avt_dpc-200_basic-bios1.rom": [
+        "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+      ],
+      "fc-200_basic-bios1.rom": [
+        "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+      ],
+      "hx-20E_basic-bios.rom": [
+        "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+      ],
+      "HX22IIC2.BIN": [
+        "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+      ],
+      "hx51-basic-bios.rom": [
+        "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+      ],
+      "phc-35j_basic-bios2p.rom": [
+        "f4433752d3bf876bfefb363c749d4d2e08a218b6"
+      ],
+      "hb-f1xv_fmbasic.rom": [
+        "aad42ba4289b33d8eed225d42cea930b7fc5c228"
+      ],
+      "phc-70fd_fmbasic.rom": [
+        "aad42ba4289b33d8eed225d42cea930b7fc5c228"
+      ],
+      "phc-70fd2_fmbasic.rom": [
+        "aad42ba4289b33d8eed225d42cea930b7fc5c228"
+      ],
+      "hb-f1xdj_fmbasic.rom": [
+        "aad42ba4289b33d8eed225d42cea930b7fc5c228"
+      ],
+      "fs-a1wx_fmbasic.rom": [
+        "aad42ba4289b33d8eed225d42cea930b7fc5c228",
+        "6354ccc5c100b1c558c9395fa8c00784d2e9b0a3"
+      ],
+      "phc-70fd_basickun.rom": [
+        "22b3191d865010264001b9d896186a9818478a6b"
+      ],
       "hb-75p_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "v-20eu_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "spc-800_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "hc-7gb_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "ml-f80_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "px-7uk_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "mpc100_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "hb-55p_basic-bios1.rom": [
         "8963fc041975f31dc2ab1019cfdd4967999de53e"
       ],
       "cx5m_basic-bios1.rom": [
         "8963fc041975f31dc2ab1019cfdd4967999de53e"
       ],
+      "yis-503f_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "yc-64_basic-bios1.rom": [
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      "v-25_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "v-30f_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "mb-h3_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "fs-4500_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "fs-4600f_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "fs-4700f_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "fs-a1_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "fs-a1fm_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "fs-a1mk2_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "mpc-25fd_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "mpc-25fs_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hb-f1_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hb-f1ii_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hb-f5_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hb-f500_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hb-f500-2_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hb-f900_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "Toshiba_HX-23F_IC2_basicbios.bin": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hc-80_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "C023 MSX2BASIC TMM23256.BIN": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hc-95a_normal_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "cx7-128_basic_bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "yis604-128_basic_bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "hb-t600_basic-bios2.rom": [
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      "cpc-300_basic-bios2.rom": [
+        "affa3c5cd8db79a1450ad8a7f405a425b251653d"
+      ],
+      "cpc-300e_basic-bios2.rom": [
+        "affa3c5cd8db79a1450ad8a7f405a425b251653d"
+      ],
+      "dpc-100_basic-bios1.rom": [
+        "171b587bd5a947a13f3114120b6e7baca3b57d78"
+      ],
+      "dpc-180_basic-bios1.rom": [
+        "171b587bd5a947a13f3114120b6e7baca3b57d78"
+      ],
+      "dpc-200_basic-bios1.rom": [
+        "171b587bd5a947a13f3114120b6e7baca3b57d78"
+      ],
+      "fc-80u_basic-bios1.rom": [
+        "171b587bd5a947a13f3114120b6e7baca3b57d78"
+      ],
+      "expert_ddplus_basic-bios1.rom": [
+        "d6720845928ee848cfa88a86accb067397685f02"
+      ],
+      "expert_1.1_basic-bios1.rom": [
+        "d6720845928ee848cfa88a86accb067397685f02"
+      ],
+      "expert_plus_basic-bios1.rom": [
+        "d6720845928ee848cfa88a86accb067397685f02"
+      ],
+      "expert_ddplus_disk.rom": [
+        "f1525de4e0b60a6687156c2a96f8a8b2044b6c56"
+      ],
+      "ml-g1_es_msx2sub.rom": [
+        "1e9a955943aeea9b1807ddf1250ba6436d8dd276"
+      ],
+      "ml-g3_es_msx2sub.rom": [
+        "1e9a955943aeea9b1807ddf1250ba6436d8dd276"
+      ],
+      "hb-f700s_msx2sub.rom": [
+        "1e9a955943aeea9b1807ddf1250ba6436d8dd276"
+      ],
+      "cf-1200_basic-bios1.rom": [
+        "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
+      ],
+      "cf-2700_basic-bios1.rom": [
+        "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
+      ],
+      "cf-3000_basic-bios1.rom": [
+        "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
+      ],
+      "fs-1300_basic-bios1.rom": [
+        "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
+      ],
+      "fs-4000_kanjifont.rom": [
+        "9ed3ab6d893632b9246e91b412cd5db519e7586b"
+      ],
+      "fs-4500_kanjifont.rom": [
+        "9ed3ab6d893632b9246e91b412cd5db519e7586b"
+      ],
+      "fs-4700f_kanjifont.rom": [
+        "9ed3ab6d893632b9246e91b412cd5db519e7586b"
+      ],
+      "fs-4600f_kanjifont.rom": [
+        "5e872d5853698731a0ed22fb72dbcdfd59cd19c3"
+      ],
+      "fs-5000f2_kanjifont.rom": [
+        "5e872d5853698731a0ed22fb72dbcdfd59cd19c3"
+      ],
+      "fs-a1f_kanjifont.rom": [
+        "5e872d5853698731a0ed22fb72dbcdfd59cd19c3"
+      ],
+      "fs-a1fm_kanjifont.rom": [
+        "5e872d5853698731a0ed22fb72dbcdfd59cd19c3"
+      ],
       "hb-f1xd_msx2sub.rom": [
         "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "fs-4600f_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "fs-5000f2_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "fs-a1_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "fs-a1mk2_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "uc-v102_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "phc-77_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "hb-f1ii_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "hb-f1xdmk2_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "hb-f900_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "ml-ts2_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "mb-h70_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "hb-t600_msx2sub.rom": [
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      "fs-4600f_kanjibasic.rom": [
+        "3a9a942ed888dd641cddf8deada1879c454df3c6"
+      ],
+      "fs-5000f2_kanjibasic.rom": [
+        "3a9a942ed888dd641cddf8deada1879c454df3c6"
+      ],
+      "hbi-j1_kanjibasic.rom": [
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      "fs-a1fx_kanjibasic.rom": [
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      "fs-a1wx_kanjibasic.rom": [
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      "phc-70fd_kanjibasic.rom": [
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      "phc-70fd2_kanjibasic.rom": [
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      "hb-f1xdj_kanjibasic.rom": [
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      "vg8230_basic-bios2.rom": [
+        "0de3c802057560560a03d7965fcc4cff69f8575c"
+      ],
+      "hb-f500p_basic-bios2.rom": [
+        "0de3c802057560560a03d7965fcc4cff69f8575c"
+      ],
+      "hb-f9p_basic-bios2.rom": [
+        "0de3c802057560560a03d7965fcc4cff69f8575c"
+      ],
+      "hb-g900ap_basic-bios2.rom": [
+        "0de3c802057560560a03d7965fcc4cff69f8575c"
+      ],
+      "hb-g900p_basic-bios2.rom": [
+        "0de3c802057560560a03d7965fcc4cff69f8575c"
+      ],
+      "vg8230_msx2sub.rom": [
+        "3288894e1be6af705871499b23c85732dbc40993"
+      ],
+      "hb-f500p_msx2sub.rom": [
+        "3288894e1be6af705871499b23c85732dbc40993"
+      ],
+      "hb-f700d_msx2sub.rom": [
+        "3288894e1be6af705871499b23c85732dbc40993"
+      ],
+      "hb-g900ap_msx2sub.rom": [
+        "3288894e1be6af705871499b23c85732dbc40993"
+      ],
+      "hb-g900p_msx2sub.rom": [
+        "3288894e1be6af705871499b23c85732dbc40993"
+      ],
+      "phc-23_basic-bios2.rom": [
+        "4ce41fcc1a603411ec4e99556409c442078f0ecf"
+      ],
+      "phc-23j_basic-bios2.rom": [
+        "4ce41fcc1a603411ec4e99556409c442078f0ecf"
+      ],
+      "phc-23jb_basic-bios2.rom": [
+        "4ce41fcc1a603411ec4e99556409c442078f0ecf"
+      ],
+      "phc-77_basic-bios2.rom": [
+        "4ce41fcc1a603411ec4e99556409c442078f0ecf"
+      ],
+      "hb-f1xdmk2_basic-bios2.rom": [
+        "4ce41fcc1a603411ec4e99556409c442078f0ecf"
+      ],
+      "phc-28p_basic-bios1.rom": [
+        "38a645febd0e0fe86d594f27c2d14be995acc730"
+      ],
+      "hb-75d_basic-bios1.rom": [
+        "38a645febd0e0fe86d594f27c2d14be995acc730"
+      ],
+      "mpc-64_basic-bios1.rom": [
+        "38a645febd0e0fe86d594f27c2d14be995acc730"
+      ],
+      "phc-35j_kanjifont.rom": [
+        "84a645becec0a25d3ab7a909cde1b242699a8662"
+      ],
+      "phc-70fd_kanjifont.rom": [
+        "84a645becec0a25d3ab7a909cde1b242699a8662"
+      ],
+      "phc-77_japanese_msx-write.rom": [
+        "4180544158a57c99162269e33e4f2c77c9fce84e"
+      ],
+      "hb-55p_firmware.rom": [
+        "b262aedc71b445303f84efe5e865cbb71fd7d952"
+      ],
+      "hb-f1xdmk2_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      "hb-f700d_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      "hb-f700f_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      "hb-g900ap_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      "hb-g900d_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      "hb-g900p_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
       ],
       "hbd-20w.rom": [
         "12f2cc79b3d09723840bae774be48c0d721ec1c6"
@@ -324602,35 +325191,111 @@
       "hbd-f1.rom": [
         "12f2cc79b3d09723840bae774be48c0d721ec1c6"
       ],
+      "hb-f1xdj_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      "hb-t600_disk.rom": [
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      "hb-f1xdj_kanjifont.rom": [
+        "218d91eb6df2823c924d3774a9f455492a10aecb"
+      ],
       "hbi-j1_kanjifont.rom": [
         "218d91eb6df2823c924d3774a9f455492a10aecb"
+      ],
+      "Sony_HB-F1XDJ_main.rom": [
+        "f2a1d326d72d4c70ea214d7883838de8847a82b7"
+      ],
+      "hb-f1xdj_basic-bios2p.rom": [
+        "e2fbd56e42da637609d23ae9df9efd1b4241b18a"
+      ],
+      "hb-f1xdj.rom": [
+        "ade0c5ba5574f8114d7079050317099b4519e88f"
       ],
       "hbi-j1_msx-je.rom": [
         "ade0c5ba5574f8114d7079050317099b4519e88f"
       ],
-      "hb-f1xv_fmbasic.rom": [
-        "aad42ba4289b33d8eed225d42cea930b7fc5c228"
+      "hb-f700f_basic-bios2.rom": [
+        "3926cdd91fa89657a811463e48cfbdb350676e51"
       ],
-      "ec-702_kanjifont.rom": [
-        "fc71561a64f73da0e0043d256f67fd18d7fc3a7f"
+      "vg8235-19_basic-bios2.rom": [
+        "3926cdd91fa89657a811463e48cfbdb350676e51"
       ],
-      "msxdos22.rom": [
-        "c36c9e0f96738a340381e23b4f97245388801a46"
+      "hb-f700f_msx2sub.rom": [
+        "792e6b2814ab783d06c7576c1e3ccd6a9bbac34a"
       ],
-      "rs232.rom": [
-        "4e9384c9d137f0ab65ffc5a78f04cd8c9df6c8b7"
+      "vg8235-19_msx2sub.rom": [
+        "792e6b2814ab783d06c7576c1e3ccd6a9bbac34a"
+      ],
+      "hb-f700s_basic-bios2.rom": [
+        "4811956f878c3e03da46317f787cdc4bebc86f47"
+      ],
+      "hb-f9s_IC11.rom": [
+        "4811956f878c3e03da46317f787cdc4bebc86f47"
+      ],
+      "hb-f700s_disk.rom": [
+        "3376cf9dd2b1ac9b41bf6bf6598b33136e86f9d5"
+      ],
+      "hb-g900ap_rs232.rom": [
+        "b2776159a7b92d74308b434a6b3e5feba161e2b7"
+      ],
+      "hb-g900p_rs232.rom": [
+        "b2776159a7b92d74308b434a6b3e5feba161e2b7"
+      ],
+      "svi-3x8_v10.rom": [
+        "07758272df475e5e06187aa3574241df1b14035b"
+      ],
+      "svi-728_se_basic-bios1.rom": [
+        "87f4d0fa58cfe9cef818a3185df2735e6da6168c"
+      ],
+      "svi-738_se_basic-bios1.rom": [
+        "87f4d0fa58cfe9cef818a3185df2735e6da6168c"
       ],
       "svi-738_rs232.rom": [
         "4e9384c9d137f0ab65ffc5a78f04cd8c9df6c8b7"
       ],
+      "rs232.rom": [
+        "4e9384c9d137f0ab65ffc5a78f04cd8c9df6c8b7"
+      ],
+      "ml-ts2_kanjifont.rom": [
+        "f4dba5ba267b5dd1a35eb74a6ec4fd4d5ca9a1b4"
+      ],
+      "ax350ii_painter.rom": [
+        "ace202e87337fbc54fea21e22c0b3af0abe6f4ae"
+      ],
+      "ax350iif_painter.rom": [
+        "ace202e87337fbc54fea21e22c0b3af0abe6f4ae"
+      ],
+      "ax350ii_msx2sub.rom": [
+        "ebb76f9061e875365023523607db610f2eda1d26"
+      ],
+      "yis-503iiir_basic-bios2.rom": [
+        "0f851ee7a1cf79819f61cc89e9948ee72a413802"
+      ],
+      "yis805-128r2_basic-bios2.rom": [
+        "0f851ee7a1cf79819f61cc89e9948ee72a413802"
+      ],
+      "yis-503iiir_msx2sub.rom": [
+        "03bf6d2ac86f5c9ab618e155442787c700f99fed"
+      ],
+      "yis805-128r2_msx2sub.rom": [
+        "03bf6d2ac86f5c9ab618e155442787c700f99fed"
+      ],
+      "yis805-128r2_painter.rom": [
+        "7fd2a28c4fdaeb140f3c8c8fb90271b1472c97b9"
+      ],
+      "ec-702_kanjifont.rom": [
+        "fc71561a64f73da0e0043d256f67fd18d7fc3a7f"
+      ],
       "novaxis.rom": [
         "352ec8c99fe1397a88ecb3aee6dbb4d121c818e9"
       ],
-      "hbi-j1_kanjibasic.rom": [
-        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      "nms8245_16_disk.rom": [
+        "58ba1887e8fd21c912b6859cae6514bd874ffcca"
       ],
-      "svi-738_se_basic-bios1.rom": [
-        "87f4d0fa58cfe9cef818a3185df2735e6da6168c"
+      "Nextor-2.1.4.SunriseIDE.ROM": [
+        "61cba1680ac6cb448dc3e8c710a43f4e7ab49457",
+        "d3a4375ff5f58cf59cc609dd41c90af285f033c2"
       ],
       "SST-EU-ROMAN-L.OTF": [
         "516ff1971a69a57cb6182a36d58aff96b32a2b18"
@@ -328820,9 +329485,13 @@
       "028b561d": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "1fb32c3c": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "8bcf073d": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "e7cd373a": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
       "64cfe419": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "f12a8d35": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
+      "6b78b0f3": "60de772e8404daff0fa8f671b57d59a4bc321c59",
       "3c9f50ad": "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06",
+      "c8e38eab": "069370b4d866803a5850e46134b95baf1c3bfc0f",
+      "52670a5c": "b98f29eb47dafd86171fa109b521049feea50b27",
       "7a9039f4": "159b7e65f3f3dd67f435085be1e154316ba139e0",
       "95ec0f62": "dddb2d3b42e8d99911c6bfd523f0020a08f44f9d",
       "ebc77f3a": "b902c941997c9d150a560435bf517c6a28137ecc",
@@ -351935,9 +352604,13 @@
       "9e076c46e60c6b2c44d3b5f2307efa4edb5dc53f4e9257ab5b468dcd030be57a": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "52b73bcb9ea99e82a3e491f1923ea464cbb298d18bf3bf7d4500c0eccf3df8d4": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "f5e2f7499cf57ae6ccecda961763ad8a9e9c913dae8061323c03811679c0bf4d": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "e1c8fb5632744d911091f1fd21e77e9484310c792a4d5a08c6d3c2f2b75c76e1": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
       "1c8f0b75f478cc42b1cc4292ff6c3b022b11384f0b6fc1b9601873a9da656d6f": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "9d13aa4593d97b790afc37d73da8be985e7a3aa7f3dcfe6b91c798671067aa5e": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
+      "3e69c10da360609d006f8d0fb6dc7abd74040a50afe7915847a3f031675084f9": "60de772e8404daff0fa8f671b57d59a4bc321c59",
       "d59c588faf4b15c6bb4a4c3b63269df5edd0d9a3ee2d024159f2c68a4dcecf2b": "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06",
+      "5e65aeda70e4a88e3f2d3b625cdb3f1738fb64729dbccbccd54f7690a53baaba": "069370b4d866803a5850e46134b95baf1c3bfc0f",
+      "c5c92c6aa8574bd5fabd6a3e8499fb8364a4f17d2ed728749981e22a5ec56466": "b98f29eb47dafd86171fa109b521049feea50b27",
       "3e12d40948fd50710cef8c6d14acea26ad69f47312125a61bd1003912893fcad": "159b7e65f3f3dd67f435085be1e154316ba139e0",
       "7663735609c416025b2738c80cedaf11528ff8cb5a7c74c7c31c1f46e43e9caf": "dddb2d3b42e8d99911c6bfd523f0020a08f44f9d",
       "f01220d94b82145a6d18f114ff59be9c178f69de24f8ad0f4d19eee8b86b17c7": "b902c941997c9d150a560435bf517c6a28137ecc",
@@ -396512,6 +397185,18 @@
       "XEGS/xegs.zip": [
         "54a12c7aa78696ed310aca04faef642bc332c72d"
       ],
+      "BBK/9288T/bbkemu/9288T/nand.bin": [
+        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
+      ],
+      "9288T/bbkemu/9288T/nand.bin": [
+        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
+      ],
+      "bbkemu/9288T/nand.bin": [
+        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
+      ],
+      "9288T/nand.bin": [
+        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
+      ],
       "BBK/A4980/bbkemu/4980/8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f"
       ],
@@ -396536,6 +397221,18 @@
       "4980/E.BIN": [
         "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724"
       ],
+      "BBK/A4988/bbkemu/4988/4.BIN": [
+        "60de772e8404daff0fa8f671b57d59a4bc321c59"
+      ],
+      "A4988/bbkemu/4988/4.BIN": [
+        "60de772e8404daff0fa8f671b57d59a4bc321c59"
+      ],
+      "bbkemu/4988/4.BIN": [
+        "60de772e8404daff0fa8f671b57d59a4bc321c59"
+      ],
+      "4988/4.BIN": [
+        "60de772e8404daff0fa8f671b57d59a4bc321c59"
+      ],
       "BBK/A4988/bbkemu/4988/8.BIN": [
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06"
       ],
@@ -396547,6 +397244,30 @@
       ],
       "4988/8.BIN": [
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06"
+      ],
+      "BBK/A4988/bbkemu/4988/A.BIN": [
+        "069370b4d866803a5850e46134b95baf1c3bfc0f"
+      ],
+      "A4988/bbkemu/4988/A.BIN": [
+        "069370b4d866803a5850e46134b95baf1c3bfc0f"
+      ],
+      "bbkemu/4988/A.BIN": [
+        "069370b4d866803a5850e46134b95baf1c3bfc0f"
+      ],
+      "4988/A.BIN": [
+        "069370b4d866803a5850e46134b95baf1c3bfc0f"
+      ],
+      "BBK/A4988/bbkemu/4988/C.BIN": [
+        "b98f29eb47dafd86171fa109b521049feea50b27"
+      ],
+      "A4988/bbkemu/4988/C.BIN": [
+        "b98f29eb47dafd86171fa109b521049feea50b27"
+      ],
+      "bbkemu/4988/C.BIN": [
+        "b98f29eb47dafd86171fa109b521049feea50b27"
+      ],
+      "4988/C.BIN": [
+        "b98f29eb47dafd86171fa109b521049feea50b27"
       ],
       "BBK/A4988/bbkemu/4988/E.BIN": [
         "159b7e65f3f3dd67f435085be1e154316ba139e0"

@@ -200,7 +200,6 @@ files:
     required: false
     size: 16777216
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "Dictionary ROM, four 4 MiB banks, A4988"
     note: >-
       Read when present and mapped bank by bank at physical 0x400000. It
@@ -215,7 +214,6 @@ files:
     required: false
     size: 2097152
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "Speech ROM, first 2 MiB, A4988"
     note: >-
       Read only beside 4.BIN, and joined with C.BIN into the 4 MiB
@@ -231,7 +229,6 @@ files:
     required: false
     size: 2097152
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "Speech ROM, second 2 MiB, A4988"
     note: >-
       Read only beside 4.BIN, and joined with A.BIN into the 4 MiB
@@ -355,7 +352,6 @@ files:
     required: true
     size: 276824064
     validation: [size]
-    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
     description: "9288T raw NAND image, 2048 blocks of 64 pages of 2112 bytes"
     note: >-
       The whole system of the 9288T, read from

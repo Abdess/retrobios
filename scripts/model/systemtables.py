@@ -61,7 +61,6 @@ SYSTEM_NAMES: dict[str, str] = {
     "bbk-9188": "BBK 9188",
     "bbk-9288": "BBK 9288",
     "bbk-9288s": "BBK 9288S",
-    "bbk-9288t": "BBK 9288T",
     "bbk-9388": "BBK 9388",
     "bbk-9588": "BBK 9588",
     "bbk-9688": "BBK 9688",
