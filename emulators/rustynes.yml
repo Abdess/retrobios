@@ -3,9 +3,9 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/doublegate/RustyNES"
 upstream: "https://github.com/doublegate/RustyNES"
-profiled_date: "2026-10-26"
-source_commit: "3d02b99dc84fb389c03fc6b1f986ffa658dda0dd"
-core_version: "3.5.0"
+profiled_date: "2026-12-31"
+source_commit: "45dcdea3f18c799cda21b7dcc949181e47d57976"
+core_version: "3.8.3"
 version_basis:
   kind: file
   path: "Cargo.toml"
@@ -24,24 +24,31 @@ notes: |
   (crates/rustynes-libretro/Makefile, .gitlab-ci.yml). The crate pulls
   rustynes-core with default features off and does not link the
   rustynes-hdpack crate, so no HD pack is read. The game database it links
-  is compiled in (crates/rustynes-gamedb/src/lib.rs:41), and its
+  is compiled in (crates/rustynes-gamedb/src/lib.rs:47), and its
   game_db_user.txt overlay is read only once a host sets its directory,
-  which the libretro crate never does (crates/rustynes-gamedb/src/lib.rs:356-366).
+  which the libretro crate never does (crates/rustynes-gamedb/src/lib.rs:364-374).
 
   Cartridge content needs no external file. Content is a Famicom Disk System
   image when its path ends in .fds or its bytes open with the fwNES header or
-  the *NINTENDO-HVC* side marker (crates/rustynes-libretro/src/lib.rs:2225-2244).
+  the *NINTENDO-HVC* side marker (crates/rustynes-libretro/src/lib.rs:2993-2995,3098-3105).
   Such an image goes to Nes::from_disk, which needs the Famicom Disk System
   BIOS: the core joins disksys.rom to the frontend system directory and reads
-  the whole file (crates/rustynes-libretro/src/lib.rs:1380-1396). A missing
+  the whole file (crates/rustynes-libretro/src/lib.rs:1860-1889). A missing
   file, or a frontend without a system directory, makes retro_load_game fail
   with an error. Fds::new rejects a BIOS that is not exactly 8192 bytes
-  (crates/rustynes-mappers/src/fds.rs:1368-1374). No hash is checked. The
+  (crates/rustynes-mappers/src/fds.rs:1835-1841). Its hash is not checked. The
   FDS device maps the BIOS and boots from its reset vector.
 
-  The version comes from the workspace Cargo.toml. The .info in
-  libretro-core-info says v3.4.0 and the copy in the repository v3.5.0.
-  The md5 in the .info notes is not enforced by the code.
+  A cartridge with the EPSM sound expansion plays its drums from an 8 KiB
+  rhythm ROM. The core looks in the system directory for ym2608_adpcm_rom.bin,
+  then ymf288_adpcm_rom.bin, and takes the first name present
+  (crates/rustynes-libretro/src/lib.rs:1614-1649,3011-3090). A file that is not
+  8192 bytes is refused. The SHA-256 is compared with one known value: another
+  8 KiB file is used all the same, with a warning. Without the ROM the game
+  runs with silent drums.
+
+  The version comes from the workspace Cargo.toml. The md5 values in the .info
+  notes are not enforced by the code.
 
 files:
   - name: "disksys.rom"
@@ -50,5 +57,16 @@ files:
     required: true
     size: 8192
     validation: [size]
-    source_ref: "crates/rustynes-libretro/src/lib.rs:1380-1396, crates/rustynes-core/src/nes.rs:538-540, crates/rustynes-core/src/bus.rs:1103-1108, crates/rustynes-mappers/src/fds.rs:121, crates/rustynes-mappers/src/fds.rs:1368-1374"
+    source_ref: "crates/rustynes-libretro/src/lib.rs:1860-1889, crates/rustynes-core/src/nes.rs:630-632, crates/rustynes-core/src/bus.rs:1239-1244, crates/rustynes-mappers/src/fds.rs:129, crates/rustynes-mappers/src/fds.rs:1835-1841"
     note: "Read only when the content is a Famicom Disk System image, by extension or signature. Any other size fails the load."
+
+  - name: "ym2608_adpcm_rom.bin"
+    aliases: ["ymf288_adpcm_rom.bin"]
+    system: nintendo-nes
+    description: "YMF288 rhythm ROM for the EPSM sound expansion"
+    required: false
+    size: 8192
+    validation: [size]
+    sha256: "53afd0fa9c62eda3e2be939e23f3adf48a2af8ad37bb1640261726c5d5adeba8"
+    source_ref: "crates/rustynes-core/src/rhythm_rom.rs:18-31, crates/rustynes-core/src/rhythm_rom.rs:55-65, crates/rustynes-libretro/src/lib.rs:1614-1649, crates/rustynes-libretro/src/lib.rs:3011-3090"
+    note: "Read only for a cartridge with an EPSM. The SHA-256 is advisory: another 8192-byte file loads with a warning."

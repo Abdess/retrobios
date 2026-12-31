@@ -5,12 +5,13 @@ source:
   standalone: "https://github.com/jsgroth/jgenesis"
   libretro: "https://github.com/RobLoach/libretro-jgenesis"
 upstream: "https://github.com/jsgroth/jgenesis"
-profiled_date: "2026-11-09"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "0a00c47ba7a16bd6e77ef7e0b6c8fab2fc603cba"
-  libretro: "c92ff9269594b44e2f9ecfca5ff943e5bea49fb7"
+  standalone: "ac00042bee5cb99311fbc02d458b729d7d225dde"
+  libretro: "d06e0fea915075fcf466e0ebcb824f3c763054d3"
+pin_frozen: "RetroBat, the only platform that ships the standalone build, installs release v0.13.1: the jgenesis-gui.exe and jgenesis-cli.exe of its jgenesis.7z package (23 August 2026) are the files of that release, the bump its changelog records (RetroBat CHANGELOG.md:342). Later commits are not part of that package. The libretro pin is the HEAD of libretro-jgenesis."
 core_version:
-  standalone: "0.14.1"
+  standalone: "0.13.1"
   libretro: "0.14.1"
 version_basis:
   standalone:
@@ -40,31 +41,30 @@ systems:
   - nec-pc-engine-cd
 
 notes: |
-  Multi-system emulator written in Rust by James Groth. One binary covers
-  thirteen hardware modes: Master System, Game Gear, SG-1000, Genesis, Sega CD,
-  32X, Sega CD 32X, NES, SNES, Game Boy, Game Boy Color, Game Boy Advance and
-  PC Engine (frontend/jgenesis-native-driver/src/extensions.rs:178-193).
+  Multi-system emulator written in Rust by James Groth. The standalone build
+  covers twelve consoles: Master System, Game Gear, SG-1000, Genesis, Sega CD,
+  32X, NES, SNES, Game Boy, Game Boy Color, Game Boy Advance and PC Engine
+  (frontend/jgenesis-native-driver/src/extensions.rs:141-154).
 
-  No path is hardcoded. Every BIOS, boot ROM and coprocessor ROM is an
-  Option<PathBuf> in the config, defaulting to None and set through a file
-  dialog or the TOML config file
-  (frontend/jgenesis-native-driver/src/config.rs:78-81,97-102,149-162,193-196,207-208,222-223).
-  The emulator identifies these files by
-  size and layout, never by name or hash, so the names below are the ones the
-  dumps circulate under rather than strings read from the source. RetroBat
-  writes bios_CD_U/E/J.bin and gba_bios.bin into the TOML directly
-  (retrobat emulatorLauncher/Generators/Jgenesis.Generator.cs:226-229,283-294).
+  The standalone build hardcodes no path. Every BIOS, boot ROM and coprocessor
+  ROM is an Option<PathBuf> in the config, defaulting to None and set through a
+  file dialog or the TOML config file
+  (frontend/jgenesis-native-driver/src/config.rs:161-167,186-192,222-235,266-269,280-281).
+  It identifies these files by size and layout, never by name or hash, so the
+  names below are the ones the dumps circulate under and the ones the libretro
+  build opens. RetroBat writes bios_CD_U/E/J.bin and gba_bios.bin into the TOML
+  (retrobat emulatorLauncher/Generators/Jgenesis.Generator.cs:265-271,290-291,325-336).
 
   Sega CD selects the BIOS by disc region and per_region_bios defaults to true,
   so the US, European and Japanese images are each reachable
-  (frontend/jgenesis-native-driver/src/mainloop/genesis.rs:211-240,
-  frontend/jgenesis-native-config/src/genesis.rs:119). Setting "Use US BIOS for
+  (frontend/jgenesis-native-driver/src/mainloop/genesis.rs:316-345,
+  frontend/jgenesis-native-config/src/genesis.rs:117). Setting "Use US BIOS for
   all regions" collapses all three onto the US slot.
 
   SNES coprocessor ROMs use the merged layout, program ROM followed by data ROM
   in one file, not the split .program.rom / .data.rom pair. Program ROM
   endianness is auto-detected from the first four opcodes, so either byte order
-  of a given dump loads (backend/snes-coprocessors/src/upd77c25.rs:382-390,405-419).
+  of a given dump loads (backend/snes-coprocessors/src/upd77c25.rs:382-391,405-419).
   There is one DSP slot for DSP-1: guess_dsp_variant only returns Dsp1, Dsp2,
   Dsp3 or Dsp4, and DSP-1B titles fall through to the DSP-1 slot
   (backend/snes-core/src/memory/cartridge.rs:926-936). None of the seven chips
@@ -72,37 +72,34 @@ notes: |
   is empty.
 
   32X needs no user file. The two SH-2 boot ROMs and the 68000 vector table are
-  compiled into the binary (backend/s32x-core/src/bootrom.rs:3-6). A Sega CD
-  BIOS is only consulted when the hardware mode is Sega CD or Sega CD 32X.
+  compiled into the binary (backend/s32x-core/src/bootrom.rs:3-6).
 
-  NES, SG-1000 and PC Engine HuCards need no BIOS. A disc image switches the PC
-  Engine to CD-ROM² mode, which runs the configured System Card ROM in place of
-  a HuCard and refuses to start without one
-  (frontend/jgenesis-native-driver/src/mainloop/pce.rs:29-50). The card model
-  defaults to the Arcade Card, which wants a v3.0 System Card ROM
-  (config/pce-config/src/lib.rs:60-65, frontend/jgenesis-gui/src/app/pce/helptext.rs:11-25).
+  NES, SG-1000 and PC Engine HuCards need no BIOS. The standalone build at this
+  revision opens .pce images only and has no CD-ROM² mode
+  (frontend/jgenesis-native-driver/src/extensions.rs:23).
   CX4, SA-1, S-DD1, SPC7110, Super FX, OBC1 and the
   S-RTC are emulated from cartridge data alone and take no firmware file.
 
   Written by the emulator, not obtained: save files, save states, the per-game
-  cheats TOML in its own serde format (frontend/jgenesis-native-config/src/lib.rs
-  :215,244-275) and the config file itself. The GUI exports a palette to
-  nespalette.pal (frontend/jgenesis-gui/src/app/nes.rs:428-430). portable.txt is
+  cheats TOML in its own serde format
+  (frontend/jgenesis-native-config/src/lib.rs:152-192,199-235) and the config
+  file itself. The GUI exports a palette to
+  nespalette.pal (frontend/jgenesis-gui/src/app/nes.rs:428-432). portable.txt is
   tested for existence only, to keep the settings beside the executable
-  (frontend/jgenesis-native-config/src/paths.rs:57-64).
+  (frontend/jgenesis-native-config/src/paths.rs:57-59,61-64).
 
-  The libretro build is a separate frontend, libretro-jgenesis, that
-  builds the jgenesis backend crates at the same revision 0a00c47, the
-  rev its Cargo.toml pins for each of them. It opens fixed names in the
-  system directory, or beside the content when the frontend gives none:
-  bios_CD_U.bin, bios_CD_E.bin or bios_CD_J.bin by region, gba_bios.bin,
+  The libretro build is a separate frontend, libretro-jgenesis, that builds the
+  jgenesis backend crates at 0a00c47 (0.14.1), the rev its Cargo.toml pins for
+  each of them. It adds Sega CD 32X and PC Engine CD-ROM² discs. It opens fixed
+  names in the system directory, or beside the content when the frontend gives
+  none: bios_CD_U.bin, bios_CD_E.bin or bios_CD_J.bin by region, gba_bios.bin,
   syscard3.pce and the seven SNES coprocessor ROMs. The Sega CD region is
   the core option, else the disc header, else Americas. A missing BIOS
   fails the load, except for a Mode 1 cartridge loaded alone, which
-  runs without the Sega CD. It never passes a Master System, Game Gear or Game Boy boot
-  ROM to the backend, and reads no palette file.
+  runs without the Sega CD. It never passes a Master System, Game Gear or Game
+  Boy boot ROM to the backend, and reads no palette file.
   ref: src/load.rs:30-34, src/load.rs:48-56, src/load.rs:140-144,
-       src/load.rs:329-336, src/load.rs:386-400, src/load.rs:413,
+       src/load.rs:316-335, src/load.rs:385-400, src/load.rs:413,
        src/load.rs:445
 
 files:
@@ -117,8 +114,8 @@ files:
     size: 131072
     validation: [size]
     source_ref:
-      standalone: "frontend/jgenesis-native-driver/src/mainloop/genesis.rs:43-53 (read), frontend/jgenesis-native-driver/src/mainloop/genesis.rs:234-240 (bios_path_for_region), backend/segacd-core/src/api.rs:77-79 (BIOS_LEN check)"
-      libretro: "src/load.rs:30, src/load.rs:48-56, src/load.rs:329-349"
+      standalone: "frontend/jgenesis-native-driver/src/mainloop/genesis.rs:207-210 (SegaCdNoBios), frontend/jgenesis-native-driver/src/mainloop/genesis.rs:251-254 (read), frontend/jgenesis-native-driver/src/mainloop/genesis.rs:316-345 (determine_scd_bios_path), backend/segacd-core/src/api.rs:202-204 (BIOS_LEN check), backend/segacd-core/src/memory.rs:32 (BIOS_LEN)"
+      libretro: "src/load.rs:30, src/load.rs:48-56, src/load.rs:332-349"
     note: "Selected when the disc region is Americas, and for every region when per_region_bios is off."
 
   - name: "bios_CD_E.bin"
@@ -129,9 +126,9 @@ files:
     size: 131072
     validation: [size]
     source_ref:
-      standalone: "frontend/jgenesis-native-driver/src/mainloop/genesis.rs:234-240 (eu_bios_path), backend/segacd-core/src/api.rs:77-79"
-      libretro: "src/load.rs:31, src/load.rs:48-56, src/load.rs:329-349"
-    note: "Selected when the header area at 0x1F0 holds E and not U or J, as Australian discs do (backend/genesis-components/src/cartridge.rs:362-377, backend/segacd-core/src/api.rs:339-369)."
+      standalone: "frontend/jgenesis-native-driver/src/mainloop/genesis.rs:320-342 (eu_bios_file_path), backend/segacd-core/src/api.rs:202-204"
+      libretro: "src/load.rs:31, src/load.rs:48-56, src/load.rs:332-349"
+    note: "Selected when the header area at 0x1F0 holds E and not U or J, as Australian discs do (backend/genesis-core/src/cartridge.rs:363-378, backend/segacd-core/src/memory.rs:641-671)."
 
   - name: "bios_CD_J.bin"
     system: sega-megacd
@@ -141,8 +138,8 @@ files:
     size: 131072
     validation: [size]
     source_ref:
-      standalone: "frontend/jgenesis-native-driver/src/mainloop/genesis.rs:234-240 (jp_bios_path), backend/segacd-core/src/api.rs:77-79"
-      libretro: "src/load.rs:32, src/load.rs:48-56, src/load.rs:329-349"
+      standalone: "frontend/jgenesis-native-driver/src/mainloop/genesis.rs:320-343 (jp_bios_file_path), backend/segacd-core/src/api.rs:202-204"
+      libretro: "src/load.rs:32, src/load.rs:48-56, src/load.rs:332-349"
 
   # -------------------------------------------------------
   # Game Boy Advance
@@ -154,7 +151,7 @@ files:
     size: 16384
     validation: [size]
     source_ref:
-      standalone: "frontend/jgenesis-native-driver/src/mainloop/gba.rs:32-36 (GbaNoBios), backend/gba-core/src/memory.rs:10, 102-107 (BIOS_ROM_LEN check)"
+      standalone: "frontend/jgenesis-native-driver/src/mainloop/gba.rs:60-64 (GbaNoBios), backend/gba-core/src/memory.rs:10, 102-107 (BIOS_ROM_LEN check)"
       libretro: "src/load.rs:33, src/load.rs:48-56, src/load.rs:450"
     note: "Every GBA load fails without it. skip_bios_animation only skips the intro, the BIOS is still mapped and read for SWI calls."
 
@@ -239,13 +236,13 @@ files:
   # PC Engine CD-ROM²
   # -------------------------------------------------------
   - name: "syscard3.pce"
+    mode: libretro
     system: nec-pc-engine-cd
     description: "Super CD-ROM² System Card 3.0"
     required: true
     source_ref:
-      standalone: "frontend/jgenesis-native-driver/src/mainloop/pce.rs:29-50 (PceCdNoBios), frontend/jgenesis-native-config/src/pce.rs:15, 44, backend/pce-core/src/cartridge.rs:84-101, config/pce-config/src/lib.rs:60-65"
-      libretro: "src/load.rs:34, src/load.rs:48-56, src/load.rs:317"
-    note: "Every disc fails to load without it. One slot accepts any System Card dump, no size or content check, but the default Arcade Card and the Super System Card need a v3.0 ROM. A file over 512 KiB is mapped as a plain HuCard."
+      libretro: "src/load.rs:34, src/load.rs:48-56, src/load.rs:316-324, src/systems.rs:416 (system_card_model)"
+    note: "Every PC Engine CD disc fails to load without it. No size or content check. The card model is the backend default, the Arcade Card, which wants a v3.0 ROM. A file over 512 KiB is mapped as a plain HuCard."
 
   # -------------------------------------------------------
   # Master System / Game Gear
@@ -255,7 +252,7 @@ files:
     system: sega-mastersystem
     description: "Master System BIOS"
     required: false
-    source_ref: "frontend/jgenesis-native-driver/src/mainloop/smsgg.rs:26-32, 49-55, 73-79, 116-126, backend/smsgg-core/src/memory.rs:101-106, 148-168"
+    source_ref: "frontend/jgenesis-native-driver/src/mainloop/smsgg.rs:25-31, 48-54, 119-120, 137-147, backend/smsgg-core/src/memory.rs:101-106, 237-258"
     note: "Read only when sms_boot_from_bios is enabled or the emulator runs without a cartridge, both off by default. One slot accepts any regional dump, no size or content check."
 
   - name: "bios.gg"
@@ -263,7 +260,7 @@ files:
     system: sega-gamegear
     description: "Game Gear BIOS"
     required: false
-    source_ref: "frontend/jgenesis-native-driver/src/mainloop/smsgg.rs:26-32, 49-55, 73-79, 116-126"
+    source_ref: "frontend/jgenesis-native-driver/src/mainloop/smsgg.rs:25-31, 48-54, 119-120, 137-147, backend/smsgg-core/src/memory.rs:208-220"
     note: "Read only when gg_boot_from_bios is enabled or the emulator runs without a cartridge, both off by default."
 
   # -------------------------------------------------------
@@ -276,7 +273,7 @@ files:
     required: false
     size: 256
     validation: [size]
-    source_ref: "frontend/jgenesis-native-driver/src/mainloop/gb.rs:32-36, 78-90, backend/gb-core/src/memory.rs:9, 45-63 (DMG_BOOT_ROM_LEN check)"
+    source_ref: "frontend/jgenesis-native-driver/src/mainloop/gb.rs:44-48, 97-110, backend/gb-core/src/memory.rs:9, 45-63 (DMG_BOOT_ROM_LEN check)"
     note: "Loaded only when dmg_boot_rom is enabled, off by default. Without it the CPU starts post-boot."
 
   - name: "cgb_boot.bin"
@@ -287,7 +284,7 @@ files:
     min_size: 2048
     max_size: 2304
     validation: [size]
-    source_ref: "frontend/jgenesis-native-driver/src/mainloop/gb.rs:37-41, frontend/jgenesis-native-driver/src/mainloop/gb.rs:78-90, backend/gb-core/src/memory.rs:10, 45-63, backend/gb-core/src/memory.rs:164 (CGB_BOOT_ROM_LEN check and pad_cgb_boot_rom)"
+    source_ref: "frontend/jgenesis-native-driver/src/mainloop/gb.rs:49-53, 97-110, backend/gb-core/src/memory.rs:10, 45-63, 167-174 (CGB_BOOT_ROM_LEN check and pad_cgb_boot_rom)"
     note: "Loaded only when cgb_boot_rom is enabled, off by default. 2304 bytes is taken as is, 2048 bytes gets the filler page inserted."
 
   # -------------------------------------------------------
@@ -300,7 +297,6 @@ files:
     description: "External NES color palette"
     required: false
     min_size: 192
-    max_size: 1536
     validation: [size]
-    source_ref: "config/nes-config/src/lib.rs:92-109 (NesPalette::read_from), frontend/jgenesis-gui/src/app/nes.rs:407-417"
-    note: "1536 bytes gives 512 colors, 192 bytes gives 64 colors extrapolated to 512. Smaller files are rejected and the built-in palette stays in use."
+    source_ref: "config/nes-config/src/lib.rs:92-109 (NesPalette::read_from), frontend/jgenesis-gui/src/app/nes.rs:407-424"
+    note: "The first 1536 bytes give 512 colors. A file under 1536 bytes gives 64 colors from its first 192, extrapolated to 512. Under 192 bytes it is rejected and the built-in palette stays in use."

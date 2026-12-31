@@ -5,11 +5,11 @@ source:
   standalone: "https://github.com/nesdev-org/MesenCE"
   libretro: "https://github.com/libretro/MesenCE"
 upstream: "https://github.com/SourMesen/Mesen2"
-profiled_date: "2026-09-17"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "4b8a196e299b3de297b204fd1208d2981562c89b"
-  libretro: "a449fdc19580b86edcfc2a4c84eeb5e99462225b"
-upstream_commit: "b9fa69ddc6d0a331fb103fdb5eef6904305703c2"
+  standalone: "ab091ea0c81e333029142c72c994cb9f33abb668"
+  libretro: "355db60085898d413a5283b754295bc4419b4b69"
+upstream_commit: "fabc9a62174f8734a113df6d244f5539ef6b8fcf"
 core_version:
   standalone: "2.2.1"
   libretro: "2.2.1"
@@ -55,17 +55,17 @@ notes: |
 
   The libretro port lives in the libretro fork of the same tree: Libretro/
   wraps the core and Makefile.libretro compiles every file under Core/ with
-  LIBRETRO defined (Makefile.libretro:165-166,183-184). The fork branched from
+  LIBRETRO defined (Makefile.libretro:181-182,199-200). The fork branched from
   af2342818ca81a93b346146802047760400fc7b1 and does not touch
   Core/Shared/FirmwareHelper.h, so both builds read the same names with the
   same size checks. The buildbot publishes it as mesen2_libretro, and the port
-  announces library_version 2.0.0 (Libretro/libretro.cpp:3011) while the
+  announces library_version 2.0.0 (Libretro/libretro.cpp:3205) while the
   compiled core reports 2.2.1 (libretro tree, Core/Shared/EmuSettings.cpp:162-169).
 
-  Firmware folder. Standalone reads <home>/Firmware/ (Utilities/FolderUtilities.cpp:81-91).
+  Firmware folder. Standalone reads <home>/Firmware/ (Utilities/FolderUtilities.cpp:86-96).
   The libretro port sets the home folder to the frontend system directory
   and overrides the firmware folder with that same directory
-  (Libretro/libretro.cpp:2462-2465), so every firmware sits at the system
+  (Libretro/libretro.cpp:2694,2704), so every firmware sits at the system
   directory root. Satellaview streams and MesenNesDB.txt are read relative
   to the home folder in both builds, which puts them under system/Satellaview/
   and system/MesenNesDB.txt for libretro.
@@ -93,10 +93,10 @@ notes: |
   libretro tree) and no core option changes it, so the libretro build only ever asks
   for SGB2.sfc and sgb2_boot.bin. SGB1.sfc and sgb_boot.bin are standalone
   reads. The libretro port also offers a "Super Game Boy" subsystem taking
-  a GB ROM plus an SNES-side ROM (Libretro/libretro.cpp:1023-1034): the
+  a GB ROM plus an SNES-side ROM (Libretro/libretro.cpp:1196-1207): the
   second entry is copied into the system directory as SGB1.sfc or SGB2.sfc
   by size for the duration of the load, then removed or restored
-  (Libretro/libretro.cpp:2835-2885,2900-2969).
+  (Libretro/libretro.cpp:3017-3080,3103-3145).
 
   WonderSwan boot ROMs are read only when WsConfig.UseBootRom is on
   (Core/WS/WsConsole.cpp:145-150). The libretro port never sets it, so
@@ -107,12 +107,12 @@ notes: |
   from syscard3.pce, syscard3.bin, syscard.pce or syscard.bin when the
   canonical file is absent or not 256 KB: a 0x40200 or 0x60200 source is
   read past its 512-byte header, only the first 256 KB are written, and the
-  stub is removed after the load (Libretro/libretro.cpp:108-196,2556-2567,2589-2593).
+  stub is removed after the load (Libretro/libretro.cpp:163-251,2761-2771,2794-2798).
   Then FirmwareHelper reads the canonical name or syscard3.pce at exactly
   256 KB, in both builds.
 
   NES game database. The libretro port embeds a 6213-line MesenDB.txt
-  (Libretro/libretro.cpp:85-86,574-576) and then reads MesenNesDB.txt from
+  (Libretro/libretro.cpp:90-91,730-732) and then reads MesenNesDB.txt from
   the home folder on the first lookup (Core/NES/GameDatabase.cpp:92-103),
   merging its 10668 entries over the embedded ones. Standalone deploys the
   file from the application's Dependencies.zip. Five Satellaview stream
@@ -125,13 +125,13 @@ notes: |
 
   MesenPalette.pal is a libretro read: the mesen_palette core option value
   Custom loads it from the home folder, 192 or 1536 bytes
-  (Libretro/libretro.cpp:1160-1186,1490-1492).
+  (Libretro/libretro.cpp:1346-1363,1698-1699).
 
   HdPacks are per-game texture/audio replacements under <home>/HdPacks/
   (system/HdPacks/ for libretro), game content rather than system files.
 
   The libretro port lists nes|fds|unf|unif|sfc|smc|gb|gbc|gba|pce|sgx|cue|
-  sms|gg|ws|wsc as valid extensions (Libretro/libretro.cpp:3046-3048). The
+  sms|gg|ws|wsc as valid extensions (Libretro/libretro.cpp:3239-3242). The
   load path itself dispatches on the console extension tables, so .bs, .st,
   .col, .sg, .pc2 and .studybox content loads when the frontend passes it.
 
@@ -142,7 +142,7 @@ exclusion_note: >-
   Games Express loader reads "[BIOS] Games Express CD Card (Japan).pce" or
   gecard.pce (Core/Shared/FirmwareHelper.h:330-368). The libretro stub
   adds syscard3.bin, syscard.pce and syscard.bin as sources for the Super
-  CD-ROM image only (Libretro/libretro.cpp:114).
+  CD-ROM image only (Libretro/libretro.cpp:169).
 
 files:
   # -------------------------------------------------------
@@ -417,7 +417,8 @@ files:
     validation: [size]
     sha256: "bba9c269273bedb9b38bd5eb23bfaa6e509b8decc7cb80bb5513905af04f4ceb,c6c4daab5c899b69900c460787de6089edabe94b760f96d9f583d30cc0a5bb30,a75160f7b89b1f0e20fd2f6441bb86285c7378db5035ef6885485eaff6059376"
     note: "Super Game Boy SNES-side ROM (Rev 0/1/2), read when the UseSgb2 setting is off. Without it, GB games run on the plain GB core instead of SGB mode. The libretro build keeps UseSgb2 on and never opens this name."
-    source_ref: "source Core/SNES/BaseCartridge.cpp:698-716, source Core/Shared/FirmwareHelper.h:208-228, source Core/Shared/SettingTypes.h:455, upstream UI/Interop/FirmwareTypeExtensions.cs:40-47"
+    source_ref:
+      standalone: "source Core/SNES/BaseCartridge.cpp:698-716, source Core/Shared/FirmwareHelper.h:208-228, source Core/Shared/SettingTypes.h:455, upstream UI/Interop/FirmwareTypeExtensions.cs:40-47"
 
   - name: "SGB2.sfc"
     path: "SGB2.sfc"
@@ -428,7 +429,9 @@ files:
     validation: [size]
     sha256: "c172498a23d1176672931bab33b629c7d28f914a43dca9e540b8af1b37ccf2c6"
     note: "Super Game Boy 2 SNES-side ROM, read when the UseSgb2 setting is on (the default, and the only state of the libretro build). Without it, GB games run on the plain GB core instead of SGB mode."
-    source_ref: "source Core/SNES/BaseCartridge.cpp:698-716, source Core/Shared/FirmwareHelper.h:208-228, source Core/Shared/SettingTypes.h:433, source UI/Interop/FirmwareTypeExtensions.cs:49"
+    source_ref:
+      standalone: "source Core/SNES/BaseCartridge.cpp:698-716, source Core/Shared/FirmwareHelper.h:208-228, source Core/Shared/SettingTypes.h:455, source UI/Interop/FirmwareTypeExtensions.cs:49"
+      libretro: "source Core/SNES/BaseCartridge.cpp:698-716, source Core/Shared/FirmwareHelper.h:208-228, source Core/Shared/SettingTypes.h:433"
 
   # -------------------------------------------------------
   # Game Boy boot ROMs (embedded copies used when absent)
@@ -530,7 +533,9 @@ files:
     validation: [size]
     sha256: "53afd0fa9c62eda3e2be939e23f3adf48a2af8ad37bb1640261726c5d5adeba8"
     note: "YMF288 ADPCM rhythm ROM for EPSM expansion audio (NES 2.0 header flag). Without it, EPSM sound is incorrect."
-    source_ref: "source Core/NES/BaseMapper.cpp:764-768, source Core/Shared/FirmwareHelper.h:439-456, source UI/Interop/FirmwareTypeExtensions.cs:83"
+    source_ref:
+      standalone: "source Core/NES/BaseMapper.cpp:757-762, source Core/Shared/FirmwareHelper.h:439-456, source UI/Interop/FirmwareTypeExtensions.cs:83"
+      libretro: "source Core/NES/BaseMapper.cpp:764-769, source Core/Shared/FirmwareHelper.h:439-456"
 
   - name: "lh5323m1.bin"
     path: "lh5323m1.bin"
@@ -550,7 +555,7 @@ files:
     size: 548608
     sha256: "7eee6516f351ccc7db286587917bec415a1d8042ff5ef87c279f38200a3418dd"
     note: "NES game database for mapper and input detection, read from the home folder root on the first lookup. The libretro build starts from a 6213-line embedded copy and merges this file over it when present. Nothing deploys it."
-    source_ref: "source Core/NES/GameDatabase.cpp:92-103, source UI/Utilities/DependencyHelper.cs:14-67, source Libretro/libretro.cpp:85-86, 574-576"
+    source_ref: "source Core/NES/GameDatabase.cpp:92-103, source UI/Utilities/DependencyHelper.cs:14-67, source Libretro/libretro.cpp:90-91, 730-732"
 
   - name: "MesenNesDB.txt"
     standalone_path: "MesenNesDB.txt"
@@ -562,7 +567,7 @@ files:
     size: 548608
     sha256: "7eee6516f351ccc7db286587917bec415a1d8042ff5ef87c279f38200a3418dd"
     note: "NES game database for mapper and input detection. The application extracts it from its embedded Dependencies.zip (UI/Dependencies) into the home folder at startup."
-    source_ref: "source Core/NES/GameDatabase.cpp:92-103, source UI/Utilities/DependencyHelper.cs:14-67, source Libretro/libretro.cpp:85-86, 574-576"
+    source_ref: "source Core/NES/GameDatabase.cpp:92-103, source UI/Utilities/DependencyHelper.cs:14-67, source Libretro/libretro.cpp:90-91, 730-732"
 
   - name: "MesenPalette.pal"
     path: "MesenPalette.pal"
@@ -572,7 +577,7 @@ files:
     size: [192, 1536]
     validation: [size]
     note: "NES colour palette read from the home folder when the mesen_palette core option is Custom: 64 RGB triplets, or 512 covering the emphasis combinations. Any other size leaves the default palette in place."
-    source_ref: "source Libretro/libretro.cpp:1160-1186, source Libretro/libretro.cpp:1490-1492"
+    source_ref: "source Libretro/libretro.cpp:1346-1363, source Libretro/libretro.cpp:1698-1699"
 
   # -------------------------------------------------------
   # PC Engine
@@ -587,7 +592,7 @@ files:
     validation: [size]
     sha256: "e11527b3b96ce112a037138988ca72fd117a6b0779c2480d9e03eaebece3d9ce"
     note: "Super CD-ROM System card, mandatory for CD games. Load fails without it. Both builds read this name or syscard3.pce at exactly 256 KB. The libretro build first builds the canonical file from syscard3.pce, syscard3.bin, syscard.pce or syscard.bin, skipping a 512-byte header, for the duration of a .cue load."
-    source_ref: "source Core/PCE/PceConsole.cpp:61-63, 151-164, source Core/Shared/FirmwareHelper.h:330-349, source Libretro/libretro.cpp:108-183, 2556-2567, source UI/Interop/FirmwareTypeExtensions.cs:61-62"
+    source_ref: "source Core/PCE/PceConsole.cpp:61-63, 151-164, source Core/Shared/FirmwareHelper.h:330-349, source Libretro/libretro.cpp:163-238, 2761-2771, source UI/Interop/FirmwareTypeExtensions.cs:61-62"
 
   - name: "[BIOS] Games Express CD Card (Japan).pce"
     path: "[BIOS] Games Express CD Card (Japan).pce"
@@ -646,7 +651,8 @@ files:
     validation: [size]
     sha256: "bf4480dbea1c47c8b54ce7be9382bc1006148f431fbe4277e136351fa74f635e"
     note: "WonderSwan boot ROM, also used for Pocket Challenge V2. Loaded only when the UseBootRom setting is enabled (default off). Without it the boot screen is skipped."
-    source_ref: "source Core/WS/WsConsole.cpp:145-150, source Core/Shared/SettingTypes.h:806, source Core/Shared/FirmwareHelper.h:400-437, source UI/Interop/FirmwareTypeExtensions.cs:80"
+    source_ref:
+      standalone: "source Core/WS/WsConsole.cpp:145-150, source Core/Shared/SettingTypes.h:838, source Core/Shared/FirmwareHelper.h:400-437, source UI/Interop/FirmwareTypeExtensions.cs:80"
 
   - name: "bootrom.wsc"
     standalone_path: "Firmware/bootrom.wsc"
@@ -657,7 +663,8 @@ files:
     validation: [size]
     sha256: "f5a5c044d84ce1681f94e9ef74287cb989784497be5bd5108df17908dfa55db2"
     note: "WonderSwan Color boot ROM. Loaded only when the UseBootRom setting is enabled."
-    source_ref: "source Core/WS/WsConsole.cpp:145-150, source Core/Shared/SettingTypes.h:806, source Core/Shared/FirmwareHelper.h:400-437, source UI/Interop/FirmwareTypeExtensions.cs:81"
+    source_ref:
+      standalone: "source Core/WS/WsConsole.cpp:145-150, source Core/Shared/SettingTypes.h:838, source Core/Shared/FirmwareHelper.h:400-437, source UI/Interop/FirmwareTypeExtensions.cs:81"
 
   - name: "bootrom_sc.wsc"
     standalone_path: "Firmware/bootrom_sc.wsc"
@@ -668,7 +675,8 @@ files:
     validation: [size]
     sha256: "82e96addf5ab1ce09a84b6eedaa904e4ca432756851f7e0cc0649006c183834d"
     note: "SwanCrystal boot ROM. Loaded only when the UseBootRom setting is enabled and the SwanCrystal model is selected."
-    source_ref: "source Core/WS/WsConsole.cpp:145-150, source Core/Shared/SettingTypes.h:806, source Core/Shared/FirmwareHelper.h:400-437, source UI/Interop/FirmwareTypeExtensions.cs:82"
+    source_ref:
+      standalone: "source Core/WS/WsConsole.cpp:145-150, source Core/Shared/SettingTypes.h:838, source Core/Shared/FirmwareHelper.h:400-437, source UI/Interop/FirmwareTypeExtensions.cs:82"
 
   # -------------------------------------------------------
   # Satellaview broadcast data (auto-deployed by the standalone UI)
@@ -799,8 +807,9 @@ files:
     required: false
     bundled: true
     description: "librashader runtime for RetroArch-format shader presets"
-    note: "Opened from the working directory, which the UI sets to the home folder, by LoadLibraryW on Windows and dlopen on Linux. The Windows and Linux builds embed it in Dependencies.zip and extract it there at startup, the macOS build ships none. The build workflow downloads it from SourMesen/librashader's nightly release on every build, and release 2.2.1 predates it. Without it every librashader call is a no-op and shader presets are unavailable."
-    source_ref: "source Utilities/Video/librashader_ld.h:45-88, 1615-1632, source Utilities/Video/LibrashaderUtilities.h:36-62, source UI/Program.cs:53-57, source UI/Utilities/DependencyHelper.cs:14-64, source .github/workflows/build.yml:43-48, 106-111"
+    note: "Opened from the working directory, which the UI sets to the home folder, by LoadLibraryW on Windows and dlopen on Linux. The Windows and Linux builds embed it in Dependencies.zip and extract it there at startup, the macOS build ships none. The build workflows download it from SourMesen/librashader's nightly release on every build, and release 2.2.1 predates it. Without it every librashader call is a no-op and shader presets are unavailable."
+    source_ref:
+      standalone: "source Utilities/Video/librashader_ld.h:45-88, 1615-1632, source Utilities/Video/LibrashaderUtilities.h:36-62, source UI/Program.cs:77-81, source UI/Utilities/DependencyHelper.cs:14-64, source .github/workflows/build-windows.yml:42-47, source .github/workflows/build-linux.yml:49-54, source .github/actions/get-librashader-action/action.yml:21-26"
 
 platform_details:
   firmware_folder:
@@ -810,4 +819,4 @@ platform_details:
   ui_hash_check: "sha256, advisory, standalone UI only (UI/Interop/FirmwareTypeExtensions.cs)"
   satellaview_streams: "Satellaview/BSX<channel>-<index>.bin"
   libretro_subsystem: "Super Game Boy: gb|gbc|gbx + sfc|smc"
-  source_ref: "source Utilities/FolderUtilities.cpp:81-91, Libretro/libretro.cpp:2462-2465, source Core/Shared/FirmwareHelper.h"
+  source_ref: "source Utilities/FolderUtilities.cpp:86-96, Libretro/libretro.cpp:2694, 2704, source Core/Shared/FirmwareHelper.h"

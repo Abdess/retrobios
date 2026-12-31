@@ -3,10 +3,11 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/bsnes-jg"
 upstream: "https://gitlab.com/jgemu/bsnes"
-profiled_date: "2026-03-23"
-source_commit: "4aef191fef72be539ccc07ada21c6e0a65360eb7"
-upstream_commit: "53e6a7c2ec4b4220adc2f8dcb3786489bd04fe0e"
-core_version: "2.1.2"
+profiled_date: "2026-12-31"
+source_commit: "83d5d097490cfc16be7d4d9025d62bdcf6a652a4"
+upstream_commit: "6c4dcf7021f6bc9b1315031f30256113aa05008f"
+upstream_frozen: "The last upstream commit merged into the libretro branch, by merge 29b9e0e. Later bsnes-jg commits are not in the port."
+core_version: "2.1.3"
 version_basis:
   kind: file
   path: "version.h"
@@ -20,22 +21,35 @@ systems:
   - nintendo-sufami-turbo
 
 notes: |
-  Fork of bsnes v115 by Rupert Carmichael, rewritten for C++ standard library.
-  Coprocessor firmware loaded from system_dir via openFileCallback.
-  HLE available for DSP1/1B/2/4 and ST010 (core option bsnes_jg_coproc_preferhle).
-  DSP3, ST011, ST018 require LLE firmware in all cases (no HLE path).
-  CX4/HitachiDSP uses embedded static data ROM (3072 bytes), no external file.
-  SGB1/SGB2 boot ROMs embedded (256 bytes each).
-  BML game databases embedded as C++ string literals.
+  Fork of bsnes v115 by Rupert Carmichael, rewritten for the C++ standard library.
+  Coprocessor firmware is read from the system directory through openFileCallback.
+  A program or data ROM shorter than the chip's own memory counts as missing for
+  the uPD7725 and uPD96050 chips. HLE takes over for DSP1/1B/2/4 and ST010 when
+  their firmware is missing or when the core option bsnes_jg_coproc_preferhle is on.
+  DSP3, ST011 and ST018 have no HLE: the wrapper marks their files required, logs
+  an error when one is missing and lets the game start without a working chip.
+  ST011 is left unmapped when its firmware is missing or when the HLE option is on.
+  CX4 (HG51BS169) uses its embedded data ROM, or HLE with the option on.
 
-  ref: libretro/libretro.cpp:420-502 fileOpenV firmware loading callback
-  ref: src/cartridge.cpp:762-837 uPD7725 (DSP1-4) LLE/HLE dispatch
-  ref: src/cartridge.cpp:839-909 uPD96050 (ST010/ST011) LLE/HLE dispatch
-  ref: src/cartridge.cpp:623-678 ARM6 (ST018) firmware loading
-  ref: src/cartridge.cpp:680-760 HG51BS169 (HitachiDSP/CX4) embedded ROM + HLE
-  ref: src/coprocessor/icd.cpp:249,260 SGB1/SGB2 boot ROMs embedded
-  ref: src/cartridge.cpp:64 hitachidspStaticDataROM embedded
-  ref: libretro/libretro.cpp:30-33 BML databases embedded
+  Game Boy, BS-X and Sufami Turbo content opened directly takes its base cartridge
+  from the system directory: SGB1.sfc or SGB2.sfc by the core option
+  bsnes_jg_sgb_bios (SGB1.sfc by default), BS-X.bin for .bs, STBIOS.bin for .st.
+  The load fails when the file is absent or under 32768 bytes. A 512-byte copier
+  header is removed. Through the subsystems the frontend passes the base cartridge
+  itself and no system file is read. The SGB1 and SGB2 boot ROMs (256 bytes each)
+  and the board and game database are compiled in.
+
+  MSU-1 data and tracks are read beside the game, under the game's own name.
+
+  ref: libretro/libretro.cpp:448-530 firmware file names and paths
+  ref: libretro/libretro.cpp:532-552 MSU-1 files
+  ref: libretro/libretro.cpp:1023-1085 base cartridges for direct loading
+  ref: libretro/libretro.cpp:721-734 size check and copier header
+  ref: src/cartridge.cpp:619-682 uPD7725 (DSP1-4) LLE/HLE dispatch
+  ref: src/cartridge.cpp:683-742 uPD96050 (ST010/ST011) LLE/HLE dispatch
+  ref: src/cartridge.cpp:505-553 ARM6 (ST018) firmware loading
+  ref: src/cartridge.cpp:555-617 HG51BS169 (CX4) embedded ROM and HLE
+  ref: src/coprocessor/icd.cpp:250,261 SGB1/SGB2 boot ROMs
 
 files:
   # uPD7725 coprocessor firmware (DSP1, DSP1B, DSP2, DSP3, DSP4)
@@ -45,59 +59,79 @@ files:
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:429, source src/cartridge.cpp:782, source src/cartridge.cpp:806-812"
+    min_size: 6144
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:456, source src/cartridge.cpp:636, source src/cartridge.cpp:659-663"
 
   - name: dsp1.data.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:432, source src/cartridge.cpp:794, source src/cartridge.cpp:806-812"
+    min_size: 2048
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:459, source src/cartridge.cpp:648, source src/cartridge.cpp:659-663"
 
   - name: dsp1b.program.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:435, source src/cartridge.cpp:782, source src/cartridge.cpp:806-812"
+    min_size: 6144
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:462, source src/cartridge.cpp:636, source src/cartridge.cpp:659-663"
 
   - name: dsp1b.data.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:438, source src/cartridge.cpp:794, source src/cartridge.cpp:806-812"
+    min_size: 2048
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:465, source src/cartridge.cpp:648, source src/cartridge.cpp:659-663"
 
   - name: dsp2.program.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:441, source src/cartridge.cpp:782, source src/cartridge.cpp:814-819"
+    min_size: 6144
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:468, source src/cartridge.cpp:636, source src/cartridge.cpp:665-669"
 
   - name: dsp2.data.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:444, source src/cartridge.cpp:794, source src/cartridge.cpp:814-819"
+    min_size: 2048
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:471, source src/cartridge.cpp:648, source src/cartridge.cpp:665-669"
 
   - name: dsp3.program.rom
     system: nintendo-snes
-    required: false
-    source_ref: "source libretro/libretro.cpp:447-448, source src/cartridge.cpp:782, source src/cartridge.cpp:830-836"
+    required: true
+    min_size: 6144
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:474-475, source src/cartridge.cpp:636, source src/cartridge.cpp:677-681"
 
   - name: dsp3.data.rom
     system: nintendo-snes
-    required: false
-    source_ref: "source libretro/libretro.cpp:451-452, source src/cartridge.cpp:794, source src/cartridge.cpp:830-836"
+    required: true
+    min_size: 2048
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:478-479, source src/cartridge.cpp:648, source src/cartridge.cpp:677-681"
 
   - name: dsp4.program.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:455, source src/cartridge.cpp:782, source src/cartridge.cpp:821-826"
+    min_size: 6144
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:482, source src/cartridge.cpp:636, source src/cartridge.cpp:670-674"
 
   - name: dsp4.data.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:458, source src/cartridge.cpp:794, source src/cartridge.cpp:821-826"
+    min_size: 2048
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:485, source src/cartridge.cpp:648, source src/cartridge.cpp:670-674"
 
   # uPD96050 coprocessor firmware (ST010, ST011)
   # HLE fallback available for ST010, not for ST011
@@ -106,45 +140,79 @@ files:
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:461, source src/cartridge.cpp:859, source src/cartridge.cpp:880-890"
+    min_size: 49152
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:488, source src/cartridge.cpp:700, source src/cartridge.cpp:721-729"
 
   - name: st010.data.rom
     system: nintendo-snes
     required: false
     hle_fallback: true
-    source_ref: "source libretro/libretro.cpp:464, source src/cartridge.cpp:871, source src/cartridge.cpp:880-890"
+    min_size: 4096
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:491, source src/cartridge.cpp:712, source src/cartridge.cpp:721-729"
 
   - name: st011.program.rom
     system: nintendo-snes
-    required: false
-    source_ref: "source libretro/libretro.cpp:467-468, source src/cartridge.cpp:859, source src/cartridge.cpp:892-909"
+    required: true
+    min_size: 49152
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:494-495, source src/cartridge.cpp:700, source src/cartridge.cpp:721-742"
 
   - name: st011.data.rom
     system: nintendo-snes
-    required: false
-    source_ref: "source libretro/libretro.cpp:471-472, source src/cartridge.cpp:871, source src/cartridge.cpp:892-909"
+    required: true
+    min_size: 4096
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:498-499, source src/cartridge.cpp:712, source src/cartridge.cpp:721-742"
 
   # ARM6 coprocessor firmware (ST018)
-  # Internal name arm6, mapped to st018 by libretro wrapper. No HLE.
+  # The core asks for arm6.*, the wrapper opens st018.*. No HLE, no size check.
 
   - name: st018.program.rom
     system: nintendo-snes
-    required: false
-    source_ref: "source libretro/libretro.cpp:475-476, source src/cartridge.cpp:648"
-    aliases: [arm6.program.rom]
+    required: true
+    source_ref: "source libretro/libretro.cpp:502-503, source src/cartridge.cpp:526"
 
   - name: st018.data.rom
     system: nintendo-snes
-    required: false
-    source_ref: "source libretro/libretro.cpp:479-480, source src/cartridge.cpp:658"
-    aliases: [arm6.data.rom]
+    required: true
+    source_ref: "source libretro/libretro.cpp:506-507, source src/cartridge.cpp:534"
 
-# Embedded (no external file needed):
-#   SGB1BootROM[256]: src/coprocessor/icd.cpp:249
-#   SGB2BootROM[256]: src/coprocessor/icd.cpp:260
-#   hitachidspStaticDataROM[3072]: src/cartridge.cpp:62
-#   CX4 HLE: src/cartridge.cpp:713-729 (preferHLE path for HG51BS169)
-#   boards_bml: libretro/boards_bml.hpp
-#   SuperFamicom_bml: libretro/SuperFamicom_bml.hpp
-#   BSMemory_bml: libretro/BSMemory_bml.hpp
-#   SufamiTurbo_bml: libretro/SufamiTurbo_bml.hpp
+  # Base cartridges, read when GB, BS-X or Sufami Turbo content is opened directly
+
+  - name: SGB1.sfc
+    system: nintendo-sgb
+    description: "Super Game Boy cartridge ROM"
+    required: true
+    min_size: 32768
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:1057-1062, source libretro/libretro.cpp:1024-1039, source libretro/libretro.cpp:727-728"
+    note: "Read for .gb and .gbc content with the default value of bsnes_jg_sgb_bios. The load fails without it."
+
+  - name: SGB2.sfc
+    system: nintendo-sgb
+    description: "Super Game Boy 2 cartridge ROM"
+    required: false
+    min_size: 32768
+    validation: [size]
+    source_ref: "source libretro/libretro_core_options.h:271-272, source libretro/libretro.cpp:1057-1062, source libretro/libretro.cpp:1024-1039, source libretro/libretro.cpp:727-728"
+    note: "Read instead of SGB1.sfc when bsnes_jg_sgb_bios selects it. The load then fails without it."
+
+  - name: BS-X.bin
+    system: nintendo-satellaview
+    description: "BS-X base cartridge ROM"
+    required: true
+    min_size: 32768
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:1073-1075, source libretro/libretro.cpp:1024-1039, source libretro/libretro.cpp:727-728"
+    note: "Read for .bs content. The load fails without it."
+
+  - name: STBIOS.bin
+    system: nintendo-sufami-turbo
+    description: "Sufami Turbo base cartridge ROM"
+    required: true
+    min_size: 32768
+    validation: [size]
+    source_ref: "source libretro/libretro.cpp:1077-1079, source libretro/libretro.cpp:1024-1039, source libretro/libretro.cpp:727-728"
+    note: "Read for .st content. The load fails without it."
