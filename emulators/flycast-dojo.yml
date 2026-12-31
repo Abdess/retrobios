@@ -4,16 +4,16 @@ core_classification: enhanced_fork
 source: "https://github.com/blueminder/flycast-dojo"
 upstream: "https://github.com/flyinghead/flycast"
 source_branch: "dojo"
-source_commit: "fa518ac574b17fbc70837f97275c019b208a8740"
+source_commit: "1c72acabc5eec3b38ff363f531272abb2a7d7b25"
 upstream_commit: "f13d7ad2dcf141f59a999090dbc0f78be196e665"
 upstream_frozen: "The dojo branch carries flyinghead/flycast up to this commit, with the Dojo commits on top and no later merge."
 logo: "https://raw.githubusercontent.com/blueminder/flycast-dojo/master/shell/linux/flycast-dojo.png"
-profiled_date: "2026-10-27"
-core_version: "dojo-7.9-1-gfa518ac"
+profiled_date: "2026-12-31"
+core_version: "dojo-7.10"
 version_basis:
   kind: tag
-  tag: "dojo-7.9"
-  distance: 1
+  tag: "dojo-7.10"
+  distance: 0
 display_name: "Sega - Dreamcast/Naomi (Flycast Dojo)"
 cores:
   - flycast-dojo
@@ -108,7 +108,9 @@ notes: |
   flycast.lua is a user script (core/lua/lua.cpp:750-760), and the training
   mode runs training/cvs2.lua or training/mvsc2.lua from the config directory
   for those two games, otherwise training/<game>.lua from the data directory
-  (core/dojo/dojo.cpp:287-319).
+  (core/dojo/dojo.cpp:287-319). The relay list relays.json is downloaded into
+  the data directory from the RelayJsonUrl address when it is absent
+  (core/dojo/relay_client.cpp:665-685, core/cfg/option.cpp:214).
 
 files:
   # -------------------------------------------------------

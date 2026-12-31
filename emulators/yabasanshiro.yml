@@ -5,9 +5,9 @@ source:
   libretro: "https://github.com/libretro/yabause/tree/yabasanshiro"
   standalone: "https://github.com/sydarn/yabause/tree/pi4-update"
 upstream: "https://github.com/devmiyax/yabause"
-profiled_date: "2026-10-24"
+profiled_date: "2026-12-31"
 source_commit:
-  libretro: "09ed8e5b2e97e7a848ea2514545c34c7b809e399"
+  libretro: "848ad362e946dee15ff6f9fa66a61366913eda8e"
   standalone: "a40dace1ae0af3ebd45848549fdf396f40e3930f"
 core_version:
   libretro: "3.4.2"
@@ -62,13 +62,13 @@ notes: |
     3. {system}/mpr-17933.bin
   First file found wins. Without any of the three the core refuses the
   game, even with the yabasanshiro_force_hle_bios core option set
-  (yabause/src/libretro/libretro.c:1064-1071).
+  (yabause/src/libretro/libretro.c:1090-1097).
 
   Addon cartridges: 1M/4M RAM expansion via core option (no files needed).
   ROM cartridge and MPEG card ROM loading disabled in libretro port
   (cartpath = empty, mpegpath = NULL).
 
-  BIOS loading: retro_load_game() at yabause/src/libretro/libretro.c:1048-1071.
+  BIOS loading: retro_load_game() at yabause/src/libretro/libretro.c:1074-1097.
   Core load: LoadBios() at yabause/src/memory.c:1353-1356, T123Load() at yabause/src/memory.h:219-289.
 
   Standalone: the retro_arena SDL2 front end of the sydarn/yabause
@@ -100,7 +100,7 @@ files:
     group: saturn-bios
     priority: 1
     note: "Primary Saturn BIOS. Any region accepted."
-    source_ref: "yabause/src/libretro/libretro.c:1048"
+    source_ref: "yabause/src/libretro/libretro.c:1074"
 
   - name: "sega_101.bin"
     system: sega-saturn
@@ -108,7 +108,7 @@ files:
     group: saturn-bios
     priority: 2
     note: "Saturn BIOS v1.01 (Japan). Fallback if saturn_bios.bin missing."
-    source_ref: "yabause/src/libretro/libretro.c:1052"
+    source_ref: "yabause/src/libretro/libretro.c:1078"
 
   - name: "mpr-17933.bin"
     system: sega-saturn
@@ -116,4 +116,4 @@ files:
     group: saturn-bios
     priority: 3
     note: "Saturn BIOS v1.003 (NA/EU). Last fallback."
-    source_ref: "yabause/src/libretro/libretro.c:1056"
+    source_ref: "yabause/src/libretro/libretro.c:1082"

@@ -5,13 +5,13 @@ source:
   standalone: "https://github.com/ymir-emu/Ymir"
   libretro: "https://github.com/warmenhoven/Emir/tree/libretro"
 upstream: "https://github.com/ymir-emu/Ymir"
-profiled_date: "2026-10-21"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "ff9353790c191752a4d3dc19b9056c666acaf70a"
-  libretro: "8174cbbeea4070654841cdd4604361b3eee8fdd1"
+  standalone: "1cb86a1654a8453f9e1c099c0d801d8e6b965720"
+  libretro: "046041709557efcb1b718461e9c164d331fdd994"
 core_version:
-  standalone: "0.4.2"
-  libretro: "0.4.0"
+  standalone: "0.4.4"
+  libretro: "0.4.3"
 version_basis:
   standalone:
     kind: file
@@ -31,15 +31,15 @@ systems:
 data_root:
   windows:
     path: "%APPDATA%/StrikerX3/Ymir"
-    source_ref: "apps/ymir-sdl3/src/app/profile.cpp:29-34, apps/ymir-sdl3/src/app/app.cpp:342-437, apps/ymir-sdl3/CMakeLists.txt:647-648"
+    source_ref: "apps/ymir-sdl3/src/app/profile.cpp:29-34, apps/ymir-sdl3/src/app/app.cpp:343-438, apps/ymir-sdl3/CMakeLists.txt:646-647"
     note: "Portable profile: the current directory, then the folder of the executable, when it holds Ymir.toml. The first launch asks between the two. -p names a folder, -u forces this one"
   macos:
     path: "~/Library/Application Support/StrikerX3/Ymir"
-    source_ref: "apps/ymir-sdl3/src/app/profile.cpp:29-34, apps/ymir-sdl3/src/app/app.cpp:342-437, apps/ymir-sdl3/CMakeLists.txt:647-648"
+    source_ref: "apps/ymir-sdl3/src/app/profile.cpp:29-34, apps/ymir-sdl3/src/app/app.cpp:343-438, apps/ymir-sdl3/CMakeLists.txt:646-647"
     note: "Portable profile: the folder of the executable when it holds Ymir.toml. The first launch asks between the two. -p names a folder, -u forces this one"
   linux:
     path: "$XDG_DATA_HOME/StrikerX3/Ymir, else ~/.local/share/StrikerX3/Ymir"
-    source_ref: "apps/ymir-sdl3/src/app/profile.cpp:29-34, apps/ymir-sdl3/src/app/app.cpp:342-437, apps/ymir-sdl3/CMakeLists.txt:647-648"
+    source_ref: "apps/ymir-sdl3/src/app/profile.cpp:29-34, apps/ymir-sdl3/src/app/app.cpp:343-438, apps/ymir-sdl3/CMakeLists.txt:646-647"
     note: "Portable profile: the current directory, then the folder of the executable, when it holds Ymir.toml. The first launch asks between the two. -p names a folder, -u forces this one. Always this folder under Flatpak"
 
 config_reads:
@@ -62,8 +62,9 @@ notes: |
   Ymir is a Sega Saturn emulator by StrikerX3. The libretro port by
   warmenhoven wraps the shared ymir-core library on the libretro branch of
   warmenhoven/Emir, which the buildbot builds (include_core_ymir in
-  libretro-super). PR #746 was closed unmerged.
-  No .info file exists in libretro-core-info.
+  libretro-super). PR #746 was closed unmerged. The library reports the
+  name Emir.
+  ref: apps/ymir-libretro/src/libretro.cpp:1287-1288
 
   Standalone: scans configured directories recursively for files matching
   the expected size. No specific filenames required. Identifies known ROMs
@@ -76,12 +77,13 @@ notes: |
   mpr-17933.bin North America and Europe). The ymir_region option picks the
   candidate of its region, else the first found, and once the disc is loaded
   a candidate whose region matches the disc's area code replaces it.
-  ref: apps/ymir-libretro/src/libretro.cpp:305-309, 584-712,
-       apps/ymir-libretro/src/libretro.cpp:1228-1238, 1285-1306
+  ref: apps/ymir-libretro/src/libretro.cpp:336-340, 620-748,
+       apps/ymir-libretro/src/libretro.cpp:1355-1365, 1414-1435
 
-  Batocera standalone: configgen maps IPLROMImages to /userdata/bios,
+  Batocera standalone: the launcher sets IPLROMImages to /userdata/bios,
   CDBlockROMImages to /userdata/roms/saturn/cdb/, ROMCartImages to
-  /userdata/roms/saturn.
+  /userdata/roms/saturn
+  (Batocera python-src/batocera-launch/batocera_launch/emulators/ymir.py:344-356).
 
   No HLE fallback for IPL ROM. CD Block LLE is optional and falls back to
   HLE when disabled or no ROM found. Known CDB versions: 1.04, 1.05, 1.06.
@@ -90,6 +92,9 @@ notes: |
   Auto-detected from game database when loading a disc.
 
   Addon cartridges: 1M/4M DRAM expansion handled via core option (no files).
+  The libretro backup RAM cartridge is written by the core as
+  bup-ext-<size>M.bin in the save directory.
+  ref: apps/ymir-libretro/src/libretro.cpp:807-849
 
   XXH128 hashes used for ROM identification only, not validation.
   All file loading validates size only.
@@ -125,7 +130,7 @@ files:
     description: "Saturn IPL ROM 1.01 (1994-12-28), Japan."
     note: "First name read. The port gives this image the Japan region, so it is loaded when ymir_region is japan and kept or switched to for a disc whose area code is J. Any other 512 KiB file under this name is read with the region the IPL database gives it, or none."
     source_ref:
-      libretro: "apps/ymir-libretro/src/libretro.cpp:305-309, apps/ymir-libretro/src/libretro.cpp:596-606, apps/ymir-libretro/src/libretro.cpp:627-648, apps/ymir-libretro/src/libretro.cpp:651-702, apps/ymir-libretro/src/libretro.cpp:1231-1238, apps/ymir-libretro/src/libretro.cpp:1290-1306"
+      libretro: "apps/ymir-libretro/src/libretro.cpp:336-340, apps/ymir-libretro/src/libretro.cpp:632-642, apps/ymir-libretro/src/libretro.cpp:663-684, apps/ymir-libretro/src/libretro.cpp:687-738, apps/ymir-libretro/src/libretro.cpp:1358-1365, apps/ymir-libretro/src/libretro.cpp:1419-1435"
 
   - name: "mpr-17933.bin"
     system: sega-saturn
@@ -139,7 +144,7 @@ files:
     description: "Saturn IPL ROM 1.01a (1994-11-15), North America and Europe."
     note: "Second name read. The port gives this image the US_EU region, loaded when ymir_region is north_america or europe and for a disc whose area code is any of T, U, B, A, E and L. Area K maps to the KR region, which neither image carries, so a Korean disc keeps the image already loaded."
     source_ref:
-      libretro: "apps/ymir-libretro/src/libretro.cpp:305-309, apps/ymir-libretro/src/libretro.cpp:596-606, apps/ymir-libretro/src/libretro.cpp:627-648, apps/ymir-libretro/src/libretro.cpp:651-702, apps/ymir-libretro/src/libretro.cpp:1231-1238, apps/ymir-libretro/src/libretro.cpp:1290-1306, libs/ymir-core/include/ymir/media/media_defs.hpp:17-29"
+      libretro: "apps/ymir-libretro/src/libretro.cpp:336-340, apps/ymir-libretro/src/libretro.cpp:632-642, apps/ymir-libretro/src/libretro.cpp:663-684, apps/ymir-libretro/src/libretro.cpp:687-738, apps/ymir-libretro/src/libretro.cpp:1358-1365, apps/ymir-libretro/src/libretro.cpp:1419-1435, libs/ymir-core/include/ymir/media/media_defs.hpp:17-29"
 
   - name: "saturn_bios.bin"
     system: sega-saturn
@@ -151,7 +156,7 @@ files:
     description: "Saturn IPL ROM, any revision"
     note: "Third name read. No region comes with the name: the image gets the one the IPL database gives its hash, or none, and is loaded when it is the first candidate found or its region is the one asked for."
     source_ref:
-      libretro: "apps/ymir-libretro/src/libretro.cpp:305-309, apps/ymir-libretro/src/libretro.cpp:651-702, apps/ymir-libretro/src/libretro.cpp:1231-1238"
+      libretro: "apps/ymir-libretro/src/libretro.cpp:336-340, apps/ymir-libretro/src/libretro.cpp:687-738, apps/ymir-libretro/src/libretro.cpp:1358-1365"
 
   # IPL images named by the standalone XXH128 database. The md5 is that of
   # the image whose seeded XXH128 matches the database row.
@@ -260,7 +265,7 @@ files:
     description: "SH1 CD Block ROM for low-level CD drive emulation. Scans cdb/ subdirectory for any matching file."
     source_ref:
       standalone: "apps/ymir-sdl3/src/util/rom_loader.cpp:25-38, apps/ymir-sdl3/src/app/rom_manager.cpp:55-91, libs/ymir-core/include/ymir/hw/sh1/sh1_defs.hpp:7"
-      libretro: "apps/ymir-libretro/src/libretro.cpp:720-737"
+      libretro: "apps/ymir-libretro/src/libretro.cpp:756-773"
 
   - name: "mpr-18811-mx.ic1"
     system: sega-saturn
@@ -271,7 +276,7 @@ files:
     description: "ROM cartridge for The King of Fighters '95."
     source_ref:
       standalone: "apps/ymir-sdl3/src/app/rom_manager.cpp:93-130, libs/ymir-core/include/ymir/db/rom_cart_db.hpp:19-22"
-      libretro: "apps/ymir-libretro/src/libretro.cpp:760, apps/ymir-libretro/src/libretro.cpp:744-756"
+      libretro: "apps/ymir-libretro/src/libretro.cpp:872, apps/ymir-libretro/src/libretro.cpp:780-792"
 
   - name: "mpr-19367-mx.ic1"
     system: sega-saturn
@@ -282,22 +287,22 @@ files:
     description: "ROM cartridge for Ultraman: Hikari no Kyojin Densetsu."
     source_ref:
       standalone: "apps/ymir-sdl3/src/app/rom_manager.cpp:93-130, libs/ymir-core/include/ymir/db/rom_cart_db.hpp:25-28"
-      libretro: "apps/ymir-libretro/src/libretro.cpp:761, apps/ymir-libretro/src/libretro.cpp:744-756"
+      libretro: "apps/ymir-libretro/src/libretro.cpp:873, apps/ymir-libretro/src/libretro.cpp:780-792"
 
   - name: "gamecontrollerdb.txt"
     system: sega-saturn
     required: false
     mode: standalone
     bundled: true
-    sha1: ["eb06dba857f50e613c997198e4bd2da8e2c9fb21", "4a1981a3ff91352c4de50fbc82e8cc960c49183b"]
-    md5: ["2d76f311eecb0cdab270bf3fc5547173", "ec570b054019676c6b20144cbd47e562"]
+    sha1: ["4953cd8b0b8414112822eba1f1bda06f351d41e0", "7072d26b21c571ae8e587de0ecedf553e5184db0", "779e32e774be6192905e7e1416874c0eac4dc058"]
+    md5: ["3d34f3b0421a5d6681f203adc7756e87", "9bebb679b493472a2a968a125ec92705", "7f4ca983191cb172b12ddce5aac7331d"]
     description: "SDL game controller mapping database"
     note: >
       Passed to SDL_AddGamepadMappingsFromFile from the working directory, then
       from the profile root. A missing file or a load failure is logged and SDL
       keeps its built-in mappings. The release packages copy the file from
-      mdqinc/SDL_GameControllerDB at build time. Hashes of the copies in the
-      v0.2.1 Linux and macOS packages and, with CRLF line ends, the Windows
-      zips.
+      mdqinc/SDL_GameControllerDB at build time. Hashes, in order, of the
+      copies in the v0.4.3 Linux and macOS packages, in the v0.4.3 Windows zips
+      with CRLF line ends, and in the v0.3.3 Windows AVX2 zip.
     source_ref:
-      standalone: "apps/ymir-sdl3/src/app/settings.hpp:42, apps/ymir-sdl3/src/app/services/rom_service.cpp:33-68, apps/ymir-sdl3/src/app/profile.cpp:36-46, .github/workflows/build.yaml:202-236"
+      standalone: "apps/ymir-sdl3/src/app/settings.hpp:42, apps/ymir-sdl3/src/app/services/rom_service.cpp:33-68, apps/ymir-sdl3/src/app/profile.cpp:36-46, .github/workflows/build-linux.yaml:174-205, .github/workflows/build-macos.yaml:135-166, .github/workflows/build-windows.yaml:170-215"
