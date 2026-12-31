@@ -23,6 +23,7 @@ GAME_DATA_TOPS = (
     "Id Software",
     "Interplay",
     "Monolith",
+    "Raven Software",
     "Softdisk",
     "Toys for Bob",
     "Valve",
