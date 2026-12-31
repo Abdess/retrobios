@@ -6491,6 +6491,16 @@
    "sha256": "1570d54ee122578a36fc2213e81df77c1d41f60d48563d3a92d754b4e259738e",
    "size": 16384
   },
+  "4cbe1208a865af9b37e775f7cbea7aec6320dd64": {
+   "crc32": "c365ac54",
+   "left": "2026-12-31",
+   "md5": "afdd193a35c54bd790dec7797cbedb58",
+   "name": "tfx_vgs.glsl",
+   "path": "bios/Other/armsx2/tfx_vgs.glsl",
+   "sha256": "7c99243c4b8085ec5164aa20578fedfa6fece4ffa62876a583f8ba8c44140e60",
+   "size": 14858,
+   "successor": "fc40fc49de1cd8ed7d60df0394dd6367ae82b85f"
+  },
   "4cdcb8f33c2e0f6bcfd51d9ab4b1a8e352ff5751": {
    "crc32": "95830767",
    "left": "2026-10-20",
@@ -6751,6 +6761,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/memmaps/maps/williams/wpc/ss_01.map.json",
    "sha256": "a34e3ff93c9c86a7a3a13b48890e98bc4604b6f7a7936ef943d5c850e44d9781",
    "size": 22257
+  },
+  "50e5a98042b5beb62a0665a8878f08d55bc79b47": {
+   "crc32": "efdf3c79",
+   "left": "2026-12-31",
+   "md5": "036ff4685d0f1e64c787cf4d078db4c5",
+   "name": "stencil_counter.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/stencil_counter.glsl",
+   "sha256": "6f278acd7329a51cdfce998ea9defa0f7164f85ab123b06782beead7dd99857f",
+   "size": 1215
   },
   "50f56a508dbe1eaeaf61ca9cdecfea2230c84f95": {
    "crc32": "65d4ac5c",
@@ -8397,6 +8416,15 @@
    "sha256": "4e72048c6bd59cc2de556aea4d63ef4c6b21a12d9c6347c52e8eca89ff2150db",
    "size": 2880
   },
+  "63e882974ed8050c42720ed7c1ba1641c22f55c1": {
+   "crc32": "0a53151f",
+   "left": "2026-12-31",
+   "md5": "d8855b0c72e8852c329bb8d8d873c1d5",
+   "name": "fsr1.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/fsr1.glsl",
+   "sha256": "41bececc6203e206583606ef388f15ab17d75b1d06a6f300cd796924d586a82f",
+   "size": 3645
+  },
   "63e893921a2f468e707f978f82bd311504bd110a": {
    "crc32": "06263f3b",
    "left": "2026-10-20",
@@ -8459,6 +8487,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/memmaps/maps/bally/as-2518-35/frontier-freeplay.map.json",
    "sha256": "88d3af749691e34e3d317044a351e54ff32f5d695b5f4bcae9c00bd6c02565d9",
    "size": 5560
+  },
+  "6524dfc02c793effbe4f520d0f827e1853a079b1": {
+   "crc32": "e59989e5",
+   "left": "2026-12-31",
+   "md5": "4d752a4f6446363cbff361b6a39cbe6f",
+   "name": "convert.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/convert.glsl",
+   "sha256": "77af9f33b0d2c90beac57afc0004f411754422e34cbc05b8db4cc24f13a63b49",
+   "size": 15352
   },
   "6526145fd4dc1e73c594ef5109f511ef7dafe63e": {
    "crc32": "710c0d16",
@@ -11286,6 +11323,15 @@
    "sha256": "4253811aadb42789ed7acbd688b9f1308677330fe653eea5a183f94cd524b0bd",
    "size": 12077
   },
+  "8618516b26a0bc319ed174b66fd2d990eb5b74a3": {
+   "crc32": "3a8aeca2",
+   "left": "2026-12-31",
+   "md5": "d91939cc76fb66f536476320987d0dc0",
+   "name": "ffx_a_fsr1.h",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/common/ffx_a_fsr1.h",
+   "sha256": "f60e2722fcd13989523b9164d776ab382b3692791767f3bf8bb19967f763f3fb",
+   "size": 181915
+  },
   "8686ae08705f49d8c37766af7b1782cc30e93b22": {
    "crc32": "a09827b2",
    "left": "2026-10-20",
@@ -11648,6 +11694,15 @@
    "path": "bios/Other/zesarux/tbblue_loader.rom",
    "sha256": "e6502f7f4415bee3d58c4694f1685480a815c925b57722754455a8ec1b90efc1",
    "size": 8192
+  },
+  "8b3448c63f1076845f6b0d734f641abb7b7b388f": {
+   "crc32": "74016d77",
+   "left": "2026-12-31",
+   "md5": "49f1a780170d4591fa40014dbc60d6d9",
+   "name": "sgsr.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/sgsr.glsl",
+   "sha256": "70437cb54250c8fab4b1d8559bc878292d1ebfa766c8fc08201af22ee710bdd6",
+   "size": 10378
   },
   "8b92f492049f9a0792a8ddcece54cc780a17403a": {
    "crc32": "6ef95466",
@@ -12442,6 +12497,16 @@
    "path": "bios/Sinclair/ZX Spectrum/tk90.rom",
    "sha256": "c0f7c0a7b2dd838488189cda052e414cd3474f3a718c1fde0a6cef3e8e0f4776",
    "size": 16384
+  },
+  "94f2fa2a02557ccbfb01e86cae41f4b392007d6b": {
+   "crc32": "dc206ce7",
+   "left": "2026-12-31",
+   "md5": "58e57be9ea8460c5da8d48c4513eef82",
+   "name": "fxaa.fx",
+   "path": "bios/Other/armsx2/fxaa.fx",
+   "sha256": "d349bea9357460e342b9b2c79d2d0cad9fbdc03c54a17a03533ddb613bfa3e59",
+   "size": 17726,
+   "successor": "9d7012f8bb7bb4599ed2518f12ed540655cdd8d8"
   },
   "951ea10409879725a797d6043d9f9e16060a80eb": {
    "crc32": "a30ee058",
@@ -13553,6 +13618,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/memmaps/maps/williams/system11/rollr_l2.map.json",
    "sha256": "91756c192f236070a3bb6553d6990efa30c59947954e689871483fd7f6c903ea",
    "size": 9690
+  },
+  "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3": {
+   "crc32": "d65c6ab4",
+   "left": "2026-12-31",
+   "md5": "9d848f54b28f2fc1c21a4f3f6d52169f",
+   "name": "interlace.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/interlace.glsl",
+   "sha256": "f6409bfa418d51427afd89231c5fbc4f127d6cda8b36a37e01819c8640e53046",
+   "size": 10128
   },
   "a2246fc37f40c94dd944d1a64919438e424ae503": {
    "crc32": "d2057a88",
@@ -14831,6 +14905,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/partial/sonic-spain/star-wars-sonic-1987.json",
    "sha256": "f5be37cf20ec330b3c12fa9188802a44e39bff0aa617c5afefebad4da9546315",
    "size": 1892
+  },
+  "b055748fc60dd149de141faa2d754c27620d056f": {
+   "crc32": "a74a1a72",
+   "left": "2026-12-31",
+   "md5": "b6f1157c426a07f305e80838fc16aeff",
+   "name": "interlace.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/interlace.glsl",
+   "sha256": "fd0016d36bda55fa2513bbb3f6af7a5d28cac1cc0579ebe57f1a62c310941b86",
+   "size": 9732
   },
   "b05834a3d9c19987fe094bcda89f634d2b711bc8": {
    "crc32": "29a415b1",
@@ -16638,6 +16721,16 @@
    "sha256": "c199b39eeae2a817c4f44bd1bdbcbead974e87dc4c7401193db831be2f2470e1",
    "size": 501992
   },
+  "c67940c9dbb28ebf6263ea5b9165c681f9e0129c": {
+   "crc32": "825cccb4",
+   "left": "2026-12-31",
+   "md5": "2d922259c53ebdeacbbaaa07c939423c",
+   "name": "ffx_a.h",
+   "path": "bios/Other/armsx2/ffx_a.h",
+   "sha256": "0f0c8c00504d1d2699c1631842193b416cd3b0b19778220a601b06119f788058",
+   "size": 161483,
+   "successor": "726370c10154ad092c15c251b98c79185e980c7c"
+  },
   "c686635c5470e4711dbf817e8196dcb169fdc68d": {
    "crc32": "ac855cd2",
    "left": "2026-10-20",
@@ -17056,6 +17149,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/author-ready/stern/spider-man-vault-edition-2016.json",
    "sha256": "a24f151b7f2da8f8f4b3cfdff12cdaede6a7faf700e218bc40ac69f535e115d5",
    "size": 343593
+  },
+  "ca7a974714111895bbf03360078ea1008694c52e": {
+   "crc32": "7f2bb4e3",
+   "left": "2026-12-31",
+   "md5": "ddb9dab93906986ec0bb63c5aad0401e",
+   "name": "present.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/present.glsl",
+   "sha256": "27ffa5fdf1634f7be2734d2eff2d9dce0cca71c2832685e0a682388731dc5c60",
+   "size": 11730
   },
   "ca84ef31b6d48c6ab9530b743da373790a4f723b": {
    "crc32": "1101bb7f",
@@ -19799,6 +19901,15 @@
    "sha256": "aaded34d996d00a2e80497dbe1fa20380fc589ab510ee4a56cf7c5370aab9dd3",
    "size": 5923
   },
+  "ec0a54665907663c0b336ad5f6184380a6ccf2c6": {
+   "crc32": "a31dd79b",
+   "left": "2026-12-31",
+   "md5": "07939d13ad8517c6279d1f46864181d1",
+   "name": "convert.glsl",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/convert.glsl",
+   "sha256": "eac0ab64036d0a491a2da3b548b2c8736573e2aea0f59742fa21a36a226b0e7b",
+   "size": 14447
+  },
   "ec526ca156ae8c639aefcc2552914fc70950b69a": {
    "crc32": "93958b75",
    "left": "2026-10-20",
@@ -20963,6 +21074,15 @@
    "path": "bios/Other/zesarux/chrome.rom",
    "sha256": "8d22457319a5a4c594f126f9bebd6d6d16a2eb3d6b55772185ad0ccc0781d7cc",
    "size": 65536
+  },
+  "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c": {
+   "crc32": "6743e2ad",
+   "left": "2026-12-31",
+   "md5": "7547b120ce49d79d50addee5ea6fe38b",
+   "name": "ffx_fsr1.h",
+   "path": "bios/Other/armsx2/pcsx2/resources/shaders/common/ffx_fsr1.h",
+   "sha256": "93c3922362ea7fc99cbcc698ca30c98de4f8c246d1fbb0b09e015ddef38ce3a5",
+   "size": 60310
   },
   "fb547571e55a41a5e631a110131b6656891216fa": {
    "crc32": "4981fd77",

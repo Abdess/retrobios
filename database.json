@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T13:23:08Z",
-  "total_files": 23181,
-  "total_size": 18349626751,
+  "generated_at": "2026-12-31T20:31:48Z",
+  "total_files": 23170,
+  "total_size": 18349245890,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -1800,6 +1800,16 @@
       "sha256": "14217ca8e25435ea8497b272d8963ebc79ae29cdc21e972817ab09115e2f1b2d",
       "crc32": "6105d2ee",
       "adler32": "f29cfeb0"
+    },
+    "ff0c245dd0732ec4413a934fd80efc2defd8a8e3": {
+      "path": "bios/Apple/Apple IIGS/342-0077-a",
+      "name": "342-0077-a",
+      "size": 131072,
+      "sha1": "ff0c245dd0732ec4413a934fd80efc2defd8a8e3",
+      "md5": "e02c5c9ec72241ab7c2577c7cccac523",
+      "sha256": "9a36f55562d483e11c777a73bb76bb3b01a9ca34ea867f22d2c3277cdca16176",
+      "crc32": "dfbdd97b",
+      "adler32": "0297c145"
     },
     "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37": {
       "path": "bios/Apple/Apple IIGS/ROM",
@@ -41932,6 +41942,16 @@
           "description": "Dragon Data Dragon Professional Prototype DOS ROM (1984)(Dragon Data)"
         }
       }
+    },
+    "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9": {
+      "path": "bios/Dragon/Dragon/bsdos.rom",
+      "name": "bsdos.rom",
+      "size": 986,
+      "sha1": "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9",
+      "md5": "d2f8aa8a190a1b9026158bce725c4e5c",
+      "sha256": "eceb6d97ff00a396b208501579f088fb4d48b63ee7f2de6c1acc29496ccbbcb2",
+      "crc32": "a413e17a",
+      "adler32": "e26b92ca"
     },
     "9513091f37adf330f66a0c08f4e200344ad2e082": {
       "path": "bios/Dragon/Dragon/cdos20.rom",
@@ -139688,23 +139708,6 @@
       "crc32": "e5a91ad4",
       "adler32": "a9dfe469"
     },
-    "6091f909eb180a5bda5abb8f2911e568d3c7a452": {
-      "path": "bios/Nintendo/SNES/SDBR_v0.95.sfc",
-      "name": "SDBR_v0.95.sfc",
-      "size": 131072,
-      "sha1": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
-      "md5": "865d9f3208dd32d8ccf8f5d85b3e18bc",
-      "sha256": "e3ac6d849cff56b310b605fa53335edd6dd1621f03381dc69501e60919a612ba",
-      "crc32": "3b64a370",
-      "adler32": "4cc0e8f3",
-      "provenance": {
-        "no-intro": {
-          "dat": "Nintendo - Super Nintendo Entertainment System",
-          "name": "[BIOS] Super NES CD-ROM - Boot ROM (Japan) (En) (Proto).sfc",
-          "description": "[BIOS] Super NES CD-ROM - Boot ROM (Japan) (En) (Proto)"
-        }
-      }
-    },
     "6ed55c4368333b57f6a2f8bbd70ccd87ed48058e": {
       "path": "bios/Nintendo/SNES/SNES_SGB_(JU).sfc",
       "name": "SNES_SGB_(JU).sfc",
@@ -140161,6 +140164,23 @@
       "sha256": "edacb453da14f825f05d1134d6035f4bf034e55f7cfb97c70c4ee107eabc7342",
       "crc32": "9b4ca911",
       "adler32": "f99ae5af"
+    },
+    "6091f909eb180a5bda5abb8f2911e568d3c7a452": {
+      "path": "bios/Nintendo/Super Disc/SDBR_v0.95.sfc",
+      "name": "SDBR_v0.95.sfc",
+      "size": 131072,
+      "sha1": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
+      "md5": "865d9f3208dd32d8ccf8f5d85b3e18bc",
+      "sha256": "e3ac6d849cff56b310b605fa53335edd6dd1621f03381dc69501e60919a612ba",
+      "crc32": "3b64a370",
+      "adler32": "4cc0e8f3",
+      "provenance": {
+        "no-intro": {
+          "dat": "Nintendo - Super Nintendo Entertainment System",
+          "name": "[BIOS] Super NES CD-ROM - Boot ROM (Japan) (En) (Proto).sfc",
+          "description": "[BIOS] Super NES CD-ROM - Boot ROM (Japan) (En) (Proto)"
+        }
+      }
     },
     "f4c74086a83b728b1c1af3a021a60efa80eff5a4": {
       "path": "bios/Nintendo/Super Famicom Box/KROM1.BIN",
@@ -145682,16 +145702,6 @@
       "crc32": "f641b0e3",
       "adler32": "7acb42cc"
     },
-    "c67940c9dbb28ebf6263ea5b9165c681f9e0129c": {
-      "path": "bios/Other/armsx2/ffx_a.h",
-      "name": "ffx_a.h",
-      "size": 161483,
-      "sha1": "c67940c9dbb28ebf6263ea5b9165c681f9e0129c",
-      "md5": "2d922259c53ebdeacbbaaa07c939423c",
-      "sha256": "0f0c8c00504d1d2699c1631842193b416cd3b0b19778220a601b06119f788058",
-      "crc32": "825cccb4",
-      "adler32": "6a097ae6"
-    },
     "a1d1a687577f7a607fda35bc88950f57c2129ca5": {
       "path": "bios/Other/armsx2/ffx_cas.h",
       "name": "ffx_cas.h",
@@ -145701,16 +145711,6 @@
       "sha256": "58e3eec49d30207287c9a6d692111bf5395f11a181bb40da5a81514f8c4c5a84",
       "crc32": "d56bb929",
       "adler32": "3ec3553c"
-    },
-    "94f2fa2a02557ccbfb01e86cae41f4b392007d6b": {
-      "path": "bios/Other/armsx2/fxaa.fx",
-      "name": "fxaa.fx",
-      "size": 17726,
-      "sha1": "94f2fa2a02557ccbfb01e86cae41f4b392007d6b",
-      "md5": "58e57be9ea8460c5da8d48c4513eef82",
-      "sha256": "d349bea9357460e342b9b2c79d2d0cad9fbdc03c54a17a03533ddb613bfa3e59",
-      "crc32": "dc206ce7",
-      "adler32": "5641d2de"
     },
     "5ad1e110dcf0ffd26405981398892a82e4f3bad1": {
       "path": "bios/Other/armsx2/lbsubmit.wav",
@@ -145832,26 +145832,6 @@
       "crc32": "5120eae7",
       "adler32": "68c47b84"
     },
-    "8618516b26a0bc319ed174b66fd2d990eb5b74a3": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/common/ffx_a_fsr1.h",
-      "name": "ffx_a_fsr1.h",
-      "size": 181915,
-      "sha1": "8618516b26a0bc319ed174b66fd2d990eb5b74a3",
-      "md5": "d91939cc76fb66f536476320987d0dc0",
-      "sha256": "f60e2722fcd13989523b9164d776ab382b3692791767f3bf8bb19967f763f3fb",
-      "crc32": "3a8aeca2",
-      "adler32": "d6ca8437"
-    },
-    "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/common/ffx_fsr1.h",
-      "name": "ffx_fsr1.h",
-      "size": 60310,
-      "sha1": "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c",
-      "md5": "7547b120ce49d79d50addee5ea6fe38b",
-      "sha256": "93c3922362ea7fc99cbcc698ca30c98de4f8c246d1fbb0b09e015ddef38ce3a5",
-      "crc32": "6743e2ad",
-      "adler32": "1c2eda51"
-    },
     "b478ce9d1343b8dd201c045f010bd1b64ba158ae": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/cas.glsl",
       "name": "cas.glsl",
@@ -145861,16 +145841,6 @@
       "sha256": "3d5b9cef750ea8bedceef43c4c52215e8280abb81b5b8fa002007bb3f97f0506",
       "crc32": "ce9e57e4",
       "adler32": "6031f981"
-    },
-    "6524dfc02c793effbe4f520d0f827e1853a079b1": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/convert.glsl",
-      "name": "convert.glsl",
-      "size": 15352,
-      "sha1": "6524dfc02c793effbe4f520d0f827e1853a079b1",
-      "md5": "4d752a4f6446363cbff361b6a39cbe6f",
-      "sha256": "77af9f33b0d2c90beac57afc0004f411754422e34cbc05b8db4cc24f13a63b49",
-      "crc32": "e59989e5",
-      "adler32": "03495992"
     },
     "04bfcabf518320593dcda8198475c7f39295ef1f": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/imgui.glsl",
@@ -145882,16 +145852,6 @@
       "crc32": "b9848dc2",
       "adler32": "a7d8c97b"
     },
-    "b055748fc60dd149de141faa2d754c27620d056f": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/interlace.glsl",
-      "name": "interlace.glsl",
-      "size": 9732,
-      "sha1": "b055748fc60dd149de141faa2d754c27620d056f",
-      "md5": "b6f1157c426a07f305e80838fc16aeff",
-      "sha256": "fd0016d36bda55fa2513bbb3f6af7a5d28cac1cc0579ebe57f1a62c310941b86",
-      "crc32": "a74a1a72",
-      "adler32": "2999ba5f"
-    },
     "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/merge.glsl",
       "name": "merge.glsl",
@@ -145901,16 +145861,6 @@
       "sha256": "6cd2bc21890426b5430d44b28a89289bcc6fc9ecd632bb3a8eafb6c8b818499c",
       "crc32": "f1b5eedb",
       "adler32": "a37cb550"
-    },
-    "ca7a974714111895bbf03360078ea1008694c52e": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/present.glsl",
-      "name": "present.glsl",
-      "size": 11730,
-      "sha1": "ca7a974714111895bbf03360078ea1008694c52e",
-      "md5": "ddb9dab93906986ec0bb63c5aad0401e",
-      "sha256": "27ffa5fdf1634f7be2734d2eff2d9dce0cca71c2832685e0a682388731dc5c60",
-      "crc32": "7f2bb4e3",
-      "adler32": "28b5f85e"
     },
     "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/opengl/shadeboost.glsl",
@@ -145922,26 +145872,6 @@
       "crc32": "30ec9e5f",
       "adler32": "52b30c3f"
     },
-    "ec0a54665907663c0b336ad5f6184380a6ccf2c6": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/convert.glsl",
-      "name": "convert.glsl",
-      "size": 14447,
-      "sha1": "ec0a54665907663c0b336ad5f6184380a6ccf2c6",
-      "md5": "07939d13ad8517c6279d1f46864181d1",
-      "sha256": "eac0ab64036d0a491a2da3b548b2c8736573e2aea0f59742fa21a36a226b0e7b",
-      "crc32": "a31dd79b",
-      "adler32": "7f24430d"
-    },
-    "63e882974ed8050c42720ed7c1ba1641c22f55c1": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/fsr1.glsl",
-      "name": "fsr1.glsl",
-      "size": 3645,
-      "sha1": "63e882974ed8050c42720ed7c1ba1641c22f55c1",
-      "md5": "d8855b0c72e8852c329bb8d8d873c1d5",
-      "sha256": "41bececc6203e206583606ef388f15ab17d75b1d06a6f300cd796924d586a82f",
-      "crc32": "0a53151f",
-      "adler32": "901f8a59"
-    },
     "b8d20aa6884878ba72c080d3f2107e09606963d3": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/imgui.glsl",
       "name": "imgui.glsl",
@@ -145951,16 +145881,6 @@
       "sha256": "372e33cccb520a987983dd897c51c6b7e609f16badd67d056a95799a7f768566",
       "crc32": "1b5ae2e5",
       "adler32": "638efe68"
-    },
-    "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/interlace.glsl",
-      "name": "interlace.glsl",
-      "size": 10128,
-      "sha1": "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3",
-      "md5": "9d848f54b28f2fc1c21a4f3f6d52169f",
-      "sha256": "f6409bfa418d51427afd89231c5fbc4f127d6cda8b36a37e01819c8640e53046",
-      "crc32": "d65c6ab4",
-      "adler32": "83fd357f"
     },
     "e84aa516874350f414e95d3891ce480fe2958aae": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/merge.glsl",
@@ -145982,16 +145902,6 @@
       "crc32": "53d440bf",
       "adler32": "6e377e3d"
     },
-    "8b3448c63f1076845f6b0d734f641abb7b7b388f": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/sgsr.glsl",
-      "name": "sgsr.glsl",
-      "size": 10378,
-      "sha1": "8b3448c63f1076845f6b0d734f641abb7b7b388f",
-      "md5": "49f1a780170d4591fa40014dbc60d6d9",
-      "sha256": "70437cb54250c8fab4b1d8559bc878292d1ebfa766c8fc08201af22ee710bdd6",
-      "crc32": "74016d77",
-      "adler32": "fddd2457"
-    },
     "bef69d202c6e21f2ec0d6930e439a9498642ba6b": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/shadeboost.glsl",
       "name": "shadeboost.glsl",
@@ -146001,16 +145911,6 @@
       "sha256": "31ab20c5617e0bdd3e1afaf9cac2212586f94433f176ca30810a1fecf3f338e8",
       "crc32": "e5a3fed2",
       "adler32": "2af75de2"
-    },
-    "50e5a98042b5beb62a0665a8878f08d55bc79b47": {
-      "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/stencil_counter.glsl",
-      "name": "stencil_counter.glsl",
-      "size": 1215,
-      "sha1": "50e5a98042b5beb62a0665a8878f08d55bc79b47",
-      "md5": "036ff4685d0f1e64c787cf4d078db4c5",
-      "sha256": "6f278acd7329a51cdfce998ea9defa0f7164f85ab123b06782beead7dd99857f",
-      "crc32": "efdf3c79",
-      "adler32": "5b3a8a0d"
     },
     "d44338e717dc07fc71fadc75e1695dfa0b6f7ea6": {
       "path": "bios/Other/armsx2/pcsx2/resources/shaders/vulkan/tfx_runs.glsl",
@@ -146131,16 +146031,6 @@
       "sha256": "bdc92c22d33a2c47fafbb5cd401e1f76e3baaf2312a67f4413fce24e73761c86",
       "crc32": "2d0d5c1b",
       "adler32": "91478d8d"
-    },
-    "4cbe1208a865af9b37e775f7cbea7aec6320dd64": {
-      "path": "bios/Other/armsx2/tfx_vgs.glsl",
-      "name": "tfx_vgs.glsl",
-      "size": 14858,
-      "sha1": "4cbe1208a865af9b37e775f7cbea7aec6320dd64",
-      "md5": "afdd193a35c54bd790dec7797cbedb58",
-      "sha256": "7c99243c4b8085ec5164aa20578fedfa6fece4ffa62876a583f8ba8c44140e60",
-      "crc32": "c365ac54",
-      "adler32": "5d706c2b"
     },
     "da328a0a3074ec86fee2d6741bfc2e5a1f68d063": {
       "path": "bios/Other/armsx2/unlock.wav",
@@ -237743,6 +237633,7 @@
       "acdb3732b38ddaee5ad357e08eea7676": "bb653836e84850ce3197f461d4e19355f738cfbf",
       "1c34d21c9fdbf71d9dd8ae263d792982": "19f69011ed7d2551c39d5c1cac1f5a2defc8f8fb",
       "c835eab06842e3c1d6e2e7dc19289828": "a57f14469867ce0d0865995a645b69f41a0ea718",
+      "e02c5c9ec72241ab7c2577c7cccac523": "ff0c245dd0732ec4413a934fd80efc2defd8a8e3",
       "20a0334c447cb069a040ae5be1d938df": "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37",
       "5902996f16dc78fc013f6e1db14805b3": "c75c751589cbcc1ad4ab4f63676af7abadd86f5b",
       "0d4b090d85e995ae8ce724b910c8cc15": "9c27bba32c0c7c70a87512282acd6729744a36f9",
@@ -241626,6 +241517,7 @@
       "e6930a3a38f839bb510e8471e964c84e": "eb686ce6afe63e4d4011b333a882ca812c69307f",
       "be9bc86ee5eb401d0a40d0377f65fefa": "1983b4fb398e3dd9668d424c666c5a0b3f1e2b69",
       "283726f0f22603d3e60c27865babccf4": "4a5851aa66eb426e9bb0bba196f1e02d48156068",
+      "d2f8aa8a190a1b9026158bce725c4e5c": "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9",
       "f937dbef2c2a0262cdc69bd786bff8be": "9513091f37adf330f66a0c08f4e200344ad2e082",
       "03f25edd487df4c98a79b2d504469653": "628543ee8b47a56df2b2175cfb763c0051517b90",
       "b5f63a88710fbe6e22579fbc8d72393a": "c25632f3c2cfd1af3ee26b2f233a1ce1eccc365d",
@@ -251238,7 +251130,6 @@
       "a5feb3d3fc0cdf0f663ef1a80ba39e72": "b473e101c7d22c15272f3cfce7c30b01f67839b4",
       "1e4fb124a3a886865acb574f388c803d": "daad4113713ed776fbd47727762bca81ba74915f",
       "96cf17bf589fcbfa6f8de2dc84f19fa2": "4891d739a8a8b67923681bad4fb67edab2e90e50",
-      "865d9f3208dd32d8ccf8f5d85b3e18bc": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
       "6a702a9c6c110863ace946321b871632": "6ed55c4368333b57f6a2f8bbd70ccd87ed48058e",
       "f05798e84dc37c9d9ca250376a3b9fb4": "4ed5621a9022e1d94b673cc0f68ea24764e8d6bb",
       "a4d4d35c827aedbda3eece1af0b57902": "6380a5913ace3041a305fbaf822b5a8847fea7ed",
@@ -251284,6 +251175,7 @@
       "6c730e9aef2789bf2544bbc92111786f": "32ef39d22eeccd9f3128e92e62b28bed6d3bc930",
       "fc703df4222db23dbda27cbe30f30904": "fcc541ea293ec759dc183c98c9ce45602c7198dc",
       "d3a44ba7d42a74d3ac58cb9c14c6a5ca": "ef86ea192eed03d5c413fdbbfd46043be1d7a127",
+      "865d9f3208dd32d8ccf8f5d85b3e18bc": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
       "c0ae170a64f70ab97894c3bc0a64b8e8": "f4c74086a83b728b1c1af3a021a60efa80eff5a4",
       "2cab6914cc78541c17581cddb43af830": "7810a63259cbdddb0e98a3c955b06d51957ef4f0",
       "b15ddb15721c657d82c5bab6db982ee9": "973e10840db683cf3faf61bd443090786b3a9f04",
@@ -251836,9 +251728,7 @@
       "edb68ef96c39c00c95ae71e3b142502b": "6ff7f132ca2483d7e24a52eead4d3b807eb9addf",
       "f2dae4072413ca3bad28a3a9c57f4c1c": "8452aac0ea8adf96f52c6fc87b7bc9c038249c97",
       "1d5b2d05df07f68453b8e4c26085d7dc": "7f0f721265c228f2484e4924bace5a80b7826fbe",
-      "2d922259c53ebdeacbbaaa07c939423c": "c67940c9dbb28ebf6263ea5b9165c681f9e0129c",
       "f8a3d7f48ae19fc372cd0d5d375d5a8d": "a1d1a687577f7a607fda35bc88950f57c2129ca5",
-      "58e57be9ea8460c5da8d48c4513eef82": "94f2fa2a02557ccbfb01e86cae41f4b392007d6b",
       "fa6a7030a9f259ee7300dd0bd49f24f3": "5ad1e110dcf0ffd26405981398892a82e4f3bad1",
       "083257a65f869a927d8f5a4534f46106": "36cc8f46014a321b7602e52c062ab23d7c256ccc",
       "6f47c5daf33a759df3395db8ebe62ed1": "7b0bb79d38c573648de218645c6fb16449e156e0",
@@ -251851,24 +251741,14 @@
       "19498325f22381f551df06ce1b4cad4f": "01299427e4d789295c614752c8398261f006479b",
       "ad18e8fc265252917dd3698e268977d7": "59815234d228a7f390364c6d6380cc518ea63db1",
       "809868f006eebec4e4615dd8bc397ef7": "f7d0f1606c87019f00109ebdf0f260299f0a72da",
-      "d91939cc76fb66f536476320987d0dc0": "8618516b26a0bc319ed174b66fd2d990eb5b74a3",
-      "7547b120ce49d79d50addee5ea6fe38b": "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c",
       "2c928cbd0410a7e7edae6b2808a1f566": "b478ce9d1343b8dd201c045f010bd1b64ba158ae",
-      "4d752a4f6446363cbff361b6a39cbe6f": "6524dfc02c793effbe4f520d0f827e1853a079b1",
       "fff1d8c84afbf21c47baaa919e1eef95": "04bfcabf518320593dcda8198475c7f39295ef1f",
-      "b6f1157c426a07f305e80838fc16aeff": "b055748fc60dd149de141faa2d754c27620d056f",
       "8ffd758adde9783ba80625a25b06ef7a": "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c",
-      "ddb9dab93906986ec0bb63c5aad0401e": "ca7a974714111895bbf03360078ea1008694c52e",
       "8e8ebd0758705f947ca6f8eba4baf8e6": "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934",
-      "07939d13ad8517c6279d1f46864181d1": "ec0a54665907663c0b336ad5f6184380a6ccf2c6",
-      "d8855b0c72e8852c329bb8d8d873c1d5": "63e882974ed8050c42720ed7c1ba1641c22f55c1",
       "23b4ac68a9c4f01ce319d1bfd7ba6627": "b8d20aa6884878ba72c080d3f2107e09606963d3",
-      "9d848f54b28f2fc1c21a4f3f6d52169f": "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3",
       "d4933454a5637402889209af223d59fe": "e84aa516874350f414e95d3891ce480fe2958aae",
       "09fbd0842e4d0d8e696075577f073ff4": "f8db806720d22f312cb7e16b78222d540d0e9ca2",
-      "49f1a780170d4591fa40014dbc60d6d9": "8b3448c63f1076845f6b0d734f641abb7b7b388f",
       "8d55f559c3f1a35c3b8c66f1a57ca25b": "bef69d202c6e21f2ec0d6930e439a9498642ba6b",
-      "036ff4685d0f1e64c787cf4d078db4c5": "50e5a98042b5beb62a0665a8878f08d55bc79b47",
       "9a9585e5ba2ad5add594d0a7a4b14c26": "d44338e717dc07fc71fadc75e1695dfa0b6f7ea6",
       "4948c6236e4c0223a500d65e7465bb27": "173f272a8a14d9b0209bedc6a16152a709ab9590",
       "9231e6a531d8591e63951d64dd240fac": "a04b24022b1341a1e27d92d749b4b04572d782eb",
@@ -251881,7 +251761,6 @@
       "723904a4629189796fde65bd9e7a2400": "dd8e7a8bebe509a38b803105abaf37b275f4cbb3",
       "e8dccc142fc5be307696c7941986fb7e": "73b3276062b8c55b622128e36495c9f4cf8f7538",
       "1e1131ec5b8f803746319b02183a6b2b": "4399aa0c98081ee04f89e1a87c1357f4aeec84d8",
-      "afdd193a35c54bd790dec7797cbedb58": "4cbe1208a865af9b37e775f7cbea7aec6320dd64",
       "d5a884f20ade826001ea9fd93be86345": "da328a0a3074ec86fee2d6741bfc2e5a1f68d063",
       "cb52d323b13129a2f0bc3e3e911e567f": "5fab786695311433602028cd89898689c5df0898",
       "4812e96097b7fc1bdd7b40366208b7a7": "5288772be438b86978a801e6dcb14228ad3a20af",
@@ -261246,6 +261125,9 @@
       ],
       "votrsc01.zip": [
         "a57f14469867ce0d0865995a645b69f41a0ea718"
+      ],
+      "342-0077-a": [
+        "ff0c245dd0732ec4413a934fd80efc2defd8a8e3"
       ],
       "ROM": [
         "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37"
@@ -272753,6 +272635,9 @@
       ],
       "alpha-boot-v1.0.rom": [
         "4a5851aa66eb426e9bb0bba196f1e02d48156068"
+      ],
+      "bsdos.rom": [
+        "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9"
       ],
       "cdos20.rom": [
         "9513091f37adf330f66a0c08f4e200344ad2e082"
@@ -296294,9 +296179,6 @@
       "BS-X.bin": [
         "4891d739a8a8b67923681bad4fb67edab2e90e50"
       ],
-      "SDBR_v0.95.sfc": [
-        "6091f909eb180a5bda5abb8f2911e568d3c7a452"
-      ],
       "SNES_SGB_(JU).sfc": [
         "6ed55c4368333b57f6a2f8bbd70ccd87ed48058e"
       ],
@@ -296431,6 +296313,9 @@
       ],
       "STBIOS.bin": [
         "ef86ea192eed03d5c413fdbbfd46043be1d7a127"
+      ],
+      "SDBR_v0.95.sfc": [
+        "6091f909eb180a5bda5abb8f2911e568d3c7a452"
       ],
       "KROM1.BIN": [
         "f4c74086a83b728b1c1af3a021a60efa80eff5a4"
@@ -297988,16 +297873,8 @@
       "fa-solid-900.ttf": [
         "7f0f721265c228f2484e4924bace5a80b7826fbe"
       ],
-      "ffx_a.h": [
-        "c67940c9dbb28ebf6263ea5b9165c681f9e0129c",
-        "726370c10154ad092c15c251b98c79185e980c7c"
-      ],
       "ffx_cas.h": [
         "a1d1a687577f7a607fda35bc88950f57c2129ca5"
-      ],
-      "fxaa.fx": [
-        "94f2fa2a02557ccbfb01e86cae41f4b392007d6b",
-        "9d7012f8bb7bb4599ed2518f12ed540655cdd8d8"
       ],
       "lbsubmit.wav": [
         "5ad1e110dcf0ffd26405981398892a82e4f3bad1"
@@ -298046,54 +297923,26 @@
         "2562e542d66db945ccf158d7a221c2a28e3b6be4",
         "541a74165496fb7ef35ce6ec03f711ebbe263e11"
       ],
-      "ffx_a_fsr1.h": [
-        "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
-      ],
-      "ffx_fsr1.h": [
-        "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
-      ],
       "cas.glsl": [
         "b478ce9d1343b8dd201c045f010bd1b64ba158ae",
         "005cecf1a5e20b05407d55d0aad22cf81ad66c31"
-      ],
-      "convert.glsl": [
-        "6524dfc02c793effbe4f520d0f827e1853a079b1",
-        "ec0a54665907663c0b336ad5f6184380a6ccf2c6",
-        "d26608762bfca4a470facc15c378b901ef27e249",
-        "0cb56397052613612faf8d5eedfc77066b1fea16"
       ],
       "imgui.glsl": [
         "04bfcabf518320593dcda8198475c7f39295ef1f",
         "b8d20aa6884878ba72c080d3f2107e09606963d3"
       ],
-      "interlace.glsl": [
-        "b055748fc60dd149de141faa2d754c27620d056f",
-        "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3",
-        "60d6562c205ed9179ab092c37568c06b64b00ee5",
-        "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
-      ],
       "merge.glsl": [
         "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c",
         "e84aa516874350f414e95d3891ce480fe2958aae"
-      ],
-      "present.glsl": [
-        "ca7a974714111895bbf03360078ea1008694c52e",
-        "f8db806720d22f312cb7e16b78222d540d0e9ca2",
-        "96e5e75b66e31e577816bdea65ac976fb4e45d58",
-        "9d9e1f89d20576251c49519974cefc0ce88554ec"
       ],
       "shadeboost.glsl": [
         "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934",
         "bef69d202c6e21f2ec0d6930e439a9498642ba6b"
       ],
-      "fsr1.glsl": [
-        "63e882974ed8050c42720ed7c1ba1641c22f55c1"
-      ],
-      "sgsr.glsl": [
-        "8b3448c63f1076845f6b0d734f641abb7b7b388f"
-      ],
-      "stencil_counter.glsl": [
-        "50e5a98042b5beb62a0665a8878f08d55bc79b47"
+      "present.glsl": [
+        "f8db806720d22f312cb7e16b78222d540d0e9ca2",
+        "96e5e75b66e31e577816bdea65ac976fb4e45d58",
+        "9d9e1f89d20576251c49519974cefc0ce88554ec"
       ],
       "tfx_runs.glsl": [
         "d44338e717dc07fc71fadc75e1695dfa0b6f7ea6"
@@ -298132,10 +297981,6 @@
       "tfx_fs.glsl": [
         "4399aa0c98081ee04f89e1a87c1357f4aeec84d8",
         "554160d31bb97aca0e9f367f4de811dd8ad1fb21"
-      ],
-      "tfx_vgs.glsl": [
-        "4cbe1208a865af9b37e775f7cbea7aec6320dd64",
-        "fc40fc49de1cd8ed7d60df0394dd6367ae82b85f"
       ],
       "unlock.wav": [
         "da328a0a3074ec86fee2d6741bfc2e5a1f68d063"
@@ -308529,6 +308374,23 @@
       ],
       "alpha-boot-v0.4.rom": [
         "69ea376dbc7418f69e9e809b448d22a4de012344"
+      ],
+      "ffx_a.h": [
+        "726370c10154ad092c15c251b98c79185e980c7c"
+      ],
+      "fxaa.fx": [
+        "9d7012f8bb7bb4599ed2518f12ed540655cdd8d8"
+      ],
+      "convert.glsl": [
+        "d26608762bfca4a470facc15c378b901ef27e249",
+        "0cb56397052613612faf8d5eedfc77066b1fea16"
+      ],
+      "interlace.glsl": [
+        "60d6562c205ed9179ab092c37568c06b64b00ee5",
+        "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
+      ],
+      "tfx_vgs.glsl": [
+        "fc40fc49de1cd8ed7d60df0394dd6367ae82b85f"
       ],
       "zxevo_baseconf.rom": [
         "5da084d0425bc433952e03a6cef3f57e16a46886"
@@ -323430,7 +323292,8 @@
         "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37"
       ],
       "342-0077-b": [
-        "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37"
+        "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37",
+        "bc32bc0e8902946663998f56aea52be597d9e361"
       ],
       "apple2gs3.rom": [
         "bc32bc0e8902946663998f56aea52be597d9e361"
@@ -327496,6 +327359,7 @@
       "bbe3bb28": "bb653836e84850ce3197f461d4e19355f738cfbf",
       "5776fa24": "19f69011ed7d2551c39d5c1cac1f5a2defc8f8fb",
       "6105d2ee": "a57f14469867ce0d0865995a645b69f41a0ea718",
+      "dfbdd97b": "ff0c245dd0732ec4413a934fd80efc2defd8a8e3",
       "42f124b0": "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37",
       "2813909e": "c75c751589cbcc1ad4ab4f63676af7abadd86f5b",
       "516164c0": "9c27bba32c0c7c70a87512282acd6729744a36f9",
@@ -331379,6 +331243,7 @@
       "149eb4dd": "eb686ce6afe63e4d4011b333a882ca812c69307f",
       "84f68bf9": "1983b4fb398e3dd9668d424c666c5a0b3f1e2b69",
       "c3dab585": "4a5851aa66eb426e9bb0bba196f1e02d48156068",
+      "a413e17a": "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9",
       "19b6a5e3": "9513091f37adf330f66a0c08f4e200344ad2e082",
       "95af0a0a": "628543ee8b47a56df2b2175cfb763c0051517b90",
       "48b985df": "c25632f3c2cfd1af3ee26b2f233a1ce1eccc365d",
@@ -340991,7 +340856,6 @@
       "6057d437": "b473e101c7d22c15272f3cfce7c30b01f67839b4",
       "aed3c14d": "daad4113713ed776fbd47727762bca81ba74915f",
       "e5a91ad4": "4891d739a8a8b67923681bad4fb67edab2e90e50",
-      "3b64a370": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
       "2e35edbb": "6ed55c4368333b57f6a2f8bbd70ccd87ed48058e",
       "f5ffb691": "4ed5621a9022e1d94b673cc0f68ea24764e8d6bb",
       "27a03c98": "6380a5913ace3041a305fbaf822b5a8847fea7ed",
@@ -341037,6 +340901,7 @@
       "b3655ba5": "32ef39d22eeccd9f3128e92e62b28bed6d3bc930",
       "3d78292a": "fcc541ea293ec759dc183c98c9ce45602c7198dc",
       "9b4ca911": "ef86ea192eed03d5c413fdbbfd46043be1d7a127",
+      "3b64a370": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
       "c9010002": "f4c74086a83b728b1c1af3a021a60efa80eff5a4",
       "1f0a5efe": "7810a63259cbdddb0e98a3c955b06d51957ef4f0",
       "8a4a174f": "973e10840db683cf3faf61bd443090786b3a9f04",
@@ -341589,9 +341454,7 @@
       "101596ff": "6ff7f132ca2483d7e24a52eead4d3b807eb9addf",
       "01964d05": "8452aac0ea8adf96f52c6fc87b7bc9c038249c97",
       "f641b0e3": "7f0f721265c228f2484e4924bace5a80b7826fbe",
-      "825cccb4": "c67940c9dbb28ebf6263ea5b9165c681f9e0129c",
       "d56bb929": "a1d1a687577f7a607fda35bc88950f57c2129ca5",
-      "dc206ce7": "94f2fa2a02557ccbfb01e86cae41f4b392007d6b",
       "4d30912d": "5ad1e110dcf0ffd26405981398892a82e4f3bad1",
       "8216948a": "36cc8f46014a321b7602e52c062ab23d7c256ccc",
       "6e8b2b47": "7b0bb79d38c573648de218645c6fb16449e156e0",
@@ -341604,24 +341467,14 @@
       "07694737": "01299427e4d789295c614752c8398261f006479b",
       "05eb51ca": "59815234d228a7f390364c6d6380cc518ea63db1",
       "5120eae7": "f7d0f1606c87019f00109ebdf0f260299f0a72da",
-      "3a8aeca2": "8618516b26a0bc319ed174b66fd2d990eb5b74a3",
-      "6743e2ad": "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c",
       "ce9e57e4": "b478ce9d1343b8dd201c045f010bd1b64ba158ae",
-      "e59989e5": "6524dfc02c793effbe4f520d0f827e1853a079b1",
       "b9848dc2": "04bfcabf518320593dcda8198475c7f39295ef1f",
-      "a74a1a72": "b055748fc60dd149de141faa2d754c27620d056f",
       "f1b5eedb": "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c",
-      "7f2bb4e3": "ca7a974714111895bbf03360078ea1008694c52e",
       "30ec9e5f": "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934",
-      "a31dd79b": "ec0a54665907663c0b336ad5f6184380a6ccf2c6",
-      "0a53151f": "63e882974ed8050c42720ed7c1ba1641c22f55c1",
       "1b5ae2e5": "b8d20aa6884878ba72c080d3f2107e09606963d3",
-      "d65c6ab4": "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3",
       "4d559151": "e84aa516874350f414e95d3891ce480fe2958aae",
       "53d440bf": "f8db806720d22f312cb7e16b78222d540d0e9ca2",
-      "74016d77": "8b3448c63f1076845f6b0d734f641abb7b7b388f",
       "e5a3fed2": "bef69d202c6e21f2ec0d6930e439a9498642ba6b",
-      "efdf3c79": "50e5a98042b5beb62a0665a8878f08d55bc79b47",
       "31183c50": "d44338e717dc07fc71fadc75e1695dfa0b6f7ea6",
       "8baa1215": "173f272a8a14d9b0209bedc6a16152a709ab9590",
       "8805c643": "a04b24022b1341a1e27d92d749b4b04572d782eb",
@@ -341634,7 +341487,6 @@
       "446aca9f": "dd8e7a8bebe509a38b803105abaf37b275f4cbb3",
       "a76ddd14": "73b3276062b8c55b622128e36495c9f4cf8f7538",
       "2d0d5c1b": "4399aa0c98081ee04f89e1a87c1357f4aeec84d8",
-      "c365ac54": "4cbe1208a865af9b37e775f7cbea7aec6320dd64",
       "d1a532a3": "da328a0a3074ec86fee2d6741bfc2e5a1f68d063",
       "352ceb91": "5fab786695311433602028cd89898689c5df0898",
       "d5b60ff6": "5288772be438b86978a801e6dcb14228ad3a20af",
@@ -350678,6 +350530,7 @@
       "616f4d9f81a7a4ea0fa918842a05dfb3b503927776d2bfe97e6950b5431b562e": "bb653836e84850ce3197f461d4e19355f738cfbf",
       "420da3867e489824f5fc0377c287c48a125296f19e1306df764e8f63bd23b00a": "19f69011ed7d2551c39d5c1cac1f5a2defc8f8fb",
       "14217ca8e25435ea8497b272d8963ebc79ae29cdc21e972817ab09115e2f1b2d": "a57f14469867ce0d0865995a645b69f41a0ea718",
+      "9a36f55562d483e11c777a73bb76bb3b01a9ca34ea867f22d2c3277cdca16176": "ff0c245dd0732ec4413a934fd80efc2defd8a8e3",
       "34cd454c6201bfd26839d6ace2ff6b1231e09d6279e49b4890311756dc3825fb": "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37",
       "e1b91e0156cabc879663f4c3936b3866bda74182fb0506667cd2d01e19d9e471": "c75c751589cbcc1ad4ab4f63676af7abadd86f5b",
       "2e9751fb87d0057e3e47ce9cd4eb3115f739d19206a01179b973a6430f9b4a79": "9c27bba32c0c7c70a87512282acd6729744a36f9",
@@ -354561,6 +354414,7 @@
       "d6d36e367f76a58ce3454049ad0de5da2a4627cff92a430adf69ddbc501516bf": "eb686ce6afe63e4d4011b333a882ca812c69307f",
       "0486c51d3b6f7b6b4bcdde661d54f076278fd6a4ee92cbf9d1bc791554e16bd7": "1983b4fb398e3dd9668d424c666c5a0b3f1e2b69",
       "dd236210b88447c8f185fd4ed72df9879cd9d2c2077ce68d935e45a7559c2e17": "4a5851aa66eb426e9bb0bba196f1e02d48156068",
+      "eceb6d97ff00a396b208501579f088fb4d48b63ee7f2de6c1acc29496ccbbcb2": "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9",
       "916a3f714783b4770446c85d903015ca9bb763261859778f24e83945db09e76b": "9513091f37adf330f66a0c08f4e200344ad2e082",
       "790f79fc4347b146e39bec48038b4eed082b1b04034536bd638f7fd222c14e82": "628543ee8b47a56df2b2175cfb763c0051517b90",
       "6596444b7e50cdb50a67887d9fb35f64f8bcf56336098d592b827dce700f014a": "c25632f3c2cfd1af3ee26b2f233a1ce1eccc365d",
@@ -364173,7 +364027,6 @@
       "df8374d397bf9779dfac244bab6674a93f98eb64c19e66262520b0bc02425135": "b473e101c7d22c15272f3cfce7c30b01f67839b4",
       "45a1c7f28b9ad585e67f047abe9c1c956724bfcab8c9011002af4274e7c50e8f": "daad4113713ed776fbd47727762bca81ba74915f",
       "a49827b45ff9ac9cf5b4658190e1428e59251bc82d8a63d8e9e0f71e439f008f": "4891d739a8a8b67923681bad4fb67edab2e90e50",
-      "e3ac6d849cff56b310b605fa53335edd6dd1621f03381dc69501e60919a612ba": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
       "bba9c269273bedb9b38bd5eb23bfaa6e509b8decc7cb80bb5513905af04f4ceb": "6ed55c4368333b57f6a2f8bbd70ccd87ed48058e",
       "dd2031cc1c510e667cb2e3d39ae1bbff8d3da6fa3f2c6c4f9352276c2da08207": "4ed5621a9022e1d94b673cc0f68ea24764e8d6bb",
       "c6c4daab5c899b69900c460787de6089edabe94b760f96d9f583d30cc0a5bb30": "6380a5913ace3041a305fbaf822b5a8847fea7ed",
@@ -364219,6 +364072,7 @@
       "dbf5ef12ce586712ee666fc5805e6dfcaa1e253fdd36644f773909514868a590": "32ef39d22eeccd9f3128e92e62b28bed6d3bc930",
       "4d7d7bf5afe5c4f71b96965e58003816c70c13e8af9b581431504d5e52a0cec1": "fcc541ea293ec759dc183c98c9ce45602c7198dc",
       "edacb453da14f825f05d1134d6035f4bf034e55f7cfb97c70c4ee107eabc7342": "ef86ea192eed03d5c413fdbbfd46043be1d7a127",
+      "e3ac6d849cff56b310b605fa53335edd6dd1621f03381dc69501e60919a612ba": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
       "505deabd49cdcb2913eacb1064a7e532c664d95d252b7955c3c2042ea484beaf": "f4c74086a83b728b1c1af3a021a60efa80eff5a4",
       "9c0b0e59229f8e19df62e6d8918d77d0446436c01ccc7cc4e196f8920da39c2c": "7810a63259cbdddb0e98a3c955b06d51957ef4f0",
       "a75160f7b89b1f0e20fd2f6441bb86285c7378db5035ef6885485eaff6059376": "973e10840db683cf3faf61bd443090786b3a9f04",
@@ -364771,9 +364625,7 @@
       "2e6210f4d43dcadb9ba97984c7991fd83e76ee85b3192365f26e87d8adcc9dbb": "6ff7f132ca2483d7e24a52eead4d3b807eb9addf",
       "9dacf195fc9c6f183093fdcd045a44bafb28efe19dc672f1d2c4efa1d4ad4355": "8452aac0ea8adf96f52c6fc87b7bc9c038249c97",
       "8a2db53f7927abee48e52262090d99ced56a22d46752fba13c8f8782ce632d73": "7f0f721265c228f2484e4924bace5a80b7826fbe",
-      "0f0c8c00504d1d2699c1631842193b416cd3b0b19778220a601b06119f788058": "c67940c9dbb28ebf6263ea5b9165c681f9e0129c",
       "58e3eec49d30207287c9a6d692111bf5395f11a181bb40da5a81514f8c4c5a84": "a1d1a687577f7a607fda35bc88950f57c2129ca5",
-      "d349bea9357460e342b9b2c79d2d0cad9fbdc03c54a17a03533ddb613bfa3e59": "94f2fa2a02557ccbfb01e86cae41f4b392007d6b",
       "08ca1285218bf04048d2064a20f79e6bf72267fc98d555430502c245d75b42ab": "5ad1e110dcf0ffd26405981398892a82e4f3bad1",
       "022c8b05d8f3e7e6046077a2d6ad2d3da1e7fa0e69c8321f3c556b9963be2477": "36cc8f46014a321b7602e52c062ab23d7c256ccc",
       "ab829598e15b771112130cbafbd982736400690c11e3d7c81e3fc8c582c24f47": "7b0bb79d38c573648de218645c6fb16449e156e0",
@@ -364786,24 +364638,14 @@
       "ae82f4e2a55e1316a55bcc1d05e9555ce08d8bda07e893b486896b626fd852ff": "01299427e4d789295c614752c8398261f006479b",
       "6b137e2eb57a2d1e4cf391c886ab1b783a0e5ddb5c75254748bde00c15cb8ff5": "59815234d228a7f390364c6d6380cc518ea63db1",
       "8d95f1fba3acc83195bbac2d3e042b5f34c3c399856d9865e681d173f4cee609": "f7d0f1606c87019f00109ebdf0f260299f0a72da",
-      "f60e2722fcd13989523b9164d776ab382b3692791767f3bf8bb19967f763f3fb": "8618516b26a0bc319ed174b66fd2d990eb5b74a3",
-      "93c3922362ea7fc99cbcc698ca30c98de4f8c246d1fbb0b09e015ddef38ce3a5": "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c",
       "3d5b9cef750ea8bedceef43c4c52215e8280abb81b5b8fa002007bb3f97f0506": "b478ce9d1343b8dd201c045f010bd1b64ba158ae",
-      "77af9f33b0d2c90beac57afc0004f411754422e34cbc05b8db4cc24f13a63b49": "6524dfc02c793effbe4f520d0f827e1853a079b1",
       "25978439553bbd959fe4eb5d03b739a3d697348458a7bac3df48556148f48027": "04bfcabf518320593dcda8198475c7f39295ef1f",
-      "fd0016d36bda55fa2513bbb3f6af7a5d28cac1cc0579ebe57f1a62c310941b86": "b055748fc60dd149de141faa2d754c27620d056f",
       "6cd2bc21890426b5430d44b28a89289bcc6fc9ecd632bb3a8eafb6c8b818499c": "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c",
-      "27ffa5fdf1634f7be2734d2eff2d9dce0cca71c2832685e0a682388731dc5c60": "ca7a974714111895bbf03360078ea1008694c52e",
       "e7297a2e333bb1882bcf82d2a109a2ab033715cce1bba4934f42ec68370f0077": "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934",
-      "eac0ab64036d0a491a2da3b548b2c8736573e2aea0f59742fa21a36a226b0e7b": "ec0a54665907663c0b336ad5f6184380a6ccf2c6",
-      "41bececc6203e206583606ef388f15ab17d75b1d06a6f300cd796924d586a82f": "63e882974ed8050c42720ed7c1ba1641c22f55c1",
       "372e33cccb520a987983dd897c51c6b7e609f16badd67d056a95799a7f768566": "b8d20aa6884878ba72c080d3f2107e09606963d3",
-      "f6409bfa418d51427afd89231c5fbc4f127d6cda8b36a37e01819c8640e53046": "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3",
       "3c0eb665db06c289841829a6aa4716e46ce5ae8e08005a82ad4f3020bd8406e7": "e84aa516874350f414e95d3891ce480fe2958aae",
       "874828eb2ed2a53208220b24be3fd017001e6994dbf0fa2a6b0745546b0d91b2": "f8db806720d22f312cb7e16b78222d540d0e9ca2",
-      "70437cb54250c8fab4b1d8559bc878292d1ebfa766c8fc08201af22ee710bdd6": "8b3448c63f1076845f6b0d734f641abb7b7b388f",
       "31ab20c5617e0bdd3e1afaf9cac2212586f94433f176ca30810a1fecf3f338e8": "bef69d202c6e21f2ec0d6930e439a9498642ba6b",
-      "6f278acd7329a51cdfce998ea9defa0f7164f85ab123b06782beead7dd99857f": "50e5a98042b5beb62a0665a8878f08d55bc79b47",
       "2c14cf4318b31ec913dec4950931217a1e377fbf34e15a78e27191fe17076841": "d44338e717dc07fc71fadc75e1695dfa0b6f7ea6",
       "0bc49b70e387f76f4528286255d15ef103cac1836f1fcba8ec621b94a64aa931": "173f272a8a14d9b0209bedc6a16152a709ab9590",
       "95eda8244747d98b058ce8a1672bf564493497b341e30e7f5e666632770caa3b": "a04b24022b1341a1e27d92d749b4b04572d782eb",
@@ -364816,7 +364658,6 @@
       "51e2ce4df2f9a756e74d9a4a0811fac1e8767492bbbb7f7d3feff8a73938c749": "dd8e7a8bebe509a38b803105abaf37b275f4cbb3",
       "922b12797a54821ceff34715f5c5dc90838ed8ce0e9c0225a63eda34cc93f1aa": "73b3276062b8c55b622128e36495c9f4cf8f7538",
       "bdc92c22d33a2c47fafbb5cd401e1f76e3baaf2312a67f4413fce24e73761c86": "4399aa0c98081ee04f89e1a87c1357f4aeec84d8",
-      "7c99243c4b8085ec5164aa20578fedfa6fece4ffa62876a583f8ba8c44140e60": "4cbe1208a865af9b37e775f7cbea7aec6320dd64",
       "d9b8d3b5e4ae0a6ed336e769301546735ff34f29c14be6e1232da6b7096c0988": "da328a0a3074ec86fee2d6741bfc2e5a1f68d063",
       "dee8cbca96b74e81d19b0292f8c6255f0e2b23d8551f82cacd086c2eead35ea4": "5fab786695311433602028cd89898689c5df0898",
       "ea8b3d7c752d85f2326b9bfa01615414ab34ba052f87481b0ff4003fd887e50a": "5288772be438b86978a801e6dcb14228ad3a20af",
@@ -374787,6 +374628,12 @@
       ],
       "Apple II/votrsc01.zip": [
         "a57f14469867ce0d0865995a645b69f41a0ea718"
+      ],
+      "Apple/Apple IIGS/342-0077-a": [
+        "ff0c245dd0732ec4413a934fd80efc2defd8a8e3"
+      ],
+      "Apple IIGS/342-0077-a": [
+        "ff0c245dd0732ec4413a934fd80efc2defd8a8e3"
       ],
       "Apple/Apple IIGS/ROM": [
         "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37"
@@ -406610,6 +406457,12 @@
       ],
       "Dragon/alpha-boot-v1.0.rom": [
         "4a5851aa66eb426e9bb0bba196f1e02d48156068"
+      ],
+      "Dragon/Dragon/bsdos.rom": [
+        "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9"
+      ],
+      "Dragon/bsdos.rom": [
+        "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9"
       ],
       "Dragon/Dragon/cdos20.rom": [
         "9513091f37adf330f66a0c08f4e200344ad2e082"
@@ -542859,12 +542712,6 @@
       "SNES/BS-X.bin": [
         "4891d739a8a8b67923681bad4fb67edab2e90e50"
       ],
-      "Nintendo/SNES/SDBR_v0.95.sfc": [
-        "6091f909eb180a5bda5abb8f2911e568d3c7a452"
-      ],
-      "SNES/SDBR_v0.95.sfc": [
-        "6091f909eb180a5bda5abb8f2911e568d3c7a452"
-      ],
       "Nintendo/SNES/SNES_SGB_(JU).sfc": [
         "6ed55c4368333b57f6a2f8bbd70ccd87ed48058e"
       ],
@@ -543134,6 +542981,12 @@
       ],
       "SuFami Turbo/STBIOS.bin": [
         "ef86ea192eed03d5c413fdbbfd46043be1d7a127"
+      ],
+      "Nintendo/Super Disc/SDBR_v0.95.sfc": [
+        "6091f909eb180a5bda5abb8f2911e568d3c7a452"
+      ],
+      "Super Disc/SDBR_v0.95.sfc": [
+        "6091f909eb180a5bda5abb8f2911e568d3c7a452"
       ],
       "Nintendo/Super Famicom Box/KROM1.BIN": [
         "f4c74086a83b728b1c1af3a021a60efa80eff5a4"
@@ -550755,23 +550608,11 @@
       "armsx2/fa-solid-900.ttf": [
         "7f0f721265c228f2484e4924bace5a80b7826fbe"
       ],
-      "Other/armsx2/ffx_a.h": [
-        "c67940c9dbb28ebf6263ea5b9165c681f9e0129c"
-      ],
-      "armsx2/ffx_a.h": [
-        "c67940c9dbb28ebf6263ea5b9165c681f9e0129c"
-      ],
       "Other/armsx2/ffx_cas.h": [
         "a1d1a687577f7a607fda35bc88950f57c2129ca5"
       ],
       "armsx2/ffx_cas.h": [
         "a1d1a687577f7a607fda35bc88950f57c2129ca5"
-      ],
-      "Other/armsx2/fxaa.fx": [
-        "94f2fa2a02557ccbfb01e86cae41f4b392007d6b"
-      ],
-      "armsx2/fxaa.fx": [
-        "94f2fa2a02557ccbfb01e86cae41f4b392007d6b"
       ],
       "Other/armsx2/lbsubmit.wav": [
         "5ad1e110dcf0ffd26405981398892a82e4f3bad1"
@@ -550931,42 +550772,6 @@
       "resources/patches.zip": [
         "f7d0f1606c87019f00109ebdf0f260299f0a72da"
       ],
-      "Other/armsx2/pcsx2/resources/shaders/common/ffx_a_fsr1.h": [
-        "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
-      ],
-      "armsx2/pcsx2/resources/shaders/common/ffx_a_fsr1.h": [
-        "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
-      ],
-      "pcsx2/resources/shaders/common/ffx_a_fsr1.h": [
-        "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
-      ],
-      "resources/shaders/common/ffx_a_fsr1.h": [
-        "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
-      ],
-      "shaders/common/ffx_a_fsr1.h": [
-        "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
-      ],
-      "common/ffx_a_fsr1.h": [
-        "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
-      ],
-      "Other/armsx2/pcsx2/resources/shaders/common/ffx_fsr1.h": [
-        "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
-      ],
-      "armsx2/pcsx2/resources/shaders/common/ffx_fsr1.h": [
-        "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
-      ],
-      "pcsx2/resources/shaders/common/ffx_fsr1.h": [
-        "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
-      ],
-      "resources/shaders/common/ffx_fsr1.h": [
-        "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
-      ],
-      "shaders/common/ffx_fsr1.h": [
-        "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
-      ],
-      "common/ffx_fsr1.h": [
-        "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
-      ],
       "Other/armsx2/pcsx2/resources/shaders/opengl/cas.glsl": [
         "b478ce9d1343b8dd201c045f010bd1b64ba158ae"
       ],
@@ -550984,26 +550789,6 @@
       ],
       "opengl/cas.glsl": [
         "b478ce9d1343b8dd201c045f010bd1b64ba158ae"
-      ],
-      "Other/armsx2/pcsx2/resources/shaders/opengl/convert.glsl": [
-        "6524dfc02c793effbe4f520d0f827e1853a079b1"
-      ],
-      "armsx2/pcsx2/resources/shaders/opengl/convert.glsl": [
-        "6524dfc02c793effbe4f520d0f827e1853a079b1"
-      ],
-      "pcsx2/resources/shaders/opengl/convert.glsl": [
-        "6524dfc02c793effbe4f520d0f827e1853a079b1"
-      ],
-      "resources/shaders/opengl/convert.glsl": [
-        "6524dfc02c793effbe4f520d0f827e1853a079b1"
-      ],
-      "shaders/opengl/convert.glsl": [
-        "6524dfc02c793effbe4f520d0f827e1853a079b1",
-        "d26608762bfca4a470facc15c378b901ef27e249"
-      ],
-      "opengl/convert.glsl": [
-        "6524dfc02c793effbe4f520d0f827e1853a079b1",
-        "d26608762bfca4a470facc15c378b901ef27e249"
       ],
       "Other/armsx2/pcsx2/resources/shaders/opengl/imgui.glsl": [
         "04bfcabf518320593dcda8198475c7f39295ef1f"
@@ -551023,26 +550808,6 @@
       "opengl/imgui.glsl": [
         "04bfcabf518320593dcda8198475c7f39295ef1f"
       ],
-      "Other/armsx2/pcsx2/resources/shaders/opengl/interlace.glsl": [
-        "b055748fc60dd149de141faa2d754c27620d056f"
-      ],
-      "armsx2/pcsx2/resources/shaders/opengl/interlace.glsl": [
-        "b055748fc60dd149de141faa2d754c27620d056f"
-      ],
-      "pcsx2/resources/shaders/opengl/interlace.glsl": [
-        "b055748fc60dd149de141faa2d754c27620d056f"
-      ],
-      "resources/shaders/opengl/interlace.glsl": [
-        "b055748fc60dd149de141faa2d754c27620d056f"
-      ],
-      "shaders/opengl/interlace.glsl": [
-        "b055748fc60dd149de141faa2d754c27620d056f",
-        "60d6562c205ed9179ab092c37568c06b64b00ee5"
-      ],
-      "opengl/interlace.glsl": [
-        "b055748fc60dd149de141faa2d754c27620d056f",
-        "60d6562c205ed9179ab092c37568c06b64b00ee5"
-      ],
       "Other/armsx2/pcsx2/resources/shaders/opengl/merge.glsl": [
         "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c"
       ],
@@ -551060,26 +550825,6 @@
       ],
       "opengl/merge.glsl": [
         "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c"
-      ],
-      "Other/armsx2/pcsx2/resources/shaders/opengl/present.glsl": [
-        "ca7a974714111895bbf03360078ea1008694c52e"
-      ],
-      "armsx2/pcsx2/resources/shaders/opengl/present.glsl": [
-        "ca7a974714111895bbf03360078ea1008694c52e"
-      ],
-      "pcsx2/resources/shaders/opengl/present.glsl": [
-        "ca7a974714111895bbf03360078ea1008694c52e"
-      ],
-      "resources/shaders/opengl/present.glsl": [
-        "ca7a974714111895bbf03360078ea1008694c52e"
-      ],
-      "shaders/opengl/present.glsl": [
-        "ca7a974714111895bbf03360078ea1008694c52e",
-        "96e5e75b66e31e577816bdea65ac976fb4e45d58"
-      ],
-      "opengl/present.glsl": [
-        "ca7a974714111895bbf03360078ea1008694c52e",
-        "96e5e75b66e31e577816bdea65ac976fb4e45d58"
       ],
       "Other/armsx2/pcsx2/resources/shaders/opengl/shadeboost.glsl": [
         "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934"
@@ -551099,44 +550844,6 @@
       "opengl/shadeboost.glsl": [
         "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934"
       ],
-      "Other/armsx2/pcsx2/resources/shaders/vulkan/convert.glsl": [
-        "ec0a54665907663c0b336ad5f6184380a6ccf2c6"
-      ],
-      "armsx2/pcsx2/resources/shaders/vulkan/convert.glsl": [
-        "ec0a54665907663c0b336ad5f6184380a6ccf2c6"
-      ],
-      "pcsx2/resources/shaders/vulkan/convert.glsl": [
-        "ec0a54665907663c0b336ad5f6184380a6ccf2c6"
-      ],
-      "resources/shaders/vulkan/convert.glsl": [
-        "ec0a54665907663c0b336ad5f6184380a6ccf2c6"
-      ],
-      "shaders/vulkan/convert.glsl": [
-        "ec0a54665907663c0b336ad5f6184380a6ccf2c6",
-        "0cb56397052613612faf8d5eedfc77066b1fea16"
-      ],
-      "vulkan/convert.glsl": [
-        "ec0a54665907663c0b336ad5f6184380a6ccf2c6",
-        "0cb56397052613612faf8d5eedfc77066b1fea16"
-      ],
-      "Other/armsx2/pcsx2/resources/shaders/vulkan/fsr1.glsl": [
-        "63e882974ed8050c42720ed7c1ba1641c22f55c1"
-      ],
-      "armsx2/pcsx2/resources/shaders/vulkan/fsr1.glsl": [
-        "63e882974ed8050c42720ed7c1ba1641c22f55c1"
-      ],
-      "pcsx2/resources/shaders/vulkan/fsr1.glsl": [
-        "63e882974ed8050c42720ed7c1ba1641c22f55c1"
-      ],
-      "resources/shaders/vulkan/fsr1.glsl": [
-        "63e882974ed8050c42720ed7c1ba1641c22f55c1"
-      ],
-      "shaders/vulkan/fsr1.glsl": [
-        "63e882974ed8050c42720ed7c1ba1641c22f55c1"
-      ],
-      "vulkan/fsr1.glsl": [
-        "63e882974ed8050c42720ed7c1ba1641c22f55c1"
-      ],
       "Other/armsx2/pcsx2/resources/shaders/vulkan/imgui.glsl": [
         "b8d20aa6884878ba72c080d3f2107e09606963d3"
       ],
@@ -551154,26 +550861,6 @@
       ],
       "vulkan/imgui.glsl": [
         "b8d20aa6884878ba72c080d3f2107e09606963d3"
-      ],
-      "Other/armsx2/pcsx2/resources/shaders/vulkan/interlace.glsl": [
-        "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3"
-      ],
-      "armsx2/pcsx2/resources/shaders/vulkan/interlace.glsl": [
-        "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3"
-      ],
-      "pcsx2/resources/shaders/vulkan/interlace.glsl": [
-        "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3"
-      ],
-      "resources/shaders/vulkan/interlace.glsl": [
-        "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3"
-      ],
-      "shaders/vulkan/interlace.glsl": [
-        "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3",
-        "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
-      ],
-      "vulkan/interlace.glsl": [
-        "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3",
-        "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
       ],
       "Other/armsx2/pcsx2/resources/shaders/vulkan/merge.glsl": [
         "e84aa516874350f414e95d3891ce480fe2958aae"
@@ -551213,24 +550900,6 @@
         "f8db806720d22f312cb7e16b78222d540d0e9ca2",
         "9d9e1f89d20576251c49519974cefc0ce88554ec"
       ],
-      "Other/armsx2/pcsx2/resources/shaders/vulkan/sgsr.glsl": [
-        "8b3448c63f1076845f6b0d734f641abb7b7b388f"
-      ],
-      "armsx2/pcsx2/resources/shaders/vulkan/sgsr.glsl": [
-        "8b3448c63f1076845f6b0d734f641abb7b7b388f"
-      ],
-      "pcsx2/resources/shaders/vulkan/sgsr.glsl": [
-        "8b3448c63f1076845f6b0d734f641abb7b7b388f"
-      ],
-      "resources/shaders/vulkan/sgsr.glsl": [
-        "8b3448c63f1076845f6b0d734f641abb7b7b388f"
-      ],
-      "shaders/vulkan/sgsr.glsl": [
-        "8b3448c63f1076845f6b0d734f641abb7b7b388f"
-      ],
-      "vulkan/sgsr.glsl": [
-        "8b3448c63f1076845f6b0d734f641abb7b7b388f"
-      ],
       "Other/armsx2/pcsx2/resources/shaders/vulkan/shadeboost.glsl": [
         "bef69d202c6e21f2ec0d6930e439a9498642ba6b"
       ],
@@ -551248,24 +550917,6 @@
       ],
       "vulkan/shadeboost.glsl": [
         "bef69d202c6e21f2ec0d6930e439a9498642ba6b"
-      ],
-      "Other/armsx2/pcsx2/resources/shaders/vulkan/stencil_counter.glsl": [
-        "50e5a98042b5beb62a0665a8878f08d55bc79b47"
-      ],
-      "armsx2/pcsx2/resources/shaders/vulkan/stencil_counter.glsl": [
-        "50e5a98042b5beb62a0665a8878f08d55bc79b47"
-      ],
-      "pcsx2/resources/shaders/vulkan/stencil_counter.glsl": [
-        "50e5a98042b5beb62a0665a8878f08d55bc79b47"
-      ],
-      "resources/shaders/vulkan/stencil_counter.glsl": [
-        "50e5a98042b5beb62a0665a8878f08d55bc79b47"
-      ],
-      "shaders/vulkan/stencil_counter.glsl": [
-        "50e5a98042b5beb62a0665a8878f08d55bc79b47"
-      ],
-      "vulkan/stencil_counter.glsl": [
-        "50e5a98042b5beb62a0665a8878f08d55bc79b47"
       ],
       "Other/armsx2/pcsx2/resources/shaders/vulkan/tfx_runs.glsl": [
         "d44338e717dc07fc71fadc75e1695dfa0b6f7ea6"
@@ -551395,12 +551046,6 @@
       ],
       "armsx2/tfx_fs.glsl": [
         "4399aa0c98081ee04f89e1a87c1357f4aeec84d8"
-      ],
-      "Other/armsx2/tfx_vgs.glsl": [
-        "4cbe1208a865af9b37e775f7cbea7aec6320dd64"
-      ],
-      "armsx2/tfx_vgs.glsl": [
-        "4cbe1208a865af9b37e775f7cbea7aec6320dd64"
       ],
       "Other/armsx2/unlock.wav": [
         "da328a0a3074ec86fee2d6741bfc2e5a1f68d063"
@@ -612167,16 +611812,34 @@
       "yaps2/shaders/opengl/convert.glsl": [
         "d26608762bfca4a470facc15c378b901ef27e249"
       ],
+      "shaders/opengl/convert.glsl": [
+        "d26608762bfca4a470facc15c378b901ef27e249"
+      ],
+      "opengl/convert.glsl": [
+        "d26608762bfca4a470facc15c378b901ef27e249"
+      ],
       "Other/yaps2/shaders/opengl/interlace.glsl": [
         "60d6562c205ed9179ab092c37568c06b64b00ee5"
       ],
       "yaps2/shaders/opengl/interlace.glsl": [
         "60d6562c205ed9179ab092c37568c06b64b00ee5"
       ],
+      "shaders/opengl/interlace.glsl": [
+        "60d6562c205ed9179ab092c37568c06b64b00ee5"
+      ],
+      "opengl/interlace.glsl": [
+        "60d6562c205ed9179ab092c37568c06b64b00ee5"
+      ],
       "Other/yaps2/shaders/opengl/present.glsl": [
         "96e5e75b66e31e577816bdea65ac976fb4e45d58"
       ],
       "yaps2/shaders/opengl/present.glsl": [
+        "96e5e75b66e31e577816bdea65ac976fb4e45d58"
+      ],
+      "shaders/opengl/present.glsl": [
+        "96e5e75b66e31e577816bdea65ac976fb4e45d58"
+      ],
+      "opengl/present.glsl": [
         "96e5e75b66e31e577816bdea65ac976fb4e45d58"
       ],
       "Other/yaps2/shaders/opengl/tfx_fs.glsl": [
@@ -612209,10 +611872,22 @@
       "yaps2/shaders/vulkan/convert.glsl": [
         "0cb56397052613612faf8d5eedfc77066b1fea16"
       ],
+      "shaders/vulkan/convert.glsl": [
+        "0cb56397052613612faf8d5eedfc77066b1fea16"
+      ],
+      "vulkan/convert.glsl": [
+        "0cb56397052613612faf8d5eedfc77066b1fea16"
+      ],
       "Other/yaps2/shaders/vulkan/interlace.glsl": [
         "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
       ],
       "yaps2/shaders/vulkan/interlace.glsl": [
+        "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
+      ],
+      "shaders/vulkan/interlace.glsl": [
+        "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
+      ],
+      "vulkan/interlace.glsl": [
         "d5ba24ba836c418f7f2d9d8b44bd337baa9e45a3"
       ],
       "Other/yaps2/shaders/vulkan/present.glsl": [

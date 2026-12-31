@@ -65,16 +65,16 @@ Unzip into the BIOS folder, files straight in it. A big pack comes in parts (`Pa
 
 ## How it is built
 
-- **701 emulators profiled**, 667 from their source code and 34 closed-source builds from their binaries: 95% of the files they load cite the file and line that reads them
+- **715 emulators profiled**, 681 from their source code and 34 closed-source builds from their binaries: 96% of the files they load cite the file and line that reads them
 - **18 setups**, each checked its own way: MD5 for Batocera and Recalbox, the file name for RetroArch, as their own code does
-- **533 systems**, 22,929 files in the collection, [what is still missing](https://abdess.github.io/retrobios/gaps/) named file by file
-- **2,240 archives**, each with a recipe that rebuilds it from the ROMs the collection holds: 1,807 byte for byte, 433 with the same files inside ([rebuilding an archive](https://abdess.github.io/retrobios/wiki/archive-recipes/))
+- **553 systems**, 23,170 files in the collection, [what is still missing](https://abdess.github.io/retrobios/gaps/) named file by file
+- **2,243 archives**, each with a recipe that rebuilds it from the ROMs the collection holds: 1,811 byte for byte, 432 with the same files inside ([rebuilding an archive](https://abdess.github.io/retrobios/wiki/archive-recipes/))
 - Public data: [JSON, CSV and SQLite](https://abdess.github.io/retrobios/data/), the metadata under MIT
 
 <details>
 <summary><strong>For developers: build a pack</strong></summary>
 
-Packs are built from a clone, and the clone carries the collection: its checkout alone is over 8.2 GB. `git clone --depth 1 https://github.com/Abdess/retrobios.git` leaves the history out. Files kept as release assets are downloaded when a pack needs them. Then generate packs for any platform, emulator, or system:
+Packs are built from a clone, and the clone carries the collection: its checkout alone is over 8.4 GB. `git clone --depth 1 https://github.com/Abdess/retrobios.git` leaves the history out. Files kept as release assets are downloaded when a pack needs them. Then generate packs for any platform, emulator, or system:
 
 ```bash
 python scripts/generate_pack.py --platform retroarch --output-dir dist/
@@ -111,4 +111,4 @@ The scripts and tooling are released under the [MIT License](LICENSE).
 The BIOS and firmware files are not covered by that license: they are third-party system software, preserved and provided for personal backup, archival, and interoperability with emulation software. [NOTICE](NOTICE) sets out their status and how to ask for a file to be removed.
 The reasoning, and where it is weakest, is in [the project's legal position](https://abdess.github.io/retrobios/wiki/legal/).
 
-*Auto-generated on 2026-12-31T10:06:13Z*
+*Auto-generated on 2026-12-31T20:14:26Z*

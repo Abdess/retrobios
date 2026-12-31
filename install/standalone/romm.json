@@ -473,6 +473,16 @@
         ]
       },
       {
+        "dest": "AppleIIgs/342-0077-a",
+        "sha1": "ff0c245dd0732ec4413a934fd80efc2defd8a8e3",
+        "sha256": "9a36f55562d483e11c777a73bb76bb3b01a9ca34ea867f22d2c3277cdca16176",
+        "size": 131072,
+        "repo_path": "bios/Apple/Apple IIGS/342-0077-a",
+        "cores": [
+          "clk"
+        ]
+      },
+      {
         "dest": "AppleIIgs/apple2gs.rom",
         "sha1": "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37",
         "sha256": "34cd454c6201bfd26839d6ace2ff6b1231e09d6279e49b4890311756dc3825fb",
@@ -1348,7 +1358,7 @@
           "dolphin"
         ],
         "storage": "release",
-        "release_asset": "nand.bin"
+        "release_asset": "Nintendo--Wii--nand.bin"
       },
       {
         "dest": "keys.bin",
@@ -1827,7 +1837,7 @@
           "ishiiruka"
         ],
         "storage": "release",
-        "release_asset": "nand.bin"
+        "release_asset": "Nintendo--Wii--nand.bin"
       },
       {
         "dest": "keys.bin",
@@ -2716,7 +2726,7 @@
           "primehack"
         ],
         "storage": "release",
-        "release_asset": "nand.bin"
+        "release_asset": "Nintendo--Wii--nand.bin"
       },
       {
         "dest": "keys.bin",

@@ -22,7 +22,7 @@
       ],
       [
         "megatech.zip",
-        "be1bcca32794d0eb36c86ae32a2a43c92834cdc6"
+        "6f93b0340588b6b03ff2cb4c3954c34ecf06aa9b"
       ],
       [
         "decocass.zip",
@@ -47,10 +47,6 @@
       [
         "konamigv.zip",
         "b4ff14ed8c3e37a4b45ce2d80c692961ffc88270"
-      ],
-      [
-        "cvs.zip",
-        "1fedd2d6cce0889bf8e23fdecdbbd01d383b0497"
       ],
       [
         "coh1000c.zip",
@@ -89,6 +85,14 @@
         "5162fcac2fa5a92480a081b3397099ce4a3703c5"
       ],
       [
+        "coh3002t.zip",
+        "96499a322093e675f348fae484295bdcd6d5f135"
+      ],
+      [
+        "coh1002t.zip",
+        "bf92b9645651332fb680c954a6da050a8a773465"
+      ],
+      [
         "aleck64.zip",
         "beaf97c4a0e0792b8db65648f9dabb6a54ae0549"
       ],
@@ -117,8 +121,92 @@
         "4e0202f8430cb4842184df7b5418e32620156c7b"
       ],
       [
-        "coh3002t.zip",
-        "2c4f6d8d134a2e096e676821fad0a66ac32e6e5c"
+        "naomi.zip",
+        "a39d7d17e52c26435ed1745503c7d6a68b36be1d"
+      ],
+      [
+        "hod2bios.zip",
+        "07fd3fae7af650a37a3329ed09d039bd7360294f"
+      ],
+      [
+        "f355dlx.zip",
+        "48d1712d1b1cdfeeeb43c6287c17b0b6309cfaab"
+      ],
+      [
+        "f355bios.zip",
+        "b6ff66dcb5547bd91760d239ddf428a655631c53"
+      ],
+      [
+        "airlbios.zip",
+        "e18c5e9ca21654dfd724aa54e625b386e6ffb2c5"
+      ],
+      [
+        "naomigd.zip",
+        "4b92936f396c8199f745d3ed0ff588a324b8dd70"
+      ],
+      [
+        "naomi2.zip",
+        "b42c05722fa25416a382f87113132131153363f7"
+      ],
+      [
+        "awbios.zip",
+        "7940c7bf29eee85a5b2fdec78750b19aa22895dc"
+      ],
+      [
+        "segasp.zip",
+        "de78a0b8df78d5ffdb1a274f80d877a96ef204aa"
+      ],
+      [
+        "sys246.zip",
+        "fbba87e9d6852862252d31dd919f943c8edd7eb7"
+      ],
+      [
+        "sys256.zip",
+        "721621a353051fea6de484c26b534cdec4de616e"
+      ],
+      [
+        "hng64.zip",
+        "fb0c36d69f66f4b10a895aa708ae37f826755257"
+      ],
+      [
+        "sys573.zip",
+        "25b7d9a938c92f10ae7c935e5aef9d76aefac744"
+      ],
+      [
+        "systemy2.zip",
+        "66caf13d6819b16eff03a14e3623c8c25b94742c"
+      ],
+      [
+        "mie.zip",
+        "00f43f5bf58dd79135565d52c4eea7e314ebc810"
+      ],
+      [
+        "hikaru.zip",
+        "8ce366388c9e09c5d218d639f19d1d816b59395d"
+      ],
+      [
+        "kviper.zip",
+        "78c8e1c3c033b65758b7e53a9346b44d037fea7f"
+      ],
+      [
+        "iteagle.zip",
+        "f9f419d2a9b8448d9507f20501f3c9e6c4378419"
+      ],
+      [
+        "cubo.zip",
+        "258d81f7d8afd46647c6b429ccdfc5a5388accb3"
+      ],
+      [
+        "alg3do.zip",
+        "068b03741ec1095b326338e348377a2af6b41f02"
+      ],
+      [
+        "model1io.zip",
+        "1587dcdbe3faf79d4dfa8c7248fc88698cac6ae8"
+      ],
+      [
+        "model1io2.zip",
+        "18666368c9ff86bf06ec9f7ff8641c0779a59244"
       ],
       [
         "m1comm.zip",
@@ -131,6 +219,10 @@
       [
         "namcoc65.zip",
         "911e3bdded72cd4d787a344c0a2f8b0be0d8641b"
+      ],
+      [
+        "namcoc67.zip",
+        "6f7905f4761c624e026a686d78b6e969607882e9"
       ],
       [
         "namcoc68.zip",
@@ -147,6 +239,10 @@
       [
         "namcoc74.zip",
         "493acecff671496212f2de7d0b6ca6561f3b6d8a"
+      ],
+      [
+        "namcoc75.zip",
+        "0649e27b7d605add7fc4215ee628b71e3c835328"
       ],
       [
         "s_smp.zip",
@@ -173,6 +269,18 @@
         "5024b3bfd04ccd2061eb60d2eca254e8faf44f5c"
       ],
       [
+        "cchip.zip",
+        "364f2302a145a0fd6de767d7f8484badde1d1a6e"
+      ],
+      [
+        "isgsm.zip",
+        "f590ccf688b4c05fa1da5c5dd92c224545170c3b"
+      ],
+      [
+        "sammymdl.zip",
+        "12c14a3134069315665148e7a31317234490ee50"
+      ],
+      [
         "pr8210.zip",
         "489991bf0e5280fc485f0ab221145f2d06ca0ac2"
       ],
@@ -183,6 +291,10 @@
       [
         "simutrek.zip",
         "925e5378aaf48e4907df90d3bf63549c60744e75"
+      ],
+      [
+        "votrsc01.zip",
+        "a57f14469867ce0d0865995a645b69f41a0ea718"
       ]
     ],
     "advmame-0.94": [
@@ -6879,20 +6991,40 @@
     ],
     "bbkemu": [
       [
-        "system/bbkemu/a4980/8.BIN",
+        "system/bbkemu/4980/8.BIN",
         "062067e6d661c3d3e10d910435be4a59db1bee9f"
       ],
       [
-        "system/bbkemu/a4980/E.BIN",
+        "system/bbkemu/4980/E.BIN",
         "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724"
       ],
       [
-        "system/bbkemu/a4988/8.BIN",
+        "system/bbkemu/4988/8.BIN",
         "3dcecdb4c25910a1c8ced5b8017fab7f0bc62b06"
       ],
       [
-        "system/bbkemu/a4988/E.BIN",
+        "system/bbkemu/4988/E.BIN",
         "159b7e65f3f3dd67f435085be1e154316ba139e0"
+      ],
+      [
+        "system/bbkemu/4988/4.BIN",
+        "60de772e8404daff0fa8f671b57d59a4bc321c59"
+      ],
+      [
+        "system/bbkemu/4988/A.BIN",
+        "069370b4d866803a5850e46134b95baf1c3bfc0f"
+      ],
+      [
+        "system/bbkemu/4988/C.BIN",
+        "b98f29eb47dafd86171fa109b521049feea50b27"
+      ],
+      [
+        "system/bbkemu/9288T/nand.bin",
+        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
+      ],
+      [
+        "system/bbkemu/7980/nor.bin",
+        "d2d35142195b341903227c56735748df861029c8"
       ]
     ],
     "blastem": [
@@ -7840,7 +7972,7 @@
           "dolphin"
         ],
         "storage": "release",
-        "release_asset": "nand.bin"
+        "release_asset": "Nintendo--Wii--nand.bin"
       },
       {
         "dest": "keys.bin",
@@ -8745,6 +8877,10 @@
           "dxx-rebirth"
         ]
       },
+      [
+        "gamecontrollerdb.txt",
+        "082f7534a897eeb1bfc6d6c700525bb96f3f4f21"
+      ],
       {
         "dest": "d1x-rebirth/d1xr-hires.dxa",
         "sha1": "0a86f9d74caf8f5ea419a5764f0af976e8d57e09",
@@ -8808,7 +8944,7 @@
     ],
     "easyrpg": [
       [
-        "easyrpg.soundfont",
+        "easyrpg-player/Soundfont/easyrpg.soundfont",
         "4fd467afcb45c8b4cfd1eadac9372a819e35d46d"
       ],
       [
@@ -13398,30 +13534,30 @@
           "eduke32"
         ]
       },
-      [
-        "NWINTER.GRP",
-        "1b33b2cbb7101b5b18b15855392f55575413ecc3"
-      ],
+      {
+        "dest": "NWINTER.GRP",
+        "sha1": "1b33b2cbb7101b5b18b15855392f55575413ecc3",
+        "sha256": "6660e950ad1692fe89fbb0019bfdaebaed5278323a0bbb7f586e7fec6953f534",
+        "size": 10965909,
+        "repo_path": "bios/3D Realms/Duke Nukem 3D/NWINTER.GRP",
+        "cores": [
+          "eduke32"
+        ]
+      },
       [
         "penthous.zip",
         "8e8132ce2477e0a6570f14adf80d4164580737f1"
+      ],
+      [
+        "gamecontrollerdb.txt",
+        "082f7534a897eeb1bfc6d6c700525bb96f3f4f21"
       ]
     ],
     "eka2l1": [
       [
         "data/roms/nem-4/SYM.ROM",
         "34e5be43effe08435b4535b68b45bb9e61d384e9"
-      ],
-      {
-        "dest": "panic.json",
-        "sha1": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
-        "sha256": "c43d94ed236a36a83dd3f150bbd6f75cc5b5616408ba26391fc021bf7876c91a",
-        "size": 11656,
-        "repo_path": "bios/Other/eka2l1/panic.json",
-        "cores": [
-          "eka2l1"
-        ]
-      }
+      ]
     ],
     "fba2x": [
       [
@@ -13479,30 +13615,564 @@
     "frotz": [],
     "fs-uae": [
       [
+        "Kickstarts/KS ROM v1.0 (A1000)(NTSC).rom",
+        "00c15406beb4b8ab1a16aa66c05860e1a7c1ad79"
+      ],
+      [
+        "Kickstarts/KS ROM v1.1 (A1000)(NTSC).rom",
+        "4192c505d130f446b2ada6bdc91dae730acafb4c"
+      ],
+      [
+        "Kickstarts/KS ROM v1.1 (A1000)(PAL).rom",
+        "16df8b5fd524c5a1c7584b2457ac15aff9e3ad6d"
+      ],
+      [
+        "Kickstarts/KS ROM v1.2 (A1000).rom",
+        "6a7bfb5dbd6b8f179f03da84d8d9528267b6273b"
+      ],
+      [
+        "Kickstarts/amiga-os-120.rom",
+        "11f9e62cf299f72184835b7b2a70a16333fc0d88"
+      ],
+      [
         "kick13.rom",
         "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
       ],
       [
-        "rom.key",
+        "Kickstarts/KS ROM v1.3 (A3000)(SK).rom",
+        "c39bd9094d4e5f4e28c1411f3086950406062e87"
+      ],
+      [
+        "Kickstarts/KS ROM v1.4 (A3000).rom",
+        "f76316bf36dff14b20fa349ed02e4b11dd932b07"
+      ],
+      [
+        "Kickstarts/amiga-os-204.rom",
+        "c5839f5cb98a7a8947065c3ed2f14f5f42e334a1"
+      ],
+      [
+        "Kickstarts/KS ROM v2.05 (A600).rom",
+        "87508de834dc7eb47359cede72d2e3c8a2e5d8db"
+      ],
+      [
+        "Kickstarts/KS ROM v2.05 (A600HD).rom",
+        "f72d89148dac39c696e30b10859ebc859226637b"
+      ],
+      [
+        "Kickstarts/amiga-os-205.rom",
+        "02843c4253bbd29aba535b0aa3bd9a85034ecde4"
+      ],
+      [
+        "Kickstarts/KS ROM v2.04 (A3000).rom",
+        "d82ebb59afc53540ddf2d7187ecf239b7ea91590"
+      ],
+      [
+        "Kickstarts/amiga-os-300-a1200.rom",
+        "70033828182fffc7ed106e5373a8b89dda76faa5"
+      ],
+      [
+        "Kickstarts/amiga-os-300-a4000.rom",
+        "f0b4e9e29e12218c2d5bd7020e4e785297d91fd7"
+      ],
+      [
+        "Kickstarts/KS ROM v3.1 (A4000).rom",
+        "81c631dd096bbb31d2af90299c76b774db74076c"
+      ],
+      [
+        "Kickstarts/amiga-os-310-a600.rom",
+        "3b7f1493b27e212830f989f26ca76c02049f09ca"
+      ],
+      [
+        "Kickstarts/amiga-os-310-a1200.rom",
+        "e21545723fe8374e91342617604f1b3d703094f1"
+      ],
+      [
+        "Kickstarts/amiga-os-310-a3000.rom",
+        "f8e210d72b4c4853e0c9b85d223ba20e3d1b36ee"
+      ],
+      [
+        "Kickstarts/amiga-os-310.rom",
+        "c3c481160866e60d085e436a24db3617ff60b5f9"
+      ],
+      [
+        "Kickstarts/amiga-os-310-a4000.rom",
+        "5fe04842d04a489720f0f4bb0e46948199406f49"
+      ],
+      [
+        "Kickstarts/amiga-os-310-a4000t.rom",
+        "b0ec8b84d6768321e01209f11e6248f2f5281a21"
+      ],
+      [
+        "Kickstarts/amiga-os-310-cd32.rom",
+        "3525be8887f79b5929e017b42380a79edfee542d"
+      ],
+      [
+        "Kickstarts/amiga-ext-310-cd32.rom",
+        "5bef3d628ce59cc02a66e6e4ae0da48f60e78f7f"
+      ],
+      [
+        "Kickstarts/cd32-rom-ks-plus-extended.rom",
+        "9fa14825c40a2475a2eba5cf325bd483c447e7c1"
+      ],
+      [
+        "Kickstarts/cd32fmv.rom",
+        "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+      ],
+      [
+        "Kickstarts/cd32fmv-391777-01.rom",
+        "94e469a76030dcb299ebc7520aaeef9db54284cf"
+      ],
+      [
+        "Kickstarts/amiga-ext-130-cdtv.rom",
+        "7ba40ffa17e500ed9fed041f3424bd81d9c907be"
+      ],
+      [
+        "Kickstarts/cdtv-extended-rom-v2.7.rom",
+        "5bc114bba29f60a614a311745b3e2464bfa06846"
+      ],
+      [
+        "Kickstarts/cdtv-a570-extended-rom-v2.30.rom",
+        "ed7e461d1fff3cda321631ae42b80e3cd4fa5ebb"
+      ],
+      [
+        "Kickstarts/cdtv-cr-extended-rom-v3.32.rom",
+        "d6b8d3f2854eba9b2d5145799529e8b33b85e0b4"
+      ],
+      [
+        "Kickstarts/cdtv-cr-extended-rom-v3.44.rom",
+        "3b160c5abe79f10ae69243328004bb9e3162b648"
+      ],
+      [
+        "Kickstarts/A1000 bootstrap ROM.rom",
+        "ba93b8b85ca0d83a68225cc33b95050d72d2fdd7"
+      ],
+      [
+        "Kickstarts/The Diagnostic 2.0 (Logica).rom",
+        "ba10d16166b2e2d6177c979c99edf8462b21651e"
+      ],
+      [
+        "Kickstarts/action-replay-mk-i-v1.00.rom",
+        "1ead9dda2dad29146441f5ef7218375022e01248"
+      ],
+      [
+        "Kickstarts/action-replay-mk-i-v1.50.rom",
+        "843b433b2c56640e045d5fdc854dc6b1a4964e7c"
+      ],
+      [
+        "Kickstarts/action-replay-mk-ii-v2.05.rom",
+        "f6601de8888f005072bf562b9f533bbcaf1b0074"
+      ],
+      [
+        "Kickstarts/action-replay-mk-ii-v2.12.rom",
+        "3194a07a0a82d8b5f2b6aefa3ca581d68ba8762b"
+      ],
+      [
+        "Kickstarts/action-replay-mk-ii-v2.14.rom",
+        "255d6df63a4eab0a838eb1a16a267b0959dff634"
+      ],
+      [
+        "Kickstarts/action-replay-mk-iii-v3.09.rom",
+        "0ff3170abbf0ca64c9dd93d6ec0c7a01b5436824"
+      ],
+      [
+        "Kickstarts/action-replay-mk-iii-v3.17.rom",
+        "5d4987c2e3ffea8b1b02e31430ef190f2db76542"
+      ],
+      [
+        "Kickstarts/action-replay-1200.rom",
+        "0f6ab8342810094ac0642f62ba42f78bc0b07e6a"
+      ],
+      [
+        "Kickstarts/action-cartridge-super-iv-pro-rom-v4.3.rom",
+        "633a6e65a93580b8ddb0be9c9a64d4a17d4b4801"
+      ],
+      [
+        "Kickstarts/x-power-professional-500-v1.2.rom",
+        "a2977a1c41a8ca7d4af4a168726da542179d5963"
+      ],
+      [
+        "Kickstarts/x-power-professional-500-v1.3.rom",
+        "84650266465d18597fd71dee00775930b7e450ee"
+      ],
+      [
+        "Kickstarts/nordic-power-v1.5.rom",
+        "c56ced25506a5aab3fa138134fc9e5ae0f9d3709"
+      ],
+      [
+        "Kickstarts/nordic-power-v2.0.rom",
+        "0aec68f725470c896b699ff46623dec5c777466e"
+      ],
+      [
+        "Kickstarts/nordic-power-v3.0.rom",
+        "59c91d1fa8f118f90bdba05a9ae788d77a6cc7c9"
+      ],
+      [
+        "Kickstarts/nordic-power-v3.2.rom",
+        "d8c3f5af5f109c615f6acb3868fe6c06580041b5"
+      ],
+      [
+        "Kickstarts/pro-access-v2.17.rom",
+        "6a5c0d9969a624dc1b437aec5dbcd4c72ce9064a"
+      ],
+      [
+        "Kickstarts/a2090a.rom",
+        "77ce90914be5a3bf6f26b343062b5bd8c63c3754"
+      ],
+      [
+        "Kickstarts/a590-a2091-v6.0.rom",
+        "5e03bc618c862abe7bf79723b4eef4d21859a0f2"
+      ],
+      [
+        "Kickstarts/a590-a2091-v6.6.rom",
+        "739bb828e874f0649360f59d26b5ed3fbc99bb66"
+      ],
+      [
+        "Kickstarts/a590-a2091-v7.0.rom",
+        "e50f01baf28998928554786372a82c333c91276e"
+      ],
+      [
+        "Kickstarts/a590-a2091-guru-rom-v6.14.rom",
+        "6da21b6f5e8f8837d64507cd8a4d5cdcac4f426b"
+      ],
+      [
+        "Kickstarts/a4091-v40.13.rom",
+        "3ce66919f6fd67974923a12d91b730f1ffb4a7ba"
+      ],
+      {
+        "dest": "Kickstarts/supradrive-amab6-16k.rom",
+        "sha1": "8216855607525067e92634311fb9c347e737f247",
+        "sha256": "3b87312caead871c1010af9a6e37e844c881ea3cfd4cb0e13a8ebc6395beacc1",
+        "size": 16384,
+        "repo_path": "bios/Commodore/Amiga/expansion/.variants/supradrive-amab6.rom.bf00d03a",
+        "cores": [
+          "fs-uae"
+        ]
+      },
+      {
+        "dest": "Kickstarts/supradrive-amab5-16k.rom",
+        "sha1": "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c",
+        "sha256": "87024c75835c7af9d114f42b350c5d36f655eadef6b6b121ecceafa4bc4a79d2",
+        "size": 16384,
+        "repo_path": "bios/Commodore/Amiga/expansion/.variants/supradrive-amab5.rom.42ca187b",
+        "cores": [
+          "fs-uae"
+        ]
+      },
+      [
+        "Kickstarts/supradrive-amab4.rom",
+        "c0acbfc86641a6c1024870cc519f8c4cbdfe8c64"
+      ],
+      [
+        "Kickstarts/supradrive-amab3.rom",
+        "02fe79eeef423098ec6add8cb92f849fc64bcd41"
+      ],
+      [
+        "Kickstarts/blizzard-1230-iv.rom",
+        "4d3e7fd0a1a4c3aee17c5de3cbe1af03447aff92"
+      ],
+      [
+        "Kickstarts/blizzard-1240-1260.rom",
+        "f69aca4bb13e338904676f0c8616f8db074c313d"
+      ],
+      [
+        "Kickstarts/blizzard-2060-v8.5.rom",
+        "e043c1aa3bb06e06d4dabff30a8c6317abfef2bb"
+      ],
+      [
+        "Kickstarts/blizzard-scsi-kit-iv.rom",
+        "efe17ca588c44a7f0f8c62be20f23278cfe06727"
+      ],
+      {
+        "dest": "Kickstarts/fastlanez3.rom",
+        "sha1": "20bf7de505e45d0ac411cfd2806d0fd8e46276de",
+        "sha256": "edc6fd136247126acc6ac9877c6e6067959405cd82c1391744427196ba188c20",
+        "size": 20788,
+        "repo_path": "bios/Commodore/Amiga/expansion/.variants/fastlane.rom.49dfb06a",
+        "cores": [
+          "fs-uae"
+        ]
+      },
+      [
+        "Kickstarts/oktagon-2008.rom",
+        "56c441fa37d193393081b2e8ceae823bc7e97e49"
+      ],
+      [
+        "Kickstarts/warp-engine.rom",
+        "6e6c95ffe8448391d36c5b68c9065cb0702a7d27"
+      ],
+      [
+        "Kickstarts/tekmagic2060.rom",
+        "f65b60d14300c50f2ed17cf44dcfdef916697bc9"
+      ],
+      [
+        "Kickstarts/a2620-a2630-07.rom",
+        "41f518cb41c1dc1fcc63638320676af54969010c"
+      ],
+      [
+        "Kickstarts/a2620-a2630-06.rom",
+        "2d6a5c681040f98d7e63ad0890da9e832b5c704d"
+      ],
+      [
+        "Kickstarts/fusion-forty.rom",
+        "15674dac90b6d8dbdda3a175997184c2a423d733"
+      ],
+      [
+        "Kickstarts/apollo-1240-1260.rom",
+        "1c3b4851c5a221e3a7ca24fcc1df4a5b9f2343ad"
+      ],
+      [
+        "Kickstarts/gvp-a3001-series-i.rom",
+        "424cf3dacc9da7940ba7444669dd169144ae87ee"
+      ],
+      [
+        "Kickstarts/kupke-golem-030.rom",
+        "574ec567cc67e06f91dcecb98c2043995fe2a09f"
+      ],
+      [
+        "Kickstarts/dkb-wildfire-v1.1.rom",
+        "cdfe2d96e44d4f8d3833a5e8b6c832fdc7b341a9"
+      ],
+      [
+        "Kickstarts/m-tec-e-matrix-530.rom",
+        "5aaf118f61fc30831435b87c8bdab6a459b4ee22"
+      ],
+      [
+        "Kickstarts/sx32-pro.rom",
+        "84a5088076917549adf33b168a869adb9e5a6fac"
+      ],
+      [
+        "Kickstarts/preferred-technologies-nexus.rom",
+        "a3bd0202e14aa5b649d3ce88229759506500dbc2"
+      ],
+      [
+        "Kickstarts/icd-adscsi-2000-v1.6-icddisk-v1.0.rom",
+        "1e05f284d59a1e5d4e4de44e6f075175625cd6c0"
+      ],
+      [
+        "Kickstarts/archos-add-500.rom",
+        "9ed96fc0d6381dc33192b0afdfae4b74576c3a69"
+      ],
+      [
+        "Kickstarts/protar-a500hd.rom",
+        "2b800cde79fd559eebd5e432d711af3d0b8ea7e9"
+      ],
+      [
+        "Kickstarts/m-tec-at500-v1.33w.rom",
+        "8bb1093ad592e7df99c48f83b9f842b2b1a6e618"
+      ],
+      [
+        "Kickstarts/adide-40-44-v33.rom",
+        "c91dd3b53f1986bd94fba150e753c2da4dee78e7"
+      ],
+      [
+        "Kickstarts/adide-40-44-v34.rom",
+        "abdbc01daa0b3aaee4401ad7e65525a96bfa2b27"
+      ],
+      [
+        "Kickstarts/vector-falcon-8000-v7.1.rom",
+        "248935abf4d74036efdafdbb7817e232fc13e0fa"
+      ],
+      [
+        "Kickstarts/kommos-a500-a2000-v1.8.rom",
+        "291310f125455f2d8e114bcde104ca4c9db51747"
+      ],
+      [
+        "Kickstarts/kommos-a500-a2000-v1.7.rom",
+        "8205ad6e08dbf5a69ba17956b5237ffe768de5a4"
+      ],
+      [
+        "Kickstarts/kupke-golem-v3.9.rom",
+        "03b615c92befa474a37303cadc3e830d3c0d9a9f"
+      ],
+      [
+        "Kickstarts/gvp-series-i-v1.0.rom",
+        "b9a3377e2d9b516328693c6319ffb65b40ae3618"
+      ],
+      [
+        "Kickstarts/gvp-series-i-ii-v3.15.rom",
+        "77098a9e35acaef211a546f0c564cdacf52836c4"
+      ],
+      [
+        "Kickstarts/gvp-series-ii-v4.15.rom",
+        "bf10c12cc72dd040549ea17c24947633e3773297"
+      ],
+      [
+        "Kickstarts/gvp-series-ii-guru-rom.rom",
+        "7f1335eaf5b7ce73c5231173261da5aae7249645"
+      ],
+      [
+        "Kickstarts/alfapower-v6.10.rom",
+        "c7275eda547d66645c4eb7a03b5cef37a498365a"
+      ],
+      [
+        "Kickstarts/alfapower-v8.3.rom",
+        "defea015596fce3211e8439723046a315a7726dc"
+      ],
+      [
+        "Kickstarts/masoboshi-mc-702-v2.201.rom",
+        "3897e46a66d5833f849b8e8130acb3cb319a2fa0"
+      ],
+      [
+        "Kickstarts/roctec-rochard-rh800c-v1.rom",
+        "bcafa14de80576cbe3e0c6381ca90379e078a8bd"
+      ],
+      [
+        "Kickstarts/roctec-rochard-rh800c-v2.rom",
+        "acdb8bc764493f659da4c1e83005ceebced73dbc"
+      ],
+      [
+        "Kickstarts/apollo-500-2000.rom",
+        "24b4ee4c129c7a93f83ad57066afd80c4179f39c"
+      ],
+      [
+        "Kickstarts/multi-evolution-500-2000-v3.0.rom",
+        "f9e38c4bf5c6499d486946ba7b7636b80845265b"
+      ],
+      [
+        "Kickstarts/kupke-golem-v4.2.rom",
+        "f83dae5549f9b73552d5c6e041da4c6c995a7f47"
+      ],
+      [
+        "Kickstarts/phoenix-board-scsi-vj.rom",
+        "b20d50b831ec9823fa732fc6522ecc6aae36ec33"
+      ],
+      [
+        "Kickstarts/picasso_iv_flash.rom",
+        "cafafb916f16b9f3ec9b49aa4b40eb4eeceb5b5b"
+      ],
+      [
+        "Kickstarts/a1060-bios-2.06.rom",
+        "eba74ad1000a5351a5d99179bf75f831ac2d2402"
+      ],
+      [
+        "Kickstarts/a2088-bios-3.4.rom",
+        "d1defdee1c0eae4107d81e2674915cd29d352f2e"
+      ],
+      [
+        "Kickstarts/a2088-bios-3.5.rom",
+        "45a2b7db6e86fe805cfef63c65c331a716a6e9e8"
+      ],
+      [
+        "Kickstarts/a2088-bios-3.6.1.rom",
+        "c1b707a8a62907d75299f10aa60efd1f44514b26"
+      ],
+      [
+        "Kickstarts/a2088t-bios-4.10.rom",
+        "08e3fbb728dfc51424083313373ea7a5a2c3e965"
+      ],
+      [
+        "Kickstarts/a2088t-bios-4.11.rom",
+        "2a3f56bce395f20346eb68c4ade7153e3e69f892"
+      ],
+      [
+        "Kickstarts/a2088t-bios-4.12.rom",
+        "582fa25473aa2679efcd41a5bdadf1a26a87a75f"
+      ],
+      [
+        "Kickstarts/a2286-bios-3.6.rom",
+        "9f5d6c78656d2fe736608644771b6d3031083264"
+      ],
+      [
+        "Kickstarts/a2286-bios-4.2.rom",
+        "74fdf0f8325fbc412b98c72df5095804831c46b5"
+      ],
+      [
+        "Kickstarts/a2386sx-bios-1.00.rom",
+        "2e127e9c8581d30c2e46404b21608e3ce935fa27"
+      ],
+      [
+        "Kickstarts/cyberstormmk3.rom",
+        "8adc960a086202f8de77a1eebb579036552840ad"
+      ],
+      [
+        "Kickstarts/cyberstormppc.rom",
+        "41f30a0acbe93d2f309f1dd2077fffa21be8f8e2"
+      ],
+      [
+        "Kickstarts/blizzardppc_040.rom",
+        "c9f86e18a1004e9cfe4eede2e0b399701c54323b"
+      ],
+      [
+        "Kickstarts/blizzardppc_060.rom",
+        "ad1f450962c094ba2d970a501714b4997ba444ba"
+      ],
+      [
+        "Kickstarts/rom.key",
         "801bbab32e3d37386dd1636d4f1d6fa7e21d5874"
+      ],
+      [
+        "roms/kick.rom",
+        "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
       ]
     ],
     "fsuae": [
       [
+        "ROMs/Kickstarts/KS ROM v1.0 (A1000)(NTSC).rom",
+        "00c15406beb4b8ab1a16aa66c05860e1a7c1ad79"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v1.1 (A1000)(NTSC).rom",
+        "4192c505d130f446b2ada6bdc91dae730acafb4c"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v1.1 (A1000)(PAL).rom",
+        "16df8b5fd524c5a1c7584b2457ac15aff9e3ad6d"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v1.2 (A1000).rom",
+        "6a7bfb5dbd6b8f179f03da84d8d9528267b6273b"
+      ],
+      [
+        "ROMs/Kickstarts/amiga-os-120.rom",
+        "11f9e62cf299f72184835b7b2a70a16333fc0d88"
+      ],
+      [
         "ROMs/Kickstarts/amiga-os-130.rom",
         "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v1.3 (A3000)(SK).rom",
+        "c39bd9094d4e5f4e28c1411f3086950406062e87"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v1.4 (A3000).rom",
+        "f76316bf36dff14b20fa349ed02e4b11dd932b07"
       ],
       [
         "ROMs/Kickstarts/amiga-os-204.rom",
         "c5839f5cb98a7a8947065c3ed2f14f5f42e334a1"
       ],
       [
+        "ROMs/Kickstarts/KS ROM v2.05 (A600).rom",
+        "87508de834dc7eb47359cede72d2e3c8a2e5d8db"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v2.05 (A600HD).rom",
+        "f72d89148dac39c696e30b10859ebc859226637b"
+      ],
+      [
         "ROMs/Kickstarts/amiga-os-205.rom",
         "02843c4253bbd29aba535b0aa3bd9a85034ecde4"
       ],
       [
-        "ROMs/Kickstarts/amiga-os-120.rom",
-        "11f9e62cf299f72184835b7b2a70a16333fc0d88"
+        "ROMs/Kickstarts/KS ROM v2.04 (A3000).rom",
+        "d82ebb59afc53540ddf2d7187ecf239b7ea91590"
+      ],
+      [
+        "ROMs/Kickstarts/amiga-os-300-a1200.rom",
+        "70033828182fffc7ed106e5373a8b89dda76faa5"
+      ],
+      [
+        "ROMs/Kickstarts/amiga-os-300-a4000.rom",
+        "f0b4e9e29e12218c2d5bd7020e4e785297d91fd7"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v3.1 (A4000).rom",
+        "81c631dd096bbb31d2af90299c76b774db74076c"
+      ],
+      [
+        "ROMs/Kickstarts/amiga-os-310-a600.rom",
+        "3b7f1493b27e212830f989f26ca76c02049f09ca"
       ],
       [
         "ROMs/Kickstarts/amiga-os-310-a1200.rom",
@@ -13513,8 +14183,28 @@
         "f8e210d72b4c4853e0c9b85d223ba20e3d1b36ee"
       ],
       [
+        "ROMs/Kickstarts/amiga-os-310.rom",
+        "c3c481160866e60d085e436a24db3617ff60b5f9"
+      ],
+      [
         "ROMs/Kickstarts/amiga-os-310-a4000.rom",
         "5fe04842d04a489720f0f4bb0e46948199406f49"
+      ],
+      [
+        "ROMs/Kickstarts/amiga-os-310-a4000t.rom",
+        "b0ec8b84d6768321e01209f11e6248f2f5281a21"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v3.1.4-1 (A4000).rom",
+        "bad0ae388442db02eaeb6a5363ef43eb4e308ae6"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v3.2 (A1200).rom",
+        "5b2982876fec2166673be447643881262c84090e"
+      ],
+      [
+        "ROMs/Kickstarts/KS ROM v3.2 (Walker).rom",
+        "7a9095f1107966f90267dc4cb3c1972efb4b78a8"
       ],
       [
         "ROMs/Kickstarts/amiga-os-310-cd32.rom",
@@ -13525,16 +14215,800 @@
         "5bef3d628ce59cc02a66e6e4ae0da48f60e78f7f"
       ],
       [
-        "ROMs/Kickstarts/cd32fmv.rom",
-        "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+        "ROMs/Kickstarts/cd32-rom-ks-plus-extended.rom",
+        "9fa14825c40a2475a2eba5cf325bd483c447e7c1"
       ],
       [
         "ROMs/Kickstarts/amiga-ext-130-cdtv.rom",
         "7ba40ffa17e500ed9fed041f3424bd81d9c907be"
       ],
       [
+        "ROMs/Kickstarts/cdtv-extended-rom-v2.7.rom",
+        "5bc114bba29f60a614a311745b3e2464bfa06846"
+      ],
+      [
+        "ROMs/Kickstarts/cdtv-a570-extended-rom-v2.30.rom",
+        "ed7e461d1fff3cda321631ae42b80e3cd4fa5ebb"
+      ],
+      [
+        "ROMs/Kickstarts/cdtv-extended-rom-v47.1.rom",
+        "cfc16f8e930badcb9c3e7f889a57d645571fa86a"
+      ],
+      [
+        "ROMs/Kickstarts/cdtv-cr-extended-rom-v3.32.rom",
+        "d6b8d3f2854eba9b2d5145799529e8b33b85e0b4"
+      ],
+      [
+        "ROMs/Kickstarts/cdtv-cr-extended-rom-v3.44.rom",
+        "3b160c5abe79f10ae69243328004bb9e3162b648"
+      ],
+      [
+        "ROMs/Kickstarts/A1000 bootstrap ROM.rom",
+        "ba93b8b85ca0d83a68225cc33b95050d72d2fdd7"
+      ],
+      [
+        "ROMs/Kickstarts/The Diagnostic 2.0 (Logica).rom",
+        "ba10d16166b2e2d6177c979c99edf8462b21651e"
+      ],
+      {
+        "dest": "ROMs/6570-036.rom",
+        "sha1": "83b21d0c8b93fc9b9b3b287fde4ec8f3badac5a2",
+        "sha256": "5616a4105d5bd4c2a566b474203fd624ac1a3c454e4c900c7ef2f97c83464418",
+        "size": 2048,
+        "repo_path": "bios/Commodore/Amiga/6570-036.rom",
+        "cores": [
+          "fsuae"
+        ]
+      },
+      {
+        "dest": "ROMs/68HC05.rom",
+        "sha1": "301ec6a69404457d912c89e3fc54095eda9f0e93",
+        "sha256": "61f4381ebe81b7fcaf71d79db2d834419f165e3c3b818131ae6d778a485b93ce",
+        "size": 8192,
+        "repo_path": "bios/Commodore/Amiga/68HC05.rom",
+        "cores": [
+          "fsuae"
+        ]
+      },
+      [
+        "ROMs/Kickstarts/cd32fmv.rom",
+        "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+      ],
+      [
+        "ROMs/cd32fmv-391777-01.rom",
+        "94e469a76030dcb299ebc7520aaeef9db54284cf"
+      ],
+      [
+        "ROMs/action-replay-mk-i-v1.00.rom",
+        "1ead9dda2dad29146441f5ef7218375022e01248"
+      ],
+      [
+        "ROMs/action-replay-mk-i-v1.50.rom",
+        "843b433b2c56640e045d5fdc854dc6b1a4964e7c"
+      ],
+      [
+        "ROMs/action-replay-mk-ii-v2.05.rom",
+        "f6601de8888f005072bf562b9f533bbcaf1b0074"
+      ],
+      [
+        "ROMs/action-replay-mk-ii-v2.12.rom",
+        "3194a07a0a82d8b5f2b6aefa3ca581d68ba8762b"
+      ],
+      [
+        "ROMs/action-replay-mk-ii-v2.14.rom",
+        "255d6df63a4eab0a838eb1a16a267b0959dff634"
+      ],
+      [
+        "ROMs/action-replay-mk-iii-v3.09.rom",
+        "0ff3170abbf0ca64c9dd93d6ec0c7a01b5436824"
+      ],
+      [
+        "ROMs/action-replay-mk-iii-v3.17.rom",
+        "5d4987c2e3ffea8b1b02e31430ef190f2db76542"
+      ],
+      [
+        "ROMs/action-replay-1200.rom",
+        "0f6ab8342810094ac0642f62ba42f78bc0b07e6a"
+      ],
+      [
+        "ROMs/action-cartridge-super-iv-pro-rom-v4.3.rom",
+        "633a6e65a93580b8ddb0be9c9a64d4a17d4b4801"
+      ],
+      [
+        "ROMs/x-power-professional-500-v1.2.rom",
+        "a2977a1c41a8ca7d4af4a168726da542179d5963"
+      ],
+      [
+        "ROMs/x-power-professional-500-v1.3.rom",
+        "84650266465d18597fd71dee00775930b7e450ee"
+      ],
+      [
+        "ROMs/nordic-power-v1.5.rom",
+        "c56ced25506a5aab3fa138134fc9e5ae0f9d3709"
+      ],
+      [
+        "ROMs/nordic-power-v2.0.rom",
+        "0aec68f725470c896b699ff46623dec5c777466e"
+      ],
+      [
+        "ROMs/nordic-power-v3.0.rom",
+        "59c91d1fa8f118f90bdba05a9ae788d77a6cc7c9"
+      ],
+      [
+        "ROMs/nordic-power-v3.2.rom",
+        "d8c3f5af5f109c615f6acb3868fe6c06580041b5"
+      ],
+      [
+        "ROMs/pro-access-v2.17.rom",
+        "6a5c0d9969a624dc1b437aec5dbcd4c72ce9064a"
+      ],
+      [
+        "ROMs/a2090a.rom",
+        "77ce90914be5a3bf6f26b343062b5bd8c63c3754"
+      ],
+      [
+        "ROMs/a2090a-combitec-turbo.rom",
+        "b2aac2cfbb0a5e13969cc64b747a7f3c71c33932"
+      ],
+      [
+        "ROMs/a2090b-combitec.rom",
+        "3e99c413665826a6647e9c7a9354a0c2908f4593"
+      ],
+      [
+        "ROMs/a2090b-combitec-turbo.rom",
+        "497da06beacbda16bbb600543ade47b91453e6d4"
+      ],
+      [
+        "ROMs/a2090b-macrosystem.rom",
+        "0f16f5b0482ab3aaba8679456a9d050d57c42682"
+      ],
+      [
+        "ROMs/a590-a2091-v4.4.rom",
+        "0e4190ed156b65cf57aba1e78513355cf5e0b366"
+      ],
+      [
+        "ROMs/a590-a2091-v4.6.rom",
+        "a029a4de56e5539d0ee00588c2634f1329f06269"
+      ],
+      [
+        "ROMs/a590-a2091-v5.92.rom",
+        "f8bd7c20f2d0e7a5f344228c94bc8841cbf8e042"
+      ],
+      [
+        "ROMs/a590-a2091-v6.0.rom",
+        "5e03bc618c862abe7bf79723b4eef4d21859a0f2"
+      ],
+      [
+        "ROMs/a590-a2091-v6.1.rom",
+        "f56061ab3776828194d89729802ee7ae1de9df90"
+      ],
+      [
+        "ROMs/a590-a2091-v6.6.rom",
+        "739bb828e874f0649360f59d26b5ed3fbc99bb66"
+      ],
+      [
+        "ROMs/a590-a2091-v7.0.rom",
+        "e50f01baf28998928554786372a82c333c91276e"
+      ],
+      [
+        "ROMs/a590-a2091-guru-rom-v6.14.rom",
+        "6da21b6f5e8f8837d64507cd8a4d5cdcac4f426b"
+      ],
+      [
+        "ROMs/a4091-v40.4.rom",
+        "18985b7ec95239da21a242a4fc42f13496434534"
+      ],
+      [
+        "ROMs/a4091-v40.9.rom",
+        "a411d5726801dc443d41428f382ae3d56f44ef27"
+      ],
+      [
+        "ROMs/a4091-v40.13.rom",
+        "3ce66919f6fd67974923a12d91b730f1ffb4a7ba"
+      ],
+      [
+        "ROMs/supradrive-amab6.rom",
+        "2f220f99f4c61a81915f04cc8464d8d2a15c65bc"
+      ],
+      [
+        "ROMs/supradrive-amab5.rom",
+        "a52290fb56873c55667c608e8fe330eddefa1669"
+      ],
+      [
+        "ROMs/supradrive-amab4.rom",
+        "c0acbfc86641a6c1024870cc519f8c4cbdfe8c64"
+      ],
+      [
+        "ROMs/supradrive-amab3.rom",
+        "02fe79eeef423098ec6add8cb92f849fc64bcd41"
+      ],
+      [
+        "ROMs/supradrive-amab2.rom",
+        "8e5e8ea9a203c3ad6dd35e57b1b01f389b31edda"
+      ],
+      [
+        "ROMs/supradrive-2000dma-44-25b.rom",
+        "9faa3201d09e57bfb0e95b454fff3b90df219105"
+      ],
+      [
+        "ROMs/blizzard-1230-i-ii.rom",
+        "d2f0bfe56e84e9f22dc1158330702fd7d59584ee"
+      ],
+      [
+        "ROMs/blizzard-1230-iii.rom",
+        "3a4c55f3daf62084d947e418137db019f13efc7d"
+      ],
+      [
+        "ROMs/blizzard-1230-iv.rom",
+        "4d3e7fd0a1a4c3aee17c5de3cbe1af03447aff92"
+      ],
+      [
+        "ROMs/blizzard-1240-1260.rom",
+        "f69aca4bb13e338904676f0c8616f8db074c313d"
+      ],
+      [
+        "ROMs/blizzard-2060-v7.25.rom",
+        "a39a6d232cb9a81b5f3694d3688737825ad581bc"
+      ],
+      [
+        "ROMs/blizzard-2060-v8.2.rom",
+        "003577b84e1f2e593add6c9ffd65a7b42abaa933"
+      ],
+      [
+        "ROMs/blizzard-2060-v8.5.rom",
+        "e043c1aa3bb06e06d4dabff30a8c6317abfef2bb"
+      ],
+      [
+        "ROMs/blizzard-scsi-kit-iii.rom",
+        "1411c24872f7cb8decbe4744f0b8d12a1aaaad44"
+      ],
+      [
+        "ROMs/blizzard-scsi-kit-iv.rom",
+        "efe17ca588c44a7f0f8c62be20f23278cfe06727"
+      ],
+      [
+        "ROMs/fastlane.rom",
+        "2644e7cbba5cc54e880b4b4249fd1dd12eb4a3bc"
+      ],
+      [
+        "ROMs/oktagon-2008.rom",
+        "56c441fa37d193393081b2e8ceae823bc7e97e49"
+      ],
+      [
+        "ROMs/warp-engine.rom",
+        "6e6c95ffe8448391d36c5b68c9065cb0702a7d27"
+      ],
+      [
+        "ROMs/tekmagic2060.rom",
+        "f65b60d14300c50f2ed17cf44dcfdef916697bc9"
+      ],
+      [
+        "ROMs/tekmagic2040.rom",
+        "ea2089345e2602cfc715b2fc50a392ddd751823a"
+      ],
+      [
+        "ROMs/zeus-040.rom",
+        "9a91cf456816067a943c18f1bd30effe482d4aaf"
+      ],
+      [
+        "ROMs/csa-magnum-040.rom",
+        "4c1859ba7ea2cedbf5251bedfbb76e6c0617300e"
+      ],
+      [
+        "ROMs/csa-twelve-gauge.rom",
+        "c1f29093491339cddc81f9940f0965dfa3a193f2"
+      ],
+      [
+        "ROMs/hardital-tqm.rom",
+        "24fa6ab85ca64ae643851a85a473ff0c5a48f272"
+      ],
+      [
+        "ROMs/macrosystem-falcon-040-no-scsi.rom",
+        "2015685faadfbaf68b19b07e5f4e888f738b99d7"
+      ],
+      [
+        "ROMs/gvp-a1230-turboplus-series-ii-v5.0.rom",
+        "b7648daf52d0732d897548f329ebf624101474d5"
+      ],
+      [
+        "ROMs/gvp-a1230-turboplus.rom",
+        "258c6ee75d8dfee57871c5be79a83fa3ca53a1a9"
+      ],
+      [
+        "ROMs/harms-3000-professional.rom",
+        "0a3ded8820a24238d3e43baf7163226c861e2d88"
+      ],
+      [
+        "ROMs/a2620-a2630-07.rom",
+        "41f518cb41c1dc1fcc63638320676af54969010c"
+      ],
+      [
+        "ROMs/a2620-a2630-06.rom",
+        "2d6a5c681040f98d7e63ad0890da9e832b5c704d"
+      ],
+      [
+        "ROMs/a2620-a2630-04.rom",
+        "93cbd77542843f6d8234c271ab86030406a1ae0a"
+      ],
+      [
+        "ROMs/a2620-a2630-03.rom",
+        "a6e2eec1c31a88d8da4828345f8f50fea9151374"
+      ],
+      [
+        "ROMs/a2620-a2630-02.rom",
+        "c9a8d8249a301da8fadf2b45fc62ecffb7242267"
+      ],
+      [
+        "ROMs/a2620-a2630-01.rom",
+        "4c82e3ba2d2dd1d382f01098c26681b8ff62f36d"
+      ],
+      [
+        "ROMs/dkb-1230-1240-cobra.rom",
+        "f0431d02ac0f83d345db18c023f0cefb33d17217"
+      ],
+      [
+        "ROMs/dkb-1230-1240-cobra-plus-ferret-v1.23.rom",
+        "b62a68efb9378d740be174521ad07d2ea461a313"
+      ],
+      [
+        "ROMs/dkb-rapidfire-spitfire-v1.31.rom",
+        "a66f8ef6901e0e41f8b72bba12165788a452cf01"
+      ],
+      [
+        "ROMs/fusion-forty.rom",
+        "15674dac90b6d8dbdda3a175997184c2a423d733"
+      ],
+      [
+        "ROMs/apollo-1240-1260.rom",
+        "1c3b4851c5a221e3a7ca24fcc1df4a5b9f2343ad"
+      ],
+      [
+        "ROMs/gvp-a3001-series-i.rom",
+        "424cf3dacc9da7940ba7444669dd169144ae87ee"
+      ],
+      [
+        "ROMs/kupke-golem-030.rom",
+        "574ec567cc67e06f91dcecb98c2043995fe2a09f"
+      ],
+      [
+        "ROMs/dkb-wildfire-v1.1.rom",
+        "cdfe2d96e44d4f8d3833a5e8b6c832fdc7b341a9"
+      ],
+      [
+        "ROMs/m-tec-e-matrix-530.rom",
+        "5aaf118f61fc30831435b87c8bdab6a459b4ee22"
+      ],
+      [
+        "ROMs/typhoon-mk2.rom",
+        "f62bab24eaa91a1607d838af7b5fef4d05c58edc"
+      ],
+      [
+        "ROMs/sx32-pro.rom",
+        "84a5088076917549adf33b168a869adb9e5a6fac"
+      ],
+      [
+        "ROMs/ivs-vector-4.14.rom",
+        "4414673ca52f78a0ae656824fd08b54fa1de237c"
+      ],
+      [
+        "ROMs/quikpak-4060-xp-v2.1.rom",
+        "902dd0ba56c2afd0bb425bf5264fbc6290ad2c4e"
+      ],
+      [
+        "ROMs/preferred-technologies-nexus.rom",
+        "a3bd0202e14aa5b649d3ce88229759506500dbc2"
+      ],
+      [
+        "ROMs/icd-adscsi-2000-v1.6-icddisk-v1.0.rom",
+        "1e05f284d59a1e5d4e4de44e6f075175625cd6c0"
+      ],
+      [
+        "ROMs/icd-adscsi-2000-v2.01-icddisk-v32.1.rom",
+        "f6bd052006d504494efd48dae6a58d7b774c9eef"
+      ],
+      [
+        "ROMs/icd-adscsi-2000-v2.1-icddisk-v33.0.rom",
+        "f8ab84b04853404f840085ce5fe992e35dc443da"
+      ],
+      [
+        "ROMs/icd-adscsi-2000-v2.2-icddisk-v34.0.rom",
+        "482fab24df39446ba8662c7e67f11854895a46d9"
+      ],
+      [
+        "ROMs/archos-add-500.rom",
+        "9ed96fc0d6381dc33192b0afdfae4b74576c3a69"
+      ],
+      [
+        "ROMs/protar-a500hd.rom",
+        "2b800cde79fd559eebd5e432d711af3d0b8ea7e9"
+      ],
+      [
+        "ROMs/m-tec-at500-v1.33w.rom",
+        "8bb1093ad592e7df99c48f83b9f842b2b1a6e618"
+      ],
+      [
+        "ROMs/adide-40-44-v33.rom",
+        "c91dd3b53f1986bd94fba150e753c2da4dee78e7"
+      ],
+      [
+        "ROMs/adide-40-44-v34.rom",
+        "abdbc01daa0b3aaee4401ad7e65525a96bfa2b27"
+      ],
+      [
+        "ROMs/vector-falcon-8000-v7.1.rom",
+        "248935abf4d74036efdafdbb7817e232fc13e0fa"
+      ],
+      [
+        "ROMs/vector-falcon-8000-v7.6.rom",
+        "8a7e617fed566bb8b33f640905d9b946cee6d4bf"
+      ],
+      [
+        "ROMs/kommos-a500-a2000-v1.8.rom",
+        "291310f125455f2d8e114bcde104ca4c9db51747"
+      ],
+      [
+        "ROMs/kommos-a500-a2000-v1.7.rom",
+        "8205ad6e08dbf5a69ba17956b5237ffe768de5a4"
+      ],
+      [
+        "ROMs/kupke-golem-v3.9.rom",
+        "03b615c92befa474a37303cadc3e830d3c0d9a9f"
+      ],
+      [
+        "ROMs/gvp-series-i-v1.0.rom",
+        "b9a3377e2d9b516328693c6319ffb65b40ae3618"
+      ],
+      [
+        "ROMs/gvp-series-i-v3.7.rom",
+        "d73964220bd963643101d00f5fe94c6058fe7578"
+      ],
+      [
+        "ROMs/gvp-series-i-ii-v3.15.rom",
+        "77098a9e35acaef211a546f0c564cdacf52836c4"
+      ],
+      [
+        "ROMs/gvp-series-i-ii-v3.7.rom",
+        "abcc0b52a99dba6fc2eb842863c7c805b7f4d770"
+      ],
+      [
+        "ROMs/gvp-series-ii-v4.13.rom",
+        "85c050ba894ced53359fd7d6730250e74c4b66bf"
+      ],
+      [
+        "ROMs/gvp-series-ii-v4.15.rom",
+        "bf10c12cc72dd040549ea17c24947633e3773297"
+      ],
+      [
+        "ROMs/gvp-series-ii-guru-rom.rom",
+        "7f1335eaf5b7ce73c5231173261da5aae7249645"
+      ],
+      [
+        "ROMs/alfapower-v6.10.rom",
+        "c7275eda547d66645c4eb7a03b5cef37a498365a"
+      ],
+      [
+        "ROMs/alfapower-v8.2.rom",
+        "f7d3f6bf83ef13f9438bf0d3790d2f69c26dcabe"
+      ],
+      [
+        "ROMs/alfapower-v8.3.rom",
+        "defea015596fce3211e8439723046a315a7726dc"
+      ],
+      [
+        "ROMs/masoboshi-mc-702-v2.201.rom",
+        "3897e46a66d5833f849b8e8130acb3cb319a2fa0"
+      ],
+      [
+        "ROMs/roctec-rochard-rh800c-v1.rom",
+        "bcafa14de80576cbe3e0c6381ca90379e078a8bd"
+      ],
+      [
+        "ROMs/roctec-rochard-rh800c-v2.rom",
+        "acdb8bc764493f659da4c1e83005ceebced73dbc"
+      ],
+      [
+        "ROMs/apollo-500-2000.rom",
+        "24b4ee4c129c7a93f83ad57066afd80c4179f39c"
+      ],
+      [
+        "ROMs/multi-evolution-500-2000-v2.2.rom",
+        "367ad3a37d1c9d61e92915d3b8121402372b6aa1"
+      ],
+      [
+        "ROMs/multi-evolution-500-2000-v3.0.rom",
+        "f9e38c4bf5c6499d486946ba7b7636b80845265b"
+      ],
+      [
+        "ROMs/multi-evolution-500-2000-v3.4.rom",
+        "036bd049b661996b1b4ab62116bfaf73b12a2202"
+      ],
+      [
+        "ROMs/kupke-golem-v4.2.rom",
+        "f83dae5549f9b73552d5c6e041da4c6c995a7f47"
+      ],
+      [
+        "ROMs/phoenix-board-scsi-vj.rom",
+        "b20d50b831ec9823fa732fc6522ecc6aae36ec33"
+      ],
+      [
+        "ROMs/ivs-grandslam-trumpcard-pro-v4.9.rom",
+        "29500b47289e84ac575e3c7d82199b45605d8fc9"
+      ],
+      [
+        "ROMs/ivs-trumpcard-v4.9.rom",
+        "9d69a53460529d6613b64723b0c8dfa580274048"
+      ],
+      [
+        "ROMs/ivs-trumpcard-v3.1.rom",
+        "03e6c1b1f3300c944cc176eab3082e91e75d5e62"
+      ],
+      [
+        "ROMs/ivs-trumpcard-v1.5.rom",
+        "bf510c231c2134d7ed4b4158ba4acf14a34824d2"
+      ],
+      [
+        "ROMs/expansion-systems-dataflyerplus-v1.5.rom",
+        "54b73354b359269159a809090bdb67df8ac22aa9"
+      ],
+      [
+        "ROMs/expansion-systems-dataflyerplus-v1.7.rom",
+        "b817672c1beb86c6840aa4bdf46408351ed103f4"
+      ],
+      [
+        "ROMs/expansion-systems-dataflyerplus-v2.0.rom",
+        "31237f26399a9de40a48871fffa1bd91c881fde7"
+      ],
+      [
+        "ROMs/expansion-systems-dataflyerplus-v2.1.rom",
+        "20275716dc7eb00e5dc53680b5c8a90a7c00e390"
+      ],
+      [
+        "ROMs/microbotics-hardframe-v1.5.rom",
+        "c5a4f4975216c1b1e08760d00bd579efea226354"
+      ],
+      [
+        "ROMs/microbotics-hardframe-v1.8.rom",
+        "3e25af59e6bb0d69d925f07b200b1b0e45e57d33"
+      ],
+      [
+        "ROMs/microbotics-hardframe-v1.9.rom",
+        "c34cb0efa0ebdd719d604d38625a160d9e2ca95d"
+      ],
+      [
+        "ROMs/mainhattan-data-a-team-v1.8.rom",
+        "007e5c614048f5986d14011d23a414355e0a2259"
+      ],
+      [
+        "ROMs/m-tec-at500-megabody-v1.33.rom",
+        "124f9d1019f1b28516f33f4e2bf03ca02f9ad772"
+      ],
+      [
+        "ROMs/comspec-sa-series-v34.805.rom",
+        "048b8232fe54252bb81e0d0683c9e92d880f3cbf"
+      ],
+      [
+        "ROMs/california-access-malibu-v1.0.rom",
+        "a7c4b709494f403442b8ec11090dc1d018098ebc"
+      ],
+      [
+        "ROMs/ashcom-design-addhard-v2.0.rom",
+        "9ebabbebc1e5ce9ed8e43870dd810524770ba6b4"
+      ],
+      [
+        "ROMs/spirit-technology-inmate.rom",
+        "fa7199d2ea343b014b0f6eb6992d2e9540fce61b"
+      ],
+      [
+        "ROMs/vortex-system-2000.rom",
+        "ee87f26cf858b63ad6bff74b802cea0397281fad"
+      ],
+      [
+        "ROMs/kupke-golem-hd3000-v1.4.rom",
+        "33ba9d1e27e9c210a27ee6d3855d3feb1649ddc2"
+      ],
+      [
+        "ROMs/evesham-micros-reference.rom",
+        "2b170b402f60d28c344fc4637e99915f92e0e8f1"
+      ],
+      [
+        "ROMs/profex-electronics-hd-3300.rom",
+        "c6c1e465c05e4794ee76c9e294def44d1c7560a1"
+      ],
+      [
+        "ROMs/elsat-mega-ram-hd.rom",
+        "c39d6202ccb65f1763d1835e19d5b63d28f1b6a3"
+      ],
+      [
+        "ROMs/xetec-fasttrak.rom",
+        "8d682bc172bd2d354ba2db5c9f6745a48937782c"
+      ],
+      [
+        "ROMs/c-ltd-kronos.rom",
+        "7113add04c782ed7a56a74ba3378d55c5605eaf6"
+      ],
+      [
+        "ROMs/accessx-500-v2.1.rom",
+        "1a710b94cc1bd217b0c310af4b0f6d0a1125b05a"
+      ],
+      [
+        "ROMs/accessx-2000-v2.1.rom",
+        "09da8da31231025642f761dac2af7f4984db4c31"
+      ],
+      [
+        "ROMs/accessx-500-2000-v2.1-descrambled.rom",
+        "15c8c15f3700e867d1dbe2eecbb7c7cd245555fa"
+      ],
+      [
+        "ROMs/pacific-peripherals-overdrive-v1.5.rom",
+        "075b50cb166e00ac4016ef7f02532e86e73b7711"
+      ],
+      [
+        "ROMs/pacific-peripherals-overdrive-v2.0.rom",
+        "dff761c2429d0d262151d83112746f833b8d36f0"
+      ],
+      [
+        "ROMs/archos-overdrive-hd-v5.0.rom",
+        "90014e97700333a7931b382fe672b6e44b7b8acc"
+      ],
+      [
+        "ROMs/trumpcard-500at-v1.1.rom",
+        "bc1cd85f1601169132a2a8d62ee38666520d5cf1"
+      ],
+      [
+        "ROMs/trumpcard-500at-v1.2.rom",
+        "ff41889e641114e55ec1f784d79216cee9a74a40"
+      ],
+      [
+        "ROMs/trifecta-v4.31.rom",
+        "681b8a673775dd0c8f13b6418852a51ef3a29da3"
+      ],
+      [
+        "ROMs/mastercard-v2.3.rom",
+        "eea5e9abb3ffb4eddf09825c7e8de75d0d08c01f"
+      ],
+      [
+        "ROMs/hardital-dotto.rom",
+        "62822cb90b095efa455496ead5b2274077d86375"
+      ],
+      [
+        "ROMs/alf-2.rom",
+        "3df4667cd34363677896da659499476913bc6746"
+      ],
+      [
+        "ROMs/mast-fireball.rom",
+        "6360955398b0681223ade9ac6ee313645375fce3"
+      ],
+      [
+        "ROMs/hardital-synthesis-v48.5.rom",
+        "1e88663444d191eb268ac86a0f9fc99f3e91b9dc"
+      ],
+      [
+        "ROMs/hardital-synthesis-v53.1.rom",
+        "0eb1cb383133f0707cb57944c516f236bad4d4f6"
+      ],
+      [
+        "ROMs/combitec-hd20a-hd40a.rom",
+        "7c365adb3496c4795e94a166d834254a6112d91c"
+      ],
+      {
+        "dest": "ROMs/buddha-v103.17.rom",
+        "sha1": "ec17a58962c373a2892090ec9b1722d2c326d631",
+        "sha256": "d093f63747fbe64b5ed4e05ecb2cde31a067c5c89f5b8f80288194a25b440209",
+        "size": 32768,
+        "repo_path": "bios/Commodore/Amiga/expansion/buddha-v103.17.rom",
+        "cores": [
+          "fsuae"
+        ]
+      },
+      [
+        "ROMs/cyberstorm-mk-i-68060-support.rom",
+        "8f4bdda010338a4851e4a2fbb4aa6d6e202fe98e"
+      ],
+      [
+        "ROMs/cyberstorm-mk-i-cyberscsi-module.rom",
+        "8e95bc8da06050fcb596b5b4c8cf91021ff4aeb3"
+      ],
+      [
+        "ROMs/picasso_iv_flash.rom",
+        "cafafb916f16b9f3ec9b49aa4b40eb4eeceb5b5b"
+      ],
+      [
+        "ROMs/a1060-bios-2.05.rom",
+        "a3bab2add955535364d6e5fc5bedac05e35fad0b"
+      ],
+      [
+        "ROMs/a1060-bios-2.06.rom",
+        "eba74ad1000a5351a5d99179bf75f831ac2d2402"
+      ],
+      {
+        "dest": "ROMs/a1060-bios-2.07.rom",
+        "sha1": "0990ea8c509ead367391741df2d4542ccb9d8fb7",
+        "sha256": "34b61b406c4f72ad02e3c46f4ef042a47a7daec75bf15fc713b27d0ee4fa9e86",
+        "size": 16384,
+        "repo_path": "bios/Commodore/Amiga/expansion/a1060-bios-2.07.rom",
+        "cores": [
+          "fsuae"
+        ]
+      },
+      [
+        "ROMs/a2088-bios-3.4.rom",
+        "d1defdee1c0eae4107d81e2674915cd29d352f2e"
+      ],
+      [
+        "ROMs/a2088-bios-3.5.rom",
+        "45a2b7db6e86fe805cfef63c65c331a716a6e9e8"
+      ],
+      [
+        "ROMs/a2088-bios-3.6.1.rom",
+        "c1b707a8a62907d75299f10aa60efd1f44514b26"
+      ],
+      [
+        "ROMs/a2088t-bios-4.0-09-11-89.rom",
+        "54f7a99e2e5dbc3043f52001a4abb3b68e4832fd"
+      ],
+      [
+        "ROMs/a2088t-bios-4.0-14-11-89.rom",
+        "7929a92f25203ceaad302ddd31db55cd49b3020a"
+      ],
+      [
+        "ROMs/a2088t-bios-4.10.rom",
+        "08e3fbb728dfc51424083313373ea7a5a2c3e965"
+      ],
+      [
+        "ROMs/a2088t-bios-4.11.rom",
+        "2a3f56bce395f20346eb68c4ade7153e3e69f892"
+      ],
+      [
+        "ROMs/a2088t-bios-4.12.rom",
+        "582fa25473aa2679efcd41a5bdadf1a26a87a75f"
+      ],
+      [
+        "ROMs/a2286-bios-3.6.rom",
+        "9f5d6c78656d2fe736608644771b6d3031083264"
+      ],
+      [
+        "ROMs/a2286-bios-4.2.rom",
+        "74fdf0f8325fbc412b98c72df5095804831c46b5"
+      ],
+      [
+        "ROMs/a2386sx-bios-1.00.rom",
+        "2e127e9c8581d30c2e46404b21608e3ce935fa27"
+      ],
+      [
+        "ROMs/a2386sx-bios-1.00.03.rom",
+        "78659be45755f8bd004a101b658ae75df142ddc9"
+      ],
+      [
+        "ROMs/cyberstormmk3.rom",
+        "8adc960a086202f8de77a1eebb579036552840ad"
+      ],
+      [
+        "ROMs/cyberstormppc.rom",
+        "41f30a0acbe93d2f309f1dd2077fffa21be8f8e2"
+      ],
+      [
+        "ROMs/blizzardppc_040.rom",
+        "c9f86e18a1004e9cfe4eede2e0b399701c54323b"
+      ],
+      [
         "ROMs/Kickstarts/rom.key",
         "801bbab32e3d37386dd1636d4f1d6fa7e21d5874"
+      ],
+      [
+        "ROMs/MT-32/mt32_control.rom",
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      [
+        "ROMs/MT-32/pcm_mt32.rom",
+        "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
+      ],
+      [
+        "ROMs/MT-32/cm32l_control.rom",
+        "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
+      ],
+      [
+        "ROMs/MT-32/pcm_cm32l.rom",
+        "289cc298ad532b702461bfc738009d9ebe8025ea"
       ]
     ],
     "fury": [],
@@ -13644,6 +15118,28 @@
         "tos.img",
         "735793fdba07fe8d5295caa03484f6ef3de931f5"
       ]
+    ],
+    "hyperscanemu": [
+      {
+        "dest": "hyperscanemu/spg290.bin",
+        "sha1": "3f65f8e88b1c5e9cbc8b39bb3228ebf616aced5a",
+        "sha256": "c8526c41487b65250b24386bff5d58d5212b24450680b628f1de2a2b1c0a24e5",
+        "size": 32768,
+        "repo_path": "bios/Mattel/HyperScan/spg290.bin",
+        "cores": [
+          "hyperscanemu"
+        ]
+      },
+      {
+        "dest": "hyperscanemu/hyperscan.bin",
+        "sha1": "560cb747e7193e6781d4b8b0bd4d7b45d3d28690",
+        "sha256": "9b94dc01e0de788ccff8238caf85327badfb3a6880ab98480a4806c352fc6b9b",
+        "size": 1048576,
+        "repo_path": "bios/Mattel/HyperScan/hyperscan.bin",
+        "cores": [
+          "hyperscanemu"
+        ]
+      }
     ],
     "hypseus-singe": [
       [
@@ -14102,7 +15598,7 @@
           "ishiiruka"
         ],
         "storage": "release",
-        "release_asset": "nand.bin"
+        "release_asset": "Nintendo--Wii--nand.bin"
       },
       {
         "dest": "keys.bin",
@@ -14129,16 +15625,16 @@
     ],
     "jazz2-native": [
       [
+        "Content/gamecontrollerdb.txt",
+        "082f7534a897eeb1bfc6d6c700525bb96f3f4f21"
+      ],
+      [
         "Source/AnimsSw.j2a",
         "133392a2c638d17796c6f510cf94ec391cc4c407"
       ],
       [
         "Source/Data.j2d",
         "44a3111a139da9972a905debc549ab06a31f6d22"
-      ],
-      [
-        "Source/Plus.j2d",
-        "fcec91aa44cc235fd7df9f004b916f9557312e8d"
       ],
       [
         "Source/prince.j2e",
@@ -14273,10 +15769,6 @@
       [
         "st018.rom",
         "91383b92745cc7cc4f15409ac5bc2c2f699a43f1"
-      ],
-      [
-        "syscard3.pce",
-        "79f5ff55dd10187c7fd7b8daab0b3ffbd1f56a2c"
       ],
       [
         "bios.sms",
@@ -14754,7 +16246,7 @@
       ],
       [
         "apple2gs.zip",
-        "69cff7f1ccbd3cddb7ae887c90ca00781fd42860"
+        "9f05b659179fe66cfae9f822c266efccb91a8065"
       ],
       [
         "apple2e.zip",
@@ -20446,6 +21938,12 @@
         "10c4173c2a7eb09c6579818f72ef18fa0b6d32de"
       ]
     ],
+    "n64emu": [
+      [
+        "system/IPL.n64",
+        "bf861922dcb78c316360e3e742f4f70ff63c9bc3"
+      ]
+    ],
     "native32emu": [],
     "nicaiemu": [],
     "np2pi": [
@@ -20502,19 +22000,169 @@
         "b607707d74b5a7d3ba211825de31a8f32aec8146"
       ]
     ],
+    "odin": [
+      [
+        "odin/18wheelr.zip",
+        "3cfbb770fb5e7f86713274eb64522988b0a2e868"
+      ],
+      [
+        "odin/hikaru.zip",
+        "8ce366388c9e09c5d218d639f19d1d816b59395d"
+      ],
+      [
+        "odin/jvs13551.zip",
+        "05723a49f8f79507742cb4461743d531f580f677"
+      ],
+      [
+        "odin/mie.zip",
+        "00f43f5bf58dd79135565d52c4eea7e314ebc810"
+      ],
+      [
+        "odin/srally2.zip",
+        "e07546e2ebc18c9da9f9e9e2973ec30af0062129"
+      ],
+      [
+        "odin/tms320c31.zip",
+        "ddadaf48004421e04838506d9c07bb9cfd3625c0"
+      ],
+      [
+        "hikaru.zip",
+        "8ce366388c9e09c5d218d639f19d1d816b59395d"
+      ],
+      [
+        "mie.zip",
+        "00f43f5bf58dd79135565d52c4eea7e314ebc810"
+      ],
+      [
+        "jvs13551.zip",
+        "05723a49f8f79507742cb4461743d531f580f677"
+      ],
+      [
+        "18wheelr.zip",
+        "3cfbb770fb5e7f86713274eb64522988b0a2e868"
+      ],
+      [
+        "srally2.zip",
+        "e07546e2ebc18c9da9f9e9e2973ec30af0062129"
+      ],
+      [
+        "tms320c31.zip",
+        "ddadaf48004421e04838506d9c07bb9cfd3625c0"
+      ]
+    ],
     "openbor": [],
-    "openmsx": [
+    "openmsx-19.1": [
       [
-        "share/systemroms/NMS8245SystemROM1.08.bin",
-        "cc57c1dcd7249ea9f8e2547244592e7d97308ed0"
+        "share/systemroms/phc-70fd2_basic-bios2p.rom",
+        "e90f80a61d94c617850c415e12ad70ac41e66bb7"
       ],
       [
-        "share/systemroms/fmpac.rom",
-        "fec451b9256570a0e4869355a40329c57f40705f"
+        "share/systemroms/hb-f1xv_msx2sub.rom",
+        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
       ],
       [
-        "share/systemroms/phc-70fd2_basickun.rom",
-        "22b3191d865010264001b9d896186a9818478a6b"
+        "share/systemroms/hb-f1xv_kanjibasic.rom",
+        "dcc3a67732aa01c4f2ee8d1ad886444a4dbafe06"
+      ],
+      [
+        "share/systemroms/Sanyo_PHC-70FD2_disk.rom",
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
+      ],
+      [
+        "share/systemroms/2+FM cks-B414h.ROM",
+        "c5bfa85f7315fb11928b27a721a908c93b7d3fbf"
+      ],
+      [
+        "share/systemroms/ExpertTurbo_msx2psub.rom",
+        "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f"
+      ],
+      [
+        "share/systemroms/ExpertTurbo_fmbasic.rom",
+        "befebc916bfdb5e8057040f0ae82b5517a7750db"
+      ],
+      [
+        "share/systemroms/msxaudio13.NMS-1205.rom",
+        "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a"
+      ],
+      [
+        "share/systemroms/Generic_msxaudio.rom",
+        "7f115ff923a1cc0d1944cf280168add946fde854"
+      ],
+      [
+        "share/systemroms/Generic_msxdos22.rom",
+        "c36c9e0f96738a340381e23b4f97245388801a46"
+      ],
+      [
+        "share/systemroms/ExpertTurbo_msx2psub-fmbasic.rom",
+        "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825"
+      ],
+      [
+        "share/systemroms/fs-a1st_firmware.rom",
+        "4b84465c2faa802bfd5f772118c4d31f993f29d0"
+      ],
+      [
+        "share/systemroms/fs-a1wsx_kanjifont.rom",
+        "5aff2d9b6efc723bc395b0f96f0adfa83cc54a49"
+      ],
+      [
+        "share/systemroms/ax170_basic-bios1.rom",
+        "5e094fca95ab8e91873ee372a3f1239b9a48a48d"
+      ],
+      [
+        "share/systemroms/ax170_arabic.rom",
+        "0287b2ec897b9196788cd9f10c99e1487d7adbbb"
+      ],
+      [
+        "share/systemroms/IC125.BIN",
+        "0340707c5de2310dcf5e569b7db4c6a6a5590cb7"
+      ],
+      [
+        "share/systemroms/IC127.BIN",
+        "620a209bdfdb65a22380031fce654bd1df61def2"
+      ],
+      [
+        "share/systemroms/ax370_basic-bios2.rom",
+        "35195ab67c289a0b470883464df66bc6ea5b00d3"
+      ],
+      [
+        "share/systemroms/ax370_rom01.rom",
+        "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc"
+      ],
+      [
+        "share/systemroms/ax370_swp.rom",
+        "4b4508131dca6d811694ae6379f41364c477de58"
+      ],
+      [
+        "share/systemroms/ax370_sb.rom",
+        "8167117a003824220c36775682acbb36b3733c5e"
+      ],
+      [
+        "share/systemroms/ax370_msx2sub.rom",
+        "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c"
+      ],
+      [
+        "share/systemroms/ax370_painter.rom",
+        "1c9a5867d39f6f02a0a4ef291904623e2521c2c5"
+      ],
+      [
+        "share/systemroms/nia-2001_firmware.rom",
+        "d51eb5bdce84c23d3279b99e282ba1605f2bb80b"
+      ],
+      [
+        "share/systemroms/nia-2001_kanjifont.rom",
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      [
+        "share/systemroms/vg8020_basic-bios1.rom",
+        "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+      ],
+      [
+        "share/systemroms/perfect_msx1_basic-bios1.rom",
+        "e998f0c441f4f1800ef44e42cd1659150206cf79"
+      ],
+      [
+        "share/systemroms/perfect_msx1_arabic.rom",
+        "29a9169b605b5881e4a15fcfd65209a4e8679285"
       ],
       [
         "share/systemroms/yrw801.rom",
@@ -20525,16 +22173,12 @@
         "f4433752d3bf876bfefb363c749d4d2e08a218b6"
       ],
       [
-        "share/systemroms/fs-a1wsx_fmbasic.rom",
+        "share/systemroms/hb-f1xv_fmbasic.rom",
         "aad42ba4289b33d8eed225d42cea930b7fc5c228"
       ],
       [
-        "share/systemroms/fs-a1wsx_msx2psub.rom",
-        "fe0254cbfc11405b79e7c86c7769bd6322b04995"
-      ],
-      [
-        "share/systemroms/fs-a1wsx_kanjibasic.rom",
-        "dcc3a67732aa01c4f2ee8d1ad886444a4dbafe06"
+        "share/systemroms/phc-70fd2_basickun.rom",
+        "22b3191d865010264001b9d896186a9818478a6b"
       ],
       [
         "share/systemroms/fs-a1wsx_disk.rom",
@@ -20545,12 +22189,24 @@
         "3330d9b6b76e3c4ccb7cf252496ed15d08b95d3f"
       ],
       [
-        "share/systemroms/fs-a1wsx_kanjifont.rom",
-        "5aff2d9b6efc723bc395b0f96f0adfa83cc54a49"
+        "share/systemroms/nms8245_basic-bios2.rom",
+        "6103b39f1e38d1aa2d84b1c3219c44f1abb5436e"
+      ],
+      [
+        "share/systemroms/nms8250_msx2sub.rom",
+        "5c1f9c7fb655e43d38e5dd1fcc6b942b2ff68b02"
+      ],
+      [
+        "share/systemroms/fmpac.rom",
+        "9d789166e3caf28e4742fe933d962e99618c633d"
+      ],
+      [
+        "share/systemroms/nms8250_disk.rom",
+        "c3efedda7ab947a06d9345f7b8261076fa7ceeef"
       ],
       [
         "share/systemroms/fs-a1gt_firmware.rom",
-        "e779c338eb91a7dea3ff75f3fde76b8af22c4a3a"
+        "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea"
       ],
       [
         "share/systemroms/ide250.dat",
@@ -20561,28 +22217,292 @@
         "15df3303fcb0204c4f9cffe371220b66b65b944d"
       ],
       [
-        "share/systemroms/COLECO.ROM",
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      [
-        "share/systemroms/svi-3x8_v111.rom",
-        "10349ce675f6d6d47f0976e39cb7188eba858d89"
-      ],
-      [
         "share/systemroms/px-7_basic-bios1.rom",
         "302afb5d8be26c758309ca3df611ae69cced2821"
       ],
       [
-        "share/systemroms/px-7_pbasic.rom",
-        "665d805f96616e1037f1823050657b7849899283"
+        "share/systemroms/hb-75p_basic-bios1.rom",
+        "8963fc041975f31dc2ab1019cfdd4967999de53e"
+      ],
+      [
+        "share/systemroms/v-25_basic-bios2.rom",
+        "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
+      ],
+      [
+        "share/systemroms/v-25_msx2sub.rom",
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      [
+        "share/systemroms/v-30f_disk.rom",
+        "33117c47543a4eb00392cb9ff4e503004999a97a"
+      ],
+      [
+        "share/systemroms/v-8_basic-bios1.rom",
+        "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c"
+      ],
+      [
+        "share/systemroms/mx-15_basic-bios1.rom",
+        "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972"
+      ],
+      [
+        "share/systemroms/ExpertTurbo_basic-bios2p.rom",
+        "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9"
+      ],
+      [
+        "share/systemroms/COLECO.ROM",
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      [
+        "share/systemroms/cpc-300_basic-bios2.rom",
+        "affa3c5cd8db79a1450ad8a7f405a425b251653d"
+      ],
+      [
+        "share/systemroms/cpc-300_hangul.rom",
+        "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef"
+      ],
+      [
+        "share/systemroms/cpc-300_msx2sub.rom",
+        "fb51c505adfbc174df94289fa894ef969f5357bc"
+      ],
+      [
+        "share/systemroms/cpc-300e_msx2sub.rom",
+        "09f7d788698a23aa7eec140237e907d4c37cbfe0"
+      ],
+      [
+        "share/systemroms/cpc-400s_hangulfont.rom",
+        "22d5f4e522250dc5eb17e15b68f4a51bb752cba1"
+      ],
+      [
+        "share/systemroms/CPC-400S.U38",
+        "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347"
+      ],
+      [
+        "share/systemroms/CPC-400S.U44",
+        "6b640c1d8cbeda6ca7d6facd16a206b62e059eee"
+      ],
+      [
+        "share/systemroms/cpc-51_basic-bios.rom",
+        "a08a940aa87313509e00bc5ac7494d53d8e03492"
+      ],
+      [
+        "share/systemroms/CPC64122.ROM",
+        "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2"
+      ],
+      [
+        "share/systemroms/dpc-100_basic-bios1.rom",
+        "171b587bd5a947a13f3114120b6e7baca3b57d78"
+      ],
+      [
+        "share/systemroms/dpc-100_hangul.rom",
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
+      ],
+      [
+        "share/systemroms/daewoo_dpc-200fr_basic-bios1.rom",
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      [
+        "share/systemroms/uk1msx048.ic37",
+        "7f8c94cb8913db32a696dec80ffc78e46693f1b7"
+      ],
+      [
+        "share/systemroms/uk2msx058.ic6",
+        "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62"
+      ],
+      [
+        "share/systemroms/bruc100_1_basic-bios1.rom",
+        "3abca440cba16ac5e162b602557d30169f77adab"
+      ],
+      [
+        "share/systemroms/bruc100_1_firmware.rom",
+        "e4ffe02abbda17986cb161c332e9e54d24fd053c"
+      ],
+      [
+        "share/systemroms/bruc100_2_basic-bios1.rom",
+        "88611b54cdbb79aa5380570f3dfef8b3a1cc2057"
+      ],
+      [
+        "share/systemroms/bruc100_2_firmware.rom",
+        "85ab6946950d4e329d5703b5defcce46cd96a50e"
+      ],
+      [
+        "share/systemroms/fc-80u_hangul.rom",
+        "58dbe73ae80c2c409e766c3ace730ecd7bec89d0"
+      ],
+      [
+        "share/systemroms/expert_ddplus_basic-bios1.rom",
+        "d6720845928ee848cfa88a86accb067397685f02"
+      ],
+      [
+        "share/systemroms/cf-3300_disk.rom",
+        "f1525de4e0b60a6687156c2a96f8a8b2044b6c56"
+      ],
+      [
+        "share/systemroms/expert_plus_demo.rom",
+        "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b"
+      ],
+      [
+        "share/systemroms/expert_1.0_basic-bios1.rom",
+        "ef3e010eb57e4476700a3bbff9d2119ab3acdf62"
+      ],
+      [
+        "share/systemroms/mb-h1_firmware.rom",
+        "3e005832138ffde8b1c36025754f81c2112b236d"
+      ],
+      [
+        "share/systemroms/mb-h2_firmware.rom",
+        "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b"
+      ],
+      [
+        "share/systemroms/mb-h3_firmware.rom",
+        "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c"
+      ],
+      [
+        "share/systemroms/ml-f120_firmware.rom",
+        "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560"
+      ],
+      [
+        "share/systemroms/ml-fx1_basic-bios1.rom",
+        "0cbe0df4af45e8f531e9c761403ac9e71808f20c"
+      ],
+      [
+        "share/systemroms/ml-g10_basic-bios2.rom",
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      [
+        "share/systemroms/ml-g10_firmware.rom",
+        "789bb6cdb2d1ed0348f36336da11b149d74e4d9f"
+      ],
+      [
+        "share/systemroms/ml-g1_es_basic-bios2.rom",
+        "e4fdf518a8b9c8ab4290c21b83be2c347965fc24"
+      ],
+      [
+        "share/systemroms/ml-g1_es_msx2sub.rom",
+        "1e9a955943aeea9b1807ddf1250ba6436d8dd276"
+      ],
+      [
+        "share/systemroms/ml-g1_paint.rom",
+        "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6"
+      ],
+      [
+        "share/systemroms/ml-g30m1_disk.rom",
+        "f7c3ac138918a493eb91628ed88cf37999059579"
+      ],
+      [
+        "share/systemroms/ml-g30m2_disk.rom",
+        "6069d63c68b03fa56de040fb5f52eeadbffe2a2c"
+      ],
+      [
+        "share/systemroms/ml-g30m2_rs232.rom",
+        "782e54cf88eb4a974631eaa707aad97d3eb1ea14"
+      ],
+      [
+        "share/systemroms/ml-g3_es_disk.rom",
+        "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6"
+      ],
+      [
+        "share/systemroms/ml-g3_es_rs232.rom",
+        "b1ac74c2550d553579c1176f5dfde814218ec311"
       ],
       [
         "share/systemroms/cf-3300_basic-bios1.rom",
         "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
       ],
       [
-        "share/systemroms/cf-3300_disk.rom",
-        "f1525de4e0b60a6687156c2a96f8a8b2044b6c56"
+        "share/systemroms/fs-5500_kanjifont.rom",
+        "9ed3ab6d893632b9246e91b412cd5db519e7586b"
+      ],
+      [
+        "share/systemroms/fs-4000_basic-bios1.rom",
+        "df48902f5f12af8867ae1a87f255145f0e5e0774"
+      ],
+      [
+        "share/systemroms/fs-4000_msxword.rom",
+        "931d6318774bd495a32ec3dabf8d0edfc9913324"
+      ],
+      [
+        "share/systemroms/fs-4000_kanjibasic.rom",
+        "77bd67d5d10d459d343e79eafcd8e17eb0f209dd"
+      ],
+      [
+        "share/systemroms/fs-4500_msxbunse.rom",
+        "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91"
+      ],
+      [
+        "share/systemroms/fs-4500_msxbudic.rom",
+        "1ebb06062428fcdc66808a03761818db2bba3c73"
+      ],
+      [
+        "share/systemroms/fs-4500_wordfont.rom",
+        "3ce8e35790eb4689b21e14c7ecdd4b63943ee158"
+      ],
+      [
+        "share/systemroms/fs-4500_msxjusho.rom",
+        "6442c1c5cece64c6dae90cc6ae3675f070d93e06"
+      ],
+      [
+        "share/systemroms/fs-4500_msxword1.rom",
+        "3f047469b62d93904005a0ea29092e892724ce0b"
+      ],
+      [
+        "share/systemroms/fs-4500_kanjibasic1.rom",
+        "df07e89fa0b1c7874f9cdf184c136f964fea4ff4"
+      ],
+      [
+        "share/systemroms/fs-4500_msxword2.rom",
+        "4c8ea05c09b40c41888fa18db065575a317fda16"
+      ],
+      [
+        "share/systemroms/fs-4500_kanjibasic2.rom",
+        "c63db26660da96af56f8a7d3ea18544b9ae5a37c"
+      ],
+      [
+        "share/systemroms/fs-pw1_kanjifont.rom",
+        "5e872d5853698731a0ed22fb72dbcdfd59cd19c3"
+      ],
+      [
+        "share/systemroms/fs-4600f_kanjifont12.rom",
+        "a7a23dc01314e88381eee88b4878b39931ab4818"
+      ],
+      [
+        "share/systemroms/hb-f1xd_msx2sub.rom",
+        "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
+      ],
+      [
+        "share/systemroms/fs-4600f_wordfont1.rom",
+        "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e"
+      ],
+      [
+        "share/systemroms/fs-5500_kanjibasic.rom",
+        "3a9a942ed888dd641cddf8deada1879c454df3c6"
+      ],
+      [
+        "share/systemroms/fs-4600f_wordfont2.rom",
+        "02155fc25c9bd23e1654fe81c74486351e1ecc28"
+      ],
+      [
+        "share/systemroms/fs-4600f_msxword.rom",
+        "005794c10a4237de3907ba4a44d436078d3c06c2"
+      ],
+      [
+        "share/systemroms/fs-4600f_disk.rom",
+        "073feb8bb645d935e099afaf61e6f04f52adee42"
+      ],
+      [
+        "share/systemroms/fs-4700f_msxword1.rom",
+        "f5af1d2a8bcf247f78847e1a9d995e581df87e8e"
+      ],
+      [
+        "share/systemroms/fs-4700f_disk.rom",
+        "78cd7f847e77fd8cd51a647efb2725ba93f4c471"
+      ],
+      [
+        "share/systemroms/fs-5000f2_basic-bios2.rom",
+        "59967765d6e9328909dee4dac1cbe4cf9d47d315"
+      ],
+      [
+        "share/systemroms/fs-5000f2_setuprtc.rom",
+        "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86"
       ],
       [
         "share/systemroms/fs-5500_basic-bios2.rom",
@@ -20593,40 +22513,204 @@
         "4be8371f3b03e70ddaca495958345f3c4f8e2d36"
       ],
       [
-        "share/systemroms/fs-5500_kanjibasic.rom",
-        "3a9a942ed888dd641cddf8deada1879c454df3c6"
-      ],
-      [
-        "share/systemroms/fs-5500_kanjifont.rom",
-        "9ed3ab6d893632b9246e91b412cd5db519e7586b"
-      ],
-      [
         "share/systemroms/fs-5500_superimp.rom",
         "b677a861b67e8763a11d5dcf52416b42493ade57"
       ],
       [
-        "share/systemroms/nms8245_basic-bios2.rom",
-        "6103b39f1e38d1aa2d84b1c3219c44f1abb5436e"
+        "share/systemroms/cf-2700_basic-bios1_german.rom",
+        "69bf27b610e11437dad1f7a1c37a63179a293d12"
+      ],
+      [
+        "share/systemroms/cf-2700_basic-bios1_gb.rom",
+        "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3"
+      ],
+      [
+        "share/systemroms/Panasonic_FS-A1_firmware.rom",
+        "7bbe3f355d3129592268ae87f40ea7e3ced88f98"
+      ],
+      [
+        "share/systemroms/fs-a1_deskpac1.rom",
+        "63098f27beac9eca6b39d837d2a552395df33fe1"
+      ],
+      [
+        "share/systemroms/fs-a1_deskpac2.rom",
+        "7f5b76605e3d898cc4b5aacf1d7682b82fe84353"
+      ],
+      [
+        "share/systemroms/DA1024D0365R.rom",
+        "9a62d7a5ccda974261f7c0600476d85e10deb99b"
+      ],
+      [
+        "share/systemroms/fs-a1fm_msx2sub.rom",
+        "d552319a19814494e3016de4b8f010e8f7b97e02"
+      ],
+      [
+        "share/systemroms/fs-a1fm_firmware.rom",
+        "716952eab41077f18e6835d11caad6761b17d400"
+      ],
+      [
+        "share/systemroms/fs-a1fm_disk.rom",
+        "141e61cc8e0e51382e508fbd77a34b778a4f8444"
+      ],
+      [
+        "share/systemroms/fs-a1fx_kanjifont.rom",
+        "e0e99cd91e88ce2676445663f832c835d74d6fd4"
+      ],
+      [
+        "share/systemroms/fs-a1fx_IC16.rom",
+        "623cbca109b6410df08ee7062150a6bda4b5d5d4"
+      ],
+      [
+        "share/systemroms/hbi-j1_kanjibasic.rom",
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      [
+        "share/systemroms/fs-a1fx_disk.rom",
+        "bb59c849898d46a23fdbd0cc04ab35088e74a18d"
+      ],
+      [
+        "share/systemroms/fs-a1wsx_fmbasic.rom",
+        "6354ccc5c100b1c558c9395fa8c00784d2e9b0a3"
+      ],
+      [
+        "share/systemroms/NMS8245SystemROM1.08.bin",
+        "cc57c1dcd7249ea9f8e2547244592e7d97308ed0"
+      ],
+      [
+        "share/systemroms/NMS8245SystemROM1.06.bin",
+        "b746192dc333eaf2a725a44777303808a3649d63"
+      ],
+      [
+        "share/systemroms/NMS8245SystemROM1.05.bin",
+        "816ceb21088b116ec34be0ff869d02222b525e58"
       ],
       [
         "share/systemroms/nms8245_msx2sub.rom",
         "5c1f9c7fb655e43d38e5dd1fcc6b942b2ff68b02"
       ],
       [
-        "share/systemroms/nms8245_disk.rom",
-        "58ba1887e8fd21c912b6859cae6514bd874ffcca"
+        "share/systemroms/7e6a267e/NMS8245SystemROM1.05.bin",
+        "7e6a267e1a3e075dcdad3669b651b1050f6375ac"
       ],
       [
-        "share/systemroms/vg8020_basic-bios1.rom",
-        "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+        "share/systemroms/nms8245_disk.rom",
+        "b484c8fa4549b79cff976001ac4beb19abf7cfb5"
+      ],
+      [
+        "share/systemroms/c3efedda/nms8250_disk.rom",
+        "c3efedda7ab947a06d9345f7b8261076fa7ceeef"
+      ],
+      [
+        "share/systemroms/8625c6b6/nms8250_disk.rom",
+        "c3efedda7ab947a06d9345f7b8261076fa7ceeef"
+      ],
+      [
+        "share/systemroms/hb-f700p_basic-bios2.rom",
+        "0de3c802057560560a03d7965fcc4cff69f8575c"
+      ],
+      [
+        "share/systemroms/vg8230_msx2sub.rom",
+        "3288894e1be6af705871499b23c85732dbc40993"
+      ],
+      [
+        "share/systemroms/px-7_pbasic.rom",
+        "665d805f96616e1037f1823050657b7849899283"
+      ],
+      [
+        "share/systemroms/hb-f1xd_basic-bios2.rom",
+        "4ce41fcc1a603411ec4e99556409c442078f0ecf"
+      ],
+      [
+        "share/systemroms/phc-28p_basic-bios1.rom",
+        "38a645febd0e0fe86d594f27c2d14be995acc730"
+      ],
+      [
+        "share/systemroms/phc-35j_kanjifont.rom",
+        "84a645becec0a25d3ab7a909cde1b242699a8662"
+      ],
+      [
+        "share/systemroms/Japanese MSX-Write (1986) (Ascii) (J).rom",
+        "4180544158a57c99162269e33e4f2c77c9fce84e"
+      ],
+      [
+        "share/systemroms/hb-75p_firmware.rom",
+        "b262aedc71b445303f84efe5e865cbb71fd7d952"
+      ],
+      [
+        "share/systemroms/hb-f1xd_disk.rom",
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      [
+        "share/systemroms/hb-f1xv_kanjifont.rom",
+        "218d91eb6df2823c924d3774a9f455492a10aecb"
+      ],
+      [
+        "share/systemroms/Sony_HB-F1XV.rom",
+        "f2a1d326d72d4c70ea214d7883838de8847a82b7"
+      ],
+      [
+        "share/systemroms/hb-f1xdj_basic-bios2p.rom",
+        "e2fbd56e42da637609d23ae9df9efd1b4241b18a"
+      ],
+      [
+        "share/systemroms/hb-f1xv.rom",
+        "ade0c5ba5574f8114d7079050317099b4519e88f"
+      ],
+      [
+        "share/systemroms/hb-f1xdj_disk.rom",
+        "12f2cc79b3d09723840bae774be48c0d721ec1c6"
+      ],
+      [
+        "share/systemroms/hb-f1xv_basic-bios2p.rom",
+        "174c9254f09d99361ff7607630248ff9d7d8d4d6"
+      ],
+      [
+        "share/systemroms/hb-f1xv_disk.rom",
+        "5a4e7dbbfb759109c7d2a3b38bda9c60bf6ffef5"
+      ],
+      [
+        "share/systemroms/hb-f700f_basic-bios2.rom",
+        "3926cdd91fa89657a811463e48cfbdb350676e51"
+      ],
+      [
+        "share/systemroms/hb-f700f_msx2sub.rom",
+        "792e6b2814ab783d06c7576c1e3ccd6a9bbac34a"
+      ],
+      [
+        "share/systemroms/hb-f700p_msx2sub.rom",
+        "24624c5fa3a8069b1d865cdea8a029f15c1955ea"
+      ],
+      [
+        "share/systemroms/hb-f700p_disk.rom",
+        "3376cf9dd2b1ac9b41bf6bf6598b33136e86f9d5"
+      ],
+      [
+        "share/systemroms/hb-f700s_basic-bios2.rom",
+        "4811956f878c3e03da46317f787cdc4bebc86f47"
+      ],
+      [
+        "share/systemroms/hb-f700s_disk.rom",
+        "3376cf9dd2b1ac9b41bf6bf6598b33136e86f9d5"
+      ],
+      [
+        "share/systemroms/hbi-232.rom",
+        "b2776159a7b92d74308b434a6b3e5feba161e2b7"
+      ],
+      [
+        "share/systemroms/svi-3x8_v10.rom",
+        "07758272df475e5e06187aa3574241df1b14035b"
+      ],
+      [
+        "share/systemroms/svi-3x8_v111.rom",
+        "10349ce675f6d6d47f0976e39cb7188eba858d89"
+      ],
+      [
+        "share/systemroms/svi-728_se_basic-bios1.rom",
+        "87f4d0fa58cfe9cef818a3185df2735e6da6168c"
       ],
       [
         "share/systemroms/svi-738_basic-bios1.rom",
         "c53b3f2c00f31683914f7452f3f4d94ae2929c0d"
-      ],
-      [
-        "share/systemroms/svi-738_se_basic-bios1.rom",
-        "87f4d0fa58cfe9cef818a3185df2735e6da6168c"
       ],
       [
         "share/systemroms/svi-738_rs232.rom",
@@ -20635,6 +22719,246 @@
       [
         "share/systemroms/svi-738_disk.rom",
         "99a40266bc296cef1d432cb0caa8df1a7e570be4"
+      ],
+      [
+        "share/systemroms/svi-738_se_basic-bios1.rom",
+        "87f4d0fa58cfe9cef818a3185df2735e6da6168c"
+      ],
+      [
+        "share/systemroms/hx-10_basic-bios1.rom",
+        "4dad9de7c28b452351cc12910849b51bd9a37ab3"
+      ],
+      [
+        "share/systemroms/msx-write_ii_kanjifont.rom",
+        "f4dba5ba267b5dd1a35eb74a6ec4fd4d5ca9a1b4"
+      ],
+      [
+        "share/systemroms/sfg-05.rom",
+        "6680d7118d85418813f1db9449bf3e20942b16da"
+      ],
+      [
+        "share/systemroms/ax350ii_painter.rom",
+        "ace202e87337fbc54fea21e22c0b3af0abe6f4ae"
+      ],
+      [
+        "share/systemroms/ax350ii_msx2sub.rom",
+        "ebb76f9061e875365023523607db610f2eda1d26"
+      ],
+      [
+        "share/systemroms/sfg-01.rom",
+        "49a1750c10e407293af6bce27a02e99307ceba12"
+      ],
+      [
+        "share/systemroms/6680d711/sfg-05.rom",
+        "6680d7118d85418813f1db9449bf3e20942b16da"
+      ],
+      [
+        "share/systemroms/yis-503iiir_basic-bios2.rom",
+        "0f851ee7a1cf79819f61cc89e9948ee72a413802"
+      ],
+      [
+        "share/systemroms/yis-503iiir_msx2sub.rom",
+        "03bf6d2ac86f5c9ab618e155442787c700f99fed"
+      ],
+      [
+        "share/systemroms/yis805-128r2_painter.rom",
+        "7fd2a28c4fdaeb140f3c8c8fb90271b1472c97b9"
+      ],
+      [
+        "share/systemroms/msx-write_kanjifont.rom",
+        "fc71561a64f73da0e0043d256f67fd18d7fc3a7f"
+      ],
+      [
+        "share/systemroms/Japanese MSX-Write II (1988) (Ascii) (J).rom",
+        "9afdee40e7b243f99cc50dd1ad710ab0928dd820"
+      ],
+      [
+        "share/systemroms/ascii_msxdos22.rom",
+        "42f4e3360eb134857b0efa82c1abedf342680124"
+      ],
+      [
+        "share/systemroms/avt_dpf-550_disk.rom",
+        "633ad62599361bbb8ba6803cdcfaa14c54521c43"
+      ],
+      [
+        "share/systemroms/hddrom.rom",
+        "11bd12a95142185d18659ccf74748fc1bb20c60d"
+      ],
+      [
+        "share/systemroms/msxaudio12pre4a.rom",
+        "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a"
+      ],
+      [
+        "share/systemroms/carnivore2.rom",
+        "1b315d4168ee3a6452589aaa50463193e438760a"
+      ],
+      [
+        "share/systemroms/fmpak.rom",
+        "19bf90b8d2e695ffad61fff6f47f7fcda2f24a1d"
+      ],
+      [
+        "share/systemroms/ddx_3.0.rom",
+        "124126cee840e43c7668c11c2bec2f34b3d00c68"
+      ],
+      [
+        "share/systemroms/chakkari.rom",
+        "aa98b0822d768acb73ab729d736c8fb682685492"
+      ],
+      [
+        "share/systemroms/novaxis.rom",
+        "352ec8c99fe1397a88ecb3aee6dbb4d121c818e9"
+      ],
+      [
+        "share/systemroms/ct-80e.rom",
+        "e89eb87f295a2c93688265c4f6f25a9ccb4e3697"
+      ],
+      [
+        "share/systemroms/1c79c8fc/ide250.dat",
+        "1c79c8fcfd661394f91be94b218955c84cabd742"
+      ],
+      [
+        "share/systemroms/Konami EC-701 program.rom",
+        "4cc5be7536c11a89b5ec736a62a2b832361cd23d"
+      ],
+      [
+        "share/systemroms/Konami EC-701 dictionary.rom",
+        "661c7261dc261e9ef2106755946f95d8b9b699b4"
+      ],
+      [
+        "share/systemroms/megaflashrom_scc+_sd.rom",
+        "1621f623b834dc57cb2983f30b36bcc3ac56cafd"
+      ],
+      [
+        "share/systemroms/mr512.rom",
+        "f0abc38f345c05e2112079239d09f25fb08a7c56"
+      ],
+      [
+        "share/systemroms/cdx-2.rom",
+        "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89"
+      ],
+      [
+        "share/systemroms/ml-30dc.rom",
+        "658bc7cd4b19bd5face14f09e4e2904157a5c298"
+      ],
+      [
+        "share/systemroms/msxdos22.rom",
+        "c36c9e0f96738a340381e23b4f97245388801a46"
+      ],
+      [
+        "share/systemroms/mu-pack.rom",
+        "e88ca790ab58e7709cd99cbbb23ff7d33631b71f"
+      ],
+      [
+        "share/systemroms/NEOSC.ROM",
+        "2a3d953a423fa513f0d26a8bf0bd50664688868c"
+      ],
+      [
+        "share/systemroms/NEOSV.ROM",
+        "20100697cc10c3a1e49d371bf647fed9c47c4d04"
+      ],
+      [
+        "share/systemroms/nowindDos2.rom",
+        "1d4c09166755c6569ff0ed3878bbf1b22d7e3864"
+      ],
+      [
+        "share/systemroms/msxaudio13.OPL3_mono.rom",
+        "b344b5b7988f459354a2db49d7d339ceeee7d864"
+      ],
+      [
+        "share/systemroms/msxaudio13.OPL3_stereo.rom",
+        "9c924cc79b17cfe468fc7c969868be86ccbe9d46"
+      ],
+      [
+        "share/systemroms/fs-ca1.rom",
+        "36d47cf70618fdb460f97a8ceb75013ec4529063"
+      ],
+      [
+        "share/systemroms/fs-fd1a.rom",
+        "a2f70f911ccaa6831008bd473e92a3f0eb1e8b0f"
+      ],
+      [
+        "share/systemroms/nms1200_6.rom",
+        "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d"
+      ],
+      [
+        "share/systemroms/nms1205.rom",
+        "c7463e1fd0433c5d41b70670d6c10fd781b66426"
+      ],
+      [
+        "share/systemroms/vy0010.rom",
+        "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473"
+      ],
+      [
+        "share/systemroms/ROM_Hunter_Mk2.rom",
+        "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
+      [
+        "share/systemroms/rs232.rom",
+        "4e9384c9d137f0ab65ffc5a78f04cd8c9df6c8b7"
+      ],
+      [
+        "share/systemroms/mfd-001_disk.rom",
+        "bb72819da1160bc375fa3623f2d0a5424d08c89b"
+      ],
+      [
+        "share/systemroms/mrs-001.rom",
+        "41c4810ec56ed0f61e0fc8b355d2aae91de12d99"
+      ],
+      [
+        "share/systemroms/sensor-kid.rom",
+        "794aca3c2136933f1fe6405e56e0ce7fdbb10385"
+      ],
+      [
+        "share/systemroms/hb3600_disk.rom",
+        "608e8e9ab91c67f7015a67ea12f52ea3b0d609cd"
+      ],
+      [
+        "share/systemroms/hbd-50.rom",
+        "2144036d6573d666143e890e5413956bfe8f66c5"
+      ],
+      [
+        "share/systemroms/hbk-30.rom",
+        "ba83a80a0041e3a8fb5c075a9b4a29ee92255d62"
+      ],
+      [
+        "share/systemroms/svi-707_disk.rom",
+        "a337c9aede83cf684339f61a80468e73af31ebeb"
+      ],
+      [
+        "share/systemroms/svi-707_cpm.rom",
+        "2cb1c373753d792b75609d81d57719d545c63c41"
+      ],
+      [
+        "share/systemroms/Nextor-2.1.1.SunriseIDE.ROM",
+        "61cba1680ac6cb448dc3e8c710a43f4e7ab49457"
+      ],
+      [
+        "share/systemroms/dpf-550_disk.rom",
+        "d9c82e091b5fa1b5ee9b7f012f0084611762eb93"
+      ],
+      [
+        "share/systemroms/TDC600.rom",
+        "29cacf13e45447a9e6d336483935ccb44b3b2d5d"
+      ],
+      [
+        "share/systemroms/Tecall_MSX_RAMFILE_TM220.rom",
+        "2ba40f6520e3045326a985956f7d32ff6d7cd99a"
+      ],
+      [
+        "share/systemroms/hx-f101pe.rom",
+        "b88c507720a0617a27141c329755de1a48b89deb"
+      ],
+      [
+        "share/systemroms/hx-mu900.rom",
+        "0d246b0e3edc63803fcce861ea07eadf29dc488c"
+      ],
+      [
+        "share/systemroms/fd-03.rom",
+        "5a5cc35ffb7f78ef440df9548c7360ab56719c5a"
+      ],
+      [
+        "share/systemroms/FD-051.BIN",
+        "4b08a057e5863ade179dcf8bc9377e90940e6d61"
       ]
     ],
     "openttd": [],
@@ -22044,7 +24368,113 @@
       [
         "sc55-roms/scb55-v2.00/rom2.bin",
         "84d063df8afd13b88498eafb96c7346049d379bc"
-      ]
+      ],
+      [
+        "mt32-roms/ctrl_mt32_1_04.rom",
+        "5a5cb5a77d7d55ee69657c2f870416daed52dea7"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_1_05.rom",
+        "e17a3a6d265bf1fa150312061134293d2b58288c"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_1_06.rom",
+        "a553481f4e2794c10cfe597fef154eef0d8257de"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_1_07.rom",
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_bluer.rom",
+        "7b8c2a5ddb42fd0732e2f22b3340dcf5360edf92"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_2_03.rom",
+        "5837064c9df4741a55f7c4d8787ac158dff2d3ce"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_2_04.rom",
+        "2c16432b6c73dd2a3947cba950a0f4c19d6180eb"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_2_06.rom",
+        "2869cf4c235d671668cfcb62415e2ce8323ad4ed"
+      ],
+      [
+        "mt32-roms/ctrl_mt32_2_07.rom",
+        "47b52adefedaec475c925e54340e37673c11707c"
+      ],
+      [
+        "mt32-roms/ctrl_cm32l_1_00.rom",
+        "73683d585cd6948cc19547942ca0e14a0319456d"
+      ],
+      [
+        "mt32-roms/ctrl_cm32l_1_02.rom",
+        "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
+      ],
+      [
+        "mt32-roms/ctrl_cm32ln_1_00.rom",
+        "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
+      ],
+      [
+        "mt32-roms/pcm_mt32.rom",
+        "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
+      ],
+      [
+        "mt32-roms/pcm_cm32l.rom",
+        "289cc298ad532b702461bfc738009d9ebe8025ea"
+      ],
+      {
+        "dest": "FONTS/roman.ttf",
+        "sha1": "d9d9ad4ba85fcd9dbe69e7866613756f1dbb4e97",
+        "sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86",
+        "size": 330412,
+        "repo_path": "bios/Other/dosbox-x/FONTS/roman.ttf",
+        "cores": [
+          "rust_dos"
+        ]
+      },
+      {
+        "dest": "FONTS/sansserif.ttf",
+        "sha1": "2c5cb7cfa19eea5d90c375dc0f9f8e502ea97f0c",
+        "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
+        "size": 275572,
+        "repo_path": "bios/Other/dosbox-x/FONTS/sansserif.ttf",
+        "cores": [
+          "rust_dos"
+        ]
+      },
+      {
+        "dest": "FONTS/courier.ttf",
+        "sha1": "9c5be4c1f151257798602aa74a7937dcead5db1f",
+        "sha256": "6715838c52f813f3821549d3f645db9a768bd6f3a43d8f85a89cb6875a546c61",
+        "size": 302688,
+        "repo_path": "bios/Other/dosbox-x/FONTS/courier.ttf",
+        "cores": [
+          "rust_dos"
+        ]
+      },
+      {
+        "dest": "FONTS/script.ttf",
+        "sha1": "e1f0296ed8f9e912fbafa652c752af613a7e1111",
+        "sha256": "2e131823861483b966f87ca23063ba6f3c0cecf9ac5d785d71ed1710dab477d5",
+        "size": 69876,
+        "repo_path": "bios/Other/dosbox-x/FONTS/script.ttf",
+        "cores": [
+          "rust_dos"
+        ]
+      },
+      {
+        "dest": "FONTS/ocra.ttf",
+        "sha1": "ba06d81504a4d769dcd4dd9282443d7946fe3fda",
+        "sha256": "2b058a75ff9336c703e48b618ef759906dc9e37712e27698f74aa3ec0b949346",
+        "size": 55400,
+        "repo_path": "bios/Other/dosbox-x/FONTS/ocra.ttf",
+        "cores": [
+          "rust_dos"
+        ]
+      }
     ],
     "samcoupe": [],
     "scummvm-sdl1": [
@@ -45289,84 +47719,178 @@
     "srb2": [],
     "stella": [
       {
-        "dest": "KVS1.WAV",
-        "sha1": "b094c2c1fca81a0e531e0541f302346150ec4604",
-        "sha256": "8bf8d878db407cc81b4c8a05069d3aa35e0e7bff803112d4d0eba637d60fe12c",
-        "size": 3436329,
-        "repo_path": "bios/Atari/2600/KVS1.WAV",
+        "dest": "SCBIOS.zip",
+        "sha1": "7585559a1723c2b37e654bc7f28af782e6361194",
+        "sha256": "2d1dfad5424c42ece304004505a3e0e483bbb64094c96c7e4b6f1577aa5ac30f",
+        "size": 3472,
+        "repo_path": "bios/Atari/2600/SCBIOS.zip",
         "cores": [
           "stella"
         ]
       },
       {
-        "dest": "KVS2.WAV",
-        "sha1": "8b83b2eea01b3e08ceb885aeb153d4084bddb63c",
-        "sha256": "d031b9534ba75d870365657f578ed18c0cc513ebe9b253be7d80114c7ae4210d",
-        "size": 2086275,
-        "repo_path": "bios/Atari/2600/KVS2.WAV",
-        "cores": [
-          "stella"
-        ]
-      },
-      {
-        "dest": "KVS3.WAV",
-        "sha1": "86896a1e272d8715489de9b407f0b8a42f82d4a0",
-        "sha256": "4e47d32533feebfa9625ea818183edcd519b8cb6516bf3db11dc9a01ada6878b",
-        "size": 3720920,
-        "repo_path": "bios/Atari/2600/KVS3.WAV",
-        "cores": [
-          "stella"
-        ]
-      },
-      {
-        "dest": "KVB1.WAV",
-        "sha1": "6a582aebcefd6e2a97bdd8968202aab9851a889c",
-        "sha256": "968937d09e17ca059cdc5f092161ba172c56ff31bc945e381638c79bf7a7e4e2",
-        "size": 4219542,
-        "repo_path": "bios/Atari/2600/KVB1.WAV",
-        "cores": [
-          "stella"
-        ]
-      },
-      {
-        "dest": "KVB2.WAV",
-        "sha1": "60a425c6bde3226ab731995562716321be20fc49",
-        "sha256": "6ac885493469e68992b0d272264b4b0947e7d6a5c6fd0170c65299acc386c122",
-        "size": 9593878,
-        "repo_path": "bios/Atari/2600/KVB2.WAV",
-        "cores": [
-          "stella"
-        ]
-      },
-      {
-        "dest": "KVB3.WAV",
-        "sha1": "5e34125c4d6c209b21d1c892f3df0ec1644fd0d8",
-        "sha256": "76acf3b4e607cc851c625d455ced2b099dc394460d8716c02420904960842e34",
-        "size": 7676992,
-        "repo_path": "bios/Atari/2600/KVB3.WAV",
-        "cores": [
-          "stella"
-        ]
-      },
-      {
-        "dest": "KVSHARED.WAV",
-        "sha1": "9adf10cdf1de833b194c7d8797ad1f041ad98dd3",
-        "sha256": "589b37725aeb9801868deafa2940c6eacb15430d4051ada7942298561f3014b6",
-        "size": 3059116,
-        "repo_path": "bios/Atari/2600/KVSHARED.WAV",
+        "dest": "KidVidAudio.zip",
+        "sha1": "3f5e1bcb66b28b4641fbc0c70906116b8d23bee0",
+        "sha256": "f7123f63695f5da8979cec0a58971f3ebe4eb9dcb9928dcd3b4a172cf02e1643",
+        "size": 20139987,
+        "repo_path": "bios/Atari/2600/KidVidAudio.zip",
         "cores": [
           "stella"
         ]
       }
     ],
+    "stella-6b003a8": [],
+    "stella-d55b1ae": [
+      [
+        "KVS1.WAV",
+        "b094c2c1fca81a0e531e0541f302346150ec4604"
+      ],
+      [
+        "KVS2.WAV",
+        "8b83b2eea01b3e08ceb885aeb153d4084bddb63c"
+      ],
+      [
+        "KVS3.WAV",
+        "86896a1e272d8715489de9b407f0b8a42f82d4a0"
+      ],
+      [
+        "KVB1.WAV",
+        "6a582aebcefd6e2a97bdd8968202aab9851a889c"
+      ],
+      [
+        "KVB2.WAV",
+        "60a425c6bde3226ab731995562716321be20fc49"
+      ],
+      [
+        "KVB3.WAV",
+        "5e34125c4d6c209b21d1c892f3df0ec1644fd0d8"
+      ],
+      [
+        "KVSHARED.WAV",
+        "9adf10cdf1de833b194c7d8797ad1f041ad98dd3"
+      ]
+    ],
     "stratagus": [],
     "supermariowar": [],
-    "supermodel": [],
+    "supermodel": [
+      [
+        "namcoc71.zip",
+        "a259c64e17c5c24b22dc93f31c853e6f0f689c69"
+      ],
+      [
+        "namcoc74.zip",
+        "493acecff671496212f2de7d0b6ca6561f3b6d8a"
+      ],
+      [
+        "namcoc67.zip",
+        "6f7905f4761c624e026a686d78b6e969607882e9"
+      ],
+      [
+        "namcoc68.zip",
+        "a3067728f35db4a523a887e8063b351a5b0cda1c"
+      ],
+      [
+        "namcoc65.zip",
+        "911e3bdded72cd4d787a344c0a2f8b0be0d8641b"
+      ],
+      [
+        "namco_tssio.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca1.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca3a.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca3.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca5.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_csz1.zip",
+        "8a82a3c5045bd4d7158c2d54c6cbc0a6769e680b"
+      ],
+      {
+        "dest": "pro1000.zip",
+        "sha1": "94e1e19004b2d87735b6874d07d9ca2cca2b418c",
+        "sha256": "a4750e72a5512a70a0dfd1217c95fa93853d3be51db0bc73e90e6f775ffdda5c",
+        "size": 209744,
+        "repo_path": "bios/Real3D/Pro-1000/pro1000.zip",
+        "cores": [
+          "supermodel"
+        ]
+      },
+      [
+        "Assets/3dlogo.cmem",
+        "09ec1535286e1fcc31f1f1a865ab93607f5323f2"
+      ],
+      [
+        "Assets/3dlogo.pmem",
+        "08a8be3a75745eb80a987ed85f8d86890d540024"
+      ]
+    ],
     "supermodel3": [
       [
-        "pro1000.zip",
-        "94e1e19004b2d87735b6874d07d9ca2cca2b418c"
+        "namcoc71.zip",
+        "a259c64e17c5c24b22dc93f31c853e6f0f689c69"
       ],
+      [
+        "namcoc74.zip",
+        "493acecff671496212f2de7d0b6ca6561f3b6d8a"
+      ],
+      [
+        "namcoc67.zip",
+        "6f7905f4761c624e026a686d78b6e969607882e9"
+      ],
+      [
+        "namcoc68.zip",
+        "a3067728f35db4a523a887e8063b351a5b0cda1c"
+      ],
+      [
+        "namcoc65.zip",
+        "911e3bdded72cd4d787a344c0a2f8b0be0d8641b"
+      ],
+      [
+        "namco_tssio.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca1.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca3a.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca3.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_asca5.zip",
+        "e023f2efeb5f568b2669e789252cb1d662c28491"
+      ],
+      [
+        "namco_csz1.zip",
+        "8a82a3c5045bd4d7158c2d54c6cbc0a6769e680b"
+      ],
+      {
+        "dest": "pro1000.zip",
+        "sha1": "94e1e19004b2d87735b6874d07d9ca2cca2b418c",
+        "sha256": "a4750e72a5512a70a0dfd1217c95fa93853d3be51db0bc73e90e6f775ffdda5c",
+        "size": 209744,
+        "repo_path": "bios/Real3D/Pro-1000/pro1000.zip",
+        "cores": [
+          "supermodel3"
+        ]
+      },
       [
         "Assets/3dlogo.cmem",
         "09ec1535286e1fcc31f1f1a865ab93607f5323f2"
@@ -45457,6 +47981,216 @@
       [
         "rom.key",
         "801bbab32e3d37386dd1636d4f1d6fa7e21d5874"
+      ]
+    ],
+    "uae4arm": [
+      [
+        "kickstarts/rom.key",
+        "801bbab32e3d37386dd1636d4f1d6fa7e21d5874"
+      ],
+      [
+        "capsimg.so",
+        "6c1889c75ffa990468ca365973a344dae3d39e2c"
+      ],
+      [
+        "kickstarts/KS ROM v1.0 (A1000)(NTSC).rom",
+        "00c15406beb4b8ab1a16aa66c05860e1a7c1ad79"
+      ],
+      [
+        "kickstarts/KS ROM v1.1 (A1000)(NTSC).rom",
+        "4192c505d130f446b2ada6bdc91dae730acafb4c"
+      ],
+      [
+        "kickstarts/KS ROM v1.1 (A1000)(PAL).rom",
+        "16df8b5fd524c5a1c7584b2457ac15aff9e3ad6d"
+      ],
+      [
+        "kickstarts/KS ROM v1.2 (A1000).rom",
+        "6a7bfb5dbd6b8f179f03da84d8d9528267b6273b"
+      ],
+      [
+        "kickstarts/amiga-os-120.rom",
+        "11f9e62cf299f72184835b7b2a70a16333fc0d88"
+      ],
+      [
+        "kickstarts/amiga-os-130.rom",
+        "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
+      ],
+      [
+        "kickstarts/KS ROM v1.3 (A3000)(SK).rom",
+        "c39bd9094d4e5f4e28c1411f3086950406062e87"
+      ],
+      [
+        "kickstarts/KS ROM v1.4 (A3000).rom",
+        "f76316bf36dff14b20fa349ed02e4b11dd932b07"
+      ],
+      [
+        "kickstarts/amiga-os-204.rom",
+        "c5839f5cb98a7a8947065c3ed2f14f5f42e334a1"
+      ],
+      [
+        "kickstarts/KS ROM v2.05 (A600).rom",
+        "87508de834dc7eb47359cede72d2e3c8a2e5d8db"
+      ],
+      [
+        "kickstarts/KS ROM v2.05 (A600HD).rom",
+        "f72d89148dac39c696e30b10859ebc859226637b"
+      ],
+      [
+        "kickstarts/amiga-os-205-a600.rom",
+        "02843c4253bbd29aba535b0aa3bd9a85034ecde4"
+      ],
+      [
+        "kickstarts/KS ROM v2.04 (A3000).rom",
+        "d82ebb59afc53540ddf2d7187ecf239b7ea91590"
+      ],
+      [
+        "kickstarts/amiga-os-300-a1200.rom",
+        "70033828182fffc7ed106e5373a8b89dda76faa5"
+      ],
+      [
+        "kickstarts/amiga-os-300-a4000.rom",
+        "f0b4e9e29e12218c2d5bd7020e4e785297d91fd7"
+      ],
+      [
+        "kickstarts/KS ROM v3.1 (A4000).rom",
+        "81c631dd096bbb31d2af90299c76b774db74076c"
+      ],
+      [
+        "kickstarts/amiga-os-310-a600.rom",
+        "3b7f1493b27e212830f989f26ca76c02049f09ca"
+      ],
+      [
+        "kickstarts/amiga-os-310-a1200.rom",
+        "e21545723fe8374e91342617604f1b3d703094f1"
+      ],
+      [
+        "kickstarts/amiga-os-310-a3000.rom",
+        "f8e210d72b4c4853e0c9b85d223ba20e3d1b36ee"
+      ],
+      [
+        "kickstarts/amiga-os-310.rom",
+        "c3c481160866e60d085e436a24db3617ff60b5f9"
+      ],
+      [
+        "kickstarts/amiga-os-310-a4000.rom",
+        "5fe04842d04a489720f0f4bb0e46948199406f49"
+      ],
+      [
+        "kickstarts/amiga-os-310-a4000t.rom",
+        "b0ec8b84d6768321e01209f11e6248f2f5281a21"
+      ],
+      [
+        "kickstarts/amiga-os-310-cd32.rom",
+        "3525be8887f79b5929e017b42380a79edfee542d"
+      ],
+      [
+        "kickstarts/amiga-ext-310-cd32.rom",
+        "5bef3d628ce59cc02a66e6e4ae0da48f60e78f7f"
+      ],
+      [
+        "kickstarts/cd32-rom-ks-plus-extended.rom",
+        "9fa14825c40a2475a2eba5cf325bd483c447e7c1"
+      ],
+      [
+        "kickstarts/cd32fmv.rom",
+        "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+      ],
+      [
+        "kickstarts/cd32fmv-391777-01.rom",
+        "94e469a76030dcb299ebc7520aaeef9db54284cf"
+      ],
+      [
+        "kickstarts/amiga-ext-130-cdtv.rom",
+        "7ba40ffa17e500ed9fed041f3424bd81d9c907be"
+      ],
+      [
+        "kickstarts/cdtv-extended-rom-v2.7.rom",
+        "5bc114bba29f60a614a311745b3e2464bfa06846"
+      ],
+      [
+        "kickstarts/cdtv-a570-extended-rom-v2.30.rom",
+        "ed7e461d1fff3cda321631ae42b80e3cd4fa5ebb"
+      ],
+      [
+        "kickstarts/cdtv-cr-extended-rom-v3.32.rom",
+        "d6b8d3f2854eba9b2d5145799529e8b33b85e0b4"
+      ],
+      [
+        "kickstarts/cdtv-cr-extended-rom-v3.44.rom",
+        "3b160c5abe79f10ae69243328004bb9e3162b648"
+      ],
+      [
+        "kickstarts/A1000 bootstrap ROM.rom",
+        "ba93b8b85ca0d83a68225cc33b95050d72d2fdd7"
+      ],
+      [
+        "kickstarts/The Diagnostic 2.0 (Logica).rom",
+        "ba10d16166b2e2d6177c979c99edf8462b21651e"
+      ],
+      [
+        "kickstarts/action-replay-mk-i-v1.00.rom",
+        "1ead9dda2dad29146441f5ef7218375022e01248"
+      ],
+      [
+        "kickstarts/action-replay-mk-i-v1.50.rom",
+        "843b433b2c56640e045d5fdc854dc6b1a4964e7c"
+      ],
+      [
+        "kickstarts/action-replay-mk-ii-v2.05.rom",
+        "f6601de8888f005072bf562b9f533bbcaf1b0074"
+      ],
+      [
+        "kickstarts/action-replay-mk-ii-v2.12.rom",
+        "3194a07a0a82d8b5f2b6aefa3ca581d68ba8762b"
+      ],
+      [
+        "kickstarts/action-replay-mk-ii-v2.14.rom",
+        "255d6df63a4eab0a838eb1a16a267b0959dff634"
+      ],
+      [
+        "kickstarts/action-replay-mk-iii-v3.09.rom",
+        "0ff3170abbf0ca64c9dd93d6ec0c7a01b5436824"
+      ],
+      [
+        "kickstarts/action-replay-mk-iii-v3.17.rom",
+        "5d4987c2e3ffea8b1b02e31430ef190f2db76542"
+      ],
+      [
+        "kickstarts/action-replay-1200.rom",
+        "0f6ab8342810094ac0642f62ba42f78bc0b07e6a"
+      ],
+      [
+        "kickstarts/action-cartridge-super-iv-pro-rom-v4.3.rom",
+        "633a6e65a93580b8ddb0be9c9a64d4a17d4b4801"
+      ],
+      [
+        "kickstarts/x-power-professional-500-v1.2.rom",
+        "a2977a1c41a8ca7d4af4a168726da542179d5963"
+      ],
+      [
+        "kickstarts/x-power-professional-500-v1.3.rom",
+        "84650266465d18597fd71dee00775930b7e450ee"
+      ],
+      [
+        "kickstarts/nordic-power-v1.5.rom",
+        "c56ced25506a5aab3fa138134fc9e5ae0f9d3709"
+      ],
+      [
+        "kickstarts/nordic-power-v2.0.rom",
+        "0aec68f725470c896b699ff46623dec5c777466e"
+      ],
+      [
+        "kickstarts/nordic-power-v3.0.rom",
+        "59c91d1fa8f118f90bdba05a9ae788d77a6cc7c9"
+      ],
+      [
+        "kickstarts/nordic-power-v3.2.rom",
+        "d8c3f5af5f109c615f6acb3868fe6c06580041b5"
+      ],
+      [
+        "kickstarts/pro-access-v2.17.rom",
+        "6a5c0d9969a624dc1b437aec5dbcd4c72ce9064a"
       ]
     ],
     "uqm": [
@@ -45769,36 +48503,6 @@
       ]
     ],
     "xenia-edge": [
-      {
-        "dest": "D3D12/dxil.dll",
-        "sha1": "e5b4d84841f54ee9517ae390b9dd6b28892f0387",
-        "sha256": "feb57253eff0a622561e29b44cedbe86b89fc9a5bc8dc00fa2f98fafd712c2d8",
-        "size": 3831600,
-        "repo_path": "bios/Other/xenia-edge/D3D12/dxil.dll",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
-      {
-        "dest": "D3D12/D3D12Core.dll",
-        "sha1": "a5e152373fa6cc91fa6953dee562ebce6868eb94",
-        "sha256": "9e47f236fd3244ad88443a61f7d549eced052b42cb9bd78bbeb35a5918c25bb9",
-        "size": 4533296,
-        "repo_path": "bios/Other/xenia-edge/D3D12/D3D12Core.dll",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
-      {
-        "dest": "D3D12/D3D12SDKLayers.dll",
-        "sha1": "c6efd59349c430969f68fbeb86fa5328e96dc08b",
-        "sha256": "0840ff2fbb677fc0019200d85eaf4bfe401b37b151e38311090f8dda47ea9173",
-        "size": 5093920,
-        "repo_path": "bios/Other/xenia-edge/D3D12/D3D12SDKLayers.dll",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
       {
         "dest": "Vulkan/vulkan-1.dll",
         "sha1": "35c9459a965058e5fa40b07f9a97eb41599cff8d",
@@ -46122,6 +48826,10 @@
       [
         "dragonfly-1.3.rom",
         "12cc90afc7eb1c0b0b720d4722f8d47e39932893"
+      ],
+      [
+        "bsdos.rom",
+        "ec5dac5aced9fd1bc3b04ffffef8aab547885bd9"
       ]
     ],
     "yabasanshiro": [],

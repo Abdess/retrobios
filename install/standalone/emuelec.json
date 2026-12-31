@@ -1168,7 +1168,7 @@
           "dolphin"
         ],
         "storage": "release",
-        "release_asset": "nand.bin"
+        "release_asset": "Nintendo--Wii--nand.bin"
       },
       {
         "dest": "keys.bin",
@@ -1748,7 +1748,7 @@
     ],
     "easyrpg": [
       [
-        "easyrpg.soundfont",
+        "easyrpg-player/Soundfont/easyrpg.soundfont",
         "4fd467afcb45c8b4cfd1eadac9372a819e35d46d"
       ],
       [
@@ -7071,7 +7071,7 @@
       ],
       [
         "apple2gs.zip",
-        "69cff7f1ccbd3cddb7ae887c90ca00781fd42860"
+        "9f05b659179fe66cfae9f822c266efccb91a8065"
       ],
       [
         "apple2e.zip",
@@ -12513,7 +12513,7 @@
       ]
     ],
     "solarus": [],
-    "stella": [
+    "stella-14df3bc": [
       {
         "dest": "KVS1.WAV",
         "sha1": "b094c2c1fca81a0e531e0541f302346150ec4604",
@@ -12521,7 +12521,7 @@
         "size": 3436329,
         "repo_path": "bios/Atari/2600/KVS1.WAV",
         "cores": [
-          "stella"
+          "stella-14df3bc"
         ]
       },
       {
@@ -12531,7 +12531,7 @@
         "size": 2086275,
         "repo_path": "bios/Atari/2600/KVS2.WAV",
         "cores": [
-          "stella"
+          "stella-14df3bc"
         ]
       },
       {
@@ -12541,7 +12541,7 @@
         "size": 3720920,
         "repo_path": "bios/Atari/2600/KVS3.WAV",
         "cores": [
-          "stella"
+          "stella-14df3bc"
         ]
       },
       {
@@ -12551,7 +12551,7 @@
         "size": 4219542,
         "repo_path": "bios/Atari/2600/KVB1.WAV",
         "cores": [
-          "stella"
+          "stella-14df3bc"
         ]
       },
       {
@@ -12561,7 +12561,7 @@
         "size": 9593878,
         "repo_path": "bios/Atari/2600/KVB2.WAV",
         "cores": [
-          "stella"
+          "stella-14df3bc"
         ]
       },
       {
@@ -12571,7 +12571,7 @@
         "size": 7676992,
         "repo_path": "bios/Atari/2600/KVB3.WAV",
         "cores": [
-          "stella"
+          "stella-14df3bc"
         ]
       },
       {
@@ -12581,9 +12581,219 @@
         "size": 3059116,
         "repo_path": "bios/Atari/2600/KVSHARED.WAV",
         "cores": [
-          "stella"
+          "stella-14df3bc"
         ]
       }
+    ],
+    "uae4arm": [
+      [
+        "kickstarts/rom.key",
+        "801bbab32e3d37386dd1636d4f1d6fa7e21d5874"
+      ],
+      [
+        "capsimg.so",
+        "6c1889c75ffa990468ca365973a344dae3d39e2c"
+      ],
+      [
+        "kickstarts/KS ROM v1.0 (A1000)(NTSC).rom",
+        "00c15406beb4b8ab1a16aa66c05860e1a7c1ad79"
+      ],
+      [
+        "kickstarts/KS ROM v1.1 (A1000)(NTSC).rom",
+        "4192c505d130f446b2ada6bdc91dae730acafb4c"
+      ],
+      [
+        "kickstarts/KS ROM v1.1 (A1000)(PAL).rom",
+        "16df8b5fd524c5a1c7584b2457ac15aff9e3ad6d"
+      ],
+      [
+        "kickstarts/KS ROM v1.2 (A1000).rom",
+        "6a7bfb5dbd6b8f179f03da84d8d9528267b6273b"
+      ],
+      [
+        "kickstarts/amiga-os-120.rom",
+        "11f9e62cf299f72184835b7b2a70a16333fc0d88"
+      ],
+      [
+        "kickstarts/amiga-os-130.rom",
+        "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
+      ],
+      [
+        "kickstarts/KS ROM v1.3 (A3000)(SK).rom",
+        "c39bd9094d4e5f4e28c1411f3086950406062e87"
+      ],
+      [
+        "kickstarts/KS ROM v1.4 (A3000).rom",
+        "f76316bf36dff14b20fa349ed02e4b11dd932b07"
+      ],
+      [
+        "kickstarts/amiga-os-204.rom",
+        "c5839f5cb98a7a8947065c3ed2f14f5f42e334a1"
+      ],
+      [
+        "kickstarts/KS ROM v2.05 (A600).rom",
+        "87508de834dc7eb47359cede72d2e3c8a2e5d8db"
+      ],
+      [
+        "kickstarts/KS ROM v2.05 (A600HD).rom",
+        "f72d89148dac39c696e30b10859ebc859226637b"
+      ],
+      [
+        "kickstarts/amiga-os-205-a600.rom",
+        "02843c4253bbd29aba535b0aa3bd9a85034ecde4"
+      ],
+      [
+        "kickstarts/KS ROM v2.04 (A3000).rom",
+        "d82ebb59afc53540ddf2d7187ecf239b7ea91590"
+      ],
+      [
+        "kickstarts/amiga-os-300-a1200.rom",
+        "70033828182fffc7ed106e5373a8b89dda76faa5"
+      ],
+      [
+        "kickstarts/amiga-os-300-a4000.rom",
+        "f0b4e9e29e12218c2d5bd7020e4e785297d91fd7"
+      ],
+      [
+        "kickstarts/KS ROM v3.1 (A4000).rom",
+        "81c631dd096bbb31d2af90299c76b774db74076c"
+      ],
+      [
+        "kickstarts/amiga-os-310-a600.rom",
+        "3b7f1493b27e212830f989f26ca76c02049f09ca"
+      ],
+      [
+        "kickstarts/amiga-os-310-a1200.rom",
+        "e21545723fe8374e91342617604f1b3d703094f1"
+      ],
+      [
+        "kickstarts/amiga-os-310-a3000.rom",
+        "f8e210d72b4c4853e0c9b85d223ba20e3d1b36ee"
+      ],
+      [
+        "kickstarts/amiga-os-310.rom",
+        "c3c481160866e60d085e436a24db3617ff60b5f9"
+      ],
+      [
+        "kickstarts/amiga-os-310-a4000.rom",
+        "5fe04842d04a489720f0f4bb0e46948199406f49"
+      ],
+      [
+        "kickstarts/amiga-os-310-a4000t.rom",
+        "b0ec8b84d6768321e01209f11e6248f2f5281a21"
+      ],
+      [
+        "kickstarts/amiga-os-310-cd32.rom",
+        "3525be8887f79b5929e017b42380a79edfee542d"
+      ],
+      [
+        "kickstarts/amiga-ext-310-cd32.rom",
+        "5bef3d628ce59cc02a66e6e4ae0da48f60e78f7f"
+      ],
+      [
+        "kickstarts/cd32-rom-ks-plus-extended.rom",
+        "9fa14825c40a2475a2eba5cf325bd483c447e7c1"
+      ],
+      [
+        "kickstarts/cd32fmv.rom",
+        "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+      ],
+      [
+        "kickstarts/cd32fmv-391777-01.rom",
+        "94e469a76030dcb299ebc7520aaeef9db54284cf"
+      ],
+      [
+        "kickstarts/amiga-ext-130-cdtv.rom",
+        "7ba40ffa17e500ed9fed041f3424bd81d9c907be"
+      ],
+      [
+        "kickstarts/cdtv-extended-rom-v2.7.rom",
+        "5bc114bba29f60a614a311745b3e2464bfa06846"
+      ],
+      [
+        "kickstarts/cdtv-a570-extended-rom-v2.30.rom",
+        "ed7e461d1fff3cda321631ae42b80e3cd4fa5ebb"
+      ],
+      [
+        "kickstarts/cdtv-cr-extended-rom-v3.32.rom",
+        "d6b8d3f2854eba9b2d5145799529e8b33b85e0b4"
+      ],
+      [
+        "kickstarts/cdtv-cr-extended-rom-v3.44.rom",
+        "3b160c5abe79f10ae69243328004bb9e3162b648"
+      ],
+      [
+        "kickstarts/A1000 bootstrap ROM.rom",
+        "ba93b8b85ca0d83a68225cc33b95050d72d2fdd7"
+      ],
+      [
+        "kickstarts/The Diagnostic 2.0 (Logica).rom",
+        "ba10d16166b2e2d6177c979c99edf8462b21651e"
+      ],
+      [
+        "kickstarts/action-replay-mk-i-v1.00.rom",
+        "1ead9dda2dad29146441f5ef7218375022e01248"
+      ],
+      [
+        "kickstarts/action-replay-mk-i-v1.50.rom",
+        "843b433b2c56640e045d5fdc854dc6b1a4964e7c"
+      ],
+      [
+        "kickstarts/action-replay-mk-ii-v2.05.rom",
+        "f6601de8888f005072bf562b9f533bbcaf1b0074"
+      ],
+      [
+        "kickstarts/action-replay-mk-ii-v2.12.rom",
+        "3194a07a0a82d8b5f2b6aefa3ca581d68ba8762b"
+      ],
+      [
+        "kickstarts/action-replay-mk-ii-v2.14.rom",
+        "255d6df63a4eab0a838eb1a16a267b0959dff634"
+      ],
+      [
+        "kickstarts/action-replay-mk-iii-v3.09.rom",
+        "0ff3170abbf0ca64c9dd93d6ec0c7a01b5436824"
+      ],
+      [
+        "kickstarts/action-replay-mk-iii-v3.17.rom",
+        "5d4987c2e3ffea8b1b02e31430ef190f2db76542"
+      ],
+      [
+        "kickstarts/action-replay-1200.rom",
+        "0f6ab8342810094ac0642f62ba42f78bc0b07e6a"
+      ],
+      [
+        "kickstarts/action-cartridge-super-iv-pro-rom-v4.3.rom",
+        "633a6e65a93580b8ddb0be9c9a64d4a17d4b4801"
+      ],
+      [
+        "kickstarts/x-power-professional-500-v1.2.rom",
+        "a2977a1c41a8ca7d4af4a168726da542179d5963"
+      ],
+      [
+        "kickstarts/x-power-professional-500-v1.3.rom",
+        "84650266465d18597fd71dee00775930b7e450ee"
+      ],
+      [
+        "kickstarts/nordic-power-v1.5.rom",
+        "c56ced25506a5aab3fa138134fc9e5ae0f9d3709"
+      ],
+      [
+        "kickstarts/nordic-power-v2.0.rom",
+        "0aec68f725470c896b699ff46623dec5c777466e"
+      ],
+      [
+        "kickstarts/nordic-power-v3.0.rom",
+        "59c91d1fa8f118f90bdba05a9ae788d77a6cc7c9"
+      ],
+      [
+        "kickstarts/nordic-power-v3.2.rom",
+        "d8c3f5af5f109c615f6acb3868fe6c06580041b5"
+      ],
+      [
+        "kickstarts/pro-access-v2.17.rom",
+        "6a5c0d9969a624dc1b437aec5dbcd4c72ce9064a"
+      ]
     ],
     "vbam": [
       [

@@ -7,7 +7,7 @@
   "platform": "romm",
   "display_name": "RomM",
   "version": "5.5.2",
-  "generated": "2026-12-31T04:15:02Z",
+  "generated": "2026-12-31T19:23:58Z",
   "base_destination": "bios",
   "detect": [
     {
@@ -27,7 +27,7 @@
   "total_size": 899214912,
   "pack_files": 498,
   "pack_size": 899214912,
-  "total_omitted": 786,
+  "total_omitted": 824,
   "omitted_files": [
     {
       "dest": "32X_G_BIOS.BIN",
@@ -240,10 +240,20 @@
       ]
     },
     {
+      "dest": "AppleIIgs/342-0077-a",
+      "name": "342-0077-a",
+      "system": "apple-iigs",
+      "required": true,
+      "reason": "below_platform_folder",
+      "cores": [
+        "clk"
+      ]
+    },
+    {
       "dest": "AppleIIgs/apple2gs.chr",
       "name": "apple2gs.chr",
       "system": "",
-      "required": true,
+      "required": false,
       "reason": "below_platform_folder",
       "cores": [
         "clk"
@@ -4200,6 +4210,26 @@
       ]
     },
     {
+      "dest": "np2kai/KANJI1.ROM",
+      "name": "KANJI1.ROM",
+      "system": "",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "np2kai"
+      ]
+    },
+    {
+      "dest": "np2kai/KANJI2.ROM",
+      "name": "KANJI2.ROM",
+      "system": "",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "np2kai"
+      ]
+    },
+    {
       "dest": "np2kai/ide.rom",
       "name": "ide.rom",
       "system": "",
@@ -4257,6 +4287,326 @@
       "reason": "no_platform_slug",
       "cores": [
         "mame2003"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom1_v1.30.bin",
+      "name": "cm300_rom1_v1.30.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom2_v1.10.bin",
+      "name": "cm300_rom2_v1.10.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom2_v1.20.bin",
+      "name": "cm300_rom2_v1.20.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom2_v1.30.bin",
+      "name": "cm300_rom2_v1.30.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_waverom1.bin",
+      "name": "cm300_waverom1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_waverom2.bin",
+      "name": "cm300_waverom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom1.bin",
+      "name": "rom1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2.bin",
+      "name": "rom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_1.bin",
+      "name": "rom2_ctf_1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_2.bin",
+      "name": "rom2_ctf_2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_3.bin",
+      "name": "rom2_ctf_3.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_4.bin",
+      "name": "rom2_ctf_4.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_5.bin",
+      "name": "rom2_ctf_5.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_6.bin",
+      "name": "rom2_ctf_6.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_st.bin",
+      "name": "rom2_st.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom_sm.bin",
+      "name": "rom_sm.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc155_rom2.bin",
+      "name": "sc155_rom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v1.00.bin",
+      "name": "sc55_rom1_v1.00.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v1.10.bin",
+      "name": "sc55_rom1_v1.10.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v1.21.bin",
+      "name": "sc55_rom1_v1.21.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v2.00.bin",
+      "name": "sc55_rom1_v2.00.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.00.bin",
+      "name": "sc55_rom2_v1.00.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.10.bin",
+      "name": "sc55_rom2_v1.10.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.20.bin",
+      "name": "sc55_rom2_v1.20.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.21.bin",
+      "name": "sc55_rom2_v1.21.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v2.00.bin",
+      "name": "sc55_rom2_v2.00.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_waverom1.bin",
+      "name": "sc55_waverom1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_waverom2.bin",
+      "name": "sc55_waverom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_waverom3.bin",
+      "name": "sc55_waverom3.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/scb55_rom2.bin",
+      "name": "scb55_rom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/waverom1.bin",
+      "name": "waverom1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/waverom2.bin",
+      "name": "waverom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
       ]
     },
     {
@@ -4450,6 +4800,16 @@
       ]
     },
     {
+      "dest": "scummvm/extra/eem.dat",
+      "name": "eem.dat",
+      "system": "",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "scummvm"
+      ]
+    },
+    {
       "dest": "scummvm/extra/encoding.dat",
       "name": "encoding.dat",
       "system": "",
@@ -4550,8 +4910,28 @@
       ]
     },
     {
+      "dest": "scummvm/extra/hollywood.dat",
+      "name": "hollywood.dat",
+      "system": "",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "scummvm"
+      ]
+    },
+    {
       "dest": "scummvm/extra/hugo.dat",
       "name": "hugo.dat",
+      "system": "",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "scummvm"
+      ]
+    },
+    {
+      "dest": "scummvm/extra/igor.tbl",
+      "name": "igor.tbl",
       "system": "",
       "required": false,
       "reason": "below_platform_folder",
@@ -8518,6 +8898,9 @@
     "freej2me_plus": [
       "freej2me-plus"
     ],
+    "fsuae-3.2.35": [
+      "fsuae"
+    ],
     "fuse": [
       "fuse_libretro"
     ],
@@ -8744,6 +9127,16 @@
     "openmsx": [
       "openmsx-ld"
     ],
+    "openmsx-19.1": [
+      "openmsx"
+    ],
+    "openmsx-20.0": [
+      "openmsx"
+    ],
+    "openmsx-21.0": [
+      "openmsx",
+      "openmsx-ld"
+    ],
     "openmsx-libretro": [
       "openmsx"
     ],
@@ -8935,6 +9328,7 @@
   },
   "system_cores": {
     "3do": [
+      "advmame",
       "bizhawk",
       "groovymame",
       "mame",
@@ -9043,6 +9437,9 @@
       "mesence",
       "msx-emu",
       "openmsx",
+      "openmsx-19.1",
+      "openmsx-20.0",
+      "openmsx-21.0",
       "smsplus",
       "zesarux"
     ],
@@ -9059,6 +9456,7 @@
       "clk",
       "fs-uae",
       "fsuae",
+      "fsuae-3.2.35",
       "puae",
       "puae2021",
       "uae4all",
@@ -9117,6 +9515,9 @@
       "fmsx",
       "msx-emu",
       "openmsx",
+      "openmsx-19.1",
+      "openmsx-20.0",
+      "openmsx-21.0",
       "openmsx-libretro",
       "zesarux"
     ],
@@ -9135,6 +9536,7 @@
       "xenia-edge"
     ],
     "nec-pc-98": [
+      "dosbox",
       "dosbox-x",
       "nekop2",
       "np2kai",
@@ -9154,6 +9556,7 @@
     ],
     "nec-pc-engine-cd": [
       "ares",
+      "beetle_pce",
       "bizhawk",
       "fbneo",
       "geargrafx",

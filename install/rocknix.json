@@ -7,7 +7,7 @@
   "platform": "rocknix",
   "display_name": "ROCKNIX",
   "version": "20261202",
-  "generated": "2026-12-31T04:15:02Z",
+  "generated": "2026-12-31T20:31:48Z",
   "base_destination": "bios",
   "detect": [
     {
@@ -22,11 +22,11 @@
     }
   ],
   "standalone_copies": [],
-  "total_files": 4669,
-  "total_size": 7204402381,
-  "pack_files": 6841,
-  "pack_size": 6750680338,
-  "total_omitted": 89,
+  "total_files": 4763,
+  "total_size": 7371572481,
+  "pack_files": 6935,
+  "pack_size": 6917850438,
+  "total_omitted": 131,
   "omitted_files": [
     {
       "dest": "Casablanca 74095 - 00 717 - 02.rom",
@@ -301,10 +301,10 @@
       ]
     },
     {
-      "dest": "Stella/stella/KVB1.WAV",
+      "dest": "Stella/stella/KidVidAudio.zip",
       "root": "save",
       "core_folder": "Stella",
-      "name": "KVB1.WAV",
+      "name": "KidVidAudio.zip",
       "system": "",
       "required": false,
       "reason": "no_save_directory",
@@ -314,82 +314,24 @@
       "category": "game_data"
     },
     {
-      "dest": "Stella/stella/KVB2.WAV",
-      "root": "save",
-      "core_folder": "Stella",
-      "name": "KVB2.WAV",
-      "system": "",
+      "dest": "WHDLoad.hdf",
+      "name": "WHDLoad.hdf",
+      "system": "commodore-amiga",
       "required": false,
-      "reason": "no_save_directory",
+      "reason": "not_found",
       "cores": [
-        "stella"
-      ],
-      "category": "game_data"
+        "uae4arm"
+      ]
     },
     {
-      "dest": "Stella/stella/KVB3.WAV",
-      "root": "save",
-      "core_folder": "Stella",
-      "name": "KVB3.WAV",
-      "system": "",
+      "dest": "WHDSaves.hdf",
+      "name": "WHDSaves.hdf",
+      "system": "commodore-amiga",
       "required": false,
-      "reason": "no_save_directory",
+      "reason": "not_found",
       "cores": [
-        "stella"
-      ],
-      "category": "game_data"
-    },
-    {
-      "dest": "Stella/stella/KVS1.WAV",
-      "root": "save",
-      "core_folder": "Stella",
-      "name": "KVS1.WAV",
-      "system": "",
-      "required": false,
-      "reason": "no_save_directory",
-      "cores": [
-        "stella"
-      ],
-      "category": "game_data"
-    },
-    {
-      "dest": "Stella/stella/KVS2.WAV",
-      "root": "save",
-      "core_folder": "Stella",
-      "name": "KVS2.WAV",
-      "system": "",
-      "required": false,
-      "reason": "no_save_directory",
-      "cores": [
-        "stella"
-      ],
-      "category": "game_data"
-    },
-    {
-      "dest": "Stella/stella/KVS3.WAV",
-      "root": "save",
-      "core_folder": "Stella",
-      "name": "KVS3.WAV",
-      "system": "",
-      "required": false,
-      "reason": "no_save_directory",
-      "cores": [
-        "stella"
-      ],
-      "category": "game_data"
-    },
-    {
-      "dest": "Stella/stella/KVSHARED.WAV",
-      "root": "save",
-      "core_folder": "Stella",
-      "name": "KVSHARED.WAV",
-      "system": "",
-      "required": false,
-      "reason": "no_save_directory",
-      "cores": [
-        "stella"
-      ],
-      "category": "game_data"
+        "uae4arm"
+      ]
     },
     {
       "dest": "arcade/proverb.zip",
@@ -403,6 +345,61 @@
       ]
     },
     {
+      "dest": "base/Htic2-1.pak",
+      "name": "Htic2-1.pak",
+      "system": "heretic2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "base/video",
+      "name": "video/",
+      "system": "heretic2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "baseq2/players",
+      "name": "players/",
+      "system": "quake2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "baseq2/video",
+      "name": "video/",
+      "system": "quake2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "bshift/dlls/hl.dll",
+      "name": "hl.dll",
+      "system": "bshift",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
       "dest": "cyberstormmk2.rom",
       "name": "cyberstormmk2.rom",
       "system": "commodore-amiga",
@@ -411,6 +408,50 @@
       "cores": [
         "amiberry-5.6.5"
       ]
+    },
+    {
+      "dest": "data1/hexen.rc",
+      "name": "hexen.rc",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "data1/progs.dat",
+      "name": "progs.dat",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "data1/progs2.dat",
+      "name": "progs2.dat",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "data1/strings.txt",
+      "name": "strings.txt",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
     },
     {
       "dest": "dolphin-emu/User/GBA/gba_bios.bin",
@@ -644,6 +685,17 @@
       "category": "game_data"
     },
     {
+      "dest": "gearbox/dlls/opfor.dll",
+      "name": "opfor.dll",
+      "system": "gearbox",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
       "dest": "hakuX-lr/hdd/eeprom.bin",
       "root": "save",
       "core_folder": "hakuX-lr",
@@ -720,6 +772,16 @@
       "category": "game_data"
     },
     {
+      "dest": "np2kai/PC88.FNT",
+      "name": "PC88.FNT",
+      "system": "nec-pc-98",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "np2kai"
+      ]
+    },
+    {
       "dest": "plutoniakex.wad",
       "name": "plutoniakex.wad",
       "system": "doom",
@@ -740,6 +802,271 @@
         "gzdoom"
       ],
       "category": "game_data"
+    },
+    {
+      "dest": "portals/hexen.rc",
+      "name": "hexen.rc",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "portals/infolist.txt",
+      "name": "infolist.txt",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "portals/progs.dat",
+      "name": "progs.dat",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "portals/puzzles.txt",
+      "name": "puzzles.txt",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "portals/strings.txt",
+      "name": "strings.txt",
+      "system": "hexen2",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom1_v1.20.bin",
+      "name": "cm300_rom1_v1.20.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rlp3237_rom2.bin",
+      "name": "rlp3237_rom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rlp3237_waverom1.bin",
+      "name": "rlp3237_waverom1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/scb55_rom1.bin",
+      "name": "scb55_rom1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_control.bin",
+      "name": "sc88_control.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_control_v1.02.bin",
+      "name": "sc88_control_v1.02.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic325.bin",
+      "name": "sc88_ic325.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic326.bin",
+      "name": "sc88_ic326.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic327.bin",
+      "name": "sc88_ic327.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic328.bin",
+      "name": "sc88_ic328.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_control.bin",
+      "name": "sc88pro_control.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_control_scgs.bin",
+      "name": "sc88pro_control_scgs.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01233667.bin",
+      "name": "sc88pro_r01233667.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167.bin",
+      "name": "sc88pro_r01567167.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_1.bin",
+      "name": "sc88pro_r01567167_1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_2.bin",
+      "name": "sc88pro_r01567167_2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178.bin",
+      "name": "sc88pro_r01567178.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_1.bin",
+      "name": "sc88pro_r01567178_1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_2.bin",
+      "name": "sc88pro_r01567178_2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88vl_control.bin",
+      "name": "sc88vl_control.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/vegspro_control.bin",
+      "name": "vegspro_control.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "prboom"
+      ]
     },
     {
       "dest": "resources/fonts/NotoSansArabic-Regular.ttf",
@@ -827,6 +1154,27 @@
       "reason": "outside_bios_folder",
       "cores": [
         "armsx2"
+      ]
+    },
+    {
+      "dest": "resources/fonts/kochi-gothic-subst.ttf",
+      "root": "emulator",
+      "name": "kochi-gothic-subst.ttf",
+      "system": "",
+      "required": false,
+      "reason": "outside_bios_folder",
+      "cores": [
+        "armsx2"
+      ]
+    },
+    {
+      "dest": "scummvm/extra/japanesemacfonts.dat",
+      "name": "japanesemacfonts.dat",
+      "system": "scummvm",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "scummvm"
       ]
     },
     {
@@ -985,6 +1333,26 @@
       ]
     },
     {
+      "dest": "uae4arm/kickstarts/KS ROM v23.93 (Velvet).rom",
+      "name": "KS ROM v23.93 (Velvet).rom",
+      "system": "commodore-amiga",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v3.X (A4000)(Cloanto).rom",
+      "name": "KS ROM v3.X (A4000)(Cloanto).rom",
+      "system": "commodore-amiga",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
       "dest": "usrcheat-analog.dat",
       "name": "usrcheat-analog.dat",
       "system": "nintendo-ds",
@@ -992,6 +1360,61 @@
       "reason": "not_found",
       "cores": [
         "dsperate"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "valve/cached.wad",
+      "name": "cached.wad",
+      "system": "halflife",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "valve/decals.wad",
+      "name": "decals.wad",
+      "system": "halflife",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "valve/dlls/hl.dll",
+      "name": "hl.dll",
+      "system": "halflife",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "valve/gfx.wad",
+      "name": "gfx.wad",
+      "system": "halflife",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "valve/halflife.wad",
+      "name": "halflife.wad",
+      "system": "halflife",
+      "required": false,
+      "reason": "not_found",
+      "cores": [
+        "tyrquake"
       ],
       "category": "game_data"
     }
@@ -23694,6 +24117,326 @@
       ]
     },
     {
+      "dest": "prboom/sc55/rom1.bin",
+      "sha1": "b91bb1d9dccffe831b7cfde7800a3fe32b2fbda6",
+      "sha256": "8a1eb33c7599b746c0c50283e4349a1bb1773b5c0ec0e9661219bf6c067d2042",
+      "size": 32768,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-55mk2-v1.01/rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2.bin",
+      "sha1": "078cb5feea05e80bb9a1bb857a2163ee434fd053",
+      "sha256": "a4c9fd821059054c7e7681d61f49ce6f42ed2fe407a7ec1ba0dfdc9722582ce0",
+      "size": 524288,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom_sm.bin",
+      "sha1": "4d48578d811a762a8e7bfaf18989bcac70ae1ba4",
+      "sha256": "b0b5f865a403f7308b4be8d0ed3ba2ed1c22db881b8a8326769dea222f6431d8",
+      "size": 4096,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/rom_sm.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/waverom1.bin",
+      "sha1": "96708cb21381c2fd03de4babbf7aea301c7594a6",
+      "sha256": "c6429e21b9b3a02fbd68ef0b2053668433bee0bccd537a71841bc70b8874243b",
+      "size": 2097152,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/waverom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/waverom2.bin",
+      "sha1": "4d91cdeaed048d653dbf846a221003c3a3f08279",
+      "sha256": "5b753f6cef4cfc7fcafe1430fecbb94a739b874e55356246a46abe24097ee491",
+      "size": 1048576,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/waverom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_1.bin",
+      "sha1": "16dbc6e8963a91261a5b17eab4b82bc74fa02709",
+      "sha256": "64f8c9daf1021cf86ea4ddf03a29b81b5ea0c18e74f462833023436388bb9dc4",
+      "size": 524288,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/.variants/rom2.bin.08fc3433",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_2.bin",
+      "sha1": "5e54c468df4b9f70fd7075b2fee0a065b1bac016",
+      "sha256": "14d14778caf46ffa9e3d608aa8e9c1a60c32bd4a536c26af3b2e1d81784c60f9",
+      "size": 524288,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/.variants/rom2.bin.40c1447c",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_3.bin",
+      "sha1": "9eb8cc4e1ee15b7ba527214464e65a72cbd6c272",
+      "sha256": "10b3f09485a74bb014f1a940d5c67f380c7979b62891d540d788154c83f17430",
+      "size": 524288,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/.variants/rom2.bin.34e5802a",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_4.bin",
+      "sha1": "6107b5f8416e73e54bc8dafba120f633df6c87de",
+      "sha256": "a2c720be1ab9115930d27f821a413c0366b7bf0c4ddfe0dadc5086136a1a4345",
+      "size": 524288,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/.variants/rom2.bin.c3db7620",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_5.bin",
+      "sha1": "77c3aab3b636cbe089be32c3728769492c020932",
+      "sha256": "16cec615da10089beffe6de5129ba8ba33fa1bf017a5e6b78ad1d6d15cf4708e",
+      "size": 524288,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/.variants/rom2.bin.1bfee468",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_ctf_6.bin",
+      "sha1": "254d22b1791e89cf64f9e6e22665d959a70756d8",
+      "sha256": "c22bf7d34a3406530924d750b007bbdb470f3216c65086edb6e53023383ee907",
+      "size": 524288,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55mk2-v1.01/.variants/rom2.bin.f365d013",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rom2_st.bin",
+      "sha1": "950f2ae1c2f44e8d92f4f267bac09565a17e540c",
+      "sha256": "03517ac0a3b1ad8b69a1a4ee045e0c21da0170027bd1ba1bd3cf72cd017bbe6a",
+      "size": 262144,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-55st-v1.01/rom2_st.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v1.21.bin",
+      "sha1": "dd01ec54027751c2f2f2e47bbb7a0bf3d1ca8ae2",
+      "sha256": "7e1bacd1d7c62ed66e465ba05597dcd60dfc13fc23de0287fdbce6cf906c6544",
+      "size": 32768,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.20/sc55_rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.21.bin",
+      "sha1": "9c17f85e784dc1549ac1f98d457b353393331f6b",
+      "sha256": "effc6132d68f7e300aaef915ccdd08aba93606c22d23e580daf9ea6617913af1",
+      "size": 262144,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.21/sc55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.20.bin",
+      "sha1": "ffa8e3d5b3ec45485de4c13029bb4406c08ac9c3",
+      "sha256": "22ce6ca59e6332143b335525e81fab501ea6fccce4b7e2f3bfc2cc8bf6612ff6",
+      "size": 262144,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.20/sc55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v1.00.bin",
+      "sha1": "675ea03634429c49fdeebf14849953bc1dd844aa",
+      "sha256": "b4ecf44bc0520322b0d114d397951d3bf92ca6fa51d0d27b2407df58a6be2efe",
+      "size": 32768,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.00/sc55_rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.00.bin",
+      "sha1": "f7f8ac018d24be8de6cc37ed4a3b3bfc0953510a",
+      "sha256": "014e2e21ea30de7a1e4f1cdea14dd9a719960535e257a9e40e98dbb1a5870226",
+      "size": 262144,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.00/sc55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v1.10.bin",
+      "sha1": "1af0102664883ce17ea3a978e5a9a7113c040542",
+      "sha256": "2fe88ec39f3ef4b1de8cdf74527419467975c47f7aacfcd07605e01d54bd89b5",
+      "size": 32768,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-55-v1.10/sc55_rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v1.10.bin",
+      "sha1": "6bc23a354ecd2e61c705b6191b49196db35f3d2d",
+      "sha256": "ec064d6c4fc70ec990911089d966043cb819fba0e26e6f6afdd0a05e5301b91b",
+      "size": 262144,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-55-v1.10/sc55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom1_v2.00.bin",
+      "sha1": "76f646bc03f66dbee7606f2181d4ea76f05ece7d",
+      "sha256": "24a65c97cdbaa847d6f59193523ce63c73394b4b693a6517ee79441f2fb8a3ee",
+      "size": 32768,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v2.00/sc55_rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_rom2_v2.00.bin",
+      "sha1": "6d6346b35c2379e9e6adc182214580e3d164b0c7",
+      "sha256": "f5dac35d450ab986570a209dff3816eec75cee669e161f54b51224b467dd0bcc",
+      "size": 262144,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v2.00/sc55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_waverom1.bin",
+      "sha1": "8cc3c0d7ec0993df81d4ca1970e01a4b0d8d3775",
+      "sha256": "5655509a531804f97ea2d7ef05b8fec20ebf46216b389a84c44169257a4d2007",
+      "size": 1048576,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.00/sc55_waverom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_waverom2.bin",
+      "sha1": "80e6eb130c18c09955551563f78906163c55cc11",
+      "sha256": "c655b159792d999b90df9e4fa782cf56411ba1eaa0bb3ac2bdaf09e1391006b1",
+      "size": 1048576,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.00/sc55_waverom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc55_waverom3.bin",
+      "sha1": "7454b817778179806f3f9d1985b3a2ef67ace76f",
+      "sha256": "334b2d16be3c2362210fdbec1c866ad58badeb0f84fd9bf5d0ac599baf077cc2",
+      "size": 1048576,
+      "repo_path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.00/sc55_waverom3.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/sc155_rom2.bin",
+      "sha1": "e9e1bb1bc2691145ffe17f01a48d6614c9f22225",
+      "sha256": "ceb7b9d3d9d264efe5dc3ba992b94f3be35eb6d0451abc574b6f6b5dc3db237b",
+      "size": 262144,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-155-v1.00-rev1/sc155_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom2_v1.10.bin",
+      "sha1": "32e76286a626cf960b6665792e53dce3d51170d1",
+      "sha256": "0283d32e6993a0265710c4206463deb937b0c3a4819b69f471a0eca5865719f9",
+      "size": 262144,
+      "repo_path": "bios/Roland/soundcanvas-roms/CM-300-v1.10/cm300_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom2_v1.20.bin",
+      "sha1": "b288cef2aa2df60cbaa2c084a77a68b298de9567",
+      "sha256": "fef1acb1969525d66238be5e7811108919b07a4df5fbab656ad084966373483f",
+      "size": 262144,
+      "repo_path": "bios/Roland/soundcanvas-roms/CM-300-v1.20/cm300_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom1_v1.30.bin",
+      "sha1": "30b788af86b97f84a4acf0e51bdfc864ed05d530",
+      "sha256": "9ec66abb5231b6c6f46f48b33d5412703041037d69a6803626ac402f25552af2",
+      "size": 32768,
+      "repo_path": "bios/Roland/soundcanvas-roms/CM-300-v1.30/cm300_rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_rom2_v1.30.bin",
+      "sha1": "8f744c7b9eadd4056f4611c9f703f7d6bdcbbd62",
+      "sha256": "f89442734fdebacae87c7707c01b2d7fdbf5940abae738987aee912d34b5882e",
+      "size": 262144,
+      "repo_path": "bios/Roland/soundcanvas-roms/CM-300-v1.30/cm300_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_waverom1.bin",
+      "sha1": "891cf2ac5ca64f453b370b9076f9fb2b4ebc5dcf",
+      "sha256": "40c093cbfb4441a5c884e623f882a80b96b2527f9fd431e074398d206c0f073d",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/CM-300-v1.30/cm300_waverom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/cm300_waverom2.bin",
+      "sha1": "49f38f181b444fc39ad86c4ddab3b25bf839d0b4",
+      "sha256": "9bbbcac747bd6f7a2693f4ef10633db8ab626f17d3d9c47c83c3839d4dd2f613",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/CM-300-v1.30/cm300_waverom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/scb55_rom2.bin",
+      "sha1": "84d063df8afd13b88498eafb96c7346049d379bc",
+      "sha256": "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213",
+      "size": 262144,
+      "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
       "dest": "uae_data/drive_click_A500.wav",
       "sha1": "34f05541606ee8acd033eadbda082b90051253cc",
       "sha256": "6cc7803ff56edbae3b3c2c045c5e65f37822eded5ef86326cba83cc812eb1ae4",
@@ -23805,19 +24548,19 @@
     },
     {
       "dest": "scummvm/theme/scummmodern.zip",
-      "sha1": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
-      "sha256": "1152e03f0bca45724ad6dd5dbc987a99abd0ffcfb09c7c9c7a0504980c12297c",
-      "size": 68087,
-      "repo_path": "bios/Other/ScummVM/.variants/scummmodern.zip.ee71d6cd",
+      "sha1": "6747ae99b6367ea61f918a96ccffe0c912132187",
+      "sha256": "7a5f2ae5bf419a659efdaf26b6ca65847d7bd186e96e1aff581679975902b0fe",
+      "size": 68180,
+      "repo_path": "bios/Other/ScummVM/scummmodern.zip",
       "cores": [
         "scummvm"
       ]
     },
     {
       "dest": "scummvm/theme/scummclassic.zip",
-      "sha1": "69836fb392710f2182df07bab8960e8a2d92c1a9",
-      "sha256": "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1",
-      "size": 16488,
+      "sha1": "3a59c96d3b8cd20947c7f400d53d1063991486d8",
+      "sha256": "59f3fa9606bf5f4a6e34a07b964ab2d1a1a462f456f31fe41c64b5e7ab3ec787",
+      "size": 16591,
       "repo_path": "bios/Other/ScummVM/scummclassic.zip",
       "cores": [
         "scummvm"
@@ -23825,20 +24568,20 @@
     },
     {
       "dest": "scummvm/theme/scummremastered.zip",
-      "sha1": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
-      "sha256": "0a3df174f3a271cfa384ce524e423cf25f35ee6c873772372ae954f2973e477a",
-      "size": 93901,
-      "repo_path": "bios/Other/ScummVM/.variants/scummremastered.zip.0d990484",
+      "sha1": "7245801eaa3eafcdf60835429c7e462b33058d0b",
+      "sha256": "41dc56af18fbc0e373b77c5e0de2eccc1309d87c671743284c3768649c47b5e1",
+      "size": 94003,
+      "repo_path": "bios/Other/ScummVM/scummremastered.zip",
       "cores": [
         "scummvm"
       ]
     },
     {
       "dest": "scummvm/theme/residualvm.zip",
-      "sha1": "589b622f55c9944c4883e4163d4d49508e22e056",
-      "sha256": "fa8530078efef1719566c6d88edcc87ab3654994ad2a56617e82a77608a36b4b",
-      "size": 94555,
-      "repo_path": "bios/Other/ScummVM/.variants/residualvm.zip.b2811fa9",
+      "sha1": "505f03d0f32d14926d01e3752e2e8283ee8ca4ef",
+      "sha256": "6dae1a4e833774783ac0151088b791b405f932b89d1b963153a859410a3d4a32",
+      "size": 94657,
+      "repo_path": "bios/Other/ScummVM/residualvm.zip",
       "cores": [
         "scummvm"
       ]
@@ -23865,9 +24608,9 @@
     },
     {
       "dest": "scummvm/theme/translations.dat",
-      "sha1": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
-      "sha256": "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156",
-      "size": 3693914,
+      "sha1": "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8",
+      "sha256": "e4c716eab6d53c864b5f15c58815d87c638fadd091fe31a2621904a92cf5d217",
+      "size": 3722762,
       "repo_path": "bios/Other/ScummVM/translations.dat",
       "cores": [
         "scummvm"
@@ -23984,6 +24727,16 @@
       ]
     },
     {
+      "dest": "scummvm/extra/eem.dat",
+      "sha1": "ceff1c845adb0e869d2d4b363db109ae89561357",
+      "sha256": "49635a3e3c359c727f99e294bb1de5ce9e0d1af8aaa5c47e3df966bb728ec985",
+      "size": 7654,
+      "repo_path": "bios/Other/ScummVM/eem.dat",
+      "cores": [
+        "scummvm"
+      ]
+    },
+    {
       "dest": "scummvm/extra/freescape.dat",
       "sha1": "c6b3d3152e4e2ff4c9bf55e103bb39ed7faca2bd",
       "sha256": "5bd36bf848d73be0810f03adebfee105ef1c992fb8689618ef0aec882a6046f9",
@@ -24024,11 +24777,31 @@
       ]
     },
     {
+      "dest": "scummvm/extra/hollywood.dat",
+      "sha1": "7f9cafb727a6ddef2e21c885c164cbae9a20e984",
+      "sha256": "24e011a56053262c819a8f87df67cc4dfedb4b78eaba3b61a15ed7134cb4a3af",
+      "size": 413438,
+      "repo_path": "bios/Other/ScummVM/hollywood.dat",
+      "cores": [
+        "scummvm"
+      ]
+    },
+    {
       "dest": "scummvm/extra/hugo.dat",
       "sha1": "74a5fa172f5327fedc145cb9eccc8fd050b9cfb9",
       "sha256": "228dd029399ce7318a60aebed762ee628b9092ece36a824cb005a55534b9995f",
       "size": 186866,
       "repo_path": "bios/Other/ScummVM/hugo.dat",
+      "cores": [
+        "scummvm"
+      ]
+    },
+    {
+      "dest": "scummvm/extra/igor.tbl",
+      "sha1": "7b608c67cf345f18e4b066705763bf3c1bcadd3b",
+      "sha256": "c0073b2c0d628a749d1647ddabffe9adf5277c42c770922f1bb71ba7af6f6009",
+      "size": 59066,
+      "repo_path": "bios/Other/ScummVM/igor.tbl",
       "cores": [
         "scummvm"
       ]
@@ -24065,9 +24838,9 @@
     },
     {
       "dest": "scummvm/extra/mm.dat",
-      "sha1": "0816fe29b57911b28cbf774348f5492062326a85",
-      "sha256": "76cee02268017112ec6794c18394541ae8241ac4593abf904294daba43c3e78b",
-      "size": 280803,
+      "sha1": "2ec13db3f9b90cf3dd4ef72952918f07d21247d5",
+      "sha256": "ed44732d31586869383db16d4a62eb1b4441ced16f3e44574e85d947254986ea",
+      "size": 281949,
       "repo_path": "bios/Other/ScummVM/mm.dat",
       "cores": [
         "scummvm"
@@ -24095,10 +24868,10 @@
     },
     {
       "dest": "scummvm/extra/nancy.dat",
-      "sha1": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
-      "sha256": "efea15651895e7223d3b867f361d938dff9fff2c1643282103ecc89247e50d17",
-      "size": 255042,
-      "repo_path": "bios/Other/ScummVM/.variants/nancy.dat.eb7cfdb3",
+      "sha1": "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7",
+      "sha256": "1df5803189b9a5767bd61e9b0ceb8f805377c18da78e25ccf19bac98802d3007",
+      "size": 264989,
+      "repo_path": "bios/Other/ScummVM/nancy.dat",
       "cores": [
         "scummvm"
       ]
@@ -24255,9 +25028,9 @@
     },
     {
       "dest": "scummvm/extra/grim-patch.lab",
-      "sha1": "3c43b7a0125f88a9f83ae4307dca57867ffd637c",
-      "sha256": "7928ca5d5bd7d27cf4a386c696d78c01fc92bed7156ac9d381a42648fdd66710",
-      "size": 9341,
+      "sha1": "701b42521c01eaae92973f6e73fa3658f9cf31e5",
+      "sha256": "bc8c7a665c30be1153233062ad05f10655a35a7ddd14f6b5ae21ffcf91041437",
+      "size": 9352,
       "repo_path": "bios/Other/ScummVM/grim-patch.lab",
       "cores": [
         "scummvm"
@@ -24357,6 +25130,506 @@
         "tyrquake"
       ],
       "category": "game_data"
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v1.0 (A1000)(NTSC).rom",
+      "sha1": "00c15406beb4b8ab1a16aa66c05860e1a7c1ad79",
+      "sha256": "f0ecb1b000bc0317c886e6d4d4b3665aac0a26c9388bb1874eff51c6470dc03f",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/KS ROM v1.0 (A1000)(NTSC).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v1.1 (A1000)(NTSC).rom",
+      "sha1": "4192c505d130f446b2ada6bdc91dae730acafb4c",
+      "sha256": "879a7b2dc9735fd628dc0c52e8d97fb30713fa52a6d90856113610c2ea936e14",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/kick31034.A1000",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v1.1 (A1000)(PAL).rom",
+      "sha1": "16df8b5fd524c5a1c7584b2457ac15aff9e3ad6d",
+      "sha256": "6a892043597fa2e22e57f3777d3fad46b6662c9206bcb715579971da09f920f2",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/kick32034.A1000",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v1.2 (A1000).rom",
+      "sha1": "6a7bfb5dbd6b8f179f03da84d8d9528267b6273b",
+      "sha256": "86a0de3a6e390fe0804e8d8e3d39091552f3f5020d8bd4989a77bb996bbc50b7",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/Kickstart v1.2 rev 33.166 (1986)(Commodore)(A1000).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-120.rom",
+      "sha1": "11f9e62cf299f72184835b7b2a70a16333fc0d88",
+      "sha256": "87cddb1f499e32758de20145e73031a84bab299e3f6e5c8487e76d02b2ee9d16",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-120.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-130.rom",
+      "sha1": "891e9a547772fe0c6c19b610baf8bc4ea7fcb785",
+      "sha256": "ee05862d8102a08436ac4056da7d549db31625c7d47b24dfb7b3c9a5c113ca53",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/Kickstart-v1.3-rev34.5-1987-Commodore-A500-A1000-A2000-CDTV.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v1.3 (A3000)(SK).rom",
+      "sha1": "c39bd9094d4e5f4e28c1411f3086950406062e87",
+      "sha256": "fafb349f6137eaac97aa54cef2251247d1770b8da90b41266682cf6a82fbe3ec",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/KS ROM v1.3 (A3000)(SK).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v1.4 (A3000).rom",
+      "sha1": "f76316bf36dff14b20fa349ed02e4b11dd932b07",
+      "sha256": "08d564e782972b59e16db013049117f9c73a650d946a52d2abe736f27e4713d7",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/KS ROM v1.4 (A3000).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-204.rom",
+      "sha1": "c5839f5cb98a7a8947065c3ed2f14f5f42e334a1",
+      "sha256": "d0b70e8a1772614b897f92c33cb299bed3fc8e3de488fc12f67f97fc2486eb79",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-204.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v2.05 (A600).rom",
+      "sha1": "87508de834dc7eb47359cede72d2e3c8a2e5d8db",
+      "sha256": "59e7df327a7a680e4f2f185e17161e3257bf41247911f34ddf6564399645d703",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/KS ROM v2.05 (A600).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v2.05 (A600HD).rom",
+      "sha1": "f72d89148dac39c696e30b10859ebc859226637b",
+      "sha256": "339deebab62f772775d7afb27bd50dbb56391480c911114c72b0a06709181ca4",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/KS ROM v2.05 (A600HD).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-205-a600.rom",
+      "sha1": "02843c4253bbd29aba535b0aa3bd9a85034ecde4",
+      "sha256": "8d57d6e9d976df42d91ff9d10a5eedaede1a00e3b4b34cad750ca5ff7229f28a",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-205-a600.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v2.04 (A3000).rom",
+      "sha1": "d82ebb59afc53540ddf2d7187ecf239b7ea91590",
+      "sha256": "563f948af19c09daed1f06b8760221ff4b2789c1690cdcfbce2c941157af23d1",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/KS ROM v2.04 (A3000).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-300-a1200.rom",
+      "sha1": "70033828182fffc7ed106e5373a8b89dda76faa5",
+      "sha256": "293beea59d7de4caab3e07223d66e844ad5268eb06a04f405b523a0a1543d64c",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/kick39106.A1200",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-300-a4000.rom",
+      "sha1": "f0b4e9e29e12218c2d5bd7020e4e785297d91fd7",
+      "sha256": "b859d9fb3d868a8328a4a363d44934eb1ee1c73955aa98576c7ffe3feed3d3ff",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/kick39106.A4000",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/KS ROM v3.1 (A4000).rom",
+      "sha1": "81c631dd096bbb31d2af90299c76b774db74076c",
+      "sha256": "ac16eb9876550b8e07826b786269eb7c0d2afd0e5dc001a8b128c8ce8f9c0179",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/KS ROM v3.1 (A4000).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-310-a600.rom",
+      "sha1": "3b7f1493b27e212830f989f26ca76c02049f09ca",
+      "sha256": "8c8a0cf04f91b88eaf0c4f1126041987067e2286a8ee590bdbae447a8000c5ee",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/kick31.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-310-a1200.rom",
+      "sha1": "e21545723fe8374e91342617604f1b3d703094f1",
+      "sha256": "6d43840d4099a74170ea0f0425b6257c3891ebcaa39c4d1840075a9ab22b5707",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-310-a1200.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-310-a3000.rom",
+      "sha1": "f8e210d72b4c4853e0c9b85d223ba20e3d1b36ee",
+      "sha256": "f2c9307aacb92b203a3135a35185deffad6c66cfa8d79920b235d7cf9a5222c4",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-310-a3000.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-310.rom",
+      "sha1": "c3c481160866e60d085e436a24db3617ff60b5f9",
+      "sha256": "a591a46f69d02875e4ff6e8efe8c7e90b63e3ca41ca7cf5715bf7b3b9a25e241",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-310.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-310-a4000.rom",
+      "sha1": "5fe04842d04a489720f0f4bb0e46948199406f49",
+      "sha256": "71236ed62c85394a3ad7d0d8d65405bac7a10083e06ba6b82120dacc7a00fe9a",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-310-a4000.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-310-a4000t.rom",
+      "sha1": "b0ec8b84d6768321e01209f11e6248f2f5281a21",
+      "sha256": "e5f87ea8953d840db0e05d097362ad1be98a1bf3292cf7f359190af61556d036",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-310-a4000t.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-os-310-cd32.rom",
+      "sha1": "3525be8887f79b5929e017b42380a79edfee542d",
+      "sha256": "3586355514947b5ab48c8755dc004fab94f188b19e7bce491c8f9693499e830b",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-os-310-cd32.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-ext-310-cd32.rom",
+      "sha1": "5bef3d628ce59cc02a66e6e4ae0da48f60e78f7f",
+      "sha256": "d964826432559994ffe329f643fd4e42dbbff313362d9434945725d7119cae87",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/amiga-ext-310-cd32.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/cd32-rom-ks-plus-extended.rom",
+      "sha1": "9fa14825c40a2475a2eba5cf325bd483c447e7c1",
+      "sha256": "53c6053fb5ef9068db57d62c6565dfa30365d35349824525f02aa715962c446a",
+      "size": 1048576,
+      "repo_path": "bios/Commodore/Amiga CD32/kick40060.CD32.full",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/cd32fmv.rom",
+      "sha1": "03ca81c7a7b259cf64bc9582863eca0f6529f435",
+      "sha256": "680e654880c891a3b03e6107ed30b10903efca16c1dac1b4c8e7835f4e37acb6",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/cd32fmv.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/cd32fmv-391777-01.rom",
+      "sha1": "94e469a76030dcb299ebc7520aaeef9db54284cf",
+      "sha256": "a6d80c4b4cd67c244e11f58929453b3e40050b614ba3f4d8f07b1c7b283e9a63",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/expansion/cd32fmv-391777-01.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/amiga-ext-130-cdtv.rom",
+      "sha1": "7ba40ffa17e500ed9fed041f3424bd81d9c907be",
+      "sha256": "6e48bb768539e8dae352553e5fdfa860682edaf9e26b105fadd8e26103171765",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/amiga-ext-130-cdtv.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/cdtv-extended-rom-v2.7.rom",
+      "sha1": "5bc114bba29f60a614a311745b3e2464bfa06846",
+      "sha256": "d78ab119983d6960e3ae1accaf42c5d5c3ca4c7e7c7e00479afb3ff5ba0ab03d",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/.variants/kick34005.CDTV.d1145ab3",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/cdtv-a570-extended-rom-v2.30.rom",
+      "sha1": "ed7e461d1fff3cda321631ae42b80e3cd4fa5ebb",
+      "sha256": "ec20b624c2625dbd61be245724570ac64b5d106ed0b97998b0355e1b4dc1188d",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/expansion/cdtv-a570-extended-rom-v2.30.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/cdtv-cr-extended-rom-v3.32.rom",
+      "sha1": "d6b8d3f2854eba9b2d5145799529e8b33b85e0b4",
+      "sha256": "fb3ee62c33a1fd9e40ff45b6c855b456fd81fcd88c2e97d1b30578873ee99e75",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/expansion/cdtv-cr-extended-rom-v3.32.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/cdtv-cr-extended-rom-v3.44.rom",
+      "sha1": "3b160c5abe79f10ae69243328004bb9e3162b648",
+      "sha256": "e1bdd98007aec394db35177da0c8e639cfd3b637b19659e933b6631a0c71ff14",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/expansion/cdtv-cr-extended-rom-v3.44.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/A1000 bootstrap ROM.rom",
+      "sha1": "ba93b8b85ca0d83a68225cc33b95050d72d2fdd7",
+      "sha256": "c67d47d0ff4a4cd29104e96fe7920a2ec13dff4f7f0fbcf7be645e2ae493262c",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/A1000 bootstrap ROM.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/The Diagnostic 2.0 (Logica).rom",
+      "sha1": "ba10d16166b2e2d6177c979c99edf8462b21651e",
+      "sha256": "14f8f8e69e30c07c0ad780124f2d6404e423bf2759b93c4a8eaae7e799ab8e8c",
+      "size": 524288,
+      "repo_path": "bios/Commodore/Amiga/The Diagnostic 2.0 (Logica).rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-mk-i-v1.00.rom",
+      "sha1": "1ead9dda2dad29146441f5ef7218375022e01248",
+      "sha256": "90429ea1a9d9ec710639f3546536d7fa3f8513c9320dda60c4d962588052155f",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-mk-i-v1.00.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-mk-i-v1.50.rom",
+      "sha1": "843b433b2c56640e045d5fdc854dc6b1a4964e7c",
+      "sha256": "7eab96f4ee5f7a0f8ec6c86eda5b42f18ad27032da60d88c2bb0c8a43bb670f2",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-mk-i-v1.50.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-mk-ii-v2.05.rom",
+      "sha1": "f6601de8888f005072bf562b9f533bbcaf1b0074",
+      "sha256": "f0db57a465c733e1815663824073671463377b629688eeebe7842ea28952882b",
+      "size": 131072,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-mk-ii-v2.05.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-mk-ii-v2.12.rom",
+      "sha1": "3194a07a0a82d8b5f2b6aefa3ca581d68ba8762b",
+      "sha256": "93a27969683af93ab4d61b0720650ec2ed54ef8a241df932bb60276cf25e726b",
+      "size": 131072,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-mk-ii-v2.12.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-mk-ii-v2.14.rom",
+      "sha1": "255d6df63a4eab0a838eb1a16a267b0959dff634",
+      "sha256": "8905a7604d95ff655551d24b750908e9f9506f87d9bf63205bb1090674ce1eb2",
+      "size": 131072,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-mk-ii-v2.14.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-mk-iii-v3.09.rom",
+      "sha1": "0ff3170abbf0ca64c9dd93d6ec0c7a01b5436824",
+      "sha256": "dc9e155c1676c3248c3d2cb0302fc9155bd63e2d1f088021bbdd009e9f591a4f",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-mk-iii-v3.09.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-mk-iii-v3.17.rom",
+      "sha1": "5d4987c2e3ffea8b1b02e31430ef190f2db76542",
+      "sha256": "5f00cd5a0139c39fedd49784b694d90d02d8992df9f989139d014890fd800029",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-mk-iii-v3.17.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-replay-1200.rom",
+      "sha1": "0f6ab8342810094ac0642f62ba42f78bc0b07e6a",
+      "sha256": "9afdc2ef13959636b69bafde8bdeefb4e14a0b2e622a089dab8c084243945413",
+      "size": 262144,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-replay-1200.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/action-cartridge-super-iv-pro-rom-v4.3.rom",
+      "sha1": "633a6e65a93580b8ddb0be9c9a64d4a17d4b4801",
+      "sha256": "7427447b7d699bbfc226217d7cc89d9a3f5f56e814890796b5988e39069f1452",
+      "size": 170368,
+      "repo_path": "bios/Commodore/Amiga/expansion/action-cartridge-super-iv-pro-rom-v4.3.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/x-power-professional-500-v1.2.rom",
+      "sha1": "a2977a1c41a8ca7d4af4a168726da542179d5963",
+      "sha256": "16f782d63b99012a40746b2afb17d30fb4dbd080581ff5b2f4ed1561c75497b1",
+      "size": 131072,
+      "repo_path": "bios/Commodore/Amiga/expansion/x-power-professional-500-v1.2.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/x-power-professional-500-v1.3.rom",
+      "sha1": "84650266465d18597fd71dee00775930b7e450ee",
+      "sha256": "591656344633c4515068ed0537545c97f66b226be4c6194facedffb1af1f23e3",
+      "size": 131072,
+      "repo_path": "bios/Commodore/Amiga/expansion/x-power-professional-500-v1.3.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/nordic-power-v1.5.rom",
+      "sha1": "c56ced25506a5aab3fa138134fc9e5ae0f9d3709",
+      "sha256": "894cb875e8c51b9f5d5a2b8f118aaf8fc2f7ca1ec226b53e04c9f92b16c92a87",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/expansion/nordic-power-v1.5.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/nordic-power-v2.0.rom",
+      "sha1": "0aec68f725470c896b699ff46623dec5c777466e",
+      "sha256": "1bcd54bb5339cdcd360199ea2d08d4abc947dee5b0b3824b9d062a8e77884adf",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/expansion/nordic-power-v2.0.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/nordic-power-v3.0.rom",
+      "sha1": "59c91d1fa8f118f90bdba05a9ae788d77a6cc7c9",
+      "sha256": "46c95c907ef1aafc619f3a4df68b5a327a28335518785b33a3adf99e7711eec8",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/expansion/nordic-power-v3.0.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/nordic-power-v3.2.rom",
+      "sha1": "d8c3f5af5f109c615f6acb3868fe6c06580041b5",
+      "sha256": "f7da8ecf190cd4a3e74cf4a162a797d09c87c6a48f10ecdbd2089831cf3f8454",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/expansion/nordic-power-v3.2.rom",
+      "cores": [
+        "uae4arm"
+      ]
+    },
+    {
+      "dest": "uae4arm/kickstarts/pro-access-v2.17.rom",
+      "sha1": "6a5c0d9969a624dc1b437aec5dbcd4c72ce9064a",
+      "sha256": "dfefded38b65aee30501fd7b2ee11acca3c0a8ed8e5c5b385a9fb06fd8c442bf",
+      "size": 65536,
+      "repo_path": "bios/Commodore/Amiga/expansion/pro-access-v2.17.rom",
+      "cores": [
+        "uae4arm"
+      ]
     },
     {
       "dest": "vice/C64/basic-901226-01.bin",
@@ -27806,7 +29079,7 @@
       "category": "game_data"
     },
     {
-      "dest": "easyrpg.soundfont",
+      "dest": "easyrpg-player/Soundfont/easyrpg.soundfont",
       "sha1": "4fd467afcb45c8b4cfd1eadac9372a819e35d46d",
       "sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
       "size": 148398306,
@@ -30404,10 +31677,10 @@
     },
     {
       "dest": "mame/bios/apple2gs.zip",
-      "sha1": "69cff7f1ccbd3cddb7ae887c90ca00781fd42860",
-      "sha256": "96f77c9fcf7285442dfbcddaa4fd1179820136bde65e8deecb4d41da3daa557f",
-      "size": 173963,
-      "repo_path": "bios/Apple/Apple II/.variants/apple2gs.zip.ca867966",
+      "sha1": "9f05b659179fe66cfae9f822c266efccb91a8065",
+      "sha256": "b584d3625046b32d7dfdd5f34d088030d568561bf62947642aecbc00c2dbfedd",
+      "size": 175753,
+      "repo_path": "bios/Apple/Apple II/apple2gs.zip",
       "cores": [
         "mame"
       ]
@@ -52498,6 +53771,26 @@
       ]
     },
     {
+      "dest": "np2kai/KANJI1.ROM",
+      "sha1": "82e11a177af6a5091dd67f50a2f4bafda84d6556",
+      "sha256": "7608040cffb1951e5cc567abb63f75b5746777a1ba96196c1b75606b793bb4bb",
+      "size": 131072,
+      "repo_path": "bios/NEC/PC-88/KANJI1.ROM",
+      "cores": [
+        "np2kai"
+      ]
+    },
+    {
+      "dest": "np2kai/KANJI2.ROM",
+      "sha1": "b86b932cb4ce34472e0fe0f01a4a4350e15dcb53",
+      "sha256": "5c31df4b892e730d1ba7f80fd5583e838ae5583ba52408088da74b9ff422e5fe",
+      "size": 131072,
+      "repo_path": "bios/NEC/PC-88/n88knj2.rom",
+      "cores": [
+        "np2kai"
+      ]
+    },
+    {
       "dest": "np2kai/sound.rom",
       "sha1": "d5dbc4fea3b8367024d363f5351baecd6adcd8ef",
       "sha256": "667a0e17189cc9f28185386ac6fe86784164740992a662b0a6fb0e00713b20e8",
@@ -53032,7 +54325,8 @@
       "repo_path": "bios/Commodore/Amiga/amiga-os-120.rom",
       "cores": [
         "puae",
-        "puae2021"
+        "puae2021",
+        "uae4arm"
       ]
     },
     {
@@ -53123,7 +54417,8 @@
       "repo_path": "bios/Commodore/Amiga/amiga-os-310-a4000.rom",
       "cores": [
         "puae",
-        "puae2021"
+        "puae2021",
+        "uae4arm"
       ]
     },
     {
@@ -53646,22 +54941,13 @@
       ]
     },
     {
-      "dest": "pro1000.zip",
-      "sha1": "94e1e19004b2d87735b6874d07d9ca2cca2b418c",
-      "sha256": "a4750e72a5512a70a0dfd1217c95fa93853d3be51db0bc73e90e6f775ffdda5c",
-      "size": 209744,
-      "repo_path": "bios/Real3D/Pro-1000/pro1000.zip",
-      "cores": [
-        "supermodel3"
-      ]
-    },
-    {
       "dest": "Assets/3dlogo.cmem",
       "sha1": "09ec1535286e1fcc31f1f1a865ab93607f5323f2",
       "sha256": "cfa4e111ffa6322942dec17e8643d16ba26dad3126a107c3400724b7b658b248",
       "size": 208,
       "repo_path": "bios/Real3D/Pro-1000/Assets/3dlogo.cmem",
       "cores": [
+        "supermodel",
         "supermodel3"
       ]
     },
@@ -53672,6 +54958,7 @@
       "size": 12064,
       "repo_path": "bios/Real3D/Pro-1000/Assets/3dlogo.pmem",
       "cores": [
+        "supermodel",
         "supermodel3"
       ]
     },
@@ -53791,7 +55078,7 @@
       "sha1": "6091f909eb180a5bda5abb8f2911e568d3c7a452",
       "sha256": "e3ac6d849cff56b310b605fa53335edd6dd1621f03381dc69501e60919a612ba",
       "size": 131072,
-      "repo_path": "bios/Nintendo/SNES/SDBR_v0.95.sfc",
+      "repo_path": "bios/Nintendo/Super Disc/SDBR_v0.95.sfc",
       "cores": [
         "supersnes9x"
       ]
@@ -53812,6 +55099,66 @@
       "sha256": "35a9c55e5e5a284a159ad2a62e0e8def23d829561fe2f54eb402dbc0a9a946af",
       "size": 18689235,
       "repo_path": "bios/Id Software/Quake/id1/pak0.pak",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "data1/pak0.pak",
+      "sha1": "a8cfd8790819c47998141adb97c14d1680cf8738",
+      "sha256": "0d4aa01a9909771dfa8e5be27db5d6628dc92f1406998c1a89c27d4748aaf151",
+      "size": 27750257,
+      "repo_path": "bios/Raven Software/Hexen II/data1/pak0.pak",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "GeneralUser-GS.sf2",
+      "sha1": "a00461dbea40093cb9ca1694de9c0ec7ca5650c1",
+      "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+      "size": 32319396,
+      "repo_path": "bios/Other/GeneralUser GS/GeneralUser-GS.sf2",
+      "cores": [
+        "tyrquake"
+      ],
+      "slot": {
+        "groups": [
+          "hexen2"
+        ],
+        "keys": [
+          {
+            "tyrquake": {
+              "ranks": [
+                2
+              ],
+              "sets": [
+                "soundfont"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "dest": "valve/liblist.gam",
+      "sha1": "5c5fabd2850299c91405d47c0c62c84d31e65947",
+      "sha256": "3f7a7df28391d10e106665f54f886f0c3ec365065d867c93e518223a71421d9d",
+      "size": 247,
+      "repo_path": "bios/Valve/Half-Life/valve/liblist.gam",
+      "cores": [
+        "tyrquake"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "gearbox/liblist.gam",
+      "sha1": "4fe4549185997476eabed9781a10b0afc90cc1c5",
+      "sha256": "bcb51fda802926b5fc5f908fb4cbb6f3a5da4734d2859038e29cc112dd055580",
+      "size": 228,
+      "repo_path": "bios/Valve/Half-Life/gearbox/liblist.gam",
       "cores": [
         "tyrquake"
       ],
@@ -54108,6 +55455,50 @@
       ],
       "storage": "release",
       "release_asset": "PSP2UPDAT.PUP"
+    },
+    {
+      "dest": "baseq2/pak0.pak",
+      "sha1": "b86e8878a8e8706595ceebe88b3e6b4c1ba5bcab",
+      "sha256": "cae257182f34d3913f3d663e1d7cf865d668feda6af393d4ecf3e9e408b48d09",
+      "size": 49951322,
+      "repo_path": "bios/Id Software/Quake II/baseq2/pak0.pak",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "baseq2/pak1.pak",
+      "sha1": "588ef09965dee539521b4eb6da4337ce78a2ea21",
+      "sha256": "678210ecd1b27dde1c645660333a1a7b139d849425793859657f804d379b62ad",
+      "size": 12992754,
+      "repo_path": "bios/Id Software/Quake II/baseq2/pak1.pak",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "baseq2/pak2.pak",
+      "sha1": "67e76a7f3234646507ae59ec1bf755637c1dad03",
+      "sha256": "cb88d584ef939d08e24433a6cf86274737303fac2bbd94415927a75e6b269dd8",
+      "size": 45055,
+      "repo_path": "bios/Id Software/Quake II/baseq2/pak2.pak",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
+    },
+    {
+      "dest": "ctf/pak0.pak",
+      "sha1": "11b2362521cfe27473d79f72172531d206d07e14",
+      "sha256": "04b4aab58c68a39f6ee59c47460f2c4e1bb9e4821d07df3f949d7706c919e16a",
+      "size": 12101005,
+      "repo_path": "bios/Id Software/Quake II/ctf/pak0.pak",
+      "cores": [
+        "vitaquake2"
+      ],
+      "category": "game_data"
     },
     {
       "dest": "xmil/IPLROM.X1",
@@ -68446,6 +69837,7 @@
     "supermodel",
     "supermodel3",
     "touchhle",
+    "uae4arm",
     "vbam",
     "vice-standalone",
     "vita3k",

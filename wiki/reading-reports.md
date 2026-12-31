@@ -109,15 +109,21 @@ RetroDECK: 2026/2027 OK, 1 untested [md5]
   UNTESTED (required): nintendo-ds/dsifirmware.bin: declared hash contradicted by the local file
   DISCREPANCY: nintendo-snes/sgb2.boot.rom: RetroDECK says OK but supersnes9x says size mismatch: got 524288, accepted [256]
     supersnes9x [signature+size]
-  Core files: 5365 in pack, 0 required missing, 59 optional missing (--verbose lists them)
-  Bundled with their emulator, not collected: 33 (cg.dll, cg2.dll, cgGL.dll, libCg.so, libCgGL.so, libstdc++.so.5, libstdc++.so.6, 26 more, --verbose lists them)
+  Core files: 5668 in pack, 3 required missing, 94 optional missing (--verbose lists them)
+    MISSING (required): BBKEmu needs ram.bin
+      validates size
+    MISSING (required): BBKEmu needs bbkemu/T800/sec0_kernel.bin
+      validates crc32+size
+    MISSING (required): BBKEmu needs bbkemu/T900/sec0_kernel.bin
+      validates crc32+size
+  Bundled with their emulator, not collected: 72 (cg.dll, cg2.dll, cgGL.dll, libCg.so, libCgGL.so, libstdc++.so.5, libstdc++.so.6, 65 more, --verbose lists them)
   Core files held but not packed: 465 (245 read in a folder the platform keeps outside the BIOS tree, 134 installed with its emulator, 82 read below a save folder per system and no system runs the core there, 4 a packed file occupies its directory)
-  Game data: 5169 in pack, 52 missing (--verbose lists them)
+  Game data: 5177 in pack, 72 missing (--verbose lists them)
   Game data held but not packed: 11 (installed with its emulator)
   Launcher records unproven: 3 (--verbose lists them)
-  No external files: 87 cores (--verbose lists them)
-  Ground truth: 112/2027 files have emulator validation (6%)
-    439 platform-only (no emulator profile)
+  No external files: 91 cores (--verbose lists them)
+  Ground truth: 107/2027 files have emulator validation (5%)
+    437 platform-only (no emulator profile)
 ```
 <!-- /generated: verify-retrodeck -->
 
