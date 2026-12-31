@@ -252,8 +252,9 @@ class NothingIsLost(unittest.TestCase):
 # A page whose release pack was built from the list before says so in one
 # line. Measured on the built site of that day, then again once the engine,
 # handheld, 3D and arcade profiles had followed their releases: Batocera
-# 2,492, RomM 1,614, RetroArch 2,432.
-PAGE_CEILINGS = {"batocera": 2492, "amberelec": 1315, "romm": 1614, "retroarch": 2432}
+# 2,492, RomM 1,614, RetroArch 2,432. The validation job holds no release
+# asset, so RetroArch says "2 missing" there: 2,434.
+PAGE_CEILINGS = {"batocera": 2492, "amberelec": 1315, "romm": 1614, "retroarch": 2434}
 MAIN_PAGE_CEILING = 2837
 PART_PAGE_CEILING = 2219
 
@@ -380,8 +381,9 @@ BEFORE_WEIGHT = {
     # and Game Boy Color files moved to part pages, 20 pages, 22,827
     # elements and 1,946,174 bytes on the built site of that day. With the
     # profiles updated that day, the PC-98 files on a part page: 21 pages,
-    # 23,318 elements and 2,005,375 bytes.
-    "retroarch": (21, 23_318, 2_005_375),
+    # 23,318 elements and 2,005,375 bytes, then 2,005,394 once the Commander
+    # X16 row linked the variant its System.dat hash names.
+    "retroarch": (21, 23_318, 2_005_394),
 }
 
 
