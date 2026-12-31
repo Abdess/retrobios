@@ -205,7 +205,7 @@ resolved. Three strategies exist:
   or by any name in a profile's `cores:`. When a profile's `built_by` names this
   platform, that profile answers for the name (ROCKNIX's `yabadabadoo`). On a
   `dual_mode_cores` name it answers for its own build mode only: Batocera's
-  patched LRPS2 (`lrps2-416291a`) takes the libretro `pcsx2` and the standalone
+  patched LRPS2 (`lrps2-e2a31f0`) takes the libretro `pcsx2` and the standalone
   PCSX2 stays. Used by
   Batocera, Recalbox, RetroBat, RomM, KNULLI, AmberELEC, EmuELEC, MinUI, NextUI,
   MyMinUI, ROCKNIX, RetroPie, EmuDeck, RetroDECK. A list that names `retroarch`
@@ -390,8 +390,8 @@ by the resolver and by the pack check, as
 describes.
 
 `firmware_folder_flat: true` is set where the frontend reads a system's firmware
-folder without descending into it (RomM 5.4.1,
-`backend/handler/filesystem/base_handler.py:1002`, `recursive=False`). On such a platform, a core file whose destination has a
+folder without descending into it (RomM 5.5.2,
+`backend/handler/filesystem/base_handler.py:1046`, `recursive=False`). On such a platform, a core file whose destination has a
 subfolder is left out of the pack (`nested` in `scripts/packs/extraplace.py`), since no
 core would receive it.
 
@@ -428,7 +428,7 @@ platform's code under `launchers:`, never as an alias in an emulator profile.
 
 ```yaml
 launchers:
-- emulator: duckstation        # as the platform names it
+- emulator: duckstation, duckstation-legacy   # as the platform names it
   build: standalone            # standalone or libretro
   kind: names_searched
   slot: NTSCU                  # the key the code files this list under
@@ -438,7 +438,7 @@ launchers:
   passes_to: "[BIOS] PathNTSCU"
   fails_when_missing: No PSX1 BIOS found
   fails_scope: emulator        # raised only when every slot found nothing
-  source_ref: "package/.../duckstationGenerator.py:115-136, 501-523"
+  source_ref: "python-src/.../duckstation.py:53-77, 158-172, 278-295"
 ```
 
 | Field | Meaning |
@@ -466,9 +466,13 @@ launchers:
 | `choices_from` | The feature or option file listing the values the option takes (es_features, a core `.opt`), never the record's evidence |
 | `source_ref` | `path:lines` in the repository and at the revision `source` pins, which the site links |
 
-Batocera's generators are read with `ast`: `scripts/scraper/launchers/batocera_configgen.py`
-opens the configgen tree and `scripts/scraper/launchers/configgen_sites.py` reads each BIOS
-path a generator names, both shared with KNULLI. RetroBat's C# generators are read as
+Batocera's launch code is read with `ast`. Until Batocera 43 it is configgen:
+`scripts/scraper/launchers/batocera_configgen.py` opens the tree and
+`scripts/scraper/launchers/configgen_sites.py` reads each BIOS path a generator names,
+both shared with KNULLI. Since Batocera 44 it is batocera-launch, read by
+`scripts/scraper/launchers/batocera_launch.py`, and
+`scripts/scraper/launchers/batocera_layout.py` picks the reader from the file the tree
+holds. RetroBat's C# generators are read as
 text through `scripts/scraper/launchers/csharp_source.py`.
 ROCKNIX and EmuDeck launch from shell scripts and configs shipped with each
 package, so `scripts/scraper/launchers/shell.py` reads assignments, `for`

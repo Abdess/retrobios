@@ -128,9 +128,13 @@ class ValidationIndexScope(unittest.TestCase):
 
         source = inspect.getsource(coverage.verify_platform)
         self.assertRegex(source, r"plat_cores = resolve_platform_cores\(config, profiles\)")
-        self.assertIn("build_validation_index(platform_profiles)", source)
+        self.assertRegex(
+            source,
+            r"build_validation_index\(\s*platform_profiles, platform_builds\(config, profiles\)",
+        )
         section = _section(_page("verification-modes.md"), "Validation index")
         self.assertIn("resolve_platform_cores", section)
+        self.assertIn("platform_builds", section)
         self.assertNotIn("reads all emulator profiles", section)
 
 

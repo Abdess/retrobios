@@ -68,11 +68,14 @@ The details vary by platform.
 
 ### Standard MD5 (Batocera, RetroBat)
 
-**Source**: Batocera 43.1 `batocera-systems`, [`md5sum()`](https://github.com/batocera-linux/batocera.linux/blob/batocera-43.1/package/batocera/core/batocera-scripts/scripts/batocera-systems#L987-L992) and
-function [`checkBios`](https://github.com/batocera-linux/batocera.linux/blob/batocera-43.1/package/batocera/core/batocera-scripts/scripts/batocera-systems#L1047).
+**Source**: Batocera 44 `batocera-systems`, [`md5sum()`](https://github.com/batocera-linux/batocera.linux/blob/batocera-44/package/batocera/core/batocera-scripts/scripts/batocera-systems#L1019-L1024),
+[`md5Matches()`](https://github.com/batocera-linux/batocera.linux/blob/batocera-44/package/batocera/core/batocera-scripts/scripts/batocera-systems#L1026-L1032) and function [`checkBios`](https://github.com/batocera-linux/batocera.linux/blob/batocera-44/package/batocera/core/batocera-scripts/scripts/batocera-systems#L1089).
 
 `verify.py` replicates Batocera's `md5sum()` function. The file is read in binary mode,
 hashed with MD5, and compared case-insensitively against the expected value.
+Since Batocera 44 an entry's `md5` may be a list, any member of which the
+file may match: `scph1001.bin` is listed with two. The platform YAML writes
+such a list comma-separated and marks the entry `md5_list: true`.
 
 | Condition | Status | Severity (required) | Severity (optional) |
 |-----------|--------|---------------------|---------------------|
@@ -86,7 +89,7 @@ and returns OK directly.
 
 ### MD5 shorter than 32 characters (Batocera)
 
-Batocera's script compares the full string ([`batocera-systems:1088`](https://github.com/batocera-linux/batocera.linux/blob/batocera-43.1/package/batocera/core/batocera-scripts/scripts/batocera-systems#L1088)), so an MD5
+Batocera's script compares the full string ([`batocera-systems:1130`](https://github.com/batocera-linux/batocera.linux/blob/batocera-44/package/batocera/core/batocera-scripts/scripts/batocera-systems#L1130)), so an MD5
 shorter than 32 characters matches no file there. The Batocera scraper completes such
 a value when exactly one MD5 in `database.json` starts with it
 (`_resolve_truncated_md5` in `scripts/scraper/batocera_scraper.py`) and keeps it as
@@ -98,11 +101,11 @@ compares whole digests, as Batocera does: a cut value never verifies a file.
 ### md5_composite (Recalbox ZIP verification)
 
 Recalbox hashes a ZIP with `Zip::Md5Composite`
-([`es-core/src/utils/Zip.cpp:71-96`](https://gitlab.com/recalbox/recalbox/-/blob/10.1.1/projects/frontend/es-core/src/utils/Zip.cpp#L71-96) in
-Recalbox 10.1.1): one MD5 over the contents of every member, read in filename
+([`es-core/src/utils/Zip.cpp:71-96`](https://gitlab.com/recalbox/recalbox/-/blob/10.1.2/projects/frontend/es-core/src/utils/Zip.cpp#L71-96) in
+Recalbox 10.1.2): one MD5 over the contents of every member, read in filename
 order. The members' own MD5s are not involved, and neither is the MD5 of the ZIP
 file itself: `Bios::Scan` takes the composite for every `.zip`
-([`es-app/src/bios/Bios.cpp:86-91`](https://gitlab.com/recalbox/recalbox/-/blob/10.1.1/projects/frontend/es-app/src/bios/Bios.cpp#L86-91)). `verify.py` computes the same value with
+([`es-app/src/bios/Bios.cpp:86-91`](https://gitlab.com/recalbox/recalbox/-/blob/10.1.2/projects/frontend/es-app/src/bios/Bios.cpp#L86-91)). `verify.py` computes the same value with
 `md5_composite()` (`scripts/core/hashing.py`).
 
 The registry gives Recalbox `zip_digest: composite`. For a platform so marked, a
@@ -121,9 +124,9 @@ listed hash is OK.
 
 Recalbox colours each entry of `es_bios.xml` from two attributes, `mandatory` and
 `hashMatchMandatory`, both true unless written `"false"`
-([`es-app/src/bios/Bios.cpp:187-188`](https://gitlab.com/recalbox/recalbox/-/blob/10.1.1/projects/frontend/es-app/src/bios/Bios.cpp#L187-188) in
-Recalbox 10.1.1, colours set by `Bios::Scan` at
-[lines 106-130](https://gitlab.com/recalbox/recalbox/-/blob/10.1.1/projects/frontend/es-app/src/bios/Bios.cpp#L106-130)). The platform YAML carries them as
+([`es-app/src/bios/Bios.cpp:187-188`](https://gitlab.com/recalbox/recalbox/-/blob/10.1.2/projects/frontend/es-app/src/bios/Bios.cpp#L187-188) in
+Recalbox 10.1.2, colours set by `Bios::Scan` at
+[lines 106-130](https://gitlab.com/recalbox/recalbox/-/blob/10.1.2/projects/frontend/es-app/src/bios/Bios.cpp#L106-130)). The platform YAML carries them as
 `required` and, when the attribute is written, `hash_match_mandatory`.
 
 | File | mandatory | hashMatchMandatory | Recalbox | verify.py |
@@ -143,7 +146,7 @@ Recalbox shows RED for a mandatory entry with `hashMatchMandatory`.
 
 When a platform entry has a `zipped_file` field, the expected MD5 is not the hash of the
 ZIP container but of a specific ROM file inside the ZIP. `verify.py` replicates Batocera's
-[`checkInsideZip()`](https://github.com/batocera-linux/batocera.linux/blob/batocera-43.1/package/batocera/core/batocera-scripts/scripts/batocera-systems#L994):
+[`checkInsideZip()`](https://github.com/batocera-linux/batocera.linux/blob/batocera-44/package/batocera/core/batocera-scripts/scripts/batocera-systems#L1034):
 
 1. Open the ZIP.
 2. Find the inner file by name (case-insensitive via `casefold()`).
@@ -154,7 +157,7 @@ If the inner file is not found inside the ZIP, the status is UNTESTED with a rea
 
 ### RomM verification
 
-**Source**: RomM 5.4.1 [`backend/models/firmware.py:58-76`](https://github.com/rommapp/romm/blob/5.4.1/backend/models/firmware.py#L58-L76), `Firmware.verify_file_hashes`
+**Source**: RomM 5.5.2 [`backend/models/firmware.py:71-102`](https://github.com/rommapp/romm/blob/5.5.2/backend/models/firmware.py#L71-L102), `Firmware.verify_file_hashes`
 
 RomM reads the file's bytes (`verification_mode: md5`) but does not compare one
 digest. Its platform YAML carries `hash_rule: size_and_any_hash`: the file's
@@ -164,13 +167,20 @@ wrong hash beside a right one does not withhold the file. `verify.py`, the
 pack builder and the install manifest apply that rule. ZIP files are not
 opened, only the container is checked.
 
+The entry is looked up by platform and file name, and every arcade platform,
+Neo Geo included, reads the `arcade` entries. A file that fails that lookup
+still verifies in RomM when its size and its MD5 or SHA1 are those of any
+known BIOS, whatever the name: a renamed dump shows as verified. `verify.py`
+judges a file by the entry of its own name only, so it is the stricter of
+the two there.
+
 `verification_mode` answers whether the frontend reads the bytes, and
 `hash_rule` answers which comparison it makes. A frontend whose acceptance is
 not a single digest gets a new `hash_rule` value, never a new mode.
 
 ### ROCKNIX verification
 
-**Source**: ROCKNIX 20261101 [`rocknix-systems:137-197`](https://github.com/ROCKNIX/distribution/blob/20261101/projects/ROCKNIX/packages/rocknix/sources/scripts/rocknix-systems#L137-L197), function `checkBios`
+**Source**: ROCKNIX 20261202 [`rocknix-systems:137-197`](https://github.com/ROCKNIX/distribution/blob/20261202/projects/ROCKNIX/packages/rocknix/sources/scripts/rocknix-systems#L137-L197), function `checkBios`
 
 ROCKNIX derives its BIOS checker from Batocera's, so the logic has the same
 shape: `md5sum()` on the file, `checkInsideZip()` for archive entries, and an
@@ -246,8 +256,11 @@ that platform (`verify.py`, `verify_platform`). A profile that does not run on t
 platform has nothing to say about its pack: standalone ZEsarUX reads a 48 KB
 `cpc6128.rom` of its own, and its size check reported cap32's 32 KB file in the
 RetroArch pack as a mismatch while every profile was indexed. The same holds for
-`hle_fallback`, which is read from the same set of profiles. A report or pack for `--emulator` or `--system` indexes the
-profiles it selected. When multiple emulators reference the same file, checks
+`hle_fallback`, which is read from the same set of profiles. An entry that
+carries `mode:` is indexed only for the build the platform launches
+(`platform_builds`): the POM2 application checks a sha256, its libretro core
+the size alone. A report or pack for `--emulator` or `--system` indexes the
+profiles it selected, under the build it was asked for. When multiple emulators reference the same file, checks
 are merged (union of all check types). Conflicting expected values are kept as sets
 (e.g., multiple accepted CRC32 values for different ROM versions).
 

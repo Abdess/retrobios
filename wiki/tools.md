@@ -1369,7 +1369,7 @@ A name the core tried before it read another name of the same profile entry
 is no finding: BlastEm tries `tmss.md`, then reads `bios_MD.bin`.
 
 The run cannot see two things the platform does: core options a frontend
-sets (Batocera's configgen writes some), and the files the installer puts in
+sets (Batocera's launch code writes some), and the files the installer puts in
 the save directory, counted in `source.save_dir_files`. A maintainer runs it
 before a release (wiki/release-process.md). Its lines stay in
 `measurements/pack-probes.jsonl`, and no page shows a table of them.
@@ -1576,7 +1576,7 @@ against. Every MAME release with a `-listxml` asset is imported, 0.177 to
 A `romof` parent's members are merged into the child, and members with no
 CRC32 are dropped: those are undumped and a real romset does not carry them.
 
-The store is compacted: 113 MAME versions produce 173,988 entries but only 2,939
+The store is compacted: 113 MAME versions produce 174,001 entries but only 2,952
 distinct recipes, since most sets do not change between releases. Each is kept
 once, `dats` listing every version that agrees and `dat` naming the earliest, so
 an identification reads as "unchanged since that version".

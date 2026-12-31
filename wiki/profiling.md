@@ -595,7 +595,7 @@ land in `saves/Azahar/Azahar/sysdata/keys.txt`. Lakka keeps
 for every core.
 
 Batocera, KNULLI, Recalbox, RetroBat and RetroDECK hand a core the save folder
-of the system it was launched for (`by_system`): Batocera's configgen writes
+of the system it was launched for (`by_system`): Batocera's launch code writes
 `/userdata/saves/<system>` at each launch. The file then goes once below each
 system that runs the core there, so libretro Dolphin's `User/GBA/gba_bios.bin`
 lands in both `saves/gamecube/User/GBA/` and `saves/wii/User/GBA/` on Batocera.
