@@ -325,6 +325,15 @@
    "sha256": "ae6f2893a47388dcf0361fa918ec863681744fa25705bff8a3287a5749dd738a",
    "size": 52474
   },
+  "03e53349eefc39ce25220bfcb1ae4a580704d29d": {
+   "crc32": "6fa86fae",
+   "left": "2026-12-31",
+   "md5": "0d990484d0dfc1680b20cfabcae373cd",
+   "name": "scummremastered.zip",
+   "path": "bios/Other/ScummVM/.variants/scummremastered.zip.0d990484",
+   "sha256": "0a3df174f3a271cfa384ce524e423cf25f35ee6c873772372ae954f2973e477a",
+   "size": 93901
+  },
   "03ffeb24f7d1f74b18944e640513ac048f2bdc4d": {
    "crc32": "de2d7998",
    "left": "2026-10-20",
@@ -822,6 +831,15 @@
    "sha256": "5d1d30bde3fa264481719786834a4fac7f86538d08b3a9d91ff048c58aab6dd4",
    "size": 471
   },
+  "0a0aa1d359a169e78e5ae90175300d7bafc17e41": {
+   "crc32": "9850823c",
+   "left": "2026-12-31",
+   "md5": "62ee915f936da8ab3cd992f59e2998cb",
+   "name": "pc1512.nvr",
+   "path": "bios/PC/PCem/pc1512.nvr",
+   "sha256": "09b18d32d41df85389a154228cc87a5054a47da19f95d7002a9638da9708b086",
+   "size": 128
+  },
   "0a162a3fa2e9557f1a3f25bdd6acbd004c36e141": {
    "crc32": "55ae2c59",
    "left": "2026-10-20",
@@ -1096,6 +1114,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/partial/juegos-populares/petaco-new-hardware-1985.json",
    "sha256": "3f60fc16ab8107428b5739e5e7a6a96f1dae698606c70cd0cf7474e22a1bb586",
    "size": 1929
+  },
+  "0d4b54355a91c9afcb29a878ee5d44148fe00af1": {
+   "crc32": "c5a8b886",
+   "left": "2026-12-31",
+   "md5": "c4771c8cec08ea0f0d8354eb7ca9c7e5",
+   "name": "pc3086.nvr",
+   "path": "bios/PC/PCem/pc3086.nvr",
+   "sha256": "ee300400e173a0d98758b0731356a3d5c963974de1b7f84a8aca4ea72bd1830e",
+   "size": 128
   },
   "0da4e6b989f4eb29121f93de2954837435794e49": {
    "crc32": "7395ab1e",
@@ -2123,6 +2150,15 @@
    "sha256": "1b7b0a05f72134f93346d2e83307a4e3a8ff67909c12b5f9b68a5bd42db8e7e2",
    "size": 8192
   },
+  "191e2bdad95437b275acfc6c12012484e427b525": {
+   "crc32": "47f0b2ab",
+   "left": "2026-12-31",
+   "md5": "983b0d4410eb6def4be472f501d09928",
+   "name": "dell200.nvr",
+   "path": "bios/PC/PCem/dell200.nvr",
+   "sha256": "ea48c282565949866ec10330176b120661c5bfbea5648b8098ab3ddb8805806d",
+   "size": 128
+  },
   "194a96f83ba258744f95f55ee5e973583512e25b": {
    "crc32": "4b3f8db2",
    "left": "2026-10-20",
@@ -2968,6 +3004,15 @@
    "sha256": "76000fad9f676be8a6bce4f807e79e80d7ab4cc804e7ee409faf43e2c82466d7",
    "size": 4462
   },
+  "2377b1dfb00a9d84420aff88b5886520e3f7664b": {
+   "crc32": "1d2e6e25",
+   "left": "2026-12-31",
+   "md5": "7b7bb0a43ec9fdb11792819fc0498c4e",
+   "name": "acer386.nvr",
+   "path": "bios/PC/PCem/acer386.nvr",
+   "sha256": "0dc3972ab3cefab8209a663a6f531a2371c1c48f17e2d7ac60c8fdeb5ea89a02",
+   "size": 128
+  },
   "2384b217b31198c9f82c3ea6e0a2bb2480508405": {
    "crc32": "a04c5d1a",
    "left": "2026-10-20",
@@ -3492,6 +3537,15 @@
    "sha256": "1923b3779ea73519ff3c931c29917f72322b66bcfe37eba7ceeb9e49d095c8ea",
    "size": 49152,
    "successor": "5977adbad3f7c1e0e082cd02fe76a700d9860c30"
+  },
+  "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8": {
+   "crc32": "9cc475b9",
+   "left": "2026-12-31",
+   "md5": "fb1a053497d1f7216726dc90dffae434",
+   "name": "at.nvr",
+   "path": "bios/PC/PCem/at.nvr",
+   "sha256": "558a0599dfe30426afc37c766d7baa3c8a42d20d7937468a027731b002a29082",
+   "size": 128
   },
   "2a086c61c089130958f5c0d42017c2da75d4e605": {
    "crc32": "95fa023d",
@@ -5648,6 +5702,15 @@
    "sha256": "8851e3ed277be8de5f8fe6b10d2acae627e104d30ac0f8b6c274982336e70893",
    "size": 1611
   },
+  "43184ffd8cad9a5b466edbb758e79723141d7178": {
+   "crc32": "8382870d",
+   "left": "2026-12-31",
+   "md5": "367072234f7095aebb4e663fb1dc8f98",
+   "name": "deskpro386.nvr",
+   "path": "bios/PC/PCem/deskpro386.nvr",
+   "sha256": "14cd3673e0bd05ac51f6556a911b397bc512b4c5aa3191ef1ef212c910625ebc",
+   "size": 128
+  },
   "435760bf34cf7c7c1a20c6d6b63ba7dcb042bd19": {
    "crc32": "0b490374",
    "left": "2026-10-20",
@@ -5784,6 +5847,15 @@
    "sha256": "5152e0fa35d6175054e33c0a6ac9eb02af809f7c8409a83889f85871cd75705a",
    "size": 38156,
    "successor": "269bcc63acc2b7105143a55a1ec73e356593f9a5"
+  },
+  "456564a48e4988b3aa154e019c298308aeabda03": {
+   "crc32": "8b73735c",
+   "left": "2026-12-31",
+   "md5": "42b7ca0f8b4bd2975e72de35689b9f74",
+   "name": "hot-433.nvr",
+   "path": "bios/PC/PCem/hot-433.nvr",
+   "sha256": "e696e7019d2401bfd10d01b443e1c6e1f6d4c72944e4b3954448c0e62866d9fe",
+   "size": 128
   },
   "457494b0d6961773686bf1a3555c0bc595ef8ec4": {
    "crc32": "41502deb",
@@ -7414,6 +7486,15 @@
    "sha256": "f96af37ae4c19c04d16b5e5a4e389e8449f0d814fea2ef6f9f8c44c5db43b409",
    "size": 2683
   },
+  "589b622f55c9944c4883e4163d4d49508e22e056": {
+   "crc32": "93296840",
+   "left": "2026-12-31",
+   "md5": "b2811fa9b209733b61cd49ddb21e1e95",
+   "name": "residualvm.zip",
+   "path": "bios/Other/ScummVM/.variants/residualvm.zip.b2811fa9",
+   "sha256": "fa8530078efef1719566c6d88edcc87ab3654994ad2a56617e82a77608a36b4b",
+   "size": 94555
+  },
   "58aea819acab4f3fb4d4ef7141178bffb7cb8870": {
    "crc32": "7dc831a2",
    "left": "2026-10-20",
@@ -7698,6 +7779,15 @@
    "sha256": "852e44b87244751c79164fb00d4155d2233e7aaa4aa442be9f170edf781af61a",
    "size": 513961,
    "successor": "b624812e3aa0ef2f75847f47907296e1f370cecd"
+  },
+  "5c5d57315515f032197d7f7070f1d2a87d1842c1": {
+   "crc32": "525b0343",
+   "left": "2026-12-31",
+   "md5": "daffa4e59ee74658b7e57c5ed287aed9",
+   "name": "ami486.nvr",
+   "path": "bios/PC/PCem/ami486.nvr",
+   "sha256": "c2788551b9711d183cda25ba0e07dc790d5516a3b3b5d73a259e2d26e8c94ef0",
+   "size": 128
   },
   "5cb4d40b2dcd0df20ddad0e2be840c5a036a6c36": {
    "crc32": "8718958d",
@@ -8154,6 +8244,15 @@
    "sha256": "cce2d6e9eadb1cd3d5a09fbc2e3e713edea6926ff133fd03353183335952f32c",
    "size": 18775
   },
+  "61e0b51461ea2dd53a607133a59311f21a92aa09": {
+   "crc32": "76aa8d65",
+   "left": "2026-12-31",
+   "md5": "7e02ebfe93ae274ceb44928d8507a7c2",
+   "name": "megapc.nvr",
+   "path": "bios/PC/PCem/megapc.nvr",
+   "sha256": "a4cd087d2c9248c9fddd08d864e709150dd617153a3433d03d6cbd15e60ae611",
+   "size": 128
+  },
   "61ec88a3d2af61c9fbf08af69fadb455d6898157": {
    "crc32": "a883673e",
    "left": "2026-10-20",
@@ -8315,6 +8414,15 @@
    "path": "bios/Other/mfme/Fonts/MFME.ttf",
    "sha256": "c52b3d221cf24124c5c2ae54f849461a38f909f3fa65529d6c110b56d357f649",
    "size": 264428
+  },
+  "646c2472ff4e8868edce64847ad35d71dadbb917": {
+   "crc32": "0806228c",
+   "left": "2026-12-31",
+   "md5": "7a0bd0f0634f105619daf48d20ff1ec9",
+   "name": "ibmps1_2011.nvr",
+   "path": "bios/PC/PCem/ibmps1_2011.nvr",
+   "sha256": "053443f8628e248af9761ccd50704716d29c3b0c5d0f8036b45fdd1b52b606ae",
+   "size": 128
   },
   "64b3eda649a4f46b6d9e8fe474ad949661db6ceb": {
    "crc32": "b0cec39a",
@@ -8801,6 +8909,16 @@
    "path": "bios/Other/xm6pro68k/zlib1.dll",
    "sha256": "52793f33a3dc8a9a57212ae7c98fef6dfbeea89b03149b84d014677ecd59d5dc",
    "size": 130831
+  },
+  "69836fb392710f2182df07bab8960e8a2d92c1a9": {
+   "crc32": "103168ea",
+   "left": "2026-12-31",
+   "md5": "8f37bd19dd51be456ac8f005fd5669a8",
+   "name": "scummclassic.zip",
+   "path": "bios/Other/ScummVM/.variants/scummclassic.zip.8f37bd19",
+   "sha256": "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1",
+   "size": 16488,
+   "successor": "8e5aff75e4aa42b365e8f32223d6fef0b789d646"
   },
   "69adc57b6d227526246d3da91e20456a96729e3b": {
    "crc32": "25ebad82",
@@ -9997,6 +10115,15 @@
    "sha256": "8319142a44e9ef105c281df43f744a82fe2bcc6d6c3f4e9c311fbccc3b5e7c29",
    "size": 737
   },
+  "794a7326135babe43032fce8867cdd0905aaabf4": {
+   "crc32": "e6495c2f",
+   "left": "2026-12-31",
+   "md5": "9213de4ffb6a680e9f771f9185aa43d9",
+   "name": "cmdpc30.nvr",
+   "path": "bios/PC/PCem/cmdpc30.nvr",
+   "sha256": "8eeeb1f72449dddfd3cb234cabcfd84b1dee0bfe0ddd3cbcdd3fa84075686b8b",
+   "size": 128
+  },
   "798680aca7a0ff27d6df97248798d097d8f5dc00": {
    "crc32": "55f52823",
    "left": "2026-10-20",
@@ -10250,6 +10377,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/partial/sega/baywatch-1995.json",
    "sha256": "aea420987df74b6b753ff33a16b1077d2b88fe91f820dfa244d086162004dca4",
    "size": 45962
+  },
+  "7c8907d33da59afd4e4b62eee67541910e0b78d9": {
+   "crc32": "d7976af8",
+   "left": "2026-12-31",
+   "md5": "eb7cfdb3f74972beb8f43196e4e44001",
+   "name": "nancy.dat",
+   "path": "bios/Other/ScummVM/.variants/nancy.dat.eb7cfdb3",
+   "sha256": "efea15651895e7223d3b867f361d938dff9fff2c1643282103ecc89247e50d17",
+   "size": 255042
   },
   "7cb40bf74b215ca39966c1c8cdceff67e20b957b": {
    "crc32": "1048c187",
@@ -11640,6 +11776,15 @@
    "sha256": "e8db921de586a6b6e2d4ab0e5454d4a850b6d2a88758228f09c44e65b392857f",
    "size": 891
   },
+  "8cb73c584f366e9aaae1200002b428189f8ba31a": {
+   "crc32": "1eb12d58",
+   "left": "2026-12-31",
+   "md5": "4834a5ac05ed288e0be69807a8ae32e1",
+   "name": "ami286.nvr",
+   "path": "bios/PC/PCem/ami286.nvr",
+   "sha256": "f268867d8bde3ed7e9ebaf1917c6fb7df598e1d9fea2694ff95e596e0578440f",
+   "size": 128
+  },
   "8cc8be9f6e1442c917f51cfe05600ea738a0e62c": {
    "crc32": "53b6d23a",
    "left": "2026-11-24",
@@ -11910,6 +12055,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/partial/zaccaria/earth-wind-fire-1981.json",
    "sha256": "2f49d9ddb1132566b4e6e3089f3a074838144d3df04cad6294595cc3403406e1",
    "size": 14286
+  },
+  "91000555df532e02045d025946093851ab87d8e1": {
+   "crc32": "955a7777",
+   "left": "2026-12-31",
+   "md5": "7e1b2555298a2378eb2a8178772b18c6",
+   "name": "pc2086.nvr",
+   "path": "bios/PC/PCem/pc2086.nvr",
+   "sha256": "850ac46e781d8e553e04b4c4b79fb7bac34b7c53b3d67a80db267f02b53fec73",
+   "size": 128
   },
   "915880f8bb04de39fd5132b92dfb99872f54fa47": {
    "crc32": "f4940040",
@@ -13572,6 +13726,15 @@
    "sha256": "9576e430ac855f484496abc6de3321b12580e373078085af2b7e8d783584f161",
    "size": 1739
   },
+  "a40a26e51deec0778cae49e8968a9187d3499ff3": {
+   "crc32": "6931a1c0",
+   "left": "2026-12-31",
+   "md5": "b3c87c5bb23a027b78c4f7ef0f1835b1",
+   "name": "pc1640.nvr",
+   "path": "bios/PC/PCem/pc1640.nvr",
+   "sha256": "f29935add421d9052a3a61e433e4254265a5088baccbbdf8fa8607ec20149ef3",
+   "size": 128
+  },
   "a4255ad5d8663b20c0fd735d77ac7556f0568146": {
    "crc32": "80067963",
    "left": "2026-10-20",
@@ -14113,6 +14276,15 @@
    "path": "bios/Other/nethersx2/assets/shaders/vulkan/tfx.glsl",
    "sha256": "660f19006f7defae762bd07cac59d8989b4fde8bef30eb7ef3bb0136d8ef0a12",
    "size": 29540
+  },
+  "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c": {
+   "crc32": "00194297",
+   "left": "2026-12-31",
+   "md5": "ee71d6cd464c618c632e6fd62b430d2c",
+   "name": "scummmodern.zip",
+   "path": "bios/Other/ScummVM/.variants/scummmodern.zip.ee71d6cd",
+   "sha256": "1152e03f0bca45724ad6dd5dbc987a99abd0ffcfb09c7c9c7a0504980c12297c",
+   "size": 68087
   },
   "aa4c31dc9b08d80d0107b580d5a9216d23214776": {
    "crc32": "40857a84",
@@ -15806,6 +15978,15 @@
    "sha256": "051548d61cc735484a9b1686ab03dc1dfa2d86beb96227724cd932a9bd89a65c",
    "size": 9535
   },
+  "be736634b81595b3ca072bc097a4cfc365d7ce7c": {
+   "crc32": "85e545f1",
+   "left": "2026-12-31",
+   "md5": "fd98f1e33aa3c9d40f9cd08c9bb8f09d",
+   "name": "win486.nvr",
+   "path": "bios/PC/PCem/win486.nvr",
+   "sha256": "19bcd10735fe55d6d6d7b658129426d295596ad12e2b054b3ff250113b8b580f",
+   "size": 128
+  },
   "be853acd084502cc125bd52d8704a042d7902c1a": {
    "crc32": "19cbfdf7",
    "left": "2026-10-20",
@@ -15941,6 +16122,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/memmaps/maps/stern/whitestar/lotr.map.json",
    "sha256": "d9370611be5fd1a28227a49a70ef80b7e5484607fd22d97234094984906c71ad",
    "size": 3762
+  },
+  "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6": {
+   "crc32": "ebf377f7",
+   "left": "2026-12-31",
+   "md5": "a6bdd78a58847412bacf053abc9320d0",
+   "name": "tandy1000hx.bin",
+   "path": "bios/PC/PCem/tandy1000hx.bin",
+   "sha256": "6545e90c5c86f75e687e3259fb1fcb38e4325ae5e75b5d1e744da74b269fe222",
+   "size": 128
   },
   "c05f5034c5140a533e15d11c2db4599bc6044262": {
    "crc32": "de1cb67f",
@@ -16948,6 +17138,15 @@
    "path": "bios/Other/visual-pinball/plugins/pinmame/gamedefs/machines/partial/joctronic/walkyria-1986.json",
    "sha256": "ce2485203385dfca31010110092c3544020a8c5cd30732a7871f15017e67bc8c",
    "size": 1646
+  },
+  "cb95a656e3b4b70806ee997dfa18b1240f8ff33b": {
+   "crc32": "bab99551",
+   "left": "2026-12-31",
+   "md5": "5267ad79a671d4a20aeb62ea83d13dbd",
+   "name": "ami386.nvr",
+   "path": "bios/PC/PCem/ami386.nvr",
+   "sha256": "b5f2c8c65ab8b84a174e4f79389b9af830833d5ac3e0e7e1f6b27402df182380",
+   "size": 128
   },
   "cbc03a94ae9a26491a64f762ea892914c4d190e3": {
    "crc32": "13b81247",
@@ -18936,6 +19135,15 @@
    "sha256": "667bc5badbca01ea236a8b10f1c2639f2e8e84d4f0773d65f17c3856dce23bb0",
    "size": 192
   },
+  "e3b28842515140c82e2e897a53ad39333ed9512c": {
+   "crc32": "c1fb1075",
+   "left": "2026-12-31",
+   "md5": "4f24baec81f1d4134b3c8cab54282bd9",
+   "name": "adgold.bin",
+   "path": "bios/PC/PCem/nvr/adgold.bin",
+   "sha256": "f4ad76295d6bff50fd89382f6b4986da39f23774e557fa81b947056a8caaf91d",
+   "size": 24
+  },
   "e3c587442c151662c4b65797b55c8b3f0e9e2a71": {
    "crc32": "6878da93",
    "left": "2026-10-20",
@@ -19071,6 +19279,16 @@
    "sha256": "12cf4a58a20a91ac957698c32d0db0f1adce272c04d7d9a564a5c673cc93962d",
    "size": 16384,
    "successor": "e7c7a1094d50a3579751df2007269067c8ff6812"
+  },
+  "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4": {
+   "crc32": "14689714",
+   "left": "2026-12-31",
+   "md5": "a206e54bac1af13559ac8b2d9e550577",
+   "name": "translations.dat",
+   "path": "bios/Other/ScummVM/.variants/translations.dat.a206e54b",
+   "sha256": "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156",
+   "size": 3693914,
+   "successor": "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94"
   },
   "e5bcaaf6f428e0866afac704b4faae4635feaeb2": {
    "crc32": "04a40dbd",

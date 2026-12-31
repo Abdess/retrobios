@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T12:42:32Z",
-  "total_files": 23205,
-  "total_size": 18353850938,
+  "generated_at": "2026-12-31T13:23:08Z",
+  "total_files": 23181,
+  "total_size": 18349626751,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -143922,16 +143922,6 @@
       "crc32": "05e6dbc9",
       "adler32": "14f5dd9d"
     },
-    "7c8907d33da59afd4e4b62eee67541910e0b78d9": {
-      "path": "bios/Other/ScummVM/.variants/nancy.dat.eb7cfdb3",
-      "name": "nancy.dat",
-      "size": 255042,
-      "sha1": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
-      "md5": "eb7cfdb3f74972beb8f43196e4e44001",
-      "sha256": "efea15651895e7223d3b867f361d938dff9fff2c1643282103ecc89247e50d17",
-      "crc32": "d7976af8",
-      "adler32": "2a289ee2"
-    },
     "800ed1a38a1ba46c3e57281c6d50671dd62d44ff": {
       "path": "bios/Other/ScummVM/.variants/queen.tbl.4f5b513b",
       "name": "queen.tbl",
@@ -143962,16 +143952,6 @@
       "crc32": "b1422d23",
       "adler32": "79f5cb6d"
     },
-    "589b622f55c9944c4883e4163d4d49508e22e056": {
-      "path": "bios/Other/ScummVM/.variants/residualvm.zip.b2811fa9",
-      "name": "residualvm.zip",
-      "size": 94555,
-      "sha1": "589b622f55c9944c4883e4163d4d49508e22e056",
-      "md5": "b2811fa9b209733b61cd49ddb21e1e95",
-      "sha256": "fa8530078efef1719566c6d88edcc87ab3654994ad2a56617e82a77608a36b4b",
-      "crc32": "93296840",
-      "adler32": "f4fcaebd"
-    },
     "8e5aff75e4aa42b365e8f32223d6fef0b789d646": {
       "path": "bios/Other/ScummVM/.variants/scummclassic.zip.57aaebd1",
       "name": "scummclassic.zip",
@@ -143981,16 +143961,6 @@
       "sha256": "7b8842a04eb0b74445038126b01e7fd448b7af635806badb86c4eb10128f6797",
       "crc32": "8387238f",
       "adler32": "d7d570a1"
-    },
-    "69836fb392710f2182df07bab8960e8a2d92c1a9": {
-      "path": "bios/Other/ScummVM/.variants/scummclassic.zip.8f37bd19",
-      "name": "scummclassic.zip",
-      "size": 16488,
-      "sha1": "69836fb392710f2182df07bab8960e8a2d92c1a9",
-      "md5": "8f37bd19dd51be456ac8f005fd5669a8",
-      "sha256": "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1",
-      "crc32": "103168ea",
-      "adler32": "2b30a180"
     },
     "979586143f0f35dddd0d0d5144e1eccf1fe0516f": {
       "path": "bios/Other/ScummVM/.variants/scummmodern.zip.6062b8bb",
@@ -144011,26 +143981,6 @@
       "sha256": "6326bc517dadbe303ba3cce63132819902f380bde7472dd45e3d92330ae2f22a",
       "crc32": "a641843b",
       "adler32": "4325932b"
-    },
-    "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c": {
-      "path": "bios/Other/ScummVM/.variants/scummmodern.zip.ee71d6cd",
-      "name": "scummmodern.zip",
-      "size": 68087,
-      "sha1": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
-      "md5": "ee71d6cd464c618c632e6fd62b430d2c",
-      "sha256": "1152e03f0bca45724ad6dd5dbc987a99abd0ffcfb09c7c9c7a0504980c12297c",
-      "crc32": "00194297",
-      "adler32": "e9d1996b"
-    },
-    "03e53349eefc39ce25220bfcb1ae4a580704d29d": {
-      "path": "bios/Other/ScummVM/.variants/scummremastered.zip.0d990484",
-      "name": "scummremastered.zip",
-      "size": 93901,
-      "sha1": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
-      "md5": "0d990484d0dfc1680b20cfabcae373cd",
-      "sha256": "0a3df174f3a271cfa384ce524e423cf25f35ee6c873772372ae954f2973e477a",
-      "crc32": "6fa86fae",
-      "adler32": "4754a842"
     },
     "a5506cf1fa968b8e4deaea0ef36014704a3d26bb": {
       "path": "bios/Other/ScummVM/.variants/scummremastered.zip.10557f08",
@@ -144091,16 +144041,6 @@
       "sha256": "9ea73892112d4ddf6123c2f8d53b4cce8a7130c4c6655f37527231f37eb371d0",
       "crc32": "bd7a5f25",
       "adler32": "44b9861a"
-    },
-    "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4": {
-      "path": "bios/Other/ScummVM/.variants/translations.dat.a206e54b",
-      "name": "translations.dat",
-      "size": 3693914,
-      "sha1": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
-      "md5": "a206e54bac1af13559ac8b2d9e550577",
-      "sha256": "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156",
-      "crc32": "14689714",
-      "adler32": "f565ef83"
     },
     "c9207e9c33264134e94cfaf28c638431fdcd8772": {
       "path": "bios/Other/ScummVM/.variants/ultima.dat.420ef1f9",
@@ -197947,16 +197887,6 @@
       "crc32": "5dd73b8b",
       "adler32": "e383408b"
     },
-    "2377b1dfb00a9d84420aff88b5886520e3f7664b": {
-      "path": "bios/PC/PCem/acer386.nvr",
-      "name": "acer386.nvr",
-      "size": 128,
-      "sha1": "2377b1dfb00a9d84420aff88b5886520e3f7664b",
-      "md5": "7b7bb0a43ec9fdb11792819fc0498c4e",
-      "sha256": "0dc3972ab3cefab8209a663a6f531a2371c1c48f17e2d7ac60c8fdeb5ea89a02",
-      "crc32": "1d2e6e25",
-      "adler32": "3b9c478e"
-    },
     "2cb85e9dd60464d8deec5b3268e95e86b69e5bd1": {
       "path": "bios/PC/PCem/acerm3a.nvr",
       "name": "acerm3a.nvr",
@@ -197966,156 +197896,6 @@
       "sha256": "09d8b7c23285f099be5e468b81ac3709597f30e0798e247699d3037617bf7553",
       "crc32": "6f906842",
       "adler32": "3ac07d89"
-    },
-    "8cb73c584f366e9aaae1200002b428189f8ba31a": {
-      "path": "bios/PC/PCem/ami286.nvr",
-      "name": "ami286.nvr",
-      "size": 128,
-      "sha1": "8cb73c584f366e9aaae1200002b428189f8ba31a",
-      "md5": "4834a5ac05ed288e0be69807a8ae32e1",
-      "sha256": "f268867d8bde3ed7e9ebaf1917c6fb7df598e1d9fea2694ff95e596e0578440f",
-      "crc32": "1eb12d58",
-      "adler32": "70ff0e79"
-    },
-    "cb95a656e3b4b70806ee997dfa18b1240f8ff33b": {
-      "path": "bios/PC/PCem/ami386.nvr",
-      "name": "ami386.nvr",
-      "size": 128,
-      "sha1": "cb95a656e3b4b70806ee997dfa18b1240f8ff33b",
-      "md5": "5267ad79a671d4a20aeb62ea83d13dbd",
-      "sha256": "b5f2c8c65ab8b84a174e4f79389b9af830833d5ac3e0e7e1f6b27402df182380",
-      "crc32": "bab99551",
-      "adler32": "47560620"
-    },
-    "5c5d57315515f032197d7f7070f1d2a87d1842c1": {
-      "path": "bios/PC/PCem/ami486.nvr",
-      "name": "ami486.nvr",
-      "size": 128,
-      "sha1": "5c5d57315515f032197d7f7070f1d2a87d1842c1",
-      "md5": "daffa4e59ee74658b7e57c5ed287aed9",
-      "sha256": "c2788551b9711d183cda25ba0e07dc790d5516a3b3b5d73a259e2d26e8c94ef0",
-      "crc32": "525b0343",
-      "adler32": "716f1583"
-    },
-    "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8": {
-      "path": "bios/PC/PCem/at.nvr",
-      "name": "at.nvr",
-      "size": 128,
-      "sha1": "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8",
-      "md5": "fb1a053497d1f7216726dc90dffae434",
-      "sha256": "558a0599dfe30426afc37c766d7baa3c8a42d20d7937468a027731b002a29082",
-      "crc32": "9cc475b9",
-      "adler32": "dcce04a1"
-    },
-    "794a7326135babe43032fce8867cdd0905aaabf4": {
-      "path": "bios/PC/PCem/cmdpc30.nvr",
-      "name": "cmdpc30.nvr",
-      "size": 128,
-      "sha1": "794a7326135babe43032fce8867cdd0905aaabf4",
-      "md5": "9213de4ffb6a680e9f771f9185aa43d9",
-      "sha256": "8eeeb1f72449dddfd3cb234cabcfd84b1dee0bfe0ddd3cbcdd3fa84075686b8b",
-      "crc32": "e6495c2f",
-      "adler32": "e99453b9"
-    },
-    "191e2bdad95437b275acfc6c12012484e427b525": {
-      "path": "bios/PC/PCem/dell200.nvr",
-      "name": "dell200.nvr",
-      "size": 128,
-      "sha1": "191e2bdad95437b275acfc6c12012484e427b525",
-      "md5": "983b0d4410eb6def4be472f501d09928",
-      "sha256": "ea48c282565949866ec10330176b120661c5bfbea5648b8098ab3ddb8805806d",
-      "crc32": "47f0b2ab",
-      "adler32": "46d865f3"
-    },
-    "43184ffd8cad9a5b466edbb758e79723141d7178": {
-      "path": "bios/PC/PCem/deskpro386.nvr",
-      "name": "deskpro386.nvr",
-      "size": 128,
-      "sha1": "43184ffd8cad9a5b466edbb758e79723141d7178",
-      "md5": "367072234f7095aebb4e663fb1dc8f98",
-      "sha256": "14cd3673e0bd05ac51f6556a911b397bc512b4c5aa3191ef1ef212c910625ebc",
-      "crc32": "8382870d",
-      "adler32": "bcff046f"
-    },
-    "456564a48e4988b3aa154e019c298308aeabda03": {
-      "path": "bios/PC/PCem/hot-433.nvr",
-      "name": "hot-433.nvr",
-      "size": 128,
-      "sha1": "456564a48e4988b3aa154e019c298308aeabda03",
-      "md5": "42b7ca0f8b4bd2975e72de35689b9f74",
-      "sha256": "e696e7019d2401bfd10d01b443e1c6e1f6d4c72944e4b3954448c0e62866d9fe",
-      "crc32": "8b73735c",
-      "adler32": "9f474407"
-    },
-    "646c2472ff4e8868edce64847ad35d71dadbb917": {
-      "path": "bios/PC/PCem/ibmps1_2011.nvr",
-      "name": "ibmps1_2011.nvr",
-      "size": 128,
-      "sha1": "646c2472ff4e8868edce64847ad35d71dadbb917",
-      "md5": "7a0bd0f0634f105619daf48d20ff1ec9",
-      "sha256": "053443f8628e248af9761ccd50704716d29c3b0c5d0f8036b45fdd1b52b606ae",
-      "crc32": "0806228c",
-      "adler32": "b2c549ae"
-    },
-    "61e0b51461ea2dd53a607133a59311f21a92aa09": {
-      "path": "bios/PC/PCem/megapc.nvr",
-      "name": "megapc.nvr",
-      "size": 128,
-      "sha1": "61e0b51461ea2dd53a607133a59311f21a92aa09",
-      "md5": "7e02ebfe93ae274ceb44928d8507a7c2",
-      "sha256": "a4cd087d2c9248c9fddd08d864e709150dd617153a3433d03d6cbd15e60ae611",
-      "crc32": "76aa8d65",
-      "adler32": "5ef54e1e"
-    },
-    "e3b28842515140c82e2e897a53ad39333ed9512c": {
-      "path": "bios/PC/PCem/nvr/adgold.bin",
-      "name": "adgold.bin",
-      "size": 24,
-      "sha1": "e3b28842515140c82e2e897a53ad39333ed9512c",
-      "md5": "4f24baec81f1d4134b3c8cab54282bd9",
-      "sha256": "f4ad76295d6bff50fd89382f6b4986da39f23774e557fa81b947056a8caaf91d",
-      "crc32": "c1fb1075",
-      "adler32": "374b0391"
-    },
-    "0a0aa1d359a169e78e5ae90175300d7bafc17e41": {
-      "path": "bios/PC/PCem/pc1512.nvr",
-      "name": "pc1512.nvr",
-      "size": 128,
-      "sha1": "0a0aa1d359a169e78e5ae90175300d7bafc17e41",
-      "md5": "62ee915f936da8ab3cd992f59e2998cb",
-      "sha256": "09b18d32d41df85389a154228cc87a5054a47da19f95d7002a9638da9708b086",
-      "crc32": "9850823c",
-      "adler32": "421f0d70"
-    },
-    "a40a26e51deec0778cae49e8968a9187d3499ff3": {
-      "path": "bios/PC/PCem/pc1640.nvr",
-      "name": "pc1640.nvr",
-      "size": 128,
-      "sha1": "a40a26e51deec0778cae49e8968a9187d3499ff3",
-      "md5": "b3c87c5bb23a027b78c4f7ef0f1835b1",
-      "sha256": "f29935add421d9052a3a61e433e4254265a5088baccbbdf8fa8607ec20149ef3",
-      "crc32": "6931a1c0",
-      "adler32": "14ce0d12"
-    },
-    "91000555df532e02045d025946093851ab87d8e1": {
-      "path": "bios/PC/PCem/pc2086.nvr",
-      "name": "pc2086.nvr",
-      "size": 128,
-      "sha1": "91000555df532e02045d025946093851ab87d8e1",
-      "md5": "7e1b2555298a2378eb2a8178772b18c6",
-      "sha256": "850ac46e781d8e553e04b4c4b79fb7bac34b7c53b3d67a80db267f02b53fec73",
-      "crc32": "955a7777",
-      "adler32": "4b1f4260"
-    },
-    "0d4b54355a91c9afcb29a878ee5d44148fe00af1": {
-      "path": "bios/PC/PCem/pc3086.nvr",
-      "name": "pc3086.nvr",
-      "size": 128,
-      "sha1": "0d4b54355a91c9afcb29a878ee5d44148fe00af1",
-      "md5": "c4771c8cec08ea0f0d8354eb7ca9c7e5",
-      "sha256": "ee300400e173a0d98758b0731356a3d5c963974de1b7f84a8aca4ea72bd1830e",
-      "crc32": "c5a8b886",
-      "adler32": "4de44276"
     },
     "5e3b4ebae221b7ad02f3eaa052178cb39d1d9bbe": {
       "path": "bios/PC/PCem/roms/1988-05-18.rom",
@@ -198326,26 +198106,6 @@
       "sha256": "ea3894e8424b28af5ed888d4a8c434195f6e6b390975de95dce3cdee3b306ba6",
       "crc32": "5f5df876",
       "adler32": "a3068677"
-    },
-    "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6": {
-      "path": "bios/PC/PCem/tandy1000hx.bin",
-      "name": "tandy1000hx.bin",
-      "size": 128,
-      "sha1": "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6",
-      "md5": "a6bdd78a58847412bacf053abc9320d0",
-      "sha256": "6545e90c5c86f75e687e3259fb1fcb38e4325ae5e75b5d1e744da74b269fe222",
-      "crc32": "ebf377f7",
-      "adler32": "1b8d0039"
-    },
-    "be736634b81595b3ca072bc097a4cfc365d7ce7c": {
-      "path": "bios/PC/PCem/win486.nvr",
-      "name": "win486.nvr",
-      "size": 128,
-      "sha1": "be736634b81595b3ca072bc097a4cfc365d7ce7c",
-      "md5": "fd98f1e33aa3c9d40f9cd08c9bb8f09d",
-      "sha256": "19bcd10735fe55d6d6d7b658129426d295596ad12e2b054b3ff250113b8b580f",
-      "crc32": "85e545f1",
-      "adler32": "0d9110ee"
     },
     "cea669f6d740f29ca248d2e8837a4b4f86fbe75a": {
       "path": "bios/Palm/Palm/bootloader-dbvz.rom",
@@ -251900,24 +251660,18 @@
       "fc20f5064386a19d39bd5f9df0a542fa": "d3ae68a09f8c60a32ce42736ed8d276825fbf446",
       "d8421c98ffa34d5bf65a41b2b1d31e74": "6a49b675c8fe03c281bda22ad3070f0a78699284",
       "e482c84f583783b4b9dea5374aa232da": "18fb24c236adb974ade847794044914a81d539aa",
-      "eb7cfdb3f74972beb8f43196e4e44001": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
       "4f5b513b52c4ef6fb1c46e984760a3b7": "800ed1a38a1ba46c3e57281c6d50671dd62d44ff",
       "9cbffee094a6bfa1765e2f6ba15a268e": "f1bcabae2c99b34bc88975c89d042a179caef9d8",
       "ae7f171fda4457e18935b4b4fe2a7687": "2b28052b63a2cec188412c1af5110095be6e27db",
-      "b2811fa9b209733b61cd49ddb21e1e95": "589b622f55c9944c4883e4163d4d49508e22e056",
       "57aaebd10238ffe3863192254629aaa9": "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
-      "8f37bd19dd51be456ac8f005fd5669a8": "69836fb392710f2182df07bab8960e8a2d92c1a9",
       "6062b8bba580ac579255531e80420a57": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
       "b470c7205246a0bb4718ca0a27d25055": "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
-      "ee71d6cd464c618c632e6fd62b430d2c": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
-      "0d990484d0dfc1680b20cfabcae373cd": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
       "10557f0849059a140f0542f94722a3d2": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
       "15600f0b0274f2ab4dd0c181e4ae3e95": "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
       "f6af52d51152447f43cf3cf9a50bc144": "f81b0a129e7ac35bd0e9e29a3205eb2c7f26bfbb",
       "aaaf8792af40c80122d7dbecaf1dee20": "6a5c43732e30e25ace6b6ba2b28f038b24cc497f",
       "730f63ea46169f56bb4f9fa0637baef0": "6f8a60b0d51de1e86ab3a51c932a78a642c1567a",
       "1ca707498f9024c292ca745c5727a751": "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
-      "a206e54bac1af13559ac8b2d9e550577": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
       "420ef1f96eee6dc15395330f28923be2": "c9207e9c33264134e94cfaf28c638431fdcd8772",
       "46ab65cb137a4fc8710a8f3b9455e50e": "9f4b31838c16baf518ae14dd44dc54973a3508df",
       "dbb97c34404b753724a66fe0108a32e1": "9dba9212f2e34446ab034595665809f09f303d63",
@@ -257299,23 +257053,7 @@
       "ac91b559987a387cca84431164f565b4": "0a16f66d7816d73af3b28dea2bb292415695f6f7",
       "ff28d4cd985b88cf3555bd55ee9f6d3d": "5da084d0425bc433952e03a6cef3f57e16a46886",
       "1c5e37133ca8436f525c860ca5596c31": "8ba966ec3fd8e4525b93bb4744424d954ba48a29",
-      "7b7bb0a43ec9fdb11792819fc0498c4e": "2377b1dfb00a9d84420aff88b5886520e3f7664b",
       "6c6cd8c45b1c44d80fe12b2bcf2ff103": "2cb85e9dd60464d8deec5b3268e95e86b69e5bd1",
-      "4834a5ac05ed288e0be69807a8ae32e1": "8cb73c584f366e9aaae1200002b428189f8ba31a",
-      "5267ad79a671d4a20aeb62ea83d13dbd": "cb95a656e3b4b70806ee997dfa18b1240f8ff33b",
-      "daffa4e59ee74658b7e57c5ed287aed9": "5c5d57315515f032197d7f7070f1d2a87d1842c1",
-      "fb1a053497d1f7216726dc90dffae434": "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8",
-      "9213de4ffb6a680e9f771f9185aa43d9": "794a7326135babe43032fce8867cdd0905aaabf4",
-      "983b0d4410eb6def4be472f501d09928": "191e2bdad95437b275acfc6c12012484e427b525",
-      "367072234f7095aebb4e663fb1dc8f98": "43184ffd8cad9a5b466edbb758e79723141d7178",
-      "42b7ca0f8b4bd2975e72de35689b9f74": "456564a48e4988b3aa154e019c298308aeabda03",
-      "7a0bd0f0634f105619daf48d20ff1ec9": "646c2472ff4e8868edce64847ad35d71dadbb917",
-      "7e02ebfe93ae274ceb44928d8507a7c2": "61e0b51461ea2dd53a607133a59311f21a92aa09",
-      "4f24baec81f1d4134b3c8cab54282bd9": "e3b28842515140c82e2e897a53ad39333ed9512c",
-      "62ee915f936da8ab3cd992f59e2998cb": "0a0aa1d359a169e78e5ae90175300d7bafc17e41",
-      "b3c87c5bb23a027b78c4f7ef0f1835b1": "a40a26e51deec0778cae49e8968a9187d3499ff3",
-      "7e1b2555298a2378eb2a8178772b18c6": "91000555df532e02045d025946093851ab87d8e1",
-      "c4771c8cec08ea0f0d8354eb7ca9c7e5": "0d4b54355a91c9afcb29a878ee5d44148fe00af1",
       "d310a09afc4a735e5ceb200b813af689": "5e3b4ebae221b7ad02f3eaa052178cb39d1d9bbe",
       "da8ee627a2f9008b7b4be2b30962cd5a": "ce8d8bbaed71ab1c1c40443bcc43770b3ddaf08d",
       "0f86b12fc889cd5e29b80359ed941545": "b5c2249f7e4b328b8d099e284393c5c316c11882",
@@ -257337,8 +257075,6 @@
       "8d162dbb6ef554a44e767f3a988715e3": "327cffa1a466716f0c733ad1100bd2d4744f6839",
       "69eed6276cfe97356948b29d965b09cc": "2bb22bbaa7d2b61bce403f3163197abef85abdaa",
       "9834cd8cb73112470dd42a627a8cd10c": "78de1b410c171c037735d08c7f1ca3798e3e8425",
-      "a6bdd78a58847412bacf053abc9320d0": "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6",
-      "fd98f1e33aa3c9d40f9cd08c9bb8f09d": "be736634b81595b3ca072bc097a4cfc365d7ce7c",
       "9da101cd2317830649a31f8fa46debec": "cea669f6d740f29ca248d2e8837a4b4f86fbe75a",
       "abed11421f47bbf3f654af618e0c6a8a": "a368b40751dd017163c9c1a615d6f3506b7dcbdf",
       "83cb1d1c76e568b916dc2e7c0bf669f6": "cc4898ee8cae4669fc19e184c5b560c770e731b3",
@@ -297795,7 +297531,6 @@
       "nancy.dat": [
         "6a49b675c8fe03c281bda22ad3070f0a78699284",
         "18fb24c236adb974ade847794044914a81d539aa",
-        "7c8907d33da59afd4e4b62eee67541910e0b78d9",
         "09fc5dd8f9447eaa1026192fcc0e6cb8b3ce7cd7"
       ],
       "queen.tbl": [
@@ -297805,22 +297540,18 @@
       "residualvm.zip": [
         "f1bcabae2c99b34bc88975c89d042a179caef9d8",
         "2b28052b63a2cec188412c1af5110095be6e27db",
-        "589b622f55c9944c4883e4163d4d49508e22e056",
         "505f03d0f32d14926d01e3752e2e8283ee8ca4ef"
       ],
       "scummclassic.zip": [
         "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
-        "69836fb392710f2182df07bab8960e8a2d92c1a9",
         "3a59c96d3b8cd20947c7f400d53d1063991486d8"
       ],
       "scummmodern.zip": [
         "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
         "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
-        "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
         "6747ae99b6367ea61f918a96ccffe0c912132187"
       ],
       "scummremastered.zip": [
-        "03e53349eefc39ce25220bfcb1ae4a580704d29d",
         "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
         "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
         "7245801eaa3eafcdf60835429c7e462b33058d0b"
@@ -297839,7 +297570,6 @@
       ],
       "translations.dat": [
         "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
-        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
         "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8"
       ],
       "ultima.dat": [
@@ -308806,56 +308536,8 @@
       "430vx.nvr": [
         "8ba966ec3fd8e4525b93bb4744424d954ba48a29"
       ],
-      "acer386.nvr": [
-        "2377b1dfb00a9d84420aff88b5886520e3f7664b"
-      ],
       "acerm3a.nvr": [
         "2cb85e9dd60464d8deec5b3268e95e86b69e5bd1"
-      ],
-      "ami286.nvr": [
-        "8cb73c584f366e9aaae1200002b428189f8ba31a"
-      ],
-      "ami386.nvr": [
-        "cb95a656e3b4b70806ee997dfa18b1240f8ff33b"
-      ],
-      "ami486.nvr": [
-        "5c5d57315515f032197d7f7070f1d2a87d1842c1"
-      ],
-      "at.nvr": [
-        "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
-      ],
-      "cmdpc30.nvr": [
-        "794a7326135babe43032fce8867cdd0905aaabf4"
-      ],
-      "dell200.nvr": [
-        "191e2bdad95437b275acfc6c12012484e427b525"
-      ],
-      "deskpro386.nvr": [
-        "43184ffd8cad9a5b466edbb758e79723141d7178"
-      ],
-      "hot-433.nvr": [
-        "456564a48e4988b3aa154e019c298308aeabda03"
-      ],
-      "ibmps1_2011.nvr": [
-        "646c2472ff4e8868edce64847ad35d71dadbb917"
-      ],
-      "megapc.nvr": [
-        "61e0b51461ea2dd53a607133a59311f21a92aa09"
-      ],
-      "adgold.bin": [
-        "e3b28842515140c82e2e897a53ad39333ed9512c"
-      ],
-      "pc1512.nvr": [
-        "0a0aa1d359a169e78e5ae90175300d7bafc17e41"
-      ],
-      "pc1640.nvr": [
-        "a40a26e51deec0778cae49e8968a9187d3499ff3"
-      ],
-      "pc2086.nvr": [
-        "91000555df532e02045d025946093851ab87d8e1"
-      ],
-      "pc3086.nvr": [
-        "0d4b54355a91c9afcb29a878ee5d44148fe00af1"
       ],
       "1988-05-18.rom": [
         "5e3b4ebae221b7ad02f3eaa052178cb39d1d9bbe"
@@ -308871,12 +308553,6 @@
       ],
       "rivatnt.bin": [
         "2bb22bbaa7d2b61bce403f3163197abef85abdaa"
-      ],
-      "tandy1000hx.bin": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
-      ],
-      "win486.nvr": [
-        "be736634b81595b3ca072bc097a4cfc365d7ce7c"
       ],
       "bootloader-dbvz.rom": [
         "cea669f6d740f29ca248d2e8837a4b4f86fbe75a"
@@ -321831,15 +321507,6 @@
       "elx_pc425x_vbios.bin": [
         "3ad8e2e344fda322741e693fe9520b1500d3475b"
       ],
-      "tandy1000sl2.bin": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
-      ],
-      "Tandy 1000 HX EEPROM": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
-      ],
-      "Tandy 1000 SL/2 EEPROM": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
-      ],
       "[BIOS] LaserActive PAC-S10 (US) (v1.04).bin": [
         "aa811861f8874775075bd3f53008c8aaf59b07db"
       ],
@@ -326908,60 +326575,6 @@
       "fpr-23887.bin": [
         "a13cf9c5cdfe8605d82150b7573652f419b30197",
         "77197fba2781ed1d81402c48bd743adb26d3161a"
-      ],
-      "NVR: Amstrad PC1512": [
-        "0a0aa1d359a169e78e5ae90175300d7bafc17e41"
-      ],
-      "NVR: Amstrad PC1640": [
-        "a40a26e51deec0778cae49e8968a9187d3499ff3"
-      ],
-      "NVR: Amstrad PC2086": [
-        "91000555df532e02045d025946093851ab87d8e1"
-      ],
-      "NVR: Amstrad PC3086": [
-        "0d4b54355a91c9afcb29a878ee5d44148fe00af1"
-      ],
-      "NVR: IBM AT": [
-        "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
-      ],
-      "NVR: IBM XT model 286": [
-        "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
-      ],
-      "NVR: IBM PS/1 model 2011": [
-        "646c2472ff4e8868edce64847ad35d71dadbb917"
-      ],
-      "NVR: Commodore PC 30 III": [
-        "794a7326135babe43032fce8867cdd0905aaabf4"
-      ],
-      "NVR: AMI 286": [
-        "8cb73c584f366e9aaae1200002b428189f8ba31a"
-      ],
-      "NVR: Dell System 200": [
-        "191e2bdad95437b275acfc6c12012484e427b525"
-      ],
-      "NVR: Compaq Deskpro 386": [
-        "43184ffd8cad9a5b466edbb758e79723141d7178"
-      ],
-      "NVR: Acer 386SX": [
-        "2377b1dfb00a9d84420aff88b5886520e3f7664b"
-      ],
-      "NVR: Amstrad MegaPC": [
-        "61e0b51461ea2dd53a607133a59311f21a92aa09"
-      ],
-      "NVR: AMI 386": [
-        "cb95a656e3b4b70806ee997dfa18b1240f8ff33b"
-      ],
-      "NVR: AMI 486": [
-        "5c5d57315515f032197d7f7070f1d2a87d1842c1"
-      ],
-      "NVR: AMI WinBIOS 486": [
-        "be736634b81595b3ca072bc097a4cfc365d7ce7c"
-      ],
-      "NVR: HOT-433 PCI 486": [
-        "456564a48e4988b3aa154e019c298308aeabda03"
-      ],
-      "AdLib Gold EEPROM": [
-        "e3b28842515140c82e2e897a53ad39333ed9512c"
       ],
       "apple2e_unenh.rom": [
         "61fa9254628e5bb7236fb474006116d67684d747"
@@ -341800,24 +341413,18 @@
       "e8217e0e": "d3ae68a09f8c60a32ce42736ed8d276825fbf446",
       "8ae0bba6": "6a49b675c8fe03c281bda22ad3070f0a78699284",
       "05e6dbc9": "18fb24c236adb974ade847794044914a81d539aa",
-      "d7976af8": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
       "ee33b23c": "800ed1a38a1ba46c3e57281c6d50671dd62d44ff",
       "8a482338": "f1bcabae2c99b34bc88975c89d042a179caef9d8",
       "b1422d23": "2b28052b63a2cec188412c1af5110095be6e27db",
-      "93296840": "589b622f55c9944c4883e4163d4d49508e22e056",
       "8387238f": "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
-      "103168ea": "69836fb392710f2182df07bab8960e8a2d92c1a9",
       "021fff52": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
       "a641843b": "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
-      "00194297": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
-      "6fa86fae": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
       "43b02baa": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
       "f1d52065": "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
       "b5e601a3": "f81b0a129e7ac35bd0e9e29a3205eb2c7f26bfbb",
       "6ae16bb9": "6a5c43732e30e25ace6b6ba2b28f038b24cc497f",
       "c8ceacc9": "6f8a60b0d51de1e86ab3a51c932a78a642c1567a",
       "bd7a5f25": "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
-      "14689714": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
       "f2699208": "c9207e9c33264134e94cfaf28c638431fdcd8772",
       "972efe9a": "9f4b31838c16baf518ae14dd44dc54973a3508df",
       "2f280fcc": "9dba9212f2e34446ab034595665809f09f303d63",
@@ -347199,23 +346806,7 @@
       "ded8bd81": "0a16f66d7816d73af3b28dea2bb292415695f6f7",
       "d3684544": "5da084d0425bc433952e03a6cef3f57e16a46886",
       "5dd73b8b": "8ba966ec3fd8e4525b93bb4744424d954ba48a29",
-      "1d2e6e25": "2377b1dfb00a9d84420aff88b5886520e3f7664b",
       "6f906842": "2cb85e9dd60464d8deec5b3268e95e86b69e5bd1",
-      "1eb12d58": "8cb73c584f366e9aaae1200002b428189f8ba31a",
-      "bab99551": "cb95a656e3b4b70806ee997dfa18b1240f8ff33b",
-      "525b0343": "5c5d57315515f032197d7f7070f1d2a87d1842c1",
-      "9cc475b9": "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8",
-      "e6495c2f": "794a7326135babe43032fce8867cdd0905aaabf4",
-      "47f0b2ab": "191e2bdad95437b275acfc6c12012484e427b525",
-      "8382870d": "43184ffd8cad9a5b466edbb758e79723141d7178",
-      "8b73735c": "456564a48e4988b3aa154e019c298308aeabda03",
-      "0806228c": "646c2472ff4e8868edce64847ad35d71dadbb917",
-      "76aa8d65": "61e0b51461ea2dd53a607133a59311f21a92aa09",
-      "c1fb1075": "e3b28842515140c82e2e897a53ad39333ed9512c",
-      "9850823c": "0a0aa1d359a169e78e5ae90175300d7bafc17e41",
-      "6931a1c0": "a40a26e51deec0778cae49e8968a9187d3499ff3",
-      "955a7777": "91000555df532e02045d025946093851ab87d8e1",
-      "c5a8b886": "0d4b54355a91c9afcb29a878ee5d44148fe00af1",
       "2be5d405": "5e3b4ebae221b7ad02f3eaa052178cb39d1d9bbe",
       "369dec71": "ce8d8bbaed71ab1c1c40443bcc43770b3ddaf08d",
       "e6d06655": "b5c2249f7e4b328b8d099e284393c5c316c11882",
@@ -347237,8 +346828,6 @@
       "651f992d": "327cffa1a466716f0c733ad1100bd2d4744f6839",
       "fe527a82": "2bb22bbaa7d2b61bce403f3163197abef85abdaa",
       "5f5df876": "78de1b410c171c037735d08c7f1ca3798e3e8425",
-      "ebf377f7": "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6",
-      "85e545f1": "be736634b81595b3ca072bc097a4cfc365d7ce7c",
       "a975efe4": "cea669f6d740f29ca248d2e8837a4b4f86fbe75a",
       "9261a5aa": "a368b40751dd017163c9c1a615d6f3506b7dcbdf",
       "6481a088": "cc4898ee8cae4669fc19e184c5b560c770e731b3",
@@ -365006,24 +364595,18 @@
       "5776890389b6838c96a8781d73fb50e61644383814872022fa51150645bf6066": "d3ae68a09f8c60a32ce42736ed8d276825fbf446",
       "af54fdf290d7218026b2f7a82c733192e9e9df4a894c10647d5d207c4686035d": "6a49b675c8fe03c281bda22ad3070f0a78699284",
       "95f31b2cf2cc21355fcbbdf92b4b9ac6f9c968883b45246e4269c22f200fa1d1": "18fb24c236adb974ade847794044914a81d539aa",
-      "efea15651895e7223d3b867f361d938dff9fff2c1643282103ecc89247e50d17": "7c8907d33da59afd4e4b62eee67541910e0b78d9",
       "d690b689247441b632a3f09cb13e4bfca91baf5c5201c5ad8428cc1c9aaf5713": "800ed1a38a1ba46c3e57281c6d50671dd62d44ff",
       "a4bd294da1e4a9e2e0de780a692587ce9c2193da19c17827a56c92118d808a3f": "f1bcabae2c99b34bc88975c89d042a179caef9d8",
       "8053b379ad41350ea18d0780ff5b44f4714d147125c31d985d90b5411ec3e5b0": "2b28052b63a2cec188412c1af5110095be6e27db",
-      "fa8530078efef1719566c6d88edcc87ab3654994ad2a56617e82a77608a36b4b": "589b622f55c9944c4883e4163d4d49508e22e056",
       "7b8842a04eb0b74445038126b01e7fd448b7af635806badb86c4eb10128f6797": "8e5aff75e4aa42b365e8f32223d6fef0b789d646",
-      "39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1": "69836fb392710f2182df07bab8960e8a2d92c1a9",
       "1cfc3201505b9fb19f604a161926ead074d7eb2e2f53cd74a515d2156eb33dc0": "979586143f0f35dddd0d0d5144e1eccf1fe0516f",
       "6326bc517dadbe303ba3cce63132819902f380bde7472dd45e3d92330ae2f22a": "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a",
-      "1152e03f0bca45724ad6dd5dbc987a99abd0ffcfb09c7c9c7a0504980c12297c": "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c",
-      "0a3df174f3a271cfa384ce524e423cf25f35ee6c873772372ae954f2973e477a": "03e53349eefc39ce25220bfcb1ae4a580704d29d",
       "0f57913915873209926da402138ca88f5b27b02c9527afdfb7db03bb99a1090d": "a5506cf1fa968b8e4deaea0ef36014704a3d26bb",
       "c1bc31c7e5e8642958e85672ed7e6e825e1accfaf8a19b7c0e5d79d36ac6347c": "6016da4b71e5f46f5866f5acf824c337a0e3ee5c",
       "d8e6fbdd2ba867b9859592e535825543554735dd0921b0df10a8d84abd65c988": "f81b0a129e7ac35bd0e9e29a3205eb2c7f26bfbb",
       "fe074a8432b4feefd0a9b191d101f0fb75f404dabcad28ac4b08a6060cf7e1df": "6a5c43732e30e25ace6b6ba2b28f038b24cc497f",
       "6344848f3c26e73afc53c5980f8ceef9aebdbed87756684d3afb1797dd2b041d": "6f8a60b0d51de1e86ab3a51c932a78a642c1567a",
       "9ea73892112d4ddf6123c2f8d53b4cce8a7130c4c6655f37527231f37eb371d0": "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94",
-      "88e4a57aa5d58b213f6a066518eb8a1cb1046132770987cc7dd8b06ce80e0156": "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4",
       "febb6359e123c041283ea7747e659b7098727e89ef3de2cdde810793c46cc80a": "c9207e9c33264134e94cfaf28c638431fdcd8772",
       "bfd52c137aff9d6836d2d2a373d5c4453e8b32663730499b2b72e5fdd8044779": "9f4b31838c16baf518ae14dd44dc54973a3508df",
       "fca3e514b635a21789d4224e84865d2954a2a914d46b64aa8219ddb565c44869": "9dba9212f2e34446ab034595665809f09f303d63",
@@ -370405,23 +369988,7 @@
       "406e8655a2c54bfe9b8de3319f721aa58a315c86e02d4278e67407dc4e3bbb07": "0a16f66d7816d73af3b28dea2bb292415695f6f7",
       "8e27c094916446a1bf3f3376f91ddbca56899fd06a5eb18fbdb0adad7e9c3270": "5da084d0425bc433952e03a6cef3f57e16a46886",
       "68302f00092b232545734316fefed5a69c5b4b12b59a2e39bc6533ac65862afc": "8ba966ec3fd8e4525b93bb4744424d954ba48a29",
-      "0dc3972ab3cefab8209a663a6f531a2371c1c48f17e2d7ac60c8fdeb5ea89a02": "2377b1dfb00a9d84420aff88b5886520e3f7664b",
       "09d8b7c23285f099be5e468b81ac3709597f30e0798e247699d3037617bf7553": "2cb85e9dd60464d8deec5b3268e95e86b69e5bd1",
-      "f268867d8bde3ed7e9ebaf1917c6fb7df598e1d9fea2694ff95e596e0578440f": "8cb73c584f366e9aaae1200002b428189f8ba31a",
-      "b5f2c8c65ab8b84a174e4f79389b9af830833d5ac3e0e7e1f6b27402df182380": "cb95a656e3b4b70806ee997dfa18b1240f8ff33b",
-      "c2788551b9711d183cda25ba0e07dc790d5516a3b3b5d73a259e2d26e8c94ef0": "5c5d57315515f032197d7f7070f1d2a87d1842c1",
-      "558a0599dfe30426afc37c766d7baa3c8a42d20d7937468a027731b002a29082": "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8",
-      "8eeeb1f72449dddfd3cb234cabcfd84b1dee0bfe0ddd3cbcdd3fa84075686b8b": "794a7326135babe43032fce8867cdd0905aaabf4",
-      "ea48c282565949866ec10330176b120661c5bfbea5648b8098ab3ddb8805806d": "191e2bdad95437b275acfc6c12012484e427b525",
-      "14cd3673e0bd05ac51f6556a911b397bc512b4c5aa3191ef1ef212c910625ebc": "43184ffd8cad9a5b466edbb758e79723141d7178",
-      "e696e7019d2401bfd10d01b443e1c6e1f6d4c72944e4b3954448c0e62866d9fe": "456564a48e4988b3aa154e019c298308aeabda03",
-      "053443f8628e248af9761ccd50704716d29c3b0c5d0f8036b45fdd1b52b606ae": "646c2472ff4e8868edce64847ad35d71dadbb917",
-      "a4cd087d2c9248c9fddd08d864e709150dd617153a3433d03d6cbd15e60ae611": "61e0b51461ea2dd53a607133a59311f21a92aa09",
-      "f4ad76295d6bff50fd89382f6b4986da39f23774e557fa81b947056a8caaf91d": "e3b28842515140c82e2e897a53ad39333ed9512c",
-      "09b18d32d41df85389a154228cc87a5054a47da19f95d7002a9638da9708b086": "0a0aa1d359a169e78e5ae90175300d7bafc17e41",
-      "f29935add421d9052a3a61e433e4254265a5088baccbbdf8fa8607ec20149ef3": "a40a26e51deec0778cae49e8968a9187d3499ff3",
-      "850ac46e781d8e553e04b4c4b79fb7bac34b7c53b3d67a80db267f02b53fec73": "91000555df532e02045d025946093851ab87d8e1",
-      "ee300400e173a0d98758b0731356a3d5c963974de1b7f84a8aca4ea72bd1830e": "0d4b54355a91c9afcb29a878ee5d44148fe00af1",
       "48ce7d4b834af1afef387342f620039491146bdc91fce2f13d9d8f53ccd5d9fe": "5e3b4ebae221b7ad02f3eaa052178cb39d1d9bbe",
       "7c310ea7c2dd6e4a8a3015ecd842e56a3e5a4e2cfc1e37c31cbd194a210b1d2e": "ce8d8bbaed71ab1c1c40443bcc43770b3ddaf08d",
       "e388114644b40bc323914240be40963dda1105bebdbd39875c32cc8995c9f20e": "b5c2249f7e4b328b8d099e284393c5c316c11882",
@@ -370443,8 +370010,6 @@
       "bf2a2dd46601fe38e6e3c2689ca7823a34f58a919036829f923a9d075e79f61a": "327cffa1a466716f0c733ad1100bd2d4744f6839",
       "82d4a9ce45330baf5453a1be26ae9b97343921de25f06f4a76de50a0bf3e515b": "2bb22bbaa7d2b61bce403f3163197abef85abdaa",
       "ea3894e8424b28af5ed888d4a8c434195f6e6b390975de95dce3cdee3b306ba6": "78de1b410c171c037735d08c7f1ca3798e3e8425",
-      "6545e90c5c86f75e687e3259fb1fcb38e4325ae5e75b5d1e744da74b269fe222": "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6",
-      "19bcd10735fe55d6d6d7b658129426d295596ad12e2b054b3ff250113b8b580f": "be736634b81595b3ca072bc097a4cfc365d7ce7c",
       "f47fba1e9e6324c51fcf2bf44781880e91b4decc2baa9d7e07ae9bdd03b3493b": "cea669f6d740f29ca248d2e8837a4b4f86fbe75a",
       "3c52a3ba757f685e9ac85dc70877d016a9f115b3349f34608d87fd25a5e69b7c": "a368b40751dd017163c9c1a615d6f3506b7dcbdf",
       "a50fe4545c171cdb1883bf41ceb6f3af2df94e9d7488f1d171fc7c84d4c6fa78": "cc4898ee8cae4669fc19e184c5b560c770e731b3",
@@ -550083,15 +549648,6 @@
       ".variants/nancy.dat.e482c84f": [
         "18fb24c236adb974ade847794044914a81d539aa"
       ],
-      "Other/ScummVM/.variants/nancy.dat.eb7cfdb3": [
-        "7c8907d33da59afd4e4b62eee67541910e0b78d9"
-      ],
-      "ScummVM/.variants/nancy.dat.eb7cfdb3": [
-        "7c8907d33da59afd4e4b62eee67541910e0b78d9"
-      ],
-      ".variants/nancy.dat.eb7cfdb3": [
-        "7c8907d33da59afd4e4b62eee67541910e0b78d9"
-      ],
       "Other/ScummVM/.variants/queen.tbl.4f5b513b": [
         "800ed1a38a1ba46c3e57281c6d50671dd62d44ff"
       ],
@@ -550119,15 +549675,6 @@
       ".variants/residualvm.zip.ae7f171f": [
         "2b28052b63a2cec188412c1af5110095be6e27db"
       ],
-      "Other/ScummVM/.variants/residualvm.zip.b2811fa9": [
-        "589b622f55c9944c4883e4163d4d49508e22e056"
-      ],
-      "ScummVM/.variants/residualvm.zip.b2811fa9": [
-        "589b622f55c9944c4883e4163d4d49508e22e056"
-      ],
-      ".variants/residualvm.zip.b2811fa9": [
-        "589b622f55c9944c4883e4163d4d49508e22e056"
-      ],
       "Other/ScummVM/.variants/scummclassic.zip.57aaebd1": [
         "8e5aff75e4aa42b365e8f32223d6fef0b789d646"
       ],
@@ -550136,15 +549683,6 @@
       ],
       ".variants/scummclassic.zip.57aaebd1": [
         "8e5aff75e4aa42b365e8f32223d6fef0b789d646"
-      ],
-      "Other/ScummVM/.variants/scummclassic.zip.8f37bd19": [
-        "69836fb392710f2182df07bab8960e8a2d92c1a9"
-      ],
-      "ScummVM/.variants/scummclassic.zip.8f37bd19": [
-        "69836fb392710f2182df07bab8960e8a2d92c1a9"
-      ],
-      ".variants/scummclassic.zip.8f37bd19": [
-        "69836fb392710f2182df07bab8960e8a2d92c1a9"
       ],
       "Other/ScummVM/.variants/scummmodern.zip.6062b8bb": [
         "979586143f0f35dddd0d0d5144e1eccf1fe0516f"
@@ -550163,24 +549701,6 @@
       ],
       ".variants/scummmodern.zip.b470c720": [
         "132dcce3ea2f9b6c33b17e55fa2e75f5ee34a33a"
-      ],
-      "Other/ScummVM/.variants/scummmodern.zip.ee71d6cd": [
-        "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c"
-      ],
-      "ScummVM/.variants/scummmodern.zip.ee71d6cd": [
-        "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c"
-      ],
-      ".variants/scummmodern.zip.ee71d6cd": [
-        "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c"
-      ],
-      "Other/ScummVM/.variants/scummremastered.zip.0d990484": [
-        "03e53349eefc39ce25220bfcb1ae4a580704d29d"
-      ],
-      "ScummVM/.variants/scummremastered.zip.0d990484": [
-        "03e53349eefc39ce25220bfcb1ae4a580704d29d"
-      ],
-      ".variants/scummremastered.zip.0d990484": [
-        "03e53349eefc39ce25220bfcb1ae4a580704d29d"
       ],
       "Other/ScummVM/.variants/scummremastered.zip.10557f08": [
         "a5506cf1fa968b8e4deaea0ef36014704a3d26bb"
@@ -550235,15 +549755,6 @@
       ],
       ".variants/translations.dat.1ca70749": [
         "e3e3470ff75afa10b7cbdebbd41fba45a7fe0f94"
-      ],
-      "Other/ScummVM/.variants/translations.dat.a206e54b": [
-        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
-      ],
-      "ScummVM/.variants/translations.dat.a206e54b": [
-        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
-      ],
-      ".variants/translations.dat.a206e54b": [
-        "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
       ],
       "Other/ScummVM/.variants/ultima.dat.420ef1f9": [
         "c9207e9c33264134e94cfaf28c638431fdcd8772"
@@ -612737,110 +612248,11 @@
       "PCem/430vx.nvr": [
         "8ba966ec3fd8e4525b93bb4744424d954ba48a29"
       ],
-      "PC/PCem/acer386.nvr": [
-        "2377b1dfb00a9d84420aff88b5886520e3f7664b"
-      ],
-      "PCem/acer386.nvr": [
-        "2377b1dfb00a9d84420aff88b5886520e3f7664b"
-      ],
       "PC/PCem/acerm3a.nvr": [
         "2cb85e9dd60464d8deec5b3268e95e86b69e5bd1"
       ],
       "PCem/acerm3a.nvr": [
         "2cb85e9dd60464d8deec5b3268e95e86b69e5bd1"
-      ],
-      "PC/PCem/ami286.nvr": [
-        "8cb73c584f366e9aaae1200002b428189f8ba31a"
-      ],
-      "PCem/ami286.nvr": [
-        "8cb73c584f366e9aaae1200002b428189f8ba31a"
-      ],
-      "PC/PCem/ami386.nvr": [
-        "cb95a656e3b4b70806ee997dfa18b1240f8ff33b"
-      ],
-      "PCem/ami386.nvr": [
-        "cb95a656e3b4b70806ee997dfa18b1240f8ff33b"
-      ],
-      "PC/PCem/ami486.nvr": [
-        "5c5d57315515f032197d7f7070f1d2a87d1842c1"
-      ],
-      "PCem/ami486.nvr": [
-        "5c5d57315515f032197d7f7070f1d2a87d1842c1"
-      ],
-      "PC/PCem/at.nvr": [
-        "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
-      ],
-      "PCem/at.nvr": [
-        "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
-      ],
-      "PC/PCem/cmdpc30.nvr": [
-        "794a7326135babe43032fce8867cdd0905aaabf4"
-      ],
-      "PCem/cmdpc30.nvr": [
-        "794a7326135babe43032fce8867cdd0905aaabf4"
-      ],
-      "PC/PCem/dell200.nvr": [
-        "191e2bdad95437b275acfc6c12012484e427b525"
-      ],
-      "PCem/dell200.nvr": [
-        "191e2bdad95437b275acfc6c12012484e427b525"
-      ],
-      "PC/PCem/deskpro386.nvr": [
-        "43184ffd8cad9a5b466edbb758e79723141d7178"
-      ],
-      "PCem/deskpro386.nvr": [
-        "43184ffd8cad9a5b466edbb758e79723141d7178"
-      ],
-      "PC/PCem/hot-433.nvr": [
-        "456564a48e4988b3aa154e019c298308aeabda03"
-      ],
-      "PCem/hot-433.nvr": [
-        "456564a48e4988b3aa154e019c298308aeabda03"
-      ],
-      "PC/PCem/ibmps1_2011.nvr": [
-        "646c2472ff4e8868edce64847ad35d71dadbb917"
-      ],
-      "PCem/ibmps1_2011.nvr": [
-        "646c2472ff4e8868edce64847ad35d71dadbb917"
-      ],
-      "PC/PCem/megapc.nvr": [
-        "61e0b51461ea2dd53a607133a59311f21a92aa09"
-      ],
-      "PCem/megapc.nvr": [
-        "61e0b51461ea2dd53a607133a59311f21a92aa09"
-      ],
-      "PC/PCem/nvr/adgold.bin": [
-        "e3b28842515140c82e2e897a53ad39333ed9512c"
-      ],
-      "PCem/nvr/adgold.bin": [
-        "e3b28842515140c82e2e897a53ad39333ed9512c"
-      ],
-      "nvr/adgold.bin": [
-        "e3b28842515140c82e2e897a53ad39333ed9512c"
-      ],
-      "PC/PCem/pc1512.nvr": [
-        "0a0aa1d359a169e78e5ae90175300d7bafc17e41"
-      ],
-      "PCem/pc1512.nvr": [
-        "0a0aa1d359a169e78e5ae90175300d7bafc17e41"
-      ],
-      "PC/PCem/pc1640.nvr": [
-        "a40a26e51deec0778cae49e8968a9187d3499ff3"
-      ],
-      "PCem/pc1640.nvr": [
-        "a40a26e51deec0778cae49e8968a9187d3499ff3"
-      ],
-      "PC/PCem/pc2086.nvr": [
-        "91000555df532e02045d025946093851ab87d8e1"
-      ],
-      "PCem/pc2086.nvr": [
-        "91000555df532e02045d025946093851ab87d8e1"
-      ],
-      "PC/PCem/pc3086.nvr": [
-        "0d4b54355a91c9afcb29a878ee5d44148fe00af1"
-      ],
-      "PCem/pc3086.nvr": [
-        "0d4b54355a91c9afcb29a878ee5d44148fe00af1"
       ],
       "PC/PCem/roms/1988-05-18.rom": [
         "5e3b4ebae221b7ad02f3eaa052178cb39d1d9bbe"
@@ -613015,18 +612427,6 @@
       ],
       "roms/s3virge.bin": [
         "78de1b410c171c037735d08c7f1ca3798e3e8425"
-      ],
-      "PC/PCem/tandy1000hx.bin": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
-      ],
-      "PCem/tandy1000hx.bin": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
-      ],
-      "PC/PCem/win486.nvr": [
-        "be736634b81595b3ca072bc097a4cfc365d7ce7c"
-      ],
-      "PCem/win486.nvr": [
-        "be736634b81595b3ca072bc097a4cfc365d7ce7c"
       ],
       "Palm/Palm/bootloader-dbvz.rom": [
         "cea669f6d740f29ca248d2e8837a4b4f86fbe75a"
@@ -692118,12 +691518,6 @@
       ],
       "oti067/bios.bin": [
         "bfb5aced04516eb86087963dbab6b617380aa9c4"
-      ],
-      "PC/PCem/tandy1000sl2.bin": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
-      ],
-      "PCem/tandy1000sl2.bin": [
-        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
       ],
       "Pioneer/LaserActive/[BIOS] LaserActive PAC-S10 (US) (v1.04).bin": [
         "aa811861f8874775075bd3f53008c8aaf59b07db"

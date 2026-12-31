@@ -332,6 +332,12 @@
     ],
     "transform": "odd words, byte-swapped"
   },
+  "914f6ccb25d78621186001f2f5e2aaa2d628cd0c": {
+    "from": [
+      "bios/Microsoft/MSX/share/systemroms/CPC-400S.U38"
+    ],
+    "transform": "quarter 3"
+  },
   "953dcdf5784a6b39ef84dd6fd968c7a03d8d6816": {
     "from": [
       "bios/Commodore/C128/vice/C128/basiclo-318018-04.bin",
@@ -436,17 +442,17 @@
     ],
     "transform": "quarter 1"
   },
-  "e0e99cd91e88ce2676445663f832c835d74d6fd4": {
-    "from": [
-      "bios/Arcade/Arcade/msx.zip/kanji.rom"
-    ],
-    "transform": "first half"
-  },
   "e1d062ae209ad0257e1b743718d210b1c83d8035": {
     "from": [
       "bios/Commodore/Amiga/kick32034.A1000"
     ],
     "transform": "mirrored twice"
+  },
+  "ea35cc2cad9cfdf56cae224d8ee41579de37f000": {
+    "from": [
+      "bios/Microsoft/MSX/share/systemroms/DA1024D0365R.rom"
+    ],
+    "transform": "quarter 3"
   },
   "ecbddfa12ca44bc7aae7a12d13c6c0bd10066362": {
     "from": [
