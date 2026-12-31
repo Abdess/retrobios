@@ -50,6 +50,7 @@ from installer.plan_words import (
 )
 from installer.platforms import system_title
 from installer.refusal import Refusal
+from installer.renamed_folders import keep_former_folders
 from installer.setup_passes import (
     _PlatformPass,
     _pass_case_and_names,
@@ -311,6 +312,16 @@ def _pass_narrow(run: _InstallRun, p: _PlatformPass) -> None:
             detail(line)
 
 
+def _pass_former_folders(run: _InstallRun, p: _PlatformPass) -> None:
+    """Files of a folder its core has yet to rename, put in the one it renames."""
+    if run.packing:
+        return
+    p.files, kept = keep_former_folders(p.files, p.bios_path)
+    for folder in kept:
+        detail(f"  {folder}/ is kept as it is: its core renames it, saves included, "
+               "the next time it starts")
+
+
 def _pass_unplaced(run: _InstallRun, p: _PlatformPass) -> bool:
     """The files no folder holds counted, the save folders said, and
     --list-systems or --list-cores. True when the setup is done with."""
@@ -431,6 +442,7 @@ def _select_setup_files(run: _InstallRun, plat_name: str,
     _pass_games(run, p)
     _pass_choice(run, p)
     _pass_narrow(run, p)
+    _pass_former_folders(run, p)
     if _pass_unplaced(run, p):
         return None
     _pass_head(run, p)

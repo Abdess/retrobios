@@ -2,13 +2,13 @@ emulator: Clock Signal (CLK)
 type: standalone
 source: "https://github.com/TomHarte/CLK"
 upstream: "https://github.com/TomHarte/CLK"
-profiled_date: "2026-03-26"
-source_commit: "9020107b563b68595ffdb6ef18aacdec85c78d69"
-core_version: "2026-07-23-136-g9020107"
+profiled_date: "2026-12-31"
+source_commit: "b7f9145d9ff086226ca0e6330c14efc990c962b9"
+core_version: "2026-12-17"
 version_basis:
   kind: tag
-  tag: "2026-07-23"
-  distance: 136
+  tag: "2026-12-17"
+  distance: 0
 display_name: "Clock Signal"
 cores: [clk]
 systems:
@@ -88,7 +88,7 @@ files:
     size: 16384
     crc32: "3c14fc70"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:436-443"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:444-451"
 
   - name: dfs09.rom
     path: BBCMicro/dfs09.rom
@@ -97,7 +97,7 @@ files:
     crc32: "3ce609cf"
     required: false
     note: "Conditional: only when using 8271 disk interface"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:444-451"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:452-459"
 
   - name: dfs-2.26.rom
     path: BBCMicro/dfs-2.26.rom
@@ -107,7 +107,7 @@ files:
     crc32: "5ae33e94"
     required: false
     note: "Conditional: needed for 1770 DFS or tube processor"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:452-459"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:460-467"
 
   - name: adfs-1.30.rom
     path: BBCMicro/adfs-1.30.rom
@@ -117,7 +117,7 @@ files:
     crc32: "d3855588"
     required: false
     note: "Conditional: needed for ADFS support"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:460-467"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:468-475"
 
   - name: ADT-1.40.rom
     path: BBCMicro/ADT-1.40.rom
@@ -127,7 +127,7 @@ files:
     crc32: "8314fed0"
     required: false
     note: "Optional: fetched separately, silently skipped if absent"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:468-475"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:476-483"
 
   - name: TUBE110.rom
     path: BBCMicro/TUBE110.rom
@@ -137,7 +137,7 @@ files:
     crc32: "9ec2dbd0"
     required: false
     note: "Conditional: needed for 6502 tube processor"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:476-483"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:484-491"
 
   - name: Z80_122.rom
     path: BBCMicro/Z80_122.rom
@@ -147,7 +147,7 @@ files:
     crc32: "b5851efc"
     required: false
     note: "Conditional: needed for Z80 tube processor"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:484-491"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:492-499"
 
   # -------------------------------------------------------
   # Acorn Electron (machine_name: "Electron")
@@ -230,7 +230,7 @@ files:
     crc32: "e0013cfc"
     required: false
     note: "Conditional: needed for AP6 commands. The catalogue records crc32 e0013cfc, which is the 7772-byte RetroHardware Plus 1 Support 1.33c build of 16 Jun 2020, and declares 8 KiB: Request::Node::validate() resizes the loaded image to 8192 bytes and the fetcher reads any length."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:138-145, Machines/Utility/ROMCatalogue.cpp:1484-1499, OSBindings/SDL/main.cpp:756-783"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:138-145, Machines/Utility/ROMCatalogue.cpp:1492-1507, OSBindings/SDL/main.cpp:790-817"
 
   # -------------------------------------------------------
   # Amiga (machine_name: "Amiga")
@@ -397,21 +397,32 @@ files:
     size: 16384
     crc32: "5aff85d3"
     required: false
-    note: "Conditional: needed for SCSI controller"
+    note: "Conditional: needed for the SCSI controller, on Apple II and Apple IIgs"
     source_ref: "Machines/Utility/ROMCatalogue.cpp:368-375"
 
   # -------------------------------------------------------
   # Apple IIgs (machine_name: "AppleIIgs")
   # -------------------------------------------------------
+  - name: 342-0077-a
+    path: AppleIIgs/342-0077-a
+    system: apple-iigs
+    description: "Apple IIgs ROM00"
+    size: 131072
+    crc32: "dfbdd97b"
+    required: true
+    note: "Required for ROM00 model"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:380-387"
+
   - name: apple2gs.rom
     path: AppleIIgs/apple2gs.rom
+    aliases: [342-0077-b]
     system: apple-iigs
     description: "Apple IIgs ROM01"
     size: 131072
     crc32: "42f124b0"
     required: true
     note: "Required for ROM01 model"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:380-387"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:388-395"
 
   - name: apple2gs.rom2
     path: AppleIIgs/apple2gs.rom2
@@ -421,15 +432,16 @@ files:
     crc32: "de7ddf29"
     required: true
     note: "Required for ROM03 model (default)"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:388-395"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:396-403"
 
   - name: apple2gs.chr
     path: AppleIIgs/apple2gs.chr
     description: "Apple IIgs character ROM"
     size: 4096
     crc32: "91e53cd8"
-    required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:396-403"
+    required: false
+    note: "Listed in the ROM catalogue. No machine requests it, the Apple IIgs reads apple2e-character.rom (Machines/Apple/AppleII/IIgs/AppleIIgs.cpp:128-145)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:404-411"
 
   - name: "341s0632-2"
     path: "AppleIIgs/341s0632-2"
@@ -438,7 +450,7 @@ files:
     size: 4096
     crc32: "e1c11fb0"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:404-411"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:412-419"
 
   # -------------------------------------------------------
   # Atari ST (machine_name: "AtariST")
@@ -450,7 +462,7 @@ files:
     size: 196608
     crc32: "1a586c64"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:416-423"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:424-431"
 
   # -------------------------------------------------------
   # ColecoVision (machine_name: "ColecoVision")
@@ -462,7 +474,7 @@ files:
     size: 8192
     crc32: "3aa93ef3"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:496-503"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:504-511"
 
   # -------------------------------------------------------
   # Commodore 1540/1541 (machine_name: "Commodore1540")
@@ -475,7 +487,7 @@ files:
     crc32: "718d42b1"
     required: false
     note: "Conditional: needed when VIC-20 has 1540 drive"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:508-515"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:516-523"
 
   - name: 1541.bin
     path: Commodore1540/1541.bin
@@ -484,7 +496,7 @@ files:
     crc32: "fb760019"
     required: false
     note: "Conditional: needed when Plus/4 has 1541 drive"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:516-523"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:524-531"
 
   # -------------------------------------------------------
   # Disk II (machine_name: "DiskII")
@@ -498,7 +510,7 @@ files:
     crc32: "ce7144f6"
     required: false
     note: "Conditional: needed for 16-sector disk controller"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:528-535"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:536-543"
 
   - name: state-machine-16.rom
     path: DiskII/state-machine-16.rom
@@ -514,7 +526,7 @@ files:
       other image is read as the unadulterated P6 PROM (9796a238), its address
       lines and the top nibble of each value remapped into that order. Both give
       the same internal table.
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:536-543, Components/DiskII/DiskII.cpp:187-239"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:544-551, Components/DiskII/DiskII.cpp:187-239"
 
   - name: boot-13.rom
     path: DiskII/boot-13.rom
@@ -524,7 +536,7 @@ files:
     crc32: "d34eb2ff"
     required: false
     note: "Conditional: needed for 13-sector disk controller"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:544-551"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:552-559"
 
   - name: state-machine-13.rom
     path: DiskII/state-machine-13.rom
@@ -533,7 +545,7 @@ files:
     crc32: "62e22620"
     required: false
     note: "Conditional: needed for 13-sector disk controller"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:552-559"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:560-567"
 
   # -------------------------------------------------------
   # Enterprise 64/128 (machine_name: "Enterprise")
@@ -547,7 +559,7 @@ files:
     required: true
     aliases: ["Exos (198x)(Enterprise).bin"]
     note: "One EXOS version required. Selected by target or any available."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:600-607"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:608-615"
 
   - name: exos20.bin
     path: Enterprise/exos20.bin
@@ -558,7 +570,7 @@ files:
     required: true
     aliases: ["Expandible OS v2.0 (1984)(Intelligent Software).bin"]
     note: "Alternative EXOS version"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:611-618"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:619-626"
 
   - name: exos21.bin
     path: Enterprise/exos21.bin
@@ -569,7 +581,7 @@ files:
     required: true
     aliases: ["Expandible OS v2.1 (1985)(Intelligent Software).bin"]
     note: "Alternative EXOS version"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:622-629"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:630-637"
 
   - name: exos23.bin
     path: Enterprise/exos23.bin
@@ -580,7 +592,7 @@ files:
     required: true
     aliases: ["Expandible OS v2.3 (1987)(Intelligent Software).bin"]
     note: "Alternative EXOS version"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:633-640"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:641-648"
 
   - name: basic10.bin
     path: Enterprise/basic10.bin
@@ -590,7 +602,7 @@ files:
     crc32: "d62e4fb7"
     required: true
     note: "One BASIC version required. v1.0 single-file version."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:645-652"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:653-660"
 
   - name: "BASIC 1.0 - EPROM 1-2 (198x)(Enterprise).bin"
     path: "Enterprise/BASIC 1.0 - EPROM 1-2 (198x)(Enterprise).bin"
@@ -600,7 +612,7 @@ files:
     crc32: "37bf48e1"
     required: false
     note: "Alternative: both parts needed together as substitute for basic10.bin"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:653-660"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:661-668"
 
   - name: "BASIC 1.0 - EPROM 2-2 (198x)(Enterprise).bin"
     path: "Enterprise/BASIC 1.0 - EPROM 2-2 (198x)(Enterprise).bin"
@@ -610,7 +622,7 @@ files:
     crc32: "c5298c79"
     required: false
     note: "Alternative: both parts needed together as substitute for basic10.bin"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:661-668"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:669-676"
 
   - name: basic11.bin
     path: Enterprise/basic11.bin
@@ -620,7 +632,7 @@ files:
     crc32: "683cf455"
     required: true
     note: "Alternative BASIC version"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:669-676"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:677-684"
 
   - name: "BASIC 1.1 - EPROM 1.1 (198x)(Enterprise).bin"
     path: "Enterprise/BASIC 1.1 - EPROM 1.1 (198x)(Enterprise).bin"
@@ -630,7 +642,7 @@ files:
     crc32: "c96b7602"
     required: false
     note: "Alternative format of BASIC v1.1 with trailing byte"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:677-684"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:685-692"
 
   - name: basic21.bin
     path: Enterprise/basic21.bin
@@ -643,7 +655,7 @@ files:
       - "BASIC Interpreter v2.1 (1985)(Intelligent Software).bin"
       - "BASIC Interpreter v2.1 (1985)(Intelligent Software)[a].bin"
     note: "Alternative BASIC version"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:685-693"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:693-701"
 
   - name: epdos.bin
     path: Enterprise/epdos.bin
@@ -654,7 +666,7 @@ files:
     required: false
     aliases: ["EPDOS v1.7 (19xx)(Haluska, Laszlo).bin"]
     note: "Conditional: needed for EPDOS disk interface"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:698-705"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:706-713"
 
   - name: exdos.bin
     path: Enterprise/exdos.bin
@@ -665,7 +677,7 @@ files:
     required: false
     aliases: ["EX-DOS EPROM (198x)(Enterprise).bin"]
     note: "Conditional: needed when DOS is set to EXDOS"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:709-716"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:717-724"
 
   # -------------------------------------------------------
   # Apple Macintosh (machine_name: "Macintosh")
@@ -678,7 +690,7 @@ files:
     crc32: "6d0c8a28"
     required: true
     note: "Required for Macintosh 128k model"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:724-731"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:732-739"
 
   - name: mac512k.rom
     path: Macintosh/mac512k.rom
@@ -688,7 +700,7 @@ files:
     crc32: "cf759e0d"
     required: true
     note: "Required for Macintosh 512k model"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:732-739"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:740-747"
 
   - name: macplus.rom
     path: Macintosh/macplus.rom
@@ -703,7 +715,7 @@ files:
       checksum 4D1F8172 of the third Mac Plus revision. The
       machine copies whichever is supplied into its 128 KiB ROM without
       reading the revision.
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:740-751, Machines/Apple/Macintosh/Macintosh.cpp:127-144"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:748-759, Machines/Apple/Macintosh/Macintosh.cpp:126-144"
 
   # -------------------------------------------------------
   # Master System (machine_name: "MasterSystem")
@@ -717,7 +729,7 @@ files:
     crc32: "0072ed54"
     required: false
     note: "Optional. Boots cartridge directly if absent. Loaded for every region but Japan."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:764-771, Machines/MasterSystem/MasterSystem.cpp:137-140, Analyser/Static/Sega/Target.hpp:24-29, Analyser/Static/Sega/StaticAnalyser.cpp:49-66"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:772-779, Machines/MasterSystem/MasterSystem.cpp:137-140, Analyser/Static/Sega/Target.hpp:24-29, Analyser/Static/Sega/StaticAnalyser.cpp:49-66"
 
   - name: japanese-bios.sms
     path: MasterSystem/japanese-bios.sms
@@ -728,7 +740,7 @@ files:
     crc32: "48d44a13"
     required: false
     note: "Optional. Used for Japan region. Boots without if absent."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:756-763"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:764-771"
 
   # -------------------------------------------------------
   # MSX (machine_name: "MSX")
@@ -741,7 +753,7 @@ files:
     crc32: "94ee12f3"
     required: true
     note: "Required for MSX1. Region bytes patched in memory if regional BIOS absent."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:777-784"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:785-792"
 
   - name: msx-japanese.rom
     path: MSX/msx-japanese.rom
@@ -751,7 +763,7 @@ files:
     crc32: "ee229390"
     required: false
     note: "Alternative to msx.rom for the Japan region, which the analyser never sets. Only the user picks it (Analyser/Static/MSX/Target.hpp:34, Analyser/Static/MSX/StaticAnalyser.cpp:218-220)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:785-792"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:793-800"
 
   - name: msx-american.rom
     path: MSX/msx-american.rom
@@ -760,7 +772,7 @@ files:
     size: 32768
     required: false
     note: "Alternative to msx.rom for the USA region, which the analyser sets whenever no tape is loaded (Analyser/Static/MSX/StaticAnalyser.cpp:218-220, Machines/MSX/MSX.cpp:251-260)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:793-800"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:801-808"
 
   - name: msx-european.rom
     path: MSX/msx-european.rom
@@ -769,7 +781,7 @@ files:
     size: 32768
     required: false
     note: "Alternative to msx.rom for the Europe region, which the analyser sets whenever a tape is loaded or the user picks (Analyser/Static/MSX/StaticAnalyser.cpp:218-220, Machines/MSX/MSX.cpp:262-270)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:801-808"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:809-816"
 
   - name: disk.rom
     path: MSX/disk.rom
@@ -778,7 +790,7 @@ files:
     crc32: "721f61df"
     required: false
     note: "Conditional: needed for disk drive support"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:809-816"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:817-824"
 
   - name: msx2.rom
     path: MSX/msx2.rom
@@ -788,7 +800,7 @@ files:
     crc32: "6cdaf3a5"
     required: true
     note: "Required for MSX2"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:818-825"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:826-833"
 
   - name: msx2ext.rom
     path: MSX/msx2ext.rom
@@ -798,7 +810,7 @@ files:
     crc32: "66237ecf"
     required: true
     note: "Required for MSX2"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:826-833"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:834-841"
 
   - name: fmpac.rom
     path: MSX/fmpac.rom
@@ -807,7 +819,7 @@ files:
     crc32: "0e84505d"
     required: false
     note: "Conditional: needed for MSX-Music support"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:834-841"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:842-849"
 
   # -------------------------------------------------------
   # Oric (machine_name: "Oric")
@@ -820,7 +832,7 @@ files:
     crc32: "f18710b4"
     required: true
     note: "Required for Oric-1 model"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:870-877"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:878-885"
 
   - name: basic11.rom
     path: Oric/basic11.rom
@@ -830,7 +842,7 @@ files:
     crc32: "c3a92bef"
     required: true
     note: "Required for Oric Atmos model"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:878-885"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:886-893"
 
   - name: pravetz.rom
     path: Oric/pravetz.rom
@@ -840,7 +852,7 @@ files:
     crc32: "58079502"
     required: true
     note: "Required for Pravetz 8D model"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:886-893"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:894-901"
 
   - name: colour.rom
     path: Oric/colour.rom
@@ -850,7 +862,7 @@ files:
     crc32: "d50fca65"
     required: false
     note: "Optional. Enables colour video output."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:846-853"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:854-861"
 
   - name: ORIC.PAL-PROM-TBP24S10-1ab9b572.bin
     path: Oric/ORIC.PAL-PROM-TBP24S10-1ab9b572.bin
@@ -860,7 +872,7 @@ files:
     crc32: "1ab9b572"
     required: false
     note: "Optional. Alternative colour ROM."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:854-861"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:862-869"
 
   - name: PRAVETZ-8D.PAL-PROM-82S129-1576a69b.bin
     path: Oric/PRAVETZ-8D.PAL-PROM-82S129-1576a69b.bin
@@ -870,7 +882,7 @@ files:
     crc32: "1576a69b"
     required: false
     note: "Optional. Colour ROM for Pravetz model."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:862-869"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:870-877"
 
   - name: bd500.rom
     path: Oric/bd500.rom
@@ -880,7 +892,7 @@ files:
     crc32: "61952e34"
     required: false
     note: "Conditional: needed for Byte Drive 500 disk interface"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:894-901"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:902-909"
 
   - name: jasmin.rom
     path: Oric/jasmin.rom
@@ -890,7 +902,7 @@ files:
     crc32: "37220e89"
     required: false
     note: "Conditional: needed for Jasmin disk interface"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:902-909"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:910-917"
 
   - name: microdisc.rom
     path: Oric/microdisc.rom
@@ -900,7 +912,7 @@ files:
     crc32: "a9664a9c"
     required: false
     note: "Conditional: needed for Microdisc disk interface"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:910-917"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:918-925"
 
   - name: 8dos.rom
     path: Oric/8dos.rom
@@ -910,7 +922,7 @@ files:
     crc32: "49a74c06"
     required: false
     note: "Conditional: needed for Pravetz 8-DOS disk interface"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:918-925"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:926-933"
 
   # -------------------------------------------------------
   # PC Compatible (machine_name: "PCCompatible")
@@ -923,7 +935,7 @@ files:
     crc32: "9576944c"
     required: true
     note: "Required for XT-class emulation"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:930-937"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:938-945"
 
   - name: GLaTICK_0.8.5_AT.ROM
     path: PCCompatible/GLaTICK_0.8.5_AT.ROM
@@ -933,7 +945,7 @@ files:
     crc32: "371ea3f1"
     required: false
     note: "XT-class RTC option ROM"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:938-945"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:946-953"
 
   - name: "Phoenix 80286 ROM BIOS Version 3.05.bin"
     path: "PCCompatible/Phoenix 80286 ROM BIOS Version 3.05.bin"
@@ -943,7 +955,7 @@ files:
     crc32: "8d0d318a"
     required: true
     note: "Required for AT-class emulation (alternative to IBM AT BIOS)"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:946-953"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:954-961"
 
   - name: at-bios.bin
     path: PCCompatible/at-bios.bin
@@ -953,7 +965,7 @@ files:
     crc32: "674426be"
     required: true
     note: "AT-class: single-file IBM AT BIOS (alternative to split U27/U47)"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:954-961"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:962-969"
 
   - name: BIOS_5170_15NOV85_U27_61X9266_27256.BIN
     path: PCCompatible/BIOS_5170_15NOV85_U27_61X9266_27256.BIN
@@ -963,7 +975,7 @@ files:
     crc32: "4995be7a"
     required: false
     note: "AT-class: split BIOS, used with U47 chip"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:962-969"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:970-977"
 
   - name: BIOS_5170_15NOV85_U47_61X9265_27256.BIN
     path: PCCompatible/BIOS_5170_15NOV85_U47_61X9265_27256.BIN
@@ -973,7 +985,7 @@ files:
     crc32: "c32713e4"
     required: false
     note: "AT-class: split BIOS, used with U27 chip"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:970-977"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:978-985"
 
   - name: CGA.F08
     path: PCCompatible/CGA.F08
@@ -983,7 +995,7 @@ files:
     crc32: "a362ffe6"
     required: true
     note: "Required for CGA video adapter"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:978-985"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:986-993"
 
   - name: EUMDA9.F14
     path: PCCompatible/EUMDA9.F14
@@ -993,7 +1005,7 @@ files:
     crc32: "7754882a"
     required: true
     note: "Required for MDA video adapter"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:986-993"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:994-1001"
 
   - name: ibm_6277356_ega_card_u44_27128.bin
     path: PCCompatible/ibm_6277356_ega_card_u44_27128.bin
@@ -1002,7 +1014,7 @@ files:
     crc32: "2f2fbc40"
     required: false
     note: "Needed for EGA video adapter"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:994-1001"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1002-1009"
 
   - name: ibm_vga.bin
     path: PCCompatible/ibm_vga.bin
@@ -1011,7 +1023,7 @@ files:
     crc32: "03b3f90d"
     required: false
     note: "Needed for VGA video adapter"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1002-1009"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1010-1017"
 
   - name: ibm-basic-1.10.rom
     path: PCCompatible/ibm-basic-1.10.rom
@@ -1021,7 +1033,7 @@ files:
     crc32: "ebacb791"
     required: false
     note: "Required for AT-class with IBM BIOS (not needed with Phoenix)"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1010-1017"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1018-1025"
 
   # -------------------------------------------------------
   # Commodore Plus/4 (machine_name: "Plus4")
@@ -1033,7 +1045,7 @@ files:
     size: 16384
     crc32: "74eaae87"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1046-1053"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1054-1061"
 
   - name: kernal.318004-05.bin
     path: Plus4/kernal.318004-05.bin
@@ -1043,7 +1055,7 @@ files:
     crc32: "71c07bd4"
     required: true
     note: "Default kernel version requested by machine code"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1038-1045"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1046-1053"
 
   - name: kernal.318004-03.bin
     path: Plus4/kernal.318004-03.bin
@@ -1052,7 +1064,7 @@ files:
     crc32: "77bab934"
     required: false
     note: "Alternative kernel version (in catalogue but not default)"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1022-1029"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1030-1037"
 
   - name: kernal.318004-04.bin
     path: Plus4/kernal.318004-04.bin
@@ -1061,7 +1073,7 @@ files:
     crc32: "be54ed79"
     required: false
     note: "Alternative kernel version (in catalogue but not default)"
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1030-1037"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1038-1045"
 
   # -------------------------------------------------------
   # Thomson MO5 (machine_name: "Thomson")
@@ -1073,7 +1085,7 @@ files:
     size: 16384
     crc32: "f62d2f3a"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1157-1164"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1165-1172"
 
   - name: mo5-v1.1.rom
     path: Thomson/mo5-v1.1.rom
@@ -1082,7 +1094,7 @@ files:
     size: 16384
     crc32: "237c60bf"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1165-1172"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1173-1180"
 
   - name: mo6-v1.rom
     path: Thomson/mo6-v1.rom
@@ -1091,7 +1103,7 @@ files:
     size: 65536
     crc32: "45e859c6"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1173-1180"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1181-1188"
 
   - name: mo6-v2.rom
     path: Thomson/mo6-v2.rom
@@ -1100,7 +1112,7 @@ files:
     size: 65536
     crc32: "b4430a3b"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1181-1188"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1189-1196"
 
   - name: mo6-v3.rom
     path: Thomson/mo6-v3.rom
@@ -1109,7 +1121,7 @@ files:
     size: 65536
     crc32: "7a012322"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1189-1196"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1197-1204"
 
   - name: pc128.rom
     path: Thomson/pc128.rom
@@ -1117,7 +1129,7 @@ files:
     size: 65536
     crc32: "fc173504"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1197-1204"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1205-1212"
 
   - name: cd90-640.rom
     path: Thomson/cd90-640.rom
@@ -1126,7 +1138,7 @@ files:
     crc32: "5114c0a5"
     required: false
     note: "Requested on top of the machine ROM when a disk is attached."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1206-1213"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1214-1221"
 
   # -------------------------------------------------------
   # Commodore VIC-20 (machine_name: "Vic20")
@@ -1138,7 +1150,7 @@ files:
     size: 8192
     crc32: "db4c43c1"
     required: true
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1218-1225"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1226-1233"
 
   - name: characters-english.bin
     path: Vic20/characters-english.bin
@@ -1147,8 +1159,8 @@ files:
     size: 4096
     crc32: "83e032a6"
     required: true
-    note: "Loaded for the default PAL and the NTSC targets, which the file name or TheC64 tags choose (Machines/Commodore/Vic-20/Vic20.cpp:325-333, Analyser/Static/Commodore/StaticAnalyser.cpp:350-380)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1226-1233"
+    note: "Loaded for the default PAL and the NTSC targets, which the file name or TheC64 tags choose (Machines/Commodore/Vic-20/Vic20.cpp:324-332, Analyser/Static/Commodore/StaticAnalyser.cpp:350-380)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1234-1241"
 
   - name: kernel-pal.bin
     path: Vic20/kernel-pal.bin
@@ -1157,8 +1169,8 @@ files:
     size: 8192
     crc32: "4be07cb4"
     required: true
-    note: "Default kernel, replaced by the NTSC one when the file name holds ntsc or the TheC64 tag tn (Analyser/Static/Commodore/Target.hpp:67, Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:325-329)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1234-1241"
+    note: "Default kernel, replaced by the NTSC one when the file name holds ntsc or the TheC64 tag tn (Analyser/Static/Commodore/Target.hpp:67, Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:324-328)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1242-1249"
 
   - name: kernel-ntsc.bin
     path: Vic20/kernel-ntsc.bin
@@ -1167,8 +1179,8 @@ files:
     size: 8192
     crc32: "e5e7c174"
     required: true
-    note: "Picked when the file name holds ntsc or the TheC64 tag tn (Analyser/Static/Commodore/StaticAnalyser.cpp:350-352, 375-377, Machines/Commodore/Vic-20/Vic20.cpp:330-333)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1242-1249"
+    note: "Picked when the file name holds ntsc or the TheC64 tag tn (Analyser/Static/Commodore/StaticAnalyser.cpp:350-352, 375-377, Machines/Commodore/Vic-20/Vic20.cpp:329-332)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1250-1257"
 
   - name: characters-danish.bin
     path: Vic20/characters-danish.bin
@@ -1177,8 +1189,8 @@ files:
     size: 4096
     crc32: "7fc11454"
     required: false
-    note: "Required for the Danish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:334-345)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1250-1257"
+    note: "Required for the Danish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:333-344)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1258-1265"
 
   - name: kernel-danish.bin
     path: Vic20/kernel-danish.bin
@@ -1187,8 +1199,8 @@ files:
     size: 8192
     crc32: "02adaf16"
     required: false
-    note: "Required for the Danish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:334-345)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1258-1265"
+    note: "Required for the Danish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:333-344)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1266-1273"
 
   - name: characters-japanese.bin
     path: Vic20/characters-japanese.bin
@@ -1197,8 +1209,8 @@ files:
     size: 4096
     crc32: "fcfd8a4b"
     required: false
-    note: "Required for the Japanese region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:334-345)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1266-1273"
+    note: "Required for the Japanese region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:333-344)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1274-1281"
 
   - name: kernel-japanese.bin
     path: Vic20/kernel-japanese.bin
@@ -1207,8 +1219,8 @@ files:
     size: 8192
     crc32: "336900d7"
     required: false
-    note: "Required for the Japanese region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:334-345)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1274-1281"
+    note: "Required for the Japanese region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:333-344)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1282-1289"
 
   - name: characters-swedish.bin
     path: Vic20/characters-swedish.bin
@@ -1217,8 +1229,8 @@ files:
     size: 4096
     crc32: "d808551d"
     required: false
-    note: "Required for the Swedish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:334-345)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1282-1289"
+    note: "Required for the Swedish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:333-344)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1290-1297"
 
   - name: kernel-swedish.bin
     path: Vic20/kernel-swedish.bin
@@ -1227,8 +1239,8 @@ files:
     size: 8192
     crc32: "b2a60662"
     required: false
-    note: "Required for the Swedish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:334-345)."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1290-1297"
+    note: "Required for the Swedish region, which only the user picks. The analyser sets American or European alone (Analyser/Static/Commodore/StaticAnalyser.cpp:350-380, Machines/Commodore/Vic-20/Vic20.cpp:333-344)."
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1298-1305"
 
   # -------------------------------------------------------
   # Sinclair ZX Spectrum (machine_name: "ZXSpectrum")
@@ -1242,7 +1254,7 @@ files:
     crc32: "ddee531f"
     required: false
     note: "Built into binary. Required for 16K/48K model."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1302-1309, Machines/Utility/ROMLibrary.cpp:14539"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1310-1317, Machines/Utility/ROMLibrary.cpp:14539"
 
   - name: 128.rom
     path: ZXSpectrum/128.rom
@@ -1252,7 +1264,7 @@ files:
     crc32: "2cbe8995"
     required: false
     note: "Built into binary. Required for 128K model."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1310-1317, Machines/Utility/ROMLibrary.cpp:14540"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1318-1325, Machines/Utility/ROMLibrary.cpp:14540"
 
   - name: plus2.rom
     path: ZXSpectrum/plus2.rom
@@ -1262,7 +1274,7 @@ files:
     crc32: "e7a517dc"
     required: false
     note: "Built into binary. Required for +2 model."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1318-1325, Machines/Utility/ROMLibrary.cpp:14541"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1326-1333, Machines/Utility/ROMLibrary.cpp:14541"
 
   - name: plus3.rom
     path: ZXSpectrum/plus3.rom
@@ -1272,7 +1284,7 @@ files:
     crc32: "96e3c17a"
     required: false
     note: "Built into binary. Required for +2a/+3 model."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1326-1336, Machines/Utility/ROMLibrary.cpp:14542"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1334-1344, Machines/Utility/ROMLibrary.cpp:14542"
 
   # -------------------------------------------------------
   # Sinclair ZX80/ZX81 (machine_name: "ZX8081")
@@ -1286,7 +1298,7 @@ files:
     crc32: "4c7fc597"
     required: false
     note: "Built into binary. Required for ZX80 model."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1341-1348, Machines/Utility/ROMLibrary.cpp:14544"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1349-1356, Machines/Utility/ROMLibrary.cpp:14544"
 
   - name: zx81.rom
     path: ZX8081/zx81.rom
@@ -1296,4 +1308,4 @@ files:
     crc32: "4b1dd6eb"
     required: false
     note: "Built into binary. Required for ZX81 model."
-    source_ref: "Machines/Utility/ROMCatalogue.cpp:1349-1356, Machines/Utility/ROMLibrary.cpp:14545"
+    source_ref: "Machines/Utility/ROMCatalogue.cpp:1357-1364, Machines/Utility/ROMLibrary.cpp:14545"

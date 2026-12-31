@@ -9260,6 +9260,43 @@ def fetch_targets(plat: str, attempts: int = MAX_RETRIES,
         return None
 
 
+# --- installer/renamed_folders.py --------------------------------------------
+
+# The folder a core keeps its data in, and the name it had before. ParaLLEl
+# Xbox360 renames the old one, saves included, only while the new one does not
+# exist (libretro/core_data_folder.h:11-32): created here first, it would
+# leave the saves behind.
+RENAMED_BY_CORE = {"parallel-xbox360": "Xenia-Edge"}
+
+
+def keep_former_folders(files: list[dict], bios_path: Path) -> tuple[list[dict], list[str]]:
+    """The files, those of a folder the core has yet to rename placed in the
+    folder it will rename, and the names of the folders kept so."""
+    placed: list[dict] = []
+    kept: dict[str, None] = {}
+    pending: dict[Path, bool] = {}
+    taken = {entry["dest"] for entry in files}
+    for entry in files:
+        parts = entry["dest"].split("/")
+        at = next((i for i, part in enumerate(parts[:-1]) if part in RENAMED_BY_CORE), None)
+        if at is None or entry.get("root"):
+            placed.append(entry)
+            continue
+        parent, former = bios_path.joinpath(*parts[:at]), RENAMED_BY_CORE[parts[at]]
+        folder = parent / parts[at]
+        if folder not in pending:
+            pending[folder] = _exists(parent / former) and not _exists(folder)
+        if not pending[folder]:
+            placed.append(entry)
+            continue
+        kept[former] = None
+        dest = "/".join([*parts[:at], former, *parts[at + 1:]])
+        if dest not in taken:
+            taken.add(dest)
+            placed.append({**entry, "dest": dest})
+    return placed, list(kept)
+
+
 # --- installer/romm.py -------------------------------------------------------
 
 # RomM serves the firmware rows its library scan records (rommapp/romm 5.4.0,
@@ -23485,6 +23522,16 @@ def _pass_narrow(run: _InstallRun, p: _PlatformPass) -> None:
             detail(line)
 
 
+def _pass_former_folders(run: _InstallRun, p: _PlatformPass) -> None:
+    """Files of a folder its core has yet to rename, put in the one it renames."""
+    if run.packing:
+        return
+    p.files, kept = keep_former_folders(p.files, p.bios_path)
+    for folder in kept:
+        detail(f"  {folder}/ is kept as it is: its core renames it, saves included, "
+               "the next time it starts")
+
+
 def _pass_unplaced(run: _InstallRun, p: _PlatformPass) -> bool:
     """The files no folder holds counted, the save folders said, and
     --list-systems or --list-cores. True when the setup is done with."""
@@ -23605,6 +23652,7 @@ def _select_setup_files(run: _InstallRun, plat_name: str,
     _pass_games(run, p)
     _pass_choice(run, p)
     _pass_narrow(run, p)
+    _pass_former_folders(run, p)
     if _pass_unplaced(run, p):
         return None
     _pass_head(run, p)

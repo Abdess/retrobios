@@ -5,14 +5,14 @@ bios_mode: agnostic
 source: "https://github.com/ARMSX2/ARMSX2"
 upstream: "https://github.com/PCSX2/pcsx2"
 profiled_date: "2026-12-31"
-source_commit: "378e6bce00345886eb3f42851f8d8c8e7c29a99f"
-prose_written_at: "fc4ab0b8b4f386617773cf1916e9bc6911dba59b"
-upstream_commit: "36907f4b70d149b05c2700acae687bedb720a7af"
-core_version: "2.9.5"
+source_commit: "68122704675408cfb032120f91aada0998003a91"
+prose_written_at: "68122704675408cfb032120f91aada0998003a91"
+upstream_commit: "73f83e327a252d1f0a602ffe9b38ce63bf357bf9"
+core_version: "3.1"
 version_basis:
   kind: tag
   match: "[0-9]*"
-  tag: "2.9.5"
+  tag: "3.1"
   distance: 0
 display_name: "Sony - PlayStation 2 (ARMSX2)"
 cores:
@@ -30,22 +30,22 @@ standalone_directories:
 data_root:
   android:
     path: "Android/data/com.armsx2/files"
-    source_ref: "source platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/NativeApp.java:66-92, source platforms/android/app/src/main/cpp/native-lib.cpp:485-492"
+    source_ref: "source platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/NativeApp.java:51-76, source platforms/android/app/src/main/cpp/native-lib.cpp:503-514"
     note: "the data folder picked in the setup wizard replaces it, but the BIOS folder stays bios under Android/data/com.armsx2/files"
   ios:
     path: "Documents"
-    source_ref: "source platforms/ios/Runtime/AppDelegate.mm:50-62, platforms/ios/Runtime/AppDelegate.mm:85-89"
+    source_ref: "source platforms/ios/Runtime/AppDelegate.mm:49-61, platforms/ios/Runtime/AppDelegate.mm:84-88"
   windows:
     path: "%USERPROFILE%/Documents/ARMSX2"
-    source_ref: "source pcsx2/Pcsx2Config.cpp:2523-2539, pcsx2/Pcsx2Config.cpp:2567-2589"
+    source_ref: "source pcsx2/Pcsx2Config.cpp:2579-2595, pcsx2/Pcsx2Config.cpp:2623-2645"
     note: "portable.ini or portable.txt beside the executable makes its folder the root, or the folder portable.txt names. A custom data path from the settings gets ARMSX2 under it"
   macos:
     path: "~/Library/Application Support/ARMSX2"
-    source_ref: "source pcsx2/Pcsx2Config.cpp:2523-2530, pcsx2/Pcsx2Config.cpp:2561-2589"
+    source_ref: "source pcsx2/Pcsx2Config.cpp:2579-2586, pcsx2/Pcsx2Config.cpp:2617-2645"
     note: "portable.ini or portable.txt beside the app bundle makes that folder the root"
   linux:
     path: "$XDG_CONFIG_HOME/ARMSX2, else ~/.config/ARMSX2"
-    source_ref: "source pcsx2/Pcsx2Config.cpp:2523-2530, pcsx2/Pcsx2Config.cpp:2540-2560, pcsx2/Pcsx2Config.cpp:2567-2589"
+    source_ref: "source pcsx2/Pcsx2Config.cpp:2579-2586, pcsx2/Pcsx2Config.cpp:2596-2616, pcsx2/Pcsx2Config.cpp:2623-2645"
     note: "portable.ini or portable.txt beside the binary makes its folder the root"
 
 outside_data_root:
@@ -56,7 +56,7 @@ outside_data_root:
   - files: ["Lossless.dll"]
     systems: [android]
     note: "the Android app copies the picked file to lsfg/ of its internal storage"
-    source_ref: "source platforms/android/app/src/github/java/com/armsx2/ui/common/LsfgSection.kt:100-104"
+    source_ref: "source platforms/android/app/src/main/java/com/armsx2/ui/common/LsfgSection.kt:94-97"
 
 pin_build:
   - platform: rocknix
@@ -71,8 +71,8 @@ config_reads:
     source_ref: "pcsx2-qt/QtHost.cpp:1322, 1340-1346, pcsx2/Pcsx2Config.cpp:2502-2594, pcsx2/VMManager.cpp:694-700, 749-752"
     keys:
       - key: "[Folders] Bios"
-        source_ref: "pcsx2/Pcsx2Config.cpp:2617-2627"
-        condition: "[UI] SettingsVersion 1, else the ini is reset (pcsx2-qt/QtHost.cpp:1346-1357)"
+        source_ref: "pcsx2/Pcsx2Config.cpp:2617-2627, pcsx2-qt/QtHost.cpp:1346-1357"
+        condition: "[UI] SettingsVersion 1, else the ini is reset"
       - key: "[Filenames] BIOS"
         source_ref: "pcsx2/Pcsx2Config.cpp:1949-1951, 2361-2367, pcsx2/ps2/BiosTools.cpp:450-483, 571-602, pcsx2/VMManager.cpp:2171"
         condition: "empty: the first PS2 BIOS of 4 to 8 MB found in [Folders] Bios"
@@ -82,8 +82,8 @@ notes: |
   EE, IOP, VU and vtlb fast memory recompilers with native AArch64 ones. One tree
   builds the Android application com.armsx2, an iOS package, macOS, Windows and
   Linux on arm64, an SDL handheld frontend, and a libretro core.
-  ref: README.md:1-18, platforms/android/app/build.gradle.kts:43, platforms/android/app/build.gradle.kts:143-158,
-       .github/workflows/build-all.yml:80-86
+  ref: README.md:1-18, platforms/android/app/build.gradle.kts:42, platforms/android/app/build.gradle.kts:145-160,
+       .github/workflows/build-all.yml:66-72
 
   A BIOS image is required and boot stops without one: LoadBIOS finding none
   makes VMManager report that a PlayStation 2 BIOS is needed and fail the boot.
@@ -93,9 +93,9 @@ notes: |
   directory, bios by default, and on Android the setup wizard keeps it in
   app-private storage because the native file APIs cannot reliably open a dump off
   a SAF volume.
-  ref: pcsx2/ps2/BiosTools.cpp:571-602, pcsx2/VMManager.cpp:2166-2206,
-       pcsx2/Pcsx2Config.cpp:2627,
-       platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/NativeApp.java:80-92
+  ref: pcsx2/ps2/BiosTools.cpp:571-605, pcsx2/VMManager.cpp:2841-2881,
+       pcsx2/Pcsx2Config.cpp:2683,
+       platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/NativeApp.java:65-76
 
   Detection is by content. The scan lists the BIOS folder, keeps files between 4
   and 8 MB, and accepts an image whose romdir carries a RESET entry followed by a
@@ -106,13 +106,15 @@ notes: |
   image named in the configuration is opened at its own path, without the size
   filter, and still has to pass the romdir test. When the scan finds nothing, a
   512 KB file or a refused image is reported as a PS1 BIOS that does not run PS2
-  games. No name and no hash is matched anywhere. The image is read into the 4 MB ROM region and
-  truncated to it, and one shorter than 2465792 bytes turns off the OSDSys
-  parameter HLE. IsBIOSFromFd runs the same romdir test on a file descriptor,
-  which is how the Android picker identifies a dump handed over by the storage
+  games. No name and no hash is matched anywhere. The image is read into the 4 MB
+  ROM region and truncated to it, and one shorter than 2465792 bytes turns off the OSDSys
+  parameter HLE. A configured image of the other kind, an arcade board one for a
+  console game or a console one for an arcade game, is passed over and the
+  folder scanned instead. IsBIOSFromFd runs the same romdir test on a file
+  descriptor, which is how the Android picker identifies a dump handed over by the storage
   framework.
   ref: pcsx2/ps2/BiosTools.cpp:18-39, pcsx2/ps2/BiosTools.cpp:101-240,
-       pcsx2/ps2/BiosTools.cpp:448-548, pcsx2/ps2/BiosTools.cpp:604-651
+       pcsx2/ps2/BiosTools.cpp:448-548, pcsx2/ps2/BiosTools.cpp:607-654
 
   An arcade session, opened from an .acgame manifest carrying an NM game id,
   takes a Namco board BIOS instead, a COH-H image between 2 and 8 MB in the
@@ -126,10 +128,14 @@ notes: |
   setting is used as before, and LoadBIOS scans the folder, failing the boot
   when nothing is found. The boot ELF, the media image and the SRAM the
   manifest names are per-title content resolved beside it, and its dongle and
-  second card are looked up in the memory cards folder.
-  ref: pcsx2/ps2/BiosTools.cpp:309-446, pcsx2/ps2/BiosTools.cpp:571-602,
-       pcsx2/VMManager.cpp:943-949, pcsx2/VMManager.cpp:1741-1974,
-       pcsx2/VMManager.cpp:2190-2197
+  second card are looked up in the memory cards folder. Beside the SRAM the
+  emulator keeps mnflash.bin, the board flash of the Tekken 5 games, which reads
+  as erased until the game writes it. The card reader keeps the cards it creates
+  in a folder per game under cards in the data root.
+  ref: pcsx2/ps2/BiosTools.cpp:309-446, pcsx2/ps2/BiosTools.cpp:571-605,
+       pcsx2/VMManager.cpp:1425-1431, pcsx2/VMManager.cpp:2392-2635,
+       pcsx2/VMManager.cpp:2865-2872, pcsx2/VMManager.cpp:2618-2619,
+       pcsx2/DEV9/ACMnFlash.cpp:54-83, pcsx2/DEV9/ACCardReader.cpp:147-157
 
   Companions derive from the selected image. rom1 and rom2 are appended to the
   full name first, then substituted for the existing extension, so an image at
@@ -139,56 +145,57 @@ notes: |
   the nvm is rebuilt in memory with region and language defaults when it is
   missing or its config block is blank, and the mec is written back to disk as
   0x00020603, or 0x0104020a in an arcade session, when it cannot be read.
-  ref: pcsx2/ps2/BiosTools.cpp:257-284, pcsx2/ps2/BiosTools.cpp:659-675,
-       pcsx2/MemoryTypes.h:12-14, pcsx2/CDVD/CDVD.cpp:49-65,
-       pcsx2/CDVD/CDVD.cpp:151-222
+  ref: pcsx2/ps2/BiosTools.cpp:257-284, pcsx2/ps2/BiosTools.cpp:662-678,
+       pcsx2/MemoryTypes.h:12-14, pcsx2/CDVD/CDVD.cpp:54-70,
+       pcsx2/CDVD/CDVD.cpp:181-257
 
   The network adapter opens eeprom.dat and flash.dat from the working directory,
   standing in a compiled-in image for the first and a card filled with 0xFF for
   the second. DEV9hdd.raw is the default name of the empty disk image the settings
   page writes, and memory cards, save states and screenshots are likewise produced
   by the emulator rather than read from a distribution.
-  ref: pcsx2/DEV9/DEV9.cpp:225-276, pcsx2/DEV9/flash.cpp:8-16,
+  ref: pcsx2/DEV9/DEV9.cpp:227-278, pcsx2/DEV9/flash.cpp:8-16,
        pcsx2/DEV9/flash.cpp:62-86, pcsx2/DEV9/DEV9.h:31-33
 
   The IRX injection at 0x1630 reads EmuConfig.CurrentIRX, a field the settings
   never load and no code assigns. CopyRuntimeConfig only carries it from one
   configuration to the next, so it stays empty and no module is read.
-  ref: pcsx2/Config.h:1757-1759, pcsx2/Pcsx2Config.cpp:2374-2377,
-       pcsx2/ps2/BiosTools.cpp:677-678, pcsx2/R3000AInterpreter.cpp:223,
-       pcsx2/arm64/iR3000A-arm64.cpp:1674
+  ref: pcsx2/Config.h:1830-1832, pcsx2/Pcsx2Config.cpp:2428-2431,
+       pcsx2/ps2/BiosTools.cpp:680-681, pcsx2/R3000AInterpreter.cpp:252,
+       pcsx2/arm64/iR3000A-arm64.cpp:1840
 
   The libretro host reports no native achievement notifications, so with
   [Achievements] Enabled set in armsx2-libretro.ini a login or a game load brings
   up the fullscreen interface. It stops without its placeholder image, then
   reads the banner and the six rating icons. That host never fills the game
   list, so the flag of a selected list entry is not read in the libretro build.
-  ref: pcsx2-libretro/Main.cpp:220-227, pcsx2-libretro/Main.cpp:578,
-       pcsx2/VMManager.cpp:549-550, pcsx2/Achievements.cpp:1434-1435,
-       pcsx2/Achievements.cpp:1491-1500, pcsx2/ImGui/FullscreenUI.cpp:331,
-       pcsx2/ImGui/FullscreenUI.cpp:791-807, pcsx2-libretro/Main.cpp:532-535,
-       pcsx2/GameList.cpp:939-962, pcsx2/ImGui/FullscreenUI.cpp:2885-2915
+  ref: pcsx2-libretro/Main.cpp:272-279, pcsx2-libretro/Main.cpp:630,
+       pcsx2/VMManager.cpp:953-954, pcsx2/Achievements.cpp:1766-1767,
+       pcsx2/Achievements.cpp:1829-1838, pcsx2/ImGui/FullscreenUI.cpp:359,
+       pcsx2/ImGui/FullscreenUI.cpp:794-810, pcsx2-libretro/Main.cpp:584-587,
+       pcsx2/GameList.cpp:970-995, pcsx2/ImGui/FullscreenUI.cpp:2904-2934
 
   Everything under the resources folder is read at its own name from
   EmuFolders::Resources, and GetOverridableResourcePath lets a copy in
-  UserResources take precedence. The standalone builds carry the folder with them,
-  the Android application unpacks it from its assets and force-refreshes the
-  shaders and the two game databases on update because a stale copy no longer
-  matches the binary. The libretro core reads the same tree from
-  <system>/pcsx2/resources, with the BIOS folder at <system>/pcsx2/bios. Its build
-  also compiles in the shaders under shaders/common, shaders/opengl and
-  shaders/vulkan, GameIndex.yaml and a patches.zip fetched at configure time. The
-  copy in the resources folder wins and the compiled-in one stands in when the
-  file is absent. The libretro core archive holds armsx2_libretro.so alone, so
-  the resources tree is not installed with it.
-  ref: pcsx2/Pcsx2Config.cpp:2473-2487, pcsx2/Pcsx2Config.cpp:2636,
-       pcsx2/Pcsx2Config.cpp:2710-2724, pcsx2-libretro/Main.cpp:181-182,
-       pcsx2-libretro/Main.cpp:1103,
+  UserResources take precedence. The desktop builds carry the folder with them.
+  The Android application unpacks what it packs once, never rewrites it, and
+  compiles in the shaders, the two game databases and patches.zip instead. The
+  libretro core reads the same tree from <system>/pcsx2/resources, with the BIOS
+  folder at <system>/pcsx2/bios. Its build compiles in the shaders under
+  shaders/common, shaders/opengl and shaders/vulkan, GameIndex.yaml and a
+  patches.zip fetched at configure time. A compiled-in copy is used before the
+  resources folder, so the core never opens a shader or GameIndex.yaml there, and
+  opens patches.zip only when the build could not fetch one. The libretro core
+  archive holds armsx2_libretro.so alone, so the resources tree is not installed
+  with it.
+  ref: pcsx2/Pcsx2Config.cpp:2529-2543, pcsx2/Pcsx2Config.cpp:2692,
+       pcsx2/Pcsx2Config.cpp:2766-2780, pcsx2-libretro/Main.cpp:233-234,
+       pcsx2-libretro/Main.cpp:1243,
        platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/MainActivity.java:60-61,
-       platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/MainActivity.java:379-396,
-       pcsx2/CMakeLists.txt:1663-1682, pcsx2/CMakeLists.txt:1717-1719,
-       pcsx2/GS/Renderers/Common/GSDevice.cpp:535-547,
-       pcsx2/GameDatabase.cpp:1345-1355, pcsx2/Patch.cpp:304-326
+       platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/MainActivity.java:349-387,
+       pcsx2/CMakeLists.txt:1897-1936, pcsx2/CMakeLists.txt:1972-1974,
+       pcsx2/GS/Renderers/Common/GSDevice.cpp:540-551,
+       pcsx2/GameDatabase.cpp:1382-1390, pcsx2/Patch.cpp:304-336
 
   Missing resources are not uniformly survivable. A font that cannot be read is
   logged and skipped, LoadFontData succeeding regardless. A shader source that
@@ -196,31 +203,30 @@ notes: |
   the backend that reads it, and the renderer setting picks among OpenGL, Vulkan,
   Direct3D 11 and 12 on Windows and Metal on Apple systems. The caught failures
   are the three Vulkan compute pipelines, sharpening, FSR1 and SGSR, the Vulkan
-  run machine and the stencil counter resolve, each of which turns itself off.
+  run program and the stencil counter resolve, each of which turns itself off.
   The databases, the patch archive, the controller mappings, the sounds and the
   interface artwork degrade instead.
-  ref: pcsx2/ImGui/ImGuiManager.cpp:156-161, pcsx2/ImGui/ImGuiManager.cpp:520-536,
-       pcsx2/ImGui/ImGuiManager.cpp:538-581,
-       pcsx2/GS/GS.cpp:114-150, pcsx2/GS/GS.cpp:193-215,
-       pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3246-3286,
-       pcsx2/GS/Renderers/Vulkan/GSRunsVK.cpp:128-139,
-       pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:9416-9428
+  ref: pcsx2/ImGui/ImGuiManager.cpp:157-162, pcsx2/ImGui/ImGuiManager.cpp:524-540,
+       pcsx2/ImGui/ImGuiManager.cpp:542-585,
+       pcsx2/GS/GS.cpp:123-159, pcsx2/GS/GS.cpp:202-224,
+       pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3679-3718,
+       pcsx2/GS/Renderers/Vulkan/GSRunEmitterVK.cpp:165-175,
+       pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:10437-10449
 
-  Frame generation is compiled into the github flavour of the Android
-  application only. It takes its shaders from a Lossless.dll the user imports.
-  The play flavour and every other build leave the code out and report the
-  feature as not compiled in.
-  ref: platforms/android/app/build.gradle.kts:292-305, pcsx2/CMakeLists.txt:880-919,
-       platforms/android/app/src/main/cpp/CMakeLists.txt:445-451,
-       pcsx2/GS/Renderers/Vulkan/GSLsfg.cpp:151-155
+  Frame generation is compiled into both flavours of the Android application. It
+  takes its shaders from a Lossless.dll the user imports. Every other build
+  leaves the code out and reports the feature as not compiled in.
+  ref: platforms/android/app/build.gradle.kts:306-316, pcsx2/CMakeLists.txt:1039-1086,
+       platforms/android/app/src/main/cpp/CMakeLists.txt:491-494,
+       pcsx2/GS/Renderers/Vulkan/GSLsfg.cpp:208-212
 
   A replacement Vulkan driver is optional. The Android application loads an
   adrenotools pack from its internal storage, and the Linux builds point the
   Vulkan loader at a Turnip or malisx2 pack installed under drivers in the data
   root. Both fall back to the system driver.
-  ref: platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:285-312,
+  ref: platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:419-446,
        pcsx2/GS/Renderers/Vulkan/VKLoader.cpp:221-260,
-       pcsx2/Catalog/DriverPacks.cpp:905-908, pcsx2/Catalog/DriverPacks.cpp:1517-1592
+       pcsx2/Catalog/DriverPacks.cpp:963-966, pcsx2/Catalog/DriverPacks.cpp:1577-1661
 
   The Qt builds resolve a per-script interface font by filename, first under
   UserResources then under the resources folder, and download the first entry of
@@ -257,7 +263,7 @@ files:
       configuration skips that range. Read into the 4 MB ROM region and truncated
       to it. Shorter than 2465792 bytes disables the OSDSys parameter HLE. A
       COH-H image is passed over by the console scan.
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:18-19, source pcsx2/ps2/BiosTools.cpp:25-39, source pcsx2/ps2/BiosTools.cpp:101-240, source pcsx2/ps2/BiosTools.cpp:448-483, source pcsx2/ps2/BiosTools.cpp:571-662"
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:18-19, source pcsx2/ps2/BiosTools.cpp:25-39, source pcsx2/ps2/BiosTools.cpp:101-240, source pcsx2/ps2/BiosTools.cpp:448-483, source pcsx2/ps2/BiosTools.cpp:571-665"
 
   - name: r27v1602f.8g
     found_by: content
@@ -286,7 +292,7 @@ files:
       serial is 20040519-145634, the System 256 board, is taken first for every
       game but NM00010 and NM00015, which refuse it. The name is the board
       position the 2 MB chip dump carries.
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:309-326, source pcsx2/ps2/BiosTools.cpp:358-446, source pcsx2/ps2/BiosTools.cpp:305, source pcsx2/VMManager.cpp:945-949, source pcsx2/VMManager.cpp:1894-1918, source pcsx2/VMManager.cpp:2170-2197"
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:309-326, source pcsx2/ps2/BiosTools.cpp:358-446, source pcsx2/ps2/BiosTools.cpp:305, source pcsx2/VMManager.cpp:1427-1431, source pcsx2/VMManager.cpp:2549-2573, source pcsx2/VMManager.cpp:2845-2872"
 
   - name: r27v1602f.7d
     found_by: content
@@ -312,7 +318,7 @@ files:
       The System 246 Rack C board, EXTINFO serial 20021119-163841, taken when
       no System 256 image runs the game: for NM00010 and NM00015, or when the
       folder holds none.
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:205-212, source pcsx2/ps2/BiosTools.cpp:358-446, source pcsx2/ps2/BiosTools.cpp:571-602"
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:205-212, source pcsx2/ps2/BiosTools.cpp:358-446, source pcsx2/ps2/BiosTools.cpp:571-605"
 
   - name: COH-H31000.BIN
     found_by: content
@@ -350,7 +356,7 @@ files:
       Tried as {bios}.rom1 then {biosbase}.rom1, with a case-insensitive retry on
       the open. Copied to the ROM1 region and truncated to 4 MB. Logged and
       skipped when absent.
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:257-284, source pcsx2/ps2/BiosTools.cpp:659, source pcsx2/ps2/BiosTools.cpp:664-675, source pcsx2/MemoryTypes.h:13"
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:257-284, source pcsx2/ps2/BiosTools.cpp:662, source pcsx2/ps2/BiosTools.cpp:667-678, source pcsx2/MemoryTypes.h:13"
 
   - name: ps2-0230a-20080220.rom2
     aliases:
@@ -363,7 +369,7 @@ files:
     note: >-
       Same two-step naming as rom1. Copied to the ROM2 region, which is 4 MB in
       this tree. Only present on Chinese region consoles.
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:257-284, source pcsx2/ps2/BiosTools.cpp:660, source pcsx2/ps2/BiosTools.cpp:664-675, source pcsx2/MemoryTypes.h:14"
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:257-284, source pcsx2/ps2/BiosTools.cpp:663, source pcsx2/ps2/BiosTools.cpp:667-678, source pcsx2/MemoryTypes.h:14"
 
   - name: ps2-0230a-20080220.nvm
     path: pcsx2/bios/ps2-0230a-20080220.nvm
@@ -379,7 +385,7 @@ files:
       short, or carries a blank config block, zeroed except for a fixed iLink id
       and the language and region defaults of the BIOS region. An arcade session
       skips the blank-block test and fills the built image with 0xFF instead.
-    source_ref: "source pcsx2/CDVD/CDVD.cpp:49-50, source pcsx2/CDVD/CDVD.cpp:151-205"
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:54-55, source pcsx2/CDVD/CDVD.cpp:181-235"
 
   - name: ps2-0230a-20080220.mec
     path: pcsx2/bios/ps2-0230a-20080220.mec
@@ -392,7 +398,7 @@ files:
       Read at the BIOS path with the extension replaced by mec. Defaults to
       0x00020603, or 0x0104020a in an arcade session, and is written back at that
       path when it cannot be read.
-    source_ref: "source pcsx2/CDVD/CDVD.cpp:63-64, source pcsx2/CDVD/CDVD.cpp:207-220"
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:68-69, source pcsx2/CDVD/CDVD.cpp:237-255"
 
   - name: eeprom.dat
     load_from: working_directory
@@ -404,7 +410,7 @@ files:
       Opened from the working directory when the network adapter starts and mapped
       over 64 bytes. A compiled-in image stands in when the file is missing or
       cannot be mapped.
-    source_ref: "source pcsx2/DEV9/DEV9.cpp:78, source pcsx2/DEV9/DEV9.cpp:225-276"
+    source_ref: "source pcsx2/DEV9/DEV9.cpp:79, source pcsx2/DEV9/DEV9.cpp:227-278"
 
   - name: flash.dat
     load_from: working_directory
@@ -421,26 +427,17 @@ files:
   - name: GameIndex.yaml
     path: pcsx2/resources/GameIndex.yaml
     standalone_path: resources/GameIndex.yaml
-    mode: libretro
-    required: false
-    sha1: "04c6f46fc1b727ac3572e30f20bdd09bd5c9db8c"
-    size: 2691032
-    description: "Game database"
-    note: >-
-      Read from the resources folder, keyed by serial, carrying the per-game
-      fixes, patches and settings overrides. Parsed once on first lookup. The
-      libretro build falls back on a compiled-in copy when the file is absent.
-    source_ref: "source pcsx2/GameDatabase.cpp:50, source pcsx2/GameDatabase.cpp:1404-1409, source pcsx2/GameDatabase.cpp:1345-1355"
-
-  - name: GameIndex.yaml
-    path: pcsx2/resources/GameIndex.yaml
-    standalone_path: resources/GameIndex.yaml
     mode: standalone
     required: false
     bundled: true
+    sha1: "79a1e6e8022693f5b806a8a24355d4422cde0c58"
+    size: 2732910
     description: "Game database"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GameDatabase.cpp:50, source pcsx2/GameDatabase.cpp:1404-1409, source pcsx2/GameDatabase.cpp:1345-1355"
+    note: >-
+      Read from the resources folder, keyed by serial, carrying the per-game
+      fixes, patches and settings overrides. Parsed once on first lookup.
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GameDatabase.cpp:51, source pcsx2/GameDatabase.cpp:1441-1446, source pcsx2/GameDatabase.cpp:1382-1390"
 
   - name: armsx2_overrides.yaml
     path: pcsx2/resources/armsx2_overrides.yaml
@@ -453,7 +450,7 @@ files:
       declares. Carries GS and JIT tuning correct on tiler GPUs. Kept outside the
       shipped resources folder and copied in only for arm64 Linux, Android and
       iOS. The loader no-ops where it is absent.
-    source_ref: "source pcsx2/GameDatabase.cpp:57, source pcsx2/GameDatabase.cpp:1410-1413, source cmake/BuildParameters.cmake:227-240, source pcsx2/CMakeLists.txt:2041-2050, source platforms/android/app/build.gradle.kts:95-107"
+    source_ref: "source pcsx2/GameDatabase.cpp:58, source pcsx2/GameDatabase.cpp:1447-1450, source cmake/BuildParameters.cmake:225-238, source pcsx2/CMakeLists.txt:2316-2325, source platforms/android/app/build.gradle.kts:97-109"
 
   - name: armsx2_overrides.yaml
     path: pcsx2/resources/armsx2_overrides.yaml
@@ -461,11 +458,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    sha1: "7dde3ae005090da1b892f9b7d7fd048bd1711289"
-    size: 70451
+    sha1: "152ad04b10586c550ff20b4776ce1e0f0539a845"
+    size: 68877
     description: "Mobile GPU game database overlay"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GameDatabase.cpp:57, source pcsx2/GameDatabase.cpp:1410-1413, source cmake/BuildParameters.cmake:227-240, source pcsx2/CMakeLists.txt:2041-2050, source platforms/android/app/build.gradle.kts:95-107"
+    note: >-
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GameDatabase.cpp:58, source pcsx2/GameDatabase.cpp:1447-1450, source cmake/BuildParameters.cmake:225-238, source pcsx2/CMakeLists.txt:2316-2325, source platforms/android/app/build.gradle.kts:97-109"
 
   - name: RedumpDatabase.yaml
     path: pcsx2/resources/RedumpDatabase.yaml
@@ -478,7 +476,7 @@ files:
     note: >-
       Loaded on the first hash lookup and used to tell the user whether a dump
       matches a known good one. Read by the Qt game summary page.
-    source_ref: "source pcsx2/GameDatabase.cpp:1507, source pcsx2/GameDatabase.cpp:1557-1572, source pcsx2-qt/Settings/GameSummaryWidget.cpp:327"
+    source_ref: "source pcsx2/GameDatabase.cpp:1544, source pcsx2/GameDatabase.cpp:1594-1609, source pcsx2-qt/Settings/GameSummaryWidget.cpp:329"
 
   - name: RedumpDatabase.yaml
     path: pcsx2/resources/RedumpDatabase.yaml
@@ -486,9 +484,12 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "bf2c73d668cd671df8adfe2ec3c7074e8ba9176a"
+    size: 1917242
     description: "Disc track hash database"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GameDatabase.cpp:1507, source pcsx2/GameDatabase.cpp:1557-1572, source pcsx2-qt/Settings/GameSummaryWidget.cpp:327"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/GameDatabase.cpp:1544, source pcsx2/GameDatabase.cpp:1594-1609, source pcsx2-qt/Settings/GameSummaryWidget.cpp:329"
 
   - name: patches.zip
     path: pcsx2/resources/patches.zip
@@ -497,14 +498,12 @@ files:
     required: false
     description: "Game patch archive"
     note: >-
-      Per-game pnach entries matched on serial and disc CRC. The patches and
-      cheats folders take precedence over the archive. Committed for Android
-      and iOS, and downloaded from the latest pcsx2_patches release when the
-      desktop builds are packaged, so the 2.9.5 Linux AppImage carries another
-      copy than the APK. The libretro build compiles in the copy it fetches at
-      configure time and opens it when the file is absent, and no revision of
-      that copy is fixed by the tree.
-    source_ref: "source pcsx2/Patch.cpp:123, source pcsx2/Patch.cpp:295-346, source pcsx2/Patch.cpp:453-465, source .github/workflows/linux_build_qt.yml:33"
+      Per-game pnach entries matched on serial and disc CRC. The patches folder
+      takes precedence over the archive. The build fetches the latest
+      pcsx2_patches release at configure time and compiles it in, and that copy
+      is used first. The file is opened only by a core built without one, and no
+      revision is fixed by the tree.
+    source_ref: "source pcsx2/Patch.cpp:125, source pcsx2/Patch.cpp:304-356, source pcsx2/Patch.cpp:489-507, source .github/workflows/linux_build_qt.yml:33"
 
   - name: patches.zip
     path: pcsx2/resources/patches.zip
@@ -512,18 +511,23 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "eb5298eda1eeecf4ddd2b8bf17cb7fea842f941c"
+    size: 2184254
     description: "Game patch archive"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/Patch.cpp:123, source pcsx2/Patch.cpp:295-346, source pcsx2/Patch.cpp:453-465, source .github/workflows/linux_build_qt.yml:33"
+    note: >-
+      Shipped in the 3.1 Linux AppImage, which holds the pcsx2_patches release
+      of its build day. The Android application compiles in the copy committed
+      under bin/resources-overlay.
+    source_ref: "source pcsx2/Patch.cpp:125, source pcsx2/Patch.cpp:304-356, source pcsx2/Patch.cpp:489-507, source .github/workflows/linux_build_qt.yml:33"
 
   - name: game_controller_db.txt
-    size: 522804
-    sha1: 03cacbc08a82f30918a5007c6d8ba6f4364f81e0
     path: pcsx2/resources/game_controller_db.txt
     standalone_path: resources/game_controller_db.txt
     mode: standalone
     required: false
     bundled: true
+    sha1: "59bd8c2dc860707fd9fa495da83fc75630c75914"
+    size: 531276
     description: "SDL controller mapping database"
     note: >-
       A copy in the data root wins, then the resources folder, and the path is
@@ -541,7 +545,7 @@ files:
       Seeded as the standard font when no language layer supplied one, which is
       always the case on Android. A missing file is logged and the font list is
       left empty.
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:544-554, source pcsx2/ImGui/ImGuiManager.cpp:156-161, source pcsx2/GS/GS.cpp:193-215"
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:548-558, source pcsx2/ImGui/ImGuiManager.cpp:157-162, source pcsx2/GS/GS.cpp:202-224"
 
   - name: Roboto-Regular.ttf
     path: pcsx2/resources/fonts/Roboto-Regular.ttf
@@ -550,9 +554,11 @@ files:
     required: false
     bundled: true
     sha1: "00d62fbdc8d5dec4c659005e116d0ba2ee63b547"
+    size: 305608
     description: "Interface font"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:544-554, source pcsx2/ImGui/ImGuiManager.cpp:156-161, source pcsx2/GS/GS.cpp:193-215"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:548-558, source pcsx2/ImGui/ImGuiManager.cpp:157-162, source pcsx2/GS/GS.cpp:202-224"
 
   - name: RobotoMono-Medium.ttf
     path: pcsx2/resources/fonts/RobotoMono-Medium.ttf
@@ -564,7 +570,7 @@ files:
       Read for the fixed-width font, the standard font standing in when it is
       missing. Also the initial path the fullscreen interface offers when picking
       a custom OSD font.
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:576, source pcsx2/ImGui/FullscreenUI_Settings.cpp:3659"
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:580, source pcsx2/ImGui/FullscreenUI_Settings.cpp:3507"
 
   - name: RobotoMono-Medium.ttf
     path: pcsx2/resources/fonts/RobotoMono-Medium.ttf
@@ -573,9 +579,11 @@ files:
     required: false
     bundled: true
     sha1: "9056e59b69c6f1160fdfb92a0773f17f6307f3ad"
+    size: 86820
     description: "Fixed-width interface font"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:576, source pcsx2/ImGui/FullscreenUI_Settings.cpp:3659"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:580, source pcsx2/ImGui/FullscreenUI_Settings.cpp:3507"
 
   - name: fa-solid-900.ttf
     path: pcsx2/resources/fonts/fa-solid-900.ttf
@@ -584,7 +592,7 @@ files:
     required: false
     description: "Font Awesome icon font"
     note: "Read for the interface icon glyphs. A missing file is logged and skipped."
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:577"
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:581"
 
   - name: fa-solid-900.ttf
     path: pcsx2/resources/fonts/fa-solid-900.ttf
@@ -593,9 +601,11 @@ files:
     required: false
     bundled: true
     sha1: "7f0f721265c228f2484e4924bace5a80b7826fbe"
+    size: 414664
     description: "Font Awesome icon font"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:577"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:581"
 
   - name: promptfont.otf
     path: pcsx2/resources/fonts/promptfont.otf
@@ -604,7 +614,7 @@ files:
     required: false
     description: "Controller prompt font"
     note: "Read for the controller button glyphs. A missing file is logged and skipped."
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:578"
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:582"
 
   - name: promptfont.otf
     path: pcsx2/resources/fonts/promptfont.otf
@@ -613,9 +623,11 @@ files:
     required: false
     bundled: true
     sha1: "374ee91aeabee48013d2f090571752ec5081356f"
+    size: 263548
     description: "Controller prompt font"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:520-536, source pcsx2/ImGui/ImGuiManager.cpp:578"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:524-540, source pcsx2/ImGui/ImGuiManager.cpp:582"
 
   - name: Twemoji.Mozilla.ttf
     path: pcsx2/resources/fonts/Twemoji.Mozilla.ttf
@@ -627,8 +639,8 @@ files:
       First entry of the emoji script table, resolved under UserResources then the
       resources folder and downloaded into UserResources/fonts when neither holds
       it. Read by the Qt builds only, and the Android asset step leaves it out.
-      The macOS bundle ships it, the Windows zip and the APK do not.
-    source_ref: "source pcsx2-qt/Translations.cpp:340-347, source pcsx2-qt/Translations.cpp:407-424, source pcsx2-qt/Translations.cpp:541-549, source platforms/android/app/build.gradle.kts:101-103"
+      The macOS bundle and the 3.1 Linux AppImage ship it, the APK does not.
+    source_ref: "source pcsx2-qt/Translations.cpp:340-347, source pcsx2-qt/Translations.cpp:407-424, source pcsx2-qt/Translations.cpp:541-549, source platforms/android/app/build.gradle.kts:102-104"
 
   - name: NotoSansJP-Regular.ttf
     path: pcsx2/resources/fonts/NotoSansJP-Regular.ttf
@@ -689,35 +701,31 @@ files:
     note: "Same resolution and download path as the Japanese font. Not shipped."
     source_ref: "source pcsx2-qt/Translations.cpp:334-339, source pcsx2-qt/Translations.cpp:407-424, source pcsx2-qt/Translations.cpp:541-549"
 
+  - name: kochi-gothic-subst.ttf
+    path: pcsx2/resources/fonts/kochi-gothic-subst.ttf
+    standalone_path: resources/fonts/kochi-gothic-subst.ttf
+    required: false
+    description: "Japanese font of the arcade card printer"
+    note: >-
+      Draws the text an arcade game prints on a player card. Looked for under
+      UserResources then the resources folder, before the Japanese fonts of the
+      system. With none of them the text is left out of the print. Not shipped.
+    source_ref: "source pcsx2/DEV9/ACSanwaPrinter.cpp:163-203"
+
   - name: tfx.glsl
     path: pcsx2/resources/shaders/vulkan/tfx.glsl
     standalone_path: resources/shaders/vulkan/tfx.glsl
-    mode: libretro
+    mode: standalone
     required: true
+    bundled: true
+    sha1: "536eac3f10c33a525b537fbe7d1e970b69984f15"
+    size: 70319
     description: "Vulkan texture function shader"
     note: >-
       Compiled at device creation. A source that cannot be read fails the
-      pipeline compile and the Vulkan device with it. The libretro build falls
-      back on a compiled-in copy of every shader source.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3217-3222, source pcsx2/GS/Renderers/Common/GSDevice.cpp:535-547"
-
-  - name: tfx.glsl
-    path: pcsx2/resources/shaders/vulkan/tfx.glsl
-    standalone_path: resources/shaders/vulkan/tfx.glsl
-    mode: standalone
-    required: true
-    bundled: true
-    description: "Vulkan texture function shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3217-3222, source pcsx2/GS/Renderers/Common/GSDevice.cpp:535-547"
-
-  - name: convert.glsl
-    path: pcsx2/resources/shaders/vulkan/convert.glsl
-    standalone_path: resources/shaders/vulkan/convert.glsl
-    mode: libretro
-    required: true
-    description: "Vulkan conversion shader"
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6661-6666, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7016-7021"
+      pipeline compile and the Vulkan device with it. Shipped in the 3.1 Linux
+      AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3650-3655, source pcsx2/GS/Renderers/Common/GSDevice.cpp:540-551"
 
   - name: convert.glsl
     path: pcsx2/resources/shaders/vulkan/convert.glsl
@@ -725,17 +733,12 @@ files:
     mode: standalone
     required: true
     bundled: true
+    sha1: "ec0a54665907663c0b336ad5f6184380a6ccf2c6"
+    size: 14447
     description: "Vulkan conversion shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6661-6666, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7016-7021"
-
-  - name: present.glsl
-    path: pcsx2/resources/shaders/vulkan/present.glsl
-    standalone_path: resources/shaders/vulkan/present.glsl
-    mode: libretro
-    required: true
-    description: "Vulkan presentation shader"
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6853-6857"
+    note: >-
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7336-7341, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7700-7705"
 
   - name: present.glsl
     path: pcsx2/resources/shaders/vulkan/present.glsl
@@ -743,17 +746,12 @@ files:
     mode: standalone
     required: true
     bundled: true
+    sha1: "a7b219322f9f722e7425205e50e56fe6c364e86c"
+    size: 11352
     description: "Vulkan presentation shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6853-6857"
-
-  - name: merge.glsl
-    path: pcsx2/resources/shaders/vulkan/merge.glsl
-    standalone_path: resources/shaders/vulkan/merge.glsl
-    mode: libretro
-    required: true
-    description: "Vulkan merge shader"
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6950-6954"
+    note: >-
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7537-7541"
 
   - name: merge.glsl
     path: pcsx2/resources/shaders/vulkan/merge.glsl
@@ -761,17 +759,12 @@ files:
     mode: standalone
     required: true
     bundled: true
+    sha1: "e84aa516874350f414e95d3891ce480fe2958aae"
+    size: 759
     description: "Vulkan merge shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6950-6954"
-
-  - name: interlace.glsl
-    path: pcsx2/resources/shaders/vulkan/interlace.glsl
-    standalone_path: resources/shaders/vulkan/interlace.glsl
-    mode: libretro
-    required: true
-    description: "Vulkan interlace shader"
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6901-6905"
+    note: >-
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7634-7638"
 
   - name: interlace.glsl
     path: pcsx2/resources/shaders/vulkan/interlace.glsl
@@ -779,104 +772,74 @@ files:
     mode: standalone
     required: true
     bundled: true
+    sha1: "a2153c83ae4fe198ac5e2ce602b0c465c400d8c3"
+    size: 10128
     description: "Vulkan interlace shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6901-6905"
+    note: >-
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7585-7589"
 
   - name: shadeboost.glsl
     path: pcsx2/resources/shaders/vulkan/shadeboost.glsl
     standalone_path: resources/shaders/vulkan/shadeboost.glsl
-    mode: libretro
+    mode: standalone
     required: true
+    bundled: true
+    sha1: "bef69d202c6e21f2ec0d6930e439a9498642ba6b"
+    size: 1914
     description: "Vulkan shade boost shader"
     note: >-
       Compiled by the post-processing pass, which runs unconditionally in the
       device creation chain, so a source that cannot be read fails the device.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6998, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7051-7056, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3246-3251"
-
-  - name: shadeboost.glsl
-    path: pcsx2/resources/shaders/vulkan/shadeboost.glsl
-    standalone_path: resources/shaders/vulkan/shadeboost.glsl
-    mode: standalone
-    required: true
-    bundled: true
-    description: "Vulkan shade boost shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6998, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7051-7056, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3246-3251"
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7682, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7735-7740, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3679-3684"
 
   - name: cas.glsl
     path: pcsx2/resources/shaders/vulkan/cas.glsl
     standalone_path: resources/shaders/vulkan/cas.glsl
-    mode: libretro
-    sha1: "005cecf1a5e20b05407d55d0aad22cf81ad66c31"
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "005cecf1a5e20b05407d55d0aad22cf81ad66c31"
+    size: 2637
     description: "Vulkan contrast adaptive sharpening shader"
     note: >-
-      Includes ffx_a.h and ffx_cas.h. A compile failure is caught: sharpening
-      is turned off and device creation carries on, because older Adreno
-      compilers reject the compute pipeline.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7102-7104, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3259-3266"
-
-  - name: cas.glsl
-    path: pcsx2/resources/shaders/vulkan/cas.glsl
-    standalone_path: resources/shaders/vulkan/cas.glsl
-    mode: standalone
-    required: false
-    bundled: true
-    description: "Vulkan contrast adaptive sharpening shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7102-7104, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3259-3266"
+      Includes ffx_a.h and ffx_cas.h. A compile failure is caught: sharpening is
+      turned off and device creation carries on, because older Adreno compilers
+      reject the compute pipeline. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7786-7788, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3692-3699"
 
   - name: fsr1.glsl
     path: pcsx2/resources/shaders/vulkan/fsr1.glsl
     standalone_path: resources/shaders/vulkan/fsr1.glsl
-    mode: libretro
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "63e882974ed8050c42720ed7c1ba1641c22f55c1"
+    size: 3645
     description: "Vulkan FSR1 upscaling shader"
     note: >-
       Read twice, once per pass, with ffx_a_fsr1.h and ffx_fsr1.h substituted
       for its include lines. A failure turns FSR1 upscaling off and device
-      creation carries on.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7151-7155, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3277-3281, source pcsx2/GS/Renderers/Common/GSDevice.cpp:1661-1678"
-
-  - name: fsr1.glsl
-    path: pcsx2/resources/shaders/vulkan/fsr1.glsl
-    standalone_path: resources/shaders/vulkan/fsr1.glsl
-    mode: standalone
-    required: false
-    bundled: true
-    description: "Vulkan FSR1 upscaling shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7151-7155, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3277-3281, source pcsx2/GS/Renderers/Common/GSDevice.cpp:1661-1678"
+      creation carries on. Shipped in the 3.1 Linux AppImage. The Android
+      application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7835-7839, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3710-3714, source pcsx2/GS/Renderers/Common/GSDevice.cpp:1776-1793"
 
   - name: sgsr.glsl
     path: pcsx2/resources/shaders/vulkan/sgsr.glsl
     standalone_path: resources/shaders/vulkan/sgsr.glsl
-    mode: libretro
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "8b3448c63f1076845f6b0d734f641abb7b7b388f"
+    size: 10378
     description: "Vulkan SGSR upscaling shader"
     note: >-
       Read twice, once per edge-direction variant. A failure turns SGSR
-      upscaling off and device creation carries on.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7199-7203, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3271-3275"
-
-  - name: sgsr.glsl
-    path: pcsx2/resources/shaders/vulkan/sgsr.glsl
-    standalone_path: resources/shaders/vulkan/sgsr.glsl
-    mode: standalone
-    required: false
-    bundled: true
-    description: "Vulkan SGSR upscaling shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7199-7203, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3271-3275"
-
-  - name: imgui.glsl
-    path: pcsx2/resources/shaders/vulkan/imgui.glsl
-    standalone_path: resources/shaders/vulkan/imgui.glsl
-    mode: libretro
-    required: true
-    description: "Vulkan interface shader"
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7226-7231, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3283-3284"
+      upscaling off and device creation carries on. Shipped in the 3.1 Linux
+      AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7883-7887, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3704-3708"
 
   - name: imgui.glsl
     path: pcsx2/resources/shaders/vulkan/imgui.glsl
@@ -884,46 +847,29 @@ files:
     mode: standalone
     required: true
     bundled: true
+    sha1: "b8d20aa6884878ba72c080d3f2107e09606963d3"
+    size: 791
     description: "Vulkan interface shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7226-7231, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3283-3284"
+    note: >-
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7910-7915, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3716-3717"
 
   - name: tfx_runs.glsl
     path: pcsx2/resources/shaders/vulkan/tfx_runs.glsl
     standalone_path: resources/shaders/vulkan/tfx_runs.glsl
-    mode: libretro
+    mode: standalone
     required: false
-    description: "Vulkan run machine shader"
+    bundled: true
+    sha1: "03728e3a1d21d7352a33fc8f2aa31a942feaf345"
+    size: 12475
+    description: "Vulkan run program shader"
     note: >-
       Read at the end of Vulkan device creation, when the device has descriptor
-      indexing and dual-source blending and the run machine is not switched
-      off. A source that cannot be read is logged, the machine stays off and
-      every draw is drawn the ordinary way.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSRunsVK.cpp:67-89, source pcsx2/GS/Renderers/Vulkan/GSRunsVK.cpp:128-139, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3286, source pcsx2/GS/Renderers/Common/GSDevice.cpp:535-547"
-
-  - name: tfx_runs.glsl
-    path: pcsx2/resources/shaders/vulkan/tfx_runs.glsl
-    standalone_path: resources/shaders/vulkan/tfx_runs.glsl
-    mode: standalone
-    required: false
-    bundled: true
-    sha1: "d44338e717dc07fc71fadc75e1695dfa0b6f7ea6"
-    size: 8862
-    description: "Vulkan run machine shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSRunsVK.cpp:67-89, source pcsx2/GS/Renderers/Vulkan/GSRunsVK.cpp:128-139, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3286, source pcsx2/GS/Renderers/Common/GSDevice.cpp:535-547"
-
-  - name: stencil_counter.glsl
-    path: pcsx2/resources/shaders/vulkan/stencil_counter.glsl
-    standalone_path: resources/shaders/vulkan/stencil_counter.glsl
-    mode: libretro
-    required: false
-    description: "Vulkan stencil counter resolve shader"
-    note: >-
-      Read the first time a draw asks for the stencil counter, to build its
-      resolve pipeline. A source that cannot be read is logged and the draw
-      takes the ordinary colour path.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:9416-9428, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:9451-9468, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:9891-9892"
+      indexing and dual-source blending and the run program is not switched off.
+      A source that cannot be read is logged, the program stays off and every
+      draw is drawn the ordinary way. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSRunEmitterVK.cpp:99-128, source pcsx2/GS/Renderers/Vulkan/GSRunEmitterVK.cpp:165-175, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3719-3721, source pcsx2/GS/Renderers/Common/GSDevice.cpp:540-551"
 
   - name: stencil_counter.glsl
     path: pcsx2/resources/shaders/vulkan/stencil_counter.glsl
@@ -934,60 +880,43 @@ files:
     sha1: "50e5a98042b5beb62a0665a8878f08d55bc79b47"
     size: 1215
     description: "Vulkan stencil counter resolve shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:9416-9428, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:9451-9468, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:9891-9892"
+    note: >-
+      Read the first time a draw asks for the stencil counter, to build its
+      resolve pipeline. A source that cannot be read is logged and the draw
+      takes the ordinary colour path. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:10437-10449, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:10472-10489, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:10923-10924"
 
   - name: fxaa.fx
     path: pcsx2/resources/shaders/common/fxaa.fx
     standalone_path: resources/shaders/common/fxaa.fx
-    mode: libretro
+    mode: standalone
     required: true
+    bundled: true
+    sha1: "94f2fa2a02557ccbfb01e86cae41f4b392007d6b"
+    size: 17726
     description: "FXAA shader, shared by every backend"
     note: >-
       Compiled by the Vulkan and OpenGL post-processing passes as part of device
       creation, so the device fails without it. The Direct3D backends compile it
-      lazily on first use and only lose the effect.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7023-7028, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:697-698, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3225-3233, source pcsx2/GS/Renderers/DX11/GSDevice11.cpp:1967-1974, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3167"
-
-  - name: fxaa.fx
-    path: pcsx2/resources/shaders/common/fxaa.fx
-    standalone_path: resources/shaders/common/fxaa.fx
-    mode: standalone
-    required: true
-    bundled: true
-    description: "FXAA shader, shared by every backend"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7023-7028, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:697-698, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3225-3233, source pcsx2/GS/Renderers/DX11/GSDevice11.cpp:1967-1974, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3167"
+      lazily on first use and only lose the effect. Shipped in the 3.1 Linux
+      AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:7707-7712, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:696-697, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3154-3162, source pcsx2/GS/Renderers/DX11/GSDevice11.cpp:1961-1968, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3149"
 
   - name: ffx_a.h
     path: pcsx2/resources/shaders/common/ffx_a.h
     standalone_path: resources/shaders/common/ffx_a.h
-    mode: libretro
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "c67940c9dbb28ebf6263ea5b9165c681f9e0129c"
+    size: 161483
     description: "FidelityFX helper header"
     note: >-
-      Read as a source file and substituted for the include line of the sharpening
-      shader before compilation.
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1648-1659"
-
-  - name: ffx_a.h
-    path: pcsx2/resources/shaders/common/ffx_a.h
-    standalone_path: resources/shaders/common/ffx_a.h
-    mode: standalone
-    required: false
-    bundled: true
-    description: "FidelityFX helper header"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1648-1659"
-
-  - name: ffx_cas.h
-    path: pcsx2/resources/shaders/common/ffx_cas.h
-    standalone_path: resources/shaders/common/ffx_cas.h
-    mode: libretro
-    required: false
-    description: "FidelityFX CAS header"
-    note: "Substituted the same way as ffx_a.h."
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1648-1659"
+      Read as a source file and substituted for the include line of the
+      sharpening shader before compilation. Shipped in the 3.1 Linux AppImage.
+      The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1763-1774"
 
   - name: ffx_cas.h
     path: pcsx2/resources/shaders/common/ffx_cas.h
@@ -995,39 +924,28 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "a1d1a687577f7a607fda35bc88950f57c2129ca5"
+    size: 63512
     description: "FidelityFX CAS header"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1648-1659"
+    note: >-
+      Substituted the same way as ffx_a.h. Shipped in the 3.1 Linux AppImage.
+      The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1763-1774"
 
   - name: ffx_a_fsr1.h
     path: pcsx2/resources/shaders/common/ffx_a_fsr1.h
     standalone_path: resources/shaders/common/ffx_a_fsr1.h
-    mode: libretro
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
+    size: 181915
     description: "FidelityFX helper header for FSR1"
     note: >-
       Read as a source file and substituted for the include line of the FSR1
-      shader before compilation.
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1661-1678"
-
-  - name: ffx_a_fsr1.h
-    path: pcsx2/resources/shaders/common/ffx_a_fsr1.h
-    standalone_path: resources/shaders/common/ffx_a_fsr1.h
-    mode: standalone
-    required: false
-    bundled: true
-    description: "FidelityFX helper header for FSR1"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1661-1678"
-
-  - name: ffx_fsr1.h
-    path: pcsx2/resources/shaders/common/ffx_fsr1.h
-    standalone_path: resources/shaders/common/ffx_fsr1.h
-    mode: libretro
-    required: false
-    description: "FidelityFX FSR1 header"
-    note: "Substituted the same way as ffx_a_fsr1.h."
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1661-1678"
+      shader before compilation. Shipped in the 3.1 Linux AppImage. The Android
+      application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1776-1793"
 
   - name: ffx_fsr1.h
     path: pcsx2/resources/shaders/common/ffx_fsr1.h
@@ -1035,40 +953,29 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
+    size: 60310
     description: "FidelityFX FSR1 header"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1661-1678"
+    note: >-
+      Substituted the same way as ffx_a_fsr1.h. Shipped in the 3.1 Linux
+      AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1776-1793"
 
   - name: tfx_vgs.glsl
     path: pcsx2/resources/shaders/opengl/tfx_vgs.glsl
     standalone_path: resources/shaders/opengl/tfx_vgs.glsl
-    mode: libretro
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "4cbe1208a865af9b37e775f7cbea7aec6320dd64"
+    size: 14858
     description: "OpenGL texture function vertex and geometry shader"
     note: >-
       The OpenGL backend is one of those the renderer setting selects, and it is
       what an Android device falls back to when Vulkan is not chosen. Its device
       creation fails without this source, while a Vulkan session is unaffected.
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:912-916, source pcsx2/GS/GS.cpp:114-150"
-
-  - name: tfx_vgs.glsl
-    path: pcsx2/resources/shaders/opengl/tfx_vgs.glsl
-    standalone_path: resources/shaders/opengl/tfx_vgs.glsl
-    mode: standalone
-    required: false
-    bundled: true
-    description: "OpenGL texture function vertex and geometry shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:912-916, source pcsx2/GS/GS.cpp:114-150"
-
-  - name: tfx_fs.glsl
-    path: pcsx2/resources/shaders/opengl/tfx_fs.glsl
-    standalone_path: resources/shaders/opengl/tfx_fs.glsl
-    mode: libretro
-    required: false
-    description: "OpenGL texture function fragment shader"
-    note: "Read with tfx_vgs.glsl. The OpenGL device fails without it."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:912-916"
+      Shipped in the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:852-856, source pcsx2/GS/GS.cpp:123-159"
 
   - name: tfx_fs.glsl
     path: pcsx2/resources/shaders/opengl/tfx_fs.glsl
@@ -1076,18 +983,13 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "d238bfe49941cfda2bc6ac5d3a1ff4866365f8f9"
+    size: 43922
     description: "OpenGL texture function fragment shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:912-916"
-
-  - name: convert.glsl
-    path: pcsx2/resources/shaders/opengl/convert.glsl
-    standalone_path: resources/shaders/opengl/convert.glsl
-    mode: libretro
-    required: false
-    description: "OpenGL conversion shader"
-    note: "The OpenGL device fails without it."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:528-534"
+    note: >-
+      Read with tfx_vgs.glsl. The OpenGL device fails without it. Shipped in the
+      3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:852-856"
 
   - name: convert.glsl
     path: pcsx2/resources/shaders/opengl/convert.glsl
@@ -1095,37 +997,27 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "6524dfc02c793effbe4f520d0f827e1853a079b1"
+    size: 15352
     description: "OpenGL conversion shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
+    note: >-
+      The OpenGL device fails without it. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
     source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:528-534"
 
   - name: present.glsl
     path: pcsx2/resources/shaders/opengl/present.glsl
     standalone_path: resources/shaders/opengl/present.glsl
-    mode: libretro
-    required: false
-    description: "OpenGL presentation shader"
-    note: "The OpenGL device fails without it."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:616-621"
-
-  - name: present.glsl
-    path: pcsx2/resources/shaders/opengl/present.glsl
-    standalone_path: resources/shaders/opengl/present.glsl
     mode: standalone
     required: false
     bundled: true
+    sha1: "118a1d4a473228079cfa03f6151d0da912c979dc"
+    size: 11708
     description: "OpenGL presentation shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
+    note: >-
+      The OpenGL device fails without it. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
     source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:616-621"
-
-  - name: merge.glsl
-    path: pcsx2/resources/shaders/opengl/merge.glsl
-    standalone_path: resources/shaders/opengl/merge.glsl
-    mode: libretro
-    required: false
-    description: "OpenGL merge shader"
-    note: "The OpenGL device fails without it."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:652-657"
 
   - name: merge.glsl
     path: pcsx2/resources/shaders/opengl/merge.glsl
@@ -1133,18 +1025,13 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c"
+    size: 579
     description: "OpenGL merge shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:652-657"
-
-  - name: interlace.glsl
-    path: pcsx2/resources/shaders/opengl/interlace.glsl
-    standalone_path: resources/shaders/opengl/interlace.glsl
-    mode: libretro
-    required: false
-    description: "OpenGL interlace shader"
-    note: "The OpenGL device fails without it."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:675-680"
+    note: >-
+      The OpenGL device fails without it. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:651-656"
 
   - name: interlace.glsl
     path: pcsx2/resources/shaders/opengl/interlace.glsl
@@ -1152,61 +1039,44 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "b055748fc60dd149de141faa2d754c27620d056f"
+    size: 9732
     description: "OpenGL interlace shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:675-680"
+    note: >-
+      The OpenGL device fails without it. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:674-679"
 
   - name: shadeboost.glsl
     path: pcsx2/resources/shaders/opengl/shadeboost.glsl
     standalone_path: resources/shaders/opengl/shadeboost.glsl
-    mode: libretro
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934"
+    size: 1623
     description: "OpenGL shade boost shader"
     note: >-
-      Compiled with the FXAA program in the OpenGL device creation chain, so that
-      device fails without it.
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:697-698, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3480-3486"
-
-  - name: shadeboost.glsl
-    path: pcsx2/resources/shaders/opengl/shadeboost.glsl
-    standalone_path: resources/shaders/opengl/shadeboost.glsl
-    mode: standalone
-    required: false
-    bundled: true
-    description: "OpenGL shade boost shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:697-698, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3480-3486"
+      Compiled with the FXAA program in the OpenGL device creation chain, so
+      that device fails without it. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:696-697, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3409-3415"
 
   - name: cas.glsl
     path: pcsx2/resources/shaders/opengl/cas.glsl
     standalone_path: resources/shaders/opengl/cas.glsl
-    mode: libretro
+    mode: standalone
     required: false
+    bundled: true
+    sha1: "b478ce9d1343b8dd201c045f010bd1b64ba158ae"
+    size: 2413
     description: "OpenGL contrast adaptive sharpening shader"
     note: >-
       A desktop GL compute shader, read only on a GL 4.2 context with compute
       shaders and gated away from GL ES contexts because feeding it to an ES
-      compiler crashes some drivers. A failure turns sharpening off.
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3669-3675, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:700-709"
-
-  - name: cas.glsl
-    path: pcsx2/resources/shaders/opengl/cas.glsl
-    standalone_path: resources/shaders/opengl/cas.glsl
-    mode: standalone
-    required: false
-    bundled: true
-    description: "OpenGL contrast adaptive sharpening shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3669-3675, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:700-709"
-
-  - name: imgui.glsl
-    path: pcsx2/resources/shaders/opengl/imgui.glsl
-    standalone_path: resources/shaders/opengl/imgui.glsl
-    mode: libretro
-    required: false
-    description: "OpenGL interface shader"
-    note: "The OpenGL device fails without it."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:803-804, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3729-3736"
+      compiler crashes some drivers. A failure turns sharpening off. Shipped in
+      the 3.1 Linux AppImage. The Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3588-3594, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:699-708"
 
   - name: imgui.glsl
     path: pcsx2/resources/shaders/opengl/imgui.glsl
@@ -1214,107 +1084,111 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "04bfcabf518320593dcda8198475c7f39295ef1f"
+    size: 637
     description: "OpenGL interface shader"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:803-804, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3729-3736"
+    note: >-
+      The OpenGL device fails without it. Shipped in the 3.1 Linux AppImage. The
+      Android application compiles it in.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:802-803, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3648-3655"
 
   - name: tfx.fx
-    size: 56971
-    sha1: 5ae03d5a5a9a932a08788cf970cb09d71306f2a0
     path: pcsx2/resources/shaders/dx11/tfx.fx
     standalone_path: resources/shaders/dx11/tfx.fx
     mode: standalone
     required: false
     bundled: true
+    sha1: "dab0f6ce9fc764d242cc9d5ae5d60c06f93fa025"
+    size: 56659
     description: "Direct3D texture function shader"
     note: >-
       Read by the Direct3D 11 and Direct3D 12 backends of the Windows on arm64
-      build, whose devices fail without it. The Android asset step drops the dx11
-      folder because the mobile backends never compile it.
-    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:215-218, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:1008, source platforms/android/app/build.gradle.kts:95-100"
+      build, whose devices fail without it. The Android asset step leaves the
+      shaders out.
+    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:215-218, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:1008, source platforms/android/app/build.gradle.kts:97-99"
 
   - name: convert.fx
-    size: 16151
-    sha1: a996918c9684f7712e6885e3c436546fab411f0d
     path: pcsx2/resources/shaders/dx11/convert.fx
     standalone_path: resources/shaders/dx11/convert.fx
     mode: standalone
     required: false
     bundled: true
+    sha1: "a996918c9684f7712e6885e3c436546fab411f0d"
+    size: 16151
     description: "Direct3D conversion shader"
     note: "The Direct3D devices fail without it."
-    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:229-231, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:2893"
+    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:229-231, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:2875"
 
   - name: present.fx
-    size: 10945
-    sha1: 84b000485929698392676e8e7915bfcce15291ee
     path: pcsx2/resources/shaders/dx11/present.fx
     standalone_path: resources/shaders/dx11/present.fx
     mode: standalone
     required: false
     bundled: true
+    sha1: "e6a7b2dc9143779706aab742c69726c3e65fdd5d"
+    size: 10930
     description: "Direct3D presentation shader"
     note: "The Direct3D devices fail without it."
-    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:267, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3041"
+    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:267, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3023"
 
   - name: merge.fx
-    size: 538
-    sha1: 8dba66121f3bbc4b2bdf67722ef4c2b6b6b23ee6
     path: pcsx2/resources/shaders/dx11/merge.fx
     standalone_path: resources/shaders/dx11/merge.fx
     mode: standalone
     required: false
     bundled: true
+    sha1: "8dba66121f3bbc4b2bdf67722ef4c2b6b6b23ee6"
+    size: 538
     description: "Direct3D merge shader"
     note: "The Direct3D devices fail without it."
-    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:319, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3120"
+    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:319, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3102"
 
   - name: interlace.fx
-    size: 10120
-    sha1: 65281a9a4f40ed3d61a9718fcbd30518914a7ac5
     path: pcsx2/resources/shaders/dx11/interlace.fx
     standalone_path: resources/shaders/dx11/interlace.fx
     mode: standalone
     required: false
     bundled: true
+    sha1: "65281a9a4f40ed3d61a9718fcbd30518914a7ac5"
+    size: 10120
     description: "Direct3D interlace shader"
     note: "The Direct3D devices fail without it."
-    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:354, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3084"
+    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:354, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3066"
 
   - name: shadeboost.fx
-    size: 1311
-    sha1: 568f01644e02944fe3d48cfb751e71ebe504c0be
     path: pcsx2/resources/shaders/dx11/shadeboost.fx
     standalone_path: resources/shaders/dx11/shadeboost.fx
     mode: standalone
     required: false
     bundled: true
+    sha1: "568f01644e02944fe3d48cfb751e71ebe504c0be"
+    size: 1311
     description: "Direct3D shade boost shader"
-    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:374, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3190"
+    source_ref: "upstream pcsx2/GS/Renderers/DX11/GSDevice11.cpp:374, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:3172"
 
   - name: cas.hlsl
-    size: 2597
-    sha1: a15cc4dce1edcd3db4c4e022d2a3b78e11c18a8c
     path: pcsx2/resources/shaders/dx11/cas.hlsl
     standalone_path: resources/shaders/dx11/cas.hlsl
     mode: standalone
     required: false
     bundled: true
+    sha1: "a15cc4dce1edcd3db4c4e022d2a3b78e11c18a8c"
+    size: 2597
     description: "Direct3D contrast adaptive sharpening shader"
     note: "Includes ffx_a.h and ffx_cas.h."
-    source_ref: "source pcsx2/GS/Renderers/DX11/GSDevice11.cpp:2306, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:2365"
+    source_ref: "source pcsx2/GS/Renderers/DX11/GSDevice11.cpp:2301, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:2361"
 
   - name: imgui.fx
-    size: 736
-    sha1: 47491eaf3ba082383305b3d958794409cb0f5476
     path: pcsx2/resources/shaders/dx11/imgui.fx
     standalone_path: resources/shaders/dx11/imgui.fx
     mode: standalone
     required: false
     bundled: true
+    sha1: "47491eaf3ba082383305b3d958794409cb0f5476"
+    size: 736
     description: "Direct3D interface shader"
     note: "The Direct3D devices fail without it."
-    source_ref: "source pcsx2/GS/Renderers/DX11/GSDevice11.cpp:2356-2360, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:2393"
+    source_ref: "source pcsx2/GS/Renderers/DX11/GSDevice11.cpp:2351-2355, source pcsx2/GS/Renderers/DX12/GSDevice12.cpp:2389"
 
   - name: filterbin_2_8
     path: pcsx2/resources/upscale/raisr/ps2/filterbin_2_8
@@ -1327,7 +1201,7 @@ files:
       folder when the texture upscaler is set to RAISR 2x or 4x, which is off by
       default. A file that cannot be read or parsed turns the upscaler off with
       a message. The libretro build does not compile it in.
-    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1859-1893, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1082-1099, source pcsx2/Config.h:507-512, source pcsx2/Config.h:1067"
+    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1909-1943, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1053-1070, source pcsx2/Config.h:548-553, source pcsx2/Config.h:1120"
 
   - name: filterbin_2_8
     path: pcsx2/resources/upscale/raisr/ps2/filterbin_2_8
@@ -1335,11 +1209,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 418192
     sha1: "e4538d7d2363115ab8053fc3817218f923c5d7df"
+    size: 418192
     description: "RAISR filter bank"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1859-1893, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1082-1099, source pcsx2/Config.h:507-512, source pcsx2/Config.h:1067"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1909-1943, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1053-1070, source pcsx2/Config.h:548-553, source pcsx2/Config.h:1120"
 
   - name: Qfactor_strbin_2_8
     path: pcsx2/resources/upscale/raisr/ps2/Qfactor_strbin_2_8
@@ -1352,7 +1227,7 @@ files:
       folder when the texture upscaler is set to RAISR 2x or 4x, which is off by
       default. A file that cannot be read or parsed turns the upscaler off with
       a message. The libretro build does not compile it in.
-    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1859-1893, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1082-1099, source pcsx2/Config.h:507-512, source pcsx2/Config.h:1067"
+    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1909-1943, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1053-1070, source pcsx2/Config.h:548-553, source pcsx2/Config.h:1120"
 
   - name: Qfactor_strbin_2_8
     path: pcsx2/resources/upscale/raisr/ps2/Qfactor_strbin_2_8
@@ -1360,11 +1235,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 30
     sha1: "a04b24022b1341a1e27d92d749b4b04572d782eb"
+    size: 30
     description: "RAISR strength quantisation table"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1859-1893, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1082-1099, source pcsx2/Config.h:507-512, source pcsx2/Config.h:1067"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1909-1943, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1053-1070, source pcsx2/Config.h:548-553, source pcsx2/Config.h:1120"
 
   - name: Qfactor_cohbin_2_8
     path: pcsx2/resources/upscale/raisr/ps2/Qfactor_cohbin_2_8
@@ -1377,7 +1253,7 @@ files:
       folder when the texture upscaler is set to RAISR 2x or 4x, which is off by
       default. A file that cannot be read or parsed turns the upscaler off with
       a message. The libretro build does not compile it in.
-    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1859-1893, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1082-1099, source pcsx2/Config.h:507-512, source pcsx2/Config.h:1067"
+    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1909-1943, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1053-1070, source pcsx2/Config.h:548-553, source pcsx2/Config.h:1120"
 
   - name: Qfactor_cohbin_2_8
     path: pcsx2/resources/upscale/raisr/ps2/Qfactor_cohbin_2_8
@@ -1385,11 +1261,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 30
     sha1: "173f272a8a14d9b0209bedc6a16152a709ab9590"
+    size: 30
     description: "RAISR coherence quantisation table"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1859-1893, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1082-1099, source pcsx2/Config.h:507-512, source pcsx2/Config.h:1067"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:1909-1943, source pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp:1053-1070, source pcsx2/Config.h:548-553, source pcsx2/Config.h:1120"
 
   - name: NM00007.conquestcard.gzip
     standalone_path: resources/arcade/NM00007.conquestcard.gzip
@@ -1406,7 +1283,7 @@ files:
       (NM00007) is set up with no card of its own, and read by the game in
       slot 2. The Android application ships it as an asset, the desktop arcade
       setup reads it through the overridable resource path.
-    source_ref: "source pcsx2/Arcade/ArcadeSetup.cpp:593-642, source pcsx2/Arcade/ArcadeSetup.cpp:874-881, source pcsx2/VMManager.cpp:1871-1882, source platforms/android/app/src/main/java/com/armsx2/arcade/Arcade.kt:338-343"
+    source_ref: "source pcsx2/Arcade/ArcadeSetup.cpp:593-642, source pcsx2/Arcade/ArcadeSetup.cpp:874-881, source pcsx2/VMManager.cpp:2526-2537, source platforms/android/app/src/main/java/com/armsx2/arcade/Arcade.kt:338-343"
 
   - name: proverb.zip
     standalone_path: arcade/proverb.zip
@@ -1422,7 +1299,7 @@ files:
       64 MB or one holding no boot program, and writes the game's boot.elf out
       of it at each import. The core opens only that boot.elf, at the path the
       game's manifest gives, and an arcade boot stops without it.
-    source_ref: "source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:33-34, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:36, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:40, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:53-89, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:135, source pcsx2/VMManager.cpp:1851-1858"
+    source_ref: "source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:33-34, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:36, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:40, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:53-89, source platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt:135, source pcsx2/VMManager.cpp:2506-2513"
 
   - name: "Lossless.dll"
     standalone_path: lsfg/Lossless.dll
@@ -1431,16 +1308,18 @@ files:
     config_key: "EmuCore/GS/LsfgDllPath"
     description: "Lossless Scaling library, frame generation shaders"
     note: >-
-      Read by the frame generation of the Android application, which only its
-      github flavour compiles in. The application copies the file the user
-      picks to lsfg/Lossless.dll under its internal storage and stores that
-      path in the setting. The file has to parse as a PE image carrying RCDATA
-      resources 255, 256 and 280 to 302. The shaders used are the SPIR-V
-      modules stored 49 ids above each of them for the half-float set, or 98
-      ids above for the full-float set. Without the file, or with one that
-      fails these tests, frame generation stays off. No name and no hash is
-      matched by the core, which opens whatever path the setting holds.
-    source_ref: "source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:57-60, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.h:49-50, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:303-362, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:485-550, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:596-672, source pcsx2/GS/Renderers/Vulkan/GSLsfg.cpp:122-188, source pcsx2/Pcsx2Config.cpp:1249, source pcsx2/CMakeLists.txt:880-919, source platforms/android/app/build.gradle.kts:292-305, source platforms/android/app/src/main/cpp/CMakeLists.txt:445-451, source platforms/android/app/src/github/java/com/armsx2/ui/common/LsfgSection.kt:100-104, source platforms/android/app/src/github/java/com/armsx2/ui/common/LsfgSection.kt:134-162"
+      Read by the frame generation of the Android application. The application
+      copies the file the user picks to lsfg/Lossless.dll under its internal
+      storage and stores that path in the setting. The file has to parse as a
+      PE image carrying RCDATA resources 255, 256 and 280 to 302. The shaders
+      used are the SPIR-V modules stored 49 ids above each of them for the
+      half-float set, or 98 ids above for the full-float set, and without them
+      the Direct3D modules under the ids themselves are translated. Resources
+      401 to 432, which Lossless Scaling 3.3 and later carry, add the LSFG 4
+      model. Without the file, or with one that fails these tests, frame
+      generation stays off. No name and no hash is matched by the core, which
+      opens whatever path the setting holds.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:57-60, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.h:49-50, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:294-442, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:548-613, source pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:665-691, source pcsx2/GS/Renderers/Vulkan/GSLsfg.cpp:179-246, source pcsx2/Pcsx2Config.cpp:1276, source pcsx2/CMakeLists.txt:1039-1086, source platforms/android/app/build.gradle.kts:306-316, source platforms/android/app/src/main/cpp/CMakeLists.txt:491-494, source platforms/android/app/src/main/java/com/armsx2/ui/common/LsfgSection.kt:94-97, source platforms/android/app/src/main/java/com/armsx2/ui/common/LsfgSection.kt:141-172"
 
   - name: "<driver>.zip"
     mode: standalone
@@ -1457,7 +1336,7 @@ files:
       The selected pack is opened through adrenotools when the Vulkan library
       loads. The system loader is used when no pack is selected or the pack
       does not open.
-    source_ref: "source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:285-312, source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:429-451, source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:459-557, source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:638-651, source platforms/android/app/src/main/cpp/native-lib.cpp:1103-1116, source pcsx2/GS/Renderers/Vulkan/VKLoader.cpp:121-198, source pcsx2/GS/Renderers/Vulkan/VKLoader.cpp:221-260"
+    source_ref: "source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:419-446, source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:572-594, source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:602-700, source platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt:781-794, source platforms/android/app/src/main/cpp/native-lib.cpp:1030-1043, source pcsx2/GS/Renderers/Vulkan/VKLoader.cpp:121-198, source pcsx2/GS/Renderers/Vulkan/VKLoader.cpp:221-260"
 
   - name: "<driver>.tar.gz"
     mode: standalone
@@ -1477,7 +1356,7 @@ files:
       VK_ICD_FILENAMES. The system driver stays when the setting is empty,
       when either variable is already set, when the pack is gone or when the
       machine has no GPU of its family.
-    source_ref: "source pcsx2/Catalog/DriverPacks.cpp:34-36, source pcsx2/Catalog/DriverPacks.cpp:463-484, source pcsx2/Catalog/DriverPacks.cpp:733-761, source pcsx2/Catalog/DriverPacks.cpp:860-908, source pcsx2/Catalog/DriverPacks.cpp:1096-1168, source pcsx2/Catalog/DriverPacks.cpp:1171-1321, source pcsx2/Catalog/DriverPacks.cpp:1370-1427, source pcsx2/Catalog/DriverPacks.cpp:1436-1492, source pcsx2/Catalog/DriverPacks.cpp:1517-1592, source pcsx2/Catalog/DriverPacks.h:55-56, source pcsx2-qt/QtHost.cpp:2497-2498, source pcsx2-sdl/Main.cpp:1175-1176"
+    source_ref: "source pcsx2/Catalog/DriverPacks.cpp:35-37, source pcsx2/Catalog/DriverPacks.cpp:521-542, source pcsx2/Catalog/DriverPacks.cpp:791-819, source pcsx2/Catalog/DriverPacks.cpp:918-966, source pcsx2/Catalog/DriverPacks.cpp:1156-1228, source pcsx2/Catalog/DriverPacks.cpp:1231-1381, source pcsx2/Catalog/DriverPacks.cpp:1430-1487, source pcsx2/Catalog/DriverPacks.cpp:1496-1552, source pcsx2/Catalog/DriverPacks.cpp:1577-1661, source pcsx2/Catalog/DriverPacks.h:55-56, source pcsx2-qt/QtHost.cpp:2509-2510, source pcsx2-sdl/Main.cpp:1415-1416"
 
   - name: message.wav
     path: pcsx2/resources/sounds/achievements/message.wav
@@ -1488,7 +1367,7 @@ files:
     note: >-
       Played from the resources folder when the achievement information sound is
       enabled and no custom sound is set.
-    source_ref: "source pcsx2/Achievements.cpp:68, source pcsx2/Achievements.cpp:1288-1294, source pcsx2/Achievements.cpp:1538"
+    source_ref: "source pcsx2/Achievements.cpp:78, source pcsx2/Achievements.cpp:1601-1607, source pcsx2/Achievements.cpp:1876"
 
   - name: message.wav
     path: pcsx2/resources/sounds/achievements/message.wav
@@ -1497,9 +1376,11 @@ files:
     required: false
     bundled: true
     sha1: "c54f04b63ac6f04e0a0944ef260b5497e4494dbd"
+    size: 15696
     description: "Achievement notification sound"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/Achievements.cpp:68, source pcsx2/Achievements.cpp:1288-1294, source pcsx2/Achievements.cpp:1538"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/Achievements.cpp:78, source pcsx2/Achievements.cpp:1601-1607, source pcsx2/Achievements.cpp:1876"
 
   - name: unlock.wav
     path: pcsx2/resources/sounds/achievements/unlock.wav
@@ -1509,7 +1390,7 @@ files:
     sha1: da328a0a3074ec86fee2d6741bfc2e5a1f68d063
     size: 202702
     description: "Achievement unlock sound"
-    source_ref: "source pcsx2/Achievements.cpp:69, source pcsx2/Achievements.cpp:1288-1294, source pcsx2/Achievements.cpp:1591"
+    source_ref: "source pcsx2/Achievements.cpp:79, source pcsx2/Achievements.cpp:1601-1607, source pcsx2/Achievements.cpp:1929"
 
   - name: unlock.wav
     path: pcsx2/resources/sounds/achievements/unlock.wav
@@ -1518,9 +1399,11 @@ files:
     required: false
     bundled: true
     sha1: "da328a0a3074ec86fee2d6741bfc2e5a1f68d063"
+    size: 202702
     description: "Achievement unlock sound"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/Achievements.cpp:69, source pcsx2/Achievements.cpp:1288-1294, source pcsx2/Achievements.cpp:1591"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/Achievements.cpp:79, source pcsx2/Achievements.cpp:1601-1607, source pcsx2/Achievements.cpp:1929"
 
   - name: lbsubmit.wav
     path: pcsx2/resources/sounds/achievements/lbsubmit.wav
@@ -1528,7 +1411,7 @@ files:
     mode: libretro
     required: false
     description: "Leaderboard submission sound"
-    source_ref: "source pcsx2/Achievements.cpp:70, source pcsx2/Achievements.cpp:1288-1294, source pcsx2/Achievements.cpp:1685"
+    source_ref: "source pcsx2/Achievements.cpp:80, source pcsx2/Achievements.cpp:1601-1607, source pcsx2/Achievements.cpp:2023"
 
   - name: lbsubmit.wav
     path: pcsx2/resources/sounds/achievements/lbsubmit.wav
@@ -1537,9 +1420,11 @@ files:
     required: false
     bundled: true
     sha1: "5ad1e110dcf0ffd26405981398892a82e4f3bad1"
+    size: 82096
     description: "Leaderboard submission sound"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/Achievements.cpp:70, source pcsx2/Achievements.cpp:1288-1294, source pcsx2/Achievements.cpp:1685"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/Achievements.cpp:80, source pcsx2/Achievements.cpp:1601-1607, source pcsx2/Achievements.cpp:2023"
 
   - name: placeholder.png
     path: pcsx2/resources/fullscreenui/placeholder.png
@@ -1549,7 +1434,7 @@ files:
     description: "Fullscreen interface placeholder texture"
     note: >-
       Named as the placeholder texture when the fullscreen interface initialises.
-    source_ref: "upstream pcsx2/ImGui/FullscreenUI.cpp:331"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:359"
 
   - name: placeholder.png
     path: pcsx2/resources/fullscreenui/placeholder.png
@@ -1558,9 +1443,11 @@ files:
     required: false
     bundled: true
     sha1: "25e41433147face77af96fecac4519ed11ae8072"
+    size: 2668
     description: "Fullscreen interface placeholder texture"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "upstream pcsx2/ImGui/FullscreenUI.cpp:331"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:359"
 
   - name: no-save.png
     path: pcsx2/resources/fullscreenui/no-save.png
@@ -1568,7 +1455,7 @@ files:
     mode: libretro
     required: false
     description: "Empty save slot texture"
-    source_ref: "source pcsx2/ImGui/ImGuiOverlays.cpp:1740"
+    source_ref: "source pcsx2/ImGui/ImGuiOverlays.cpp:1745"
 
   - name: no-save.png
     path: pcsx2/resources/fullscreenui/no-save.png
@@ -1577,9 +1464,11 @@ files:
     required: false
     bundled: true
     sha1: "7b0bb79d38c573648de218645c6fb16449e156e0"
+    size: 9655
     description: "Empty save slot texture"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/ImGuiOverlays.cpp:1740"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/ImGuiOverlays.cpp:1745"
 
   - name: media-cdrom.svg
     path: pcsx2/resources/fullscreenui/media-cdrom.svg
@@ -1587,7 +1476,7 @@ files:
     mode: libretro
     required: false
     description: "Game list menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1416, source pcsx2/ImGui/FullscreenUI.cpp:3632"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1411, source pcsx2/ImGui/FullscreenUI.cpp:3651"
 
   - name: media-cdrom.svg
     path: pcsx2/resources/fullscreenui/media-cdrom.svg
@@ -1596,9 +1485,11 @@ files:
     required: false
     bundled: true
     sha1: "36cc8f46014a321b7602e52c062ab23d7c256ccc"
+    size: 3318
     description: "Game list menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1416, source pcsx2/ImGui/FullscreenUI.cpp:3632"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1411, source pcsx2/ImGui/FullscreenUI.cpp:3651"
 
   - name: start-game.svg
     path: pcsx2/resources/fullscreenui/start-game.svg
@@ -1606,7 +1497,7 @@ files:
     mode: libretro
     required: false
     description: "Start game menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1422"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1417"
 
   - name: start-game.svg
     path: pcsx2/resources/fullscreenui/start-game.svg
@@ -1615,9 +1506,11 @@ files:
     required: false
     bundled: true
     sha1: "dd8e7a8bebe509a38b803105abaf37b275f4cbb3"
+    size: 2839
     description: "Start game menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1422"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1417"
 
   - name: applications-system.svg
     path: pcsx2/resources/fullscreenui/applications-system.svg
@@ -1625,7 +1518,7 @@ files:
     mode: libretro
     required: false
     description: "Settings menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1429, source pcsx2/ImGui/FullscreenUI.cpp:3627"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1424, source pcsx2/ImGui/FullscreenUI.cpp:3646"
 
   - name: applications-system.svg
     path: pcsx2/resources/fullscreenui/applications-system.svg
@@ -1633,9 +1526,12 @@ files:
     mode: standalone
     required: false
     bundled: true
+    sha1: "280834f689b9ab157d29026caed47fcc5da9fe40"
+    size: 3797
     description: "Settings menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1429, source pcsx2/ImGui/FullscreenUI.cpp:3627"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1424, source pcsx2/ImGui/FullscreenUI.cpp:3646"
 
   - name: exit.svg
     path: pcsx2/resources/fullscreenui/exit.svg
@@ -1643,7 +1539,7 @@ files:
     mode: libretro
     required: false
     description: "Exit menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1435, source pcsx2/ImGui/FullscreenUI.cpp:1568"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1430, source pcsx2/ImGui/FullscreenUI.cpp:1563"
 
   - name: exit.svg
     path: pcsx2/resources/fullscreenui/exit.svg
@@ -1652,9 +1548,11 @@ files:
     required: false
     bundled: true
     sha1: "8452aac0ea8adf96f52c6fc87b7bc9c038249c97"
+    size: 4042
     description: "Exit menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1435, source pcsx2/ImGui/FullscreenUI.cpp:1568"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1430, source pcsx2/ImGui/FullscreenUI.cpp:1563"
 
   - name: start-file.svg
     path: pcsx2/resources/fullscreenui/start-file.svg
@@ -1662,7 +1560,7 @@ files:
     mode: libretro
     required: false
     description: "Start file menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1492"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1487"
 
   - name: start-file.svg
     path: pcsx2/resources/fullscreenui/start-file.svg
@@ -1671,9 +1569,11 @@ files:
     required: false
     bundled: true
     sha1: "47bd0895af12344dd80d7dc1133c26d2b5081110"
+    size: 1120
     description: "Start file menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1492"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1487"
 
   - name: drive-cdrom.svg
     path: pcsx2/resources/fullscreenui/drive-cdrom.svg
@@ -1681,7 +1581,7 @@ files:
     mode: libretro
     required: false
     description: "Start disc menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1498"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1493"
 
   - name: drive-cdrom.svg
     path: pcsx2/resources/fullscreenui/drive-cdrom.svg
@@ -1690,9 +1590,11 @@ files:
     required: false
     bundled: true
     sha1: "6ff7f132ca2483d7e24a52eead4d3b807eb9addf"
+    size: 1037
     description: "Start disc menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1498"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1493"
 
   - name: start-bios.svg
     path: pcsx2/resources/fullscreenui/start-bios.svg
@@ -1700,7 +1602,7 @@ files:
     mode: libretro
     required: false
     description: "Start BIOS menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1504"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1499"
 
   - name: start-bios.svg
     path: pcsx2/resources/fullscreenui/start-bios.svg
@@ -1709,9 +1611,11 @@ files:
     required: false
     bundled: true
     sha1: "061f35078713d8bb386d595964da7366781f98ef"
+    size: 1295
     description: "Start BIOS menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1504"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1499"
 
   - name: back-icon.svg
     path: pcsx2/resources/fullscreenui/back-icon.svg
@@ -1719,7 +1623,7 @@ files:
     mode: libretro
     required: false
     description: "Back menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1510, source pcsx2/ImGui/FullscreenUI.cpp:1560"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1505, source pcsx2/ImGui/FullscreenUI.cpp:1555"
 
   - name: back-icon.svg
     path: pcsx2/resources/fullscreenui/back-icon.svg
@@ -1728,9 +1632,11 @@ files:
     required: false
     bundled: true
     sha1: "9b754fe9c868225a922dd3e6fc2f9d447ff5442c"
+    size: 1364
     description: "Back menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1510, source pcsx2/ImGui/FullscreenUI.cpp:1560"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1505, source pcsx2/ImGui/FullscreenUI.cpp:1555"
 
   - name: desktop-mode.svg
     path: pcsx2/resources/fullscreenui/desktop-mode.svg
@@ -1738,7 +1644,7 @@ files:
     mode: libretro
     required: false
     description: "Desktop mode menu icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1576"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1571"
 
   - name: desktop-mode.svg
     path: pcsx2/resources/fullscreenui/desktop-mode.svg
@@ -1747,9 +1653,11 @@ files:
     required: false
     bundled: true
     sha1: "513d784434cd934048e16b2a333b4d65da099e8b"
+    size: 1269
     description: "Desktop mode menu icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1576"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1571"
 
   - name: AppBanner.svg
     path: pcsx2/resources/icons/AppBanner.svg
@@ -1757,7 +1665,7 @@ files:
     mode: libretro
     required: false
     description: "Application banner"
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:798"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:801"
 
   - name: AppBanner.svg
     path: pcsx2/resources/icons/AppBanner.svg
@@ -1766,9 +1674,11 @@ files:
     required: false
     bundled: true
     sha1: "cf42e9d792747ccb06ff243672ed37b30db23def"
+    size: 2649
     description: "Application banner"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:798"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:801"
 
   - name: AppIconLarge.png
     path: pcsx2/resources/icons/AppIconLarge.png
@@ -1779,7 +1689,7 @@ files:
     note: >-
       Drawn by the fullscreen interface, shown by the Qt setup wizard, and copied
       out when a desktop entry is written.
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1333, upstream pcsx2-qt/SetupWizardDialog.cpp:165, upstream pcsx2-qt/QtUtils.cpp:843"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1336, upstream pcsx2-qt/SetupWizardDialog.cpp:165, upstream pcsx2-qt/QtUtils.cpp:891"
 
   - name: AppIconLarge.png
     path: pcsx2/resources/icons/AppIconLarge.png
@@ -1788,21 +1698,23 @@ files:
     required: false
     bundled: true
     sha1: "bd9262879f8a72ec610a9554b503d747194a0f49"
+    size: 211499
     description: "Application icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1333, upstream pcsx2-qt/SetupWizardDialog.cpp:165, upstream pcsx2-qt/QtUtils.cpp:843"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1336, upstream pcsx2-qt/SetupWizardDialog.cpp:165, upstream pcsx2-qt/QtUtils.cpp:891"
 
   - name: AppIconLarge.ico
-    size: 372526
-    sha1: 0f37f2795ca071eb712d5243247675f140897c50
     path: pcsx2/resources/icons/AppIconLarge.ico
     standalone_path: resources/icons/AppIconLarge.ico
     mode: standalone
     required: false
     bundled: true
+    sha1: "0f37f2795ca071eb712d5243247675f140897c50"
+    size: 372526
     description: "Windows application icon"
     note: "Read next to the program when a shortcut is written."
-    source_ref: "upstream pcsx2-qt/QtUtils.cpp:755"
+    source_ref: "upstream pcsx2-qt/QtUtils.cpp:803"
 
   - name: ra-icon.svg
     path: pcsx2/resources/icons/ra-icon.svg
@@ -1810,7 +1722,7 @@ files:
     mode: libretro
     required: false
     description: "RetroAchievements icon"
-    source_ref: "source pcsx2/ImGui/FullscreenUI_Settings.cpp:4647, source pcsx2-qt/SetupWizardDialog.cpp:480, upstream pcsx2-qt/Settings/AchievementLoginDialog.cpp:21"
+    source_ref: "source pcsx2/ImGui/FullscreenUI_Settings.cpp:4501, source pcsx2-qt/SetupWizardDialog.cpp:480, upstream pcsx2-qt/Settings/AchievementLoginDialog.cpp:21"
 
   - name: ra-icon.svg
     path: pcsx2/resources/icons/ra-icon.svg
@@ -1818,11 +1730,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 2092
     sha1: "7d21ec2d411d63137e5352544aa74e0b8bb04199"
+    size: 2092
     description: "RetroAchievements icon"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI_Settings.cpp:4647, source pcsx2-qt/SetupWizardDialog.cpp:480, upstream pcsx2-qt/Settings/AchievementLoginDialog.cpp:21"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI_Settings.cpp:4501, source pcsx2-qt/SetupWizardDialog.cpp:480, upstream pcsx2-qt/Settings/AchievementLoginDialog.cpp:21"
 
   - name: star-0.svg
     path: pcsx2/resources/icons/star-0.svg
@@ -1833,7 +1746,7 @@ files:
     sha1: "431b06f0504fa004e4d3b46808c56432b5965d9f"
     description: "Compatibility rating icon, nothing"
     note: "Hashes of bin/resources/icons/star-0.svg in the tree at the pin."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2/Achievements.cpp:1766-1767, source pcsx2-libretro/Main.cpp:630"
 
   - name: star-0.svg
     path: pcsx2/resources/icons/star-0.svg
@@ -1841,11 +1754,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 5315
     sha1: "431b06f0504fa004e4d3b46808c56432b5965d9f"
+    size: 5315
     description: "Compatibility rating icon, nothing"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2-qt/GameList/GameListModel.cpp:543"
 
   - name: star-1.svg
     path: pcsx2/resources/icons/star-1.svg
@@ -1856,7 +1770,7 @@ files:
     sha1: "34a1b02a508ad17cf6e6f356ae779c60d32df46d"
     description: "Compatibility rating icon, intro"
     note: "Hashes of bin/resources/icons/star-1.svg in the tree at the pin."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2/Achievements.cpp:1766-1767, source pcsx2-libretro/Main.cpp:630"
 
   - name: star-1.svg
     path: pcsx2/resources/icons/star-1.svg
@@ -1864,11 +1778,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 5300
     sha1: "34a1b02a508ad17cf6e6f356ae779c60d32df46d"
+    size: 5300
     description: "Compatibility rating icon, intro"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2-qt/GameList/GameListModel.cpp:543"
 
   - name: star-2.svg
     path: pcsx2/resources/icons/star-2.svg
@@ -1879,7 +1794,7 @@ files:
     sha1: "5d14c6a473c67e4c4105182830645f1d7ec14a70"
     description: "Compatibility rating icon, menu"
     note: "Hashes of bin/resources/icons/star-2.svg in the tree at the pin."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2/Achievements.cpp:1766-1767, source pcsx2-libretro/Main.cpp:630"
 
   - name: star-2.svg
     path: pcsx2/resources/icons/star-2.svg
@@ -1887,11 +1802,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 5285
     sha1: "5d14c6a473c67e4c4105182830645f1d7ec14a70"
+    size: 5285
     description: "Compatibility rating icon, menu"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2-qt/GameList/GameListModel.cpp:543"
 
   - name: star-3.svg
     path: pcsx2/resources/icons/star-3.svg
@@ -1902,7 +1818,7 @@ files:
     sha1: "6a662a918addfb384c56ab3194ec64c96f7e7ab5"
     description: "Compatibility rating icon, in game"
     note: "Hashes of bin/resources/icons/star-3.svg in the tree at the pin."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2/Achievements.cpp:1766-1767, source pcsx2-libretro/Main.cpp:630"
 
   - name: star-3.svg
     path: pcsx2/resources/icons/star-3.svg
@@ -1910,11 +1826,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 5270
     sha1: "6a662a918addfb384c56ab3194ec64c96f7e7ab5"
+    size: 5270
     description: "Compatibility rating icon, in game"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2-qt/GameList/GameListModel.cpp:543"
 
   - name: star-4.svg
     path: pcsx2/resources/icons/star-4.svg
@@ -1925,7 +1842,7 @@ files:
     sha1: "58d8acd1fab6a4ac1647b5798f727c28b390ae1b"
     description: "Compatibility rating icon, playable"
     note: "Hashes of bin/resources/icons/star-4.svg in the tree at the pin."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2/Achievements.cpp:1766-1767, source pcsx2-libretro/Main.cpp:630"
 
   - name: star-4.svg
     path: pcsx2/resources/icons/star-4.svg
@@ -1933,11 +1850,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 5255
     sha1: "58d8acd1fab6a4ac1647b5798f727c28b390ae1b"
+    size: 5255
     description: "Compatibility rating icon, playable"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2-qt/GameList/GameListModel.cpp:543"
 
   - name: star-5.svg
     path: pcsx2/resources/icons/star-5.svg
@@ -1948,7 +1866,7 @@ files:
     sha1: "b7bbd4dd268bbda347fec8b1749e355f55581251"
     description: "Compatibility rating icon, perfect"
     note: "Hashes of bin/resources/icons/star-5.svg in the tree at the pin."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2/Achievements.cpp:1766-1767, source pcsx2-libretro/Main.cpp:630"
 
   - name: star-5.svg
     path: pcsx2/resources/icons/star-5.svg
@@ -1956,11 +1874,12 @@ files:
     mode: standalone
     required: false
     bundled: true
-    size: 5240
     sha1: "b7bbd4dd268bbda347fec8b1749e355f55581251"
+    size: 5240
     description: "Compatibility rating icon, perfect"
-    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+    note: >-
+      Shipped in the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:806, source pcsx2-qt/GameList/GameListModel.cpp:543"
 
   - name: flags
     path: pcsx2/resources/icons/flags/
@@ -1973,16 +1892,16 @@ files:
     note: >-
       Forty-six svg files, named from the region of a game or a BIOS and from the
       country code of an interface language. Shipped beside two licence texts in
-      the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage.
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:2915, source pcsx2/GameList.cpp:159-195, source pcsx2-qt/GameList/GameListModel.cpp:514-518, source pcsx2-qt/Settings/GameSummaryWidget.cpp:37, source pcsx2-qt/Settings/BIOSSettingsWidget.cpp:87-122, source pcsx2-qt/QtUtils.cpp:566-567"
+      the assets of the 3.1 APK and in the 3.1 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:2934, source pcsx2/GameList.cpp:172-208, source pcsx2-qt/GameList/GameListModel.cpp:522-526, source pcsx2-qt/Settings/GameSummaryWidget.cpp:37, source pcsx2-qt/Settings/BIOSSettingsWidget.cpp:87-122, source pcsx2-qt/QtUtils.cpp:613-614"
 
   - name: cover-placeholder.png
-    size: 56075
-    sha1: 620b40ff921876175550bb976f0428274853fe27
     path: pcsx2/resources/cover-placeholder.png
     standalone_path: resources/cover-placeholder.png
     mode: standalone
     required: false
     bundled: true
+    sha1: "620b40ff921876175550bb976f0428274853fe27"
+    size: 56075
     description: "Game list cover placeholder"
-    source_ref: "upstream pcsx2-qt/GameList/GameListModel.cpp:531"
+    source_ref: "upstream pcsx2-qt/GameList/GameListModel.cpp:560"

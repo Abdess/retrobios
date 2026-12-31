@@ -4,15 +4,15 @@ core_classification: community_fork
 source: "https://github.com/sashkinbro/EmuCoreX"
 upstream: "https://github.com/PCSX2/pcsx2"
 author: "Oleksandr (sashkinbro)"
-profiled_date: "2026-10-04"
-source_commit: "bda532f311a77c828a4e6bdb4667d9e92dfdf62f"
-prose_written_at: "bda532f311a77c828a4e6bdb4667d9e92dfdf62f"
+profiled_date: "2026-12-31"
+source_commit: "ba8240c3fcdb5ee789d4b08598c3814b1e6d0045"
+prose_written_at: "ba8240c3fcdb5ee789d4b08598c3814b1e6d0045"
 upstream_commit: "c10a5c9ad951c517dc48b722b5b84eb9bf7fdb42"
 upstream_frozen: "The PCSX2 tree vendored in the app is this revision. Later PCSX2 commits are not in the port."
-core_version: "v0.5.1"
+core_version: "v0.6.9"
 version_basis:
   kind: tag
-  tag: "v0.5.1"
+  tag: "v0.6.9"
   distance: 0
 display_name: "Sony - PlayStation 2 (EmuCoreX)"
 cores:
@@ -26,37 +26,36 @@ resources_directory: "resources/"
 
 notes: |
   PlayStation 2 emulator for Android, package com.sbro.emucorex, arm64-v8a only,
-  minSdk 29. A Kotlin and Compose front end drives a PCSX2 tree vendored under
-  app/src/main/cpp/pcsx2 and pinned to v2.8.0, reached through the ARM_ANDROID
-  adapter that owns the JNI entry points. Frontends start the exported activity
-  com.sbro.emucorex.MainActivity, and ES-DE passes the disc as the intent data URI.
-  ref: app/build.gradle.kts:66-70, app/build.gradle.kts:97,
-       app/src/main/AndroidManifest.xml:90-104,
-       app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:78-82,
-       app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:361-362
+  minSdk 29. A Kotlin and Compose front end drives a core named ECX 0.4 under
+  app/src/main/cpp/ecx, a reduced tree based on PCSX2 v2.8.0, reached through
+  the ARM_ANDROID adapter that owns the JNI entry points. Frontends start the
+  exported activity com.sbro.emucorex.MainActivity, and ES-DE passes the disc as
+  the intent data URI.
+  ref: app/build.gradle.kts:83-85, app/build.gradle.kts:116,
+       app/src/main/AndroidManifest.xml:110-125,
+       app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:64-67,
+       app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:420-426
 
-  The whole upstream core is linked, with three files swapped out of the target:
-  Achievements.cpp, Host/SDLAudioStream.cpp and Input/SDLInputSource.cpp are
-  removed and replaced by the adapter's own achievements, AAudio and OpenSL, and
-  input sources. OpenGL and Vulkan are on, pcsx2-qt is never added, and the
-  DX11 and DX12 renderers sit in the Windows branch of the core CMakeLists.
-  ref: app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:259-272,
-       app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:59-60,
-       app/src/main/cpp/pcsx2/pcsx2/CMakeLists.txt:710,
-       app/src/main/cpp/pcsx2/pcsx2/CMakeLists.txt:727-738
+  Achievements.cpp is taken out of the core target and replaced by the adapter's
+  own achievements. The SDL input source is the adapter's, and the desktop front
+  end, the DX11 and DX12 renderers and the desktop SDL input source are gone from
+  the tree. OpenGL and Vulkan are on.
+  ref: app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:52-53,
+       app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:232-244
 
   Storage. The data root is the app files directory. The app creates cache,
   resources, inis, sstates and memcards under it, then copies the whole resources
-  asset tree out of the package into resources. The core is handed AppRoot,
+  asset tree out of the package into resources when the package version changed or
+  patches.zip or the shaders folder is missing. The core is handed AppRoot,
   DataRoot, Resources, Settings and Cache from that root, and the launcher sets
   Folders for Bios, Savestates, MemoryCards, Textures, Cheats, Patches and Logs
   per run.
-  ref: app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:31,
-       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:448-450,
-       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:581-588,
-       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:605-637,
-       app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:281-285,
-       app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:665-671
+  ref: app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:34,
+       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:482-497,
+       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:697-704,
+       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:733-765,
+       app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:338-342,
+       app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:652-658
 
   A BIOS image is required and boot stops without one: LoadBIOS returning false
   makes VMManager report that a PlayStation 2 BIOS is needed. Only a GS dump
@@ -74,14 +73,14 @@ notes: |
   EXTINFO serial because Sony left the version and date fields identical across
   those BIOSes, and the ROM window is zero-filled before the read so the unused
   upper half cannot retain the previous image.
-  ref: app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:16-17,
-       app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:80-217,
-       app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:150-151 (COH-H region),
-       app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:176-190 (serial description),
-       app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:278-314,
-       app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:337-391,
-       app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:365-367 (ROM window cleared),
-       app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1901-1915
+  ref: app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:16-17,
+       app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:80-217,
+       app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:150-151 (COH-H region),
+       app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:176-190 (serial description),
+       app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:278-314,
+       app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:337-391,
+       app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:365-367 (ROM window cleared),
+       app/src/main/cpp/ecx/ecx/VMManager.cpp:1899-1913
 
   An arcade launch starts from a manifest carrying an NM game id and a board
   generation. It selects the board BIOS by name from the BIOS folder,
@@ -89,18 +88,18 @@ notes: |
   keeps the configured BIOS with a warning when that file is absent. The dongle,
   memory card, boot ELF, SRAM and media the manifest names are per-title content
   resolved beside it.
-  ref: app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1533-1601,
-       app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1611-1736
+  ref: app/src/main/cpp/ecx/ecx/VMManager.cpp:1530-1598,
+       app/src/main/cpp/ecx/ecx/VMManager.cpp:1608-1733
 
   The app runs its own gate before launching. A candidate is a .bin, .rom, .7d
   or .8g between 512 KB and 8 MB. It passes when the core's IsBIOS accepts it,
   reached through isBiosPath on the path or isBiosFd on /proc/self/fd, or when
   its name carries scph, ps2, bios, rom or r27v1602f. The two extra extensions
   are the board positions the Namco dumps carry instead of a conventional one.
-  ref: app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:13-21,
-       app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:112-146,
-       app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:177-185,
-       app/src/main/cpp/ARM_ANDROID/src/jni/native_app_jni.cpp:644-666
+  ref: app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:16-28,
+       app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:119-153,
+       app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:184-192,
+       app/src/main/cpp/ARM_ANDROID/src/jni/native_app_jni.cpp:883-905
 
   A BIOS folder picked through the storage access framework is copied flat into
   imported-bios under the external files directory, and Folders/Bios points there.
@@ -108,13 +107,18 @@ notes: |
   whose name carries one of the hints. Neither rom1 nor rom2 is an accepted
   extension, and LoadExtraRom looks for exactly {bios}.rom1 or {biosbase}.rom1,
   so the two ROM modules only reach the core when Folders/Bios is a plain
-  filesystem path used as-is. A re-import preserves the .nvm and .mec sitting
+  filesystem path used as-is. A zip, 7z or rar file is opened too when it is the
+  picked file or when the folder holds no plain image: up to eight .bin, .rom, .7d
+  or .8g members of 8 MB at most are written flat. A re-import preserves the .nvm and .mec sitting
   beside the image.
-  ref: app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:26-28,
-       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:104-157,
-       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:430-452,
-       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:497-502,
-       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:556-563
+  ref: app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:29-31,
+       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:143-205,
+       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:478-554,
+       app/src/main/java/com/sbro/emucorex/core/BiosArchiveExtractor.kt:27-34,
+       app/src/main/java/com/sbro/emucorex/core/BiosArchiveExtractor.kt:211-215,
+       app/src/main/java/com/sbro/emucorex/core/BiosArchiveExtractor.kt:241-246,
+       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:604-609,
+       app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:663-670
 
   Much of the bundled resource tree is compiled out on this platform and never
   read. ImGuiManager::Initialize returns false before creating the ImGui context,
@@ -123,26 +127,27 @@ notes: |
   unconditionally, so FullscreenUI::Initialize never runs and nothing under
   fullscreenui or icons is loaded. The adapter reads two fonts of its own instead
   and hands them over through SetFonts.
-  ref: app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:131-146,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:148-152,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:163,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:224-229,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:296-316,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:483-536,
-       app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:405-433,
-       app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:474
+  ref: app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:131-146,
+       app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:148-152,
+       app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:163,
+       app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:220-225,
+       app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:298-318,
+       app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:485-538,
+       app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:513-541,
+       app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:582
 
-  The three achievement sounds are the one resource the code reads that the tree
-  does not carry. Their directory holds only the README naming their origin,
-  while upstream v2.8.0 ships message.wav at 15696 bytes, lbsubmit.wav at 82096
-  and unlock.wav at 202702. The released APK carries all three at those sizes
-  under assets/resources/sounds/achievements, so the installed app has them.
-  All four sound settings default on, so a signed-in session asks for them at
-  every notification.
-  ref: app/src/main/cpp/pcsx2/bin/resources/sounds/achievements/README.txt:1-3,
-       app/src/main/cpp/ARM_ANDROID/src/integration/pcsx2_achievements_android.cpp:81-83,
-       app/src/main/cpp/pcsx2/pcsx2/Config.h:1381-1384,
-       app/src/main/cpp/pcsx2/pcsx2/Pcsx2Config.cpp:1983-1986
+  The three achievement sounds are read by the code and shipped by nobody. Their
+  directory holds only the README naming their origin, in the tree and in the
+  released APK, while upstream v2.8.0 ships message.wav, lbsubmit.wav and
+  unlock.wav. All four sound settings default on, so a signed-in session asks for
+  them at every notification and the callback returns when the file is missing.
+  ref: app/src/main/cpp/ecx/bin/resources/sounds/achievements/README.txt:1-3,
+       app/src/main/cpp/ARM_ANDROID/src/integration/ecx_achievements_android.cpp:77-79,
+       app/src/main/cpp/ecx/ecx/EcxConfig.cpp:2044-2047,
+       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:595-601
+
+  Hashes and sizes of the bundled text resources are those of the released APK,
+  EmuCoreX.v0.6.9.apk, which carries them with CRLF line ends.
 
 files:
   - name: ps2-0230a-20080220.bin
@@ -168,7 +173,7 @@ files:
       configuration skips that range. Read into the 4 MB ROM region, which is
       zero-filled first, and truncated to it. Shorter than 2465792 bytes disables
       the OSDSys parameter HLE.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:16-17, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:80-217, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:278-314, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:337-391"
+    source_ref: "source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:16-17, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:80-217, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:278-314, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:337-391"
 
   - name: r27v1602f.7d
     path: bios/r27v1602f.7d
@@ -189,7 +194,7 @@ files:
       comes from the EXTINFO serial. A System 246 arcade manifest selects this
       name from the BIOS folder. Byte-identical to the r27v1602f.7d member of the
       MAME sys246 set.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:16-17, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:150-151, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:176-190, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:365-367, source app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1593-1601, source app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:13-21"
+    source_ref: "source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:16-17, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:150-151, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:176-190, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:365-367, source app/src/main/cpp/ecx/ecx/VMManager.cpp:1590-1598, source app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:16-28"
 
   - name: r27v1602f.8g
     path: bios/r27v1602f.8g
@@ -206,7 +211,7 @@ files:
       size gate. A System 256 or Super 256 arcade manifest selects this name
       from the BIOS folder. Byte-identical to the r27v1602f.8g member of the
       MAME sys256 set.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:16-17, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:150-151, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:176-190, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:365-367, source app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1593-1601, source app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:13-21"
+    source_ref: "source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:16-17, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:150-151, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:176-190, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:365-367, source app/src/main/cpp/ecx/ecx/VMManager.cpp:1590-1598, source app/src/main/java/com/sbro/emucorex/core/BiosValidator.kt:16-28"
 
   - name: ps2-0230a-20080220.rom1
     path: bios/ps2-0230a-20080220.rom1
@@ -219,7 +224,7 @@ files:
       the open. Copied to the ROM1 region and truncated to 4 MB. Logged and
       skipped when absent. The storage access framework import does not carry
       this extension, so it is reachable only from a plain BIOS folder path.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:234-261, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:388, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:393-403, source app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:26-28, source app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:497-502"
+    source_ref: "source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:234-261, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:388, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:393-403, source app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:29-31, source app/src/main/java/com/sbro/emucorex/core/DocumentPathResolver.kt:604-609"
 
   - name: ps2-0230a-20080220.rom2
     aliases:
@@ -232,7 +237,7 @@ files:
     note: >-
       Same two-step naming as rom1, copied to the ROM2 region. Present on Chinese
       region consoles. Carried by the same import restriction as rom1.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:234-261, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:389, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:393-403"
+    source_ref: "source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:234-261, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:389, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:393-403"
 
   - name: ps2-0230a-20080220.nvm
     path: bios/ps2-0230a-20080220.nvm
@@ -249,7 +254,7 @@ files:
       language and region defaults of the detected BIOS region. Under a COH-H
       BIOS the blank-block test is skipped and the built image is 0xFF-filled
       with the iLink id alone.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/CDVD/CDVD.cpp:47-48, source app/src/main/cpp/pcsx2/pcsx2/CDVD/CDVD.cpp:139-162, source app/src/main/cpp/pcsx2/pcsx2/CDVD/CDVD.cpp:164-167, source app/src/main/cpp/pcsx2/pcsx2/CDVD/CDVD.cpp:169-193"
+    source_ref: "source app/src/main/cpp/ecx/ecx/CDVD/CDVD.cpp:46-47, source app/src/main/cpp/ecx/ecx/CDVD/CDVD.cpp:138-161, source app/src/main/cpp/ecx/ecx/CDVD/CDVD.cpp:163-166, source app/src/main/cpp/ecx/ecx/CDVD/CDVD.cpp:168-192"
 
   - name: ps2-0230a-20080220.mec
     path: bios/ps2-0230a-20080220.mec
@@ -262,7 +267,7 @@ files:
       Read at the BIOS path with the extension replaced by mec. Defaults to
       0x00020603, or 0x0104020a under a COH-H BIOS, and is written back at that
       path when it cannot be read.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/CDVD/CDVD.cpp:50-51, source app/src/main/cpp/pcsx2/pcsx2/CDVD/CDVD.cpp:195-208"
+    source_ref: "source app/src/main/cpp/ecx/ecx/CDVD/CDVD.cpp:49-50, source app/src/main/cpp/ecx/ecx/CDVD/CDVD.cpp:194-207"
 
   - name: eeprom.dat
     load_from: working_directory
@@ -275,7 +280,7 @@ files:
       Opened from the working directory when the network adapter starts and mapped
       over 64 bytes. A compiled-in image stands in when the file is missing or
       cannot be mapped.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/DEV9/DEV9.cpp:104-167"
+    source_ref: "source app/src/main/cpp/ecx/ecx/DEV9/DEV9.cpp:69-96"
 
   - name: flash.dat
     load_from: working_directory
@@ -288,7 +293,7 @@ files:
       Opened from the working directory at network adapter init and read as 1024
       blocks of 16 pages of 512 bytes plus 16 ECC bytes. The card is filled with
       0xFF when the file is absent.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/DEV9/flash.cpp:9-16, source app/src/main/cpp/pcsx2/pcsx2/DEV9/flash.cpp:62-86"
+    source_ref: "source app/src/main/cpp/ecx/ecx/DEV9/flash.cpp:9-16, source app/src/main/cpp/ecx/ecx/DEV9/flash.cpp:62-86"
 
   - name: "<module>.irx"
     system: sony-playstation-2
@@ -300,15 +305,15 @@ files:
       0x1630 and the path is longer than three characters. A launch whose file
       ends in irx goes through bootIrx, and the boot parameters carry the file to
       the configuration. Empty otherwise.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:263-276, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:406-407, source app/src/main/cpp/pcsx2/pcsx2/R3000AInterpreter.cpp:220, source app/src/main/cpp/pcsx2/pcsx2/arm64/iop/iR3000A-arm64.cpp:1932, source app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1849, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:503-508, source app/src/main/cpp/ARM_ANDROID/src/runtime/android_runtime.cpp:1943-1953, source app/src/main/cpp/ARM_ANDROID/src/jni/native_app_jni.cpp:937, source app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:849-857, source app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:889"
+    source_ref: "source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:263-276, source app/src/main/cpp/ecx/ecx/ps2/BiosTools.cpp:406-407, source app/src/main/cpp/ecx/ecx/R3000AInterpreter.cpp:220, source app/src/main/cpp/ecx/ecx/arm64/iop/iR3000A-arm64.cpp:1942, source app/src/main/cpp/ecx/ecx/VMManager.cpp:1847, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:611-616, source app/src/main/cpp/ARM_ANDROID/src/runtime/android_runtime.cpp:2084-2094, source app/src/main/cpp/ARM_ANDROID/src/jni/native_app_jni.cpp:1186, source app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:839-847, source app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:879"
 
   - name: GameIndex.yaml
     path: resources/GameIndex.yaml
     system: sony-playstation-2
     required: false
     bundled: true
-    sha1: 2d9878fdd70979ecf6dd0da7652efd3797c26039
-    size: 2697551
+    sha1: 9ab3248882a2e25b098bcbcbef60dffab9c0d359
+    size: 2771157
     category: game_data
     description: "per-title compatibility and fix database"
     note: >-
@@ -316,15 +321,15 @@ files:
       drives per-title rounding modes, clamp modes, GS hacks and memory card
       filters. The Kotlin catalog reads the same file straight out of the package
       for the compatibility badges it draws.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:43, source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:1225-1233, source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:1274-1277, source app/src/main/java/com/sbro/emucorex/ui/gamedb/GameDbCatalogRepository.kt:105, source app/src/main/java/com/sbro/emucorex/ui/gamedb/GameDbCatalogRepository.kt:271"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:43, source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1296-1304, source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1345-1348, source app/src/main/java/com/sbro/emucorex/data/gamedb/GameDbCatalogRepository.kt:158, source app/src/main/java/com/sbro/emucorex/data/gamedb/GameDbCatalogRepository.kt:324"
 
   - name: emucorex_overrides.yaml
     path: resources/emucorex_overrides.yaml
     system: sony-playstation-2
     required: false
     bundled: true
-    sha1: 5fbbd96df996a3695cc3afec3501c0dca4da3c2d
-    size: 40064
+    sha1: 42c71a916e52ec9c5ed33bba9699ddae7e886c1d
+    size: 44807
     category: game_data
     description: "per-title fix overlay for the game database"
     note: >-
@@ -333,21 +338,21 @@ files:
       carries for that title, such as game fixes, speed hacks, GS hardware fixes
       or patches, replaces the base one. A missing file is skipped without a
       message.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:45, source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:393-396, source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:1225-1233, source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:1264-1270, source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:1274-1278"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:45, source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:437-440, source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1296-1304, source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1335-1341, source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1345-1356"
 
   - name: RedumpDatabase.yaml
     path: resources/RedumpDatabase.yaml
     system: sony-playstation-2
     required: false
     bundled: true
-    sha1: dceb4536fba7fb89452864fc512a4d071a19eae0
-    size: 1906463
+    sha1: a3506d52c6bcdd81d1d8dd7b2cc86210adc696e9
+    size: 1976895
     category: game_data
     description: "disc hash database"
     note: >-
       Opened from the resources directory and parsed into the hash database used
       to name a disc from its dump.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:1341, source app/src/main/cpp/pcsx2/pcsx2/GameDatabase.cpp:1398-1399"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1445, source app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1502-1503"
 
   - name: patches.zip
     path: resources/patches.zip
@@ -364,222 +369,228 @@ files:
       reported once and the built-in patches are dropped for the session. The
       app logs an error at startup when the copied archive is missing or holds
       no pnach.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/Patch.cpp:118, source app/src/main/cpp/pcsx2/pcsx2/Patch.cpp:290-317, source app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:450-451, source app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:639-653"
+    source_ref: "source app/src/main/cpp/ecx/ecx/Patch.cpp:132, source app/src/main/cpp/ecx/ecx/Patch.cpp:319-346, source app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:485-493, source app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:767-781"
 
   - name: Roboto-Regular.ttf
     path: resources/fonts/Roboto-Regular.ttf
     system: sony-playstation-2
     required: false
     bundled: true
+    sha1: 00d62fbdc8d5dec4c659005e116d0ba2ee63b547
+    size: 305608
     description: "core text font"
     note: >-
       Read by the adapter's own font setup before the VM starts and handed to the
       core as the standard font. An empty font list is logged as a setup failure.
-    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:405-413, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:423-432, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:474"
+    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:513-521, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:531-540, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:582"
 
   - name: Twemoji.Mozilla.ttf
     path: resources/fonts/Twemoji.Mozilla.ttf
     system: sony-playstation-2
     required: false
     bundled: true
+    sha1: 660c7fe74de23ee604bea47673f84710bd34f075
+    size: 1574620
     description: "core emoji font"
     note: >-
       Read by the same font setup and appended as the emoji face. Skipped when the
       file cannot be read.
-    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:414-421, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:423-432"
+    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:522-529, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:531-540"
 
   - name: tfx.glsl
-    size: 53534
-    sha1: d740ae6e3e3da1175ebd4b78136e027aa5feb194
     path: resources/shaders/vulkan/tfx.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 66dea417c0a756980cd5cfac6ebc807b5e559c96
+    size: 60667
     description: "Vulkan texture and framebuffer shader"
     note: >-
       Read from the resources directory when the Vulkan device is created. A read
       failure is reported and device creation fails.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Common/GSDevice.cpp:406-409, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:2639-2643"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:428-431, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3124-3128"
 
   - name: convert.glsl
-    size: 14100
-    sha1: df6810fe9798582cf7e0b2f4d55eb099c7b155cd
     path: resources/shaders/vulkan/convert.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 53cd5de7fcdd4d48ad208aac6f54bd5b9b631534
+    size: 14753
     description: "Vulkan format conversion shader"
     note: >-
       Read when the conversion pipelines are compiled and again as the vertex
       stage of the FXAA pipeline.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5144-5148, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5490-5494"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6333-6337, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6679-6683"
 
   - name: present.glsl
-    size: 13440
-    sha1: a848aad1840c7d85bfcdd552521a7181b00331cc
     path: resources/shaders/vulkan/present.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: c24dcc2b7e566e9629584f70002fcb4f6945ad19
+    size: 13963
     description: "Vulkan presentation shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5319-5323"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6508-6512"
 
   - name: interlace.glsl
-    size: 6329
-    sha1: 268f43cd946eea999c62f63a24eb00cb2fdc342c
     path: resources/shaders/vulkan/interlace.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 4d6d12c8bf271d0a0dd7eb9dd711c97b8ff58811
+    size: 10407
     description: "Vulkan deinterlacing shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5369-5373"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6558-6562"
 
   - name: merge.glsl
-    size: 759
-    sha1: 808b7b46bfb033c7fe4d94d0dbf5a271de30dedc
     path: resources/shaders/vulkan/merge.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: b625d07e2f7887c603ca7d407e4bb5e00b7f2429
+    size: 805
     description: "Vulkan field merge shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5420-5424"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6609-6613"
 
   - name: shadeboost.glsl
-    size: 1831
-    sha1: 9b2704655a893ff1675d28df4bd9ffc9e15d3dd5
     path: resources/shaders/vulkan/shadeboost.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 662b75c90bb77dfa0238ab1e7956ec9c0447b2df
+    size: 1905
     description: "Vulkan brightness and contrast shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5525-5529"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6714-6718"
 
   - name: cas.glsl
     path: resources/shaders/vulkan/cas.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 9092937343a2ec95ce42b8fabb244e41167b7baa
+    size: 2708
     description: "Vulkan contrast adaptive sharpening shader"
     note: >-
       Read as a compute shader and its two include lines substituted with the
       contents of the common headers. The Vulkan device compiles the CAS
       pipelines unconditionally and returns on a failure, so a missing file stops
       device creation rather than dropping the feature.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:2677-2678, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5576-5578, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Common/GSDevice.cpp:1270-1281"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3176-3177, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6765-6767, source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:1505-1516"
 
   - name: imgui.glsl
-    size: 791
-    sha1: 276d984150c2fd2fb5ba287f2e5ceb7262dc5a95
     path: resources/shaders/vulkan/imgui.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 6060d88983e18b64fe3a7f1b9c104d69339bc629
+    size: 833
     description: "Vulkan overlay shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5602-5605"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6791-6794"
 
   - name: tfx_vgs.glsl
-    size: 14156
-    sha1: cb02fa6503183c313aa8d7c278bb9fbfe3d1a943
     path: resources/shaders/opengl/tfx_vgs.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 6dd8d89839327bdc929cde5c6e1e6cfea55cca52
+    size: 14626
     description: "OpenGL texture and framebuffer vertex shader"
     note: >-
       Read from the resources directory when the OpenGL device is created.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Common/GSDevice.cpp:406-409, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:922-928"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:428-431, source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:990-996"
 
   - name: tfx_fs.glsl
-    size: 37479
-    sha1: f1c97200cb5b571a1ed6d33b5a2f854cebbfb528
     path: resources/shaders/opengl/tfx_fs.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: f60223438afb0dcc50c51a723e1f846df28020bb
+    size: 43254
     description: "OpenGL texture and framebuffer fragment shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:923-928"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:991-996"
 
   - name: convert.glsl
-    size: 14159
-    sha1: 63daf461f408b97523fe8956a8ee5bd2c0042ebf
     path: resources/shaders/opengl/convert.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: dd7cf897b12cf998813c7c5d39554f62e4aa6a1d
+    size: 14796
     description: "OpenGL format conversion shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:606-610"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:673-677"
 
   - name: present.glsl
-    size: 14894
-    sha1: 4abe45e59dc9286321a115c76c31cc7fe85e58d5
     path: resources/shaders/opengl/present.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: c11ed5d1b3d4b2e2840b018458391b379e65e5b2
+    size: 15447
     description: "OpenGL presentation shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:692-696"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:759-763"
 
   - name: interlace.glsl
-    size: 5983
-    sha1: be39a049af0b8ab0c2168ad6d8cf636e15ae0dd2
     path: resources/shaders/opengl/interlace.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 76349a4d504cab28a21fb4be92a032951aa22121
+    size: 9979
     description: "OpenGL deinterlacing shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:751-755"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:818-822"
 
   - name: merge.glsl
-    size: 579
-    sha1: c8eb9c1926baad8bbba25f97be54abae233fe715
     path: resources/shaders/opengl/merge.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: a7dbc692fbf6a7ce17aefb62f6d1ea68b850086b
+    size: 612
     description: "OpenGL field merge shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:728-732"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:795-799"
 
   - name: shadeboost.glsl
-    size: 1548
-    sha1: 03c8b0d3ebeb0ecdc7f594ba6f7242a6f6e4d564
     path: resources/shaders/opengl/shadeboost.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 0472fddcc37db4958eb349ddd6ca8a86ff1478be
+    size: 1608
     description: "OpenGL brightness and contrast shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:771-772, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:2899-2903"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:839-840, source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3306-3310"
 
   - name: cas.glsl
-    size: 2483
-    sha1: cb0d4276f9947762af0841a8af75efa6cbe9109c
     path: resources/shaders/opengl/cas.glsl
     system: sony-playstation-2
     required: false
     bundled: true
+    sha1: c54d233375ab2296034e9df8f83ba98a8738afac
+    size: 2548
     description: "OpenGL contrast adaptive sharpening shader"
     note: >-
       Read as a compute program with the two include lines substituted, and
       tried only on an ES 3.2 context or on GL 4.2 with compute shaders. A
       failure turns CAS sharpening off.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:775, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3099-3119, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Common/GSDevice.cpp:1270-1281"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:843, source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3506-3526, source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:1505-1516"
 
   - name: imgui.glsl
-    size: 637
-    sha1: ca149058af89d8f612aaa529661e8267d9569875
     path: resources/shaders/opengl/imgui.glsl
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 215dbb9b8c82694fd4da217e3f0bfc8792006cf1
+    size: 675
     description: "OpenGL overlay shader"
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3183-3187"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3583-3587"
 
   - name: fxaa.fx
-    size: 17432
-    sha1: 81c56a54bde692fb15fca4efe6db508b7d09bf6e
     path: resources/shaders/common/fxaa.fx
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 64c3333befddf7342e7765ecab38ea03e1a30d31
+    size: 17930
     description: "antialiasing shader shared by both renderers"
     note: >-
       Read as the fragment stage of the FXAA pipeline on Vulkan, inside the
@@ -587,31 +598,139 @@ files:
       file stops device creation there. On OpenGL the program is compiled beside
       the shadeboost one in the device creation chain, which returns on a read
       failure.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:2664-2669, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:5497-5501, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:771-772, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:2642-2650"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3155-3168, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:6686-6690, source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:839-840, source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3049-3057"
+
+  - name: fsr1.glsl
+    path: resources/shaders/vulkan/fsr1.glsl
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: b2d4315f6f10028aad8d8a2f3ed583c2298c641b
+    size: 3738
+    description: "Vulkan FSR 1 upscaling shader"
+    note: >-
+      Compiled at device creation, once per pass. A failure turns FSR 1 off and the
+      device is still created.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3180, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:12767-12784"
+
+  - name: ffx_a_fsr1.h
+    path: resources/shaders/common/ffx_a_fsr1.h
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: 64145ebc3bf30c5ca4c876f8993ca9838a55efe9
+    size: 184550
+    description: "FSR 1 header"
+    note: >-
+      Pasted over the matching include line of the FSR 1 shader. Without it FSR 1 is
+      off.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:2178-2195, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3180"
+
+  - name: ffx_fsr1.h
+    path: resources/shaders/common/ffx_fsr1.h
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: 82a0751b0497a77492c84de48945da737da4dc8e
+    size: 61490
+    description: "FSR 1 header"
+    note: >-
+      Pasted over the matching include line of the FSR 1 shader. Without it FSR 1 is
+      off.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:2178-2195, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3180"
+
+  - name: sgsr.glsl
+    path: resources/shaders/vulkan/sgsr.glsl
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: f09c33c32bcccdc1c6e2506d19ec930d48a62e0d
+    size: 10621
+    description: "Vulkan Snapdragon GSR upscaling shader"
+    note: >-
+      Compiled at device creation in two variants. A failure turns SGSR off and the
+      device is still created.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3179, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:12815-12821"
+
+  - name: stencil_counter.glsl
+    path: resources/shaders/vulkan/stencil_counter.glsl
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: 401f36327eb636a5842b8297617e0097e12d99c7
+    size: 1255
+    description: "Vulkan stencil counter resolve shader"
+    note: >-
+      Read when a draw first needs a stencil counter resolve pipeline. A read
+      failure is logged and leaves that pipeline out.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:11086-11091"
+
+  - name: filterbin_2_8
+    path: resources/upscale/raisr/ps2/filterbin_2_8
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: e4538d7d2363115ab8053fc3817218f923c5d7df
+    size: 418192
+    description: "RAISR texture upscaling filter set"
+    note: >-
+      Read with the two other files of the folder when a RAISR texture upscaling
+      mode is on. If one is missing texture upscaling stays off, with a message.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureReplacements.cpp:1822-1844, source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureUpscaler.cpp:1078-1095"
+
+  - name: Qfactor_strbin_2_8
+    path: resources/upscale/raisr/ps2/Qfactor_strbin_2_8
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: 2ddb604f36aeff34b417b3ba1b1cacc5d5be5f9a
+    size: 32
+    description: "RAISR texture upscaling filter set"
+    note: >-
+      Read with the two other files of the folder when a RAISR texture upscaling
+      mode is on. If one is missing texture upscaling stays off, with a message.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureReplacements.cpp:1822-1844, source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureUpscaler.cpp:1078-1095"
+
+  - name: Qfactor_cohbin_2_8
+    path: resources/upscale/raisr/ps2/Qfactor_cohbin_2_8
+    system: sony-playstation-2
+    required: false
+    bundled: true
+    sha1: 3a21222f30deef980997876eb3f9a78a2ff86598
+    size: 32
+    description: "RAISR texture upscaling filter set"
+    note: >-
+      Read with the two other files of the folder when a RAISR texture upscaling
+      mode is on. If one is missing texture upscaling stays off, with a message.
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureReplacements.cpp:1822-1844, source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureUpscaler.cpp:1078-1095"
 
   - name: ffx_a.h
     path: resources/shaders/common/ffx_a.h
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: ad78324ef5f0e8919474f880d1133d89f999c996
+    size: 163893
     description: "CAS support header"
     note: >-
       Read from the resources directory and pasted over the matching include line
       of the CAS shader, the compilers having no include support. It shares the
       fate of the CAS shader it is pasted into: fatal to device creation on
       Vulkan, and only the sharpening feature on OpenGL.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Common/GSDevice.cpp:1270-1281, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:2677-2678, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:775"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:1505-1516, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3176-3177, source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:843"
 
   - name: ffx_cas.h
     path: resources/shaders/common/ffx_cas.h
     system: sony-playstation-2
     required: true
     bundled: true
+    sha1: 52fc75cb7b91c25bc23bb7fec9aadeffb1e3c81b
+    size: 64988
     description: "CAS kernel header"
     note: >-
       Read and substituted the same way as the other CAS header, with the same
       consequence per renderer when it is missing.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Common/GSDevice.cpp:1270-1281, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:2677-2678, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:775"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/Common/GSDevice.cpp:1505-1516, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:3176-3177, source app/src/main/cpp/ecx/ecx/GS/Renderers/OpenGL/GSDeviceOGL.cpp:843"
 
   - name: message.wav
     path: resources/sounds/achievements/message.wav
@@ -619,16 +738,13 @@ files:
     size: 15696
     system: sony-playstation-2
     required: false
-    bundled: true
     description: "achievement notification sound"
     note: >-
       Played from the resources directory whenever an achievement notification is
-      raised and no custom sound is configured. Sound effects and the notification
-      sound both default on. The vendored tree carries only the README for this
-      directory, but the released APK (EmuCoreX.v0.5.1.apk) ships the file at
-      15696 bytes, as upstream v2.8.0 does. The Android sound callback returns
-      without playing when the path is not a file.
-    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/integration/pcsx2_achievements_android.cpp:81, source app/src/main/cpp/ARM_ANDROID/src/integration/pcsx2_achievements_android.cpp:1245-1250, source app/src/main/cpp/pcsx2/pcsx2/Pcsx2Config.cpp:1983-1986, source app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:479-485"
+      raised and no custom sound is configured. Not in the package. The hash is
+      that of the file PCSX2 v2.8.0 ships. The
+      sound callback returns without playing when the path is not a file.
+    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/integration/ecx_achievements_android.cpp:77, source app/src/main/cpp/ARM_ANDROID/src/integration/ecx_achievements_android.cpp:1225-1230, source app/src/main/cpp/ecx/ecx/EcxConfig.cpp:2044-2047, source app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:595-601"
 
   - name: unlock.wav
     path: resources/sounds/achievements/unlock.wav
@@ -636,13 +752,11 @@ files:
     size: 202702
     system: sony-playstation-2
     required: false
-    bundled: true
     description: "achievement unlock sound"
     note: >-
-      Played on an unlock under the same two settings, both on by default. Absent
-      from the vendored tree and shipped in the released APK, at the 202702 bytes
-      of upstream v2.8.0.
-    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/integration/pcsx2_achievements_android.cpp:82, source app/src/main/cpp/ARM_ANDROID/src/integration/pcsx2_achievements_android.cpp:1313-1318"
+      Played on an unlock under the same two settings, both on by default. Not in
+      the package, hash of the PCSX2 v2.8.0 file.
+    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/integration/ecx_achievements_android.cpp:78, source app/src/main/cpp/ARM_ANDROID/src/integration/ecx_achievements_android.cpp:1293-1298"
 
   - name: lbsubmit.wav
     path: resources/sounds/achievements/lbsubmit.wav
@@ -650,28 +764,26 @@ files:
     size: 82096
     system: sony-playstation-2
     required: false
-    bundled: true
     description: "leaderboard submission sound"
     note: >-
       Played on a leaderboard submission under the same two settings, both on by
-      default. Absent from the vendored tree and shipped in the released APK, at
-      the 82096 bytes of upstream v2.8.0.
-    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/integration/pcsx2_achievements_android.cpp:83, source app/src/main/cpp/ARM_ANDROID/src/integration/pcsx2_achievements_android.cpp:1458-1463"
+      default. Not in the package, hash of the PCSX2 v2.8.0 file.
+    source_ref: "source app/src/main/cpp/ARM_ANDROID/src/integration/ecx_achievements_android.cpp:79, source app/src/main/cpp/ARM_ANDROID/src/integration/ecx_achievements_android.cpp:1417-1422"
 
   - name: games.db
-    size: 6025216
-    sha1: 0e2ee74d1f9ebc3a6faf9dbaebbacc2ff053f4df
     path: "games.db"
     system: sony-playstation-2
     required: false
     bundled: true
+    sha1: 0e2ee74d1f9ebc3a6faf9dbaebbacc2ff053f4df
+    size: 6025216
     category: game_data
     description: "bundled catalog of PS2 titles"
     note: >-
       SQLite catalog carried in the package assets and copied into internal
       storage the first time the catalog is queried, then read from there. A copy
       already present is kept.
-    source_ref: "source app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:17-18, source app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:27, source app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:39-56"
+    source_ref: "source app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:20-21, source app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:30, source app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:42-59"
 
   - name: "<SERIAL>_<CRC>.pnach"
     path: "cheats/<SERIAL>_<CRC>.pnach"
@@ -688,7 +800,7 @@ files:
       same way for patches rather than cheats. The app's cheat manager keeps a
       picked pnach document in its own store and writes the enabled blocks into
       the cheats folder as <SERIAL>_<CRC>.pnach, or <CRC>.pnach without a serial.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/Patch.cpp:332-345, source app/src/main/cpp/pcsx2/pcsx2/Patch.cpp:347-369, source app/src/main/java/com/sbro/emucorex/ui/cheats/CheatManagerScreen.kt:291-309, source app/src/main/java/com/sbro/emucorex/data/CheatRepository.kt:186-220, source app/src/main/java/com/sbro/emucorex/data/CheatRepository.kt:304-311"
+    source_ref: "source app/src/main/cpp/ecx/ecx/Patch.cpp:361-374, source app/src/main/cpp/ecx/ecx/Patch.cpp:376-398, source app/src/main/java/com/sbro/emucorex/ui/cheats/CheatManagerScreen.kt:310-328, source app/src/main/java/com/sbro/emucorex/data/CheatRepository.kt:266-300, source app/src/main/java/com/sbro/emucorex/data/CheatRepository.kt:569-576"
 
   - name: "<hash>.png"
     path: "textures/<SERIAL>/replacements/<hash>.png"
@@ -703,7 +815,38 @@ files:
       parses as the TEX0 hash, optional CLUT hash, optional region size and format
       that the texture cache looks it up by. A directory whose case does not match
       is reported.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:36-42, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:330-333, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:444-502"
+    source_ref: "source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureReplacements.cpp:44-50, source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureReplacements.cpp:485-488, source app/src/main/cpp/ecx/ecx/GS/Renderers/HW/GSTextureReplacements.cpp:602-667"
+
+  - name: Lossless.dll
+    load_from: internal_storage
+    path: frame-generation/Lossless.dll
+    system: sony-playstation-2
+    required: false
+    min_size: 1048576
+    max_size: 268435456
+    validation: [size]
+    config_key: "EmuCore/GS/LsfgDllPath"
+    description: "Lossless Scaling library, frame generation shaders"
+    note: >-
+      Copied by the app from the file the user picks. It needs a PE signature and
+      the shader resources the core looks for, and no hash is checked. Frame
+      generation also needs a support file the app downloads, and is off without
+      either.
+    source_ref: "source app/src/main/java/com/sbro/emucorex/core/FrameGenerationManager.kt:132-145, source app/src/main/java/com/sbro/emucorex/core/FrameGenerationManager.kt:175-208, source app/src/main/java/com/sbro/emucorex/core/FrameGenerationManager.kt:293-294, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:549-551, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:582-591, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp:597-673"
+
+  - name: "<preset>.slangp"
+    load_from: internal_storage
+    path: "retroarch-shaders/<preset>.slangp"
+    system: sony-playstation-2
+    required: false
+    unsourceable: "any slang preset the user picks, from an archive with no fixed revision"
+    description: "RetroArch slang shader preset"
+    note: >-
+      Installed with the files it includes from shaders_slang.zip of the libretro
+      buildbot, or from a ZIP the user picks. The Vulkan renderer loads the
+      selected preset through librashader after post-processing. A preset that
+      fails to load is left out.
+    source_ref: "source app/src/main/java/com/sbro/emucorex/data/RetroArchShaderRepository.kt:36, source app/src/main/java/com/sbro/emucorex/data/RetroArchShaderRepository.kt:57-58, source app/src/main/java/com/sbro/emucorex/data/RetroArchShaderRepository.kt:66-131, source app/src/main/java/com/sbro/emucorex/data/RetroArchShaderRepository.kt:133-154, source app/src/main/java/com/sbro/emucorex/data/ShaderPackStore.kt:138-161, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/GSDeviceVK.cpp:5497-5548"
 
   - name: "<driver>.zip"
     system: sony-playstation-2
@@ -720,10 +863,10 @@ files:
       does not start with the ELF magic or when its GPU vendor, taken from the
       catalog or from markers in the library, does not match the device. A
       library named libvulkan_malisx2.so is also refused unless the GL renderer
-      reports a Mali or Immortalis G57, G68, G77, G78, G615 or G715. The
+      reports one of the Mali models its catalog entry or the app lists. The
       renderer then resolves the driver through adrenotools from that pair. The
       system loader is used when no driver is configured.
-    source_ref: "source app/src/main/java/com/sbro/emucorex/core/GpuDriverCatalogRepository.kt:143-147, source app/src/main/java/com/sbro/emucorex/core/GpuDriverCatalogRepository.kt:76-87, source app/src/main/java/com/sbro/emucorex/core/GpuDriverManager.kt:98-176, source app/src/main/java/com/sbro/emucorex/core/GpuDriverManager.kt:178-195, source app/src/main/java/com/sbro/emucorex/core/GpuDriverManager.kt:228-242, source app/src/main/java/com/sbro/emucorex/core/GpuDriverCompatibility.kt:204-208, source app/src/main/java/com/sbro/emucorex/core/GpuDriverCompatibility.kt:244-257, source app/src/main/cpp/ARM_ANDROID/src/runtime/android_runtime.cpp:249-263, source app/src/main/cpp/ARM_ANDROID/src/runtime/android_runtime.cpp:581, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/VKLoader.cpp:136, source app/src/main/cpp/pcsx2/pcsx2/GS/Renderers/Vulkan/VKLoader.cpp:201-207"
+    source_ref: "source app/src/main/java/com/sbro/emucorex/core/GpuDriverCatalogRepository.kt:158-162, source app/src/main/java/com/sbro/emucorex/core/GpuDriverCatalogRepository.kt:81-92, source app/src/main/java/com/sbro/emucorex/core/GpuDriverManager.kt:101-179, source app/src/main/java/com/sbro/emucorex/core/GpuDriverManager.kt:182-198, source app/src/main/java/com/sbro/emucorex/core/GpuDriverManager.kt:231-245, source app/src/main/java/com/sbro/emucorex/core/GpuDriverCompatibility.kt:212-227, source app/src/main/java/com/sbro/emucorex/core/GpuDriverCompatibility.kt:293-316, source app/src/main/cpp/ARM_ANDROID/src/runtime/android_runtime.cpp:255-269, source app/src/main/cpp/ARM_ANDROID/src/runtime/android_runtime.cpp:592, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/VKLoader.cpp:151, source app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/VKLoader.cpp:217-223"
 
 exclusion_note: >
   Left out are the parts of the bundled resource tree that this platform compiles
@@ -731,33 +874,30 @@ exclusion_note: >
   LoadFontData never runs and fonts/RobotoMono-Medium.ttf, fonts/fa-solid-900.ttf
   and fonts/promptfont.otf are never read. InitializeFullscreenUI returns false
   unconditionally, so FullscreenUI::Initialize never runs and nothing under
-  fullscreenui or icons is loaded, cover-placeholder.png included. The DX11 and
-  DX12 renderers sit in the Windows branch of the core CMakeLists, so
-  shaders/dx11 is dead here. game_controller_db.txt has one consumer,
-  Input/SDLInputSource.cpp, which the adapter removes from the target and replaces
-  with a source that never opens it. The user resource override folder is only
-  ever consulted by those same font and controller database reads, so it is dead
-  with them. Left out with these are the app's other package assets, which are
+  fullscreenui or icons is loaded. The user
+  resource override folder is only ever consulted by those same font reads, so it
+  is dead with them. VKBakedShaderPack would read shaders/vulkan/baked_shaders.idx
+  and .bin, but nothing creates one and the package carries neither.
+  Left out with these are the app's other package assets, which are
   read through the asset manager and never reach the filesystem:
   catalog/rom_identity_index.json, catalog/rom_identity_overrides.json and
-  catalog/pcsx2_compat_index.json. Left out too is what the emulator writes and
+  catalog/compat_index.json. Left out too is what the emulator writes and
   reads back, which is state rather than system files: the inis, the per-game
   settings and input profiles, the memory cards, the save states, the snapshots,
-  the shader and texture caches, the logs, the dumped textures, and the
+  emucorex_user_overrides.yaml which the app renders from its game database
+  editor, the shader and texture caches, the logs, the dumped textures, and the
   system-ca-bundle.pem the app exports from the Android trust store, and the
   per-title arcade content a manifest names. The covers folder is inert: its
   only readers are the FullscreenUI game list and GameList::DownloadCovers,
   which only FullscreenUI calls, and the app runs its own cover cache.
-  ref: app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:149-152,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:224-229,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/ImGuiManager.cpp:483-536,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/FullscreenUI.cpp:323,
-       app/src/main/cpp/pcsx2/pcsx2/CMakeLists.txt:710,
-       app/src/main/cpp/pcsx2/pcsx2/CMakeLists.txt:727-738,
-       app/src/main/cpp/pcsx2/pcsx2/Input/SDLInputSource.cpp:24,
-       app/src/main/cpp/ARM_ANDROID/CMakeLists.txt:259-263,
-       app/src/main/cpp/pcsx2/pcsx2/Pcsx2Config.cpp:2472-2486,
-       app/src/main/cpp/pcsx2/pcsx2/GameList.cpp:1376,
-       app/src/main/cpp/pcsx2/pcsx2/ImGui/FullscreenUI.cpp:3640,
-       app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:235-248,
-       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:452-454
+  ref: app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:149-152,
+       app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:220-225,
+       app/src/main/cpp/ecx/ecx/ImGui/ImGuiManager.cpp:485-538,
+       app/src/main/cpp/ecx/ecx/ImGui/FullscreenUI.cpp:319,
+       app/src/main/cpp/ecx/ecx/GS/Renderers/Vulkan/VKBakedShaderPack.cpp:51-79,
+       app/src/main/cpp/ecx/ecx/GameDatabase.cpp:1350-1355,
+       app/src/main/cpp/ecx/ecx/EcxConfig.cpp:2497-2511,
+       app/src/main/cpp/ecx/ecx/GameList.cpp:1345,
+       app/src/main/cpp/ecx/ecx/ImGui/FullscreenUI.cpp:3628,
+       app/src/main/java/com/sbro/emucorex/data/ps2/Ps2CatalogRepository.kt:238-251,
+       app/src/main/java/com/sbro/emucorex/core/NativeApp.kt:499-501

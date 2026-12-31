@@ -5,7 +5,7 @@ from __future__ import annotations
 from model.database import get_mame_clone_map
 from packs.supplemental import SupplementalIndex, data_hit, declared_content
 from resolve.content import content_fits, name_match_size_ok
-from resolve.directories import directory_members
+from resolve.directories import entry_members
 from resolve.layout import system_dir_path
 from resolve.lookup import held_record_for
 from resolve.ownership import foreign_tree, owner_tokens
@@ -145,8 +145,8 @@ def entry_source(f: dict, index: dict) -> str | None:
     # bare-name lookup missed cdogs' .wolf3d/, whose 695 files every pack
     # carries, and called SuperTux's data/ held by MAME's plugins/data/.
     if f.get("type") == "directory" or fname.endswith("/"):
-        members = directory_members(
-            {"indexes": {"by_path_suffix": by_path_suffix}}, path_field or fname
+        members = entry_members(
+            {"indexes": {"by_path_suffix": by_path_suffix}}, f, path_field or fname
         )
         return "bios" if members else None
     found = None

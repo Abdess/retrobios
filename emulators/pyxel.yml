@@ -5,6 +5,14 @@ source: "https://github.com/kitao/pyxel"
 upstream: "https://github.com/kitao/pyxel"
 profiled_date: "2026-10-04"
 source_commit: "5d8e7b4f37c106684c1e91692772569a32a5e3d4"
+pin_frozen: "Batocera, the only platform that ships it, builds the tag v2.9.9 (Batocera package/batocera/emulators/python-pyxel/python-pyxel.mk:6 at batocera-44). Later releases are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/python-pyxel/python-pyxel.mk"
+    variable: PYTHON_PYXEL_VERSION
+    value: "v2.9.9"
 core_version: "v2.9.9"
 version_basis:
   kind: tag

@@ -4,13 +4,14 @@ core_classification: community_fork
 source: "https://github.com/rfandango/hakuX"
 upstream: "https://github.com/xemu-project/xemu"
 author: "rfandango"
-profiled_date: "2026-08-11"
-source_commit: "e64e336d27dc8a56b67f441ec36bfddc1379cb6e"
+profiled_date: "2026-12-31"
+source_commit: "a90f01ee4629977b36a76175cbd781d383056293"
+prose_written_at: "a90f01ee4629977b36a76175cbd781d383056293"
 upstream_commit: "26fcbe54f17e496bdf530dad9f237e74e2f943fc"
-core_version: "v0.3.1"
+core_version: "v1.3.0"
 version_basis:
   kind: tag
-  tag: "v0.3.1"
+  tag: "v1.3.0"
   distance: 0
 display_name: "Microsoft - Xbox (hakuX)"
 cores:
@@ -21,150 +22,110 @@ mode: standalone
 
 notes: |
   Original Xbox emulator for Android, package com.rfandango.haku_x, arm64-v8a,
-  tuned for Adreno. A Kotlin front end carries the launcher, setup wizard, game
-  library and settings, and drives a whole xemu tree built through CMake against
-  SDL2 and QEMU 10.2.0, the tree branching off the day before xemu moved to SDL3.
-  The imgui interface under ui/xui is filtered out of the source list and the
-  HUD, monitor and snapshot entry points are stubbed, so that front end is the
-  only interface. ES-DE starts .LauncherActivity with an intent VIEW whose data
-  URI becomes the disc slot before emulation opens.
-  ref: QEMU_VERSION,
-       android/README.md:36-39,
-       android/app/build.gradle.kts:33-34,
-       android/app/src/main/AndroidManifest.xml:13-30,
-       android/app/src/main/cpp/CMakeLists.txt:423-424,
-       android/app/src/main/cpp/xemu_hud_stub.c,
-       android/app/src/main/cpp/monitor_stub.c,
-       android/app/src/main/cpp/xemu_snapshots_stub.c,
-       android/app/src/main/java/com/rfandango/haku_x/LauncherActivity.kt:94-104
+  tuned for Adreno. Version 1.0 replaced the xemu tree with a core of its own:
+  the x86 code of a game runs on a JIT forked from FEX under a reimplemented
+  Xbox kernel, and the push buffer is decoded to Vulkan. The MCPX audio
+  processor is the part kept from xemu. The core comes as a prebuilt
+  libhakuxcore.so with SDL 3.4.18. A frontend starts .LauncherActivity with a
+  VIEW intent or a rom_path extra, and the game goes straight to the core.
+  ref: README.md:5-8, android/README.md:12-38,
+       android/app/build.gradle.kts:29-42,
+       android/app/src/main/AndroidManifest.xml:30-49,
+       android/app/src/main/java/com/rfandango/haku_x/LauncherActivity.kt:143-155
 
-  The wizard asks for three files through the Storage Access Framework and
-  copies each into x1box under the external files directory of the package,
-  renamed mcpx.bin, flash.bin and hdd.img. The pickers keep .bin, .rom and .img
-  for the two ROMs and .qcow2 and .img for the disk, and each step stays blocked
-  until its copy lands. Those three paths, the eeprom the wizard never asks for
-  and the disc are written to x1box/xemu.toml under sys.files, and the launcher
-  sends the user back through the wizard whenever one of them stops resolving.
-  ref: android/app/src/main/java/com/rfandango/haku_x/SetupWizardActivity.kt:49-51,
-       53-120, 249-255, 350-378,
-       android/app/src/main/java/com/rfandango/haku_x/LauncherActivity.kt:31-92,
-       android/app/src/main/cpp/xemu_android.cpp:669-673, 709-711, 748-820
+  Nothing but the disc image is needed. The core boots default.xbe of the disc
+  and ends with an error only when the image cannot be opened or its program
+  cannot be loaded. The library lists .iso, .xiso, .cso and .cci files. A title
+  update the game installed under TDATA on the emulated disk boots in place of
+  the XBE of the disc when it is the same title and not older.
+  ref: native/core/core.c:58-93, 126-136, 189-199,
+       android/app/src/main/java/com/rfandango/haku_x/data/GameScanner.kt:25
 
-  The flash image is the only one whose absence stops the run: it is passed as
-  -bios and a path that cannot be opened clears autostart. Its size must be a
-  non-zero multiple of 64 KB, otherwise 256 KB of 0xFF is mapped in its place.
-  The MCPX image must be exactly 512 bytes, another size clears the path with an
-  error, and the machine property is checked a second time and ends the process
-  when it disagrees. The bytes are overlaid on the last 512 of the mirrored flash
-  region. The EEPROM must be 256 bytes and is generated as
-  XBOX_EEPROM_VERSION_R1 when the path does not exist. An empty disk path
-  attaches no drive at index 0 at all, while the disc drive at index 1 is always
-  attached and simply carries no media when no image is picked.
-  ref: system/vl.c:2921-2964, 2998-3022, 3057-3072, 3078-3092, 3094-3113,
-       hw/xbox/xbox.c:65-104, 144-166
+  The emulated hard disk is a folder of the internal storage of the package,
+  native/hdd, with a host folder per partition: Partition1 is E, Partition2 is
+  C, Partition3 to Partition5 are the cache drives. No disk image is attached.
+  ref: android/app/src/main/java/com/rfandango/haku_x/data/hdd/HddStore.kt:17-20,
+       android/app/src/main/java/com/rfandango/haku_x/data/hdd/XboxHdd.kt:26-39
 
-  Settings imports a dashboard tree from a ZIP or a folder into the FATX
-  partitions of the configured disk image, C at 0x8CA80000 and E at 0xABE80000,
-  moving the entries it overwrites to a backup folder first. A source that has
-  neither a C nor an E directory goes to C whole. The tree is searched for a boot
-  XBE beforehand and the best candidate is copied to C/xboxdash.xbe when that
-  name is missing, xboxdash.xbe, default.xbe, evoxdash.xbe, avalaunch.xbe,
-  unleashx.xbe, xbmc.xbe and nexgen.xbe scoring in that order. The status line
-  probes C for xboxdash.xbe, msdash.xbe, xbox.xtf and the directories xodash,
-  audio, fonts and xboxdashdata.*, and calls the install complete when the boot
-  XBE sits beside at least one of the others.
-  ref: android/app/src/main/cpp/xemu_fatx_import.c:51-54, 1704-1730, 1763-1862,
-       1864-1927,
-       android/app/src/main/java/com/rfandango/haku_x/XboxInsigniaHelper.kt:10-53,
-       android/app/src/main/java/com/rfandango/haku_x/SettingsActivity.kt:2523-2620,
-       2661-2708
+  The hard disk screen brings an xemu or console disk over. The saves are
+  signed again for hakuX, so the MCPX ROM, the BIOS and the EEPROM of that
+  console are asked for first and the import is refused without them. They are
+  kept as console/mcpx.bin, console/bios.bin and console/eeprom.bin in internal
+  storage. Those not set are taken from the x1box folder of the 0.3 releases,
+  whose disk is offered for import at the first start after the update.
+  ref: android/app/src/main/java/com/rfandango/haku_x/data/hdd/ConsoleFiles.kt:18-86,
+       android/app/src/main/java/com/rfandango/haku_x/ui/hdd/HddViewModel.kt:116-141,
+       android/app/src/main/java/com/rfandango/haku_x/data/PreviousVersion.kt:26-40
 
-  Preparing Insignia networking turns the NAT backend on and writes the DNS
-  46.101.64.175 into the config sector of the disk image and into the EEPROM at
-  0xAC. Registration boots a Setup Assistant image the user picks, which is put
-  in the disc slot like any other game.
-  ref: android/app/src/main/java/com/rfandango/haku_x/XboxInsigniaHelper.kt:7-8,
-       56-86,
-       android/app/src/main/java/com/rfandango/haku_x/XboxEepromEditor.kt:17,
-       android/app/src/main/java/com/rfandango/haku_x/SettingsActivity.kt:1764-1766,
-       1830-1847
-
-  The disk tools format an image that is already configured and never create one:
-  a retail layout needs at least 0x1DD156000 bytes and the extended F and G
-  layouts need room past that boundary. The EEPROM editor rewrites language,
-  video standard, resolution flags, aspect ratio and refresh rate in place, and
-  recomputes both checksums.
-  ref: android/app/src/main/java/com/rfandango/haku_x/XboxHddFormatter.kt:7-29,
-       47-79,
-       android/app/src/main/java/com/rfandango/haku_x/XboxEepromEditor.kt:9-38,
-       android/app/src/main/cpp/xemu_hdd_tools_jni.c:932-983
+  The Insignia setup downloads the Setup Assistant disc image from its release
+  page, or takes one the user picks, and boots it like a game. Accounts are
+  then made in the retail dashboard.
+  ref: android/app/src/main/java/com/rfandango/haku_x/data/Insignia.kt:22-36, 67-102
 
 files:
-  - name: mcpx_1.0.bin
-    required: true
-    path: "x1box/mcpx.bin"
-    config_key: "sys.files.bootrom_path"
-    size: 512
-    validation: [size]
-    description: "MCPX southbridge boot ROM"
-    note: >-
-      Copied under the fixed name mcpx.bin from whatever .bin, .rom or .img file
-      the wizard is pointed at, and named by bootrom_path in the config. A size
-      other than 512 bytes empties the setting and the machine property is left
-      off. When the property is set the loader checks the size again and ends the
-      process rather than continue. The bytes are read over the last 512 of the
-      flash image and the region stays writable so early retail kernels keep
-      their cache quirk.
-    source_ref: "source system/vl.c:2998-3022, source hw/xbox/xbox.c:144-172, source android/app/src/main/java/com/rfandango/haku_x/SetupWizardActivity.kt:53-74, source android/app/src/main/cpp/xemu_android.cpp:669, 748-760"
-
-  - name: Complex_4627.bin
-    required: true
-    path: "x1box/flash.bin"
-    config_key: "sys.files.flashrom_path"
-    min_size: 65536
-    size_note: "Any non-zero multiple of 65536, and 256 KB is assumed when the image cannot be read."
-    validation: [size]
-    description: "Xbox flash ROM"
-    note: >-
-      Copied under the fixed name flash.bin and passed as -bios. A path that
-      cannot be opened queues an error and clears autostart, so nothing runs
-      without it. The image is mapped at 0xFF000000 and mirrored to the top of
-      the address space. A size that is zero or not a multiple of 64 KB, or a
-      short read, falls back to 256 KB filled with 0xFF. A retail image cannot
-      launch unsigned code, so a debug or modified image is what boots a title.
-    source_ref: "source system/vl.c:3057-3072, source hw/xbox/xbox.c:65-124, source android/app/src/main/java/com/rfandango/haku_x/SetupWizardActivity.kt:76-97, source android/app/src/main/cpp/xemu_android.cpp:670, 761-773"
-
-  - name: xbox_hdd.qcow2
-    required: true
-    path: "x1box/hdd.img"
-    config_key: "sys.files.hdd_path"
-    description: "Xbox hard disk image"
-    note: >-
-      Copied under the fixed name hdd.img, in qcow2 or raw form, and attached as
-      index 0 with locked=on and cache=writethrough. An empty setting attaches no
-      drive at all and an unopenable one only queues a message, but the launcher
-      refuses to leave the wizard until the file resolves. The formatter builds
-      FATX partitions inside an image that already exists and needs at least
-      0x1DD156000 bytes for the retail layout, but it never creates the image. A
-      qcow2 with a backing file is reported at load because the sectors it did
-      not modify are read from that other file.
-    source_ref: "source system/vl.c:3078-3092, source android/app/src/main/java/com/rfandango/haku_x/SetupWizardActivity.kt:99-120, source android/app/src/main/java/com/rfandango/haku_x/XboxHddFormatter.kt:7-29, 47-79, source android/app/src/main/cpp/xemu_android.cpp:176-184, 671-672, 774-795"
-
   - name: eeprom.bin
     required: false
-    path: "x1box/eeprom.bin"
-    config_key: "sys.files.eeprom_path"
+    load_from: internal_storage
+    path: "native/hdd/eeprom.bin"
     size: 256
     validation: [size]
     description: "Xbox EEPROM image"
     note: >-
-      Always pointed at x1box/eeprom.bin, a path the wizard never asks for.
-      Generated as XBOX_EEPROM_VERSION_R1 when it does not exist, so a dump is
-      needed only to carry over a console serial, region or HDD key. It is
-      attached through the smbus-storage device. A size other than 256 bytes, or
-      a generation that fails, clears autostart. Preparing Insignia and the
-      EEPROM editor write to it in place.
-    source_ref: "source system/vl.c:2921-2964, 3045-3055, source android/app/src/main/cpp/xemu_android.cpp:671, 711, source android/app/src/main/java/com/rfandango/haku_x/SettingsActivity.kt:1264-1267"
+      Created with a random serial number and MAC address when it does not
+      exist. A file shorter than 256 bytes is left in place and a new image is
+      used for the run. The region, the video standard, the language and the
+      time zone the game sees follow the running title and the app settings.
+    source_ref: "source native/kernel/ex.c:249-252, 298-311, 362-420"
+
+  - name: mcpx_1.0.bin
+    required: false
+    load_from: internal_storage
+    path: "console/mcpx.bin"
+    size: 512
+    validation: [size]
+    description: "MCPX southbridge boot ROM"
+    note: >-
+      Read only to import a disk image. Its RC4 key at 0x1A5 decrypts the second
+      boot loader of the BIOS, which holds the certificate key saves are signed
+      with. Only the 1.0 ROM carries that key. Never executed.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/data/hdd/ConsoleFiles.kt:19-23, 34, 48-66, source android/app/src/main/java/com/rfandango/haku_x/data/hdd/ConsoleKeys.kt:35-49"
+
+  - name: Complex_4627.bin
+    required: false
+    load_from: internal_storage
+    path: "console/bios.bin"
+    min_size: 262144
+    max_size: 4194304
+    validation: [size]
+    description: "Xbox flash ROM"
+    note: >-
+      Read only to import a disk image, for the certificate key in the 24 KB
+      below its last 512 bytes. An image whose second boot loader the MCPX 1.0
+      ROM does not decrypt gives no key and the import is refused. Never
+      executed.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/data/hdd/ConsoleFiles.kt:19-23, 34, 48-66, source android/app/src/main/java/com/rfandango/haku_x/data/hdd/ConsoleKeys.kt:40-49"
+
+  - name: xbox_eeprom.bin
+    required: false
+    load_from: internal_storage
+    path: "console/eeprom.bin"
+    size: 256
+    validation: [size]
+    description: "EEPROM image of the console a disk image comes from"
+    note: >-
+      Read only to import a disk image, for the hard disk key that locks saves
+      and downloaded content to a console. Accepted when its encrypted section
+      checks with the debug, 1.0, 1.1 to 1.4 or 1.6 key.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/data/hdd/ConsoleFiles.kt:19-23, 34, 48-66, source android/app/src/main/java/com/rfandango/haku_x/data/hdd/ConsoleKeys.kt:51-60"
+
+  - name: xbox_hdd.qcow2
+    required: false
+    description: "Xbox hard disk image to import"
+    note: >-
+      Picked once, in qcow2 or raw form. The files of its partitions are copied
+      into the partition folders of native/hdd and the saves signed again. The
+      image itself is not used afterwards.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/data/hdd/DiskImport.kt:9-42, source android/app/src/main/java/com/rfandango/haku_x/ui/hdd/HddViewModel.kt:116-141"
 
   - name: xboxdash.xbe
     required: false
@@ -172,24 +133,12 @@ files:
     path: "C/xboxdash.xbe"
     description: "Retail dashboard boot executable"
     note: >-
-      Imported to the root of partition C from the C directory of a user
-      dashboard tree. The import treats this name as the boot entry: when it is
-      absent the best scoring .xbe of the tree is copied to it, and the retail
-      boot counts as ready only once the name exists. The start path of the
-      emulator never reads partition C, and preparing Insignia finishes with a
-      warning when the name is missing.
-    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1796-1797, 1842-1843, 1864-1893, source android/app/src/main/java/com/rfandango/haku_x/SettingsActivity.kt:2523-2563, 2584-2620"
-
-  - name: msdash.xbe
-    required: false
-    load_from: hdd_image
-    path: "C/msdash.xbe"
-    description: "Retail dashboard executable kept beside the boot copy"
-    note: >-
-      Probed at the root of partition C and imported with the rest of the tree.
-      Its presence beside the boot XBE is one of the marks the status line reads
-      to call a dashboard install complete.
-    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1798-1799, 1844-1845, source android/app/src/main/java/com/rfandango/haku_x/XboxInsigniaHelper.kt:13, 42-50"
+      Read from native/hdd/Partition2, the folder that stands for drive C, in
+      any letter case. Installed from a ZIP the user picks, with the files
+      beside it and the folders under it. Booted with no disc, and when a game
+      asks for one of the dashboard pages. Without it that request closes the
+      game and Insignia accounts cannot be made.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/data/hdd/Dashboard.kt:14-80, source native/core/core.c:143-145, 190-194, source native/kernel/ex.c:839-855, source native/kernel/kernel.h:440"
 
   - name: xbox.xtf
     required: false
@@ -197,10 +146,21 @@ files:
     path: "C/xbox.xtf"
     description: "Dashboard typeface"
     note: >-
-      Probed at the root of partition C and imported with the rest of the tree,
-      alongside the xodash, audio, fonts and xboxdashdata.* directories the root
-      scan looks for.
-    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1800-1801, 1846-1847, 1786-1794, source android/app/src/main/java/com/rfandango/haku_x/XboxInsigniaHelper.kt:14-16"
+      Part of the dashboard ZIP, copied beside xboxdash.xbe. The emulator does
+      not open it by name, the dashboard does.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/data/hdd/Dashboard.kt:23-80"
+
+  - name: Insignia-Setup.iso
+    required: false
+    load_from: internal_storage
+    path: "insignia/Insignia-Setup.iso"
+    unsourceable: "downloaded by the app from the latest Insignia release, no fixed revision"
+    description: "Insignia Setup Assistant disc image"
+    note: >-
+      Downloaded from the insignia-live/setup-assistant-release repository and
+      kept when it holds the Xbox volume descriptor at 64 KB. Read before the
+      image the user may have picked instead.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/data/Insignia.kt:22-36, 67-112"
 
   - name: "<driver>.zip"
     required: false
@@ -208,75 +168,27 @@ files:
     description: "Replacement Vulkan driver package"
     note: >-
       Imported through a picker into gpu_drivers under the external files
-      directory, renamed after the name field of the meta.json it carries, then
-      unpacked whole into gpu_driver in internal storage. The minApi field is
-      compared against the device before the archive is kept. Loading is offered
-      only when /dev/kgsl-3d0 exists, and clearing the install directory returns
-      the app to the system driver.
-    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/GpuDriverHelper.kt:19-35, 37-70, 72-99, 101-104, 138-165"
+      directory, under its own file name, then unpacked whole into gpu_driver in
+      internal storage. Refused without a meta.json, without the library it
+      names or when minApi is above the device. Loading is offered only when
+      /dev/kgsl-3d0 exists.
+    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/GpuDriverHelper.kt:15-41, 67-104, 120-140, 217-245, source native/app/vkdriver.c:32-33"
 
-  - name: "<content hash>.png"
-    required: false
-    unsourceable: "texture pack authored per title against the hashes one dump produces"
-    description: "Replacement texture"
-    note: >-
-      Taken from a folder of per-title subdirectories, copied into
-      texture_replace in internal storage, and read back by the Vulkan renderer
-      from the subdirectory named after the title id of the running XBE in eight
-      hexadecimal digits. A name is kept only when the stem is sixteen
-      hexadecimal digits, which is the content hash of the texture it replaces.
-      Each PNG is decoded to a .raw sidecar carrying width and height and mapped
-      from there. Off unless the setting is on and the folder is set.
-    source_ref: "source hw/xbox/nv2a/pgraph/vk/texture_replace.c:227-320, 331-377, 388-435, source android/app/src/main/java/com/rfandango/haku_x/GameLibraryActivity.kt:904-990, source android/app/src/main/java/com/rfandango/haku_x/MainActivity.kt:105-113"
-
-  - name: gamecontrollerdb.txt
+  - name: "mods/"
+    path: "mods/"
+    type: directory
     required: false
     bundled: true
-    size: 589031
-    sha1: "b194b556763146786b994f606c8697ab8f1b5f47"
-    description: "SDL controller mapping database"
+    description: "Game mods and cheats"
     note: >-
-      Read from the assets of the package at startup and handed to SDL as a
-      memory stream. The asset manager reads inside the archive and the path is
-      a constant, so there is no search order and nothing outside the package
-      replaces this copy. An added pad mapping goes in through
-      controller_map.txt instead. The revision shipped here is 589031 bytes and
-      is not the one other releases carry under this name.
-    source_ref: "source android/app/src/main/cpp/xemu_android.cpp:193-268"
-
-  - name: X1_Covers.txt
-    size: 34350
-    sha1: 2e8d9f0a8ff08896674badeba8aa3ac5245304c3
-    required: false
-    bundled: true
-    description: "Cover art index for the game library"
-    note: >-
-      Read from the assets and turned into a lookup from normalised game name to
-      a URL under the X1_Covers repository, which the library fetches and caches
-      per title. Only lines ending in .png are kept.
-    source_ref: "source android/app/src/main/java/com/rfandango/haku_x/GameLibraryActivity.kt:59, 398-430"
-
-  - name: controller_map.txt
-    required: false
-    load_from: internal_storage
-    description: "Extra SDL controller mappings"
-    note: >-
-      SDL builds this path from the internal storage directory of the package
-      when SDL_GAMECONTROLLERCONFIG_FILE is unset, which it is here, and reads it
-      while the game controller subsystem starts, after the mappings compiled in
-      and before the ones the environment carries. It is the one mapping file a
-      user can add without rebuilding the package. The SDL2 tree in thirdparty is
-      what the build compiles, the local checkout taking precedence over the
-      release archive CMake would otherwise fetch.
-    source_ref: "source thirdparty/SDL2/src/joystick/SDL_gamecontroller.c:1873-1884, 1890-1916, source android/app/src/main/cpp/CMakeLists.txt:26-34"
+      Packaged from the mods folder of the repository into the assets. A folder
+      named after the title ID and certificate version of a disc holds a folder
+      per mod with a mod.txt of XBE patches, a files folder when the mod
+      replaces disc files, and a cheats.txt. 18 mods and no cheats ship with
+      this version, all off by default.
+    source_ref: "source android/app/build.gradle.kts:110-121, source android/app/src/main/java/com/rfandango/haku_x/data/Mods.kt:31-66, 135-169, 184-187, 224-254"
 
 exclusion_note: >
-  Three file loads present in the tree are not reached by this build and are not
-  listed. hw/xbox/chihiro.c falls back to the media board ROM
-  fpr21042_m29w160et.bin when no path is given, and maps a media board
-  filesystem image beside it, but the whole driver is filtered out of the source
-  list, so no Chihiro machine exists here. X1_Covers.xml ships in the assets and
-  no code opens it, the library reading X1_Covers.txt instead.
-  ref: hw/xbox/chihiro.c:191-253, 279-284,
-       android/app/src/main/cpp/CMakeLists.txt:468,
-       android/app/src/main/java/com/rfandango/haku_x/GameLibraryActivity.kt:403
+  SDL reads gamepad_map.txt from internal storage only when its gamepad
+  subsystem starts, which needs the padinput=sdl argument the app never passes.
+  ref: native/app/app_main.c:560-562, 590

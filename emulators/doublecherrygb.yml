@@ -3,13 +3,13 @@ type: libretro
 core_classification: enhanced_fork
 source: "https://github.com/TimOelrichs/doublecherryGB-libretro"
 upstream: "https://github.com/libertyernie/tgbdual"
-profiled_date: "2026-03-22"
-source_commit: "2e7a8bd5442ad7b2cb98ea07dbb5000ac95193e9"
-core_version: "0.18.1"
+profiled_date: "2026-12-31"
+source_commit: "77c9cb499eba6ad133c03cbc74a3583325a3d1ab"
+core_version: "0.20-11-g77c9cb4"
 version_basis:
   kind: tag
-  tag: "0.18.1"
-  distance: 0
+  tag: "0.20"
+  distance: 11
 display_name: "Nintendo - Game Boy / Color (DoubleCherryGB)"
 cores:
   - DoubleCherryGB
@@ -21,10 +21,33 @@ notes: |
   Game Boy / Game Boy Color emulator forked from TGB Dual (Hii, 2000-2004)
   via the libretro port tgbdual. Adds multi-Game Boy emulation with link
   cable support for up to 16 players, DMG-07 4-Player Adapter emulation,
-  infrared peripherals, and built-in Pokemon distribution events.
+  infrared peripherals, Mobile Adapter GB emulation, and built-in Pokemon
+  distribution events.
 
   No boot ROM support. cpu::reset() sets PC=0x100 and post-boot register
-  values directly (AF=0x01B0 DMG, 0x11B0 CGB). The core does not access
-  the system directory and loads no external firmware files.
+  values directly (AF=0x01B0 DMG, 0x11B0 CGB) (gb_core/cpu.cpp:81-89).
 
-files: []
+  The system directory is used by the Mobile Adapter GB only, for two files
+  the core writes itself (libretro/libretro.cpp:254-261). Builds with
+  DISABLE_SOCKETS leave the adapter out.
+
+files:
+  - name: "mobile_adapter_gb_config.bin"
+    required: false
+    unsourceable: "written by the emulator, no canonical file"
+    description: "Mobile Adapter GB configuration memory"
+    note: >-
+      512 bytes read from the system directory when the adapter is created and
+      written back when it is destroyed. Without it the memory starts as zeros
+      and libmobile fills in its defaults.
+    source_ref: "libretro/libretro.cpp:254-261, gb_core/linkcable/Mobile_Adapter_GB.cpp:661-666, gb_core/linkcable/Mobile_Adapter_GB.cpp:711-715, extern/libmobile/mobile.h:23"
+
+  - name: "mobile_adapter_gb_custom_server_config.ini"
+    required: false
+    unsourceable: "written by the emulator, no canonical file"
+    description: "Custom DNS and relay servers of the Mobile Adapter GB"
+    note: >-
+      Created in the system directory with 127.0.0.1, DNS port 53 and relay
+      port 31227 when absent. Its dns_ip, dns_port, relay_ip and relay_port
+      keys are read only for the server options set to custom.
+    source_ref: "gb_core/linkcable/include/Mobile_Adapter_GB.hpp:51, gb_core/linkcable/Mobile_Adapter_GB.cpp:47-52, gb_core/linkcable/Mobile_Adapter_GB.cpp:91-117, gb_core/linkcable/Mobile_Adapter_GB.cpp:316-351"

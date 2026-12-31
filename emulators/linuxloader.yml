@@ -3,12 +3,12 @@ type: standalone
 core_classification: embedded_hle
 source: "https://github.com/lindbergh-loader/linuxloader"
 upstream: "https://github.com/lindbergh-loader/linuxloader"
-source_commit: "9aa6e3e45ccfbbc60eb0f975aa9d3d158a13706c"
-profiled_date: "2026-10-20"
-core_version: "v3.0.12"
+source_commit: "96334eb3c5bc028d8941ea4e180166f53d06cda7"
+profiled_date: "2026-12-31"
+core_version: "v3.0.15"
 version_basis:
   kind: tag
-  tag: "v3.0.12"
+  tag: "v3.0.15"
   distance: 0
 display_name: "Sega - Lindbergh (Linux Loader)"
 cores:
@@ -28,10 +28,10 @@ notes: |
   On Linux the launcher puts linuxloader.so in LD_PRELOAD, found in /app/lib32,
   the AppImage lib32, the -L directory, ll-deps, the loader directory, then the
   system 32-bit library folders, and runs the game ELF
-  (src/loader/mainShared.c:355-380, 1149-1168). On Windows there is no Linux
+  (src/loader/mainShared.c:367-392, 1161-1180). On Windows there is no Linux
   runtime at all. src/loader/elfLoader maps the game ELF itself and resolves
   every DT_NEEDED library through SymbolResolver
-  (src/loader/elfLoader/symbolResolver.cpp:249-371). Libraries listed in
+  (src/loader/elfLoader/symbolResolver.cpp:255-377). Libraries listed in
   src/loader/elfLoader/elfLoader.cpp:360-401 are answered by a Windows DLL
   (libCg.so by Cg.dll, libCgGL.so by CgGL.dll, libopenal.so.0 and .1 by
   openal32.dll, libz.so.1 by zlib1.dll, libgcc_s.so.1 by libgcc_s_dw2-1.dll)
@@ -40,36 +40,34 @@ notes: |
   loaded as a native 32-bit Linux shared object from the search path: the
   executable folder, ll-deps, the -L directory, the game folder, its lib
   subfolder, ../dso/q2satl_lind/release and data/drv/cri/lindbergh/libs
-  (symbolResolver.cpp:153-226). A missing libstdc++ ends the run, any other
+  (src/loader/elfLoader/symbolResolver.cpp:159-232). A missing libstdc++ ends the run, any other
   missing library is logged and its symbols stay unresolved
-  (symbolResolver.cpp:364-371). The Windows release ships these as ll-deps,
+  (src/loader/elfLoader/symbolResolver.cpp:370-377). The Windows release ships these as ll-deps,
   copied from libs/win32/ll-deps plus the MinGW libgcc_s_dw2-1.dll
   (scripts/windows/windows-build.sh:6-7).
 
   The Lindbergh hardware is emulated in the loader with no firmware file.
   The fopen hooks answer /dev/zero or NUL for the baseboard, EEPROM, serial
-  ports and PCI config space (src/loader/redirections/filesystemShared.c:200-280,
-  319-420). eeprom.bin is opened from the working directory and created when
-  absent (src/loader/hardware/lindbergh/eepromSettings.c:251-256), sram.bin
-  defaults to the working directory and is created on first open
-  (src/loader/config/config.c:133-134, hardware/lindbergh/baseBoard.c:64-78),
+  ports and PCI config space (src/loader/redirections/filesystemShared.c:213-277,
+  324-425). EEPROM_PATH and SRAM_PATH default to eeprom.bin and sram.bin
+  in the working directory (src/loader/config/config.c:133-134). Both files
+  are created on first open (src/loader/hardware/lindbergh/eeprom.c:34-54,
+  src/loader/hardware/lindbergh/baseBoard.c:66-84),
   and card reader files InidCrd%03d.crd or InidCard%02d.crd are written from
-  scratch (hardware/lindbergh/cardReader.c:249-253, 386-397). linuxloader.ini
+  scratch (src/loader/hardware/lindbergh/cardReader.c:249-253, 384-395). linuxloader.ini
   and controls.ini are optional, each falling back to built-in defaults
-  (src/loader/mainShared.c:945-1020).
+  (src/loader/mainShared.c:957-1032).
 
   Shaders come from the game dump. The Cg 2.0 runtime is loaded only for the
   titles whose patches recompile them: Harley-Davidson, Quiz Answer x Answer,
   Rambo, The House of the Dead EX and Too Spicy
-  (src/loader/patching/patch.c:527, 2553, 2587, 2621, 2655, 3090, 3156).
-  Primeval Hunt runs through Mesa's Zink driver by default
-  (PRIMEVAL_HUNT_USE_ZINK, src/loader/config/config.c:166, 387).
+  (src/loader/patching/patch.c:651, 2682, 2716, 2757, 2798, 3258, 3324).
 
   The boot logos and console fonts are compiled in. resources/lindberghLogo.h
   and resources/font.h carry the same bytes as the Lindbergh Loader
   built-ins (sha1 c800e91a, 9a888a49, 6fcc3fff and e0814d3d). The originals
   are read from the game folder only with DISABLE_BUILTIN_LOGOS or
-  DISABLE_BUILTIN_FONT (src/loader/config/config.c:167-168, 372-373).
+  DISABLE_BUILTIN_FONT (src/loader/config/config.c:169-170, 410-411).
 
 files:
   # -- NVIDIA Cg runtime --
@@ -81,7 +79,7 @@ files:
     sha1: "23b85ca78122d862553c1b54200158cbccf30d65"
     validation: [signature]
     description: "NVIDIA Cg 2.0.0.12 runtime used to recompile the game shaders, Linux build"
-    source_ref: "src/loader/graphics/shaderPatches.c:1157-1264, src/loader/graphics/shaderPatches.c:1266-1285"
+    source_ref: "src/loader/graphics/shaderPatches.c:1245-1352, src/loader/graphics/shaderPatches.c:1354-1373"
     note: >-
       Searched at LIBCG_PATH, then $LINUX_LOADER_CURRENT_DIR/ll-deps/libCg2.so,
       $LINUX_LOADER_CURRENT_DIR/libCg2.so, $LINUX_LOADER_DEPS_PATH/libCg2.so,
@@ -98,7 +96,7 @@ files:
     sha1: "44459da64df180900a483fecc1128e775634de1e"
     unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
     description: "NVIDIA Cg 2.0 runtime used to recompile the game shaders, Windows build"
-    source_ref: "src/loader/graphics/shaderPatches.c:1266-1285, libs/win32/ll-deps/cg2.dll"
+    source_ref: "src/loader/graphics/shaderPatches.c:1354-1373, libs/win32/ll-deps/cg2.dll"
     note: >-
       LoadLibraryA("cg2.dll") through the default DLL directories, which
       include ll-deps. Failure to load it or to find cgCreateContext and the
@@ -110,7 +108,7 @@ files:
     size: 11841940
     sha1: "9637cd9d774db008018851ab0889701d3dd74df4"
     description: "NVIDIA Cg 3.1 runtime linked by the game binaries, Linux build"
-    source_ref: "src/loader/mainShared.c:488-604, scripts/linux/make-linux.sh:7"
+    source_ref: "src/loader/mainShared.c:500-616, scripts/linux/make-linux.sh:7"
     note: >-
       Resolved by the dynamic linker for the game ELF. Upstream ships it in
       libs/linux_x86/Cg-3.1.zip, unpacked into ll-deps.
@@ -121,7 +119,7 @@ files:
     size: 465532
     sha1: "b2ca278a7c4dd446ce1b16d90e24648b9d2b819e"
     description: "NVIDIA Cg 3.1 OpenGL runtime linked by the game binaries, Linux build"
-    source_ref: "src/loader/mainShared.c:488-604, scripts/linux/make-linux.sh:7"
+    source_ref: "src/loader/mainShared.c:500-616, scripts/linux/make-linux.sh:7"
     note: "Same origin and mechanism as libCg.so."
   - name: cg.dll
     system: sega-lindbergh
@@ -131,7 +129,7 @@ files:
     sha1: "e7da9515c4b2cd3894f018e3ff63d2ce7f4a094c"
     unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
     description: "NVIDIA Cg runtime answering libCg.so on Windows"
-    source_ref: "src/loader/elfLoader/elfLoader.cpp:362, src/loader/elfLoader/symbolResolver.cpp:262-300"
+    source_ref: "src/loader/elfLoader/elfLoader.cpp:362, src/loader/elfLoader/symbolResolver.cpp:268-306"
     note: >-
       The game ELF's libCg.so is mapped to Cg.dll and looked up in the search
       path, ll-deps included, then by LoadLibraryA.
@@ -143,7 +141,7 @@ files:
     sha1: "5b98e1e973873ef47b337161e67b590286410dbb"
     unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
     description: "NVIDIA Cg OpenGL runtime answering libCgGL.so on Windows"
-    source_ref: "src/loader/elfLoader/elfLoader.cpp:363, src/loader/elfLoader/symbolResolver.cpp:262-300"
+    source_ref: "src/loader/elfLoader/elfLoader.cpp:363, src/loader/elfLoader/symbolResolver.cpp:268-306"
     note: "The game ELF's libCgGL.so is mapped to CgGL.dll, found the same way as cg.dll."
 
   # -- Linux libraries the game binaries link --
@@ -155,7 +153,7 @@ files:
     sha1: "c3480f87336de0407490f4776d78c2baf9d3d965"
     unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
     description: "GNU C++ runtime 5 linked by the older game binaries"
-    source_ref: "src/loader/elfLoader/symbolResolver.cpp:302-371, libs/win32/ll-deps/libstdc++.so.5"
+    source_ref: "src/loader/elfLoader/symbolResolver.cpp:308-377, libs/win32/ll-deps/libstdc++.so.5"
     note: >-
       On Windows loaded as a native Linux shared object from the search path.
       A game that needs it and does not find it stops with "Critical library
@@ -169,7 +167,7 @@ files:
     sha1: "5ccc8d96d9de310a597a98cc57947b0bcdcbe238"
     unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
     description: "GNU C++ runtime 6 linked by the newer game binaries"
-    source_ref: "src/loader/elfLoader/symbolResolver.cpp:302-371, libs/win32/ll-deps/libstdc++.so.6"
+    source_ref: "src/loader/elfLoader/symbolResolver.cpp:308-377, libs/win32/ll-deps/libstdc++.so.6"
     note: "Same handling as libstdc++.so.5 on Windows. On Linux the system copy is used."
   - name: libncurses.so.5
     system: sega-lindbergh
@@ -179,7 +177,7 @@ files:
     sha1: "1dd354eb156031d848e947df070d0b436647bfef"
     unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
     description: "ncurses 5 linked by some game binaries"
-    source_ref: "src/loader/elfLoader/symbolResolver.cpp:302-371, libs/win32/ll-deps/libncurses.so.5"
+    source_ref: "src/loader/elfLoader/symbolResolver.cpp:308-377, libs/win32/ll-deps/libncurses.so.5"
     note: >-
       Loaded as a native shared object on Windows. A missing copy is logged and
       the symbols it would provide stay unresolved.
@@ -191,7 +189,7 @@ files:
     sha1: "152c306568e1761981ffaa31f030859fe6eb3ec5"
     unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
     description: "PC/SC smart card library linked by the card reader titles"
-    source_ref: "src/loader/elfLoader/symbolResolver.cpp:302-371, libs/win32/ll-deps/libpcsclite.so.1"
+    source_ref: "src/loader/elfLoader/symbolResolver.cpp:308-377, libs/win32/ll-deps/libpcsclite.so.1"
     note: "Loaded as a native shared object on Windows, missing copy logged."
   - name: libcrypto.so.0.9.7
     system: sega-lindbergh
@@ -200,7 +198,7 @@ files:
     size: 1043780
     sha1: "0ee8ed2a8fb49926b96f1e5237f573dcfb8ed67e"
     description: "OpenSSL 0.9.7 crypto library linked by the networked games"
-    source_ref: "src/loader/elfLoader/symbolResolver.cpp:302-371, scripts/linux/make-linux.sh:10"
+    source_ref: "src/loader/elfLoader/symbolResolver.cpp:308-377, scripts/linux/make-linux.sh:10"
     note: >-
       Same bytes in libs/linux_x86 and libs/win32/ll-deps. Resolved by the
       dynamic linker on Linux and loaded as a native shared object on Windows.
@@ -212,7 +210,7 @@ files:
     size: 852432
     sha1: "60c2838da6cd97810ff11c5c7e7fdc203a4c2762"
     description: "OpenSSL 0.9.7 TLS library linked by the networked games"
-    source_ref: "src/loader/elfLoader/symbolResolver.cpp:302-371, scripts/linux/make-linux.sh:11"
+    source_ref: "src/loader/elfLoader/symbolResolver.cpp:308-377, scripts/linux/make-linux.sh:11"
     note: "Paired with libcrypto.so.0.9.7, same bytes in both upstream folders, and shipped with it in both release archives and the AppImage."
   - name: libopenal.so.0
     system: sega-lindbergh
@@ -221,7 +219,7 @@ files:
     size: 649860
     sha1: "91d69bba438f321d6e3ebb60b3e89b1edd63de17"
     description: "OpenAL runtime preloaded for Quiz Answer x Answer, Linux build"
-    source_ref: "src/loader/mainShared.c:32, src/loader/mainShared.c:1160-1166"
+    source_ref: "src/loader/mainShared.c:32, src/loader/mainShared.c:1172-1178"
     note: >-
       When the ELF is q2satl_lind the launcher looks it up with
       findPreloadLibrary and adds it to LD_PRELOAD. Absent, it prints that
@@ -253,43 +251,17 @@ files:
     description: "MinGW GCC runtime answering libgcc_s.so.1 and libgcc.so on Windows"
     source_ref: "src/loader/elfLoader/elfLoader.cpp:373-374, scripts/windows/windows-build.sh:7"
     note: "Not in the repository. The build script copies it from the MinGW toolchain into ll-deps."
-  - name: opengl32.dll
-    path: zink/opengl32.dll
-    system: sega-lindbergh
-    required: false
-    bundled: true
-    size: 157184
-    sha1: "6d59e04c9c691848ec52eb21c3e69ec376e9de87"
-    unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
-    description: "Mesa OpenGL front end used to run Primeval Hunt through Zink on Windows"
-    source_ref: "src/loader/mainW.cpp:141-155, libs/win32/ll-deps/zink/opengl32.dll"
-    note: >-
-      Loaded from <ll-deps or -L>/zink/ for Primeval Hunt while
-      PRIMEVAL_HUNT_USE_ZINK is on, its default. If it fails to load the
-      loader prints "Failed to load OpenGL!" and exits. Every other game uses
-      the system opengl32.dll.
-  - name: libgallium_wgl.dll
-    path: zink/libgallium_wgl.dll
-    system: sega-lindbergh
-    required: false
-    bundled: true
-    size: 27537920
-    sha1: "5d843698d8fd0c834771fd3625cff4d33e6c3958"
-    unsourceable: "ships in ll-deps of the Windows release, vendored in libs/win32/ll-deps, and is not collected"
-    description: "Mesa Gallium driver loaded by the Zink opengl32.dll"
-    source_ref: "src/loader/mainW.cpp:141-145, libs/win32/ll-deps/zink/libgallium_wgl.dll"
-    note: "The zink folder is added to the DLL search path before opengl32.dll is loaded."
 
   # -- Lindbergh boot program --
   - name: segaboot
     system: sega-lindbergh
     required: false
     description: "Sega Lindbergh boot and hardware check program"
-    source_ref: "src/loader/mainShared.c:861-864, src/loader/mainShared.c:1170-1172"
+    source_ref: "src/loader/mainShared.c:873-876, src/loader/mainShared.c:1182-1184"
     note: >-
       Run as "segaboot -t" under -s or --segaboot, from the game folder. A
       32-bit x86 Linux ELF, /usr/sbin/segaboot on the system CompactFlash card.
-      The Windows build creates tmp\segaboot for it (src/loader/mainW.cpp:121-124).
+      The Windows build creates tmp\segaboot for it (src/loader/mainW.cpp:124-127).
 
   # -- Lindbergh boot assets, replaced by built-in copies --
   - name: logo.tga
@@ -298,7 +270,7 @@ files:
     hle_fallback: true
     has_builtin: true
     description: "Lindbergh boot logo, read from /usr/lib/boot on the original system"
-    source_ref: "src/loader/redirections/filesystemShared.c:324-336"
+    source_ref: "src/loader/redirections/filesystemShared.c:329-341"
     note: >-
       Read from the game folder only when DISABLE_BUILTIN_LOGOS is set.
       Otherwise the lindberghLogo array of resources/lindberghLogo.h answers
@@ -309,7 +281,7 @@ files:
     hle_fallback: true
     has_builtin: true
     description: "Lindbergh Red boot logo, read from /usr/lib/boot on the original system"
-    source_ref: "src/loader/redirections/filesystemShared.c:338-350"
+    source_ref: "src/loader/redirections/filesystemShared.c:343-355"
     note: >-
       Read from the game folder only when DISABLE_BUILTIN_LOGOS is set.
       Otherwise the lindberghLogoRed array answers the read.
@@ -319,7 +291,7 @@ files:
     hle_fallback: true
     has_builtin: true
     description: "Lucida Console font texture"
-    source_ref: "src/loader/redirections/filesystemShared.c:352-364"
+    source_ref: "src/loader/redirections/filesystemShared.c:357-369"
     note: >-
       Read from the game folder only when DISABLE_BUILTIN_FONT is set.
       Otherwise the fontTGA array of resources/font.h answers the read, one
@@ -330,7 +302,7 @@ files:
     hle_fallback: true
     has_builtin: true
     description: "Lucida Console font metrics"
-    source_ref: "src/loader/redirections/filesystemShared.c:366-378"
+    source_ref: "src/loader/redirections/filesystemShared.c:371-383"
     note: >-
       Read from the game folder only when DISABLE_BUILTIN_FONT is set.
       Otherwise the fontABC array of resources/font.h answers the read.
@@ -340,7 +312,7 @@ files:
     hle_fallback: true
     has_builtin: true
     description: "Sega Kaku Gothic console font texture"
-    source_ref: "src/loader/redirections/filesystemShared.c:387-399"
+    source_ref: "src/loader/redirections/filesystemShared.c:392-404"
     note: >-
       Read from the game folder only when DISABLE_BUILTIN_FONT is set.
       Otherwise the same fontTGA atlas answers the read.
@@ -350,7 +322,7 @@ files:
     hle_fallback: true
     has_builtin: true
     description: "Sega Kaku Gothic console font metrics"
-    source_ref: "src/loader/redirections/filesystemShared.c:401-413"
+    source_ref: "src/loader/redirections/filesystemShared.c:406-418"
     note: >-
       Read from the game folder only when DISABLE_BUILTIN_FONT is set.
       Otherwise the same fontABC table answers the read.
@@ -360,7 +332,7 @@ files:
     system: sega-lindbergh
     required: false
     description: "Lindbergh development configuration read by Sega's lxmaster and segaboot"
-    source_ref: "src/loader/redirections/filesystemShared.c:319-322"
+    source_ref: "src/loader/redirections/filesystemShared.c:324-327"
     unsourceable: >-
       Pushed from a developer host onto development units. A retail system
       card ships none.
@@ -372,7 +344,7 @@ files:
     category: game_data
     required: false
     description: "SDL gamepad mappings added on top of SDL's own table"
-    source_ref: "src/loader/mainShared.c:456-477, src/loader/input/sdlInput.c:216-223"
+    source_ref: "src/loader/mainShared.c:468-489, src/loader/input/sdlInput.c:217-224"
     note: >-
       Loaded from the path given by -d or --controllerdb, passed through
       LINUX_LOADER_CONTROLS_DB_PATH. A missing file is logged and only the

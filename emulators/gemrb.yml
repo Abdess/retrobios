@@ -3,12 +3,12 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/gemrb/gemrb"
 upstream: "https://github.com/gemrb/gemrb"
-profiled_date: "2026-10-20"
-source_commit: "ef32a9a8b837ddf4f3a9508b23710146ada2d5fe"
-core_version: "v0.9.2"
+profiled_date: "2026-12-31"
+source_commit: "bc21e5c7bce0a115ef6c1ba9fbc05855cbcb80e8"
+core_version: "v0.9.6"
 version_basis:
   kind: tag
-  tag: "v0.9.2"
+  tag: "v0.9.6"
   distance: 0
 display_name: "Infinity Engine (GemRB)"
 cores:
@@ -18,48 +18,90 @@ mode: standalone
 
 notes: |
   Reimplementation of BioWare's Infinity Engine, running Baldur's Gate,
-  Baldur's Gate II, Icewind Dale, Icewind Dale II and Planescape: Torment
-  from their original data. Profiled at tag v0.9.2, the build RetroBat ships
-  (gemrb_core.dll reports GemRB v0.9.2). RetroBat writes GemRB.cfg with
-  GamePath set to the game folder and GameType taken from its extension,
-  then runs gemrb.exe -c GemRB.cfg
+  Baldur's Gate II, Icewind Dale, Icewind Dale II, Planescape: Torment and
+  the Enhanced Editions of Baldur's Gate from their original data. Profiled
+  at tag v0.9.6. RetroBat ships v0.9.5 (the version gemrb_core.dll reports)
+  and writes GemRB.cfg with GamePath set to the game folder and GameType
+  taken from its extension, then runs gemrb.exe -c GemRB.cfg
   (emulatorLauncher/Generators/GemRB.Generator.cs). RetroPie builds tag
   v0.8.6 and writes one GemRB.cfg per game, GamePath under
-  $romdir/ports/<game>/ (scriptmodules/ports/gemrb.sh). v0.8.6 reads the
-  same two files from GamePath, chitin.key at gemrb/core/Interface.cpp:1570
-  and dialog.tlk at 1679 of that tag.
+  $romdir/ports/<game>/ (scriptmodules/ports/gemrb.sh). v0.8.6 reads
+  chitin.key and dialog.tlk from GamePath too.
 
-  GamePath defaults to the current directory, and when it holds no
-  chitin.key the engine tries .. and ../.. before falling back to the demo
-  game it installs under its own data directory
-  (gemrb/core/Interface.cpp:886-912). The game's resources are then
+  When GamePath holds no chitin.key the engine tries .. and ../.., then the
+  demo game in ../demo and in demo/ of its own data directory
+  (gemrb/core/InterfaceConfig.cpp:250-283). The game's resources are then
   indexed through chitin.key, which names the BIF archives under data/ and
-  the CD folders (gemrb/core/Interface.cpp:1081-1090, 1106-1115). Every game
-  ships its own chitin.key and dialog.tlk, so both entries below stand for
-  the copy in the folder of the game being run.
+  the CD folders (gemrb/core/Interface.cpp:356-391). The movies, portraits,
+  sounds, scripts and override folders of the game are searched by resource
+  name (gemrb/core/Interface.cpp:253-278). Every game ships its own files,
+  so the entries below stand for the copy in the folder of the game being
+  run.
 
   GUIScripts, unhardcoded/ and override/ are the engine's own Python and
   table data, installed with the program and read from GemRBPath
-  (gemrb/core/Interface.cpp:1048-1058, 1094-1102). No file is hashed.
+  (gemrb/core/Interface.cpp:342-350, 395-402). No file is hashed.
 
 files:
   - name: chitin.key
     category: game_data
     required: true
-    source_ref: "gemrb/core/Interface.cpp:886-912, 1106-1115"
+    source_ref: "gemrb/core/Interface.cpp:377-385, gemrb/core/InterfaceConfig.cpp:253-267"
     note: "Resource index of the game in GamePath. GemRB stops when it cannot open it."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: dialog.tlk
     category: game_data
     required: true
-    source_ref: "gemrb/core/Interface.cpp:1233-1246"
+    source_ref: "gemrb/core/Interface.cpp:502-514"
     note: "String table, read from GamePath, then from the language folder of Enhanced Edition installs. GemRB stops when neither opens."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: dialogf.tlk
     category: game_data
     required: false
-    source_ref: "gemrb/core/Interface.cpp:1248-1266"
+    source_ref: "gemrb/core/Interface.cpp:517-534"
     note: "Female string table, read only when dialog.tlk declares one. Without it the engine falls back to dialog.tlk."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: Party.ini
+    category: game_data
+    required: false
+    source_ref: "gemrb/core/Interface.cpp:572-582"
+    note: "Precreated parties of Icewind Dale II. A missing file is logged as an error and the game goes on."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: beast.ini
+    category: game_data
+    required: false
+    source_ref: "gemrb/core/Interface.cpp:588-596"
+    note: "Beast journal definitions of Planescape: Torment. A missing file is logged."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: quests.ini
+    category: game_data
+    required: false
+    source_ref: "gemrb/core/Interface.cpp:598-605"
+    note: "Quest journal definitions of Planescape: Torment. A missing file is logged."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: autonote.ini
+    category: game_data
+    required: false
+    source_ref: "gemrb/plugins/AREImporter/AREImporter.cpp:50-57, 1309-1313"
+    note: "Ready-made area map notes of Planescape: Torment. Without it the areas carry only the notes of the player."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: var.var
+    category: game_data
+    required: false
+    source_ref: "gemrb/core/Interface.cpp:1856-1886"
+    note: "Initial variable values of Planescape: Torment. Without it the variables start unset."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+
+  - name: engine.lua
+    category: game_data
+    required: false
+    source_ref: "gemrb/core/Interface.cpp:223-239"
+    note: "Read for engine_name, the user profile folder of an Enhanced Edition. Without it that folder is not searched."
     unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"

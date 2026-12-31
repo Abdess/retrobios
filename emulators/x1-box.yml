@@ -4,14 +4,14 @@ core_classification: community_fork
 source: "https://github.com/izzy2lost/xemu"
 upstream: "https://github.com/xemu-project/xemu"
 author: "izzy2lost"
-profiled_date: "2026-10-26"
-source_commit: "57bc6d6840daeb80e6454511aa097aa89760d49c"
-prose_written_at: "57bc6d6840daeb80e6454511aa097aa89760d49c"
+profiled_date: "2026-12-31"
+source_commit: "f03e92a4287911a19d0e90c5792b6f694a3ef718"
+prose_written_at: "f03e92a4287911a19d0e90c5792b6f694a3ef718"
 upstream_commit: "26fcbe54f17e496bdf530dad9f237e74e2f943fc"
-core_version: "1.3.3"
+core_version: "1.3.6"
 version_basis:
   kind: tag
-  tag: "1.3.3"
+  tag: "1.3.6"
   distance: 0
 display_name: "Microsoft - Xbox (X1 BOX)"
 cores:
@@ -33,9 +33,9 @@ notes: |
   choice. .LauncherActivity answers VIEW with a content or file URI, and that
   URI becomes the disc slot before emulation opens.
   ref: QEMU_VERSION,
-       android/app/build.gradle.kts:49-54, 98, 104, 117,
-       android/app/src/main/AndroidManifest.xml:15-31,
-       android/app/src/main/cpp/CMakeLists.txt:79-80, 902, 911-912,
+       android/app/build.gradle.kts:49-54, 101, 109, 119,
+       android/app/src/main/AndroidManifest.xml:19-35,
+       android/app/src/main/cpp/CMakeLists.txt:79-80, 939, 948-949,
        android/app/src/main/java/com/izzy2lost/x1box/HakuxLaunch.kt:31-40,
        android/app/src/main/java/com/izzy2lost/x1box/LauncherActivity.kt:41,
        99-130
@@ -43,9 +43,14 @@ notes: |
   The hakuX core needs no firmware. It boots the disc's default.xbe under its
   own kernel, creates its 256-byte console EEPROM as eeprom.bin in its own
   disk folder when none is there, and keeps saves in that folder when no disk
-  image is set.
-  ref: android/hakux/core/native/kernel/ex.c:172-225,
-       android/app/src/main/java/com/izzy2lost/x1box/HakuxLaunch.kt:42-47
+  image is set. At each launch the app reads the MCPX and flash dumps set for
+  xemu and x1box/eeprom.bin again to sign saves as that console does: the
+  certificate key comes from the flash image, which only the MCPX 1.0 ROM
+  decrypts, and the hard disk key from the EEPROM. Without them the core signs
+  with its own keys.
+  ref: android/hakux/core/native/kernel/ex.c:191-244,
+       android/app/src/main/java/com/izzy2lost/x1box/HakuxLaunch.kt:42-47,
+       android/app/src/main/java/com/izzy2lost/x1box/hakux/HakuxConsoleKeys.kt:32-65
 
   The wizard walks four steps: the MCPX boot ROM, the flash ROM, the disk
   image and a games folder. With the xemu core chosen globally each Next stays
@@ -59,8 +64,8 @@ notes: |
   to x1box/xemu.toml under sys.files. The disc is handed to QEMU as a file
   descriptor through -add-fd and only copied to x1box/dvd.iso when that fails.
   ref: android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:76-157,
-       183-186, 305-327, 460-508,
-       android/app/src/main/cpp/xemu_android.cpp:866-870, 951-1097, 1675-1688
+       183-186, 306-328, 461-509,
+       android/app/src/main/cpp/xemu_android.cpp:938-942, 1023-1173, 1760-1773
 
   The launcher sends the user back through the wizard whenever the games
   folder stops resolving, and, when the global core is xemu, whenever the
@@ -87,14 +92,14 @@ notes: |
   takes the baseboard EEPROMs from the folder of the flash ROM set for xemu,
   else files/chihiro-roms, and its built-in House of the Dead 3 dumps
   otherwise.
-  ref: android/app/src/main/cpp/xemu_android.cpp:978-981, 1009-1021, 1134,
+  ref: android/app/src/main/cpp/xemu_android.cpp:1050-1053, 1081-1093, 1210,
        android/app/src/main/java/com/izzy2lost/x1box/HakuxLaunch.kt:121-145,
        hw/xbox/chihiro/chihiro.c:59-62, hw/xbox/xbox.c:166-176,
        hw/xbox/xbox.c:416-450, system/vl.c:2922-2944, system/vl.c:3152-3156,
        hw/xbox/chihiro/chihiro.c:547-560,
        android/app/src/main/cpp/xemu_settings_android.cc:116-139,
-       android/app/src/main/res/values/strings.xml:157,
-       android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3160-3187
+       android/app/src/main/res/values/strings.xml:200,
+       android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3266-3293
 
   Settings imports a dashboard tree from a ZIP or a folder into the FATX
   partitions of the configured disk image, C at 0x8CA80000 and E at 0xABE80000,
@@ -109,7 +114,7 @@ notes: |
   ref: android/app/src/main/cpp/xemu_fatx_import.c:51-54, 1838-1853, 1897-1902,
        1919-1966,
        android/app/src/main/java/com/izzy2lost/x1box/XboxInsigniaHelper.kt:10-53,
-       android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2756-2831
+       android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2862-2937
 
   Preparing Insignia turns the NAT backend on and writes the DNS 46.101.64.175
   into the config sector of the disk image and into the EEPROM at 0xAC.
@@ -128,7 +133,7 @@ notes: |
        android/app/src/main/java/com/izzy2lost/x1box/XboxHddFormatter.kt:7-16,
        46-50,
        android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:51-79,
-       1220-1276, 1804-1817
+       1228-1284, 1853-1866
 
 files:
   - name: mcpx_1.0.bin
@@ -141,7 +146,8 @@ files:
     description: "MCPX southbridge boot ROM"
     note: >-
       Booted by the xemu core only, so the wizard asks for it only when that
-      core is the global choice. The only file the app verifies by content. A
+      core is the global choice. The hakuX core reads the certificate key out
+      of the flash image with it. The only file the app verifies by content. A
       pick is accepted just when
       its MD5 equals the value hardcoded in the wizard, which is the v1.0 boot
       ROM. Anything else is refused with the expected hash quoted, and the
@@ -153,7 +159,7 @@ files:
       of the flash image and the region stays writable so early retail kernels
       keep their cache quirk. For a Chihiro game the image is left as it is, the
       Chihiro BIOS carrying its own boot code.
-    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:23-25, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:85-109, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:460-508, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:23, source android/app/src/main/res/values/strings.xml:22-24, source system/vl.c:3075-3099, source hw/xbox/xbox.c:151-193"
+    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:23-25, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:85-109, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:461-509, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:23, source android/app/src/main/res/values/strings.xml:22-24, source system/vl.c:3075-3099, source hw/xbox/xbox.c:151-193, source android/app/src/main/java/com/izzy2lost/x1box/hakux/HakuxConsoleKeys.kt:52-56"
 
   - name: Complex_4627.bin
     required: false
@@ -164,7 +170,8 @@ files:
     validation: [size]
     description: "Xbox flash ROM"
     note: >-
-      Booted by the xemu core only. Passed as -bios, and the one image whose
+      Booted by the xemu core only, the hakuX core reading just its certificate
+      key. Passed as -bios, and the one image whose
       absence stops an xemu run on its own: a path that cannot be opened
       queues an error and clears autostart. The picker refuses what looks like
       the boot ROM, a 512-byte file or either MCPX hash, then any size other
@@ -172,7 +179,7 @@ files:
       the address space. A size that is zero or not a multiple of 64 KB, or a
       short read, falls back to 256 KB filled with 0xFF. A retail image cannot
       launch unsigned code, so a debug or modified image is what boots a title.
-    source_ref: "source system/vl.c:3134-3149, source hw/xbox/xbox.c:72-110, source android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:82, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:111-134, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:536-555"
+    source_ref: "source system/vl.c:3134-3149, source hw/xbox/xbox.c:72-110, source android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:82, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:111-134, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:537-556"
 
   - name: xbox_hdd.qcow2
     required: false
@@ -188,7 +195,7 @@ files:
       inside an image that already exists and needs at least 0x1DD156000 bytes
       for the retail layout. It never creates the image. Partitions C and E of
       this image are what the dashboard import writes into.
-    source_ref: "source system/vl.c:3160-3174, source android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:83, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:136-157, source android/app/src/main/java/com/izzy2lost/x1box/XboxHddFormatter.kt:7-16, 46-50, source android/app/src/main/cpp/xemu_android.cpp:1031-1052, source android/app/src/main/java/com/izzy2lost/x1box/LauncherActivity.kt:146-153"
+    source_ref: "source system/vl.c:3160-3174, source android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:83, android/app/src/main/java/com/izzy2lost/x1box/SetupWizardActivity.kt:136-157, source android/app/src/main/java/com/izzy2lost/x1box/XboxHddFormatter.kt:7-16, 46-50, source android/app/src/main/cpp/xemu_android.cpp:1103-1124, source android/app/src/main/java/com/izzy2lost/x1box/LauncherActivity.kt:146-153"
 
   - name: eeprom.bin
     required: false
@@ -206,8 +213,9 @@ files:
       reset to NTSC-M in place. It is attached through the smbus-storage
       device. A size other than 256 bytes,
       or a generation that fails, clears autostart. Preparing Insignia and the
-      EEPROM editor write to it in place.
-    source_ref: "source system/vl.c:2946-3041, system/vl.c:3122-3132, source android/app/src/main/cpp/xemu_android.cpp:951-953, android/app/src/main/cpp/xemu_android.cpp:868, source android/app/src/main/cpp/xemu_settings_android.cc:274-313, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3134-3137"
+      EEPROM editor write to it in place. The hakuX core takes the hard disk
+      key from it when it exists.
+    source_ref: "source system/vl.c:2946-3041, system/vl.c:3122-3132, source android/app/src/main/cpp/xemu_android.cpp:1023-1025, android/app/src/main/cpp/xemu_android.cpp:940, source android/app/src/main/cpp/xemu_settings_android.cc:274-313, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3240-3243"
 
   - name: eeprom_chihiro.bin
     system: sega-chihiro
@@ -243,7 +251,7 @@ files:
       other size. chihiro_bios_known names the 512 KB image by its SHA-1, but
       nothing in this build calls it, so the hash is not checked. The media
       board files are then looked up in the folder of this file.
-    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:18-21, source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:33-36, source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:48-49, source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:58-70, source android/app/src/main/cpp/xemu_android.cpp:1009-1017, source hw/xbox/chihiro/chihiro.c:2327-2339, source system/vl.c:3133-3149, source hw/xbox/xbox.c:166-176, source android/app/src/main/res/values/strings.xml:157"
+    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:18-21, source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:33-36, source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:48-49, source android/app/src/main/java/com/izzy2lost/x1box/ChihiroFiles.kt:58-70, source android/app/src/main/cpp/xemu_android.cpp:1081-1089, source hw/xbox/chihiro/chihiro.c:2327-2339, source system/vl.c:3133-3149, source hw/xbox/xbox.c:166-176, source android/app/src/main/res/values/strings.xml:200"
 
   - name: fpr21042_m29w160et.bin
     system: sega-chihiro
@@ -320,7 +328,7 @@ files:
       warning when the name is missing. With the hakuX core selected the import
       copies the C tree into its disk folder hakux/hdd/Partition2 instead, and
       the Dashboard button boots xboxdash.xbe from there.
-    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1848-1849, android/app/src/main/cpp/xemu_fatx_import.c:1897-1898, android/app/src/main/cpp/xemu_fatx_import.c:1919-1966, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2756-2787, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2822-2831, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2904, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2922-2924, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2534-2550, source android/app/src/main/java/com/izzy2lost/x1box/HakuxLaunch.kt:66-80"
+    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1848-1849, android/app/src/main/cpp/xemu_fatx_import.c:1897-1898, android/app/src/main/cpp/xemu_fatx_import.c:1919-1966, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2862-2893, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2928-2937, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3010, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3028-3030, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2640-2656, source android/app/src/main/java/com/izzy2lost/x1box/HakuxLaunch.kt:66-80"
 
   - name: msdash.xbe
     required: false
@@ -332,7 +340,7 @@ files:
       Its presence beside the boot XBE is one of the marks the status line
       reads to call a dashboard install complete, and it is one of the names
       that decide which directory of a picked tree is taken as the source root.
-    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1850-1851, android/app/src/main/cpp/xemu_fatx_import.c:1899-1900, source android/app/src/main/java/com/izzy2lost/x1box/XboxInsigniaHelper.kt:13, 42-50, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2904, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2925-2927"
+    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1850-1851, android/app/src/main/cpp/xemu_fatx_import.c:1899-1900, source android/app/src/main/java/com/izzy2lost/x1box/XboxInsigniaHelper.kt:13, 42-50, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3010, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3031-3033"
 
   - name: xbox.xtf
     required: false
@@ -343,7 +351,7 @@ files:
       Probed at the root of partition C and imported with the rest of the tree,
       alongside the xodash, audio, fonts and xboxdashdata.* directories the
       root scan looks for.
-    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1838-1846, android/app/src/main/cpp/xemu_fatx_import.c:1852-1853, android/app/src/main/cpp/xemu_fatx_import.c:1901-1902, source android/app/src/main/java/com/izzy2lost/x1box/XboxInsigniaHelper.kt:12, 14-16, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2904, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:2928-2929"
+    source_ref: "source android/app/src/main/cpp/xemu_fatx_import.c:1838-1846, android/app/src/main/cpp/xemu_fatx_import.c:1852-1853, android/app/src/main/cpp/xemu_fatx_import.c:1901-1902, source android/app/src/main/java/com/izzy2lost/x1box/XboxInsigniaHelper.kt:12, 14-16, source android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3010, android/app/src/main/java/com/izzy2lost/x1box/SettingsActivity.kt:3034-3035"
 
   - name: "<driver>.zip"
     required: false
@@ -373,17 +381,61 @@ files:
       mapping goes in through controller_map.txt instead. The revision shipped
       here is 589031 bytes and is not the one other releases carry under this
       name.
-    source_ref: "source android/app/src/main/cpp/xemu_android.cpp:252-253, android/app/src/main/cpp/xemu_android.cpp:283-322, android/app/src/main/cpp/xemu_android.cpp:1544-1549"
+    source_ref: "source android/app/src/main/cpp/xemu_android.cpp:267-268, android/app/src/main/cpp/xemu_android.cpp:298-337, android/app/src/main/cpp/xemu_android.cpp:1629-1634"
 
   - name: X1_Covers.txt
     required: false
     bundled: true
+    size: 32501
+    sha1: "5b6e24ad387da3c23f16c76aa9f64b6724205c81"
     description: "Cover art index for the game library"
     note: >-
       Read from the assets and turned into a lookup from normalised game name
       to a URL under the X1_Covers repository, which the library fetches and
-      caches per title. Only lines ending in .png are kept.
-    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:139, android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:1583-1629"
+      caches per title. Only lines ending in .png are kept. Downloading the
+      covers again writes a newer list to X1_Covers.txt in internal storage,
+      which is then read in place of this one.
+    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:161, android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:2122-2181, android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:633, android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:685-701"
+
+  - name: "mods/"
+    path: "mods/"
+    type: directory
+    required: false
+    bundled: true
+    description: "Game mods for the hakuX core"
+    note: >-
+      Packaged from android/hakux/mods into the assets. A folder named after
+      the title ID and certificate version of a disc holds a folder per mod
+      with a mod.txt of XBE patches, and a files folder when the mod replaces
+      disc files, unpacked to hakux/mods in internal storage. 18 mods ship and
+      none is on by default.
+    source_ref: "source android/app/build.gradle.kts:73-98, source android/app/src/main/java/com/izzy2lost/x1box/hakux/HakuxMods.kt:45-68, 143-176"
+
+  - name: "hakux/jmp/"
+    path: "hakux/jmp/"
+    type: directory
+    required: false
+    bundled: true
+    description: "Xbox Magic Patch files for the hakuX core"
+    note: >-
+      657 .jmp files in the assets, in a folder per title ID. The ones for the
+      running game are listed among its mods, and one that is switched on is
+      unpacked to the same path in internal storage for the core.
+    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/hakux/HakuxMods.kt:70-108"
+
+  - name: "hakux/trainers/"
+    path: "hakux/trainers/"
+    type: directory
+    required: false
+    bundled: true
+    description: "Xbox trainers for the hakuX core"
+    note: >-
+      964 .etm trainers in the assets, in a folder per title ID, listed by
+      index.tsv with their title IDs, builds and option labels. At a launch
+      up to eight trainers with an option on are copied to hakux/trainers/run
+      in internal storage and run by the core before the entry point of the
+      game.
+    source_ref: "source android/app/src/main/java/com/izzy2lost/x1box/hakux/HakuxTrainers.kt:58-91, source android/hakux/core/native/core/xcheat.c:1-17"
 
   - name: gamepad_map.txt
     required: false
@@ -408,4 +460,4 @@ exclusion_note: >
   ref: hw/xbox/chihiro/chihiro.c:547-560,
        android/app/src/main/cpp/xemu_settings_android.cc:124-139,
        android/app/src/main/assets/X1_Covers.xml,
-       android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:1589
+       android/app/src/main/java/com/izzy2lost/x1box/GameLibraryActivity.kt:2131

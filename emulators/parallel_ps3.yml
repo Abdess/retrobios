@@ -1,10 +1,10 @@
 emulator: "ParaLLEl PS3"
 type: libretro
 core_classification: enhanced_fork
-source: "https://github.com/libretro-fork/parallel-ps3"
+source: "https://github.com/libretro/parallel-ps3"
 upstream: "https://github.com/RPCS3/rpcs3"
 profiled_date: "2026-12-30"
-source_commit: "bd9e2be16533eef78f48bf98a550cf0ac7101e99"
+source_commit: "18710834ac1c1f39894123ecbfa692537640ab86"
 upstream_commit: "ab412d5ddb094322c68b6147688dc9ebea0c95b6"
 upstream_frozen: "rpcs3/libretro/upstream.version names this commit as the RPCS3 revision the emulation code is merged up to. RPCS3's master carries the same change as 8b9a90a3 since its history was rewritten."
 core_version: "v0.0.43-20243"
@@ -35,21 +35,21 @@ notes: |
   that needs a firmware library does not boot without the installed firmware.
   ref: source rpcs3/libretro/libretro_core.cpp:1458-1480, source rpcs3/libretro/libretro_core.cpp:2107-2135,
        source rpcs3/libretro/libretro_firmware.cpp:27-115, source rpcs3/libretro/libretro_firmware.cpp:140-144,
-       source rpcs3/Emu/System.cpp:2674-2695
+       source rpcs3/Emu/System.cpp:2678-2699
 
   An encrypted disc image needs its key, <image name>.dkey or .key, beside
   the image or in <system>/parallel-ps3/data/redump/. The .rap licences found
   beside a PKG are copied to dev_hdd0/home/00000001/exdata/ when it is
   installed.
   ref: source rpcs3/Loader/ISO.cpp:478-483, source rpcs3/Emu/system_utils.cpp:242-245,
-       source rpcs3/Emu/System.cpp:1026-1028, source rpcs3/libretro/libretro_core.cpp:287-311
+       source rpcs3/Emu/System.cpp:1030-1032, source rpcs3/libretro/libretro_core.cpp:287-311
 
   The per-game settings database, the game patches, the VBlank unlock list
   and the interface icons are compiled into the core. It writes the first
   three to GuiConfigs/config_database.dat, patches/patch.yml,
   patches/libretro_patch.yml and vblank_unlock.txt under
   <system>/parallel-ps3/ and reads them from there.
-  ref: source Makefile:630-660, source rpcs3/libretro/libretro_core.cpp:1375-1428,
+  ref: source Makefile:632-662, source rpcs3/libretro/libretro_core.cpp:1375-1428,
        source rpcs3/libretro/libretro_core.cpp:462-479
 
 files:

@@ -201,7 +201,7 @@ extras:
     files: [syscard3.pce]
     required: true
     note: syscard3.pce is the default of the geargrafx_cdrom_bios option.
-    source_ref: "drhelius/Geargrafx@7c447b0b platforms/libretro/libretro.cpp:761-802, platforms/libretro/libretro.cpp:1645-1668"
+    source_ref: "drhelius/Geargrafx@3192499f platforms/libretro/libretro.cpp:865-906, platforms/libretro/libretro.cpp:1839-1862"
   - system: nec-pc-engine-cd
     profile: geargrafx
     trigger:
@@ -209,7 +209,7 @@ extras:
     files: [gexpress.pce]
     required: false
     note: Loaded beside the System Card whenever present.
-    source_ref: "drhelius/Geargrafx@7c447b0b platforms/libretro/libretro.cpp:761-802, platforms/libretro/libretro.cpp:1645-1668"
+    source_ref: "drhelius/Geargrafx@3192499f platforms/libretro/libretro.cpp:865-906, platforms/libretro/libretro.cpp:1839-1862"
 
   - system: sega-dreamcast
     profile: flycast
@@ -265,7 +265,7 @@ extras:
     files: ["[BIOS] Atari Jaguar CD (World).j64"]
     required: false
     note: HLE boot by default, and an embedded CD BIOS when the real one is absent.
-    source_ref: "libretro/virtualjaguar-libretro@e7db5367 libretro.c:113, libretro.c:7081, libretro.c:6587-6604"
+    source_ref: "libretro/virtualjaguar-libretro@96f7edcc libretro.c:121, libretro.c:7817, libretro.c:7314-7331"
 
   - system: atari-lynx
     profile: handy

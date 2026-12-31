@@ -3,13 +3,13 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/drhelius/Gearsystem"
 upstream: "https://github.com/drhelius/Gearsystem"
-profiled_date: "2026-03-23"
-source_commit: "215c22f73d06871e12291025105c98470509468d"
-core_version: "3.9.23-10-g215c22f"
+profiled_date: "2026-12-31"
+source_commit: "c7053efaeaa5194eabb02404ff03d4c109a2bfd1"
+core_version: "3.9.28-14-gc7053ef"
 version_basis:
   kind: tag
-  tag: "3.9.23"
-  distance: 10
+  tag: "3.9.28"
+  distance: 14
 display_name: "Sega - MS/GG/SG-1000 (Gearsystem)"
 cores:
   - gearsystem
@@ -38,17 +38,17 @@ files:
   - name: "bios.sms"
     system: sega-mastersystem
     required: false
-    source_ref: "platforms/libretro/libretro.cpp:775, platforms/libretro/libretro.cpp:770-782 (load_bootroms)"
+    source_ref: "platforms/libretro/libretro.cpp:844, platforms/libretro/libretro.cpp:839-851 (load_bootroms)"
 
   - name: "bios.gg"
     system: sega-gamegear
     required: false
-    source_ref: "platforms/libretro/libretro.cpp:776, platforms/libretro/libretro.cpp:770-782 (load_bootroms)"
+    source_ref: "platforms/libretro/libretro.cpp:845, platforms/libretro/libretro.cpp:839-851 (load_bootroms)"
 
 platform_details:
   mastersystem:
     bios_filename: "bios.sms"
-    source_ref: "src/Memory.cpp:238-243"
+    source_ref: "src/Memory.cpp:237-242"
     note: |
       Boot ROM loaded via LoadBootromSMS() -> LoadBootroom(path, false).
       Raw binary read, stored in m_pBootromSMS. Bank count computed as
@@ -56,7 +56,7 @@ platform_details:
 
   gamegear:
     bios_filename: "bios.gg"
-    source_ref: "src/Memory.cpp:245-250"
+    source_ref: "src/Memory.cpp:244-249"
     note: |
       Boot ROM loaded via LoadBootromGG() -> LoadBootroom(path, true).
       Raw binary read, stored in m_pBootromGG. Same bank computation.
@@ -65,5 +65,5 @@ platform_details:
   sg1000:
     bios_filename: null
     note: |
-      No BIOS support. src/Memory.cpp:352-355 returns false from IsBootromEnabled()
+      No BIOS support. src/Memory.cpp:351-354 returns false from IsBootromEnabled()
       when IsSG1000() or IsGameGearInSMSMode() is true.

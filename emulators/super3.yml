@@ -3,153 +3,109 @@ type: standalone
 core_classification: community_fork
 source: "https://github.com/izzy2lost/Super3"
 upstream: "https://github.com/trzy/Supermodel"
-based_on: "Supermodel 0.3a through the arm branch of DirtBagXon/model3emu-code-sinden at fa1e305"
+based_on: "libretro/Libretro-Supermodel 9b4aece23e968207b69dd662c0e5b7d2dbce39a9 for Model 3, DirtBagXon/model3emu-code-sinden d3651f135a4e71b7c84e352c6e08227d29d11098 for Model 1, Model 2 and System 32"
 author: "izzy2lost"
-profiled_date: "2026-10-27"
-source_commit: "c410f82f771b33094b8c1cdbf96ef7c74ec9cff1"
-prose_written_at: "c410f82f771b33094b8c1cdbf96ef7c74ec9cff1"
-core_version: "1.2.2"
+profiled_date: "2026-12-31"
+source_commit: "764debbc97880833a8827d8423642f28e01efdba"
+prose_written_at: "764debbc97880833a8827d8423642f28e01efdba"
+core_version: "1.3.0"
 version_basis:
   kind: tag
-  tag: "1.2.2"
+  tag: "1.3.0"
   distance: 0
-display_name: "Sega - Model 3 (SUPER3)"
+display_name: "Sega - Model 1/2/3 and System 32 (SUPER3)"
 verification: existence
 cores:
   - super3
   - SUPER3
   - com.izzy2lost.super3
 systems:
+  - sega-model1
+  - sega-model2
   - sega-model3
+  - sega-system32
 mode: standalone
 
 data_root:
   android:
     path: "Android/data/com.izzy2lost.super3/files/super3"
-    source_ref: "android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:540-542, android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1194-1200, android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1248-1261, android/app/src/main/java/com/izzy2lost/super3/UserDataSync.kt:10-20"
-    note: "when the user picks a folder through the storage framework, its NVRAM, Saves, Config and Flyers are copied into this root before each launch"
+    source_ref: "android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:614-616, android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1273-1280, android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1330-1345, android/app/src/main/java/com/izzy2lost/super3/UserDataSync.kt:10-25"
+    note: "when the user picks a folder through the storage framework, its NVRAM, Saves, Config and Flyers, or its MultiCore for a game of the second core, are copied into this root before each launch"
 
 notes: |
-  Sega Model 3 emulator for Android, package com.izzy2lost.super3, versionName 1.2.2
-  versionCode 23, arm64-v8a alone, minSdk 26 and targetSdk 36, GPL-3.0 with the tree in
-  the open. A Kotlin front end carries the launcher, setup wizard, ini editor and save
-  state browser over the Supermodel core, built through CMake against SDL2 with an
-  OpenGL ES presenter of its own. The core states its own lineage: SUPERMODEL_VERSION
-  reads "0.3a-fa1e305-arm-mm DirtBagXon (Sinden)", and the app names both sources it
-  draws on, so the emulator is Supermodel 0.3a as carried by the arm branch of
-  DirtBagXon/model3emu-code-sinden at fa1e305, "Add ManyMouse License" of 2025-07-28.
-  No upstream commit is pinned because neither this repo nor that fork shares git
-  history with trzy/Supermodel: both report themselves as independent repositories and
-  a comparison against trzy/Supermodel has no merge base. ES-DE reaches the app through
-  its SUPER3 find rule, on Android alone among the seven find rule sets, starting
-  MainActivity with an intent VIEW whose data is the storage framework URI of the game.
-  ref: android/app/build.gradle.kts:22-36, Src/Version.h:32, README.md:3-4,
-       android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:492-502,
-       es-de resources/systems/android/es_find_rules.xml:552-557,
-       es-de resources/systems/android/es_systems.xml:1091
+  Sega arcade emulator for Android, package com.izzy2lost.super3, versionName
+  1.3.0, versionCode 25, arm64-v8a alone, minSdk 26, targetSdk 37. It holds two
+  cores. libsuper3.so runs Model 3 and is built from the vendored libretro
+  Supermodel with an ARM64 PowerPC JIT; the Gradle property super3.model3Core
+  can select the original core in Src/ instead, and is set to libretro.
+  libsupermodel_multi.so runs Model 1, Model 2 and System 32, in a process of
+  its own. No upstream commit is pinned: both cores are vendored trees with
+  local patches.
+  ref: android/app/build.gradle.kts:37-58, android/gradle.properties:7,
+       Cores/Libretro-Supermodel/SOURCE.txt:1-10, Cores/Supermodel/SOURCE.txt:1-9,
+       android/app/src/main/cpp/CMakeLists.txt:141-152, android/app/src/main/cpp/CMakeLists.txt:202-204,
+       android/app/src/main/java/com/izzy2lost/super3/MultiCoreActivity.kt:6-22
 
-  The Android build compiles a subset of the tree, which decides where a load path can
-  be read. The CMake source list globs Src/ and then drops all of Src/OSD/ and all of
-  Src/Graphics/ twice over, by regex and again by an explicit removal loop, adding back
-  only a named list of Src/Graphics/New3D files. So the desktop SDL frontend is absent
-  from this binary: Src/OSD/SDL/Main.cpp holds the command line and its own config file
-  handling, Src/OSD/SDL/SDLInputSystem.cpp its own controller database call, and
-  Src/Graphics/Shader.cpp the loader for external GLSL files, and none of the three is
-  built here. The paths below are the ones this build actually runs.
-  ref: android/app/src/main/cpp/CMakeLists.txt:32-91, 135-158
+  Neither core loads a BIOS. Every ROM comes from the per-game MAME format zip
+  through the regions Games.xml declares, drive board, MPEG and sound programs
+  included. Members are matched by crc32, or by name when the entry has none.
+  The Model 3 core picks the game from the members it finds, and opens
+  <same directory>/<parent>.zip when a child set needs it. The second core picks
+  the game from the name of the zip, opens the parent the same way, and also
+  reads the zips of the other versions of that game found beside it. The front
+  end copies those zips to romcache/ or romcache/MultiCore/ first and refuses to
+  start when a parent is missing.
+  ref: Cores/Libretro-Supermodel/Src/GameLoader.cpp:56-85, Cores/Libretro-Supermodel/Src/GameLoader.cpp:158-162,
+       Cores/Libretro-Supermodel/Src/GameLoader.cpp:671-751, Cores/Libretro-Supermodel/Src/GameLoader.cpp:997-1006,
+       Cores/Supermodel/Src/GameLoader.cpp:1544-1562, Cores/Supermodel/Src/GameLoader.cpp:1594-1627,
+       android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1282-1328, android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1589-1610
 
-  One directory holds everything the emulator reads. MainActivity hands the native side
-  a user data root of getExternalFilesDir(null)/super3, so
-  /storage/emulated/0/Android/data/com.izzy2lost.super3/files/super3, and
-  SetUserDataRoot creates it and changes into it, which is what makes the relative names
-  below resolve. AssetInstaller copies five trees out of the package assets into that
-  root before every launch, Assets, Config, GraphicsAnalysis, NVRAM and Saves, never
-  overwriting a file that is already there, so the emulator always finds its own
-  configuration whatever the user has done. The native entry point also probes
-  <root>/super3/Games.xml over external storage, internal storage, /storage/emulated/0
-  and /sdcard when no path is passed, but the front end always passes one, along with
-  the ROM path, the game name and the user data root as its four arguments.
-  ref: android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:540-542,
-       1194-1200, 1248-1261,
-       android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:7-18,
-       android/app/src/main/cpp/native-lib.cpp:247-260, 1080-1117,
-       android/app/src/main/java/com/izzy2lost/super3/Super3Activity.kt:99-111
+  The Model 3 Games.xml declares 63 games. The one of the second core declares
+  220, of which the app lists the 10 Model 1, 91 Model 2 and 56 System 32 games.
+  The remaining 62 Model 3 sets and the Real3D PRO-1000 set are refused by that
+  core. No entry is a BIOS set and every parent named is itself a game.
+  ref: Cores/Libretro-Supermodel/Config/Games.xml, Cores/Supermodel/Config/Games.xml,
+       android/app/src/main/java/com/izzy2lost/super3/GameXml.kt:39-44, android/app/src/main/cpp/multicore/native-lib.cpp:619-634
 
-  Model 3 boards carry no shared system BIOS and this emulator loads none. Every byte
-  the machine needs comes out of the per-game MAME format zip: the program ROMs, the
-  video ROMs, the sound program and samples, and where the board has them the drive
-  board program, the MPEG program and the MPEG music, all declared as regions of one
-  game in Games.xml. The set is identified by the basename of the zip, not by a scan,
-  and the ErrorLog asks for an appropriately named archive when no game answers to that
-  name. The individual members are then matched by name or by crc32. A child set names a
-  parent and the loader opens <same directory>/<parent>.zip for the rest of its regions,
-  which the front end prepares for by walking the parent chain and staging every zip it
-  names into romcache, refusing to start and naming what is missing when one cannot be
-  found. This Games.xml declares 63 games with 41 of those lines naming a parent, every
-  named parent itself a game, and not one non-game or BIOS set among them.
-  ref: Src/GameLoader.cpp:873-928, 882-890, 913-921, 148-153,
-       Src/Model3/Model3.cpp:2919-2933,
-       android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1202-1247,
-       Config/Games.xml
+  The app copies Assets, Config, GraphicsAnalysis, NVRAM and Saves from its
+  package to the data root before each launch, and MultiCore/ for the second
+  core, without replacing a file already there. Config/Games.xml,
+  MultiCore/Config/Games.xml and MultiCore/Config/InputDefaults.ini are the
+  exception: they are rewritten whenever they differ from the package. The
+  copied Config/Supermodel.ini is then edited in place: old bindings are replaced,
+  missing keys added, and a global PowerPCFrequency of 50 becomes 0 once.
+  ref: android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:7-25, android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:50-82, android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:84-105,
+       android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:112-136, android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:140-256
 
-  Three files ship inside the package and are read from Config/ at runtime. Games.xml is
-  the one the emulator cannot do without: InitLoader tests for it and returns failure
-  when it is absent, which leaves the loading thread in its failed state and no game
-  running. Supermodel.ini and gamecontrollerdb.txt are both skipped when they are
-  missing, on built-in defaults in the first case and SDL's built-in controller mappings
-  in the second. Nothing about any of the three is verified: no length is compared and
-  no hash is computed, the only tests being that the file is there and that it parses.
-  ref: android/app/src/main/cpp/native-lib.cpp:531-538, 568-580, 1123-1135,
-       android/app/src/main/cpp/android_input_system.cpp:292-312,
-       Src/Util/ConfigBuilders.cpp:60-73, 134-142
+  Assets/p1crosshair.bmp and Assets/p2crosshair.bmp are copied to both roots and
+  read by nothing: Crosshair.cpp, which loads them, is left out of both builds.
+  ref: Cores/Libretro-Supermodel/Src/OSD/SDL/Crosshair.cpp:34-49, Cores/Supermodel/Src/OSD/SDL/Crosshair.cpp:34-49,
+       android/app/src/main/cpp/model3core/CMakeLists.txt:31-35, android/app/src/main/cpp/multicore/CMakeLists.txt:28-32
 
-  Two files that AssetInstaller lands are read by nothing in this build.
-  Config/Music.xml declares substitute MPEG tracks for DSB1 and DSB2 games, and neither
-  its own name nor the attributes it is written in appear anywhere in the tree, nor any
-  handling of mp2 or mp3 files: the DSB reads its music from the mpeg_music region of
-  the game zip and from nowhere else. Assets/p1crosshair.bmp and Assets/p2crosshair.bmp
-  are documented by the inherited Manual for a crosshair-style option that does not
-  exist here, and the tree holds no bitmap reader at all, Src/Util/BMPFile.h being a
-  writer. The Crosshairs setting is a two bit mask and the presenter draws the crosshair
-  as geometry. A build that wires either feature up would turn these into files to
-  collect.
-  ref: android/app/src/main/assets/Config/Music.xml, Manual.txt:99-102,
-       Src/Model3/Model3.cpp:2932, Src/Util/BMPFile.h:391,
-       android/app/src/main/cpp/native-lib.cpp:763-772, 909-976,
-       android/app/src/main/cpp/gles_presenter.cpp:364-369
-
-  The rest of the tree is written, not read. NVRAM/<game>.nv is created on exit and read
-  back on the next launch of the same game, Saves/ holds the ten save state slots and
-  their screenshots, romcache/ holds the staged copies of the user's own archives, and
-  Flyers/ is filled on request from the GitHub contents API of izzy2lost/Model3flyers
-  for the artwork in the launcher list. An optional sync copies NVRAM, Saves, Config and
-  Flyers between the internal root and a folder the user picks in the system picker.
-  ref: android/app/src/main/cpp/native-lib.cpp:262-313, 793-797,
-       android/app/src/main/java/com/izzy2lost/super3/FlyerRepoSync.kt:16-46,
-       android/app/src/main/java/com/izzy2lost/super3/UserDataSync.kt:10-25
+  NVRAM/<game>.nv and Saves/<game>.st<slot> are written by the cores and read
+  back. Flyers/ holds the launcher artwork: the Model 1 and Model 2 scans of the
+  package, and on request the PNG files of izzy2lost/Model3flyers.
+  ref: android/app/src/main/cpp/model3core/native-lib.cpp:257-282, android/app/src/main/cpp/model3core/native-lib.cpp:948-951,
+       android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:27-43, android/app/src/main/java/com/izzy2lost/super3/FlyerRepoSync.kt:16-46
 
 files:
-  - name: Games.xml
+  - name: "Games.xml"
     path: "Config/Games.xml"
     required: true
     bundled: true
-    size: 154928
-    md5: fc26e2deaa532794d91fe33ca73f8e2c
-    sha1: b41150f8cff409dde89939b80a980a20e853df0b
-    crc32: "b2ea6948"
-    description: "Game and ROM set definitions"
+    size: 148635
+    md5: 569b76e5753ea530299dbe7fc0805649
+    sha1: bfa6e558f40f201d7dafbacfe669c22f2db6b68b
+    crc32: "e29c74b0"
+    description: "Model 3 game and ROM set definitions"
     note: >-
-      The ROM set database, 63 games, giving for each one the regions to fill and the
-      name and crc32 of every file that fills them, the stepping, the PCI bridge, the
-      encryption key, the drive board, net board and MPEG board the machine carries, the
-      patches to apply and the parent set to fall back on. Handed to the GameLoader
-      constructor, parsed as XML (Src/GameLoader.cpp:492-502, 930-933), and a game
-      load is refused outright when the file is not there. The Kotlin launcher parses the same copy out of the assets for its game
-      list and its per-game input hints. Byte identical to the copy in the repository
-      root Config directory.
-    source_ref: "source android/app/src/main/cpp/native-lib.cpp:568-580, 1096-1114, source Src/Util/ConfigBuilders.cpp:60-73, source android/app/src/main/java/com/izzy2lost/super3/GameXml.kt:23-24, source android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:1250"
+      The 63 Model 3 sets: regions, member names and crc32, parent, board options and
+      patches. A launch fails when it is missing. It is the file of the vendored core,
+      packaged as Model3Core/Config/Games.xml; the package also holds a 154928 byte
+      Config/Games.xml for the original core, which this one replaces.
+    source_ref: "source android/app/src/main/cpp/model3core/native-lib.cpp:535-544, source android/app/src/main/cpp/model3core/native-lib.cpp:1208-1230, source Cores/Libretro-Supermodel/Src/GameLoader.cpp:1015-1018, source Cores/Libretro-Supermodel/Src/Util/ConfigBuilders.cpp:60-73, source android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:45-59, source android/app/build.gradle.kts:141-146, source android/app/src/main/java/com/izzy2lost/super3/GameXml.kt:34-37"
 
-  - name: Supermodel.ini
+  - name: "Supermodel.ini"
     path: "Config/Supermodel.ini"
     required: false
     bundled: true
@@ -157,22 +113,14 @@ files:
     md5: a468e45e005caa89356bd67b70e0d37d
     sha1: 6c38cc6fba14863bfbdc730e53d3274fd79a4544
     crc32: "2d012d14"
-    description: "Input and per-game settings"
+    description: "Model 3 core settings"
     note: >-
-      Read after the built-in defaults have been applied, the Global section first and
-      then the section named after the loaded game, each merged over what is already
-      set. A file that is absent or unparseable leaves the defaults standing. The hashes
-      are those of the copy in the package assets, which is not the 13290 byte copy in
-      the repository root Config directory: the Android build ships its own. They
-      describe the file as shipped, since AssetInstaller rewrites it on first run,
-      substituting the Android control defaults, and the in-app editor writes per-game
-      keys such as LegacyReal3DTiming afterwards. The controller mapping screen
-      rewrites the Input keys of the Global section or of one game's section, and
-      sets AndroidControllerShortcuts to 0 so the native input system stops adding
-      its own Start, Back and D-pad shortcuts on top of the new bindings.
-    source_ref: "source android/app/src/main/cpp/native-lib.cpp:531-566, 620-621, source Src/Util/ConfigBuilders.cpp:134-142, source android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:17, 43-159, source android/app/src/main/java/com/izzy2lost/super3/Super3Activity.kt:880-884, source android/app/src/main/java/com/izzy2lost/super3/ControlsMappingActivity.kt:87-110, 232-305, source android/app/src/main/cpp/android_input_system.cpp:216, 458-460"
+      Merged over the built-in defaults, the Global section first, then the section
+      named after the game. A missing or unreadable file leaves the defaults. The
+      hashes are those of the packaged file, before the app edits its copy.
+    source_ref: "source android/app/src/main/cpp/model3core/native-lib.cpp:498-533, source Cores/Libretro-Supermodel/Src/Util/ConfigBuilders.cpp:134-142, source android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:140-256, source android/app/src/main/java/com/izzy2lost/super3/MainActivity.kt:734-736"
 
-  - name: gamecontrollerdb.txt
+  - name: "gamecontrollerdb.txt"
     path: "Config/gamecontrollerdb.txt"
     required: false
     bundled: true
@@ -180,21 +128,108 @@ files:
     md5: e8da2d033e90d6fefa884ee78690b4e0
     sha1: cb6be8206308470ecaa8b9cc882d82abe0ef3562
     crc32: "94468d79"
-    description: "SDL controller mapping database"
+    description: "SDL controller mappings"
     note: >-
-      Opened once, on the first pad the input system sees, and handed to SDL as mappings
-      to add. The name is fixed unless the ini key SDLGameControllerDB carries a path of
-      its own, and a handle that cannot be opened is passed over, leaving SDL on its
-      built-in mappings. Byte identical to the copy in the repository root Config
-      directory.
-    source_ref: "source android/app/src/main/cpp/android_input_system.cpp:292-312, 207-213"
+      Read once and added to the SDL mappings. The ini key SDLGameControllerDB names
+      another file. A file that cannot be opened is skipped.
+    source_ref: "source android/app/src/main/cpp/multicore/android_input_system.cpp:312-337, source android/app/src/main/cpp/multicore/android_input_system.cpp:219-226"
+
+  - name: "Music.xml"
+    path: "Config/Music.xml"
+    required: false
+    bundled: true
+    size: 9224
+    md5: 9bbb4e8f3d28dc9cadef477a62b4f498
+    sha1: 07a4595af467bf55c96f9507db337462ef14bdf0
+    crc32: "880baa03"
+    description: "Custom music tracks for games with an MPEG board"
+    note: >-
+      Read for a game with an MPEG board. Each track gives an MPEG ROM offset and the
+      path of an MP3 file to play instead, relative to the data root. The games of the
+      packaged file sit inside a comment element, so it replaces nothing until edited.
+    source_ref: "source android/app/src/main/cpp/model3core/native-lib.cpp:633-634, source Cores/Libretro-Supermodel/Src/Sound/MPEG/MpegAudio.cpp:70-196"
+
+  - name: "Games.xml"
+    path: "MultiCore/Config/Games.xml"
+    required: true
+    bundled: true
+    size: 702620
+    md5: 3344b2abe6a63f92108e0586ff11dd68
+    sha1: b589352064c784bd465c41db0c71a444829d7119
+    crc32: "3885ef7d"
+    description: "Model 1, Model 2 and System 32 game and ROM set definitions"
+    note: >-
+      The 220 sets of the second core. A launch fails when it is missing.
+    source_ref: "source android/app/src/main/cpp/multicore/native-lib.cpp:534-547, source android/app/src/main/cpp/multicore/native-lib.cpp:1117-1140, source android/app/src/main/java/com/izzy2lost/super3/MultiCore.kt:26-28, source android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:61-82, source android/app/build.gradle.kts:148-182"
+
+  - name: "InputDefaults.ini"
+    path: "MultiCore/Config/InputDefaults.ini"
+    required: false
+    bundled: true
+    size: 6555
+    md5: b639b80b7be7bb17924e5b3bc2d7225f
+    sha1: 09a199b22132c33ea0c2ebbfe870c904576f0057
+    crc32: "7039035a"
+    description: "Android control defaults of the second core"
+    note: >-
+      Merged over the built-in defaults and under Supermodel.ini, the Global section
+      first, then the section of the game.
+    source_ref: "source android/app/src/main/cpp/multicore/native-lib.cpp:483-505, source android/app/src/main/java/com/izzy2lost/super3/AssetInstaller.kt:72-81"
+
+  - name: "Supermodel.ini"
+    path: "MultiCore/Config/Supermodel.ini"
+    required: false
+    bundled: true
+    size: 1098
+    md5: 1d4b75d864b65b9991df7eaf94361f0c
+    sha1: 254d95419a40946ec34d1388b2eecfcb9f9a99b1
+    crc32: "9081e7ea"
+    description: "Settings of the second core"
+    note: >-
+      Merged last, the Global section first, then the section of the game. A missing
+      or unreadable file leaves the defaults.
+    source_ref: "source android/app/src/main/cpp/multicore/native-lib.cpp:507-531, source Cores/Supermodel/Src/Util/ConfigBuilders.cpp:155-163"
+
+  - name: "gamecontrollerdb.txt"
+    path: "MultiCore/Config/gamecontrollerdb.txt"
+    required: false
+    bundled: true
+    size: 587398
+    md5: e8da2d033e90d6fefa884ee78690b4e0
+    sha1: cb6be8206308470ecaa8b9cc882d82abe0ef3562
+    crc32: "94468d79"
+    description: "SDL controller mappings of the second core"
+    note: >-
+      The same file as Config/gamecontrollerdb.txt, read by the second core from its
+      own root.
+    source_ref: "source android/app/src/main/cpp/multicore/android_input_system.cpp:312-337, source android/app/build.gradle.kts:170-172"
+
+  - name: "Music.xml"
+    path: "MultiCore/Config/Music.xml"
+    required: false
+    bundled: true
+    size: 9229
+    md5: 6eeb3e30200e14aa28f958b8d34c2ded
+    sha1: 5c86508cb337b604eecb9b881b4fc111d826f604
+    crc32: "f5efea3c"
+    description: "Custom music tracks of the second core"
+    note: >-
+      Same format as Config/Music.xml. The games of the packaged file sit inside a
+      comment element.
+    source_ref: "source android/app/src/main/cpp/multicore/native-lib.cpp:653-654, source Cores/Supermodel/Src/Sound/MPEG/MpegAudio.cpp:73-196"
+
+  - name: "<game>.xml"
+    path: "MultiCore/Config/Overlays/<game>.xml"
+    required: false
+    unsourceable: "written by the user, one per game"
+    description: "ROM patches added to one set of Games.xml"
+    note: >-
+      Read for each set of Games.xml that has a file of its name in Overlays. Only
+      its patches are taken. The package holds the folder with a DIR.txt that
+      describes the format.
+    source_ref: "source android/app/src/main/cpp/multicore/native-lib.cpp:542-544, source Cores/Supermodel/Src/GameLoader.cpp:787-841, source Cores/Supermodel/Config/Overlays/DIR.txt:1-17"
 
 exclusion_note: >
-  No BIOS or firmware file is loaded. Sega Model 3 hardware has no shared system ROM:
-  each board carries its own program, video, sound and where fitted drive board, MPEG
-  program and MPEG music ROMs, and every one of them reaches the emulator as a region of
-  a per-game MAME format zip declared in Games.xml, a child set drawing its remaining
-  regions from its parent's zip in the same directory. The three files listed above are
-  the emulator's own configuration, reinstalled from the package assets before every
-  launch. Config/Music.xml and the two crosshair bitmaps in Assets are shipped by the
-  package as well and read by no code in this build.
+  No BIOS or firmware file is loaded. Each game brings its own program, video,
+  sound, drive board and MPEG ROMs in a MAME format zip declared in Games.xml. The
+  files listed are the emulator's configuration, copied from the package.

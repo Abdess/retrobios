@@ -4,6 +4,7 @@ core_classification: game_engine
 source: "https://github.com/ZQuestClassic/ZQuestClassic"
 upstream: "https://github.com/ZQuestClassic/ZQuestClassic"
 source_commit: "4ef771c64666812a1359b8f34fe4d7803868ba13"
+pin_frozen: "RetroBat, the only platform that ships it, installs the Windows release 2.55.17 (emulators/versions.xml on its download server lists zquestclassic 2.55.17.0 for the stable channel, which emulatorLauncher/Installer.cs:26, 199-237 reads). No repository holds that list. Later releases are not part of that build."
 profiled_date: "2026-10-20"
 core_version: "2.55.17"
 version_basis:
