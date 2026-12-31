@@ -293,14 +293,14 @@ files:
   - name: "<module>.irx"
     system: sony-playstation-2
     required: false
-    config_key: "EmuCore/CurrentIRX"
     unsourceable: "any IOP module the user points at, under no name and no version the code expects"
     description: "IOP module injected at boot"
     note: >-
       Read into the ROM region at 0x3C0000 when the IOP program counter reaches
-      0x1630 and the setting is longer than three characters. The launcher fills
-      it from the boot parameters when the picked file is an IRX. Empty otherwise.
-    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:263-276, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:406-407, source app/src/main/cpp/pcsx2/pcsx2/R3000AInterpreter.cpp:220, source app/src/main/cpp/pcsx2/pcsx2/arm64/iop/iR3000A-arm64.cpp:1932, source app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1849, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:503-508"
+      0x1630 and the path is longer than three characters. A launch whose file
+      ends in irx goes through bootIrx, and the boot parameters carry the file to
+      the configuration. Empty otherwise.
+    source_ref: "source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:263-276, source app/src/main/cpp/pcsx2/pcsx2/ps2/BiosTools.cpp:406-407, source app/src/main/cpp/pcsx2/pcsx2/R3000AInterpreter.cpp:220, source app/src/main/cpp/pcsx2/pcsx2/arm64/iop/iR3000A-arm64.cpp:1932, source app/src/main/cpp/pcsx2/pcsx2/VMManager.cpp:1849, source app/src/main/cpp/ARM_ANDROID/src/runtime/upstream_vm_bridge.cpp:503-508, source app/src/main/cpp/ARM_ANDROID/src/runtime/android_runtime.cpp:1943-1953, source app/src/main/cpp/ARM_ANDROID/src/jni/native_app_jni.cpp:937, source app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:849-857, source app/src/main/java/com/sbro/emucorex/core/EmulatorBridge.kt:889"
 
   - name: GameIndex.yaml
     path: resources/GameIndex.yaml

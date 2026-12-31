@@ -151,11 +151,23 @@ notes: |
   ref: pcsx2/DEV9/DEV9.cpp:225-276, pcsx2/DEV9/flash.cpp:8-16,
        pcsx2/DEV9/flash.cpp:62-86, pcsx2/DEV9/DEV9.h:31-33
 
-  An IRX named in the configuration is read into the ROM region at 0x3C0000 once
-  the IOP reaches 0x1630. The field is empty by default and names no file of its
-  own.
-  ref: pcsx2/ps2/BiosTools.cpp:286-299, pcsx2/ps2/BiosTools.cpp:677-678,
-       pcsx2/R3000AInterpreter.cpp:223, pcsx2/arm64/iR3000A-arm64.cpp:1674
+  The IRX injection at 0x1630 reads EmuConfig.CurrentIRX, a field the settings
+  never load and no code assigns. CopyRuntimeConfig only carries it from one
+  configuration to the next, so it stays empty and no module is read.
+  ref: pcsx2/Config.h:1757-1759, pcsx2/Pcsx2Config.cpp:2374-2377,
+       pcsx2/ps2/BiosTools.cpp:677-678, pcsx2/R3000AInterpreter.cpp:223,
+       pcsx2/arm64/iR3000A-arm64.cpp:1674
+
+  The libretro host reports no native achievement notifications, so with
+  [Achievements] Enabled set in armsx2-libretro.ini a login or a game load brings
+  up the fullscreen interface. It stops without its placeholder image, then
+  reads the banner and the six rating icons. That host never fills the game
+  list, so the flag of a selected list entry is not read in the libretro build.
+  ref: pcsx2-libretro/Main.cpp:220-227, pcsx2-libretro/Main.cpp:578,
+       pcsx2/VMManager.cpp:549-550, pcsx2/Achievements.cpp:1434-1435,
+       pcsx2/Achievements.cpp:1491-1500, pcsx2/ImGui/FullscreenUI.cpp:331,
+       pcsx2/ImGui/FullscreenUI.cpp:791-807, pcsx2-libretro/Main.cpp:532-535,
+       pcsx2/GameList.cpp:939-962, pcsx2/ImGui/FullscreenUI.cpp:2885-2915
 
   Everything under the resources folder is read at its own name from
   EmuFolders::Resources, and GetOverridableResourcePath lets a copy in
@@ -405,16 +417,6 @@ files:
       blocks of 16 pages of 512 bytes plus 16 ECC bytes. The card is filled with
       0xFF when the file is absent, and a short read is logged.
     source_ref: "source pcsx2/DEV9/flash.cpp:8-16, source pcsx2/DEV9/flash.cpp:62-86"
-
-  - name: "<module>.irx"
-    required: false
-    config_key: "EmuCore/CurrentIRX"
-    unsourceable: "any IOP module the user points at, under no name and no version the code expects"
-    description: "IOP module injected at boot"
-    note: >-
-      Read into the ROM region at 0x3C0000 when the IOP program counter reaches
-      0x1630 and the setting is longer than three characters. Empty by default.
-    source_ref: "source pcsx2/ps2/BiosTools.cpp:286-299, source pcsx2/ps2/BiosTools.cpp:677-678, source pcsx2/R3000AInterpreter.cpp:223, source pcsx2/arm64/iR3000A-arm64.cpp:1674, source pcsx2/Config.h:1759"
 
   - name: GameIndex.yaml
     path: pcsx2/resources/GameIndex.yaml
@@ -1816,51 +1818,163 @@ files:
     mode: standalone
     required: false
     bundled: true
+    size: 2092
+    sha1: "7d21ec2d411d63137e5352544aa74e0b8bb04199"
     description: "RetroAchievements icon"
     note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
     source_ref: "source pcsx2/ImGui/FullscreenUI_Settings.cpp:4647, source pcsx2-qt/SetupWizardDialog.cpp:480, upstream pcsx2-qt/Settings/AchievementLoginDialog.cpp:21"
 
-  - name: "star-<rating>.svg"
-    path: "pcsx2/resources/icons/star-<rating>.svg"
-    standalone_path: "resources/icons/star-<rating>.svg"
+  - name: star-0.svg
+    path: pcsx2/resources/icons/star-0.svg
+    standalone_path: resources/icons/star-0.svg
     mode: libretro
     required: false
-    description: "Compatibility rating icons"
-    note: >-
-      Six files, star-0.svg through star-5.svg, named from the compatibility
-      rating of the entry.
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+    size: 5315
+    sha1: "431b06f0504fa004e4d3b46808c56432b5965d9f"
+    description: "Compatibility rating icon, nothing"
+    note: "Hashes of bin/resources/icons/star-0.svg in the tree at the pin."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
 
-  - name: "star-<rating>.svg"
-    path: "pcsx2/resources/icons/star-<rating>.svg"
-    standalone_path: "resources/icons/star-<rating>.svg"
+  - name: star-0.svg
+    path: pcsx2/resources/icons/star-0.svg
+    standalone_path: resources/icons/star-0.svg
     mode: standalone
     required: false
     bundled: true
-    description: "Compatibility rating icons"
+    size: 5315
+    sha1: "431b06f0504fa004e4d3b46808c56432b5965d9f"
+    description: "Compatibility rating icon, nothing"
     note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
     source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
 
-  - name: "<region>.svg"
-    path: "pcsx2/resources/icons/flags/<region>.svg"
-    standalone_path: "resources/icons/flags/<region>.svg"
+  - name: star-1.svg
+    path: pcsx2/resources/icons/star-1.svg
+    standalone_path: resources/icons/star-1.svg
     mode: libretro
     required: false
-    description: "Region flag icons"
-    note: >-
-      Forty-eight files, named from the region of the entry through
-      RegionToFlagFilename.
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:2915"
+    size: 5300
+    sha1: "34a1b02a508ad17cf6e6f356ae779c60d32df46d"
+    description: "Compatibility rating icon, intro"
+    note: "Hashes of bin/resources/icons/star-1.svg in the tree at the pin."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
 
-  - name: "<region>.svg"
-    path: "pcsx2/resources/icons/flags/<region>.svg"
-    standalone_path: "resources/icons/flags/<region>.svg"
+  - name: star-1.svg
+    path: pcsx2/resources/icons/star-1.svg
+    standalone_path: resources/icons/star-1.svg
     mode: standalone
     required: false
     bundled: true
-    description: "Region flag icons"
+    size: 5300
+    sha1: "34a1b02a508ad17cf6e6f356ae779c60d32df46d"
+    description: "Compatibility rating icon, intro"
     note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
-    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:2915"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+
+  - name: star-2.svg
+    path: pcsx2/resources/icons/star-2.svg
+    standalone_path: resources/icons/star-2.svg
+    mode: libretro
+    required: false
+    size: 5285
+    sha1: "5d14c6a473c67e4c4105182830645f1d7ec14a70"
+    description: "Compatibility rating icon, menu"
+    note: "Hashes of bin/resources/icons/star-2.svg in the tree at the pin."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+
+  - name: star-2.svg
+    path: pcsx2/resources/icons/star-2.svg
+    standalone_path: resources/icons/star-2.svg
+    mode: standalone
+    required: false
+    bundled: true
+    size: 5285
+    sha1: "5d14c6a473c67e4c4105182830645f1d7ec14a70"
+    description: "Compatibility rating icon, menu"
+    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+
+  - name: star-3.svg
+    path: pcsx2/resources/icons/star-3.svg
+    standalone_path: resources/icons/star-3.svg
+    mode: libretro
+    required: false
+    size: 5270
+    sha1: "6a662a918addfb384c56ab3194ec64c96f7e7ab5"
+    description: "Compatibility rating icon, in game"
+    note: "Hashes of bin/resources/icons/star-3.svg in the tree at the pin."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+
+  - name: star-3.svg
+    path: pcsx2/resources/icons/star-3.svg
+    standalone_path: resources/icons/star-3.svg
+    mode: standalone
+    required: false
+    bundled: true
+    size: 5270
+    sha1: "6a662a918addfb384c56ab3194ec64c96f7e7ab5"
+    description: "Compatibility rating icon, in game"
+    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+
+  - name: star-4.svg
+    path: pcsx2/resources/icons/star-4.svg
+    standalone_path: resources/icons/star-4.svg
+    mode: libretro
+    required: false
+    size: 5255
+    sha1: "58d8acd1fab6a4ac1647b5798f727c28b390ae1b"
+    description: "Compatibility rating icon, playable"
+    note: "Hashes of bin/resources/icons/star-4.svg in the tree at the pin."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+
+  - name: star-4.svg
+    path: pcsx2/resources/icons/star-4.svg
+    standalone_path: resources/icons/star-4.svg
+    mode: standalone
+    required: false
+    bundled: true
+    size: 5255
+    sha1: "58d8acd1fab6a4ac1647b5798f727c28b390ae1b"
+    description: "Compatibility rating icon, playable"
+    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+
+  - name: star-5.svg
+    path: pcsx2/resources/icons/star-5.svg
+    standalone_path: resources/icons/star-5.svg
+    mode: libretro
+    required: false
+    size: 5240
+    sha1: "b7bbd4dd268bbda347fec8b1749e355f55581251"
+    description: "Compatibility rating icon, perfect"
+    note: "Hashes of bin/resources/icons/star-5.svg in the tree at the pin."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2/Achievements.cpp:1434-1435, source pcsx2-libretro/Main.cpp:578"
+
+  - name: star-5.svg
+    path: pcsx2/resources/icons/star-5.svg
+    standalone_path: resources/icons/star-5.svg
+    mode: standalone
+    required: false
+    bundled: true
+    size: 5240
+    sha1: "b7bbd4dd268bbda347fec8b1749e355f55581251"
+    description: "Compatibility rating icon, perfect"
+    note: "Shipped in the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage."
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:803, source pcsx2-qt/GameList/GameListModel.cpp:535"
+
+  - name: flags
+    path: pcsx2/resources/icons/flags/
+    standalone_path: resources/icons/flags/
+    type: directory
+    mode: standalone
+    required: false
+    bundled: true
+    description: "Region and language flag icons"
+    note: >-
+      Forty-six svg files, named from the region of a game or a BIOS and from the
+      country code of an interface language. Shipped beside two licence texts in
+      the assets of the 2.9.5 APK and in the 2.9.5 Linux AppImage.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:2915, source pcsx2/GameList.cpp:159-195, source pcsx2-qt/GameList/GameListModel.cpp:514-518, source pcsx2-qt/Settings/GameSummaryWidget.cpp:37, source pcsx2-qt/Settings/BIOSSettingsWidget.cpp:87-122, source pcsx2-qt/QtUtils.cpp:566-567"
 
   - name: cover-placeholder.png
     size: 56075
