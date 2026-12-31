@@ -227,13 +227,16 @@ class APatchedLibretroBuildTakesItsNameOnly(unittest.TestCase):
                 if c.startswith(("lrps2", "pcsx2", "pcee2"))
             }
 
-        self.assertEqual(ps2_cores("batocera"), {"lrps2-416291a", "pcsx2", "pcee2"})
+        # Batocera 44 adds PCSX2x6, its Namco System 246 emulator.
+        self.assertEqual(
+            ps2_cores("batocera"), {"lrps2-e2a31f0", "pcsx2", "pcee2", "pcsx2x6"}
+        )
         # Recalbox ships two libretro PS2 builds on x86_64: LRPS2 as ps2 and
         # the wxWidgets-era libretro PCSX2 as pcsx2, beside standalone PCSX2.
         self.assertEqual(
             ps2_cores("recalbox"), {"lrps2-9485a53", "pcsx2-libretro-408e3b2", "pcsx2"}
         )
-        own_builds = {"lrps2-416291a", "lrps2-9485a53", "pcsx2-libretro-408e3b2"}
+        own_builds = {"lrps2-e2a31f0", "lrps2-9485a53", "pcsx2-libretro-408e3b2"}
         for platform in ("retroarch", "retrobat", "emudeck", "retrodeck"):
             with self.subTest(platform=platform):
                 cores = ps2_cores(platform)

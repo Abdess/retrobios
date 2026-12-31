@@ -1,0 +1,87 @@
+emulator: "Funacan"
+type: libretro
+core_classification: pure_libretro
+source: "https://github.com/grgoruzicanin/funacan-libretro"
+upstream: "https://github.com/grgoruzicanin/funacan-libretro"
+profiled_date: "2026-12-30"
+source_commit: "7517ca0727d79dee9bbf2af34749cde40ea89f46"
+upstream_commit: "7517ca0727d79dee9bbf2af34749cde40ea89f46"
+core_version: "1.0.3"
+version_basis:
+  kind: file
+  path: "src/libretro/libretro.cpp"
+  pattern: '#define CORE_VERSION "([0-9.]+)"'
+display_name: "Funtech - Super A'Can (Funacan)"
+cores:
+  - "funacan"
+systems:
+  - supracan
+
+notes: |
+  A Funtech Super A'Can emulator written for libretro, with the Musashi
+  68000 core and a 6502 sound CPU. It runs the console's own boot ROMs and
+  needs a cartridge. The Makefile passes the same CORE_VERSION as the
+  source (Makefile.common:27).
+
+  retro_load_game asks the frontend for the system directory and fails
+  without one. Machine::load_bios reads four files from one directory:
+  <system>/funacan first, then the system directory itself when the first
+  fails. A directory counts only when all four are there, each at its exact
+  size and CRC32, so the files of the two places are never mixed. With
+  neither complete the core shows the first error and does not start.
+  ref: src/libretro/libretro.cpp:263-289, src/machine.cpp:183-226
+
+  The 68000 boot ROM is read in the word-swapped order of its dump and
+  swapped in memory, as are the sound dumps past their first 4 KiB.
+  ref: src/machine.cpp:218-224
+
+  A cartridge whose data ROM is a separate dump is completed by a file
+  beside the content (<stem>.dat, <stem> (Data).bin and six fixed names),
+  taken only when its size and CRC32 match the cartridge the program ROM
+  identifies. It is part of the game dump.
+  ref: src/bus/bus.cpp:118-153
+
+files:
+  - name: "internal_68k.bin"
+    path: "funacan/internal_68k.bin"
+    system: supracan
+    required: true
+    size: 4096
+    crc32: "8d575662"
+    validation: [size, crc32]
+    description: "68000 internal boot ROM"
+    note: "Also read from the system directory root when funacan/ does not hold the four files."
+    source_ref: "src/machine.cpp:191-215, src/libretro/libretro.cpp:271-288"
+
+  - name: "internal_6502_1.bin"
+    path: "funacan/internal_6502_1.bin"
+    system: supracan
+    required: true
+    size: 8192
+    crc32: "fc9fb05f"
+    validation: [size, crc32]
+    description: "UM6619 sound ROM dump, first image"
+    note: "Also read from the system directory root when funacan/ does not hold the four files."
+    source_ref: "src/machine.cpp:191-215, src/libretro/libretro.cpp:271-288"
+
+  - name: "internal_6502_2.bin"
+    path: "funacan/internal_6502_2.bin"
+    system: supracan
+    required: true
+    size: 8192
+    crc32: "bf950ab7"
+    validation: [size, crc32]
+    description: "UM6619 sound ROM dump, second image"
+    note: "Also read from the system directory root when funacan/ does not hold the four files."
+    source_ref: "src/machine.cpp:191-215, src/libretro/libretro.cpp:271-288"
+
+  - name: "umc6650.bin"
+    path: "funacan/umc6650.bin"
+    system: supracan
+    required: true
+    size: 16
+    crc32: "0ba78597"
+    validation: [size, crc32]
+    description: "UM6650 lockout key"
+    note: "Also read from the system directory root when funacan/ does not hold the four files."
+    source_ref: "src/machine.cpp:191-215, src/libretro/libretro.cpp:271-288"

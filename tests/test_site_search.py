@@ -243,11 +243,20 @@ class Descriptions(unittest.TestCase):
         self.assertNotIn("source-pinned", text)
 
     def test_a_page_whose_files_come_with_the_app_promises_none(self) -> None:
-        """DaedalusX64's three files come with the app. The result read
-        "DaedalusX64 BIOS files" over "DaedalusX64 emulates Nintendo 64."."""
+        """DaedalusX64 listed three files, each one shipped with the app. The
+        result read "DaedalusX64 BIOS files" over "DaedalusX64 emulates
+        Nintendo 64."."""
         pages = PageRegistry()
-        with open(REPO_ROOT / "emulators" / "daedalusx64.yml", encoding="utf-8") as handle:
-            structured.record_emulator_page("daedalusx64", yaml.safe_load(handle), pages)
+        profile = {
+            "emulator": "DaedalusX64",
+            "systems": ["nintendo-64"],
+            "files": [
+                {"name": "roms.ini", "required": False, "bundled": True},
+                {"name": "n64.psh", "required": True, "bundled": True},
+                {"name": "OpenSans.ttf", "required": False, "bundled": True},
+            ],
+        }
+        structured.record_emulator_page("daedalusx64", profile, pages)
         key = Path("emulators/daedalusx64.md")
         self.assertEqual(descriptions.page_browser_title(key, "DaedalusX64", pages), "DaedalusX64 emulator")
         body = "# DaedalusX64\n\nDaedalusX64 emulates Nintendo 64.\n"

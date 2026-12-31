@@ -202,7 +202,6 @@ KNOWN_UNSATISFIED: list[str] = [
     # is still missing for every amiberry build. WinUAE credits the dump to
     # Individual Computers, and no public archive, forge or WinUAE release
     # up to 6.0.3 holds it (searched 2026-11-12).
-    "amiberry-7.1.1-332/D8039HLC.rom",
     "amiberry-7.1.1/D8039HLC.rom",
     "amiberry-8.0.0/D8039HLC.rom",
     "amiberry-8.2.2/D8039HLC.rom",

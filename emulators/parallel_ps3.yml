@@ -1,0 +1,62 @@
+emulator: "ParaLLEl PS3"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/libretro-fork/parallel-ps3"
+upstream: "https://github.com/RPCS3/rpcs3"
+profiled_date: "2026-12-30"
+source_commit: "bd9e2be16533eef78f48bf98a550cf0ac7101e99"
+upstream_commit: "ab412d5ddb094322c68b6147688dc9ebea0c95b6"
+upstream_frozen: "rpcs3/libretro/upstream.version names this commit as the RPCS3 revision the emulation code is merged up to. RPCS3's master carries the same change as 8b9a90a3 since its history was rewritten."
+core_version: "v0.0.43-20243"
+version_basis:
+  kind: file
+  path: "rpcs3/libretro/upstream.version"
+  pattern: '^RPCS3_VERSION=(\S+)'
+display_name: "Sony - PlayStation 3 (ParaLLEl PS3)"
+cores:
+  - "parallel_ps3"
+systems: [sony-playstation-3]
+
+notes: |
+  A libretro core built from RPCS3. The tree builds the core alone,
+  parallel_ps3_libretro. Content is an ISO, a PKG, an EBOOT.BIN, SELF or ELF,
+  the PS3_DISC.SFB of a disc folder or the PARAM.SFO of an installed game.
+  ref: source Makefile:29, source rpcs3/libretro/libretro_core.cpp:1730-1744
+
+  Everything the core keeps is in <system>/parallel-ps3/: the installed
+  firmware (dev_flash), the emulated drives (dev_hdd0), the config, the
+  caches and the log.
+  ref: source rpcs3/libretro/libretro_core.cpp:449-461, source rpcs3/libretro/libretro_core.cpp:2093-2104
+
+  At init, when dev_flash/sys/external/liblv2.sprx is absent, the core looks
+  for PS3UPDAT.PUP under any case of the name in <system>/parallel-ps3/, then
+  <system>/, then <system>/parallel-ps3/firmware/, and installs it into
+  dev_flash with no prompt. The PUP is not read again once installed. A game
+  that needs a firmware library does not boot without the installed firmware.
+  ref: source rpcs3/libretro/libretro_core.cpp:1458-1480, source rpcs3/libretro/libretro_core.cpp:2107-2135,
+       source rpcs3/libretro/libretro_firmware.cpp:27-115, source rpcs3/libretro/libretro_firmware.cpp:140-144,
+       source rpcs3/Emu/System.cpp:2674-2695
+
+  An encrypted disc image needs its key, <image name>.dkey or .key, beside
+  the image or in <system>/parallel-ps3/data/redump/. The .rap licences found
+  beside a PKG are copied to dev_hdd0/home/00000001/exdata/ when it is
+  installed.
+  ref: source rpcs3/Loader/ISO.cpp:478-483, source rpcs3/Emu/system_utils.cpp:242-245,
+       source rpcs3/Emu/System.cpp:1026-1028, source rpcs3/libretro/libretro_core.cpp:287-311
+
+  The per-game settings database, the game patches, the VBlank unlock list
+  and the interface icons are compiled into the core. It writes the first
+  three to GuiConfigs/config_database.dat, patches/patch.yml,
+  patches/libretro_patch.yml and vblank_unlock.txt under
+  <system>/parallel-ps3/ and reads them from there.
+  ref: source Makefile:630-660, source rpcs3/libretro/libretro_core.cpp:1375-1428,
+       source rpcs3/libretro/libretro_core.cpp:462-479
+
+files:
+  - name: "PS3UPDAT.PUP"
+    path: "parallel-ps3/PS3UPDAT.PUP"
+    required: true
+    storage: large_file
+    description: "PlayStation 3 system software update package"
+    note: "Looked for in <system>/parallel-ps3/, then <system>/, then <system>/parallel-ps3/firmware/, under any case of the name. Accepted when the SCEUF magic, the sizes of the header and the HMAC-SHA1 of each entry hold. Its dev_flash packages are extracted to <system>/parallel-ps3/dev_flash/ when dev_flash/sys/external/liblv2.sprx is absent."
+    source_ref: "source rpcs3/libretro/libretro_core.cpp:1458-1480, source rpcs3/libretro/libretro_core.cpp:2107-2135, source rpcs3/libretro/libretro_firmware.cpp:27-115, source rpcs3/libretro/libretro_firmware.cpp:140-144, source rpcs3/Loader/PUP.cpp:8-62, source rpcs3/Loader/PUP.cpp:84-115"

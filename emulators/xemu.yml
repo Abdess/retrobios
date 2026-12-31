@@ -6,19 +6,19 @@ source:
   libretro: "https://git.libretro.com/libretro/xemu-libretro"
 upstream: "https://github.com/xemu-project/xemu"
 logo: "https://raw.githubusercontent.com/xemu-project/xemu/master/data/xemu_64x64.png"
-profiled_date: "2026-11-09"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "25e1ee2fd59a451f2ab57e825b4f8a5414220c8b"
-  libretro: "50fc538657f44704e0d1d0906bdc9ef6e435dffe"
+  standalone: "aebf21894f2b7260e736827943f7e1d8d9b041bd"
+  libretro: "71d893c980eec7db94f38442719c183faf7da805"
 core_version:
-  standalone: "v0.8.139-2-g25e1ee2"
+  standalone: "v0.8.141-8-gaebf218"
   libretro: "0.8.136-53"
 version_basis:
   standalone:
     kind: tag
     match: "v*"
-    tag: "v0.8.139"
-    distance: 2
+    tag: "v0.8.141"
+    distance: 8
   libretro:
     kind: file
     path: "upstream.version"
@@ -48,14 +48,14 @@ data_root:
 pin_build:
   - platform: rocknix
     repo: "https://github.com/ROCKNIX/distribution"
-    revision: "20261101"
+    revision: "20261202"
     path: "projects/ROCKNIX/packages/emulators/standalone/xemu-sa/package.mk"
     variable: PKG_VERSION
-    value: "cbffb57d084c70351a596e99e32a8b73e0c5eabf"
+    value: "6095054b7d02dfac25fdc4a8ba9300358046e860"
 config_reads:
   - file: "xemu.toml"
     platforms: [rocknix]
-    source_ref: "ui/xemu.c:1314-1325, ui/xemu-settings.cc:65-71, 94-104, 158-207"
+    source_ref: "ui/xemu.c:1373-1384, ui/xemu-settings.cc:65-71, 94-104, 158-207"
     keys:
       - key: "[sys.files] bootrom_path"
         source_ref: "system/vl.c:2983-3016"
@@ -82,9 +82,10 @@ notes: |
   Tovarichtch's xemu fork (xemu master with Chihiro support) and keeps the
   core alone: the standalone UI and packaging are removed. upstream.version
   names the upstream version merged. Content is an Xbox disc image (.iso,
-  .xiso) or a Chihiro netboot image (.bin), opened from its full path. An
-  Xbox disc boots an Xbox, any other image a Chihiro.
-  ref: ui/libretro.c:3117-3123, ui/libretro.c:3312-3320
+  .xiso, .chd) or a Chihiro netboot image (.bin), opened from its full path.
+  An Xbox disc boots an Xbox, any other image a Chihiro, and no content an
+  Xbox on its dashboard. A .chd that is not an Xbox disc is refused.
+  ref: ui/libretro.c:4475-4483, ui/libretro.c:4894-4927
 
   Four files feed the machine through the sys.files block of the
   configuration: the MCPX boot ROM, the flash ROM, the EEPROM and the hard disk
@@ -107,19 +108,21 @@ notes: |
   is written there from the formatted image the core carries
   (data/xbox_hdd.qcow2), and the EEPROM is left to the machine, which
   generates one. Shader caches and patches live in system/xemu/ too.
-  ref: ui/libretro.c:3044-3049, ui/libretro.c:3370-3449,
-       ui/libretro.c:2088-2105, ui/libretro.c:3361-3367,
-       ui/libretro.c:2485
+  ref: ui/libretro.c:4403-4408, ui/libretro.c:4979-5058,
+       ui/libretro.c:2786-2804, ui/libretro.c:4968-4977,
+       ui/libretro.c:3376
 
-  A Chihiro boots only its own BIOS, system/xemu/Chihiro/chihiro_xbox_bios.bin,
-  which has to be MAME's 512 KiB image (sha1 b700b004). The media board
-  flash and the three EEPROMs are read beside it by their MAME names, and a
-  missing one, or a BIOS that is not that image, leaves the machine paused
-  with a message naming it. The network firmware ver1305.bin is read from
-  the same folder when it is there, and only a linked cabinet needs it.
-  ref: ui/libretro.c:1782-1795, hw/xbox/chihiro/chihiro.c:2280-2292,
-       hw/xbox/chihiro/chihiro.c:2294-2334, hw/xbox/chihiro/chihiro.c:2376-2402,
-       hw/xbox/chihiro/chihiro.c:365-380, hw/xbox/chihiro/chihiro.c:490-505
+  A Chihiro boots only its own BIOS,
+  system/xemu/chihiro/bios/chihiro_xbox_bios.bin, which has to be MAME's
+  512 KiB image (sha1 b700b004). The media board flash and the three EEPROMs
+  are read beside it by their MAME names, and a missing one, or a BIOS that
+  is not that image, leaves the machine paused with a message naming it. The
+  network firmware ver1305.bin is read from the same folder when it is
+  there, and only a linked cabinet needs it. The machine keeps its own
+  EEPROM one folder up, in system/xemu/chihiro/.
+  ref: ui/libretro.c:2371-2385, hw/xbox/chihiro/chihiro.c:2292-2304,
+       hw/xbox/chihiro/chihiro.c:2306-2346, hw/xbox/chihiro/chihiro.c:2388-2414,
+       hw/xbox/chihiro/chihiro.c:369-384, hw/xbox/chihiro/chihiro.c:494-509
 
   The standalone boots whatever it can. An unreadable flash file or a
   rejected EEPROM clears autostart and queues an error for the HUD, an
@@ -157,7 +160,7 @@ files:
       Read from system/xemu/mcpx_1.0.bin, else mcpx_1.0.bin at the root of
       the system directory. The core refuses to load when neither is there.
     source_ref:
-      libretro: "ui/libretro.c:3370-3415, ui/libretro.c:3418-3427"
+      libretro: "ui/libretro.c:4979-5024, ui/libretro.c:5027-5036"
 
   - name: Complex_4627.bin
     mode: standalone
@@ -192,7 +195,7 @@ files:
       system/xemu/ and then at the root of the system directory, and refuses
       to load when none is there.
     source_ref:
-      libretro: "ui/libretro.c:3370-3415, ui/libretro.c:3429-3436, hw/xbox/xbox.c:63-123"
+      libretro: "ui/libretro.c:4979-5024, ui/libretro.c:5038-5045, hw/xbox/xbox.c:63-123"
 
   - name: xbox_eeprom.bin
     path: "xemu/xbox_eeprom.bin"
@@ -215,9 +218,12 @@ files:
       xemu.toml. The core reads system/xemu/xbox_eeprom.bin, else
       xbox_eeprom.bin at the root of the system directory, and leaves the
       machine to generate system/xemu/xbox_eeprom.bin when neither is there.
+      A Chihiro does not read it: the core generates
+      system/xemu/chihiro/chihiro_eeprom.bin with the debug key that BIOS
+      expects, and sets aside an EEPROM made for the other machine.
     source_ref:
       standalone: "system/vl.c:2909-2949, system/vl.c:3030-3039, ui/xemu-settings.cc:135-146, hw/xbox/smbus_storage.c:56-87, hw/xbox/smbus_storage.c:90-128, hw/xbox/smbus_storage.c:155-160, hw/xbox/eeprom_generation.c:93-140"
-      libretro: "ui/libretro.c:3370-3415, ui/libretro.c:1778-1780"
+      libretro: "ui/libretro.c:4979-5024, ui/libretro.c:2367-2369, system/vl.c:3175-3253"
 
   - name: xbox_hdd.qcow2
     mode: standalone
@@ -237,7 +243,7 @@ files:
       Recalbox, RetroDECK, EmuDeck and ROCKNIX install that image themselves
       and point hdd_path at it. RetroBat's launcher writes the image it
       carries when the save folder holds none.
-    source_ref: "system/vl.c:3060-3074, ui/xemu-snapshots.c:156, config_spec.yml:362-366"
+    source_ref: "system/vl.c:3060-3074, ui/xemu-snapshots.c:157-158, config_spec.yml:362-366"
 
   - name: xbox_hdd.qcow2
     mode: libretro
@@ -251,13 +257,13 @@ files:
       image it carries to system/xemu/xbox_hdd.qcow2. Game saves live in
       the image.
     source_ref:
-      libretro: "ui/libretro.c:3370-3415, ui/libretro.c:3438-3448, ui/libretro.c:2088-2105"
+      libretro: "ui/libretro.c:4979-5024, ui/libretro.c:5047-5057, ui/libretro.c:2786-2804"
 
-  # Sega Chihiro, libretro build: system/xemu/Chihiro/, MAME's names.
+  # Sega Chihiro, libretro build: system/xemu/chihiro/bios/, MAME's names.
   - name: "chihiro_xbox_bios.bin"
     mode: libretro
     system: sega-chihiro
-    path: "xemu/Chihiro/chihiro_xbox_bios.bin"
+    path: "xemu/chihiro/bios/chihiro_xbox_bios.bin"
     required: true
     size: 524288
     sha1: "b700b0041af8f84835e45d1d1250247bf7077188"
@@ -265,66 +271,66 @@ files:
     description: "Chihiro BIOS"
     note: "The only flash image a Chihiro boots. Any other file, or none, leaves the machine paused with a message."
     source_ref:
-      libretro: "ui/libretro.c:1785-1789, hw/xbox/chihiro/chihiro.c:2280-2292, system/vl.c:3325-3398"
+      libretro: "ui/libretro.c:2375-2379, hw/xbox/chihiro/chihiro.c:2292-2304, system/vl.c:3376-3449"
 
   - name: "fpr21042_m29w160et.bin"
     mode: libretro
     system: sega-chihiro
-    path: "xemu/Chihiro/fpr21042_m29w160et.bin"
+    path: "xemu/chihiro/bios/fpr21042_m29w160et.bin"
     aliases: ["fpr-23887_29lv160te.ic4", "fpr-23887.bin"]
     required: true
     max_size: 4194304
     validation: [size]
     description: "Chihiro media board flash"
-    note: "Read beside the BIOS, then in its parent folder, as fpr21042_m29w160et.bin, fpr-23887_29lv160te.ic4 and fpr-23887.bin in turn (chihiro.c:2321-2323). Up to 4 MiB is accepted. Without it the machine stays paused."
+    note: "Read beside the BIOS, then in its parent folder, as fpr21042_m29w160et.bin, fpr-23887_29lv160te.ic4 and fpr-23887.bin in turn (hw/xbox/chihiro/chihiro.c:2332-2345). Up to 4 MiB is accepted. Without it the machine stays paused."
     source_ref:
-      libretro: "hw/xbox/chihiro/chihiro.c:2259-2278, hw/xbox/chihiro/chihiro.c:2294-2334, system/vl.c:3325-3398"
+      libretro: "hw/xbox/chihiro/chihiro.c:2271-2290, hw/xbox/chihiro/chihiro.c:2306-2346, system/vl.c:3376-3449"
 
   - name: "ic10_g24lc64.bin"
     mode: libretro
     system: sega-chihiro
-    path: "xemu/Chihiro/ic10_g24lc64.bin"
+    path: "xemu/chihiro/bios/ic10_g24lc64.bin"
     required: true
     size: 8192
     validation: [size]
     description: "Chihiro QC EEPROM"
     note: "Read beside the BIOS and refused at any other size. Without it the machine stays paused."
     source_ref:
-      libretro: "hw/xbox/chihiro/chihiro.c:2376-2402, system/vl.c:3325-3398"
+      libretro: "hw/xbox/chihiro/chihiro.c:2388-2414, system/vl.c:3376-3449"
 
   - name: "ic11_24lc024.bin"
     mode: libretro
     system: sega-chihiro
-    path: "xemu/Chihiro/ic11_24lc024.bin"
+    path: "xemu/chihiro/bios/ic11_24lc024.bin"
     required: true
     size: 128
     validation: [size]
     description: "Chihiro baseboard EEPROM"
     note: "Read beside the BIOS and refused at any other size. Without it the machine stays paused."
     source_ref:
-      libretro: "hw/xbox/chihiro/chihiro.c:2376-2402, system/vl.c:3325-3398"
+      libretro: "hw/xbox/chihiro/chihiro.c:2388-2414, system/vl.c:3376-3449"
 
   - name: "pc20_g24lc64.bin"
     mode: libretro
     system: sega-chihiro
-    path: "xemu/Chihiro/pc20_g24lc64.bin"
+    path: "xemu/chihiro/bios/pc20_g24lc64.bin"
     required: true
     size: 8192
     validation: [size]
     description: "Chihiro SC EEPROM"
     note: "Read beside the BIOS and refused at any other size. Without it the machine stays paused."
     source_ref:
-      libretro: "hw/xbox/chihiro/chihiro.c:2376-2402, system/vl.c:3325-3398"
+      libretro: "hw/xbox/chihiro/chihiro.c:2388-2414, system/vl.c:3376-3449"
 
   - name: "ver1305.bin"
     mode: libretro
     system: sega-chihiro
-    path: "xemu/Chihiro/ver1305.bin"
+    path: "xemu/chihiro/bios/ver1305.bin"
     required: false
     description: "Chihiro network board firmware 13.05"
     note: "Read when present. The media board reports its version from it, and a linked cabinet runs it on the network board, which cannot start without it."
     source_ref:
-      libretro: "ui/libretro.c:1790-1794, hw/xbox/chihiro/chihiro.c:365-380, hw/xbox/chihiro/chihiro.c:490-505"
+      libretro: "ui/libretro.c:2380-2384, hw/xbox/chihiro/chihiro.c:369-384, hw/xbox/chihiro/chihiro.c:494-509"
 
   - name: wpcap.dll
     required: false

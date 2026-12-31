@@ -3,17 +3,17 @@ type: libretro
 core_classification: enhanced_fork
 source: "https://github.com/shanytc/snes9x"
 upstream: "https://github.com/snes9xgit/snes9x"
-profiled_date: "2026-10-17"
-source_commit: "691e47b40fb38fa522a5471462344a2f0206b7a8"
-pin_frozen: "ROCKNIX 20261001 builds this revision. Later commits on shanytc/snes9x rework the Super Famicom Box loader and are not part of that build."
+profiled_date: "2026-12-30"
+source_commit: "9877b533d1ce6eb22c99e7074e9963cd0ef117a3"
+pin_frozen: "ROCKNIX, the only platform that ships it, builds this revision (ROCKNIX projects/ROCKNIX/packages/emulators/libretro/supersnes9x-lr/package.mk:5 at tag 20261202). Later commits are not part of that build."
 pin_build:
   - platform: rocknix
     repo: "https://github.com/ROCKNIX/distribution"
-    revision: "20261001"
+    revision: "20261202"
     path: "projects/ROCKNIX/packages/emulators/libretro/supersnes9x-lr/package.mk"
     variable: PKG_VERSION
-    value: "691e47b40fb38fa522a5471462344a2f0206b7a8"
-core_version: "1.63.29"
+    value: "9877b533d1ce6eb22c99e7074e9963cd0ef117a3"
+core_version: "1.63.32"
 version_basis:
   kind: file
   path: "snes9x.h"
@@ -27,119 +27,533 @@ systems:
   - nintendo-satellaview
   - nintendo-sufami-turbo
   - nintendo-sfcbox
+  - nintendo-nss
   - nintendo-sgb
   - nintendo-gb
   - nintendo-gbc
 
 notes: |
-  Snes9x fork that adds a Game Boy core behind a Super Game Boy subsystem, the
-  Super Famicom Box (HD64180 supervisor) and other boards. The libretro build
-  compiles sfcbox.cpp, hd64180.cpp and the sgb/ tree.
-  ref: snes9x.h:11-13, libretro/Makefile.common:53-69
+  Snes9x fork that adds a Game Boy and Game Boy Color core behind a Super
+  Game Boy subsystem, the Super Famicom Box, the Nintendo Super System, the
+  Super Disc drive, and DSP-1 to DSP-4 and Cx4 chips that run their own
+  program. The libretro build compiles all of them.
+  ref: source libretro/Makefile.common:49-55,
+       source libretro/Makefile.common:61-63,
+       source libretro/Makefile.common:82-100,
+       source libretro/libretro.cpp:1263-1276
 
-  BIOS_DIR is the frontend's system directory. LoadBIOS, used for BS-X.bin and
-  STBIOS.bin, tries the content directory first and requires the read to fill
-  the whole buffer it is given.
-  ref: libretro/libretro.cpp:2320-2326, libretro/libretro.cpp:1145-1176
+  BIOS slots. Nineteen slots each hold the path of one file, the only place
+  the loader of that board looks. At retro_init a blank slot takes the
+  first of its names that opens in the system directory, whatever the file
+  holds, then the first of the same names with the extension replaced by
+  .zip. A slot file that starts with the zip signature is read as an
+  archive under any name: every member is inflated and the largest one the
+  loader accepts is used, members ending in .bin, .rom, .sfc, .gb or .gbc
+  first. Zip support is built unless HAVE_UNZIP is 0, the msvc setting. A
+  loader left without a usable file posts a notice, shown as a frontend
+  message.
+  ref: source biosmanager.h:14-39, source biosmanager.cpp:26-66,
+       source libretro/libretro.cpp:2093-2130,
+       source libretro/libretro.cpp:2141-2147,
+       source biosmanager.cpp:723-728, source biosmanager.cpp:352-381,
+       source biosmanager.cpp:737-808,
+       source libretro/Makefile.common:16-21,
+       source libretro/Makefile.common:115-122, source gfx.cpp:2961-2974,
+       source libretro/libretro.cpp:3024-3032
 
-  Game Boy content: with the snes9x_sgb_bios option at its default (auto) the
-  core looks for an SGB2 BIOS, then an SGB1 BIOS, in the content directory,
-  BIOS_DIR, then the working directory. A candidate is accepted only when its
-  header at 0x7FC0 reads "Super GAMEBOY", the next byte deciding SGB2. Without
-  one the built-in BIOS-less Game Boy core runs the cart. In BIOS mode a
-  256-byte GB-side boot ROM is read too, and used only when it contains the
-  3E F1 handshake sequence. Otherwise an embedded SGB boot ROM is used.
-  ref: libretro/libretro.cpp:657-671, memmap.cpp:1088-1155,
-       memmap.cpp:1165-1213, memmap.cpp:1655-1686, memmap.cpp:1858-1883
+  Satellaview and Sufami Turbo. Content given in memory is told by its
+  header. For a Sufami Turbo cart the port reads STBIOS.bin, and for a BS
+  game BS-X.bin, from the content directory then the system directory,
+  under that name only. The read must fill 0x40000 or 0x100000 bytes and
+  the image must pass the multi-cart loader's test, else the content is
+  refused. Multi-Cart Link, the only subsystem registered, reads STBIOS.bin
+  the same way when cart A is a Sufami Turbo cart. The two slots serve
+  content given by path, which starts on an empty BIOS with a notice when
+  its slot has no usable file.
+  ref: source libretro/libretro.cpp:1573-1587,
+       source libretro/libretro.cpp:1589-1629,
+       source libretro/libretro.cpp:1849-1881,
+       source libretro/libretro.cpp:2006-2023,
+       source libretro/libretro.cpp:413-423,
+       source libretro/libretro.cpp:2998-3006, source memmap.cpp:2385-2387,
+       source memmap.cpp:2990-2996, source memmap.cpp:3074-3083,
+       source memmap.cpp:3095-3120, source bsx.cpp:1212-1233,
+       source bsx.cpp:1300-1308
 
-  Satellaview: a BS-X cart loads only with BS-X.bin (1 MB). The BS-X slot code
-  reads BS-X.bin or BS-X.bios from BIOS_DIR.
-  ref: libretro/libretro.cpp:1308-1311, bsx.cpp:1204-1235, bsx.cpp:1301-1307
+  Game Boy content. snes9x_gb_model picks the console, Automatic by
+  default. Automatic runs a cart on a Super Game Boy when its header is
+  SGB-enhanced, it is not Game Boy Color only and a Super Game Boy BIOS is
+  found: the SGB2 slot then the SGB1 slot with snes9x_sgb_bios on auto, the
+  SGB1 slot then the SGB2 slot on sgb1, none on off. The Super Game Boy and
+  Super Game Boy 2 models take any cart on their own slot, Super Game Boy
+  Color takes SGB-enhanced carts on the SGB2 slot, and each falls back to
+  Automatic without its BIOS. A BIOS is accepted when its first 32768
+  bytes read "Super GAMEBOY" at 0x7FC0, followed by 2 for the SGB2 slot
+  only. Under a BIOS the boot ROM of the matching slot is used when it
+  holds 256 bytes and either opens 31 FE FF 3E 30 E0 00 or contains 3E F1,
+  else the embedded one. Any other cart runs on the built-in Game Boy or
+  Game Boy Color core, which plays the boot ROM of its slot unless
+  snes9x_gb_bios is disabled and starts the cart directly without one.
+  With snes9x_gb_bios on prefer and the model on Automatic every cart runs
+  as Game Boy Color.
+  ref: source libretro/libretro.cpp:1021-1073,
+       source libretro/libretro_core_options.h:69-107,
+       source memmap.cpp:1124-1159, source memmap.cpp:1176-1244,
+       source memmap.cpp:1248-1251, source memmap.cpp:1266-1316,
+       source memmap.cpp:1965-2036, source memmap.cpp:2050-2070,
+       source memmap.cpp:2159-2203, source memmap.cpp:2505-2547,
+       source sgb/sgb.cpp:4177-4181
 
-  Sufami Turbo: a cart loads only with STBIOS.bin (256 KB). The Sufami Turbo
-  subsystem asks LoadBIOS for 0x100000 bytes, so a 256 KB STBIOS.bin fails that
-  path, while the plain content path and the two-cart path ask for 0x40000.
-  ref: libretro/libretro.cpp:1302-1305, libretro/libretro.cpp:1413-1425,
-       libretro/libretro.cpp:1445-1455
+  DSP and Cx4 chips. snes9x_chip_dsp1, dsp1b, dsp2, dsp3, dsp4 and cx4 pick
+  how each chip runs. native, the default, and legacy read no file. On
+  firmware the dump of the slot is read: a DSP dump holds 8192 bytes, its
+  jump words keep their two low bits clear and its CRC32 is the one of that
+  chip, and the Cx4 data ROM holds 3072 bytes whose 24-bit words 0, 1, 2
+  and 4 are FFFFFF, 800000, 400000 and 200000. A missing or refused dump
+  posts a notice and the native chip runs. Pilotwings reads the DSP-1 slot
+  and the other DSP-1 games the DSP-1B slot.
+  ref: source libretro/libretro.cpp:689-705,
+       source libretro/libretro_core_options.h:283-354,
+       source biosmanager.cpp:238-242, source biosmanager.cpp:541-556,
+       source biosmanager.cpp:668-721, source memmap.cpp:3888-3959,
+       source memmap.cpp:4045-4090, source memmap.cpp:4189-4191,
+       source upd7725.cpp:69-88, source hg51b.cpp:74-82
 
-  Super Famicom Box: the supervisor ROM is looked for in BIOS_DIR, the content
-  directory, its BIOS and ../BIOS subfolders, then the directory of the loaded
-  file. Without it the image is refused. The OSD font is optional.
-  ref: sfcbox.cpp:1350-1407, memmap.cpp:2561-2562
+  Super Famicom Box. A merged box image is told by its GROM checksum. The
+  KROM slot holds KROM 1.00, 65536 bytes, or KROM 2.00, 131072 bytes, or an
+  archive with a member of either size. Its names are tried in this order:
+  KROM1.BIN, KROM.BIN, krom1.bin, sfcbox.zip, krom1.zip, krom2.00.ic1,
+  krom1.ic1. The port sets no version, so 1.00 is used when the slot holds
+  it, else 2.00. The font slot holds 9216 bytes. Without the KROM the image
+  loads on a blank supervisor with a notice and the box cannot run. Without
+  the font the supervisor screens are blank.
+  ref: source memmap.cpp:2588-2597, source memmap.cpp:3448-3465,
+       source sfcbox.cpp:1562-1622, source sfcbox.h:22-28,
+       source biosmanager.cpp:51-53, source biosmanager.cpp:394-420,
+       source snes9x.h:411
+
+  Nintendo Super System. A cart image that ends with its instruction ROM
+  and key PROM starts the supervisor board. The BIOS slot is read for an
+  image of 32768 bytes: a revision 03 dump first, then the revision 02
+  one, each known by its CRC32, then any image of that size. The charset
+  slot takes 4608 bytes in which every row leaves its top four bits clear
+  and more than 256 rows are drawn. Without the BIOS the cart cannot run
+  and a notice says so. Without the charset the menu overlay is blank.
+  ref: source memmap.cpp:1742-1743, source memmap.cpp:2882-2922,
+       source nss.cpp:1185-1200, source nss.cpp:1429-1537,
+       source nss.h:26, source nss.h:40
+
+  Super Disc. A .cue, an .iso or a raw .bin CD image is read from its path
+  and runs on the BIOS cartridge of the Super Disc slot. Without a usable
+  one the content is refused.
+  ref: source libretro/libretro.cpp:1846-1847, source memmap.cpp:2331-2332,
+       source memmap.cpp:2941-2963, source superdisc.cpp:1235-1265
+
+  Beside the content. Satellaview broadcast data is read as BSXHHHH-D.bin,
+  MSU-1 data as the content name with .msu and -N.pcm or a .msu1 pack, and
+  the firmware of an RP2040 cart as the content name with _rp2040.bin. A
+  PowerFest '94 board reads its three other game ROMs and its scoring ROM
+  under fixed names. A Super Famicom Box cart given by path as a MAME set
+  takes pss61.zip beside it, and the attraction ROM from the archive in the
+  KROM slot when the set lacks it.
+  ref: source bsx.cpp:742-745, source bsx.cpp:773-776,
+       source msu1.cpp:58-80, source msu1.cpp:114-116, source msu1.cpp:155,
+       source rp2040cart.cpp:92-95, source memmap.cpp:5990-6017,
+       source memmap.cpp:6347-6354, source memmap.cpp:3272-3277,
+       source sfcbox.cpp:1993-2003
+
+groups:
+  sfcbox-krom:
+    required: true
+  nss-bios:
+    required: true
+  nss-charset:
+    required: false
 
 files:
   - name: "BS-X.bin"
+    path: "BS-X.bin"
     aliases: ["BS-X.bios"]
     system: nintendo-satellaview
+    description: "Satellaview BS-X BIOS"
     required: true
     min_size: 1048576
-    validation: [size]
-    description: "Satellaview BS-X BIOS"
-    note: "Required for BS-X carts. BS-X.bios is accepted by the slot code in bsx.cpp only."
-    source_ref: "source libretro/libretro.cpp:1145-1176, source libretro/libretro.cpp:1308-1311, source bsx.cpp:1204-1235"
+    validation: [size, signature]
+    note: >-
+      A BS game given in memory loads only with BS-X.bin: the first 1048576
+      bytes are read and must carry 5A at 0x7FB2 and 33 at 0x7FDA with a
+      byte other than 20 at 0x7FB5, or the same three bytes 0x8000 higher.
+      The slot is filled from BS-X.bin, BS-X.bios or BS-X.zip in the system
+      directory and takes an image of exactly 1048576 bytes.
+    source_ref: "source biosmanager.cpp:54, source libretro/libretro.cpp:1589-1620, source libretro/libretro.cpp:1875-1877, source memmap.cpp:1068-1086, source memmap.cpp:3082-3083, source bsx.cpp:1206-1233, source bsx.cpp:1300-1308"
 
   - name: "STBIOS.bin"
+    path: "STBIOS.bin"
     system: nintendo-sufami-turbo
+    description: "Sufami Turbo BIOS"
     required: true
     min_size: 262144
-    validation: [size]
-    description: "Sufami Turbo BIOS"
-    note: "Required for Sufami Turbo carts. The Sufami Turbo subsystem reads 1 MB and rejects a 256 KB file."
-    source_ref: "source libretro/libretro.cpp:1145-1176, source libretro/libretro.cpp:1302-1305, source libretro/libretro.cpp:1445-1455"
+    validation: [size, signature]
+    note: >-
+      A Sufami Turbo cart given in memory, alone or as cart A of a
+      Multi-Cart Link, loads only with STBIOS.bin: the first 262144 bytes
+      are read and must open with "BANDAI SFC-ADX" and read
+      "SFC-ADX BACKUP" at 0x10. The slot is filled from STBIOS.bin or
+      STBIOS.zip in the system directory and takes an image of exactly
+      262144 bytes.
+    source_ref: "source biosmanager.cpp:55, source libretro/libretro.cpp:1589-1620, source libretro/libretro.cpp:1869-1871, source libretro/libretro.cpp:2009-2021, source memmap.cpp:1050-1057, source memmap.cpp:2990-2992, source memmap.cpp:3095-3120"
 
   - name: "sgb2.sfc"
+    path: "sgb2.sfc"
     aliases: ["SGB2.sfc", "Super Game Boy 2 (Japan).sfc"]
     system: nintendo-sgb
+    description: "Super Game Boy 2 cartridge ROM"
     required: false
-    description: "Super Game Boy 2 SNES BIOS"
-    note: "Preferred over sgb.sfc in auto mode. Header at 0x7FC0 must read \"Super GAMEBOY2\". Without an SGB BIOS, GB content runs on the BIOS-less core."
-    source_ref: "source memmap.cpp:1088-1155, source memmap.cpp:1655-1665"
+    validation: [signature]
+    note: >-
+      Tried before sgb.sfc on Automatic, after it with snes9x_sgb_bios on
+      sgb1, and the only one read for the Super Game Boy 2 and Super Game
+      Boy Color models. The header at 0x7FC0 must read "Super GAMEBOY2".
+      Super Game Boy Color patches the image only when it holds 524288
+      bytes and its SHA-256 is
+      c172498a23d1176672931bab33b629c7d28f914a43dca9e540b8af1b37ccf2c6, and
+      runs another dump unpatched. Zipped names: sgb2.zip, SGB2.zip,
+      "Super Game Boy 2 (Japan).zip".
+    source_ref: "source biosmanager.cpp:40-42, source memmap.cpp:1124-1159, source memmap.cpp:2008-2028, source memmap.cpp:2416-2427, source sgb/sgbc_patches.cpp:18-21, source sgb/sgbc_patches.cpp:1038-1045"
 
   - name: "sgb.sfc"
+    path: "sgb.sfc"
     aliases: ["SGB.sfc", "sgb1.sfc", "SGB1.sfc", "Super Game Boy (World).sfc"]
     system: nintendo-sgb
+    description: "Super Game Boy cartridge ROM"
     required: false
-    description: "Super Game Boy SNES BIOS"
-    note: "Used when no SGB2 BIOS is found, or alone with the option set to sgb1. Header at 0x7FC0 must read \"Super GAMEBOY\" not followed by '2'."
-    source_ref: "source memmap.cpp:1088-1155, source memmap.cpp:1655-1665"
+    validation: [signature]
+    note: >-
+      Tried after sgb2.sfc on Automatic, first with snes9x_sgb_bios on
+      sgb1, and the only one read for the Super Game Boy model. The header
+      at 0x7FC0 must read "Super GAMEBOY" with a next byte other than 2.
+      Zipped names: sgb.zip, SGB.zip, sgb1.zip, SGB1.zip,
+      "Super Game Boy (World).zip".
+    source_ref: "source biosmanager.cpp:36-39, source memmap.cpp:1124-1159, source memmap.cpp:2008-2028, source memmap.cpp:2416-2427"
 
   - name: "sgb2.boot.rom"
-    aliases: ["sgb2_bios.bin"]
+    path: "sgb2.boot.rom"
+    aliases: ["sgb2_bios.bin", "sgb2_boot.bin", "Super Game Boy 2 SGB2-CPU (Japan) (Enhancement Chip).bin"]
     system: nintendo-sgb
+    description: "Super Game Boy 2 SGB2-CPU boot ROM"
     required: false
     hle_fallback: true
     size: 256
-    validation: [size]
-    description: "Super Game Boy 2 GB-side boot ROM"
-    note: "Read in SGB2 BIOS mode and used only when it contains the 3E F1 handshake bytes, else the embedded boot ROM runs."
-    source_ref: "source memmap.cpp:1165-1213, source memmap.cpp:1858-1883"
+    validation: [size, signature]
+    note: >-
+      Read when a cart runs under the Super Game Boy 2 BIOS. Used when it
+      opens 31 FE FF 3E 30 E0 00 or contains 3E F1, else the embedded boot
+      ROM runs. Zipped names: sgb2.boot.zip, sgb2_bios.zip, sgb2_boot.zip,
+      "Super Game Boy 2 SGB2-CPU (Japan) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:47-50, source memmap.cpp:1168-1210, source memmap.cpp:2515-2539, source sgb/sgb.cpp:4177-4181"
 
   - name: "sgb.boot.rom"
-    aliases: ["sgb1.boot.rom", "sgb_bios.bin"]
+    path: "sgb.boot.rom"
+    aliases: ["sgb1.boot.rom", "sgb_bios.bin", "sgb_boot.bin", "Super Game Boy SGB-CPU (World) (Enhancement Chip).bin"]
     system: nintendo-sgb
+    description: "Super Game Boy SGB-CPU boot ROM"
     required: false
     hle_fallback: true
     size: 256
-    validation: [size]
-    description: "Super Game Boy GB-side boot ROM"
-    note: "Read in SGB1 BIOS mode and used only when it contains the 3E F1 handshake bytes, else the embedded boot ROM runs."
-    source_ref: "source memmap.cpp:1165-1213, source memmap.cpp:1858-1883"
+    validation: [size, signature]
+    note: >-
+      Read when a cart runs under the Super Game Boy BIOS. Used when it
+      opens 31 FE FF 3E 30 E0 00 or contains 3E F1, else the embedded boot
+      ROM runs. Zipped names: sgb.boot.zip, sgb1.boot.zip, sgb_bios.zip,
+      sgb_boot.zip, "Super Game Boy SGB-CPU (World) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:43-46, source memmap.cpp:1168-1210, source memmap.cpp:2515-2539, source sgb/sgb.cpp:4177-4181"
+
+  - name: "dmg_boot.bin"
+    path: "dmg_boot.bin"
+    aliases: ["DMG_boot.bin", "dmg_bios.bin", "gb_bios.bin", "dmg.boot.rom", "dmg_boot.rom", "DMG_ROM.bin"]
+    system: nintendo-gb
+    description: "Game Boy boot ROM"
+    required: false
+    hle_fallback: true
+    size: 256
+    validation: [size, signature]
+    note: >-
+      Played before a cart that runs on the built-in Game Boy core, unless
+      snes9x_gb_bios is disabled. It must open 31 FE FF. Without it the
+      cart starts directly. Zipped names: dmg_boot.zip, DMG_boot.zip,
+      dmg_bios.zip, gb_bios.zip, dmg.boot.zip, DMG_ROM.zip.
+    source_ref: "source biosmanager.cpp:28-31, source memmap.cpp:1214-1244, source memmap.cpp:2050-2070, source memmap.cpp:2202, source sgb/sgb.cpp:931-946"
+
+  - name: "cgb_boot.bin"
+    path: "cgb_boot.bin"
+    aliases: ["CGB_boot.bin", "cgb_bios.bin", "gbc_bios.bin", "cgb.boot.rom", "cgb_boot.rom", "CGB_ROM.bin"]
+    system: nintendo-gbc
+    description: "Game Boy Color boot ROM"
+    required: false
+    hle_fallback: true
+    size: [2304, 2048]
+    validation: [size, signature]
+    note: >-
+      Played before a cart that runs on the built-in Game Boy Color core,
+      unless snes9x_gb_bios is disabled. 2304 bytes is the dump with its
+      header window and 2048 the dump without it. It must open 31 FE FF.
+      Without it the cart starts directly. Zipped names: cgb_boot.zip,
+      CGB_boot.zip, cgb_bios.zip, gbc_bios.zip, cgb.boot.zip, CGB_ROM.zip.
+    source_ref: "source biosmanager.cpp:32-35, source memmap.cpp:1214-1244, source memmap.cpp:2050-2070, source memmap.cpp:2202, source sgb/sgb.cpp:947-959"
 
   - name: "KROM1.BIN"
-    aliases: ["KROM.BIN", "krom1.bin"]
+    path: "KROM1.BIN"
+    aliases: ["KROM.BIN", "krom1.bin", "krom1.ic1"]
     system: nintendo-sfcbox
-    required: true
-    min_size: 65536
+    description: "Super Famicom Box supervisor ROM, KROM 1.00"
+    group: sfcbox-krom
+    priority: 1
+    size: 65536
     validation: [size]
-    description: "Super Famicom Box supervisor ROM (HD64180)"
-    note: "Required for Super Famicom Box images: LoadSFCBox returns false without it."
-    source_ref: "source sfcbox.cpp:1350-1398, source sfcbox.h:20, source memmap.cpp:2561-2562"
+    note: "Used whenever the slot holds it. Zipped names: KROM1.zip, KROM.zip, krom1.zip."
+    source_ref: "source biosmanager.cpp:51-52, source biosmanager.cpp:390, source sfcbox.cpp:1562-1610, source sfcbox.h:23, source memmap.cpp:3448-3465"
+
+  - name: "sfcbox.zip"
+    path: "sfcbox.zip"
+    system: nintendo-sfcbox
+    description: "MAME sfcbox set"
+    category: bios_zip
+    group: sfcbox-krom
+    priority: 2
+    contents:
+      - { name: "krom1.ic1", size: 65536, description: "KROM 1.00" }
+      - { name: "krom2.00.ic1", size: 131072, description: "KROM 2.00" }
+      - { name: "atrom-4s-0.rom5", size: 524288, description: "attraction ROM, told by 4S ATTRACTION at 0x7FC0 and read for a PSS-61 set that lacks it" }
+    note: "The KROM is the member of 65536 bytes, or the one of 131072 bytes when the archive has none. Members are taken by size, under any name."
+    source_ref: "source biosmanager.cpp:51, source biosmanager.cpp:394-420, source sfcbox.cpp:1562-1602, source sfcbox.cpp:1912-1915, source sfcbox.cpp:1993-2003"
+
+  - name: "krom2.00.ic1"
+    path: "krom2.00.ic1"
+    system: nintendo-sfcbox
+    description: "Super Famicom Box supervisor ROM, KROM 2.00"
+    group: sfcbox-krom
+    priority: 3
+    size: 131072
+    validation: [size]
+    note: "Used when the slot holds no image of 65536 bytes. Zipped name: krom2.00.zip."
+    source_ref: "source biosmanager.cpp:52, source biosmanager.cpp:390, source sfcbox.cpp:1581-1610, source sfcbox.h:22"
 
   - name: "MB90082.BIN"
+    path: "MB90082.BIN"
     system: nintendo-sfcbox
+    description: "Super Famicom Box MB90082 OSD character ROM"
     required: false
-    min_size: 9216
+    size: 9216
     validation: [size]
-    description: "Super Famicom Box OSD character ROM"
-    note: "Absent, the supervisor overlay is not drawn."
-    source_ref: "source sfcbox.cpp:1400-1403, source sfcbox.h:25"
+    note: "Without it the supervisor screens are blank. Zipped name: MB90082.zip."
+    source_ref: "source biosmanager.cpp:53, source sfcbox.cpp:1616-1619, source sfcbox.h:28, source memmap.cpp:3452-3460"
+
+  - name: "nss-ic14.02.ic14"
+    path: "nss-ic14.02.ic14"
+    system: nintendo-nss
+    description: "Nintendo Super System BIOS, revision 03"
+    group: nss-bios
+    priority: 1
+    size: 32768
+    crc32: "e06cb58f"
+    validation: [size, crc32]
+    on_mismatch: {crc32: warn}
+    note: "Its CRC32 marks it as revision 03, tried first. An image with another CRC32 still runs. Zipped name: nss-ic14.02.zip."
+    source_ref: "source biosmanager.cpp:56, source nss.cpp:1434-1445, source nss.cpp:1480-1519, source nss.h:26, source memmap.cpp:2916-2918"
+
+  - name: "nss.zip"
+    path: "nss.zip"
+    system: nintendo-nss
+    description: "MAME nss set"
+    category: bios_zip
+    group: nss-bios
+    priority: 2
+    contents:
+      - { name: "nss-ic14.02.ic14", size: 32768, crc32: "e06cb58f", description: "revision 03" }
+      - { name: "nss-v3.ic14", size: 32768, crc32: "ac385b53", description: "revision 03, later patch" }
+      - { name: "nss-c.ic14", size: 32768, crc32: "a8e202b3", description: "revision 02" }
+    note: "A revision 03 member is used before the revision 02 one, then any member of 32768 bytes. Members are taken by size and CRC32, under any name."
+    source_ref: "source biosmanager.cpp:56, source nss.cpp:1434-1445, source nss.cpp:1448-1458, source nss.cpp:1488-1519"
+
+  - name: "nss-c.ic14"
+    path: "nss-c.ic14"
+    system: nintendo-nss
+    description: "Nintendo Super System BIOS, revision 02"
+    group: nss-bios
+    priority: 3
+    size: 32768
+    crc32: "a8e202b3"
+    validation: [size, crc32]
+    on_mismatch: {crc32: warn}
+    note: "Its CRC32 marks it as revision 02, tried after a revision 03 image. An image with another CRC32 still runs. Zipped name: nss-c.zip."
+    source_ref: "source biosmanager.cpp:56, source nss.cpp:1434-1445, source nss.cpp:1480-1519, source nss.h:26"
+
+  - name: "nss-v3.ic14"
+    path: "nss-v3.ic14"
+    system: nintendo-nss
+    description: "Nintendo Super System BIOS, revision 03, later patch"
+    group: nss-bios
+    priority: 4
+    size: 32768
+    crc32: "ac385b53"
+    validation: [size, crc32]
+    on_mismatch: {crc32: warn}
+    note: "Its CRC32 marks it as revision 03, tried first. An image with another CRC32 still runs. Zipped name: nss-v3.zip."
+    source_ref: "source biosmanager.cpp:57, source nss.cpp:1434-1445, source nss.cpp:1480-1519, source nss.h:26"
+
+  - name: "NSS-v03a.bin"
+    path: "NSS-v03a.bin"
+    system: nintendo-nss
+    description: "Nintendo Super System BIOS"
+    group: nss-bios
+    priority: 5
+    size: 32768
+    validation: [size]
+    note: "Zipped name: NSS-v03a.zip."
+    source_ref: "source biosmanager.cpp:57, source nss.cpp:1480-1519, source nss.h:26"
+
+  - name: "m50458_char.bin"
+    path: "m50458_char.bin"
+    aliases: ["m50458-001sp"]
+    system: nintendo-nss
+    description: "Nintendo Super System M50458 OSD character ROM"
+    group: nss-charset
+    priority: 1
+    size: 4608
+    validation: [size, signature]
+    note: >-
+      Every row must leave its top four bits clear and more than 256 rows
+      must be drawn. A dump with its dots rotated across the cell is
+      refused. Without a charset the menu overlay is blank. Zipped names:
+      m50458_char.zip, m50458-001sp.zip.
+    source_ref: "source biosmanager.cpp:58, source nss.cpp:1460-1477, source nss.cpp:1524-1534, source nss.h:40, source memmap.cpp:2919-2922"
+
+  - name: "m50458.zip"
+    path: "m50458.zip"
+    system: nintendo-nss
+    description: "MAME m50458 set"
+    category: bios_zip
+    group: nss-charset
+    priority: 2
+    contents:
+      - { name: "m50458_char.bin", size: 4608 }
+      - { name: "m50458-001sp", size: 4608 }
+    note: "The member that passes the charset test is used."
+    source_ref: "source biosmanager.cpp:58, source nss.cpp:1460-1477, source nss.cpp:1524-1534"
+
+  - name: "SDBR_v0.95.sfc"
+    path: "SDBR_v0.95.sfc"
+    aliases: ["SDBR_v0.95_unheadered.sfc"]
+    system: nintendo-snes
+    description: "Super Disc BIOS cartridge ROM"
+    required: true
+    size: [131072, 131584]
+    validation: [size, signature]
+    note: >-
+      Runs every Super Disc CD image, which is refused without it. 131584
+      bytes is the image behind a 512-byte copier header. The block at
+      0x7FC0-0x7FDF must be FF, with F8 1F at 0x7FEA, FC 1F at 0x7FEE and
+      00 80 at 0x7FFC. Zipped names: SDBR_v0.95.zip,
+      SDBR_v0.95_unheadered.zip,
+      "Super Disc System Cartridge (Prototype).zip".
+    source_ref: "source biosmanager.cpp:59-60, source biosmanager.cpp:389, source memmap.cpp:2929-2957, source superdisc.cpp:1223-1233, source superdisc.h:18"
+
+  - name: "dsp1.bin"
+    path: "dsp1.bin"
+    aliases: ["dsp1.rom", "DSP1 (World) (Enhancement Chip).bin"]
+    system: nintendo-snes
+    description: "DSP-1 program and data ROM"
+    required: false
+    hle_fallback: true
+    size: 8192
+    crc32: "e359f184"
+    validation: [size, signature, crc32]
+    note: >-
+      Read for Pilotwings with snes9x_chip_dsp1 on firmware. Zipped names:
+      dsp1.zip, "DSP1 (World) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:61, source biosmanager.cpp:541-553, source biosmanager.cpp:609, source memmap.cpp:3910-3932, source memmap.cpp:4066, source upd7725.cpp:69-88"
+
+  - name: "dsp1b.bin"
+    path: "dsp1b.bin"
+    aliases: ["dsp1b.rom", "DSP1 B (World) (Enhancement Chip).bin"]
+    system: nintendo-snes
+    description: "DSP-1B program and data ROM"
+    required: false
+    hle_fallback: true
+    size: 8192
+    crc32: "465c4e1c"
+    validation: [size, signature, crc32]
+    note: >-
+      Read for the DSP-1 games other than Pilotwings with snes9x_chip_dsp1b
+      on firmware. Zipped names: dsp1b.zip,
+      "DSP1 B (World) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:62, source biosmanager.cpp:541-553, source biosmanager.cpp:610, source memmap.cpp:3910-3932, source memmap.cpp:4066, source upd7725.cpp:69-88"
+
+  - name: "dsp2.bin"
+    path: "dsp2.bin"
+    aliases: ["dsp2.rom", "DSP2 (World) (Enhancement Chip).bin"]
+    system: nintendo-snes
+    description: "DSP-2 program and data ROM"
+    required: false
+    hle_fallback: true
+    size: 8192
+    crc32: "9a984974"
+    validation: [size, signature, crc32]
+    note: >-
+      Read for DSP-2 carts with snes9x_chip_dsp2 on firmware. Zipped names:
+      dsp2.zip, "DSP2 (World) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:63, source biosmanager.cpp:541-553, source biosmanager.cpp:611, source memmap.cpp:3910-3925, source memmap.cpp:4074, source upd7725.cpp:69-88"
+
+  - name: "dsp3.bin"
+    path: "dsp3.bin"
+    aliases: ["dsp3.rom", "DSP3 (Japan) (Enhancement Chip).bin"]
+    system: nintendo-snes
+    description: "DSP-3 program and data ROM"
+    required: false
+    hle_fallback: true
+    size: 8192
+    crc32: "d4a38ee7"
+    validation: [size, signature, crc32]
+    note: >-
+      Read for DSP-3 carts with snes9x_chip_dsp3 on firmware. Zipped names:
+      dsp3.zip, "DSP3 (Japan) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:64, source biosmanager.cpp:541-553, source biosmanager.cpp:612, source memmap.cpp:3910-3925, source memmap.cpp:4082, source upd7725.cpp:69-88"
+
+  - name: "dsp4.bin"
+    path: "dsp4.bin"
+    aliases: ["dsp4.rom", "DSP4 (World) (Enhancement Chip).bin"]
+    system: nintendo-snes
+    description: "DSP-4 program and data ROM"
+    required: false
+    hle_fallback: true
+    size: 8192
+    crc32: "e15384c0"
+    validation: [size, signature, crc32]
+    note: >-
+      Read for DSP-4 carts with snes9x_chip_dsp4 on firmware. Zipped names:
+      dsp4.zip, "DSP4 (World) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:65, source biosmanager.cpp:541-553, source biosmanager.cpp:613, source memmap.cpp:3910-3925, source memmap.cpp:4090, source upd7725.cpp:69-88"
+
+  - name: "cx4.bin"
+    path: "cx4.bin"
+    aliases: ["cx4.data.rom", "CX4 (World) (Enhancement Chip).bin"]
+    system: nintendo-snes
+    description: "Cx4 data ROM"
+    required: false
+    hle_fallback: true
+    size: 3072
+    validation: [size, signature]
+    note: >-
+      Read for Cx4 carts with snes9x_chip_cx4 on firmware. Without a usable
+      dump the chip runs on a table it computes. Zipped names: cx4.zip,
+      cx4.data.zip, "CX4 (World) (Enhancement Chip).zip".
+    source_ref: "source biosmanager.cpp:66, source biosmanager.cpp:555-556, source biosmanager.cpp:614, source memmap.cpp:3935-3958, source memmap.cpp:4189-4191, source hg51b.cpp:74-82"
+
+  - name: "barcodes.txt"
+    path: "barcodes.txt"
+    system: nintendo-snes
+    description: "Barcode list for the Barcode Battler II scan option"
+    required: false
+    unsourceable: "user authored, no canonical file"
+    note: "One code of 8, 12 or 13 digits per line, an optional label after it, # starting a comment. The codes join the values of snes9x_barcode_scan."
+    source_ref: "source libretro/libretro.cpp:274-330, source libretro/libretro.cpp:425"

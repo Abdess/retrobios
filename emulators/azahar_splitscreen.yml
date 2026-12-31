@@ -1,0 +1,53 @@
+emulator: "Azahar Splitscreen"
+type: launcher
+core_classification: launcher
+exclusion_note: "starts the azahar and azahar-room programs of its own bundle and reads no file from the system directory"
+source: "https://github.com/Spuds0588/azahar-splitscreen"
+upstream: "https://github.com/azahar-emu/azahar"
+profiled_date: "2026-12-30"
+source_commit: "5136e74369d0b8aed1d081eb85578b1ac77dda20"
+upstream_commit: "11eceda5e0e682a1f44e396bf954a1b9137097ca"
+core_version: "0.1.0"
+version_basis:
+  kind: file
+  path: "src/citra_libretro_split/core.cpp"
+  pattern: 'library_version = "([^"]+)"'
+display_name: "Nintendo - 3DS (Azahar Splitscreen)"
+library_name: "Azahar Splitscreen"
+cores:
+  - "azahar_splitscreen"
+systems:
+  - nintendo-3ds
+
+notes: |
+  A launcher core, azahar_splitscreen_libretro, built from core.cpp alone
+  and linked to nothing of the emulator. It runs one 3DS, CCI, CXI or APP
+  file on two to six consoles: it starts azahar-room and one headless azahar
+  per player, joins them to the room and draws their frames, read from
+  shared memory, in one picture. RetroPad port N drives player N.
+  ref: source src/citra_libretro_split/CMakeLists.txt:4-11, source src/citra_libretro_split/core.cpp:1-21,
+       source src/citra_libretro_split/core.cpp:1512-1517, source .gitlab-ci.yml:9-15
+
+  The two programs are this repository's own builds, azahar and azahar-room
+  (azahar.exe and azahar-room.exe on Windows). They are looked up as
+  build/bin/Release/azahar, then build/bin/azahar, under the folder the
+  AZAHAR_SPLITS_ROOT variable names, the folder of the core, the folder
+  above it, then the working directory, and azahar-room beside the azahar
+  that was found. The release bundle holds them in build/bin/Release/ and
+  the core in cores/. When either is missing the core says so on screen and
+  starts nothing.
+  ref: source src/citra_libretro_split/core.cpp:104-127, source src/citra_libretro_split/core.cpp:461-488,
+       source src/citra_libretro_split/core.cpp:930-942, source packaging/pack.sh:31-41
+
+  The core never asks for the system directory. The session is kept in
+  azahar-splitscreen/ of the save directory: room.log, a log and a socket per
+  player, and p<N>/, the Azahar user folder of player N, handed to azahar as
+  --user. Each azahar reads its own sysdata/, nand/ and sdmc/ there.
+  ref: source src/citra_libretro_split/core.cpp:366-377, source src/citra_libretro_split/core.cpp:944-989,
+       source src/citra_qt/citra_qt.cpp:4894-4908, source src/common/file_util.cpp:1025-1029
+
+  A player whose azahar logs an encrypted or unreadable game has that said on
+  its tile.
+  ref: source src/citra_libretro_split/core.cpp:1217-1226
+
+files: []

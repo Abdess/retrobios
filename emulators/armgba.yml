@@ -1,0 +1,120 @@
+emulator: "armGBA"
+type: libretro
+core_classification: official_port
+source: "https://github.com/Arqulation/arqGBA"
+upstream: "https://github.com/Arqulation/arqGBA"
+profiled_date: "2026-12-30"
+source_commit: "b1c4a69c99797d93f0f96901b69b9fd7bf7917c3"
+pin_frozen: "ROCKNIX 20261202 builds this revision, version 1.5, from the repository under its former name MagnominusGit/armGBA. Later commits rename the core to arq_gba and are not part of that build."
+pin_build:
+  - platform: rocknix
+    repo: "https://github.com/ROCKNIX/distribution"
+    revision: "20261202"
+    path: "projects/ROCKNIX/packages/emulators/libretro/armgba-lr/package.mk"
+    variable: PKG_VERSION
+    value: "b1c4a69c99797d93f0f96901b69b9fd7bf7917c3"
+core_version: "1.5"
+version_basis:
+  kind: file
+  path: "libretro/libretro.c"
+  pattern: 'library_name = "armGBA";\s*\n\s*info->library_version = "([^"]+)"'
+display_name: "Nintendo - Game Boy Advance / Game Boy Color (armGBA)"
+cores:
+  - "armgba"
+built_by: [rocknix]
+systems:
+  - nintendo-gba
+  - nintendo-gb
+  - nintendo-gbc
+
+notes: |
+  Game Boy Advance emulator built around a recompiler. Game Boy and Game Boy
+  Color games run on a Gambatte core in the same library
+  (libretro/gb-gambatte.cpp). The tree also holds a standalone SDL2 app, off
+  by default (CMakeLists.txt:130). The core is armgba_libretro
+  (CMakeLists.txt:117).
+
+  GBA BIOS: with the armgba_bios option on its default, loadBios reads the
+  first 16384 bytes of gba_bios.bin from the system directory. A file that
+  is absent or shorter, or the open-source choice, runs the BIOS built into
+  the core (libretro/libretro.c:914-934, libretro/options.c:99-102,
+  src/gba.h:19, src/gba.c:162-169). No hash is checked.
+
+  Game Boy boot ROM: with the armgba_gb_boot_rom option on its default,
+  bootRom walks the names of the model in the system directory
+  (libretro/gb-gambatte.cpp:472-500, libretro/gb-gambatte.cpp:716-754).
+  Game Boy: gb_bios.bin, dmg_boot.bin. Game Boy Pocket: mgb_boot.bin. Game
+  Boy Color: gbc_bios.bin, cgb_boot.bin. Game Boy Advance: cgb_agb_boot.bin,
+  cgb_agb0_boot.bin, agb_boot.bin, then gbc_bios.bin and cgb_boot.bin, which
+  count only at 2304 bytes with CRC32 41884e46. At most 2305 bytes of a file
+  are read (libretro/gb-gambatte.cpp:443-452). The first file holding the
+  Nintendo logo wins, else the first other file under a name of the model's
+  own (libretro/gb-gambatte.cpp:456-463). With none, or with the open-source
+  choice, the boot ROM built into the core runs, and the Off choice starts
+  the game in the state a boot ROM leaves (libretro/libretro.c:667,
+  libretro/libretro.c:743). The model comes from the armgba_gb_model option,
+  Auto reading the cartridge header (libretro/libretro.c:742).
+
+groups:
+  agb-boot:
+    required: false
+
+files:
+  - name: "gba_bios.bin"
+    system: nintendo-gba
+    required: false
+    hle_fallback: true
+    min_size: 16384
+    validation: [size]
+    description: "Game Boy Advance BIOS"
+    note: "Only the first 16384 bytes are read. The core's own BIOS runs without it."
+    source_ref: "libretro/libretro.c:914-934"
+
+  - name: "gb_bios.bin"
+    system: nintendo-gb
+    required: false
+    hle_fallback: true
+    aliases: ["dmg_boot.bin"]
+    description: "Game Boy boot ROM"
+    source_ref: "libretro/gb-gambatte.cpp:472-500"
+
+  - name: "mgb_boot.bin"
+    system: nintendo-gb
+    required: false
+    hle_fallback: true
+    description: "Game Boy Pocket boot ROM"
+    source_ref: "libretro/gb-gambatte.cpp:472-500"
+
+  - name: "gbc_bios.bin"
+    system: nintendo-gbc
+    group:
+      agb-boot: 4
+    hle_fallback: true
+    aliases: ["cgb_boot.bin"]
+    description: "Game Boy Color boot ROM"
+    note: "Read for the Game Boy Color model. The Game Boy Advance model takes it last, and only at 2304 bytes with CRC32 41884e46."
+    source_ref: "libretro/gb-gambatte.cpp:472-500"
+
+  - name: "cgb_agb_boot.bin"
+    system: nintendo-gbc
+    group: agb-boot
+    priority: 1
+    hle_fallback: true
+    description: "Game Boy Color boot ROM of the Game Boy Advance"
+    source_ref: "libretro/gb-gambatte.cpp:472-500"
+
+  - name: "cgb_agb0_boot.bin"
+    system: nintendo-gbc
+    group: agb-boot
+    priority: 2
+    hle_fallback: true
+    description: "Game Boy Color boot ROM of the first Game Boy Advance revision"
+    source_ref: "libretro/gb-gambatte.cpp:472-500"
+
+  - name: "agb_boot.bin"
+    system: nintendo-gbc
+    group: agb-boot
+    priority: 3
+    hle_fallback: true
+    description: "Game Boy Color boot ROM of the Game Boy Advance, under the name SameBoy uses"
+    source_ref: "libretro/gb-gambatte.cpp:472-500"

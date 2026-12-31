@@ -1,0 +1,54 @@
+emulator: "MakeCode Arcade"
+type: libretro
+core_classification: game_engine
+source: "https://github.com/whmzsu/makecode-arcade-libretro"
+upstream: "https://github.com/microsoft/pxt-common-packages"
+profiled_date: "2026-12-30"
+source_commit: "8255b18bd7cb283a42ad7d5f3f7860d318285870"
+upstream_commit: "f5af667c23fdee5609b69d9b0a9c71b64d6b1af1"
+core_version: "0.3.12"
+version_basis:
+  kind: file
+  path: "core/src/libretro_core.cpp"
+  pattern: 'kCoreVersion = "([^"]+)"'
+display_name: "MakeCode Arcade"
+cores:
+  - "makecode_arcade"
+systems:
+  - microsoft-makecode-arcade
+
+notes: |
+  Runs MakeCode Arcade games compiled to .pxt64 bytecode images in the pxt
+  virtual machine. The C++ runtime under runtime/pxtapp is taken from
+  microsoft/pxt-common-packages (libs/core---vm, base, settings---files,
+  screen---ext, mixer---ext) with the patches of this project, and is built
+  into the core. The game engine itself is part of each bytecode image. The
+  core reports the library name MakeCode Arcade (route B).
+  ref: core/sources.mk:21-32, core/src/libretro_core.cpp:422-429
+
+  The image comes from the frontend as memory, is checked section by
+  section and handed to the VM as a buffer. The VM entry point that opens an
+  image by file name is never called. There is no firmware and no boot
+  image: the VM is the machine.
+  ref: core/src/libretro_core.cpp:491-506, core/src/libretro_core.cpp:542-545,
+       core/src/vm_host.cpp:76-85, core/src/vm_host.cpp:138-168,
+       runtime/pxtapp/core---vm/vmload.cpp:269-279
+
+  The VM data directory is makecode_arcade under the save directory, or
+  under the system directory when the frontend gives no save directory, or
+  makecode_arcade_data in the working directory. The core creates it. The
+  VM keeps the settings a game stores in settings-v0 below it, one folder
+  per program and one file per key, and writes mca_trace.log there. Nothing
+  in it is a file to obtain.
+  ref: core/src/libretro_core.cpp:478-487, runtime/pxtapp/core---vm/vmcache.cpp:50-66,
+       runtime/pxtapp/settings---files/settings.cpp:84-116,
+       runtime/pxtapp/core---vm/scheduler.cpp:190-216
+
+  A Switch build made with MCA_NX_DIAG=1 reads a digit from
+  sdmc:/switch/mca_mode.txt to mute the video or audio path. The option is
+  off in the normal build, which only writes sdmc:/switch/mca_boot.log.
+  ref: core/src/nx_diag.cpp:65-72, core/src/nx_diag.cpp:105-117, core/Makefile:175-182
+
+exclusion_note: "The system directory only holds the VM data folder when the frontend gives no save directory, and the core creates it (core/src/libretro_core.cpp:478-487)."
+
+files: []

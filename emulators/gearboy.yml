@@ -3,13 +3,13 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/drhelius/Gearboy"
 upstream: "https://github.com/drhelius/Gearboy"
-profiled_date: "2026-11-09"
-source_commit: "c2beeea6e202a41f796c4026fa0caaee1b904662"
-core_version: "3.8.20-11-gc2beeea"
+profiled_date: "2026-12-30"
+source_commit: "cb251628146d40d4c493c61ef8ad21dd9826ddda"
+core_version: "3.8.24-7-gcb25162"
 version_basis:
   kind: tag
-  tag: "3.8.20"
-  distance: 11
+  tag: "3.8.24"
+  distance: 7
 display_name: "Nintendo - Game Boy / Color / Super Game Boy (Gearboy)"
 cores:
   - gearboy
@@ -41,7 +41,7 @@ files:
     required: false
     hle_fallback: true
     validation: [size]
-    source_ref: "platforms/libretro/libretro.cpp:1036-1045, platforms/libretro/libretro.cpp:474-479"
+    source_ref: "platforms/libretro/libretro.cpp:1072-1081, platforms/libretro/libretro.cpp:480-485, platforms/libretro/libretro.cpp:384-391"
 
   - name: cgb_boot.bin
     description: Game Boy Color bootrom
@@ -49,7 +49,7 @@ files:
     required: false
     hle_fallback: true
     validation: [size]
-    source_ref: "platforms/libretro/libretro.cpp:1047-1056, platforms/libretro/libretro.cpp:475-480"
+    source_ref: "platforms/libretro/libretro.cpp:1083-1092, platforms/libretro/libretro.cpp:481-486, platforms/libretro/libretro.cpp:384-391"
 
   - name: "SGB1.sfc"
     system: nintendo-sgb
@@ -60,7 +60,7 @@ files:
     required: false
     hle_fallback: true
     note: "Tried first. Any of the four known dumps loads under this name, the 512 KiB SGB2 one included. Read only with Super Game Boy mode on and a single instance."
-    source_ref: "platforms/libretro/libretro.cpp:447-467, platforms/libretro/libretro.cpp:879-885, src/SGB.cpp:38-44, src/SGB.cpp:200-223"
+    source_ref: "platforms/libretro/libretro.cpp:453-473, platforms/libretro/libretro.cpp:909-915, src/SGB.cpp:38-44, src/SGB.cpp:200-223"
 
   - name: "SGB2.sfc"
     system: nintendo-sgb
@@ -71,4 +71,4 @@ files:
     required: false
     hle_fallback: true
     note: "Tried when SGB1.sfc is absent or refused. Any of the four known dumps loads under this name."
-    source_ref: "platforms/libretro/libretro.cpp:447-467, src/SGB.cpp:38-44, src/SGB.cpp:200-223"
+    source_ref: "platforms/libretro/libretro.cpp:453-473, src/SGB.cpp:38-44, src/SGB.cpp:200-223"

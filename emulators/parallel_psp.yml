@@ -1,0 +1,79 @@
+emulator: "ParaLLEl PSP"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/libretro-fork/parallel-psp"
+upstream: "https://github.com/hrydgard/ppsspp"
+profiled_date: "2026-12-30"
+source_commit: "cb182bd428e45d4da8ad7027e798d5d1d7947140"
+upstream_commit: "13c1773bc24e97a2ca7bd4362b12b8859a6f71a3"
+core_version: "v1.20.4-2460-g13c1773"
+version_basis:
+  kind: tag
+  repo: upstream
+  tag: "v1.20.4"
+  distance: 2460
+display_name: "Sony - PlayStation Portable (ParaLLEl PSP)"
+cores:
+  - "parallel_psp"
+systems: [sony-psp]
+
+pack_structure:
+  libretro: "PPSSPP"
+
+data_directories:
+  - ref: ppsspp-assets
+    destination: ""
+    source_ref: "source libretro/libretro.cpp:1105-1111, source Common/File/VFS/Asset.c:36-57"
+
+notes: |
+  A libretro core built from PPSSPP. The tree builds the core alone,
+  parallel_psp_libretro, which reports the library name PPSSPP. Content is an
+  ELF, ISO, CSO, PRX, PBP or CHD. No firmware file is read from the system
+  directory.
+  ref: source libretro/Makefile:56, source libretro/libretro.cpp:1178-1185
+
+  The assets are read from <system>/PPSSPP/: compat.ini, ppge_atlas.zim and
+  ppge_atlas.meta, lang/<language>.ini, the texture shaders of shaders/,
+  flash0/font/, infra-dns.json and adhoc-servers.json. The core warns that
+  core system files are missing when compat.ini is not there.
+  ref: source libretro/libretro.cpp:1105-1150, source Common/File/VFS/Asset.c:36-57,
+       source Core/CompatFlags.c:215-239, source Common/Data/Text/Translate.c:163-185,
+       source GPU/Common/TextureShaderInfo.c:90-100, source Core/HLE/InfraDNS.c:349-359,
+       source Core/HLE/AdhocServer.c:891-905
+
+  The memory stick is the save directory, and the NAND is PSP/NAND/ on it,
+  flash0 and flash1. When a game is started, a disc that carries a firmware
+  updater newer than the firmware in the NAND has it unpacked there, and a
+  NAND with no kernel module is filled the same way.
+  ref: source libretro/libretro.cpp:1112, source Core/Util/Path.c:56-70,
+       source Core/System.c:166-189, source Core/System.c:314-319,
+       source Core/Util/Updater.c:56-57, source Core/Util/Updater.c:951-982
+
+  A system font is taken from the game disc, then from ms0:/PSP/flash0/font/
+  when that folder exists, else from flash0:/font/ of the NAND, then from
+  flash0/font/ of the assets. When the NAND lacks a font of the game's
+  firmware, the fonts of the disc's updater are unpacked into it and the
+  core's own sceFont is used in place of the disc's. flash0:/kd/libmp4.prx,
+  mp4msv.prx and mpeg.prx of the NAND replace the core's own modules when
+  they are there.
+  ref: source Core/HLE/sceFont.c:78-107, source Core/HLE/sceFont.c:468-539,
+       source Core/HLE/HLE.c:351-386
+
+files:
+  - name: "ppge_atlas.zim"
+    path: "PPSSPP/ppge_atlas.zim"
+    required: false
+    size: 666530
+    sha1: "30a33f3651f8e1b0967a5dfe6ff714baebcce41a"
+    description: "Texture atlas of the system dialogs, the on-screen keyboard and the save and load screens"
+    note: "The core logs an error and draws no dialog without it. Hashes of assets/ppge_atlas.zim in the tree at the pin."
+    source_ref: "source Core/Util/PPGeDraw.c:385-398, source Common/Data/Format/ZIMLoad.c:110-120, source assets/ppge_atlas.zim"
+
+  - name: "ppge_atlas.meta"
+    path: "PPSSPP/ppge_atlas.meta"
+    required: false
+    size: 50242
+    sha1: "ab398f667d6fd778859307c105fe16388b8fdf63"
+    description: "Glyph and image positions of the dialog atlas"
+    note: "Read after ppge_atlas.zim. An error is logged without it and the dialogs have no layout. Hashes of assets/ppge_atlas.meta in the tree at the pin."
+    source_ref: "source Core/Util/PPGeDraw.c:400-403, source assets/ppge_atlas.meta"

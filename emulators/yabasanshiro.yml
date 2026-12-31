@@ -84,13 +84,9 @@ notes: |
   YabauseInit. The MPEG card and ROM cartridge paths stay empty, so no
   other firmware is read.
 
-  ROCKNIX passes -b with the first of saturn_bios.bin, sega_101.bin,
-  mpr-17933.bin, mpr-18811-mx.ic1, mpr-19367-mx.ic1 and stvbios.zip found
-  under its BIOS folder when its use_hlebios setting is 1
-  (ROCKNIX projects/ROCKNIX/packages/emulators/standalone/yabasanshiro-sa/scripts/start_yabasanshiro.sh:80-91).
   AmberELEC passes saturn_bios.bin from its BIOS folder unless HLE is
   selected (AmberELEC packages/games/emulators/yabasanshiroSA/yabasanshiro.sh:63-70).
-  Both build the pi4-update tip and patch the home directory to
+  It builds the pi4-update tip and patches the home directory to
   /storage/.config/yabasanshiro.
 
 groups:

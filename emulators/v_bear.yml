@@ -1,0 +1,89 @@
+emulator: "V-Bear"
+type: libretro
+core_classification: official_port
+source: "https://github.com/PSGM-Romhacking/v-bear"
+upstream: "https://github.com/PSGM-Romhacking/v-bear"
+profiled_date: "2026-12-30"
+source_commit: "67dc79e2afad3b7baeca53a1be6252eb068d3945"
+upstream_commit: "67dc79e2afad3b7baeca53a1be6252eb068d3945"
+core_version: "0.6.0"
+version_basis:
+  kind: file
+  path: "Cargo.toml"
+  pattern: 'version = "([^"]+)"'
+display_name: "Funtech - Super A'Can (V-Bear)"
+cores:
+  - "v_bear"
+systems:
+  - supracan
+found_by: content
+
+notes: |
+  A Funtech Super A'Can emulator in Rust. The same workspace builds the
+  desktop application (crates/v-bear) and the libretro core
+  (crates/v-bear-libretro), whose version is the workspace package version
+  (crates/v-bear-libretro/src/lib.rs:324).
+
+  The core needs four boot files, all marked required, and retro_load_game
+  fails while one is missing.
+  ref: crates/v-bear-core/src/core.rs:52-57, crates/v-bear-libretro/src/lib.rs:397-401
+
+  system_files looks in <system>/supracan, <system>/superacan,
+  <system>/SuperAcan and then the system directory itself. In each folder it
+  reads every regular file of at most 16 MiB: a loose file whose size is
+  4096, 8192 or 16 bytes, and the members of every .zip and .7z that are at
+  most 8192 bytes. Each one goes to the first free slot whose CRC32 it has.
+  File and archive names are never read, so the sets MAME names
+  supracan.zip and umc6650.zip serve as they are.
+  ref: crates/v-bear-libretro/src/lib.rs:415, crates/v-bear-libretro/src/lib.rs:440-445,
+       crates/v-bear-libretro/src/lib.rs:450-499
+
+  The 68000 boot ROM is taken in either byte order: the core swaps its words
+  when the reset vectors do not read as a stack in work RAM and an entry
+  point.
+  ref: crates/v-bear-core/src/bios.rs:39-56
+
+  The content is one file, or every member of a .zip or .7z joined largest
+  first.
+  ref: crates/v-bear-libretro/src/lib.rs:264-297
+
+files:
+  - name: "internal_68k.bin"
+    path: "supracan/internal_68k.bin"
+    system: supracan
+    required: true
+    size: 4096
+    crc32: "8d575662"
+    validation: [size, crc32]
+    description: "68000 internal boot ROM"
+    source_ref: "crates/v-bear-core/src/core.rs:53, crates/v-bear-core/src/bios.rs:11, crates/v-bear-libretro/src/lib.rs:450-499"
+
+  - name: "internal_6502_1.bin"
+    path: "supracan/internal_6502_1.bin"
+    system: supracan
+    required: true
+    size: 8192
+    crc32: "fc9fb05f"
+    validation: [size, crc32]
+    description: "65C02 sound boot image, first half"
+    source_ref: "crates/v-bear-core/src/core.rs:54, crates/v-bear-core/src/bios.rs:12, crates/v-bear-libretro/src/lib.rs:450-499"
+
+  - name: "internal_6502_2.bin"
+    path: "supracan/internal_6502_2.bin"
+    system: supracan
+    required: true
+    size: 8192
+    crc32: "bf950ab7"
+    validation: [size, crc32]
+    description: "65C02 sound boot image, second half"
+    source_ref: "crates/v-bear-core/src/core.rs:55, crates/v-bear-core/src/bios.rs:13, crates/v-bear-libretro/src/lib.rs:450-499"
+
+  - name: "umc6650.bin"
+    path: "supracan/umc6650.bin"
+    system: supracan
+    required: true
+    size: 16
+    crc32: "0ba78597"
+    validation: [size, crc32]
+    description: "UM6650 lockout key"
+    source_ref: "crates/v-bear-core/src/core.rs:56, crates/v-bear-core/src/bios.rs:14, crates/v-bear-libretro/src/lib.rs:450-499"

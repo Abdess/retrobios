@@ -1,0 +1,87 @@
+emulator: "Gloopy"
+type: libretro
+core_classification: community_fork
+source: "https://github.com/seriamaugenlicher/gloopy"
+upstream: "https://github.com/LoopyMSE/LoopyMSE"
+profiled_date: "2026-12-30"
+source_commit: "a87f853d219d96f2b19374a8793df5c0d9e03af3"
+upstream_commit: "ad685455b025d819d275edc84e659950458bd06a"
+core_version: "1.4.1"
+version_basis:
+  kind: file
+  path: "libretro.cpp"
+  pattern: '#define CORE_VERSION "([^"]+)"'
+display_name: "Casio - Loopy (Gloopy)"
+cores:
+  - "gloopy"
+systems:
+  - casio-loopy
+
+notes: |
+  Casio Loopy core, a hard fork of LoopyMSE made for libretro. The fork
+  compiles in a replacement BIOS and a replacement sound bank written by its
+  author, so the core starts with no file. The build adds the short commit
+  hash to the version string.
+  ref: libretro.cpp:53-58, libretro.cpp:1218-1233
+
+  retro_load_game reads the system and save directories, then looks for
+  loopy_bios.bin and loopy_soundbios.bin in this order: the system
+  directory, its loopy subfolder, the folder of the content, its loopy
+  subfolder. A file is used only when its size and CRC32 are those of the
+  original. Any other file is logged and the search goes on. With no
+  verified file, or when the BIOS option is set to built-in, the compiled-in
+  replacement is used.
+  ref: libretro.cpp:651-665, libretro.cpp:1128-1171, libretro.cpp:1174-1191
+
+  A save state runs only with the BIOS it was made with, both CRC32 being
+  stored in it. The core keeps the other BIOS image at hand for that.
+  ref: libretro.cpp:1235-1243, src/core/system.cpp:180-204
+
+  The expansion sound chip of Wanwan Aijou Monogatari plays .wav files read
+  from a pcm folder beside the content, taken in name order, sample n being
+  the n-th file.
+  ref: libretro.cpp:1307-1311, src/expansion/msm665x/msm665x.cpp:64-92,
+       src/expansion/msm665x/msm665x.cpp:165-175
+
+  Printed seals are written as PNG files to the save directory, or to the
+  system directory when the frontend gives no save directory.
+  ref: libretro.cpp:469-478
+
+  Upstream LoopyMSE is a standalone SDL emulator that requires bios.bin and
+  reads soundbios.bin, both named in its configuration file and checked by
+  nothing. The fork renamed the files and added the built-in images and the
+  check.
+  ref: src/sdl/options.cpp:146-147, src/sdl/main.cpp:444-478
+
+files:
+  - name: "loopy_bios.bin"
+    path: "loopy_bios.bin"
+    description: "Casio Loopy BIOS"
+    required: false
+    hle_fallback: true
+    size: 32768
+    crc32: "8c57ff9f"
+    validation: [size, crc32]
+    source_ref: "src/core/system.h:9, src/core/memory.h:11, libretro.cpp:1128-1171, libretro.cpp:1230-1231"
+    note: "Also read from a loopy subfolder and from the folder of the content."
+
+  - name: "loopy_soundbios.bin"
+    path: "loopy_soundbios.bin"
+    description: "Casio Loopy sound ROM (LSI352)"
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "8f51fa17"
+    validation: [size, crc32]
+    source_ref: "src/core/system.h:10, src/sound/sound.h:54, libretro.cpp:1128-1171, libretro.cpp:1232-1233"
+    note: "Also read from a loopy subfolder and from the folder of the content."
+
+  - name: "pcm/"
+    type: directory
+    path: "pcm/"
+    description: "Wanwan Aijou Monogatari expansion samples (.wav)"
+    required: false
+    category: game_data
+    load_from: content_dir
+    source_ref: "libretro.cpp:1307-1311, src/expansion/msm665x/msm665x.cpp:64-92"
+    note: "The samples are not part of the cartridge ROM. Without them the expansion chip is silent."

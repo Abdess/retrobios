@@ -1,0 +1,79 @@
+emulator: "Vita3K+"
+type: standalone
+core_classification: enhanced_fork
+source: "https://github.com/nckstwrt/Vita3K-Plus"
+source_branch: "all-enhancements"
+upstream: "https://github.com/Vita3K/Vita3K"
+profiled_date: "2026-12-30"
+source_commit: "5581fb1151451fbedc64265d01742483908b87b4"
+upstream_commit: "5b040dc4a6373ccecfaeeaaf817ba0edb8241edd"
+pin_frozen: "ROCKNIX 20261202 builds this revision, tagged v1.4-Corrected. Later commits of the fork are not part of that build."
+pin_build:
+  - platform: rocknix
+    repo: "https://github.com/ROCKNIX/distribution"
+    revision: "20261202"
+    path: "projects/ROCKNIX/packages/emulators/standalone/vita3kplus-sa/package.mk"
+    variable: PKG_VERSION
+    value: "5581fb1151451fbedc64265d01742483908b87b4"
+core_version: "v1.4"
+version_basis:
+  kind: file
+  path: "vita3k/CMakeLists.txt"
+  pattern: 'set\(VITA3K_APP_VER_HI (\d+)\)\nset\(VITA3K_APP_VER_MID (\d+)\)\nset\(VITA3K_APP_VER_LO \d+\)'
+  format: "v{1}.{2}"
+display_name: "Sony - PlayStation Vita (Vita3K+)"
+cores:
+  - "vita3kplus"
+  - "vita3kplus-sa"
+systems:
+  - sony-playstation-vita
+
+notes: |
+  Fork of Vita3K with a Qt interface, kept on the all-enhancements branch.
+
+  Firmware is installed, not read at run time. The code names no file: a
+  package comes from the --firmware option, from the Install Firmware
+  dialog or from a .pup dropped on the window (vita3k/config/src/config.cpp:364,
+  vita3k/main.cpp:201-206, vita3k/gui-qt/src/firmware_install_dialog.cpp:43-61,
+  vita3k/gui-qt/src/main_window.cpp:716-726). install_pup accepts a file
+  starting with SCEUF, decrypts its packages with the keys compiled into
+  the emulator and extracts os0, vs0, sa0 and pd0 into the Vita storage
+  folder (vita3k/packages/src/pup.cpp:107-123, vita3k/packages/src/pup.cpp:260-314).
+  No hash is checked.
+
+  The firmware counts as installed when vs0 holds content, the font package
+  when sa0 does. With one missing, the window warns before a game starts
+  and lets the user go on (vita3k/app/src/app.cpp:46-48,
+  vita3k/app/src/app.cpp:154-164, vita3k/gui-qt/src/main_window.cpp:1114-1150).
+  Preloaded and system modules are read from vs0/sys/external, a preloaded
+  module that is absent is skipped and a system module that is absent fails
+  its load (vita3k/interface.cpp:661-694, vita3k/modules/module_parent.cpp:388-410,
+  vita3k/module/src/load_module.cpp:142-210). The registry template is
+  os0/kd/registry.db0 (vita3k/regmgr/src/regmgr.cpp:384-385) and the overlay
+  takes its fonts from sa0/data/font/pvf (vita3k/renderer/src/renderer.cpp:172-186).
+  Sony serves a third package, installed into pd0 the same way, that the
+  desktop window does not ask for.
+
+  shaders-builtin, data, translations and icons are build outputs read from
+  the static assets folder (vita3k/app/src/app_init.cpp:274-279,
+  vita3k/app/src/app_init.cpp:375-399).
+
+  ROCKNIX sets the static assets folder to /usr/config/vita3kplus, the Vita
+  storage folder to /storage/roms/psvita/vita3k and the configuration folder
+  to /storage/.config/vita3kplus
+  (ROCKNIX projects/ROCKNIX/packages/emulators/standalone/vita3kplus-sa/patches/001-set-paths.patch).
+  Its Start Vita3K+ tool passes each *.PUP of the vita3k folder under its
+  BIOS folder to --firmware, then renames it with an .installed suffix.
+
+files:
+  - name: "PSVUPDAT.PUP"
+    required: true
+    description: "PS Vita system firmware package"
+    note: "Installed into os0 and vs0. Without it the modules a game preloads from vs0/sys/external are skipped and its system modules fail to load. The name is Sony's, the code takes any path."
+    source_ref: "vita3k/packages/src/pup.cpp:260-314, vita3k/config/src/config.cpp:364, vita3k/app/src/app.cpp:154-164, vita3k/interface.cpp:661-694"
+
+  - name: "PSP2UPDAT.PUP"
+    required: false
+    description: "PS Vita font package"
+    note: "Installed into sa0. The window warns when sa0 is empty and starts the game on request. The name is Sony's, the code takes any path."
+    source_ref: "vita3k/packages/src/pup.cpp:260-314, vita3k/app/src/app.cpp:154-164, vita3k/renderer/src/renderer.cpp:172-186"

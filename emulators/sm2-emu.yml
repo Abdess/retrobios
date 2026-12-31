@@ -1,0 +1,131 @@
+emulator: "SM2-Emu (standalone)"
+type: standalone
+core_classification: other
+source: "https://github.com/Keisho-Emu/Keisho"
+upstream: "https://github.com/Keisho-Emu/Keisho"
+profiled_date: "2026-12-30"
+source_commit: "8bb80c157b294c1229bd8c1054d13f87daab52c0"
+pin_frozen: "Batocera, the only platform that ships it, builds the tag v0.9.59 of the repository under its former name dmanlfc/sm2-emu (Batocera package/batocera/emulators/sm2-emu/sm2-emu.mk:7-8 at batocera-44). Later releases, which rename the emulator Keisho, are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/sm2-emu/sm2-emu.mk"
+    variable: SM2_EMU_VERSION
+    value: "v0.9.59"
+core_version: "0.9.59"
+version_basis:
+  kind: file
+  path: "CMakeLists.txt"
+  pattern: 'project\(sm2-emu\s+VERSION\s+([0-9.]+)'
+display_name: "Sega - Model 1 / Model 2 (SM2-Emu standalone)"
+cores:
+  - "sm2-emu"
+built_by: [batocera]
+systems:
+  - sega-model1
+  - sega-model2
+
+notes: |
+  Sega Model 1 and Model 2 arcade emulator, release 0.9.59.
+
+  The game list is games.xml, installed with the emulator and looked for
+  in the working directory, beside the executable and in ../share/sm2-emu.
+  No game loads without it. It names every set, its parent and device
+  sets, the chips of each region and their CRC32. Translations are the .po
+  files of the lang folder installed beside it.
+  ref: src/rom/game_db.cpp:385-412, src/main.cpp:1173-1180,
+       src/CMakeLists.txt:499-504, src/osd/i18n.cpp:764-787
+
+  The content is a MAME set in .zip or .7z. A chip is found by its CRC32,
+  whatever the member is called. A clone that is short of chips also reads
+  <parent>.zip or .7z beside the content.
+  ref: src/rom/rom_loader.cpp:197-208, src/rom/rom_loader.cpp:703-738
+
+  The Model 1 games, Daytona USA, Desert Tank and Virtua Cop run the Z80
+  program of their I/O board. A set that does not carry it makes the loader
+  read the device set its entry names, model1io or model1io2, as .zip or
+  .7z beside the content. With the chip still missing the game does not
+  load.
+  ref: src/rom/game_db.cpp:612-624, src/rom/game_db.cpp:983,
+       src/rom/rom_loader.cpp:740-763, src/rom/rom_loader.cpp:801-812,
+       src/rom/rom_loader.cpp:845-857, src/hw/model1.cpp:168-198,
+       src/hw/model2_original.cpp:200-216
+
+  Settings are sm2-emu.ini in the folder --config names. Saves and
+  screenshots go to the folders the settings name, by default below the
+  data folder, save states below the saves and artwork beside the
+  settings file.
+  ref: src/main.cpp:895-899, src/core/config.cpp:326-347
+
+  Three kinds of image are the user's own and none is needed. A bezel is
+  <game>.png, <parent>.png or default.png in bezel_dir, by default
+  bezels/ beside the settings file. A gun crosshair is the same names,
+  with -p1 or -p2 first, in crosshair_dir, by default crosshairs/.
+  Replacement textures are read from textures/<game>/load/ below the
+  save folder.
+  ref: src/osd/gui.cpp:1647-1668, src/osd/gui.cpp:1691-1722,
+       src/main.cpp:337-341
+
+  Batocera starts sm2-emu with the path of the set, taken from its model1
+  or model2 ROM folder, and copies the calibrated saves of its own package
+  into the save folder when they are absent.
+  ref: Batocera python-src/batocera-launch/batocera_launch/emulators/sm2_emu.py:160-167,
+       Batocera python-src/batocera-launch/batocera_launch/emulators/sm2_emu.py:331-338
+
+files:
+  - name: "games.xml"
+    sha1: "a1eb7bf6a1f1b68058cc607c998ea8fc3d9bedb2"
+    size: 363120
+    required: true
+    bundled: true
+    description: "SM2-Emu game database"
+    note: "The data/games.xml of the emulator's own tree at the revision of the build, with LF line ends. The build installs it in share/sm2-emu."
+    source_ref: "src/rom/game_db.cpp:385-412, src/CMakeLists.txt:500-501"
+
+  - name: "lang/"
+    type: directory
+    path: "lang/"
+    required: false
+    bundled: true
+    description: "Interface translations, one <language>.po per language"
+    note: "The 43 .po files of data/lang, installed beside games.xml. Without the folder the interface stays in English."
+    source_ref: "src/osd/i18n.cpp:764-815, 575-582, src/CMakeLists.txt:502-504"
+
+  - name: "model1io.zip"
+    category: bios_zip
+    load_from: content_dir
+    systems: [sega-model1, sega-model2]
+    required: true
+    description: "Sega Model 1 I/O board device set"
+    note: "Named by vr, vformula, vf, swa and swaj on Model 1, by daytona and desert on Model 2, and by the daytona clones through their parent. Also read as model1io.7z. Read only when the game's own set does not carry the chip."
+    source_ref: "data/games.xml:1016, data/games.xml:1034-1035, data/games.xml:1721, data/games.xml:6514, data/games.xml:6531-6532, data/games.xml:6662, data/games.xml:6673-6674, data/games.xml:6729, src/rom/rom_loader.cpp:740-763"
+    contents:
+      - name: "epr-14869.25"
+        crc32: "6187cd7a"
+        description: "vr, vformula"
+      - name: "epr-14869b.25"
+        crc32: "2d093304"
+        description: "vf, swa, swaj"
+      - name: "epr-14869c.25"
+        crc32: "24b68e64"
+        description: "daytona and its clones, desert"
+
+  - name: "model1io2.zip"
+    category: bios_zip
+    load_from: content_dir
+    systems: [sega-model1, sega-model2]
+    required: true
+    description: "Sega Model 1 advanced I/O board device set"
+    note: "Named by wingwar and its clones and by netmerc on Model 1, and by vcop on Model 2. Also read as model1io2.7z. Read only when the game's own set does not carry the chip."
+    source_ref: "data/games.xml:5834, data/games.xml:5880-5881, data/games.xml:6889, data/games.xml:6906-6907, data/games.xml:7218, data/games.xml:7234-7235, src/rom/rom_loader.cpp:740-763"
+    contents:
+      - name: "epr-16891.6"
+        crc32: "a33f84d1"
+        description: "wingwar and its clones"
+      - name: "epr-17181.6"
+        crc32: "1add2b82"
+        description: "vcop"
+      - name: "epr-18021.6"
+        crc32: "5551837e"
+        description: "netmerc"

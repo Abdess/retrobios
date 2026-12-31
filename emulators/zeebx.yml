@@ -1,0 +1,65 @@
+emulator: Zeebx
+type: standalone + libretro
+core_classification: official_port
+source: "https://github.com/ZeebxTeam/zeebx-emu"
+upstream: "https://github.com/ZeebxTeam/zeebx-emu"
+profiled_date: "2026-12-31"
+source_commit: "2aea72c7dd82f98b6da654cc82416a14db8bebd5"
+pin_frozen: "The dArkOS core build script builds tag v0.6.0, this revision, with two rendering patches (rk3566_core_builds scripts/zeebx-lr.sh:23)."
+core_version: "0.6.0"
+version_basis:
+  kind: file
+  path: "frontends/libretro/Cargo.toml"
+  pattern: '^version\s*=\s*"([^"]+)"'
+display_name: "Zeebo (Zeebx)"
+cores:
+  - "zeebx"
+systems:
+  - zeebo
+standalone_directories:
+  - "$XDG_CONFIG_HOME/zeebx"
+  - "$HOME/.config/zeebx"
+
+notes: |
+  Zeebx is a Zeebo emulator by ZeebxTeam that reimplements the Qualcomm
+  BREW 4.0.2 platform, so no console firmware is read. Games load as .mod,
+  .zip or .7z. The repository builds a Qt desktop program and a libretro
+  core from the same engine.
+
+  The libretro core refuses the content when the frontend gives no save
+  directory. It keeps the device file system and the cache of extracted
+  packages in zeebx/aparelho and zeebx/cache under the system directory,
+  or under the save directory when no system directory is given, and the
+  saves in zeebx/saves under the save directory. The desktop program
+  keeps the same folders in its configuration directory.
+
+  The system font is tectoy.ttf in shared/fonts of the device file
+  system. When it is missing the core copies it there from a package
+  already extracted in its cache, or from the Z-Wheel package found in
+  the folder of the loaded content. A game that ships a .ttf of its own
+  draws with it. With no font, system text is not drawn.
+
+  MIDI music plays through the first .sf2 of the soundfonts folder of the
+  device file system, or through the one the zeebx_soundfont option names,
+  and through the built-in wavetable when there is none or when
+  zeebx_midi_backend is on timbres.
+
+files:
+  - name: "tectoy.ttf"
+    system: zeebo
+    path: "zeebx/aparelho/shared/fonts/tectoy.ttf"
+    standalone_path: "aparelho/shared/fonts/tectoy.ttf"
+    required: false
+    description: "Zeebo system font"
+    source_ref: "frontends/libretro/src/lib.rs:2466-2475 (save and system directories), src/storage.rs:85-101 (for_frontend), frontends/libretro/src/lib.rs:2569-2576 (prepare_system_font call), frontends/libretro/src/lib.rs:2753-2766 (prepare_system_font), src/loader/archive.rs:125-144 (system_font_in), src/loader/archive.rs:157-196 (install_package_font), src/machine/mod.rs:2210-2221 (console_font), src/machine/mod.rs:3461, src/session.rs:529 (desktop root), src/config.rs:64-84 (config_dir)"
+    note: "Taken from the Z-Wheel package: a zip member whose name ends in /tectoy.ttf, the first .ttf of a 7z, or tectoy.ttf beside an extracted module. The file is parsed as a font and no size or hash is read."
+
+  - name: "<soundfont>.sf2"
+    system: zeebo
+    path: "zeebx/aparelho/soundfonts/<soundfont>.sf2"
+    standalone_path: "aparelho/soundfonts/<soundfont>.sf2"
+    required: false
+    unsourceable: "user supplied, no canonical file"
+    description: "MIDI sample bank"
+    source_ref: "frontends/libretro/src/lib.rs:1930-1946 (banks_dir, banks_in_system_dir), frontends/libretro/src/lib.rs:2581-2585 (zeebx_soundfont), src/audio/soundfont.rs:191-196 (default_dirs), src/audio/soundfont.rs:213-228 (banks_in), src/audio/soundfont.rs:239-257 (first_bank), src/machine/mod.rs:2181-2204 (device_sound_bank), src/ui/running_game.rs:278 (desktop setting)"
+    note: "Any .sf2 name. The first in sorted order is used unless the option, the desktop setting or the ZEEBX_SOUNDFONT variable names a file. The libretro core searches the desktop folder after its own. The built-in wavetable plays the music without it."

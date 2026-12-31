@@ -1,0 +1,90 @@
+emulator: "Cub Spiele.Com"
+type: libretro
+core_classification: official_port
+source: "https://github.com/ONLYUSEmeFEET/cubspielecom-libretro"
+upstream: "https://github.com/ONLYUSEmeFEET/Cub-Spiele.Com"
+profiled_date: "2026-12-30"
+source_commit: "ea2af5b1506df4ffd1fdbb64c74fe70e7fb7b7db"
+upstream_commit: "98b9d7b95298c9e77c8e4a6e17bbefe246fc940c"
+core_version: "0.1.1"
+version_basis:
+  kind: file
+  path: "src/libretro.c"
+  pattern: '#define CORE_VERSION "([0-9.]+)"'
+display_name: "Tiger - Game.com (Cub Spiele.Com)"
+cores:
+  - "cubspielecom"
+systems:
+  - tiger-game-com
+
+groups:
+  internal-rom:
+    required: true
+  external-rom:
+    required: true
+
+notes: |
+  A Tiger Game.com core in C, ported by its author from Cub Spiele.Com, a
+  TypeScript application that fetches the two ROMs from its own tree
+  (upstream src/emulator/bios.ts:78-97). The core embeds nothing and reads
+  them from the system directory.
+
+  load_bios_from_system_dir looks for the internal ROM under four paths and
+  keeps the first it can read: gamecom/internal.bin, internal.bin,
+  gamecom/[BIOS] Tiger Game.com (USA) (Internal).tgc and the same name at
+  the root. The external ROM follows the same order with external.bin and
+  [BIOS] Tiger Game.com (USA) (External).tgc. The loose files are used only
+  when both were found. Otherwise the core opens gamecom.zip, then
+  gamecom/gamecom.zip, and takes the first member of 4096 bytes and the
+  first of 262144 bytes, stored or deflated. Member names are not read.
+  ref: source src/libretro.c:261-317, source src/zip_bios.c:203-285
+
+  Without both ROMs retro_load_game shows "Missing BIOS" and fails, with or
+  without a cartridge.
+  ref: source src/libretro.c:321-333, source src/libretro.c:600-602
+
+  No hash or size is checked on a loose file. An empty file counts as
+  absent, a short one is padded with 0xFF and bytes past 4096 or 262144 are
+  dropped. One byte of the external ROM is patched in memory when six bytes
+  at 0x7421 match.
+  ref: source src/libretro.c:235-259, source src/sm8521.c:806-830, source src/sm8521.h:159-160
+
+files:
+  - name: "internal.bin"
+    path: "gamecom/internal.bin"
+    aliases:
+      - "[BIOS] Tiger Game.com (USA) (Internal).tgc"
+    system: tiger-game-com
+    group: internal-rom
+    priority: 1
+    description: "SM8521 internal ROM"
+    note: "Read from gamecom/, then from the system directory root, under internal.bin first. Used only together with a loose external ROM."
+    source_ref: "source src/libretro.c:270-273, source src/libretro.c:283-293"
+
+  - name: "external.bin"
+    path: "gamecom/external.bin"
+    aliases:
+      - "[BIOS] Tiger Game.com (USA) (External).tgc"
+    system: tiger-game-com
+    group: external-rom
+    priority: 1
+    description: "Game.com external ROM (system software)"
+    note: "Read from gamecom/, then from the system directory root, under external.bin first. Used only together with a loose internal ROM."
+    source_ref: "source src/libretro.c:275-278, source src/libretro.c:283-293"
+
+  - name: "gamecom.zip"
+    path: "gamecom.zip"
+    category: bios_zip
+    system: tiger-game-com
+    group: [internal-rom, external-rom]
+    priority: 2
+    description: "Archive holding both ROMs"
+    note: "Opened when the loose pair is incomplete, at the system directory root and then as gamecom/gamecom.zip. Members are taken by uncompressed size, whatever their names. The archive holds at most 16 MiB."
+    source_ref: "source src/libretro.c:297-317, source src/zip_bios.c:203-285"
+    contents:
+      - name: "internal.bin"
+        description: "SM8521 internal ROM"
+        size: 4096
+      - name: "external.bin"
+        description: "Game.com external ROM (system software)"
+        size: 262144

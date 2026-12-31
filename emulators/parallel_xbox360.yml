@@ -1,0 +1,74 @@
+emulator: "ParaLLEl Xbox360"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/libretro-fork/parallel-xbox360"
+source_branch: "libretro"
+upstream: "https://github.com/has207/xenia-edge"
+profiled_date: "2026-12-30"
+source_commit: "53673afabd4d4a00c7d0223964a17a377e718e25"
+upstream_commit: "8dc77b091eb499d42fa0fb3ea9711d3270b54b88"
+core_version: "8dc77b0"
+version_basis:
+  kind: file
+  path: "upstream.version"
+  pattern: '\A([0-9a-f]{7,40})\s*$'
+display_name: "Microsoft - Xbox 360 (ParaLLEl Xbox360)"
+library_name: "ParaLLEl Xbox360"
+cores:
+  - "parallel_xbox360"
+systems:
+  - microsoft-xbox-360
+  - microsoft-xbox
+
+notes: |
+  A libretro core built from Xenia Edge, parallel_xbox360_libretro. Its
+  version is the Xenia Edge release named in upstream.version. Content is an
+  ISO, a XEX, a ZAR, an XCP or an M3U list of discs.
+  ref: source Makefile:19, source Makefile:119-128, source libretro/libretro.cpp:2145-2154
+
+  Everything the core keeps is under <system>/Xenia-Edge/: the storage root,
+  content/, cache/, config/<title id>.config.toml and xbl_profilename.txt,
+  which it creates with "Player" and reads to name the profile it creates.
+  The frame rate unlock list xenia_framerate_unlock.txt is compiled into the
+  core and written there when missing.
+  ref: source libretro/libretro.cpp:2103-2105, source libretro/libretro.cpp:1738-1754,
+       source libretro/libretro.cpp:1689-1735, source libretro/libretro_gamedb.cc:33-50,
+       source libretro/libretro_gamedb.cc:112-116, source src/xenia/kernel/xconfig.cc:103-109
+
+  An Xbox 360 game reads no system file. xboxkrnl, xam and xbdm are modules of
+  the core, and the XEX1 and XEX2 retail and devkit keys are constants. A
+  system title launched from a folder that holds xam.xex or $flash_xam.xex
+  has that module loaded from its own folder.
+  ref: source src/xenia/emulator.cc:304-316, source src/xenia/cpu/xex_module.cc:46-57,
+       source src/xenia/emulator.cc:649-672
+
+  The patches of the running title are compiled into the core and offered as
+  core options. A *.patch.toml in Xenia-Edge/patches/ is applied on top of
+  them when its title id and hash match.
+  ref: source src/xenia/patcher/patcher.cc:31-59, source src/xenia/patcher/patcher.cc:71-95,
+       source src/xenia/emulator.cc:300, source libretro/libretro.cpp:996-1012
+
+  A disc image that holds an original Xbox game, or an Xbox Original package,
+  starts through XeFu, the console's backward compatibility emulator, from
+  Xenia-Edge/xefu/. When xbox.xex is missing there the launch fails, the
+  folder is created and the missing file is logged.
+  ref: source src/xenia/emulator.cc:540-546, source src/xenia/emulator.cc:575-594,
+       source src/xenia/emulator.cc:688-716
+
+files:
+  - name: "xbox.xex"
+    path: "Xenia-Edge/xefu/xbox.xex"
+    system: microsoft-xbox
+    required: true
+    description: "XeFu launcher from the Compatibility folder of an Xbox 360 hard drive"
+    note: "Every original Xbox game starts through it, and it picks the XeFu build for the game. Tested with is_regular_file only."
+    source_ref: "source src/xenia/emulator.cc:117-118, source src/xenia/emulator.cc:703-716"
+
+  - name: "xefu/"
+    type: directory
+    path: "Xenia-Edge/xefu/"
+    system: microsoft-xbox
+    required: true
+    description: "Compatibility folder of an Xbox 360 hard drive: xbox.xex, the xefu*.xex builds and xefutitle*.xex"
+    note: "Mounted as \\Device\\Harddisk0\\SystemPartition\\Compatibility, where XeFu also writes its config.bin. A build that imports xefutitle.xex has it looked up beside the build as xefutitle followed by the build's suffix, then by that suffix without its trailing letters, then as xefutitle.xex. A build whose imports are missing fails to launch and the missing name is logged."
+    source_ref: "source src/xenia/emulator.cc:1416-1429, source src/xenia/emulator.cc:1381-1391, source src/xenia/cpu/xex_module.cc:758-783, source src/xenia/cpu/xex_module.cc:875-893, source src/xenia/kernel/xam/xam_info.cc:551-566"

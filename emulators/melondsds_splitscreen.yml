@@ -1,0 +1,87 @@
+emulator: "melonDS DS Splitscreen"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/lagunaturbia/melonds-ds-splitscreen"
+source_branch: "splitscreen"
+upstream: "https://github.com/JesseTG/melonds-ds"
+profiled_date: "2026-12-30"
+source_commit: "8cc67da796d7573c01181aad749813c1b371bad3"
+upstream_commit: "f394adbacb5722ee97c1b37c8064da9a25818310"
+pin_frozen: "RetroBat, the only platform that ships it, installs this release: its melondsds_splitscreen_libretro.dll (16 November 2026) is byte for byte the one of the project's release splitscreen-v1.1, the tag this commit carries. Later releases are not part of that package."
+core_version: "1.1"
+version_basis:
+  kind: file
+  path: "CMakeLists.txt"
+  pattern: 'string\(APPEND MELONDSDS_VERSION " \(Splitscreen ([0-9.]+)\)"\)'
+display_name: "Nintendo - DS (melonDS DS Splitscreen)"
+cores:
+  - "melondsds_splitscreen"
+built_by:
+  - retrobat
+systems:
+  - nintendo-ds
+
+notes: |
+  melonDS DS 1.4.0 with two to four Nintendo DS consoles in one window,
+  linked by local wireless. The library version reads 1.4.0 (Splitscreen
+  1.1). Every console runs in DS mode and a cartridge that needs a DSi is
+  refused.
+  ref: CMakeLists.txt:107-118, src/libretro/core/splitscreen.cpp:314-316,
+       src/libretro/core/splitscreen.cpp:361
+
+  The BIOS files are looked for in "{system}/melonDS DS Splitscreen/", the
+  subdirectory named after the core, then in the system directory itself. A
+  file whose size is not the expected one is rejected.
+  ref: src/libretro/environment.cpp:69, src/libretro/environment.cpp:662-677,
+       src/libretro/config/console.cpp:1090-1137
+
+  With BIOS/Firmware Mode on Native the firmware named by the DS Firmware
+  option is loaded from the system directory, and bios7.bin and bios9.bin
+  are read only beside a native firmware. Otherwise, or when one of them
+  fails, a generated firmware and FreeBIOS are used.
+  ref: src/libretro/config/console.cpp:339-367, src/libretro/config/console.cpp:382-388,
+       src/libretro/config/console.cpp:408-412
+
+  Multi-Card gives every console the cartridge and runs on the built-in
+  files. Download Play gives it to player 1 only: the other consoles boot
+  the firmware menu, so the mode stops with an error unless the native
+  BIOS files and a bootable firmware are loaded.
+  ref: src/libretro/core/splitscreen.cpp:372-385
+
+  The firmware has no fixed name. The core lists every file of the system
+  directory and of its subdirectory that has a firmware size and header as
+  a value of the DS Firmware option.
+  ref: src/libretro/config/config.cpp:978-1006, src/libretro/config/constants.cpp:102-141
+
+  RetroBat sets the DS Firmware option to firmware.bin and BIOS/Firmware
+  Mode to Built-In unless its built-in BIOS setting is turned off.
+  ref: RetroBat emulatorLauncher/Generators/LibRetro.CoreOptions.cs:5147-5160
+
+files:
+  - name: "bios7.bin"
+    system: nintendo-ds
+    description: "ARM7 BIOS"
+    required: false
+    hle_fallback: true
+    size: 16384
+    validation: [size]
+    note: "Needed for Download Play."
+    source_ref: "src/libretro/config/config.hpp:326, src/libretro/config/console.cpp:382, src/libretro/config/console.cpp:1090-1137, vendor/melonds/src/MemConstants.h:31"
+
+  - name: "bios9.bin"
+    system: nintendo-ds
+    description: "ARM9 BIOS"
+    required: false
+    hle_fallback: true
+    size: 4096
+    validation: [size]
+    note: "Read only when bios7.bin loaded. Needed for Download Play."
+    source_ref: "src/libretro/config/config.hpp:325, src/libretro/config/console.cpp:383, src/libretro/config/console.cpp:1090-1137, vendor/melonds/src/MemConstants.h:30"
+
+  - name: "firmware.bin"
+    system: nintendo-ds
+    description: "NDS firmware image"
+    required: false
+    hle_fallback: true
+    note: "Any file name: the core offers every file of 131072, 262144 or 524288 bytes with a valid firmware header and the user picks one. A generated firmware is used otherwise. Download Play needs a bootable one."
+    source_ref: "src/libretro/config/console.cpp:339-367, src/libretro/config/console.cpp:1139-1150, src/libretro/config/constants.cpp:102-141, src/libretro/config/constants.hpp:296"

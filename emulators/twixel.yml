@@ -1,0 +1,41 @@
+emulator: Twixel
+type: libretro
+core_classification: pure_libretro
+upstream: "https://github.com/RetroDECK/components"
+profiled_date: "2026-12-31"
+core_version: "1.0.0"
+version_basis:
+  kind: package
+  url: "https://github.com/RetroDECK/components/raw/e7cae558676283f3d2a5da79d6f3819d168aa701/retroarch/rd_assets/rd_extras/twixel-libretro-linux-x86_64/core/twixel_libretro.so"
+  artifact: "twixel_libretro.so (sha256 b1144c4482bf97e2), library_version string at 0x96c31e"
+display_name: "2-XL (Twixel)"
+built_by:
+  - retrodeck
+cores:
+  - "twixel"
+systems:
+  - 2-xl
+
+notes: |
+  Twixel emulates the 2-XL talking robot toy and its four-track cassettes.
+  Its source is not published. The core ships as a prebuilt x86_64 library
+  in the RetroDECK components repository (branch cooker, commit e7cae558),
+  which copies it into the RetroArch cores folder, and the RetroDECK build
+  of ES-DE launches it for the 2-xl system.
+
+  What follows was read in twixel_libretro.so (sha256 b1144c4482bf97e2,
+  10169200 bytes, stripped) and in the twixel_libretro.info beside it. The
+  library reports Twixel 1.0.0 and the extensions zip and folder. A
+  cassette is a zip file or a folder holding four MP3 tracks, with an
+  optional front.jpg, front.jpeg or front.png cover, a buttonoverlay image
+  and a metadata.json. The zip is read by the miniz code linked in, and
+  the robot artwork and the fonts are part of the library.
+
+  No call to the environment callback asks for the system directory, the
+  core assets directory or the save directory: as a first argument, 9 and
+  30 are loaded once each, as message numbers of the window probe log
+  (0x81e69, 0x821e2), and 31 never. The remaining file calls open
+  /proc/self/maps, /proc/self/fd and /sys/class/drm to size the host
+  window. The .info declares no firmware. No BIOS or system file is read.
+
+files: []

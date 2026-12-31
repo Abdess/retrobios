@@ -3,14 +3,14 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/drhelius/Geartowns"
 upstream: "https://github.com/drhelius/Geartowns"
-profiled_date: "2026-11-09"
-source_commit: "0b3ee180c3d0405cac29f6b2587bc9e458664504"
+profiled_date: "2026-12-30"
+source_commit: "320a110f9677dc080d7003a7a03574027069a498"
 prose_written_at: "0b3ee180c3d0405cac29f6b2587bc9e458664504"
-core_version: "1.0.6-3-g0b3ee18"
+core_version: "1.0.16"
 version_basis:
   kind: tag
-  tag: "1.0.6"
-  distance: 3
+  tag: "1.0.16"
+  distance: 0
 display_name: "Fujitsu - FM Towns (Geartowns)"
 cores:
   - "geartowns"
@@ -21,35 +21,39 @@ notes: |
   FM Towns emulator by Ignacio Sanchez (drhelius). The same tree builds the
   desktop application and the libretro core (platforms/libretro). The core
   emulates the Model 1/2, 1F/2F, 10F/20F, II CX, UX, UG, HG, HR, UR, ME, MA,
-  MX, MF/Fresh and the Marty, the HC being listed but not emulated
-  (src/system/machine_profiles.h:120-134, `emulated` field). The version
-  string is `git describe` at build time (platforms/libretro/Makefile:369-371).
+  MX, MF/Fresh, HC, EA/Fresh T, Fresh E/ES/ET, Fresh FS/FT and the Marty
+  (src/system/machine_profiles.h:119-136, `emulated` field). The version
+  string is `git describe` at build time (platforms/libretro/Makefile:392-393).
 
   retro_load_game() fails when load_bios() finds no firmware
-  (platforms/libretro/libretro.cpp:818-822). load_bios() searches
+  (platforms/libretro/libretro.cpp:974-978). load_bios() searches
   system/geartowns first, then the system directory itself, each time
   accepting first only a set made for the selected model and then any set
-  (platforms/libretro/libretro.cpp:937-964). Firmware::FindSources() takes
+  (platforms/libretro/libretro.cpp:1107-1134). Firmware::FindSources() takes
   as candidates the folder itself, every direct subfolder and every .zip in
   it (src/media/firmware.cpp:288-348). Folder and zip names are free. A
   candidate counts only when the System, OS, Font and Dictionary ROMs are all
   present at the right size, and the CRC32 of its System ROM names the set
-  (src/media/firmware.cpp:377-416, src/media/firmware.h:115-125).
+  (src/media/firmware.cpp:377-416, src/media/firmware.h:115-126).
 
-  Six sets are known (src/media/firmware.h:115-125): fmtowns (Model 1/2),
+  Six sets are known (src/media/firmware.h:115-126): fmtowns (Model 1/2),
   freetowns (Free FM Towns Project replacement ROMs, used by the Model 1/2),
   fmtownsux (UX, also used by 1F/2F, 10F/20F, CX and UG), fmtmarty (Marty),
   fmtownshr (HR, also used by the HG and UR) and the V10 set (made for the
-  MF/Fresh and MX, also used by the HG, UR, ME and MA). The V10 set is read
-  from the MAME fmtownsftv files or from the single MX mask ROM. On Auto the
+  MF/Fresh and MX, also used by the HG, UR, ME, MA, HC, EA/Fresh T, Fresh E
+  and Fresh FS). The V10 set is read from the MAME fmtownsftv files or from
+  the single MX mask ROM, the Marty set from the two MAME fmtmarty mask ROMs
+  or from the separate files of MAME fmtmarty2. On Auto the
   model comes from the game database and falls back to the Model 1/2 or to
   the first model in release order that has a set made for it or accepted by
-  it (src/geartowns_core.cpp:2088-2142, src/geartowns_core.cpp:2238-2243). A
+  it (src/geartowns_core.cpp:2452-2510, src/geartowns_core.cpp:2630-2635). A
+  title the database marks as a 486 one goes to the HR when its own model
+  has no such set and the HR has one (src/geartowns_core.cpp:2476-2478). A
   1.44 MB floppy (2HD at 300 rpm) inserted on Auto replaces a model without a
   three-mode drive by the first one in release order that has it
-  (src/geartowns_core.cpp:803-806, src/geartowns_core.cpp:2115-2123). A set
+  (src/geartowns_core.cpp:908-911, src/geartowns_core.cpp:2480-2488). A set
   made for another model still loads in the second pass, with a warning
-  (platforms/libretro/libretro.cpp:966-999).
+  (platforms/libretro/libretro.cpp:1136-1169).
 
   File names are matched without case, inside a zip only at the archive root
   (src/media/firmware.cpp:622-671). Accepted names, one group per component,
@@ -66,20 +70,43 @@ notes: |
   20-dot font at 0x100000 and the dictionary at 0x180000.
 
   Each component must have its exact size or it is rejected
-  (src/media/firmware.cpp:538-620, src/common/defines.h:48-55): System
+  (src/media/firmware.cpp:538-620, src/common/defines.h:51-58): System
   256 KiB, OS 512 KiB, Font 256 KiB, Dictionary 512 KiB, 20-dot Font 512 KiB,
   Serial 32 bytes, Extension 2 MiB (four 512 KiB parts). System, OS, Font and
   Dictionary are required. A missing 20-dot Font or Extension is replaced by
   0xFF, a missing Serial ROM is generated (src/media/firmware.cpp:76-165,
   src/media/firmware.cpp:260-263). The CRC32 of every component is looked up
-  in game_db.h (src/media/firmware.cpp:167-184, src/media/game_db.h:345-380),
+  in game_db.h (src/media/firmware.cpp:167-184, src/media/game_db.h:358-393),
   and an unknown CRC only produces a warning. The Free FM Towns set is known by
   System 65DC3B1F, OS 43C18E92, Font 736D9CB1 and a blank Dictionary
   504BF849. The Marty slices are known by System 937311F6, OS 2BC2AF96,
   Extension E1A9FA72 and 20-dot Font 75660AAC.
 
-  The CMOS is written by the core next to the saves
-  (platforms/libretro/libretro.cpp:3365-3379). It is state, not a file to
+  The FMT-402 MIDI card plays on the core's own synths unless the
+  geartowns_midi option sends it to the frontend's MIDI port
+  (platforms/libretro/libretro.cpp:2827-2831). midi_scan() runs at each game
+  load (platforms/libretro/libretro.cpp:981,
+  platforms/libretro/libretro.cpp:1577-1609). MT-32 ROMs are searched in
+  system/geartowns/mt32, then in the system directory itself, and the first
+  folder that yields a complete set is kept
+  (src/audio/midi_synth_host.cpp:30-47). MT32Engine::Scan() reads every file
+  directly in the folder whose size is 32, 64, 128, 256, 512 or 1024 KiB,
+  under any name, and identifies it by size and SHA-1 against the libmt32emu
+  table (src/audio/mt32_engine.cpp:75-79, src/audio/mt32_engine.cpp:152-201,
+  platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:206-215). Halves are
+  joined into full images (src/audio/mt32_engine.cpp:203-229) and a set is a
+  control ROM with its PCM ROM (src/audio/mt32_engine.cpp:51-65,
+  src/audio/mt32_engine.cpp:233-252). The General MIDI synth takes the first
+  .sf2 or .sf3 file, in name order, of system/geartowns/soundfonts
+  (src/audio/midi_synth.cpp:84-110). A game whose synth has no file plays on
+  the other one, and its MIDI music stays silent when neither has any
+  (platforms/libretro/libretro.cpp:1621-1633). The core creates both folders
+  (platforms/libretro/libretro.cpp:1561-1575). A build made with
+  DISABLE_MT32 or DISABLE_SOUNDFONT leaves that synth out
+  (platforms/libretro/Makefile:352-358).
+
+  The CMOS is written by the core next to the saves, one file per model
+  (platforms/libretro/libretro.cpp:3927-3943). It is state, not a file to
   obtain.
 
 files:
@@ -94,7 +121,7 @@ files:
       - { name: "fmt_dos.rom", size: 524288, crc32: "112872ee" }
       - { name: "fmt_fnt.rom", size: 262144, crc32: "955c6b75" }
       - { name: "fmt_dic.rom", size: 524288, crc32: "b314c659" }
-    source_ref: "platforms/libretro/libretro.cpp:818-822, platforms/libretro/libretro.cpp:946-964, src/media/firmware.h:117, src/media/firmware.cpp:28-33, src/media/firmware.cpp:288-348, src/media/game_db.h:345-349"
+    source_ref: "platforms/libretro/libretro.cpp:974-978, platforms/libretro/libretro.cpp:1116-1134, src/media/firmware.h:117, src/media/firmware.cpp:28-33, src/media/firmware.cpp:288-348, src/media/game_db.h:358-362"
     note: >
       Set for the Model 1/2, the machine Auto falls back to. The same four
       files load from any subfolder of system/geartowns or from
@@ -113,7 +140,7 @@ files:
       - { name: "fmt_fnt.rom", size: 262144, crc32: "dd6fd544" }
       - { name: "fmt_dic.rom", size: 524288, crc32: "82d1daa2" }
       - { name: "mytownsux.rom", size: 32, crc32: "5cc7e6bc" }
-    source_ref: "src/media/firmware.h:119-120, src/media/firmware.cpp:28-35, src/media/game_db.h:351-356"
+    source_ref: "src/media/firmware.h:119-120, src/media/firmware.cpp:28-35, src/media/game_db.h:364-369"
     note: "Set for the UX, also used by the 1F/2F, 10F/20F, CX and UG."
 
   - name: "fmtmarty.zip"
@@ -125,12 +152,34 @@ files:
     contents:
       - { name: "mrom.m36", size: 2097152 }
       - { name: "mrom.m37", size: 2097152 }
-    source_ref: "src/media/firmware.h:121, src/media/firmware.cpp:500-516, src/media/game_db.h:358-362"
+    source_ref: "src/media/firmware.h:121, src/media/firmware.cpp:500-516, src/media/game_db.h:371-375"
     note: >
       The core checks the CRC32 of the slices it cuts from the two mask
       ROMs, not of the files: System 937311F6, OS 2BC2AF96, Extension
-      E1A9FA72, 20-dot Font 75660AAC. The Marty 2 layout with separate
-      FMT_*.ROM and MAR_EX0.ROM to MAR_EX3.ROM files is read the same way.
+      E1A9FA72, 20-dot Font 75660AAC.
+
+  - name: "fmtmarty2.zip"
+    description: "FM Towns Marty firmware set, separate files"
+    system: "fmtowns"
+    category: bios_zip
+    path: "geartowns/fmtmarty2.zip"
+    required: false
+    contents:
+      - { name: "fmt_sys.rom", size: 262144, crc32: "937311f6" }
+      - { name: "fmt_dos.rom", size: 524288, crc32: "2bc2af96" }
+      - { name: "fmt_fnt.rom", size: 262144 }
+      - { name: "fmt_dic.rom", size: 524288 }
+      - { name: "mar_ex0.rom", size: 524288 }
+      - { name: "mar_ex1.rom", size: 524288 }
+      - { name: "mar_ex2.rom", size: 524288 }
+      - { name: "mar_ex3.rom", size: 524288 }
+      - { name: "mytownsm2.rom", size: 32 }
+    source_ref: "src/media/firmware.h:121, src/media/firmware.cpp:28-42, src/media/firmware.cpp:518-524, src/media/game_db.h:371-375"
+    note: >
+      The Marty set as separate files, identified as the same set by its
+      System ROM. The four extension parts are joined in order and checked
+      as one 2 MiB image (E1A9FA72). The core has no CRC for this serial
+      ROM, which loads with an unknown firmware warning.
 
   - name: "fmtownshr.zip"
     description: "FM Towns II HR firmware set"
@@ -144,7 +193,7 @@ files:
       - { name: "fmt_fnt.rom", size: 262144 }
       - { name: "fmt_dic.rom", size: 524288 }
       - { name: "mytownshr.rom", size: 32, crc32: "c52f0e89" }
-    source_ref: "src/media/firmware.h:122, src/media/firmware.cpp:28-35, src/media/game_db.h:364-366"
+    source_ref: "src/media/firmware.h:122, src/media/firmware.cpp:28-35, src/media/game_db.h:377-379"
     note: "Set for the HR, and first choice for the HG and UR."
 
   - name: "fmtownsftv.zip"
@@ -160,8 +209,8 @@ files:
       - { name: "fmt_dic.rom", size: 524288 }
       - { name: "fmt_f20.rom", size: 524288, crc32: "9f55a20c" }
       - { name: "mytownsftv.rom", size: 32, crc32: "a961aae7" }
-    source_ref: "src/media/firmware.h:123-124, src/media/firmware.cpp:28-35, src/media/game_db.h:368-371"
-    note: "V10 set for the MF/Fresh and MX, also used by the ME and MA, and second choice for the HG and UR."
+    source_ref: "src/media/firmware.h:123-125, src/media/firmware.cpp:28-35, src/media/game_db.h:381-384"
+    note: "V10 set for the MF/Fresh and MX, also used by the ME, MA, HC, EA/Fresh T, Fresh E and Fresh FS, and second choice for the HG and UR."
 
   - name: "fmtownsmx.zip"
     description: "FM Towns II MX firmware set (V10)"
@@ -172,8 +221,321 @@ files:
     contents:
       - { name: "fmtownsiimxbios.m79", size: 2097152 }
       - { name: "mytownsmx.rom", size: 32, crc32: "16e78766" }
-    source_ref: "src/media/firmware.h:123-124, src/media/firmware.cpp:28-35, src/media/firmware.cpp:500-516, src/media/game_db.h:373-374"
+    source_ref: "src/media/firmware.h:123-125, src/media/firmware.cpp:28-35, src/media/firmware.cpp:500-516, src/media/game_db.h:386-387"
     note: >
       The V10 set in the MX layout: OS, font, System ROM, 20-dot font and
       dictionary are cut from the one mask ROM, and the System ROM slice is
       the V10 one (AFE4EBCF). Serves the same models as fmtownsftv.zip.
+
+  # -- Roland MT-32 and CM-32L ROMs of the built-in MIDI synth --
+  # Found by content in system/geartowns/mt32, then in the system directory.
+  # The names are the libmt32emu identifiers. A set is one control ROM, whole
+  # or as its two halves, with the PCM ROM of its family.
+
+  - name: "ctrl_mt32_1_04_a.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_04_a.rom"
+    description: "MT-32 Control v1.04, even bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "9cd4858014c4e8a9dff96053f784bfaac1092a2e"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:57, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:87"
+
+  - name: "ctrl_mt32_1_04_b.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_04_b.rom"
+    description: "MT-32 Control v1.04, odd bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "fe8db469b5bfeb37edb269fd47e3ce6d91014652"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:58, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:88"
+
+  - name: "ctrl_mt32_1_04.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_04.rom"
+    description: "MT-32 Control v1.04"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "5a5cb5a77d7d55ee69657c2f870416daed52dea7"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:58, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:59, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:89"
+
+  - name: "ctrl_mt32_1_05_a.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_05_a.rom"
+    description: "MT-32 Control v1.05, even bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "57a09d80d2f7ca5b9734edbe9645e6e700f83701"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:60, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:90"
+
+  - name: "ctrl_mt32_1_05_b.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_05_b.rom"
+    description: "MT-32 Control v1.05, odd bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "52e3c6666db9ef962591a8ee99be0cde17f3a6b6"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:61, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:91"
+
+  - name: "ctrl_mt32_1_05.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_05.rom"
+    description: "MT-32 Control v1.05"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "e17a3a6d265bf1fa150312061134293d2b58288c"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:57, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:62, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:92"
+
+  - name: "ctrl_mt32_1_06_a.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_06_a.rom"
+    description: "MT-32 Control v1.06, even bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "cc83bf23cee533097fb4c7e2c116e43b50ebacc8"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:63, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:93"
+
+  - name: "ctrl_mt32_1_06_b.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_06_b.rom"
+    description: "MT-32 Control v1.06, odd bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "bf4f15666bc46679579498386704893b630c1171"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:64, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:94"
+
+  - name: "ctrl_mt32_1_06.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_06.rom"
+    description: "MT-32 Control v1.06"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "a553481f4e2794c10cfe597fef154eef0d8257de"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:56, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:65, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:95"
+
+  - name: "ctrl_mt32_1_07_a.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_07_a.rom"
+    description: "MT-32 Control v1.07, even bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "13f06b38f0d9e0fc050b6503ab777bb938603260"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:66, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:96"
+
+  - name: "ctrl_mt32_1_07_b.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_07_b.rom"
+    description: "MT-32 Control v1.07, odd bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "c55e165487d71fa88bd8c5e9c083bc456c1a89aa"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:67, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:97"
+
+  - name: "ctrl_mt32_1_07.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_1_07.rom"
+    description: "MT-32 Control v1.07"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:55, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:68, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:98"
+
+  - name: "ctrl_mt32_bluer_a.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_bluer_a.rom"
+    description: "MT-32 Control BlueRidge, even bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "11a6ae5d8b6ee328b371af7f1e40b82125aa6b4d"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:69, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:99"
+
+  - name: "ctrl_mt32_bluer_b.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_bluer_b.rom"
+    description: "MT-32 Control BlueRidge, odd bytes"
+    system: "fmtowns"
+    required: false
+    size: 32768
+    sha1: "e0934320d7cbb5edfaa29e0d01ae835ef620085b"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:70, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:100"
+
+  - name: "ctrl_mt32_bluer.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_bluer.rom"
+    description: "MT-32 Control BlueRidge"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "7b8c2a5ddb42fd0732e2f22b3340dcf5360edf92"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:59, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:71, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:101"
+
+  - name: "ctrl_mt32_2_03.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_2_03.rom"
+    description: "MT-32 Control v2.03"
+    system: "fmtowns"
+    required: false
+    size: 131072
+    sha1: "5837064c9df4741a55f7c4d8787ac158dff2d3ce"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:63, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:73, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:103"
+
+  - name: "ctrl_mt32_2_04.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_2_04.rom"
+    description: "MT-32 Control v2.04"
+    system: "fmtowns"
+    required: false
+    size: 131072
+    sha1: "2c16432b6c73dd2a3947cba950a0f4c19d6180eb"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:62, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:74, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:104"
+
+  - name: "ctrl_mt32_2_06.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_2_06.rom"
+    description: "MT-32 Control v2.06"
+    system: "fmtowns"
+    required: false
+    size: 131072
+    sha1: "2869cf4c235d671668cfcb62415e2ce8323ad4ed"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:61, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:75, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:105"
+
+  - name: "ctrl_mt32_2_07.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_mt32_2_07.rom"
+    description: "MT-32 Control v2.07"
+    system: "fmtowns"
+    required: false
+    size: 131072
+    sha1: "47b52adefedaec475c925e54340e37673c11707c"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:60, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:76, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:106"
+
+  - name: "ctrl_cm32l_1_00.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_cm32l_1_00.rom"
+    description: "CM-32L/LAPC-I Control v1.00"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "73683d585cd6948cc19547942ca0e14a0319456d"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:54, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:77, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:107"
+
+  - name: "ctrl_cm32l_1_02.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_cm32l_1_02.rom"
+    description: "CM-32L/LAPC-I Control v1.02"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:53, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:78, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:108"
+
+  - name: "ctrl_cm32ln_1_00.rom"
+    found_by: content
+    path: "geartowns/mt32/ctrl_cm32ln_1_00.rom"
+    description: "CM-32LN/CM-500/LAPC-N Control v1.00"
+    system: "fmtowns"
+    required: false
+    size: 65536
+    sha1: "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:64, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:79, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:109"
+
+  - name: "pcm_mt32_l.rom"
+    found_by: content
+    path: "geartowns/mt32/pcm_mt32_l.rom"
+    description: "MT-32 PCM ROM, first half"
+    system: "fmtowns"
+    required: false
+    size: 262144
+    sha1: "3a1e19b0cd4036623fd1d1d11f5f25995585962b"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:81, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:111"
+
+  - name: "pcm_mt32_h.rom"
+    found_by: content
+    path: "geartowns/mt32/pcm_mt32_h.rom"
+    description: "MT-32 PCM ROM, second half"
+    system: "fmtowns"
+    required: false
+    size: 262144
+    sha1: "2cadb99d21a6a4a6f5b61b6218d16e9b43f61d01"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:82, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:112"
+
+  - name: "pcm_mt32.rom"
+    found_by: content
+    path: "geartowns/mt32/pcm_mt32.rom"
+    description: "MT-32 PCM ROM"
+    system: "fmtowns"
+    required: false
+    size: 524288
+    sha1: "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
+    validation: [sha1, size]
+    note: "Also the first half of the CM-32L PCM ROM, joined with pcm_cm32l_h.rom."
+    source_ref: "src/audio/mt32_engine.cpp:55-63, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:83, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:113, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:115"
+
+  - name: "pcm_cm32l_h.rom"
+    found_by: content
+    path: "geartowns/mt32/pcm_cm32l_h.rom"
+    description: "CM-32L/CM-64/LAPC-I PCM ROM, second half"
+    system: "fmtowns"
+    required: false
+    size: 524288
+    sha1: "3ad889fde5db5b6437cbc2eb6e305312fec3df93"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:203-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:84, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:116"
+
+  - name: "pcm_cm32l.rom"
+    found_by: content
+    path: "geartowns/mt32/pcm_cm32l.rom"
+    description: "CM-32L/CM-64/LAPC-I PCM ROM"
+    system: "fmtowns"
+    required: false
+    size: 1048576
+    sha1: "289cc298ad532b702461bfc738009d9ebe8025ea"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:53-54, src/audio/mt32_engine.cpp:184-186, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:85, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:117"
+
+  - name: "<soundfont>.sf2"
+    aliases: ["<soundfont>.sf3"]
+    path: "geartowns/soundfonts/<soundfont>.sf2"
+    description: "General MIDI sound bank"
+    system: "fmtowns"
+    required: false
+    unsourceable: "user supplied, no canonical file"
+    note: "The first .sf2 or .sf3 file of the folder in name order, under any name. FluidSynth loads it when a game plays General MIDI music on the built-in synth, and a file it refuses leaves that synth off."
+    source_ref: "platforms/libretro/libretro.cpp:1584-1585, platforms/libretro/libretro.cpp:1595-1599, src/audio/midi_synth_host.cpp:49-57, src/audio/midi_synth.cpp:84-110, src/audio/midi_synth_host.cpp:99-109"

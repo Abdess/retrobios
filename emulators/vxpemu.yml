@@ -1,0 +1,47 @@
+emulator: "VxpEmu"
+type: standalone + libretro
+core_classification: official_port
+source: "https://github.com/AloysHF/VxpEmu"
+upstream: "https://github.com/AloysHF/VxpEmu"
+profiled_date: "2026-12-30"
+source_commit: "db7a2abb238120bfcf805835d5d77ead366432d9"
+upstream_commit: "db7a2abb238120bfcf805835d5d77ead366432d9"
+core_version: "0.1.0"
+version_basis:
+  kind: file
+  path: "Cargo.toml"
+  pattern: 'version\s+=\s+"([^"]+)'
+display_name: "MediaTek - MRE / Vogins - VRE (VxpEmu)"
+cores:
+  - "vxpemu"
+systems:
+  - mediatek-mre
+  - vogins-vre
+
+notes: |
+  Emulator of the Vogins VRE and MediaTek MRE feature-phone application
+  platforms, written in Rust by AloysHF. A .vxp package (.axf for VRE 1.x)
+  is ARM machine code with packaged resources. The core loads it, runs it
+  in an ARM interpreter and answers the vm_ platform calls in Rust. No
+  phone firmware is run and none is loaded. The libretro core and the
+  vxpemu standalone binary share the vxpemu-core crate.
+  ref: crates/vxpemu-core/src/lib.rs:1-9
+
+  Text is drawn with the GNU Unifont glyphs of the unifont crate, compiled
+  in.
+  ref: crates/vxpemu-core/src/emulator.rs:459-470
+
+  The libretro core never asks for the system directory. It reads the
+  content file, and takes the screen size from a WIDTHxHEIGHT token in the
+  file name or in a folder name above it, 240x320 otherwise.
+  ref: crates/vxpemu-libretro/src/lib.rs:218-236, crates/vxpemu-libretro/src/lib.rs:786-812,
+       crates/vxpemu-core/src/display.rs:49-66
+
+  The guest storage is kept in the save directory itself: every file below
+  it is loaded into the guest file system at start, and each file a
+  program writes is stored there under its guest path. The standalone
+  binary does the same with --persist-dir and keeps nothing without it.
+  ref: crates/vxpemu-libretro/src/lib.rs:680-691, crates/vxpemu-core/src/emulator.rs:1588-1593,
+       crates/vxpemu-core/src/vfs.rs:81-119, crates/vxpemu/src/main.rs:373-375
+
+files: []

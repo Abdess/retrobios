@@ -1,0 +1,39 @@
+emulator: "RecompLauncher"
+type: launcher
+core_classification: launcher
+exclusion_note: "installs and starts native PC recompilations, emulates no system and reads no firmware of its own"
+source: "https://github.com/elripalda/RecompLauncher"
+upstream: "https://github.com/elripalda/RecompLauncher"
+profiled_date: "2026-12-30"
+source_commit: "7fdecf59b8207f421f89838ba8b72eae070eae3f"
+pin_frozen: "RetroBat, the only platform that ships it, installs this release: the recomplauncher.exe of its recomplauncher.7z package (4 December 2026) reports RecompLauncher 0.95.0-beta.1. Later releases are not part of that package."
+core_version: "0.95.0-beta.1"
+version_basis:
+  kind: file
+  path: "src-tauri/Cargo.toml"
+  pattern: 'name = "recomplauncher"\s*\nversion = "([^"]+)"'
+display_name: "RecompLauncher"
+cores:
+  - "recomplauncher"
+systems: []
+
+notes: |
+  Front end that downloads recompiled PC versions of console games from
+  their projects' releases, sets them up and starts them. Each game is a
+  native program. The copy of the original game, and the keys a project
+  asks for, are picked by the player per game and handed to that project's
+  own setup.
+  ref: src-tauri/src/install.rs:1-4, src-tauri/src/inputs.rs:1-5
+
+  A file named portable or portable.txt beside the executable keeps the
+  library and settings in a data folder next to it, library.json included.
+  ref: src-tauri/src/lib.rs:11003-11007, src-tauri/src/lib.rs:11020-11026,
+       src-tauri/src/library.rs:1
+
+  RetroBat creates portable.txt, writes data\library.json and starts
+  recomplauncher.exe with --play and the game id, or with --bigpicture or
+  --desktop.
+  ref: RetroBat emulatorLauncher/Generators/RecompLauncher.Generator.cs:48-64,
+       RetroBat emulatorLauncher/Generators/RecompLauncher.Generator.cs:88-92
+
+files: []

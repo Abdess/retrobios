@@ -3,12 +3,20 @@ type: standalone
 core_classification: frozen_snapshot
 source: "https://github.com/BlitterStudio/amiberry"
 upstream: "https://github.com/tonioni/WinUAE"
-profiled_date: "2026-11-09"
+profiled_date: "2026-12-30"
 source_commit: "110ab1b08c010f8b1f873310add18cc66dae4f24"
-pin_frozen: "RetroBat, the only platform that ships it, installs the Windows build of the v8.3.0 tag\
+pin_frozen: "RetroBat installs the Windows build of the v8.3.0 tag\
   \ (emulators/versions.xml on its download server lists amiberry 8.3.0.0 for the stable channel, which\
-  \ emulatorLauncher/Installer.cs:26, 199-237 reads). No repository holds that list. Later releases are not\
-  \ part of that install."
+  \ emulatorLauncher/Installer.cs:26, 199-237 reads). No repository holds that list. Batocera builds the\
+  \ same tag for Linux with four patches that change no file read (Batocera\
+  \ package/batocera/emulators/amiberry/amiberry.mk:7 at batocera-44). Later releases are not part of either."
+pin_build:
+- platform: batocera
+  repo: "https://github.com/batocera-linux/batocera.linux"
+  revision: "batocera-44"
+  path: "package/batocera/emulators/amiberry/amiberry.mk"
+  variable: AMIBERRY_VERSION
+  value: "v8.3.0"
 core_version: "8.3.0"
 version_basis:
   kind: file
@@ -20,6 +28,7 @@ cores:
 - "AMIBERRY"
 built_by:
 - "retrobat"
+- "batocera"
 systems:
 - "commodore-amiga"
 - "commodore-cd32"
@@ -28,17 +37,22 @@ standalone_directories:
 - "rom_path"
 - "AMIBERRY_HOME_DIR/ROMs"
 - "%USERPROFILE%/Amiberry/ROMs"
+- "~/Amiberry/ROMs"
 - "whdboot_path = WHDBoot"
 notes: |
   Amiberry 8.3.0 (CMakeLists.txt:15). The ROM path is rom_path in
-  amiberry.conf, else ROMs/ below the content root: %USERPROFILE%\Amiberry on Windows, or the folder of the executable
+  amiberry.conf, else ROMs/ below the content root: %USERPROFILE%\Amiberry on Windows,
+  $AMIBERRY_HOME_DIR else ~/Amiberry on Linux, or the folder of the executable
   when an amiberry.portable file sits beside it;
-  the WHDLoad booter reads WHDBoot/ below it (src/osdep/amiberry.cpp:
-  4456-4459, 4581-4610, 8134-8260, 7425).
+  the WHDLoad booter reads WHDBoot/ below it, on Linux below
+  $XDG_DATA_HOME/amiberry outside portable mode (src/osdep/amiberry.cpp:
+  4456-4459, 4581-4610, 8134-8260, 7425, 11267-11339).
 
   The ROM scan reads the files of the ROM path root and names each one by
   the ROM database (src/rommgr.cpp roms[]). The American Laser Games and
   Picmatic arcade ROMs of the database are game content and left out.
+  A Kickstart the configuration names is opened as given, then kick.rom below
+  the content root is tried (src/memory.cpp:2104-2140).
 files:
 - name: "6570-036.rom"
   path: "6570-036.rom"
@@ -3485,6 +3499,15 @@ files:
   bundled: true
   note: "AROS replacement Kickstart, read from the ROM path when the Kickstart is :AROS."
   source_ref: "source src/memory.cpp:1932-1939"
+- name: "kick.rom"
+  path: "roms/kick.rom"
+  load_from: data_dir
+  system: "commodore-amiga"
+  required: false
+  found_by: name
+  note: "Tried when the configured Kickstart cannot be opened: roms/kick.rom below the content root, then kick.rom,\
+    \ ../shared/rom/kick.rom and ../System/rom/kick.rom from there."
+  source_ref: "source src/memory.cpp:2122-2133"
 - name: "rom.key"
   path: "rom.key"
   system: "commodore-amiga"
@@ -3580,7 +3603,8 @@ files:
   sha1: "bc88b7a664b1b2229a9a9870914b9a7104eaf1aa"
   md5: "b6012c4c6a6c82bbcdd208e4ee47a143"
   bundled: true
-  source_ref: "source src/osdep/amiberry_whdbooter.cpp:996, 1019, 1685, 1700"
+  note: "whdload_db.xml in the same folder is read when the JSON is absent."
+  source_ref: "source src/osdep/amiberry_whdbooter.cpp:996, 1019, 1685-1697, 1700"
 - name: "kick33180.A500.RTB"
   path: "WHDBoot/save-data/Kickstarts/kick33180.A500.RTB"
   system: "commodore-amiga"

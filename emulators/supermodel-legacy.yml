@@ -5,14 +5,7 @@ source: "https://github.com/trzy/Supermodel"
 upstream: "https://github.com/trzy/Supermodel"
 profiled_date: "2026-10-17"
 source_commit: "0eef09ba2b74e48fd5cfd388ee69a3743fd5f618"
-pin_frozen: "Batocera's supermodel-legacy package builds this revision, held before the renderer moved to OpenGL 4.1. Recaling would repoint these refs at code this build never had."
-pin_build:
-  - platform: batocera
-    repo: "https://github.com/batocera-linux/batocera.linux"
-    revision: "batocera-43.1"
-    path: "package/batocera/emulators/supermodel-legacy/supermodel-legacy.mk"
-    variable: SUPERMODEL_LEGACY_VERSION
-    value: "0eef09ba2b74e48fd5cfd388ee69a3743fd5f618"
+pin_frozen: "Batocera's supermodel-legacy package built this revision, held before the renderer moved to OpenGL 4.1, through batocera-43.1 (Batocera package/batocera/emulators/supermodel-legacy/supermodel-legacy.mk:8) and is gone at batocera-44. KNULLI's Batocera submodule holds the package at this revision and selects it on no board it builds (KNULLI package/system/knulli-system/Config.in:865 at 20260511). Recaling would repoint these refs at code this build never had."
 core_version: "0.3a-WIP"
 version_basis:
   kind: file
@@ -26,15 +19,15 @@ systems:
 
 notes: |
   Supermodel at trzy/Supermodel 0eef09b of 2022-08-19, the revision Batocera
-  builds as supermodel-legacy for boards without OpenGL 4.1, the version the
-  renderer moved to after it. Batocera applies five patches: 001 rewrites the
-  fixed paths below, the others touch the INI template, the build rules, audio
-  volume and an evdev light gun input system.
+  built as supermodel-legacy through batocera-43.1 for boards without OpenGL
+  4.1, the version the renderer moved to after it. Its package applies five
+  patches: 001 rewrites the fixed paths below, the others touch the INI
+  template, the build rules, audio volume and an evdev light gun input system.
   ref: Src/Version.h:32
 
   All paths are compiled in and relative to the working directory: Config/Games.xml,
   Config/Supermodel.ini, NVRAM/<game>.nv and Saves/<game>.st<slot>. There is no
-  per-OS path resolution at this revision. Batocera's patch replaces them with
+  per-OS path resolution at this revision. The package's patch replaces them with
   /usr/share/supermodel/Games.xml, /userdata/system/configs/supermodel/Supermodel.ini,
   /userdata/saves/supermodel/NVRAM/<game>.nv and /userdata/saves/supermodel/<game>.st<slot>.
   ref: Src/OSD/SDL/Main.cpp:1320-1321, Src/OSD/SDL/Main.cpp:579, Src/OSD/SDL/Main.cpp:638,
@@ -50,12 +43,13 @@ notes: |
 
   Supermodel.ini is optional: when it cannot be opened the compiled-in defaults
   apply. The emulator writes it only after interactive input configuration.
-  Batocera generates it from its own template before each launch.
+  The Batocera launcher of that package generates it from its own template
+  before each launch.
   ref: Src/Util/ConfigBuilders.cpp:134-142, Src/OSD/SDL/Main.cpp:1356-1358,
        Src/OSD/SDL/Main.cpp:1861
 
   NVRAM/<game>.nv is loaded after the ROMs when present, silently skipped when
-  absent, and written on exit. Batocera ships 43 .nv files, copied into
+  absent, and written on exit. The package ships 43 .nv files, copied into
   the save directory by its launcher, preset so the games start without a
   pass through the service menu.
   ref: Src/OSD/SDL/Main.cpp:656-688, Src/OSD/SDL/Main.cpp:900, Src/OSD/SDL/Main.cpp:1297
@@ -75,7 +69,7 @@ files:
     sha1: "599a74894c61c1849e2aeff17507c233e2f459d6"
     md5: "84b66c6c9eb9370e983d88c4d187ea05"
     description: "ROM set definitions"
-    note: "Parsed by the GameLoader constructor before the ROM archive is opened. A file that fails to parse leaves no game defined, no set in the archive is recognised, and main returns 1. The path is the GameXMLFile key, so -game-xml-file moves it, and Batocera's patch sets the default to /usr/share/supermodel/Games.xml. The hash is that of Config/Games.xml at the pinned revision, which Batocera installs."
+    note: "Parsed by the GameLoader constructor before the ROM archive is opened. A file that fails to parse leaves no game defined, no set in the archive is recognised, and main returns 1. The path is the GameXMLFile key, so -game-xml-file moves it, and the package's patch sets the default to /usr/share/supermodel/Games.xml. The hash is that of Config/Games.xml at the pinned revision, which the package installs."
     source_ref: "Src/OSD/SDL/Main.cpp:1321, Src/OSD/SDL/Main.cpp:1412, Src/OSD/SDL/Main.cpp:1866-1874, Src/GameLoader.cpp:492-502, Src/GameLoader.cpp:689-693, Src/GameLoader.cpp:895-898"
 
 exclusion_note: >

@@ -1,0 +1,55 @@
+emulator: "LotusGBA"
+type: libretro
+core_classification: pure_libretro
+source: "https://github.com/jiayeli-hualien/LotusGB"
+upstream: "https://github.com/jiayeli-hualien/LotusGB"
+profiled_date: "2026-12-30"
+source_commit: "e27f470eb4cdb395f3c12f4b4a3834fd38a58c74"
+upstream_commit: "e27f470eb4cdb395f3c12f4b4a3834fd38a58c74"
+core_version: "0.3.1"
+version_basis:
+  kind: file
+  path: "src/core_version.mk"
+  pattern: '^LOTUS_CORE_VERSION := ([0-9][0-9A-Za-z.+-]*)$'
+display_name: "Nintendo - Game Boy Advance (LotusGBA)"
+cores:
+  - "lotusgba"
+systems:
+  - nintendo-gba
+
+notes: |
+  Game Boy Advance core of the LotusGB project, built from src/gba_libretro
+  on the ARM7TDMI and system code of src/gba. It shares its version with the
+  Game Boy core (src/core_version.mk).
+
+  At content load the core reads the lotusgba_bios_mode option, then asks
+  for the system directory and looks there for gba_bios.bin, then bios.bin.
+  The first file that opens is taken and must be 16384 bytes, any other size
+  fails the content load. Automatic uses the file when it is there. Use BIOS
+  fails the content load when neither file is found. Skip BIOS never reads
+  the file (src/gba_libretro/libretro_gba_core.cpp:184-200,
+  src/gba_libretro/libretro_gba_core.cpp:224-288,
+  src/gba_libretro/libretro_gba_core.cpp:2083-2096). The link subsystem
+  gives the same image to both consoles
+  (src/gba_libretro/libretro_gba_core.cpp:2127-2131).
+
+  With a BIOS the CPU starts at the reset vector and software interrupts
+  enter the BIOS. Without one the core starts at the cartridge entry point
+  in the state the BIOS leaves and serves the software interrupts and the
+  interrupt vector itself (src/gba/gba_system.cpp:439-446,
+  src/gba/arm7tdmi.cpp:355-364).
+
+  Nothing else is opened. Saves and the cartridge clock go through the
+  frontend save memory.
+
+files:
+  - name: "gba_bios.bin"
+    aliases: ["bios.bin"]
+    system: nintendo-gba
+    description: "Game Boy Advance BIOS"
+    required: false
+    hle_fallback: true
+    size: 16384
+    validation: [size]
+    source_ref: "src/gba_libretro/libretro_gba_core.cpp:224-288, src/gba/gba_system.cpp:169-170"
+    note: "gba_bios.bin is tried first. A file of another size fails the content load. The Use BIOS setting of lotusgba_bios_mode makes the file required."

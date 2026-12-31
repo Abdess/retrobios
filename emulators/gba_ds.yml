@@ -1,0 +1,64 @@
+emulator: "GBA DS"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/kyannon/gba-ds"
+upstream: "https://github.com/mgba-emu/mgba"
+profiled_date: "2026-12-30"
+source_commit: "340da4873f0ede03f943a937a79f63cc8465ac1e"
+upstream_commit: "143adf5aa2a60c6036810b0cd72445e13d74b0e6"
+upstream_frozen: "The build clones mGBA at this commit, MGBA_COMMIT in scripts/mgba-options.sh, and applies the patches of third_party/mgba-patches. Later mGBA commits are not in the core."
+core_version: "1.9.6"
+version_basis:
+  kind: file
+  path: "VERSION"
+  pattern: '^(\S+)$'
+display_name: "Nintendo - Game Boy Advance (GBA DS)"
+cores:
+  - "gba_ds"
+systems:
+  - nintendo-gba
+  - nintendo-gb
+  - nintendo-gbc
+
+notes: |
+  GBA DS plays Game Boy Advance, Game Boy and Game Boy Color games on mGBA
+  and draws a second screen (maps, HUD) beside the game. The same tree
+  builds the application and the libretro core (source src/libretro.c).
+  The build clones mGBA at a fixed commit and patches it
+  (source Makefile.libretro:108-116, source scripts/mgba-options.sh:18).
+  The version is the VERSION file, passed as GBADS_VERSION
+  (source Makefile:21, source Makefile:153).
+
+  A game starts on mGBA's built-in BIOS. With Use BIOS File (gbads_bios)
+  enabled, off by default, the core reads gba_bios.bin from the system
+  directory root for a Game Boy Advance game and starts it past the logo.
+  The file is used when it holds exactly 16384 bytes, its first seven
+  vectors are ARM branches and its word sum is not that of the debug BIOS
+  (0x242CEF81). A file that fails is left out and the built-in BIOS runs.
+  mGBA logs a warning for a word sum that is neither 0xBAAE187F nor
+  0xBAAE1880 and maps the file all the same.
+  ref: source src/libretro_core_options.h:26-28, source src/libretro.c:746-750,
+       source src/emu.c:445-472, source src/emu.c:792-810,
+       upstream src/gba/gba.c:513-552, upstream src/gba/gba.c:847-862,
+       upstream include/mgba/internal/gba/bios.h:15-17
+
+  Game Boy and Game Boy Color games run as on the Game Boy Advance's own
+  hardware (gb.model AGB) with no boot ROM.
+  ref: source src/emu.c:663-694
+
+  The core keeps its own data (logos, captures) in gba-ds/ under the save
+  directory, or under the system directory when the frontend gives no save
+  directory.
+  ref: source src/libretro.c:714-724
+
+files:
+  - name: "gba_bios.bin"
+    path: "gba_bios.bin"
+    system: nintendo-gba
+    required: false
+    hle_fallback: true
+    size: 16384
+    validation: [size]
+    description: "Game Boy Advance BIOS"
+    note: "Read only with Use BIOS File enabled, for a Game Boy Advance game. Also refused when its first seven vectors are not ARM branches or when it is the debug BIOS. Without it mGBA's built-in BIOS runs."
+    source_ref: "source src/libretro.c:746-750, source src/emu.c:445-472, source src/emu.c:792-810, upstream src/gba/gba.c:847-862, upstream src/gba/memory.c:54"

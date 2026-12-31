@@ -2,20 +2,20 @@ emulator: "DSperate"
 type: standalone
 core_classification: other
 source: "https://github.com/beebono/DSperate"
-profiled_date: "2026-11-09"
-source_commit: "ddf2910e6d80220c6b22b4df61f0786ac9879cda"
-pin_frozen: "ROCKNIX 20261101 ships the v3.0.5 release binaries, built by CI from the v3.0.5 tag at this commit."
+profiled_date: "2026-12-31"
+source_commit: "5ad9c21b592a9467a3d5b1a7eafd222befbed268"
+pin_frozen: "ROCKNIX 20261202 ships the v4.0.1 release binaries, built by CI from the v4.0.1 tag at this commit."
 pin_build:
   - platform: rocknix
     repo: "https://github.com/ROCKNIX/distribution"
-    revision: "20261101"
+    revision: "20261202"
     path: "projects/ROCKNIX/packages/emulators/standalone/dsperate-sa/package.mk"
     variable: PKG_VERSION
-    value: "3.0.5"
-core_version: "v3.0.5"
+    value: "4.0.1"
+core_version: "v4.0.1"
 version_basis:
   kind: tag
-  tag: "v3.0.5"
+  tag: "v4.0.1"
   distance: 0
 display_name: "Nintendo - DS / DSi (DSperate)"
 cores:
@@ -29,70 +29,98 @@ systems:
 data_root:
   linux:
     path: "$XDG_CONFIG_HOME/dsperate"
-    source_ref: "src/frontend/sdl/config.cpp:39-49"
+    source_ref: "src/frontend/sdl/config.cpp:42-52"
     note: "~/.config/dsperate when XDG_CONFIG_HOME is unset. System files are read wherever the [paths] keys of the ini point."
 
 config_reads:
   - file: "dsperate.ini"
     platforms: [rocknix]
-    revision: "ddf2910e6d80220c6b22b4df61f0786ac9879cda"
-    revision_from: "PKG_VERSION 3.0.5, the release binaries CI built from tag v3.0.5"
-    source_ref: "src/frontend/sdl/main.cpp:1065, 1155-1157, src/frontend/sdl/config.cpp:64-81"
+    revision: "5ad9c21b592a9467a3d5b1a7eafd222befbed268"
+    revision_from: "PKG_VERSION 4.0.1, the release binaries CI built from tag v4.0.1"
+    source_ref: "src/frontend/sdl/main.cpp:1492, 1588-1590, src/frontend/sdl/config.cpp:67-87"
     keys:
       - key:
           - "[paths] bios9"
           - "[paths] bios7"
-        source_ref: "src/frontend/sdl/main.cpp:1175, 1270-1274, src/core/nds.cpp:114-129"
+        source_ref: "src/frontend/sdl/main.cpp:1650, 1756-1760, src/core/nds.cpp:118-140"
         condition: "both present, otherwise FreeBIOS"
       - key: "[paths] firmware"
-        source_ref: "src/frontend/sdl/main.cpp:1178, 1270, src/core/nds.cpp:123, 134-135"
+        source_ref: "src/frontend/sdl/main.cpp:1653, 1756, src/core/nds.cpp:127-134, 145-146"
       - key:
           - "[paths] bios9i"
           - "[paths] bios7i"
-        source_ref: "src/frontend/sdl/main.cpp:1179-1186, 1319-1322, 1331-1334, src/core/nds_dsi.cpp:88-99"
+        source_ref: "src/frontend/sdl/main.cpp:1654-1661, 1805-1808, 1817-1821, 1825-1828, src/core/nds_dsi.cpp:88-99"
         condition: "DSi session"
       - key: "[paths] dsi_firmware"
-        source_ref: "src/frontend/sdl/main.cpp:1176-1178, 1270"
+        source_ref: "src/frontend/sdl/main.cpp:1651-1653, 1756"
         condition: "DSi session"
       - key: "[paths] dsi_nand"
-        source_ref: "src/frontend/sdl/main.cpp:1158-1162, 1324-1326, 1337, src/core/nds_dsi.cpp:114-120"
+        source_ref: "src/frontend/sdl/main.cpp:1633-1637, 1810-1812, 1831, src/core/nds_dsi.cpp:114-120"
         condition: "--dsi-mode, BootMenuDSi.nds or a .dspr.nds shortcut"
 
 notes: |
   Nintendo DS emulator for ARM handhelds with a DSi mode. ROCKNIX installs the
-  release tarball for its architecture and runs it with --config pointing at
-  /storage/.config/dsperate/dsperate.ini.
+  dsperate binary of the release tarball for its architecture and runs it with
+  --config pointing at /storage/.config/dsperate/dsperate.ini.
 
-  No file name is built in: every system file is a [paths] key of the ini (or
-  the matching command-line flag), and a key that is unset or names no file
+  No BIOS, firmware or NAND name is built in: each is a [paths] key of the ini
+  (or the matching command-line flag), and a key that is unset or names no file
   counts as absent. The names below are labels for the dumps. ROCKNIX's
   dsperate.ini gives the same ones, all in /storage/roms/bios/.
-  ref: src/frontend/sdl/config.cpp:177-217, src/frontend/sdl/main.cpp:1175-1181
+  ref: src/frontend/sdl/config.cpp:199-254, src/frontend/sdl/main.cpp:1650-1656
 
   DS BIOS: both halves or neither, the ARM9 image 4 KB and the ARM7 image 16 KB
   exactly. Without them the built-in FreeBIOS runs games by direct boot. The
-  firmware may be any non-empty file. Without one a firmware is generated from
-  the [user] settings. Booting the DS menu needs both BIOS dumps and a real
-  firmware. No hash is checked: an FNV-1a of the loaded regions only tags save
-  states.
-  ref: src/core/nds.cpp:114-145, src/core/mem/bus.h:137-138,
-       src/frontend/sdl/main.cpp:1268-1274, src/frontend/sdl/main.cpp:1291-1299
+  firmware is 128, 256 or 512 KB. Without one a firmware is generated from the
+  [user] settings. A dump of another size stops the run. Booting the DS menu
+  needs both BIOS dumps and a real firmware. No hash is checked: an FNV-1a of
+  the loaded regions only tags save states.
+  ref: src/core/nds.cpp:118-155, src/core/mem/bus.h:141-142,
+       src/frontend/sdl/main.cpp:1754-1760, src/frontend/sdl/main.cpp:1777-1784,
+       src/frontend/sdl/main.cpp:2316-2319
 
-  DSi: DSiWare and --dsi-mode need the DSi BIOS pair, 64 KB each, and the DS
-  BIOS dumps as well. FreeBIOS cannot run a DSi session. dsi_firmware replaces
-  firmware for a DSi session when no --firmware is given. The NAND is needed by
-  --dsi-mode and by NAND title shortcuts only, and it must carry the nocash footer
-  (at the end, or at 0x000FF800). DSiWare without a NAND runs on a generated
-  console whose system font is DSperate's own unless dsi_font names a
-  TWLFontTable.dat.
-  ref: src/frontend/sdl/main.cpp:1153-1186, src/frontend/sdl/main.cpp:1301-1303,
-       src/core/nds_dsi.cpp:88-104, src/core/nds_dsi.cpp:112-118,
-       src/core/io/dsi_sd.cpp:105-138, src/core/nds_dsi.cpp:310-327,
-       src/frontend/sdl/main.cpp:1774-1778
+  DSi: DSiWare, --dsi-mode and a game card run as a DSi (a DSi-only card, or a
+  DSi-enhanced one under emu.dsi_enhanced) need the DSi BIOS pair, 64 KB each,
+  and the DS BIOS dumps as well. FreeBIOS cannot run a DSi session. A
+  DSi-enhanced title runs as a DS game without the pair. dsi_firmware replaces
+  firmware for a DSi session when no --firmware is given. DSiWare started
+  without the DSi Menu refuses a firmware dump that is not 128 KB and
+  generates a DSi firmware when none is loaded. The NAND is needed by
+  --dsi-mode and by NAND title shortcuts only, and it must carry the nocash
+  footer (at the end, or at 0x000FF800). DSiWare without a NAND runs on a
+  generated console whose system font is DSperate's own unless dsi_font names
+  a TWLFontTable.dat.
+  ref: src/frontend/sdl/main.cpp:1586, src/frontend/sdl/main.cpp:1612-1661,
+       src/frontend/sdl/main.cpp:1785-1792, src/frontend/sdl/main.cpp:1805-1832,
+       src/core/nds_dsi.cpp:88-105, src/core/nds_dsi.cpp:114-120,
+       src/core/io/dsi_sd.cpp:105-138, src/core/nds_dsi.cpp:310-343,
+       src/frontend/sdl/main.cpp:2334-2338
 
-  Cheats come from usrcheat.dat: the [paths] cheats entry, else beside the ROM,
-  else the config directory.
-  ref: src/frontend/sdl/main.cpp:635-657
+  Cheats come from usrcheat.dat: the [paths] cheats entry (the file, or a
+  folder holding one), else beside the ROM, else the config directory. The
+  analog-control codes come from a database linked into the binary. A
+  usrcheat-analog.dat named by [paths] analog_cheats, else beside the ROM, else
+  in the config directory, supplies the codes of the games it holds.
+  ref: src/frontend/sdl/main.cpp:965-1027, src/core/cheat/database.cpp:133-138,
+       src/core/cheat/analog_db.cpp:9-22
+
+  A firmware boot puts BootMenu.nds of the config directory in the slot, else
+  a loader cart assembled in memory. The menu translations are linked in.
+  Every <code>.po in the lang folder beside the ini in use adds a language or
+  replaces a built-in one.
+  ref: src/frontend/sdl/main.cpp:1665-1666, src/frontend/sdl/main.cpp:2344-2356,
+       src/frontend/sdl/main.cpp:1594-1605, src/frontend/i18n/i18n.cpp:248-296
+
+  Game content is read from folders the ini names: games and dsi_games, the
+  dsi_sd folder mounted as the DSi's SD card, gba_games for the slot 2
+  cartridge a DS game reads, dsi_photos for the still the DSi cameras show.
+  ROCKNIX's ini sets games, dsi_games, gba_games and dsi_photos.
+  ref: src/frontend/sdl/main.cpp:373-398, src/frontend/sdl/main.cpp:472-505,
+       src/frontend/sdl/main.cpp:1794-1804
+
+  With DS_VK_SPV_DIR set, a SPIR-V file of that folder replaces the Vulkan
+  shader linked in under the same build name.
+  ref: src/core/gpu/vk/vk_shaders.cpp:43-59, src/frontend/sdl/gpu_present.cpp:43-58
 
 files:
   - name: "bios9.bin"
@@ -104,7 +132,7 @@ files:
     config_key: "paths.bios9"
     description: "DS ARM9 BIOS"
     note: "Loaded only together with bios7.bin. Absent, FreeBIOS runs games by direct boot. Needed to boot the DS menu and for any DSi session."
-    source_ref: "src/core/nds.cpp:119-121, src/core/mem/bus.h:137, src/frontend/sdl/main.cpp:1268-1274, src/frontend/sdl/main.cpp:1291-1303"
+    source_ref: "src/core/nds.cpp:123-125, src/core/mem/bus.h:141, src/frontend/sdl/main.cpp:1754-1760, src/frontend/sdl/main.cpp:1777-1792"
 
   - name: "bios7.bin"
     system: nintendo-ds
@@ -115,16 +143,18 @@ files:
     config_key: "paths.bios7"
     description: "DS ARM7 BIOS"
     note: "Loaded only together with bios9.bin. Absent, FreeBIOS runs games by direct boot. Needed to boot the DS menu and for any DSi session."
-    source_ref: "src/core/nds.cpp:119-120, src/core/nds.cpp:122, src/core/mem/bus.h:138, src/frontend/sdl/main.cpp:1268-1274, src/frontend/sdl/main.cpp:1291-1303"
+    source_ref: "src/core/nds.cpp:123-124, src/core/nds.cpp:126, src/core/mem/bus.h:142, src/frontend/sdl/main.cpp:1754-1760, src/frontend/sdl/main.cpp:1777-1792"
 
   - name: "firmware.bin"
     system: nintendo-ds
     required: false
     hle_fallback: true
+    size: [131072, 262144, 524288]
+    validation: [size]
     config_key: "paths.firmware"
     description: "DS firmware"
-    note: "Any non-empty file is accepted. Absent, a firmware is generated from [user]. Needed to boot the DS menu."
-    source_ref: "src/core/nds.cpp:123, src/core/nds.cpp:133-134, src/frontend/sdl/main.cpp:1178, src/frontend/sdl/main.cpp:1292-1299"
+    note: "A dump of 128, 256 or 512 KB. Another size stops the run. Absent, a firmware is generated from [user]. Needed to boot the DS menu."
+    source_ref: "src/core/nds.cpp:127-134, src/core/nds.cpp:145-146, src/frontend/sdl/main.cpp:1653, src/frontend/sdl/main.cpp:1778-1784, src/frontend/sdl/main.cpp:2316-2319"
 
   - name: "dsi_bios9.bin"
     system: nintendo-dsi
@@ -133,8 +163,8 @@ files:
     validation: [size]
     config_key: "paths.bios9i"
     description: "DSi ARM9 BIOS"
-    note: "Loaded only together with dsi_bios7.bin. Without the pair DSiWare and --dsi-mode are refused, while DS games do not use it."
-    source_ref: "src/core/nds_dsi.cpp:88-104, src/core/mem/bus.h:128, src/frontend/sdl/main.cpp:1179-1186"
+    note: "Loaded only together with dsi_bios7.bin. Without the pair DSiWare, --dsi-mode and DSi-only cards are refused, while DS games do not use it."
+    source_ref: "src/core/nds_dsi.cpp:88-105, src/core/mem/bus.h:132, src/frontend/sdl/main.cpp:1612-1632, src/frontend/sdl/main.cpp:1654-1661"
 
   - name: "dsi_bios7.bin"
     system: nintendo-dsi
@@ -143,16 +173,18 @@ files:
     validation: [size]
     config_key: "paths.bios7i"
     description: "DSi ARM7 BIOS"
-    note: "Loaded only together with dsi_bios9.bin. Without the pair DSiWare and --dsi-mode are refused, while DS games do not use it."
-    source_ref: "src/core/nds_dsi.cpp:88-104, src/core/mem/bus.h:129, src/frontend/sdl/main.cpp:1179-1186"
+    note: "Loaded only together with dsi_bios9.bin. Without the pair DSiWare, --dsi-mode and DSi-only cards are refused, while DS games do not use it."
+    source_ref: "src/core/nds_dsi.cpp:88-105, src/core/mem/bus.h:133, src/frontend/sdl/main.cpp:1612-1632, src/frontend/sdl/main.cpp:1654-1661"
 
   - name: "dsi_firmware.bin"
     system: nintendo-dsi
     required: false
+    size: 131072
+    validation: [size]
     config_key: "paths.dsi_firmware"
     description: "DSi firmware"
-    note: "Used instead of firmware.bin for a DSi session when no --firmware is given."
-    source_ref: "src/frontend/sdl/main.cpp:1176-1178"
+    note: "Used instead of firmware.bin for a DSi session when no --firmware is given. Loading takes 128, 256 or 512 KB, and DSiWare started without the DSi Menu refuses any dump that is not 128 KB."
+    source_ref: "src/frontend/sdl/main.cpp:1651-1653, src/core/nds.cpp:127-134, src/core/nds_dsi.cpp:331-334"
 
   - name: "dsi_nand.bin"
     system: nintendo-dsi
@@ -160,7 +192,7 @@ files:
     config_key: "paths.dsi_nand"
     description: "DSi NAND image with nocash footer"
     note: "Read only by --dsi-mode and NAND title shortcuts. DSiWare run from the game list does without it. Opened read-only, rejected without the \"DSi eMMC CID/CPU\" footer."
-    source_ref: "src/frontend/sdl/main.cpp:1153-1166, src/frontend/sdl/main.cpp:1331-1337, src/core/nds_dsi.cpp:112-118, src/core/io/dsi_sd.cpp:105-138"
+    source_ref: "src/frontend/sdl/main.cpp:1633-1645, src/frontend/sdl/main.cpp:1810-1812, src/frontend/sdl/main.cpp:1825-1832, src/core/nds_dsi.cpp:114-120, src/core/io/dsi_sd.cpp:105-138"
 
   - name: "dsi_boot.bin"
     system: nintendo-dsi
@@ -168,9 +200,10 @@ files:
     size: 340
     validation: [size]
     found_by: content
+    unread_on: [rocknix]
     description: "DSi console data blob"
-    note: "Read only by dsperate-headless, through --dsi-boot, which has no default, so the name is a label. A file of any size other than 0x154 bytes stops the run. The blob is TWLCFG bytes 0x88-0x1AF, HWINFO_N bytes 0x88-0x9B and HWINFO_S bytes 0x88-0x9F, copied to 0x02000400, 0x02000600 and 0x02FFFD68 when a DSi title starts. Without it the same bytes are read from shared1/TWLCFG0.dat or TWLCFG1.dat (the higher save count at byte 0x81) and sys/HWINFO_N.dat and sys/HWINFO_S.dat of an attached NAND, generated for DSiWare run without a NAND, and left zero in card mode. Cut from a retail NAND's TWLCFG and HWINFO files, the blob differs per console."
-    source_ref: "src/frontend/headless/main.cpp:304, src/frontend/headless/main.cpp:386, src/frontend/headless/main.cpp:508, src/core/nds_dsi.cpp:107-111, src/core/nds_dsi.cpp:294, src/core/nds_dsi.cpp:340-343, src/core/nds_dsi.cpp:454-464, src/core/io/dsi_nand_launch.cpp:147-167, src/core/io/dsi_nand_synth.cpp:114-120"
+    note: "Read only by dsperate-headless, through --dsi-boot, which has no default, so the name is a label. ROCKNIX installs the dsperate binary alone. A file of any size other than 0x154 bytes stops the run. The blob is TWLCFG bytes 0x88-0x1AF, HWINFO_N bytes 0x88-0x9B and HWINFO_S bytes 0x88-0x9F, copied to 0x02000400, 0x02000600 and 0x02FFFD68 when a DSi title starts. Without it the same bytes are read from shared1/TWLCFG0.dat or TWLCFG1.dat (the higher save count at byte 0x81) and sys/HWINFO_N.dat and sys/HWINFO_S.dat of an attached NAND, generated for DSiWare run without a NAND, and left zero in card mode. Cut from a retail NAND's TWLCFG and HWINFO files, the blob differs per console."
+    source_ref: "src/frontend/headless/main.cpp:352, src/frontend/headless/main.cpp:483, src/frontend/headless/main.cpp:607, src/core/nds_dsi.cpp:107-112, src/core/nds_dsi.cpp:294, src/core/nds_dsi.cpp:344-347, src/core/nds_dsi.cpp:458-468, src/core/io/dsi_nand_launch.cpp:148-169, src/core/io/dsi_nand_synth.cpp:114-120, ROCKNIX projects/ROCKNIX/packages/emulators/standalone/dsperate-sa/package.mk:15-18"
 
   - name: "TWLFontTable.dat"
     system: nintendo-dsi
@@ -181,7 +214,7 @@ files:
     config_key: "paths.dsi_font"
     description: "DSi system font"
     note: "Used for DSiWare run without a NAND. A path that names no file falls back to DSperate's own tables, linked into the binary. ROCKNIX's ini leaves the key unset. A file under 256 bytes stops the session. No hash is checked. The layout is read from bytes 0x84 and 0x86: 3 and 0 for the normal table (Japan, Americas, Europe, Australia), 9 and 4 for the Chinese one, 9 and 5 for the Korean one. Chinese and Korean titles need their own layout and every other title the normal one. Another layout only draws a warning, and the title does not find its fonts."
-    source_ref: "src/core/nds_dsi.cpp:311-323, src/core/io/dsi_font.cpp:38-43, src/frontend/sdl/main.cpp:1774-1778"
+    source_ref: "src/core/nds_dsi.cpp:311-323, src/core/io/dsi_font.cpp:44-49, src/frontend/sdl/main.cpp:2334-2338"
 
   - name: "usrcheat.dat"
     system: nintendo-ds
@@ -190,4 +223,36 @@ files:
     config_key: "paths.cheats"
     description: "Action Replay cheat database"
     note: "Looked up by game code and header checksum. Nothing is enabled by its presence."
-    source_ref: "src/frontend/sdl/main.cpp:635-657"
+    source_ref: "src/frontend/sdl/main.cpp:965-1001"
+
+  - name: "usrcheat-analog.dat"
+    system: nintendo-ds
+    required: false
+    category: game_data
+    has_builtin: true
+    config_key: "paths.analog_cheats"
+    description: "Analog-control (CPAD) cheat database"
+    note: "Same layout as usrcheat.dat. A game the file holds under the same header checksum takes the file's codes, every other game keeps those of the database linked into the binary. The value none turns analog codes off. ROCKNIX's ini leaves the key unset."
+    source_ref: "src/frontend/sdl/main.cpp:1002-1027, src/core/cheat/database.cpp:133-138, src/core/cheat/database.cpp:152-165, src/core/cheat/analog_db.cpp:9-22"
+
+  - name: "BootMenu.nds"
+    path: "BootMenu.nds"
+    system: nintendo-ds
+    required: false
+    category: game_data
+    has_builtin: true
+    unsourceable: "loader cart the user builds with the project's tools/mkcart.py, with no canonical image"
+    description: "Loader cart shown by the DS menu"
+    note: "Put in the slot on a firmware boot. Absent, a loader cart is assembled in memory unless [loader] card is false."
+    source_ref: "src/frontend/sdl/main.cpp:1665-1666, src/frontend/sdl/main.cpp:2344-2356"
+
+  - name: "lang/"
+    path: "lang/"
+    type: directory
+    required: false
+    category: game_data
+    has_builtin: true
+    unsourceable: "translation catalogs the user writes from the project's po/dsperate.pot"
+    description: "Menu translation catalogs"
+    note: "Every <code>.po of the folder beside the ini in use is parsed at startup. One named like a built-in language replaces it."
+    source_ref: "src/frontend/sdl/main.cpp:1594-1605, src/frontend/i18n/i18n.cpp:248-296, src/frontend/i18n/i18n.cpp:318-324"

@@ -1,0 +1,533 @@
+emulator: "ParaLLEl GX1"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/libretro/parallel-gx1"
+upstream: "https://github.com/dolphin-emu/dolphin"
+profiled_date: "2026-12-30"
+source_commit: "7247550a4307f6dfca026d232bb2d48a16efb293"
+upstream_commit: "0d93fc035539f25790deca638d06ee3b3b45ee64"
+core_version: "2609.0"
+version_basis:
+  kind: file
+  path: "Makefile.common"
+  pattern: 'SCM_DESC\s+:= (\d[\d.]*)'
+display_name: "Nintendo - GameCube / Wii / Game Boy Advance (ParaLLEl GX1)"
+library_name: "ParaLLEl GX1"
+cores:
+  - "parallel_gx1"
+systems:
+  - nintendo-gamecube
+  - nintendo-wii
+  - sega-triforce
+  - nintendo-gba
+  - nintendo-gb
+  - nintendo-gbc
+
+pack_structure:
+  libretro: "parallel-gx1"
+
+data_directories:
+  - ref: dolphin-sys
+    destination: "Sys"
+    source_ref: "source Source/Core/DolphinLibretro/Boot.c:55-57, source Source/Core/DolphinLibretro/Boot.c:272-301"
+
+notes: |
+  A libretro core built from Dolphin, the emulator's code converted to C.
+  The tree builds the core alone, parallel_gx1_libretro. Content is a
+  GameCube, Wii or Triforce disc image, a DOL or ELF, a WAD, an M3U list of
+  discs, or a Game Boy, Game Boy Color or Game Boy Advance ROM.
+  ref: source Makefile:7, source Source/Core/DolphinLibretro/Main.c:346-353
+
+  Sys is <system>/parallel-gx1/Sys and User is <save>/User, or
+  <system>/parallel-gx1/User when the frontend has no save directory. Shader
+  caches go to <system>/parallel-gx1/User/Cache/Shaders/. The core reads from
+  Sys the per-game settings (GameSettings/), the GameCube DSP ROMs and fonts
+  (GC/), the graphics mods (Load/GraphicMods/), the WiiConnect24 files it
+  copies into a new Wii NAND (Wii/) and SegaBoot (Triforce/). Without
+  Sys/GameSettings it shows "Core system files missing" for ten seconds and
+  goes on. The Gecko code handler is built into the core.
+  ref: source Source/Core/DolphinLibretro/Boot.c:272-301, source Source/Core/DolphinLibretro/Boot.c:303-334,
+       source Source/Core/DolphinLibretro/Boot.c:337-353, source Source/Core/Core/ConfigLoaders/GameConfigLoader.c:166-200,
+       source Source/Core/Core/WiiRoot.c:189-211, source Source/Core/Core/GeckoCodeHandler.h:4-5
+
+  A GameCube disc starts through the boot ROM only when Skip GameCube BIOS
+  is disabled (enabled by default) and IPL.bin is found for the disc's
+  region, under User/GC/<region>/ and then Sys/GC/<region>/. Otherwise the
+  core starts the game itself. Its CRC32 is compared with the known dumps
+  and a mismatch only warns. A Triforce game reads the DEV folder. With a
+  boot ROM dump in any of USA, EUR or JAP the two fonts are taken from it,
+  else from font_japanese.bin and font_western.bin in Sys/GC/.
+  ref: source Source/Core/DolphinLibretro/Settings.c:67, source Source/Core/Core/BootManager.c:187-208,
+       source Source/Core/Core/BootManager.c:242-246, source Source/Core/Core/Config/MainSettings.c:472-482,
+       source Source/Core/Core/Boot/Boot.c:90-106, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:161-210
+
+  DSP HLE is the default. DSP LLE reads dsp_rom.bin and dsp_coef.bin from
+  User/GC/ and then Sys/GC/, and starts only with a pair whose Adler-32
+  values are the Nintendo ones or those of the free ROM v0.4. The AX HLE
+  reads dsp_coef.bin alone for its polyphase resampling and runs without it.
+  ref: source Source/Core/DolphinLibretro/Settings.c:70, source Source/Core/Core/HW/DSPLLE/DSPHost.c:34-71,
+       source Source/Core/Core/DSP/DSPCore.c:31-86, source Source/Core/Core/HW/DSPHLE/UCodes/AX.c:172-205
+
+  A Game Boy family ROM loaded as content plays in the Game Boy Player,
+  booted from its startup disc, <system>/parallel-gx1/GBPlayer.<rvz, iso,
+  gcm, ciso, gcz, wia or tgc>. Without the disc mGBA runs the ROM on its own.
+  The Game Boy Player subsystem takes the ROM and the disc as content. The
+  GBA on a controller port and the ROM run without the disc read
+  <system>/gba_bios.bin, the first also User/GBA/gba_bios.bin when the system
+  directory has none, and mGBA's own BIOS stands in.
+  ref: source Source/Core/DolphinLibretro/Boot.c:175-195, source Source/Core/DolphinLibretro/Boot.c:326-333,
+       source Source/Core/DolphinLibretro/Boot.c:658-685, source Source/Core/DolphinLibretro/GBPlayerHLE.c:257-264,
+       source Source/Core/Core/HW/GBACore.c:446-459
+
+  The Wii NAND is made under User/Wii/, with its SYSCONF and setting.txt.
+  User/Wii/keys.bin replaces the built-in console keys when it is there. The
+  SSL services read rootca.pem, clientca.pem and clientcakey.pem from
+  User/Wii/ and refuse a file whose SHA-256 is not the expected one. The SD
+  card image User/Load/WiiSD.raw is created at 128 MB when missing. With
+  Disc Based Games Boot to Wii System Menu enabled, a disc starts in the
+  menu installed in the NAND when there is one.
+  ref: source Source/Core/Core/IOS/IOSC.c:173-210, source Source/Core/Core/IOS/Network/SslDevice.c:314-403,
+       source Source/Core/Core/IOS/SDIO/SdioDevice.c:135-151, source Source/Core/DolphinLibretro/Boot.c:502-527
+
+  With Bluetooth passthrough enabled and a Realtek adapter, the firmware of
+  its chip is read from User/Load/Firmware/rtl_bt/ and downloaded there from
+  the linux-firmware repository when missing. The builds for Linux, macOS
+  and Windows carry libusb, which the passthrough needs.
+  ref: source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228,
+       source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427,
+       source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569,
+       source Source/Core/DolphinLibretro/Boot.c:371-380, source Makefile:284-286
+
+  A Triforce game runs without segaboot.gcm, with the test menu disabled.
+  The media board's files are created under User/Triforce/.
+  ref: source Source/Core/Core/HW/DVD/AMMediaboard.c:1770-1795, source Source/Core/Core/HW/DVD/AMMediaboard.c:1831-1840,
+       source Source/Core/Core/HW/Triforce/IOPorts.c:54-63
+
+files:
+  - name: "IPL.bin"
+    path: "parallel-gx1/Sys/GC/USA/IPL.bin"
+    system: nintendo-gamecube
+    region: [north-america, latin-america]
+    required: false
+    hle_fallback: true
+    size: 2097152
+    crc32: ["6dac1f2a", "d5e6feea", "d235e3f9", "86573808", "667d0b64"]
+    validation: [crc32]
+    on_mismatch: warn
+    description: "GameCube boot ROM, NTSC-U folder"
+    note: "Read from User/GC/USA/ in the save directory first, then from Sys. Up to 2 MiB is read, with no size check. Discs with the country codes B and N run as NTSC-U (Source/Core/DiscIO/Enums.c:100-102)."
+    source_ref: "source Source/Core/Core/Boot/Boot.c:54-62, source Source/Core/Core/Boot/Boot.c:73-168, source Source/Core/Core/Boot/Boot.c:284-295, source Source/Core/Core/Config/MainSettings.c:427-450, source Source/Core/Core/Config/MainSettings.c:472-482, source Source/Core/Core/BootManager.c:187-208"
+
+  - name: "IPL.bin"
+    path: "parallel-gx1/Sys/GC/EUR/IPL.bin"
+    system: nintendo-gamecube
+    region: [europe, oceania]
+    required: false
+    hle_fallback: true
+    size: 2097152
+    crc32: ["4f319f43", "ad1b7f16"]
+    validation: [crc32]
+    on_mismatch: warn
+    description: "GameCube boot ROM, PAL folder"
+    note: "Read from User/GC/EUR/ in the save directory first, then from Sys. A non-PAL dump here, or a PAL one elsewhere, raises a warning."
+    source_ref: "source Source/Core/Core/Boot/Boot.c:54-62, source Source/Core/Core/Boot/Boot.c:90-106, source Source/Core/Core/Config/MainSettings.c:427-450, source Source/Core/Core/Config/MainSettings.c:472-482"
+
+  - name: "IPL.bin"
+    path: "parallel-gx1/Sys/GC/JAP/IPL.bin"
+    system: nintendo-gamecube
+    region: [japan, south-korea]
+    required: false
+    hle_fallback: true
+    size: 2097152
+    crc32: ["6dac1f2a", "d5e6feea", "d235e3f9", "86573808", "667d0b64"]
+    validation: [crc32]
+    on_mismatch: warn
+    description: "GameCube boot ROM, NTSC-J folder"
+    note: "Read from User/GC/JAP/ in the save directory first, then from Sys. Korean discs run as NTSC-J on the GameCube (Source/Core/DiscIO/Enums.c:22-25, 123-127)."
+    source_ref: "source Source/Core/Core/Boot/Boot.c:54-62, source Source/Core/Core/Boot/Boot.c:90-106, source Source/Core/Core/Config/MainSettings.c:427-450, source Source/Core/Core/Config/MainSettings.c:472-482"
+
+  - name: "IPL.bin"
+    path: "parallel-gx1/Sys/GC/DEV/IPL.bin"
+    system: sega-triforce
+    required: false
+    hle_fallback: true
+    crc32: "d1883221"
+    validation: [crc32]
+    on_mismatch: warn
+    description: "Triforce boot ROM"
+    note: "Read for a Triforce game when Skip GameCube BIOS is disabled, from User/GC/DEV/ in the save directory first, then from Sys. This CRC32 maps the media board firmware when the boot ROM starts."
+    source_ref: "source Source/Core/Core/Boot/Boot.c:52-62, source Source/Core/Core/Boot/Boot.c:118-168, source Source/Core/Core/BootManager.c:92-131, source Source/Core/Core/BootManager.c:187-208"
+
+  - name: "dsp_rom.bin"
+    path: "parallel-gx1/Sys/GC/dsp_rom.bin"
+    required: false
+    hle_fallback: true
+    size: 8192
+    validation: [size, adler32]
+    known_hash_adler32: ["0x66f334fe", "0xe789b5a5"]
+    adler32_byteswap: true
+    adler32_pairs_with: "dsp_coef.bin"
+    adler32_pairs: [["0x66f334fe", "0xf3b93527"], ["0xe789b5a5", "0xa4a575f5"]]
+    description: "GameCube DSP instruction ROM"
+    note: "Read by DSP LLE from User/GC/ in the save directory first, then from Sys/GC/, where the Sys tree carries the free ROM v0.4. The Adler-32 is taken over the words as loaded."
+    source_ref: "source Source/Core/Core/DSP/DSPCore.c:31-86, source Source/Core/Core/DSP/DSPCore.c:104-144, source Source/Core/Core/HW/DSPLLE/DSPHost.c:34-71"
+
+  - name: "dsp_coef.bin"
+    path: "parallel-gx1/Sys/GC/dsp_coef.bin"
+    required: false
+    hle_fallback: true
+    size: 4096
+    validation: [size, adler32]
+    known_hash_adler32: ["0xf3b93527", "0xa4a575f5"]
+    adler32_byteswap: true
+    adler32_pairs_with: "dsp_rom.bin"
+    adler32_pairs: [["0xf3b93527", "0x66f334fe"], ["0xa4a575f5", "0xe789b5a5"]]
+    description: "GameCube DSP coefficient ROM"
+    note: "Read by DSP LLE with dsp_rom.bin, and by the AX HLE for its polyphase resampling, from User/GC/ in the save directory first, then from Sys/GC/."
+    source_ref: "source Source/Core/Core/DSP/DSPCore.c:31-86, source Source/Core/Core/HW/DSPLLE/DSPHost.c:34-71, source Source/Core/Core/HW/DSPHLE/UCodes/AX.c:172-205"
+
+  - name: "font_western.bin"
+    path: "parallel-gx1/Sys/GC/font_western.bin"
+    required: false
+    description: "Windows-1252 font of the GameCube boot ROM"
+    note: "Read from Sys/GC/ when no boot ROM dump is found, and loaded at 0x1fcf00 of the ROM. The Sys tree carries a free font. Without any font a game that reads one raises a warning."
+    source_ref: "source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:141-157, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:180-210, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:238-251, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:312-329"
+
+  - name: "font_japanese.bin"
+    path: "parallel-gx1/Sys/GC/font_japanese.bin"
+    required: false
+    description: "Shift JIS font of the GameCube boot ROM"
+    note: "Read from Sys/GC/ when no boot ROM dump is found, and loaded at 0x1aff00 of the ROM. The Sys tree carries a free font."
+    source_ref: "source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:141-157, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:180-210, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.c:238-251"
+
+  - name: "segaboot.gcm"
+    path: "parallel-gx1/Sys/Triforce/segaboot.gcm"
+    system: sega-triforce
+    required: false
+    description: "SegaBoot, the Triforce system disc image"
+    note: "Read from Sys/Triforce/, then from User/Triforce/ in the save directory. Up to 2 MiB is copied into the media board firmware, nothing is checked. Without it the game runs and the test menu is disabled."
+    source_ref: "source Source/Core/Core/HW/DVD/AMMediaboard.c:1770-1795, source Source/Core/Core/HW/DVD/AMMediaboard.c:1831-1840, source Source/Core/Core/HW/Triforce/IOPorts.c:54-63"
+
+  - name: "GBPlayer.rvz"
+    path: "parallel-gx1/GBPlayer.rvz"
+    aliases: ["GBPlayer.iso", "GBPlayer.gcm", "GBPlayer.ciso", "GBPlayer.gcz", "GBPlayer.wia", "GBPlayer.tgc"]
+    system: nintendo-gba
+    required: false
+    hle_fallback: true
+    description: "Game Boy Player startup disc"
+    note: "Looked for under each extension in turn when the content is a Game Boy, Game Boy Color or Game Boy Advance ROM. The disc is booted with the ROM in the Game Boy Player. Without it mGBA runs the ROM on its own."
+    source_ref: "source Source/Core/DolphinLibretro/Boot.c:175-195, source Source/Core/DolphinLibretro/Boot.c:658-685"
+
+  - name: "gba_bios.bin"
+    path: "gba_bios.bin"
+    system: nintendo-gba
+    required: false
+    hle_fallback: true
+    description: "Game Boy Advance BIOS"
+    note: "Read from the root of the system directory by the GBA on a controller port and by a ROM run without the startup disc. The GBA on a controller port reads User/GBA/gba_bios.bin in the save directory when the system directory has none. A missing file is logged and mGBA's BIOS stands in."
+    source_ref: "source Source/Core/DolphinLibretro/Boot.c:326-333, source Source/Core/Core/HW/GBACore.c:446-459, source Source/Core/Core/HW/GBACore.c:494-539, source Source/Core/DolphinLibretro/GBPlayerHLE.c:257-264"
+
+  - name: "keys.bin"
+    path: "User/Wii/keys.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    has_builtin: true
+    unsourceable: "keys of one console, dumped by BootMii from the user's own Wii"
+    description: "Wii console keys (BootMii dump)"
+    note: "The first 1024 bytes are read. Without the file the built-in console id, keys and signature are used."
+    source_ref: "source Source/Core/Core/IOS/IOSC.c:123-140, source Source/Core/Core/IOS/IOSC.c:173-210"
+
+  - name: "rootca.pem"
+    path: "User/Wii/rootca.pem"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    sha256: "c5b0f8dfcec6b9ed2ac38b8bc69a4db7c209dc177d243c8df2bddf9e39171e5f"
+    validation: [sha256]
+    description: "Wii SSL root certificate"
+    note: "Read when a game asks the SSL service for the built-in root certificate. A missing file or another SHA-256 fails the request and raises a warning."
+    source_ref: "source Source/Core/Core/IOS/Network/SslDevice.c:346-362, source Source/Core/Core/IOS/Network/SslDevice.c:314-344"
+
+  - name: "clientca.pem"
+    path: "User/Wii/clientca.pem"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    sha256: "229ec678525e060588e8ea23e5459ec14af3c2ebb7b9e69ec46b0faf011730d9"
+    validation: [sha256]
+    description: "Wii SSL client certificate"
+    note: "Read with clientcakey.pem when a game asks the SSL service for the built-in client certificate. A missing file or another SHA-256 leaves the connection without a client certificate."
+    source_ref: "source Source/Core/Core/IOS/Network/SslDevice.c:364-403, source Source/Core/Core/IOS/Network/SslDevice.c:314-344"
+
+  - name: "clientcakey.pem"
+    path: "User/Wii/clientcakey.pem"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    sha256: "723be9b32c3afb83a4a3757adf352529e90c0ad6fad52509963ba8942ae625df"
+    validation: [sha256]
+    description: "Wii SSL client private key"
+    note: "Read with clientca.pem. A missing file or another SHA-256 leaves the connection without a client certificate."
+    source_ref: "source Source/Core/Core/IOS/Network/SslDevice.c:364-403, source Source/Core/Core/IOS/Network/SslDevice.c:314-344"
+
+  - name: "rtl8723a_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8723a_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8723A Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8723b_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8723b_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8723B Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8723b_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8723b_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8723B Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8723d_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8723d_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8723D Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8723d_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8723d_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8723D Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8761a_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8761a_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8761A Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8761a_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8761a_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8761A Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8761bu_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8761bu_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8761BU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8761bu_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8761bu_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8761BU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8821a_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8821a_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8821A Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8821a_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8821a_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8821A Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8821c_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8821c_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8821C Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8821c_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8821c_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8821C Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8822cu_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8822cu_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8822CU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8822cu_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8822cu_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8822CU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8822b_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8822b_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8822B Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8822b_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8822b_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8822B Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8851bu_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8851bu_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8851BU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8851bu_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8851bu_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8851BU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852au_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852au_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852AU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852au_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852au_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852AU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852bu_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852bu_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852BU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852bu_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852bu_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852BU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852cu_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852cu_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852CU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852cu_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852cu_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852CU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852btu_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852btu_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852BTU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8852btu_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8852btu_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8852BTU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8922au_fw.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8922au_fw.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8922AU Bluetooth firmware"
+    note: "Read for Bluetooth passthrough with an adapter of this chip. A missing file is downloaded from the linux-firmware repository."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:212-228, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:412-427, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"
+
+  - name: "rtl8922au_config.bin"
+    path: "User/Load/Firmware/rtl_bt/rtl8922au_config.bin"
+    load_from: save_dir
+    system: nintendo-wii
+    required: false
+    description: "Realtek 8922AU Bluetooth configuration"
+    note: "Appended to the firmware patch when the file is there. Downloaded with the firmware when the repository has one."
+    source_ref: "source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:469-518, source Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c:520-569"

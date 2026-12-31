@@ -1,0 +1,71 @@
+emulator: "LotusGB"
+type: libretro
+core_classification: pure_libretro
+source: "https://github.com/jiayeli-hualien/LotusGB"
+upstream: "https://github.com/jiayeli-hualien/LotusGB"
+profiled_date: "2026-12-30"
+source_commit: "e27f470eb4cdb395f3c12f4b4a3834fd38a58c74"
+upstream_commit: "e27f470eb4cdb395f3c12f4b4a3834fd38a58c74"
+core_version: "0.3.1"
+version_basis:
+  kind: file
+  path: "src/core_version.mk"
+  pattern: '^LOTUS_CORE_VERSION := ([0-9][0-9A-Za-z.+-]*)$'
+display_name: "Nintendo - Game Boy / Game Boy Color (LotusGB)"
+cores:
+  - "lotusgb"
+systems:
+  - nintendo-gb
+  - nintendo-gbc
+
+notes: |
+  Game Boy and Game Boy Color core written for libretro, with link play
+  between two cartridges or over the network. The repository has no
+  standalone application (src/application/Makefile:1-5) and builds this core
+  from src/libretro. The version is the one src/core_version.mk resolves,
+  0.3.1 for an untagged build.
+
+  The hardware model comes from the lotusgb_model option: auto takes the CGB
+  flag of the cartridge header, dmg and cgb force the model
+  (src/libretro/libretro_core.cpp:86-95).
+
+  At content load the core asks for the system directory and looks there
+  for the boot ROM of the model: dmg_boot.bin then gb_bios.bin for the DMG,
+  cgb_boot.bin then gbc_bios.bin for the CGB. The first file that opens is
+  taken. It must be 256 bytes for the DMG and 2304 bytes for the CGB, any
+  other size fails the content load. With no file, or no system directory,
+  the machine starts in the state the boot ROM leaves
+  (src/libretro/libretro_core.cpp:186-237,
+  src/libretro/libretro_core.cpp:2280-2285,
+  src/lib/game_boy_system.cpp:154-166). With two cartridges each one loads
+  the boot ROM of its own model (src/libretro/libretro_core.cpp:2297-2299).
+
+  The boot ROM answers addresses 0x0000-0x00FF, and 0x0200-0x08FF on the
+  CGB, until a write to 0xFF50. The CGB image is indexed by address, its
+  bytes 0x0100-0x01FF are never read (src/lib/boot_rom.cpp:14-43).
+
+  Nothing else is opened. Cartridge RAM and the clock go through the
+  frontend save memory.
+
+files:
+  - name: "dmg_boot.bin"
+    aliases: ["gb_bios.bin"]
+    system: nintendo-gb
+    description: "Game Boy (DMG) boot ROM"
+    required: false
+    hle_fallback: true
+    size: 256
+    validation: [size]
+    source_ref: "src/libretro/libretro_core.cpp:186-237, src/lib/boot_rom.cpp:14-22"
+    note: "dmg_boot.bin is tried first. A file of another size fails the content load."
+
+  - name: "cgb_boot.bin"
+    aliases: ["gbc_bios.bin"]
+    system: nintendo-gbc
+    description: "Game Boy Color (CGB) boot ROM"
+    required: false
+    hle_fallback: true
+    size: 2304
+    validation: [size]
+    source_ref: "src/libretro/libretro_core.cpp:186-237, src/lib/boot_rom.cpp:14-22"
+    note: "cgb_boot.bin is tried first. A file of another size fails the content load."

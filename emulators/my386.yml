@@ -1,0 +1,54 @@
+emulator: "My386"
+type: libretro
+core_classification: pure_libretro
+source: "https://codeberg.org/my386/my386"
+source_mirror: "https://git.libretro.com/libretro/my386"
+source_branch: "edge"
+upstream: "https://codeberg.org/my386/my386"
+author: "Andreas T Jonsson"
+profiled_date: "2026-12-30"
+source_commit: "2b5ad8a9cded99ad2bb621e3fca444fbffe4bc31"
+upstream_commit: "2b5ad8a9cded99ad2bb621e3fca444fbffe4bc31"
+core_version: "0.0.1"
+version_basis:
+  kind: file
+  path: "my386_libretro.info"
+  pattern: '^display_version\s*=\s*"([^"]+)"'
+display_name: "IBM - PC/AT 80386 (My386)"
+cores:
+  - "my386"
+systems:
+  - ibm-at
+
+notes: |
+  386SX/DX IBM PC AT-compatible emulator written in C11 for libretro. The
+  libretro build takes the edge branch.
+
+  The system BIOS and the video BIOS are SeaBIOS and SeaVGABIOS images
+  built by the project (bios/seabios.bin, bios/seavgabios.bin), converted
+  to C arrays and compiled in. The core never asks for the system
+  directory.
+  ref: src/frontend/libretro.c:35-36, src/frontend/libretro.c:2212-2215
+
+  Without content the machine boots a SvarDOS hard disk that is also
+  compiled in, as a sparse copy of boot/svardos_hd.img. It is written to
+  <save dir>/my386/default-hdd.img on first use and rewritten from the
+  built-in copy at each start when the persistent disk image option is
+  disabled.
+  ref: src/frontend/default_disk.c:24-41, src/frontend/default_disk.c:59-90,
+       src/frontend/default_disk.c:306-345, src/frontend/libretro.c:1267-1294
+
+  The CMOS memory is kept in <save dir>/my386/cmos.bin.
+  ref: src/frontend/nvram.c:87-119, src/frontend/libretro.c:347-372
+
+  Content is a floppy or hard disk image (.img), a CD image (.iso), an
+  .m3u list of those, or a DOS program (.com, .exe, .bat) started through
+  the guest additions, which give the guest access to the host folder of
+  the program.
+  ref: src/frontend/libretro.c:1189-1260, src/frontend/libretro.c:1537-1539
+
+  The version string is the display_version of my386_libretro.info, to
+  which the build adds a branch and commit suffix.
+  ref: tools/getversion/export.sh:26-30, src/frontend/libretro.c:49-52
+
+files: []

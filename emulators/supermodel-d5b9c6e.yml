@@ -1,0 +1,119 @@
+emulator: "Supermodel (d5b9c6e, Batocera)"
+type: standalone
+core_classification: enhanced_fork
+source: "https://github.com/dmanlfc/Supermodel"
+upstream: "https://github.com/trzy/Supermodel"
+source_branch: "gun-sdl-fallback"
+profiled_date: "2026-12-30"
+source_commit: "d5b9c6e3fda83605adf4469c0a4582e8c0199751"
+upstream_commit: "24d2ffcfc7f14229337f05f4920fe26b56633d9d"
+pin_frozen: "Batocera, the only platform that ships it, builds this revision with package/batocera/emulators/supermodel/001-drive-board-roms.patch (Batocera package/batocera/emulators/supermodel/supermodel.mk:7-8 at batocera-44). Later commits are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/supermodel/supermodel.mk"
+    variable: SUPERMODEL_VERSION
+    value: "d5b9c6e3fda83605adf4469c0a4582e8c0199751"
+core_version: "0.3a-WIP"
+version_basis:
+  kind: file
+  path: "Src/Version.h"
+  pattern: '#define\s+SUPERMODEL_VERSION\s+"([^"]+)'
+display_name: "Sega - Model 3 (Supermodel d5b9c6e for Batocera)"
+cores:
+  - "supermodel"
+built_by: [batocera]
+systems:
+  - "sega-model3"
+
+notes: |
+  Supermodel at dmanlfc/Supermodel d5b9c6e of 2026-09-26, the revision Batocera
+  builds as supermodel and launches for its model3 system (Batocera
+  package/batocera/emulators/supermodel/supermodel.mk:7-8, Batocera
+  package/batocera/emulators/supermodel/supermodel.emulator.yml:214-215). The
+  package's one patch renames two drive board ROMs in Config/Games.xml. The
+  version string is the one of Src/Version.h unless the build passes VERSION,
+  which Batocera's does not.
+  ref: Src/Version.h:31-33, Makefiles/Rules.inc:66-68
+
+  Eight directories hold what the emulator reads and writes: Config, ROMs,
+  NVRAM, Saves, Screenshots, Assets, Log and Analysis. On Linux each one is
+  taken from its command line option or its SUPERMODEL_*_PATH environment
+  variable, then from its key in Supermodel.ini, which ConfigPath does not
+  have. With no override they are the folders of that name below the working
+  directory when it holds Config, else below ~/.supermodel when that exists,
+  else ~/.config/supermodel/Config for Config and
+  ~/.local/share/supermodel/<name> for the others.
+  ref: Src/OSD/FileSystemPathConfig.cpp:53-62, 99-122, 154-221,
+       Src/OSD/Unix/FileSystemPath.cpp:61-203, Src/OSD/SDL/Main.cpp:3089-3102
+
+  Batocera's launcher sets SUPERMODEL_CONFIG_PATH to
+  /userdata/system/configs/supermodel, writes Supermodel.ini there from its
+  template with the Assets, NVRAM, Saves, Screenshots, Log and Analysis keys,
+  and copies Games.xml, the Assets folder and 43 preset NVRAM files from
+  /usr/share/supermodel before each launch (Batocera
+  python-src/batocera-launch/batocera_launch/emulators/supermodel.py:359-371,
+  374-414, 441-446).
+
+  ROM sets are MAME format per game archives identified by the CRC32 values in
+  Games.xml, 63 sets at this revision. A child set missing files makes the loader
+  open <parent>.zip from the same directory. Each Model 3 board carries its own
+  program, video, sound and drive board ROMs, so no system ROM is read outside
+  those archives.
+  ref: Src/GameLoader.cpp:977-1012
+
+  Supermodel.ini is written with the compiled-in defaults when it cannot be
+  opened, then read.
+  ref: Src/OSD/SDL/Main.cpp:132-135, 2117-2139, 3179-3181
+
+  NVRAM/<game>.nv is loaded after the ROMs when present, silently skipped when
+  absent, and written on exit.
+  ref: Src/OSD/SDL/Main.cpp:1347-1401, 1577, 2088
+
+  External GLSL shaders are read only when the VertexShader or FragmentShader
+  key names a file, and both default to empty.
+  ref: Src/OSD/SDL/Main.cpp:2282-2283, Src/Graphics/Shader.cpp:103-111
+
+files:
+  - name: "Games.xml"
+    path: "Config/Games.xml"
+    required: true
+    bundled: true
+    size: 148366
+    sha1: "96ac8f33d023bf24b00c07b8d1df73f5d9352491"
+    description: "ROM set definitions"
+    note: "Parsed by the GameLoader constructor before the ROM archive is opened. A file that fails to parse leaves no game defined, no set in the archive is recognised, and main returns 1. The path is the GameXMLFile key, Games.xml in the Config directory unless -game-xml-file moves it."
+    source_ref: "Src/OSD/SDL/Main.cpp:137-140, 2267, 2769, 3184-3192, Src/GameLoader.cpp:549-559, 989-991, 1014-1017"
+
+  - name: "p1crosshair.bmp"
+    path: "Assets/p1crosshair.bmp"
+    required: true
+    bundled: true
+    size: 295992
+    sha1: "581cea232c296c7bd76f3101c3ae1bffdf5abf08"
+    description: "Player 1 light gun crosshair bitmap"
+    note: "Loaded at start with either renderer, whatever CrosshairStyle selects. A bitmap that cannot be loaded ends the run."
+    source_ref: "Src/OSD/SDL/Crosshair.cpp:34, 48-51, Src/OSD/SDL/Main.cpp:3311-3317, Src/Graphics/Vulkan/VulkanCrosshair.cpp:143-156, 348-365, Src/OSD/SDL/Main.cpp:1704-1708"
+
+  - name: "p2crosshair.bmp"
+    path: "Assets/p2crosshair.bmp"
+    required: true
+    bundled: true
+    size: 295992
+    sha1: "13c5e692c7acf2ec8243ac421d58fdf69c6c2370"
+    description: "Player 2 light gun crosshair bitmap"
+    note: "Loaded with p1crosshair.bmp, under the same condition."
+    source_ref: "Src/OSD/SDL/Crosshair.cpp:35, 49-51, Src/OSD/SDL/Main.cpp:3311-3317, Src/Graphics/Vulkan/VulkanCrosshair.cpp:143-156, 348-365, Src/OSD/SDL/Main.cpp:1704-1708"
+
+  - name: "Music.xml"
+    path: "Config/Music.xml"
+    required: false
+    description: "Replacement MPEG music tracks"
+    note: "Read after the ROMs when the game has an MPEG board. It names replacement tracks by file path, and the game's own tracks play when it is absent. Batocera's package installs no Music.xml (Batocera package/batocera/emulators/supermodel/supermodel.mk:40-48)."
+    source_ref: "Src/OSD/SDL/Main.cpp:142-145, 1574, Src/Sound/MPEG/MpegAudio.cpp:88-109, 171-188"
+
+exclusion_note: >
+  The Sega Model 3 has no shared system BIOS. Program, video, sound and drive
+  board ROMs are all inside per-game MAME-format archives identified by the
+  CRC32 values in Games.xml.

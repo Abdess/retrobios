@@ -1,0 +1,42 @@
+emulator: "Video Capture Device"
+type: libretro
+role: utility
+core_classification: pure_libretro
+source: "https://github.com/laurentlasalle/video-capture-libretro"
+upstream: "https://github.com/laurentlasalle/video-capture-libretro"
+author: "Laurent LaSalle"
+profiled_date: "2026-12-30"
+source_commit: "ff029ffb33c4252c168123141a03c15f73681989"
+upstream_commit: "ff029ffb33c4252c168123141a03c15f73681989"
+core_version: "1.0.0"
+version_basis:
+  kind: file
+  path: "CMakeLists.txt"
+  pattern: 'project\(video_capture_libretro VERSION ([0-9.]+)'
+display_name: "Video Capture Device"
+cores:
+  - "video_capture"
+systems: []
+
+notes: |
+  Shows a live video capture device (capture card, HDMI grabber) through
+  the frontend so its shaders apply to the signal. There is no emulation.
+  The Windows build reads video through Media Foundation and audio through
+  WASAPI. Every other build compiles stub backends and shows the No Signal
+  screen only. The device and the audio input are picked in the core
+  options, filled from the device enumeration.
+  ref: CMakeLists.txt:29-37, src/capture.h:1-4, src/capture_mf.cpp:875-889,
+       src/video_capture_libretro.c:1148-1168
+
+  The core starts without content or with a .vidcap file whose bytes are
+  never read: the file only gives the frontend a name to save options and
+  shader presets under.
+  ref: src/video_capture_libretro.c:1195-1203, src/video_capture_libretro.c:1272-1277
+
+  The system directory is never asked for and no file is read. The text of
+  the No Signal screen uses an 8x8 font table compiled in. The only file
+  opened is video_capture_stats.log, written in the save directory when the
+  stats log option is on.
+  ref: src/font.c:1-19, src/video_capture_libretro.c:206-238
+
+files: []

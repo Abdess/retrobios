@@ -686,7 +686,7 @@ class AmiberryOnEachPlatform(unittest.TestCase):
     set it to bios/amiga, Recalbox to bios/amiga/bios."""
 
     BOUND = {
-        "batocera": ("amiberry-7.1.1-332", "amiga"),
+        "batocera": ("amiberry-8.3.0", "amiga"),
         "knulli": ("amiberry-7.1.1", "amiga"),
         "recalbox": ("amiberry-8.2.2", "amiga/bios"),
     }
@@ -749,7 +749,7 @@ class AmiberryBuildEachPlatformShips(unittest.TestCase):
         "rocknix": {"amiberry-5.6.5"},
         "amberelec": {"amiberry-7.1.1"},
         "emuelec": {"amiberry-8.0.0"},
-        "batocera": {"amiberry", "amiberry-7.1.1-332"},
+        "batocera": {"amiberry", "amiberry-8.3.0"},
         "knulli": {"amiberry-7.1.1"},
         "recalbox": {"amiberry-8.2.2"},
         "retrobat": {"amiberry", "amiberry-8.3.0"},
@@ -799,7 +799,7 @@ class AmiberryBuildEachPlatformShips(unittest.TestCase):
             with self.subTest(target=target):
                 resolved = resolve_platform_cores(cfg, self.profiles, cores)
                 self.assertEqual("amiberry" in resolved, runs)
-                self.assertIn("amiberry-7.1.1-332", resolved)
+                self.assertIn("amiberry-8.3.0", resolved)
 
     def test_retropie_reads_kickstarts_below_its_start_folder(self) -> None:
         # amiberry 5.7 and 6.3 read <start path>/kickstarts, which RetroPie

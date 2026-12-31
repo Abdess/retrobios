@@ -1,0 +1,101 @@
+emulator: "YabaSanshiro (pirry)"
+type: standalone
+core_classification: community_fork
+source: "https://github.com/pirrypirrypirry/yabasanshiro-pirry"
+upstream: "https://github.com/devmiyax/yabause"
+profiled_date: "2026-12-30"
+source_commit: "b50948b36ebe3f89e938a4bc05e2e9ff27a11565"
+upstream_commit: "f6f41dd6485c638ab661f3acd2951c9522f34450"
+upstream_frozen: "The tree is the pi4 branch at this commit with the fork's changes on top: 1994 of the 2051 paths both trees hold are identical. devmiyax/yabause answers 404 since 2026-12-30 at the latest, and sydarn/yabause keeps the pi4 branch at this commit."
+pin_frozen: "ROCKNIX 20261202 builds this revision, version 1.6.3. Later commits of the fork are not part of that build."
+pin_build:
+  - platform: rocknix
+    repo: "https://github.com/ROCKNIX/distribution"
+    revision: "20261202"
+    path: "projects/ROCKNIX/packages/emulators/standalone/yabasanshiro-pirry-sa/package.mk"
+    variable: PKG_VERSION
+    value: "b50948b36ebe3f89e938a4bc05e2e9ff27a11565"
+core_version: "1.6.3"
+version_basis:
+  kind: file
+  path: "yabause/CMakeLists.txt"
+  pattern: 'set\(YAB_VERSION_MAJOR (\w+)\)\nset\(YAB_VERSION_MINOR (\w+)\)\nset\(YAB_VERSION_PATCH (\w+)\)'
+  format: "{1}.{2}.{3}"
+display_name: "Sega - Saturn (YabaSanshiro pirry)"
+cores:
+  - "yabasanshiro-pirry"
+  - "yabasanshiro-pirry-sa"
+systems:
+  - sega-saturn
+
+data_root:
+  linux:
+    path: "~/.yabasanshiro"
+    source_ref: "yabause/src/retro_arena/main.cpp:481-491"
+    note: "Created at startup. Holds backup.bin, keymapv2.json, default.config, the per-game .config files, retroachievements.cfg, the cheats folder, save states and screenshots. No firmware is read from it."
+
+notes: |
+  The retro_arena SDL2 front end of YabaSanshiro, tuned for RK3326 handhelds,
+  built with -DYAB_PORTS=retro_arena. It prints version 1.6.3
+  (yabause/CMakeLists.txt:13-16, yabause/src/config.h.in:5).
+
+  A real BIOS is used only when -b or --bios is given
+  (yabause/src/retro_arena/main.cpp:515-518). The path is opened under any
+  name. When it does not open, BiosFind looks for saturn_bios.bin,
+  sega_101.bin, mpr-17933.bin then sega1003.bin in <first folder of the game
+  path>/bios, /roms/bios and /roms2/bios, then in the same folders for any
+  file of 524288 bytes whose name holds saturn, sega or mpr-1
+  (yabause/src/retro_arena/main.cpp:253-289,
+  yabause/src/retro_arena/main.cpp:543-557). With nothing found, and without
+  -b, biospath stays NULL and the core runs its HLE BIOS
+  (yabause/src/retro_arena/main.cpp:317-322, yabause/src/yabause.c:368-385).
+
+  The image is read through T123Load, which truncates a file above 512 KiB
+  and checks nothing else (yabause/src/memory.c:1314-1317,
+  yabause/src/memory.h:219-289). The MPEG card and ROM cartridge paths stay
+  empty (yabause/src/retro_arena/main.cpp:95-96,
+  yabause/src/retro_arena/main.cpp:325-326), so no other firmware is read.
+
+  Cheats are read from the first .cht of ~/.yabasanshiro/cheats whose name
+  matches the game's, in the libretro cheat format
+  (yabause/src/retro_arena/main.cpp:390-433, yabause/src/cheat.c:316-323).
+
+  ROCKNIX passes -b with the first of saturn_bios.bin, sega_101.bin,
+  mpr-17933.bin, mpr-18811-mx.ic1, mpr-19367-mx.ic1 and stvbios.zip found
+  under its BIOS folder when its use_hlebios setting is 0
+  (ROCKNIX projects/ROCKNIX/packages/emulators/standalone/yabasanshiro-pirry-sa/scripts/start_yabasanshiro-pirry.sh:76-88),
+  and patches the home directory to /storage/.config/yabasanshiro.
+
+groups:
+  saturn-bios:
+    required: false
+
+files:
+  - name: "saturn_bios.bin"
+    system: sega-saturn
+    group: saturn-bios
+    priority: 1
+    hle_fallback: true
+    note: "First name BiosFind tries when the -b path does not open."
+    source_ref: "yabause/src/retro_arena/main.cpp:263-269"
+
+  - name: "sega_101.bin"
+    system: sega-saturn
+    group: saturn-bios
+    priority: 2
+    hle_fallback: true
+    source_ref: "yabause/src/retro_arena/main.cpp:263-269"
+
+  - name: "mpr-17933.bin"
+    system: sega-saturn
+    group: saturn-bios
+    priority: 3
+    hle_fallback: true
+    source_ref: "yabause/src/retro_arena/main.cpp:263-269"
+
+  - name: "sega1003.bin"
+    system: sega-saturn
+    group: saturn-bios
+    priority: 4
+    hle_fallback: true
+    source_ref: "yabause/src/retro_arena/main.cpp:263-269"

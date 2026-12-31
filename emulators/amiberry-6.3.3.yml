@@ -5,12 +5,13 @@ source: "https://github.com/BlitterStudio/amiberry"
 upstream: "https://github.com/tonioni/WinUAE"
 profiled_date: "2026-11-09"
 source_commit: "65369b1de923c89c43bb319fbb2069551848aca5"
-pin_frozen: "RetroPie builds the preview-v6.3.3 tag on x86 (RetroPie scriptmodules/emulators/amiberry.sh:31-39\
-  \ at 427e762). Later commits are not part of that build."
+pin_frozen: "RetroPie builds the preview-v6.3.3 tag on x86, with one patch that moves the addresses the Paths\
+  \ panel downloads WHDLoad and boot-data.zip from (RetroPie scriptmodules/emulators/amiberry.sh:16, 31-39, 81-85\
+  \ at 506a499). Later commits are not part of that build."
 pin_build:
 - platform: retropie
   repo: "https://github.com/RetroPie/RetroPie-Setup"
-  revision: "427e76216633591861791cfb28807ac1039c5ea8"
+  revision: "506a49909ffcf5b10219b6abfd7f279740035785"
   path: "scriptmodules/emulators/amiberry.sh"
   variable: _get_branch_amiberry
   value: "preview-v6.3.3"

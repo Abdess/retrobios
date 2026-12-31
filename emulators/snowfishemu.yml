@@ -1,0 +1,52 @@
+emulator: "SnowFishEmu"
+type: standalone + libretro
+core_classification: official_port
+source: "https://github.com/AloysHF/SnowFishEmu"
+upstream: "https://github.com/AloysHF/SnowFishEmu"
+profiled_date: "2026-12-30"
+source_commit: "c15387731dc041cbd02cfa9e0f38ad4552f566b6"
+upstream_commit: "c15387731dc041cbd02cfa9e0f38ad4552f566b6"
+core_version: "0.1.0"
+version_basis:
+  kind: file
+  path: "Cargo.toml"
+  pattern: 'version\s+=\s+"([^"]+)'
+display_name: "SnowFish - SFA (SnowFishEmu)"
+cores:
+  - "snowfishemu"
+systems:
+  - snowfish-sfa
+
+notes: |
+  Emulator of SnowFish (SFA) feature-phone applications, written in Rust
+  by AloysHF. A .app package is native ARM code: the core relocates it,
+  runs it in an ARM and Thumb interpreter and answers the platform services
+  (display, input, files, timers, sound) in Rust. No phone firmware is run
+  and none is loaded. The libretro core and the snowfishemu standalone
+  binary share the snowfishemu-core crate.
+  ref: crates/snowfishemu-core/src/lib.rs:1-9
+
+  Text is drawn with GNU Unifont glyphs from the unifont crate and an 8x8
+  ASCII table, both compiled in.
+  ref: crates/snowfishemu-core/src/gdi.rs:481, crates/snowfishemu-core/src/font.rs:1-6
+
+  The libretro core never asks for the system or the save directory. It
+  reads the content, a .app file or a .zip package extracted to a temporary
+  folder, then the resource containers beside it: <content stem>.pak or
+  <content stem>.res when one exists, otherwise every sibling whose name
+  contains .pak or res. These belong to the game.
+  ref: crates/snowfishemu-libretro/src/libretro/api.rs:346-350,
+       crates/snowfishemu-libretro/src/libretro/api.rs:396-455,
+       crates/snowfishemu-core/src/res.rs:18-50,
+       crates/snowfishemu-core/src/archive_loader.rs:226-237
+
+  The standalone binary applies the same rule.
+  ref: crates/snowfishemu/src/main.rs:128-133, crates/snowfishemu/src/main.rs:275-299
+
+  The purchase service and HTTP requests are answered inside the core.
+  The SF_SERVE_ASSET environment variable names a file the HTTP responder
+  returns for requests matching SF_SERVE_MATCH, a diagnostic hook with no
+  fixed file name.
+  ref: crates/snowfishemu-core/src/machine.rs:635-643
+
+files: []

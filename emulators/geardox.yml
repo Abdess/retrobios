@@ -1,0 +1,445 @@
+emulator: "Geardox"
+type: libretro
+core_classification: official_port
+source: "https://github.com/drhelius/Geardox"
+upstream: "https://github.com/drhelius/Geardox"
+profiled_date: "2026-12-30"
+source_commit: "02bb4c377ee1f19ff8d395c5cfd66b4530eb2071"
+upstream_commit: "02bb4c377ee1f19ff8d395c5cfd66b4530eb2071"
+core_version: "1.1.0-4-g02bb4c3"
+version_basis:
+  kind: tag
+  tag: "1.1.0"
+  distance: 4
+display_name: "DOS (Geardox)"
+cores:
+  - "geardox"
+systems:
+  - dos
+
+notes: |
+  DOS PC emulator by Ignacio Sanchez (drhelius): 386, 486 and Pentium
+  machines with CGA, EGA, VGA, Hercules, Cirrus Logic and 3dfx Voodoo video,
+  AdLib, Sound Blaster up to the AWE32, Gravis UltraSound and an MPU-401.
+  The same tree builds the desktop application and the libretro core
+  (platforms/libretro). The version string is `git describe` at build time
+  (platforms/libretro/Makefile:396).
+
+  The system BIOS and the video BIOS are SeaBIOS and SeaVGABIOS images
+  compiled in, one video BIOS per card family
+  (src/media/firmware.cpp:44-91). The DOS the machine boots without content
+  is FreeDOS, compiled in as well and written to
+  <save dir>/geardox/System/FreeDOS.hdd
+  (src/drive/dos_disk.cpp:41-66, platforms/libretro/libretro.cpp:4647-4670).
+  The game database is compiled in.
+
+  Four folders of <system dir>/geardox are read at each content load
+  (platforms/libretro/libretro.cpp:339-346,
+  platforms/libretro/libretro.cpp:1184-1187). What is found there is
+  imported to <save dir>/geardox/System and imported again when the folder
+  changes. When the folder is emptied the import is removed
+  (platforms/libretro/libretro.cpp:4244-4319).
+
+  msdos holds the Setup disks of MS-DOS 5 or 6, as floppy images or a ZIP of
+  them, under any names, sixteen at most. The disks are FAT12 images read
+  from their root. IO.SYS, MSDOS.SYS, COMMAND.COM and PACKING.LST must be on
+  them, with the files the list names, HIMEM.SYS and EMM386.EXE among them.
+  The result is MS-DOS.zip, from which the boot disk MS-DOS.hdd and the game
+  disks are built in place of FreeDOS
+  (src/drive/dos_import.cpp:38-62, src/drive/dos_import.cpp:229-280,
+  src/drive/dos_import.cpp:344-505, platforms/libretro/libretro.cpp:4155-4182).
+
+  ultrasnd holds the Gravis UltraSound 4.11 install disks, as floppy images,
+  a ZIP or the ULTRASND.0nn volumes, or an installed folder, known by its
+  ULTRASND.INI and by .pat files in its MIDI folder. The 4.11 set is known
+  by the size and CRC32 of the file table that ends ULTRASND.001, and other
+  versions of the install disks are refused. Without it the card has no
+  patches
+  (src/drive/gus_import.cpp:236-294, src/drive/gus_import.cpp:557-598,
+  src/drive/gus_import.cpp:672-680, platforms/libretro/libretro.cpp:4184-4209).
+
+  3dfx and 3dfx_voodoo2 hold the 3dfx DOS driver of the Voodoo Graphics and
+  of the Voodoo2. The core looks for GLIDE2X.OVL or GLIDE2X.OV_, in the
+  folder, up to four folders below it and inside .zip and .exe archives. A
+  file counts when it is a DOS/4G library of the glide2x module, is not the
+  stand-in that ships with some games, and does not name the other card.
+  Four drivers are named by CRC32, any other is imported under a generic
+  name. The driver is given to a game that uses the card and has no usable
+  driver in its own folder
+  (src/drive/glide_import.cpp:35-50, src/drive/glide_import.cpp:78-112,
+  src/drive/glide_import.cpp:157-258, platforms/libretro/libretro.cpp:4221-4242,
+  src/drive/game_disk.cpp:1103-1140).
+
+  The Sound Blaster AWE32 reads its 1 MiB sample ROM from
+  <system dir>/geardox/awe32/awe32.raw. The file must be 1048576 bytes, carry
+  the ROM id words and match the 16-bit checksum it stores. Without it the
+  card is emulated with an empty ROM and a message asks for the file
+  (platforms/libretro/libretro.cpp:1483-1496, src/audio/audio.cpp:459-469,
+  src/audio/emu8000.cpp:138-175).
+
+  The built-in MIDI synthesizers read <system dir>/geardox/mt32, then the
+  system directory itself, for MT-32 ROMs, and
+  <system dir>/geardox/soundfonts for a SoundFont
+  (platforms/libretro/libretro.cpp:1498-1537). The MT-32 engine reads every
+  file whose size is a power of two from 32 KiB to 1 MiB and keeps those
+  mt32emu knows by size and SHA-1. A model is offered when both its control
+  ROM and its PCM ROM are there
+  (src/audio/mt32_engine.cpp:75-79, src/audio/mt32_engine.cpp:152-255,
+  platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:206-213). The
+  SoundFont is the first .sf2 or .sf3 file of the folder in name order
+  (src/audio/midi_synth.cpp:84-110). A game descriptor can name its own ROM
+  folder and SoundFont. When one engine has no file the other is used, and
+  with neither the MIDI music of the built-in synthesizers is silent
+  (platforms/libretro/libretro.cpp:1559-1571).
+
+  Game saves, disk image copies, the DOS disks, the CMOS and the key maps
+  are written under <save dir>/geardox
+  (platforms/libretro/libretro.cpp:4639-4645).
+
+files:
+  - name: "awe32.raw"
+    path: "geardox/awe32/awe32.raw"
+    description: "Sound Blaster AWE32 sample ROM"
+    required: false
+    size: 1048576
+    validation: [size]
+    source_ref: "platforms/libretro/libretro.cpp:1483-1496, src/audio/audio.cpp:459-469, src/audio/emu8000.cpp:138-175, src/audio/emu8000.h:27"
+    note: >
+      Read when the sound card is the AWE32. Besides the size the core checks
+      the ROM id words and the 16-bit checksum stored in the ROM.
+
+  - name: "geardox/msdos/"
+    type: directory
+    path: "geardox/msdos/"
+    description: "MS-DOS 5 or 6 Setup disk images, or a ZIP of them"
+    required: false
+    hle_fallback: true
+    source_ref: "platforms/libretro/libretro.cpp:339-340, platforms/libretro/libretro.cpp:4155-4182, src/drive/dos_import.cpp:229-280, src/drive/dos_import.cpp:378-399"
+    note: >
+      File names are free. Without the disks games and the boot disk run on
+      the built-in FreeDOS.
+
+  - name: "geardox/ultrasnd/"
+    type: directory
+    path: "geardox/ultrasnd/"
+    description: "Gravis UltraSound 4.11 install disks or installed ULTRASND folder"
+    required: false
+    source_ref: "platforms/libretro/libretro.cpp:341-342, platforms/libretro/libretro.cpp:4184-4209, src/drive/gus_import.cpp:236-294"
+    note: "Gives the Gravis UltraSound its patches and DOS software."
+
+  - name: "GLIDE2X.OVL"
+    path: "geardox/3dfx/GLIDE2X.OVL"
+    description: "3dfx Voodoo Graphics DOS driver 2.43 (Orchid Righteous 3D 3.00.00)"
+    required: false
+    crc32: "b2268e40"
+    source_ref: "src/drive/glide_import.cpp:46, platforms/libretro/libretro.cpp:343-344, src/drive/glide_import.cpp:222-258"
+
+  - name: "GLIDE2X.OVL"
+    path: "geardox/3dfx/GLIDE2X.OVL"
+    description: "3dfx Voodoo Graphics DOS driver 2.46 (July 1998)"
+    required: false
+    crc32: "d62f0cc3"
+    source_ref: "src/drive/glide_import.cpp:47, platforms/libretro/libretro.cpp:343-344, src/drive/glide_import.cpp:222-258"
+
+  - name: "GLIDE2X.OVL"
+    path: "geardox/3dfx/GLIDE2X.OVL"
+    description: "3dfx Voodoo Graphics DOS driver 2.48 (3.01.00)"
+    required: false
+    crc32: "a85e0be1"
+    source_ref: "src/drive/glide_import.cpp:48, platforms/libretro/libretro.cpp:343-344, src/drive/glide_import.cpp:222-258"
+
+  - name: "GLIDE2X.OVL"
+    path: "geardox/3dfx_voodoo2/GLIDE2X.OVL"
+    description: "3dfx Voodoo2 DOS driver 2.56 (3.02.02)"
+    required: false
+    crc32: "80ec452a"
+    source_ref: "src/drive/glide_import.cpp:49, platforms/libretro/libretro.cpp:345-346, src/drive/glide_import.cpp:222-258"
+
+  - name: "geardox/soundfonts/"
+    type: directory
+    path: "geardox/soundfonts/"
+    description: "General MIDI SoundFont (.sf2 or .sf3)"
+    required: false
+    source_ref: "platforms/libretro/libretro.cpp:1498-1527, src/audio/midi_synth.cpp:84-110"
+    note: "The first SoundFont of the folder in name order is used. No bank is built in."
+
+  # MT-32 and CM-32L ROMs. The core scans the folder and identifies every
+  # file by size and SHA-1, so the names are labels: the ROM identifiers of
+  # the bundled mt32emu.
+
+  # -- Control ROMs, full images --
+
+  - name: "ctrl_cm32l_1_02.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_cm32l_1_02.rom"
+    description: "CM-32L/LAPC-I Control v1.02"
+    required: false
+    size: 65536
+    sha1: "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:53, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:78, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:108"
+
+  - name: "ctrl_cm32l_1_00.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_cm32l_1_00.rom"
+    description: "CM-32L/LAPC-I Control v1.00"
+    required: false
+    size: 65536
+    sha1: "73683d585cd6948cc19547942ca0e14a0319456d"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:54, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:77, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:107"
+
+  - name: "ctrl_mt32_1_07.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_07.rom"
+    description: "MT-32 Control v1.07"
+    required: false
+    size: 65536
+    sha1: "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:55, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:68, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:98"
+
+  - name: "ctrl_mt32_1_06.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_06.rom"
+    description: "MT-32 Control v1.06"
+    required: false
+    size: 65536
+    sha1: "a553481f4e2794c10cfe597fef154eef0d8257de"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:56, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:65, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:95"
+
+  - name: "ctrl_mt32_1_05.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_05.rom"
+    description: "MT-32 Control v1.05"
+    required: false
+    size: 65536
+    sha1: "e17a3a6d265bf1fa150312061134293d2b58288c"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:57, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:62, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:92"
+
+  - name: "ctrl_mt32_1_04.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_04.rom"
+    description: "MT-32 Control v1.04"
+    required: false
+    size: 65536
+    sha1: "5a5cb5a77d7d55ee69657c2f870416daed52dea7"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:58, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:59, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:89"
+
+  - name: "ctrl_mt32_bluer.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_bluer.rom"
+    description: "MT-32 Control BlueRidge"
+    required: false
+    size: 65536
+    sha1: "7b8c2a5ddb42fd0732e2f22b3340dcf5360edf92"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:59, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:71, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:101"
+
+  - name: "ctrl_mt32_2_07.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_2_07.rom"
+    description: "MT-32 Control v2.07"
+    required: false
+    size: 131072
+    sha1: "47b52adefedaec475c925e54340e37673c11707c"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:60, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:76, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:106"
+
+  - name: "ctrl_mt32_2_06.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_2_06.rom"
+    description: "MT-32 Control v2.06"
+    required: false
+    size: 131072
+    sha1: "2869cf4c235d671668cfcb62415e2ce8323ad4ed"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:61, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:75, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:105"
+
+  - name: "ctrl_mt32_2_04.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_2_04.rom"
+    description: "MT-32 Control v2.04"
+    required: false
+    size: 131072
+    sha1: "2c16432b6c73dd2a3947cba950a0f4c19d6180eb"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:62, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:74, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:104"
+
+  - name: "ctrl_mt32_2_03.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_2_03.rom"
+    description: "MT-32 Control v2.03"
+    required: false
+    size: 131072
+    sha1: "5837064c9df4741a55f7c4d8787ac158dff2d3ce"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:63, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:73, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:103"
+
+  - name: "ctrl_cm32ln_1_00.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_cm32ln_1_00.rom"
+    description: "CM-32LN/CM-500/LAPC-N Control v1.00"
+    required: false
+    size: 65536
+    sha1: "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:64, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:79, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:109"
+
+  # -- PCM ROMs, full images --
+
+  - name: "pcm_mt32.rom"
+    found_by: content
+    path: "geardox/mt32/pcm_mt32.rom"
+    description: "MT-32 PCM ROM"
+    required: false
+    size: 524288
+    sha1: "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
+    validation: [sha1, size]
+    note: "Also taken as the first half of the CM-32L PCM ROM, paired with pcm_cm32l_h.rom."
+    source_ref: "src/audio/mt32_engine.cpp:236-240, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:83, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:113"
+
+  - name: "pcm_cm32l.rom"
+    found_by: content
+    path: "geardox/mt32/pcm_cm32l.rom"
+    description: "CM-32L/CM-64/LAPC-I PCM ROM"
+    required: false
+    size: 1048576
+    sha1: "289cc298ad532b702461bfc738009d9ebe8025ea"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:236-240, src/audio/mt32_engine.cpp:183-194, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:85, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:117"
+
+  # -- Chip dumps, joined in pairs when the full image is absent --
+
+  - name: "ctrl_mt32_1_04_a.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_04_a.rom"
+    description: "MT-32 Control v1.04, even bytes"
+    required: false
+    size: 32768
+    sha1: "9cd4858014c4e8a9dff96053f784bfaac1092a2e"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:57, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:87"
+
+  - name: "ctrl_mt32_1_04_b.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_04_b.rom"
+    description: "MT-32 Control v1.04, odd bytes"
+    required: false
+    size: 32768
+    sha1: "fe8db469b5bfeb37edb269fd47e3ce6d91014652"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:58, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:88"
+
+  - name: "ctrl_mt32_1_05_a.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_05_a.rom"
+    description: "MT-32 Control v1.05, even bytes"
+    required: false
+    size: 32768
+    sha1: "57a09d80d2f7ca5b9734edbe9645e6e700f83701"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:60, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:90"
+
+  - name: "ctrl_mt32_1_05_b.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_05_b.rom"
+    description: "MT-32 Control v1.05, odd bytes"
+    required: false
+    size: 32768
+    sha1: "52e3c6666db9ef962591a8ee99be0cde17f3a6b6"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:61, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:91"
+
+  - name: "ctrl_mt32_1_06_a.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_06_a.rom"
+    description: "MT-32 Control v1.06, even bytes"
+    required: false
+    size: 32768
+    sha1: "cc83bf23cee533097fb4c7e2c116e43b50ebacc8"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:63, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:93"
+
+  - name: "ctrl_mt32_1_06_b.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_06_b.rom"
+    description: "MT-32 Control v1.06, odd bytes"
+    required: false
+    size: 32768
+    sha1: "bf4f15666bc46679579498386704893b630c1171"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:64, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:94"
+
+  - name: "ctrl_mt32_1_07_a.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_07_a.rom"
+    description: "MT-32 Control v1.07, even bytes"
+    required: false
+    size: 32768
+    sha1: "13f06b38f0d9e0fc050b6503ab777bb938603260"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:66, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:96"
+
+  - name: "ctrl_mt32_1_07_b.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_1_07_b.rom"
+    description: "MT-32 Control v1.07, odd bytes"
+    required: false
+    size: 32768
+    sha1: "c55e165487d71fa88bd8c5e9c083bc456c1a89aa"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:67, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:97"
+
+  - name: "ctrl_mt32_bluer_a.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_bluer_a.rom"
+    description: "MT-32 Control BlueRidge, even bytes"
+    required: false
+    size: 32768
+    sha1: "11a6ae5d8b6ee328b371af7f1e40b82125aa6b4d"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:69, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:99"
+
+  - name: "ctrl_mt32_bluer_b.rom"
+    found_by: content
+    path: "geardox/mt32/ctrl_mt32_bluer_b.rom"
+    description: "MT-32 Control BlueRidge, odd bytes"
+    required: false
+    size: 32768
+    sha1: "e0934320d7cbb5edfaa29e0d01ae835ef620085b"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:70, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:100"
+
+  - name: "pcm_mt32_l.rom"
+    found_by: content
+    path: "geardox/mt32/pcm_mt32_l.rom"
+    description: "MT-32 PCM ROM, first half"
+    required: false
+    size: 262144
+    sha1: "3a1e19b0cd4036623fd1d1d11f5f25995585962b"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:81, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:111"
+
+  - name: "pcm_mt32_h.rom"
+    found_by: content
+    path: "geardox/mt32/pcm_mt32_h.rom"
+    description: "MT-32 PCM ROM, second half"
+    required: false
+    size: 262144
+    sha1: "2cadb99d21a6a4a6f5b61b6218d16e9b43f61d01"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:82, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:112"
+
+  - name: "pcm_cm32l_h.rom"
+    found_by: content
+    path: "geardox/mt32/pcm_cm32l_h.rom"
+    description: "CM-32L/CM-64/LAPC-I PCM ROM, second half"
+    required: false
+    size: 524288
+    sha1: "3ad889fde5db5b6437cbc2eb6e305312fec3df93"
+    validation: [sha1, size]
+    source_ref: "src/audio/mt32_engine.cpp:196-229, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:84, platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp:116"

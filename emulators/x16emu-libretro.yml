@@ -1,0 +1,44 @@
+emulator: "Commander X16 Emulator (libretro)"
+type: libretro
+core_classification: community_fork
+source: "https://github.com/WizzardSK/x16emu-libretro"
+source_branch: libretro
+upstream: "https://github.com/X16Community/x16-emulator"
+profiled_date: "2026-12-30"
+source_commit: "9b492982f078cf3a16583380b485616e953d3ca6"
+upstream_commit: "77f2bab332e24c5456f9844a6c7ddd203f6198e6"
+core_version: "r50"
+version_basis:
+  kind: file
+  path: "src/version.h"
+  pattern: '#define VER "(\d+)"'
+  format: "r{1}"
+display_name: "Commander X16 (x16emu)"
+cores:
+  - "x16emu"
+systems:
+  - commanderx16
+
+notes: |
+  The buildbot's x16emu core: the x16-emulator sources built without SDL,
+  with a libretro frontend in src/libretro.
+
+  The KERNAL ROM is the only system file. It is looked for in the system
+  directory as x16/rom.bin, then commanderx16/rom.bin, then rom.bin, and
+  the first that opens is read, up to 524288 bytes. A game does not load
+  without it. Neither a size nor a hash is checked.
+  ref: src/libretro/libretro.c:778-798, src/libretro/libretro.c:827-829,
+       src/glue.h:19-24
+
+  A ZIP content is extracted to x16emu/<name> in the save directory, or in
+  the system directory when the frontend gives no save directory.
+  ref: src/libretro/libretro.c:751-752
+
+files:
+  - name: "rom.bin"
+    path: "x16/rom.bin"
+    required: true
+    max_size: 524288
+    description: "Commander X16 system ROM (KERNAL, BASIC, DOS, charset)"
+    note: "Also read from commanderx16/rom.bin and from rom.bin in the system directory, in that order. The rom.bin of an x16-emulator release, built from the x16-rom repository."
+    source_ref: "src/libretro/libretro.c:778-798, src/libretro/libretro.c:827-829, src/glue.h:19-24"

@@ -42,10 +42,10 @@ pin_build:
     value: "fd3507c16d098fb32806c281caaefb205946da8a"
   - platform: rocknix
     repo: "https://github.com/ROCKNIX/distribution"
-    revision: "20261101"
+    revision: "20261202"
     path: "projects/ROCKNIX/packages/emulators/standalone/duckstation-sa/package.mk"
     variable: PKG_VERSION
-    value: "0.1-10998"
+    value: "0.1-12870"
 config_reads:
   - file: "settings.ini"
     platforms: [emuelec]
@@ -61,17 +61,17 @@ config_reads:
         condition: "the console region; an empty value scans SearchDirectory"
   - file: "settings.ini"
     platforms: [rocknix]
-    revision: "9b0a4ec559ae83bfdb14685932b036ad7c1701be"
-    revision_from: "PKG_VERSION 0.1-10998, the AppImage of tag v0.1-10998"
-    source_ref: "src/core/core.cpp:105-223, 227-230, 232-275, src/duckstation-qt/qthost.cpp:796-800"
+    revision: "2c79bd36a705b3b08ac7761257bbcff71bfc27ec"
+    revision_from: "PKG_VERSION 0.1-12870, the AppImage of tag v0.1-12870"
+    source_ref: "src/core/core.cpp:139-255, 257-260, 262-305, src/duckstation-qt/qthost.cpp:894-898"
     keys:
       - key: "[BIOS] SearchDirectory"
-        source_ref: "src/core/settings.cpp:2709-2719, 2723"
+        source_ref: "src/core/settings.cpp:3134-3144, 3148"
       - key:
           - "[BIOS] PathNTSCU"
           - "[BIOS] PathNTSCJ"
           - "[BIOS] PathPAL"
-        source_ref: "src/core/bios.cpp:351-458, src/core/system.cpp:2923"
+        source_ref: "src/core/bios.cpp:351-456, src/core/system.cpp:3068-3072"
         condition: "the console region; an empty value scans SearchDirectory"
   - file: "settings.ini"
     platforms: [retrobat]

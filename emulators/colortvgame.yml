@@ -1,0 +1,45 @@
+emulator: "Color TV-Game Simulator"
+type: libretro
+core_classification: pure_libretro
+source: "https://github.com/d-cglt/color-tv-game-simulator"
+upstream: "https://github.com/d-cglt/color-tv-game-simulator"
+profiled_date: "2026-12-30"
+source_commit: "4720d2ae8f4dc381a2bd4d6ce0402c68873058fc"
+core_version: "0.2.3"
+version_basis:
+  kind: file
+  path: "CMakeLists.txt"
+  pattern: 'project\(ColorTVGameSimulator VERSION ([0-9.]+)'
+display_name: "Nintendo - Color TV-Game (Color TV-Game Simulator)"
+cores:
+  - "colortvgame"
+systems:
+  - nintendo-color-tv-game
+
+notes: |
+  Simulator of the Nintendo Color TV-Game dedicated consoles, written for
+  libretro in C++. Seventeen entries: the fifteen Color TV-Game 6 and 15
+  variants, Racing 112 and a Block Kuzushi prototype. Each game is a C++
+  implementation of the rules, the picture and the tones are drawn by the
+  code, and no ROM or other dump takes part.
+  ref: src/game_catalog.h:15-28, CMakeLists.txt:9-22
+
+  The content is a selector, not a program: exactly five bytes, the
+  ASCII magic CTG1 and one entry number from 0 to 16. Without content the
+  core opens its own game selector.
+  ref: src/content.cpp:5-11, src/core.cpp:835-856
+
+  The system directory is only written to. Switching the Generate game
+  files option to Generate creates the folder Nintendo Color TV-Game under
+  it and writes the seventeen .ctg selectors there, skipping any that
+  exist. Nothing is read from it.
+  ref: src/core.cpp:321-347, src/generator.cpp:30-81
+
+  Preferences, diagnostic settings and the last selected game are kept in
+  colortvgame-preferences, colortvgame-diagnostics and
+  colortvgame-last-game in the save directory, written by the core.
+  ref: src/core.cpp:207-224, src/core.cpp:248-253, src/core.cpp:284-288
+
+exclusion_note: "The system directory is only written to: the Generate game files option writes the .ctg selectors under it (src/core.cpp:321-347, src/generator.cpp:30-81)."
+
+files: []

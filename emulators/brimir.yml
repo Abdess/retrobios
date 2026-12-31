@@ -1,0 +1,377 @@
+emulator: "Brimir"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/coredds/brimir"
+upstream: "https://github.com/ymir-emu/Ymir"
+profiled_date: "2026-12-30"
+source_commit: "6c07cc34ad36f3eedc51bfaa0870820832d0a254"
+upstream_commit: "0159aa261db3922ef5a583f9f7ef29d25a7c975b"
+upstream_frozen: "src/core is a copy of Ymir's libs/ymir-core with this commit as its base, kept with Brimir's own changes and synced by hand (src/core/BRIMIR_FORK.md)."
+core_version: "0.19.0"
+version_basis:
+  kind: file
+  path: "CMakeLists.txt"
+  pattern: '^set\(Brimir_VERSION "([^"]+)"\)'
+display_name: "Sega - Saturn/ST-V (Brimir)"
+cores:
+  - "brimir"
+systems:
+  - sega-saturn
+  - sega-stv
+
+notes: |
+  Brimir is a Sega Saturn and ST-V libretro core. Its hardware layer under
+  src/core is a copy of Ymir's libs/ymir-core, with an SH-2 of its own and
+  the changes src/core/BRIMIR_FORK.md lists. The build makes brimir_libretro
+  and the version is Brimir_VERSION.
+  ref: source src/core/BRIMIR_FORK.md:1-9, source CMakeLists.txt:146,
+       source CMakeLists.txt:239, source src/libretro/CMakeLists.txt:23,
+       source src/libretro/libretro.cpp:1753-1754
+
+  Every file is read from the root of the system directory, and loading
+  fails when the frontend gives none.
+  ref: source src/libretro/libretro.cpp:2297-2302
+
+  Saturn BIOS. Six names are known. With BIOS Selection (brimir_bios) on
+  Auto, the default, the names of the disc's region are tried first in
+  table order, then the others. A file counts when it holds exactly 524288
+  bytes. Its region is the one Ymir's IPL database gives its hash, or the
+  one of its name when the database does not list it. The first file of
+  the disc's region is used, else the first that loads. A disc that lists
+  only the J, T or K area codes asks for a Japanese BIOS and any other
+  disc for a US/EU one. With no content or an unreadable header the first
+  file of the table that loads is used. An explicit choice reads that one
+  name only. Without a BIOS the content does not load.
+  ref: source src/libretro/options.cpp:60-77,
+       source src/libretro/libretro.cpp:2313-2391,
+       source src/bridge/bios_select.cpp:21-28,
+       source src/bridge/bios_select.cpp:48-115,
+       source src/bridge/core_wrapper.cpp:96-105,
+       source src/bridge/core_wrapper.cpp:1834-1886,
+       source src/bridge/core_wrapper.cpp:1927-1947,
+       source src/core/src/ymir/db/ipl_db.cpp:8-29
+
+  CD Block. With CD Block Low-Level Emulation (brimir_cdblock_lle) enabled,
+  off by default, cdb106.bin, cdb105.bin and cdb104.bin are tried in that
+  order and the first of exactly 65536 bytes is loaded, whatever its hash.
+  Without one the CD Block stays high-level.
+  ref: source src/libretro/options.cpp:340-356,
+       source include/brimir/core_wrapper.hpp:531,
+       source src/bridge/core_wrapper.cpp:3121-3178,
+       source src/core/include/ymir/hw/sh1/sh1_defs.hpp:7
+
+  ROM cartridges. The Cartridge option (brimir_cartridge), Auto by default,
+  inserts the cartridge Ymir's game database gives the disc. The King of
+  Fighters '95 reads mpr-18811-mx.ic1 and Ultraman mpr-19367-mx.ic1, each
+  of exactly 2097152 bytes. A dump whose hash is the other cartridge's is
+  refused and a dump the database does not know is used. Without the file
+  the game starts without its cartridge.
+  ref: source src/libretro/options.cpp:298-320,
+       source include/brimir/core_wrapper.hpp:486-487,
+       source src/bridge/core_wrapper.cpp:339-368,
+       source src/bridge/core_wrapper.cpp:1051-1069,
+       source src/bridge/core_wrapper.cpp:1139-1155,
+       source src/core/include/ymir/db/rom_cart_db.hpp:19-28,
+       source src/core/include/ymir/hw/cart/rom_cart_defs.hpp:9
+
+  ST-V. A .zip or .7z content is an ST-V ROM set under its MAME name. Its
+  BIOS is a loose file of exactly 524288 bytes, found by name without
+  regard to case. Each region has its list of names, an older MAME name
+  following the current one of the same dump. The regions are tried
+  in this order, each only when the set runs on it: the one the brimir_bios
+  value names (jp_, us_, eu_), Japan, USA, Europe, then the set's other
+  regions. The first name present of the first region that has a file is
+  loaded. Asia shares Taiwan's names, and Korea, Brazil and Latin America
+  have none. A BIOS of a region the set does not run on is never used, and
+  without one the set does not load. Sets exist that run on Japan only, on
+  USA only and on Taiwan only. Every set that runs on Europe runs on
+  another region too. A split clone reads its parent's archive beside it.
+  ref: source src/libretro/libretro.cpp:2315-2319,
+       source src/bridge/stv/stv_bios.cpp:25-42,
+       source src/bridge/stv/stv_game_db_generated.cpp:10,
+       source src/bridge/stv/stv_game_db_generated.cpp:89,
+       source src/bridge/stv/stv_game_db_generated.cpp:583,
+       source src/bridge/stv/stv_game_db_generated.cpp:746,
+       source src/bridge/core_wrapper.cpp:816-866,
+       source src/bridge/stv/stv_bios.cpp:37-56,
+       source src/bridge/stv/stv_bios.cpp:79-113,
+       source src/bridge/stv/stv_bios.cpp:126-155,
+       source src/bridge/stv/stv_bios.cpp:183-203,
+       source src/bridge/stv/stv_game_db.hpp:57-74,
+       source src/bridge/stv/stv_detect.cpp:129-136
+
+  The console settings and clock are kept in
+  brimir_saturn_rtc_<region>.smpc in the system directory, a file the core
+  writes.
+  ref: source src/bridge/core_wrapper.cpp:574-591,
+       source src/bridge/core_wrapper.cpp:1449-1467
+
+groups:
+  saturn-bios:
+    required: true
+  cd-block-rom:
+    required: false
+  stv-bios-japan:
+    required: true
+  stv-bios-usa:
+    required: true
+  stv-bios-europe:
+    required: false
+  stv-bios-taiwan:
+    required: true
+
+files:
+  - name: "Sega Saturn BIOS v1.01 (JAP).bin"
+    path: "Sega Saturn BIOS v1.01 (JAP).bin"
+    system: sega-saturn
+    description: "Saturn BIOS, Japanese by its name (brimir_bios jp_101)"
+    region: [japan, asia-ntsc, south-korea]
+    group: saturn-bios
+    priority: 1
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/bios_select.cpp:22, source src/libretro/libretro.cpp:2332, source src/bridge/core_wrapper.cpp:1834-1875"
+
+  - name: "Sega Saturn BIOS v1.00 (JAP).bin"
+    path: "Sega Saturn BIOS v1.00 (JAP).bin"
+    system: sega-saturn
+    description: "Saturn BIOS, Japanese by its name (brimir_bios jp_100)"
+    region: [japan, asia-ntsc, south-korea]
+    group: saturn-bios
+    priority: 2
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/bios_select.cpp:23, source src/libretro/libretro.cpp:2333, source src/bridge/core_wrapper.cpp:1834-1875"
+
+  - name: "sega_101.bin"
+    path: "sega_101.bin"
+    system: sega-saturn
+    description: "Saturn BIOS, Japanese by its name (brimir_bios us_101)"
+    region: [japan, asia-ntsc, south-korea]
+    group: saturn-bios
+    priority: 3
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/bios_select.cpp:24, source src/libretro/libretro.cpp:2334, source src/bridge/core_wrapper.cpp:1834-1875"
+
+  - name: "mpr-17933.bin"
+    path: "mpr-17933.bin"
+    system: sega-saturn
+    description: "Saturn BIOS, US/EU by its name (brimir_bios us_100)"
+    region: [north-america, latin-america, europe, asia-pal]
+    group: saturn-bios
+    priority: 4
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/bios_select.cpp:25, source src/libretro/libretro.cpp:2335, source src/bridge/core_wrapper.cpp:1834-1875"
+
+  - name: "sega_100.bin"
+    path: "sega_100.bin"
+    system: sega-saturn
+    description: "Saturn BIOS, Japanese by its name (brimir_bios eu_100)"
+    region: [japan, asia-ntsc, south-korea]
+    group: saturn-bios
+    priority: 5
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/bios_select.cpp:26, source src/libretro/libretro.cpp:2336, source src/bridge/core_wrapper.cpp:1834-1875"
+
+  - name: "Sega Saturn BIOS (EUR).bin"
+    path: "Sega Saturn BIOS (EUR).bin"
+    system: sega-saturn
+    description: "Saturn BIOS, US/EU by its name (brimir_bios eu_alt)"
+    region: [north-america, latin-america, europe, asia-pal]
+    group: saturn-bios
+    priority: 6
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/bios_select.cpp:27, source src/libretro/libretro.cpp:2337, source src/bridge/core_wrapper.cpp:1834-1875"
+
+  - name: "cdb106.bin"
+    path: "cdb106.bin"
+    system: sega-saturn
+    description: "CD Block ROM"
+    group: cd-block-rom
+    priority: 1
+    hle_fallback: true
+    size: 65536
+    validation: [size]
+    source_ref: "source include/brimir/core_wrapper.hpp:531, source src/bridge/core_wrapper.cpp:3131-3168"
+
+  - name: "cdb105.bin"
+    path: "cdb105.bin"
+    system: sega-saturn
+    description: "CD Block ROM"
+    group: cd-block-rom
+    priority: 2
+    hle_fallback: true
+    size: 65536
+    validation: [size]
+    source_ref: "source include/brimir/core_wrapper.hpp:531, source src/bridge/core_wrapper.cpp:3131-3168"
+
+  - name: "cdb104.bin"
+    path: "cdb104.bin"
+    system: sega-saturn
+    description: "CD Block ROM"
+    group: cd-block-rom
+    priority: 3
+    hle_fallback: true
+    size: 65536
+    validation: [size]
+    source_ref: "source include/brimir/core_wrapper.hpp:531, source src/bridge/core_wrapper.cpp:3131-3168"
+
+  - name: "mpr-18811-mx.ic1"
+    path: "mpr-18811-mx.ic1"
+    system: sega-saturn
+    description: "ROM cartridge of The King of Fighters '95"
+    required: false
+    size: 2097152
+    validation: [size]
+    source_ref: "source include/brimir/core_wrapper.hpp:486, source src/bridge/core_wrapper.cpp:339-368, source src/bridge/core_wrapper.cpp:1139-1155"
+
+  - name: "mpr-19367-mx.ic1"
+    path: "mpr-19367-mx.ic1"
+    system: sega-saturn
+    description: "ROM cartridge of Ultraman: Hikari no Kyojin Densetsu"
+    required: false
+    size: 2097152
+    validation: [size]
+    source_ref: "source include/brimir/core_wrapper.hpp:487, source src/bridge/core_wrapper.cpp:339-368, source src/bridge/core_wrapper.cpp:1139-1155"
+
+  - name: "epr-20091.ic8"
+    path: "epr-20091.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Japan"
+    aliases: ["20091.bin"]
+    region: [japan]
+    group: stv-bios-japan
+    priority: 1
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:37, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-19730.ic8"
+    path: "epr-19730.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Japan"
+    aliases: ["epr19730.ic8"]
+    region: [japan]
+    group: stv-bios-japan
+    priority: 2
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:37, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17951a.ic8"
+    path: "epr-17951a.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Japan"
+    aliases: ["mp17951a.s"]
+    region: [japan]
+    group: stv-bios-japan
+    priority: 3
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:38, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-23603.ic8"
+    path: "epr-23603.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Japan"
+    region: [japan]
+    group: stv-bios-japan
+    priority: 4
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:38, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17740a.ic8"
+    path: "epr-17740a.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Japan"
+    region: [japan]
+    group: stv-bios-japan
+    priority: 5
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:38, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17740.ic8"
+    path: "epr-17740.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Japan"
+    region: [japan]
+    group: stv-bios-japan
+    priority: 6
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:39, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17952a.ic8"
+    path: "epr-17952a.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, USA"
+    aliases: ["mp17952a.s"]
+    region: [north-america]
+    group: stv-bios-usa
+    priority: 1
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:40, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17741a.ic8"
+    path: "epr-17741a.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, USA"
+    region: [north-america]
+    group: stv-bios-usa
+    priority: 2
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:40, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17954a.ic8"
+    path: "epr-17954a.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Europe"
+    aliases: ["mp17954a.s"]
+    region: [europe]
+    group: stv-bios-europe
+    priority: 1
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:41, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17953a.ic8"
+    path: "epr-17953a.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Taiwan and Asia"
+    aliases: ["mp17953a.ic8"]
+    region: [taiwan, asia]
+    group: stv-bios-taiwan
+    priority: 1
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:42, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-19854.ic8"
+    path: "epr-19854.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Taiwan and Asia"
+    region: [taiwan, asia]
+    group: stv-bios-taiwan
+    priority: 2
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:42, source src/bridge/stv/stv_bios.cpp:183-203"
+
+  - name: "epr-17742a.ic8"
+    path: "epr-17742a.ic8"
+    system: sega-stv
+    description: "ST-V BIOS, Taiwan and Asia"
+    region: [taiwan, asia]
+    group: stv-bios-taiwan
+    priority: 3
+    size: 524288
+    validation: [size]
+    source_ref: "source src/bridge/stv/stv_bios.cpp:42, source src/bridge/stv/stv_bios.cpp:183-203"

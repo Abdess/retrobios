@@ -1,0 +1,187 @@
+emulator: "ParaLLEl Xbox"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/libretro-fork/parallel-xbox"
+source_branch: libretro
+upstream: "https://github.com/xemu-project/xemu"
+profiled_date: "2026-12-30"
+source_commit: "8d3e737b05f63d8d4064197342273fb3bae0eb6d"
+upstream_commit: "478b4f496102379c7eaa7f3ec10e714a703c4300"
+core_version: "0.8.136-53"
+version_basis:
+  kind: file
+  path: "upstream.version"
+  pattern: '^(\S+)'
+display_name: "Microsoft - Xbox / Sega Chihiro (ParaLLEl Xbox)"
+cores:
+  - "parallel_xbox"
+systems:
+  - microsoft-xbox
+  - sega-chihiro
+
+notes: |
+  A libretro core built from xemu, the QEMU based Xbox emulator, with the
+  Chihiro machine of Tovarichtch's fork. The tree keeps the core alone and
+  builds parallel_xbox_libretro with its own Makefile. Content is an Xbox
+  disc image (.iso, .xiso, .chd) or a Chihiro netboot image (.bin), opened
+  from its full path. An Xbox disc boots an Xbox, any other image a Chihiro,
+  and no content boots the Xbox dashboard.
+  ref: source Makefile:30, source ui/libretro.c:3795-3803, source ui/libretro.c:4043-4077
+
+  Everything is read from <system>/parallel-xbox/, which the core creates.
+  The boot ROM, the flash ROM, the hard disk image and the EEPROM are each
+  looked for there and then at the root of the system directory, and the
+  first that opens is kept. When none is there the path stays in
+  parallel-xbox/. The folder of earlier builds, <system>/xemu/, is no longer
+  read. The four path options the core asks the frontend for are not among
+  the options it declares.
+  ref: source ui/libretro.c:4098-4125, source ui/libretro.c:4127-4172,
+       source ui/libretro.c:2199-2202
+
+  The flash ROM is checked for every content, a Chihiro image included, and
+  the load fails without it. A missing MCPX boot ROM is replaced by the MCPX
+  1.0 HLE: the BIOS Xcodes are run by the host, the second stage loader is
+  decrypted with the published key and entered. A boot ROM that is there
+  must be 512 bytes or the load fails. A missing hard disk image is written
+  from the formatted image the core carries (data/xbox_hdd.qcow2), raw as
+  xbox_hdd.img where the file system has sparse files, else as
+  xbox_hdd.qcow2. The EEPROM is generated when missing. Game saves live in
+  the hard disk image.
+  ref: source ui/libretro.c:4174-4210, source hw/xbox/xbox.c:133-164,
+       source hw/xbox/mcpx_boot.c:31-97, source ui/libretro.c:3516-3583,
+       source system/vl.c:239-329
+
+  A Chihiro boots only <system>/parallel-xbox/Chihiro/chihiro_xbox_bios.bin,
+  which has to be the 512 KiB image with SHA-1 b700b004. The media board
+  flash and the three EEPROMs are read beside it by their MAME names. A
+  missing one, or another BIOS, leaves the machine paused with a message
+  naming it. The Chihiro keeps its own EEPROM, parallel-xbox/chihiro_eeprom.bin,
+  generated with the debug key. ver1305.bin is handed to the machine when it
+  is in the Chihiro folder, and the media board reports the version it
+  carries. The cabinet link is never enabled by the core, so the network
+  board that would run that firmware is not started.
+  ref: source ui/libretro.c:2530-2543, source hw/xbox/chihiro/chihiro.c:2284-2296,
+       source hw/xbox/chihiro/chihiro.c:2299-2337, source hw/xbox/chihiro/chihiro.c:2379-2410,
+       source system/vl.c:432-503, source hw/xbox/chihiro/chihiro.c:372-411,
+       source hw/xbox/chihiro/chihiro.c:499-515
+
+  Shader caches and seeds, Chihiro saves and cards are written by the core
+  under parallel-xbox/.
+  ref: source hw/xbox/nv2a/pgraph/seed.c:51-63, source hw/xbox/chihiro/chihiro.c:2893-2900
+
+files:
+  - name: "mcpx_1.0.bin"
+    path: "parallel-xbox/mcpx_1.0.bin"
+    system: microsoft-xbox
+    required: false
+    hle_fallback: true
+    size: 512
+    validation: [size]
+    description: "MCPX boot ROM"
+    note: "Read from parallel-xbox/, else from the root of the system directory, and copied over the last 512 bytes of the flash image. Absent, the MCPX 1.0 HLE boots the flash. A file of another size fails the load."
+    source_ref: "source ui/libretro.c:4132-4172, source ui/libretro.c:4175-4193, source system/vl.c:392-415, source hw/xbox/xbox.c:133-164, source hw/xbox/mcpx_boot.c:31-97"
+
+  - name: "Complex_4627v1.03.bin"
+    path: "parallel-xbox/Complex_4627v1.03.bin"
+    aliases: ["Complex_4627.bin"]
+    system: microsoft-xbox
+    required: true
+    min_size: 65536
+    size_multiple: 65536
+    validation: [size]
+    size_note: "Any positive multiple of 64 KiB is mapped and mirrored across the 16 MB flash window (hw/xbox/xbox.c:73-81). Another size counts as a failed load and the region is filled with 0xFF"
+    description: "Xbox flash ROM image"
+    note: "Tried as Complex_4627v1.03.bin, then Complex_4627.bin, in parallel-xbox/ and then at the root of the system directory. The load fails when none opens, for Xbox and Chihiro content alike."
+    source_ref: "source ui/libretro.c:4132-4172, source ui/libretro.c:4195-4202, source system/vl.c:432-456, source hw/xbox/xbox.c:65-96"
+
+  - name: "xbox_hdd.img"
+    path: "parallel-xbox/xbox_hdd.img"
+    aliases: ["xbox_hdd.qcow2"]
+    system: microsoft-xbox
+    required: false
+    has_builtin: true
+    description: "Xbox hard disk image, raw or qcow2"
+    note: "Tried as xbox_hdd.img, then xbox_hdd.qcow2, in parallel-xbox/ and then at the root of the system directory. When none is there the core writes the formatted image it carries to parallel-xbox/. Game saves live in the image."
+    source_ref: "source ui/libretro.c:4132-4172, source ui/libretro.c:4204-4209, source ui/libretro.c:3516-3583, source system/vl.c:183-202"
+
+  - name: "xbox_eeprom.bin"
+    path: "parallel-xbox/xbox_eeprom.bin"
+    system: microsoft-xbox
+    required: false
+    has_builtin: true
+    size: 256
+    validation: [size]
+    description: "Xbox EEPROM image"
+    note: "Read from parallel-xbox/, else from the root of the system directory, and written back when the machine changes it. Absent, a retail image is generated in parallel-xbox/ with random keys, the North American region and NTSC-M. A file holding the debug key is renamed aside and a retail one generated. Any other size than 256 bytes leaves the machine paused."
+    source_ref: "source ui/libretro.c:4132-4172, source system/vl.c:239-329, source hw/xbox/smbus_storage.c:83-111, source hw/xbox/eeprom_generation.c:127-177"
+
+  - name: "chihiro_xbox_bios.bin"
+    path: "parallel-xbox/Chihiro/chihiro_xbox_bios.bin"
+    system: sega-chihiro
+    required: true
+    size: 524288
+    sha1: "b700b0041af8f84835e45d1d1250247bf7077188"
+    validation: [size, sha1]
+    description: "Chihiro BIOS"
+    note: "The only flash image a Chihiro boots. Any other file, or none, leaves the machine paused with a message."
+    source_ref: "source hw/xbox/chihiro/chihiro.c:2284-2296, source ui/libretro.c:2530-2537, source system/vl.c:432-503"
+
+  - name: "fpr21042_m29w160et.bin"
+    path: "parallel-xbox/Chihiro/fpr21042_m29w160et.bin"
+    aliases: ["fpr-23887_29lv160te.ic4", "fpr-23887.bin"]
+    system: sega-chihiro
+    required: true
+    max_size: 4194304
+    validation: [size]
+    description: "Chihiro media board flash"
+    note: "Read beside the BIOS, then in its parent folder, under each of the three names in turn. Up to 4 MiB is accepted. Without it the machine stays paused."
+    source_ref: "source hw/xbox/chihiro/chihiro.c:2262-2281, source hw/xbox/chihiro/chihiro.c:2299-2337, source system/vl.c:466-475"
+
+  - name: "ic10_g24lc64.bin"
+    path: "parallel-xbox/Chihiro/ic10_g24lc64.bin"
+    system: sega-chihiro
+    required: true
+    size: 8192
+    validation: [size]
+    description: "Chihiro QC EEPROM"
+    note: "Read beside the BIOS and refused at any other size. Without it the machine stays paused."
+    source_ref: "source hw/xbox/chihiro/chihiro.c:2339-2410, source system/vl.c:476-478"
+
+  - name: "ic11_24lc024.bin"
+    path: "parallel-xbox/Chihiro/ic11_24lc024.bin"
+    system: sega-chihiro
+    required: true
+    size: 128
+    validation: [size]
+    description: "Chihiro baseboard EEPROM"
+    note: "Read beside the BIOS and refused at any other size. Without it the machine stays paused."
+    source_ref: "source hw/xbox/chihiro/chihiro.c:2339-2410, source system/vl.c:482-484"
+
+  - name: "pc20_g24lc64.bin"
+    path: "parallel-xbox/Chihiro/pc20_g24lc64.bin"
+    system: sega-chihiro
+    required: true
+    size: 8192
+    validation: [size]
+    description: "Chihiro SC EEPROM"
+    note: "Read beside the BIOS and refused at any other size. Without it the machine stays paused."
+    source_ref: "source hw/xbox/chihiro/chihiro.c:2339-2410, source system/vl.c:479-481"
+
+  - name: "ver1305.bin"
+    path: "parallel-xbox/Chihiro/ver1305.bin"
+    system: sega-chihiro
+    required: false
+    description: "Chihiro network board firmware 13.05"
+    note: "Handed to the machine when the file is there. The media board reports the version found after the FIRM_VERSION mark, 3.17 without the file."
+    source_ref: "source ui/libretro.c:2538-2542, source hw/xbox/chihiro/chihiro.c:372-411"
+
+  - name: "chihiro_eeprom.bin"
+    path: "parallel-xbox/chihiro_eeprom.bin"
+    system: sega-chihiro
+    required: false
+    size: 256
+    validation: [size]
+    unsourceable: "generated with the debug key in parallel-xbox/ when absent and written back by the machine"
+    description: "Chihiro EEPROM"
+    note: "A file holding the retail key is renamed aside and a debug one generated in its place. Any other size than 256 bytes leaves the machine paused."
+    source_ref: "source system/vl.c:239-329"

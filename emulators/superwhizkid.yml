@@ -1,0 +1,67 @@
+emulator: superwhizkid
+type: libretro
+core_classification: pure_libretro
+source: "https://github.com/ryanmsartor/superwhizkid"
+upstream: "https://github.com/ryanmsartor/superwhizkid"
+profiled_date: "2026-12-31"
+source_commit: "4b53359a1cc921e73ccb06223c8f449be0bebd80"
+pin_frozen: "spruceOS v4.7.0 ships prebuilt superwhizkid_libretro.so cores that report version 0.6.0, the tag at this revision. Later revisions embed the SWK BIOS and are not part of that build."
+core_version: "0.6.0"
+version_basis:
+  kind: file
+  path: "libretro/gamate.c"
+  pattern: 'library_version\s*=\s*"([^"]+)"'
+display_name: "Bit Corporation - Gamate (superwhizkid)"
+cores:
+  - "superwhizkid"
+systems:
+  - gamate
+
+notes: |
+  superwhizkid is a Bit Corporation Gamate emulator by Ry, a libretro core
+  with link cable play over the netpacket interface. It loads .bin and
+  .gam cartridges.
+
+  retro_load_game needs one BIOS image from the system directory and
+  refuses the content without it. readBios tries three names in the order
+  the superwhizkid_bios option gives: umc (default) tries UMC, Bit, SWK,
+  bit tries Bit, UMC, SWK, and swk tries SWK, UMC, Bit. A file is taken when
+  it is exactly 4096 bytes, and the first one that fits is used. No hash
+  is read.
+
+  gamate_bios_swk.bin is the project's own replacement BIOS, assembled
+  from src/gamate/gamate_bios.s by the SUPERWHIZKID_EXPERIMENTAL_BIOS
+  build option.
+
+groups:
+  bios:
+    required: true
+
+files:
+  - name: "gamate_bios_umc.bin"
+    system: gamate
+    group: bios
+    priority: 1
+    size: 4096
+    validation: [size]
+    description: "Gamate BIOS, UMC"
+    source_ref: "libretro/gamate.c:964-993 (readBios), libretro/gamate.c:996-1002 (retro_load_game), src/gamate/gamate.h:14 (GAMATE_BIOS_SIZE)"
+
+  - name: "gamate_bios_bit.bin"
+    system: gamate
+    group: bios
+    priority: 2
+    size: 4096
+    validation: [size]
+    description: "Gamate BIOS, Bit"
+    source_ref: "libretro/gamate.c:964-993 (readBios), libretro/gamate.c:996-1002 (retro_load_game), src/gamate/gamate.h:14 (GAMATE_BIOS_SIZE)"
+
+  - name: "gamate_bios_swk.bin"
+    system: gamate
+    group: bios
+    priority: 3
+    size: 4096
+    validation: [size]
+    description: "SWK replacement BIOS"
+    source_ref: "libretro/gamate.c:964-993 (readBios), libretro/gamate.c:996-1002 (retro_load_game), src/gamate/gamate.h:14 (GAMATE_BIOS_SIZE), CMakeLists.txt:94-112 (SUPERWHIZKID_EXPERIMENTAL_BIOS)"
+    note: "Built from src/gamate/gamate_bios.s with src/gamate/gamate_bios.cfg by ca65 and ld65."

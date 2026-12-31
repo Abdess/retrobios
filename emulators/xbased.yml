@@ -1,0 +1,75 @@
+emulator: "xbased"
+type: standalone
+core_classification: embedded_hle
+source: "https://github.com/crazyriddler/xbased"
+upstream: "https://github.com/crazyriddler/xbased"
+profiled_date: "2026-12-30"
+source_commit: "84c7542b889558071d5d8f29aa98924f2004c7bb"
+pin_frozen: "RetroBat, the only platform that ships it, installs this release: the xbased.exe of its xbased.7z package (5 December 2026) reports xbased 1.2.29, the bump its changelog records (RetroBat CHANGELOG.md:17). Later releases are not part of that package."
+core_version: "1.2.29"
+version_basis:
+  kind: file
+  path: "native/cmake/app_win.cmake"
+  pattern: 'set\(XBASED_VERSION ([0-9.]+)\)'
+display_name: "Microsoft - Xbox (xbased)"
+cores:
+  - "xbased"
+systems:
+  - microsoft-xbox
+
+data_root:
+  windows:
+    path: "%APPDATA%/xbased"
+    source_ref: "native/app/ui/config.c:347-384"
+    note: "the folder of xbased.exe is the root when it can be written"
+  linux:
+    path: "~/.local/share/xbased"
+    source_ref: "native/app/ui/config.c:347-384"
+    note: "portable.txt beside the executable makes its folder the root"
+
+notes: |
+  Original Xbox emulator with a kernel of its own (native/kernel): no BIOS
+  and no MCPX boot ROM is read to run a game. The hard disk is a folder,
+  hdd under the data folder or the one the hdd setting names, with one
+  Partition folder per partition, made at start.
+  ref: native/app/win_main.c:301-309, native/app/win_main.c:2324-2331
+
+  The console's EEPROM is eeprom.bin in the hard disk folder. A file of 256
+  bytes or more is used as it is, an absent one is created at the first boot
+  and stored, and a shorter one is left alone and replaced for the run.
+  ref: native/kernel/ex.c:310-313, native/kernel/ex.c:372-382, native/kernel/ex.c:475-498
+
+  The Xbox dashboard is started from Partition2/xboxdash.xbe of the hard
+  disk folder, by the front end's Xbox dashboard entry or when a title asks
+  for one of its pages. Its other files are opened by the dashboard itself.
+  Without it the front end says it is not installed and titles run.
+  ref: native/kernel/kernel.h:528-530, native/app/ui/dash.c:1904-1925,
+       native/core/core.c:236-239
+
+  The xemu import reads the boot ROM, the BIOS, the EEPROM and the hard disk
+  image that an xemu.toml names, to re-sign the saves it copies.
+  ref: native/app/ui/xemu_import.c:1110-1141
+
+  fonts, shaders, cheats and mods ship with the release.
+
+  RetroBat sets the hdd setting to its saves folder, xbox/xbased/hdd.
+  ref: RetroBat emulatorLauncher/Generators/Xbased.Generator.cs:226-228,
+       RetroBat emulatorLauncher/Generators/Xbased.Generator.cs:247-275
+
+files:
+  - name: "xboxdash.xbe"
+    path: "hdd/Partition2/xboxdash.xbe"
+    required: false
+    description: "Xbox dashboard executable"
+    note: "Started by the front end's Xbox dashboard entry and when a title asks for a dashboard page, such as the Xbox Live account pages. The dashboard opens its own folders beside it. Titles run without it."
+    source_ref: "native/app/ui/dash.c:1904-1925, native/kernel/kernel.h:528-530, native/core/core.c:236-239"
+
+  - name: "eeprom.bin"
+    path: "hdd/eeprom.bin"
+    required: false
+    has_builtin: true
+    min_size: 256
+    validation: [size]
+    description: "Xbox EEPROM image"
+    note: "The first 256 bytes are read. Created at the first boot when absent."
+    source_ref: "native/kernel/ex.c:310-313, native/kernel/ex.c:475-498"

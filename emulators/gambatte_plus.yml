@@ -1,0 +1,75 @@
+emulator: Gambatte Plus
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/Ninoh-FOX/gambatte-libretro"
+upstream: "https://github.com/libretro/gambatte-libretro"
+profiled_date: "2026-12-31"
+source_commit: "79a2079931d369412197bf122b9d06b95f7e95db"
+upstream_commit: "7809bb68ee96c3e6c74e9d9c4c8bb09aa7c6801d"
+pin_frozen: "Koriki v1.7.2 ships a prebuilt gambatte_plus_libretro.so whose version string reads v0.5.0-netlink 79a2079, the short hash of this revision."
+core_version: "v0.5.0-netlink"
+version_basis:
+  kind: file
+  path: "libgambatte/libretro/libretro.cpp"
+  pattern: 'library_version\s*=\s*"(v[0-9.]+-netlink)"\s*GIT_VERSION'
+display_name: "Nintendo - Game Boy / Color (Gambatte Plus)"
+cores:
+  - "gambatte_plus"
+systems: [nintendo-gb, nintendo-gbc]
+
+notes: |
+  Gambatte Plus is a fork of the Gambatte libretro core, built as
+  gambatte_plus_libretro. It adds a Game Boy link cable over the libretro
+  netpacket interface, with the Game Boy Color infrared port between the
+  two consoles, and reports v0.5.0-netlink followed by the short commit
+  hash.
+
+  The boot ROMs are read from the system directory when the
+  gambatte_gb_bootloader option is enabled. Without a file, or with a
+  short one, the built-in boot sequence runs.
+
+  With the gambatte_gb_link_other_games option on auto, a link between two
+  different games runs the other player's Game Boy locally. The core looks
+  for that cartridge by size, header and FNV hash: first among the paths
+  kept in gambatte_plus_roms.txt, then under the other player's file name
+  in the folder of the loaded content, then among the .gb, .gbc, .sgb and
+  .bin files of that folder for half a second. A cartridge that is not
+  found leaves the link on the real time cable.
+
+files:
+  - name: "gb_bios.bin"
+    system: nintendo-gb
+    description: "Original Game Boy (DMG-01) boot ROM"
+    required: false
+    hle_fallback: true
+    min_size: 256
+    validation: [size]
+    source_ref: "source libgambatte/libretro/libretro.cpp:1429-1489 (get_bootloader_from_file), source libgambatte/libretro/libretro.cpp:1869-1880 (gambatte_gb_bootloader), source libgambatte/src/bootloader.cpp:30-65 (load)"
+    note: "The first 256 bytes are read."
+
+  - name: "gbc_bios.bin"
+    system: nintendo-gbc
+    description: "Game Boy Color (CGB-001) boot ROM"
+    required: false
+    hle_fallback: true
+    min_size: 2304
+    validation: [size]
+    source_ref: "source libgambatte/libretro/libretro.cpp:1429-1489 (get_bootloader_from_file), source libgambatte/libretro/libretro.cpp:1869-1880 (gambatte_gb_bootloader), source libgambatte/libretro/libretro.cpp:2945-2967 (has_gbc_bootloader), source libgambatte/src/bootloader.cpp:23-65 (patch_gbc_to_gba_mode, load)"
+    note: "The first 2304 bytes are read. Also used in GBA mode, patched at 0xF2. The GBC and GBA hardware options set FORCE_CGB only when the file is present and the bootloader option is enabled."
+
+  - name: "default.pal"
+    path: "palettes/default.pal"
+    system: nintendo-gb
+    description: "Custom DMG colour palette"
+    required: false
+    unsourceable: "user-created palette, the core and its repository distribute none"
+    source_ref: "source libgambatte/libretro/libretro.cpp:2188-2256 (load_custom_palette), source libgambatte/libretro/libretro.cpp:2701-2702, source libgambatte/libretro/libretro.cpp:2762-2763"
+    note: "Read only when GB Colorization is custom and no palette named after the ROM file or the header title exists."
+
+  - name: "gambatte_plus_roms.txt"
+    systems: [nintendo-gb, nintendo-gbc]
+    description: "Index of the cartridges found for the link cable"
+    required: false
+    unsourceable: "written by the emulator, no canonical file"
+    source_ref: "source libgambatte/libretro/dual.cpp:1106-1138 (indexed_rom), source libgambatte/libretro/dual.cpp:1140-1169 (prepare_other), source libgambatte/libretro/dual.cpp:973-1009 (load_candidate), source libgambatte/libretro/libretro.cpp:2973-2977 (dual::game_loaded)"
+    note: "One line per cartridge: hash, size, header and path. Read to find the other player's cartridge, appended after a folder scan found it. Each path is checked against the cartridge again before use."

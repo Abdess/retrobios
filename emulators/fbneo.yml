@@ -4,9 +4,9 @@ core_classification: official_port
 source: "https://github.com/libretro/FBNeo"
 upstream: "https://github.com/finalburnneo/FBNeo"
 logo: "https://raw.githubusercontent.com/finalburnneo/FBNeo/master/projectfiles/xcode/Emulator/Assets.xcassets/AppIcon.appiconset/icon_512.png"
-profiled_date: "2026-10-23"
-source_commit: "da14132bab6683980b1ad7e4d0d6fd47bf06dce7"
-upstream_commit: "c110542721d8674b6ff48e691ac032c040fecbba"
+profiled_date: "2026-12-31"
+source_commit: "94455a616aa6e3100cd8cad1da88d169c33bad49"
+upstream_commit: "a54471e334dd8f6b66f1b4e8667f9ef32ad8baed"
 core_version: "v1.0.0.03"
 version_basis:
   kind: file
@@ -47,19 +47,41 @@ systems:
   - nintendo-gba
   - atari-system1
   - bally-astrocade
+  - nec-pc-engine-cd
+  - sega-megacd
+  - sony-playstation
+  - capcom-zn1
+  - capcom-zn2
+  - tecmo-tps
+  - videosystem-zn1
+  - taito-fx1
+  - eighting-zn1
+  - acclaim-zn1
+  - atlus-zn1
+  - atari-zn1
+  - taito-gnet
+  - namco-system11
+  - namco-system22
+  - sega-model1
+  - konami-gx
+  - sielectronics-y2
 
 archive_prefix: fbneo
+
+groups:
+  psx-bios:
+    required: true
 
 data_directories:
   - ref: fbneo-cheats
     unread_on: [romm]
     destination: fbneo/cheats
     required: false
-    # The running driver's <name>.ini and .dat, and cheat.dat, cheatnes.dat
-    # (NES drivers) or cheatsnes.dat (SNES drivers), which name drivers:
-    # the tree holds arcade sets and md_, pce_, tg_ and sgx_ drivers.
+    # The running driver's <name>.ini, .dat and MAME <name>.xml, and cheat.dat,
+    # cheatnes.dat (NES drivers) or cheatsnes.dat (SNES drivers), which name
+    # drivers: the tree holds arcade sets and md_, pce_, tg_ and sgx_ drivers.
     systems: [arcade, sega-megadrive, nec-pc-engine, nec-supergrafx, nintendo-nes, nintendo-snes]
-    source_ref: "source src/burner/conc.cpp:167, src/burner/conc.cpp:815-828, src/burner/conc.cpp:1059-1083, src/burn/drv/megadrive/d_megadrive.cpp:495-498, src/burn/drv/pce/d_pce.cpp:204-207, src/burn/drv/pce/d_pce.cpp:280, src/burn/drv/pce/d_pce.cpp:9203"
+    source_ref: "source src/burner/conc.cpp:181-190, src/burner/conc.cpp:835-849, src/burner/conc.cpp:2113-2122, src/burner/conc.cpp:2164-2182, src/burn/drv/megadrive/d_megadrive.cpp:538-539, src/burn/drv/pce/d_pce.cpp:346-347, src/burn/drv/pce/d_pce.cpp:7275-7276, src/burn/drv/pce/d_pce.cpp:9202-9203"
   - ref: fbneo-samples
     unread_on: [romm]
     destination: fbneo
@@ -67,13 +89,13 @@ data_directories:
     # A driver's sample names, read when it declares any: the 49 sets are
     # arcade boards (tr606drumkit is Irem M62's).
     systems: [arcade]
-    source_ref: "source src/burn/snd/samples.cpp:21-35, src/burn/snd/samples.cpp:886-899"
+    source_ref: "source src/burn/snd/samples.cpp:25, src/burn/snd/samples.cpp:1182-1207, src/burn/snd/samples.cpp:1232-1285, src/burn/snd/samples.cpp:1303-1308"
 
 notes: |
   FinalBurn Neo is a multi-system arcade and console emulator. BIOS files are
   expected as MAME-format ZIP archives containing individual ROM chips. The
   libretro core searches for BIOS ZIPs in this order
-  (src/burner/libretro/libretro.cpp:883-968, 1963):
+  (src/burner/libretro/libretro.cpp:916-1001, 2297):
     1. {system_dir}/fbneo/romdata/{romName}, only while a RomData file is
        being started with patched romsets enabled
     2. {system_dir}/fbneo/patched/{romName}, with patched romsets enabled
@@ -91,8 +113,9 @@ notes: |
 
   Neo Geo games reference "neogeo" as parent. The neogeo.zip BIOS set contains
   multiple selectable BIOS variants (MVS, AES, Universe BIOS). Only one 68K
-  BIOS ROM is active at a time (selected via dipswitch), but the Z80 BIOS,
-  fix tiles, and zoom table are always required.
+  BIOS ROM is active at a time (selected via dipswitch), but the Z80 BIOS
+  and fix tiles are always required. The zoom table is computed, no ROM
+  list names 000-lo.lo (src/burn/drv/neogeo/neo_run.cpp:4003-4027).
 
   CPS-3 games are self-contained: each game ZIP includes its own SH-2 BIOS
   chip. There is no shared cps3.zip. BIOS selection is per-game per-region.
@@ -108,6 +131,33 @@ notes: |
   multiple regional BIOS variants (Japan, USA, UK, Europe) with older/newer
   versions for each.
 
+  A disc image runs a BIOS driver. Content in a folder named neocd, pcecd,
+  segacd or psx, content whose name starts with neocd_, pcecd_, segacd_ or
+  psx_, and the subsystem of the same name run neocdz, pce_scdsys,
+  md_segacd or psx (src/burner/libretro/libretro.cpp:2876-2929, 3062-3077).
+  The archive searched is the name the driver's zip-name function returns,
+  the driver name with pce_ or md_ removed: neocdz.zip, scdsys.zip,
+  segacd.zip and psx.zip (src/burner/libretro/libretro.cpp:1030-1039,
+  src/burn/drv/pce/pce.cpp:52-81,
+  src/burn/drv/megadrive/d_megadrive.cpp:455-487, src/burn/burn.cpp:654-661).
+  ZipOpen appends .zip, then .7z (src/burner/zipfn.cpp:30, 45). A ROM is
+  matched by CRC32, and a missing one stops the load unless its entry is
+  BRF_OPT (src/burner/libretro/libretro.cpp:1075, 1136-1157).
+
+  The PlayStation driver reads subchannel data for copy-protected discs from
+  <image>.sbi beside the disc image, then from ByName/<image>.sbi or
+  <serial>.sbi inside sbi.zip in the image's folder, then in the content
+  folder (src/burn/drv/psx/psx_cdrom.cpp:275-319).
+
+  Per-game packs are read from {system_dir}/fbneo when present
+  (src/burner/libretro/libretro.cpp:2285, 2288). CPS and Neo Geo drivers
+  open ost/<set>.ost, then the parent's, with its tracks in ost/<name>.zip,
+  .7z or folder (src/burn/snd/burn_ost.cpp:258-270, 614-648,
+  src/burn/drv/capcom/cps_rw.cpp:116-118,
+  src/burn/drv/neogeo/neo_run.cpp:4297). MAME layout artwork is read from
+  artwork/<set>.zip, .7z or folder, then from artwork/artwork.zip
+  (src/burn/burn_artwork.cpp:489-558).
+
 files:
   # -------------------------------------------------------
   # Neo Geo MVS/AES (neogeo.zip)
@@ -121,7 +171,7 @@ files:
     size: 131072  # 0x20000
     crc32: "91b64be3"
     note: "MVS Asia/Europe ver. 6 (1 slot) - default BIOS"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1660"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1664"
 
   - name: "sp-s2.sp1"
     archive: neogeo.zip
@@ -130,7 +180,7 @@ files:
     size: 131072
     crc32: "9036d879"
     note: "MVS Asia/Europe ver. 5 (1 slot)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1661"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1665"
 
   - name: "sp-s.sp1"
     archive: neogeo.zip
@@ -139,7 +189,7 @@ files:
     size: 131072
     crc32: "c7f2fa45"
     note: "MVS Asia/Europe ver. 3 (4 slot)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1662"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1666"
 
   - name: "sp-u2.sp1"
     aliases: ["usa_2slt.bin"]
@@ -149,7 +199,7 @@ files:
     size: 131072
     crc32: "e72943de"
     note: "MVS USA ver. 5 (2 slot)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1663"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1667"
 
   - name: "sp1-u2"
     archive: neogeo.zip
@@ -158,7 +208,7 @@ files:
     size: 131072
     crc32: "62f021f4"
     note: "MVS USA ver. 5 (4 slot)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1664"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1668"
 
   - name: "sp-e.sp1"
     archive: neogeo.zip
@@ -167,7 +217,7 @@ files:
     size: 131072
     crc32: "2723a5b5"
     note: "MVS USA ver. 5 (6 slot)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1665"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1669"
 
   - name: "sp1-u4.bin"
     archive: neogeo.zip
@@ -176,7 +226,7 @@ files:
     size: 131072
     crc32: "1179a30f"
     note: "MVS USA (U4)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1666"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1670"
 
   - name: "sp1-u3.bin"
     archive: neogeo.zip
@@ -185,7 +235,7 @@ files:
     size: 131072
     crc32: "2025b7a2"
     note: "MVS USA (U3)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1667"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1671"
 
   - name: "vs-bios.rom"
     archive: neogeo.zip
@@ -194,7 +244,7 @@ files:
     size: 131072
     crc32: "f0e8f27d"
     note: "MVS Japan ver. 6"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1668"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1672"
 
   - name: "sp-j2.sp1"
     archive: neogeo.zip
@@ -203,7 +253,7 @@ files:
     size: 131072
     crc32: "acede59c"
     note: "MVS Japan ver. 5"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1669"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1673"
 
   - name: "sp1.jipan.1024"
     archive: neogeo.zip
@@ -212,7 +262,7 @@ files:
     size: 131072
     crc32: "9fb0abe4"
     note: "MVS Japan ver. 3 (4 slot)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1670"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1674"
 
   - name: "sp-45.sp1"
     archive: neogeo.zip
@@ -221,7 +271,7 @@ files:
     size: 524288  # 0x80000
     crc32: "03cc9f6a"
     note: "NEO-MVH MV1C (Asia)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1671"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1675"
 
   - name: "sp-j3.sp1"
     archive: neogeo.zip
@@ -230,7 +280,7 @@ files:
     size: 524288
     crc32: "486cb450"
     note: "NEO-MVH MV1C (Japan)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1672"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1676"
 
   - name: "japan-j3.bin"
     archive: neogeo.zip
@@ -239,7 +289,7 @@ files:
     size: 131072
     crc32: "dff6d41f"
     note: "MVS Japan (J3)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1673"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1677"
 
   - name: "sp1-j3.bin"
     archive: neogeo.zip
@@ -248,7 +298,7 @@ files:
     size: 131072
     crc32: "fbc6d469"
     note: "MVS Japan (J3, alt)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1674"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1678"
 
   # AES BIOS ROMs (not in MAME ROM_VERIFY builds)
   - name: "neo-po.bin"
@@ -258,7 +308,7 @@ files:
     size: 131072
     crc32: "16d0c132"
     note: "AES Japan"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1676"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1680"
 
   - name: "neo-epo.bin"
     archive: neogeo.zip
@@ -267,7 +317,7 @@ files:
     size: 131072
     crc32: "d27a71f1"
     note: "AES Asia"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1677"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1681"
 
   - name: "neodebug.bin"
     archive: neogeo.zip
@@ -276,7 +326,7 @@ files:
     size: 131072
     crc32: "698ebb7d"
     note: "Development Kit BIOS"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1678"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1682"
 
   - name: "sp-1v1_3db8c.bin"
     archive: neogeo.zip
@@ -285,7 +335,7 @@ files:
     size: 131072
     crc32: "162f0ebe"
     note: "Deck ver. 6 (Git Ver 1.3)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1684"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1688"
 
   # Universe BIOS (third-party, multiple versions)
   - name: "uni-bios_4_0.rom"
@@ -295,7 +345,7 @@ files:
     size: 131072
     crc32: "a7aab458"
     note: "Universe BIOS ver. 4.0 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1685"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1689"
 
   - name: "uni-bios_3_3.rom"
     archive: neogeo.zip
@@ -304,7 +354,7 @@ files:
     size: 131072
     crc32: "24858466"
     note: "Universe BIOS ver. 3.3 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1686"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1690"
 
   - name: "uni-bios_3_2.rom"
     archive: neogeo.zip
@@ -313,7 +363,7 @@ files:
     size: 131072
     crc32: "a4e8b9b3"
     note: "Universe BIOS ver. 3.2 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1687"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1691"
 
   - name: "uni-bios_3_1.rom"
     archive: neogeo.zip
@@ -322,7 +372,7 @@ files:
     size: 131072
     crc32: "0c58093f"
     note: "Universe BIOS ver. 3.1 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1688"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1692"
 
   - name: "uni-bios_3_0.rom"
     archive: neogeo.zip
@@ -331,7 +381,7 @@ files:
     size: 131072
     crc32: "a97c89a9"
     note: "Universe BIOS ver. 3.0 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1689"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1693"
 
   - name: "uni-bios_2_3.rom"
     archive: neogeo.zip
@@ -340,7 +390,7 @@ files:
     size: 131072
     crc32: "27664eb5"
     note: "Universe BIOS ver. 2.3 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1690"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1694"
 
   - name: "uni-bios_2_3o.rom"
     archive: neogeo.zip
@@ -349,7 +399,7 @@ files:
     size: 131072
     crc32: "601720ae"
     note: "Universe BIOS ver. 2.3 older (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1691"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1695"
 
   - name: "uni-bios_2_2.rom"
     archive: neogeo.zip
@@ -358,7 +408,7 @@ files:
     size: 131072
     crc32: "2d50996a"
     note: "Universe BIOS ver. 2.2 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1692"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1696"
 
   - name: "uni-bios_2_1.rom"
     archive: neogeo.zip
@@ -367,7 +417,7 @@ files:
     size: 131072
     crc32: "8dabf76b"
     note: "Universe BIOS ver. 2.1 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1693"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1697"
 
   - name: "uni-bios_2_0.rom"
     archive: neogeo.zip
@@ -376,7 +426,7 @@ files:
     size: 131072
     crc32: "0c12c2ad"
     note: "Universe BIOS ver. 2.0 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1694"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1698"
 
   - name: "uni-bios_1_3.rom"
     archive: neogeo.zip
@@ -385,7 +435,7 @@ files:
     size: 131072
     crc32: "b24b44a0"
     note: "Universe BIOS ver. 1.3 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1695"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1699"
 
   - name: "uni-bios_1_2.rom"
     archive: neogeo.zip
@@ -394,7 +444,7 @@ files:
     size: 131072
     crc32: "4fa698e9"
     note: "Universe BIOS ver. 1.2 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1696"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1700"
 
   - name: "uni-bios_1_2o.rom"
     archive: neogeo.zip
@@ -403,7 +453,7 @@ files:
     size: 131072
     crc32: "e19d3ce9"
     note: "Universe BIOS ver. 1.2 older (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1697"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1701"
 
   - name: "uni-bios_1_1.rom"
     archive: neogeo.zip
@@ -412,7 +462,7 @@ files:
     size: 131072
     crc32: "5dda0d84"
     note: "Universe BIOS ver. 1.1 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1698"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1702"
 
   - name: "uni-bios_1_0.rom"
     archive: neogeo.zip
@@ -421,7 +471,7 @@ files:
     size: 131072
     crc32: "0ce453a0"
     note: "Universe BIOS ver. 1.0 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1699"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1703"
 
   - name: "neopen.sp1"
     archive: neogeo.zip
@@ -430,7 +480,7 @@ files:
     size: 131072
     crc32: "cb915e76"
     note: "NeoOpen BIOS v0.1 beta (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1701"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1705"
 
   # Neo Geo shared ROMs (always required)
   - name: "sm1.sm1"
@@ -440,7 +490,7 @@ files:
     size: 131072
     crc32: "94416d67"
     note: "Z80 sound BIOS"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1708"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1712"
 
   - name: "sfix.sfix"
     archive: neogeo.zip
@@ -449,16 +499,7 @@ files:
     size: 131072
     crc32: "c2ea0cfd"
     note: "Text layer fix tiles"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1709"
-
-  - name: "000-lo.lo"
-    archive: neogeo.zip
-    system: snk-neogeo-mvs
-    required: true
-    size: 131072
-    crc32: "5a86cff2"
-    note: "Zoom lookup table"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1710"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1713"
 
   # -------------------------------------------------------
   # Neo Geo Trackball BIOS (for irrmaze)
@@ -470,7 +511,7 @@ files:
     size: 131072
     crc32: "853e6b96"
     note: "Trackball BIOS / Asia MV1B 263"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1800"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1802"
 
   - name: "236-bios_japan_hack.sp1"
     archive: neogeo.zip
@@ -479,7 +520,7 @@ files:
     size: 131072
     crc32: "02bf4426"
     note: "Trackball BIOS / Japan (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1801"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1803"
 
   # -------------------------------------------------------
   # Neo Geo PCB BIOS (for ms5pcb, svcpcb, kf2k3pcb)
@@ -491,7 +532,7 @@ files:
     size: 524288
     crc32: "b4590283"
     note: "PCB BIOS for Metal Slug 5 PCB and SVC Chaos PCB"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1847"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1811-1848"
 
   - name: "spj.sp1"
     archive: neogeo.zip
@@ -500,7 +541,7 @@ files:
     size: 524288
     crc32: "148dd727"
     note: "PCB BIOS for KOF 2003 PCB"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1935"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:1934"
 
   # -------------------------------------------------------
   # Neo Geo CDZ (neocdz.zip)
@@ -512,7 +553,7 @@ files:
     size: 524288  # 0x80000
     crc32: "df9de490"
     note: "Neo Geo CD/CDZ top-loading BIOS"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2019"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2017"
 
   - name: "neocd_sz.rom"
     archive: neocdz.zip
@@ -521,7 +562,7 @@ files:
     size: 524288
     crc32: "42f6b6c4"
     note: "Neo Geo CDZ custom BIOS by SMKDan"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2020"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2018"
 
   - name: "uni-bioscd33.rom"
     archive: neocdz.zip
@@ -530,7 +571,7 @@ files:
     size: 524288
     crc32: "ff3abc59"
     note: "Universe BIOS CD ver. 3.3 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2021"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2019"
 
   - name: "uni-bioscd32.rom"
     archive: neocdz.zip
@@ -539,16 +580,7 @@ files:
     size: 524288
     crc32: "0ffb3127"
     note: "Universe BIOS CD ver. 3.2 (hack)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2022"
-
-  - name: "000-lo.lo"
-    archive: neocdz.zip
-    system: snk-neogeo-cd
-    required: true
-    size: 131072
-    crc32: "5a86cff2"
-    note: "Zoom lookup table (shared with MVS)"
-    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2024"
+    source_ref: "source src/burn/drv/neogeo/d_neogeo.cpp:2020"
 
   # -------------------------------------------------------
   # IGS PGM (pgm.zip)
@@ -560,7 +592,7 @@ files:
     size: 2097152  # 0x200000
     crc32: "1a7123a0"
     note: "8x8 text layer tiles"
-    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:880"
+    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:884"
 
   - name: "pgm_m01s.rom"
     archive: pgm.zip
@@ -569,7 +601,7 @@ files:
     size: 2097152
     crc32: "45ae7159"
     note: "ICS2115 sound samples"
-    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:881"
+    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:885"
 
   - name: "pgm_p01s.u20"
     archive: pgm.zip
@@ -578,7 +610,7 @@ files:
     size: 131072  # 0x20000
     crc32: "e42b166e"
     note: "68K BIOS V0001 older (02/26/97)"
-    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:883"
+    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:887"
 
   - name: "pgm_p02s.u20"
     archive: pgm.zip
@@ -587,7 +619,7 @@ files:
     size: 131072
     crc32: "78c15fa2"
     note: "68K BIOS V0001 newer (07/10/97)"
-    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:884"
+    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:888"
 
   - name: "ddp3_bios.u37"
     archive: pgm.zip
@@ -596,7 +628,7 @@ files:
     size: 524288  # 0x80000
     crc32: "b3cc5c8f"
     note: "68K BIOS V0001 custom (07/17/97) for DoDonPachi III"
-    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:886"
+    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:890"
 
   - name: "bios.u42"
     archive: pgm.zip
@@ -605,7 +637,16 @@ files:
     size: 131072
     crc32: "517cf7a2"
     note: "68K BIOS V0001-01J custom (02/25/03) for The Gladiator"
-    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:887"
+    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:891"
+
+  - name: "pal.u7"
+    archive: pgm.zip
+    system: igs-pgm
+    required: false
+    size: 279  # 0x117
+    crc32: "bfa23d78"
+    note: "PAL dump in the ROM list, not loaded by the driver"
+    source_ref: "source src/burn/drv/pgm/d_pgm.cpp:896"
 
   - name: "svg_bios.u49"
     archive: svgpcb.zip
@@ -614,7 +655,7 @@ files:
     size: 131072
     crc32: "3346401f"
     note: "68K BIOS V0001 custom (05/13/05) for SVG PCB, in the svgpcb ROM list"
-    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:928, 7035"
+    source_ref: "upstream src/burn/drv/pgm/d_pgm.cpp:933, src/burn/drv/pgm/d_pgm.cpp:7040"
 
   # -------------------------------------------------------
   # Capcom CPS-3 (per-game BIOS, no shared archive)
@@ -888,7 +929,7 @@ files:
     size: 524288  # 0x80000
     crc32: "7e2b836c"
     note: "SKNS BIOS Japan"
-    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1846"
+    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1809"
 
   - name: "sknse2.u10"
     archive: skns.zip
@@ -897,7 +938,7 @@ files:
     size: 524288
     crc32: "e2b9d7d1"
     note: "SKNS BIOS Europe"
-    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1847"
+    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1810"
 
   - name: "sknsa1.u10"
     archive: skns.zip
@@ -906,7 +947,7 @@ files:
     size: 524288
     crc32: "745e5212"
     note: "SKNS BIOS Asia"
-    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1848"
+    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1811"
 
   - name: "sknsu1.u10"
     archive: skns.zip
@@ -915,7 +956,7 @@ files:
     size: 524288
     crc32: "384d21ec"
     note: "SKNS BIOS USA"
-    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1849"
+    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1812"
 
   - name: "sknsk1.u10"
     archive: skns.zip
@@ -924,7 +965,7 @@ files:
     size: 524288
     crc32: "ff1c9f79"
     note: "SKNS BIOS Korea"
-    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1850"
+    source_ref: "upstream src/burn/drv/pst90s/d_suprnova.cpp:1813"
 
   # -------------------------------------------------------
   # Fairchild Channel F (channelf.zip)
@@ -1324,7 +1365,7 @@ files:
     size: 16384
     crc32: "42f539a5"
     note: "C75 MCU internal ROM for Namco NB-1"
-    source_ref: "upstream src/burn/drv/pst90s/d_namconb1.cpp:1978"
+    source_ref: "upstream src/burn/drv/pst90s/d_namconb1.cpp:2021"
 
   # -------------------------------------------------------
   # Konami Bubble System (bubsys.zip)
@@ -1502,7 +1543,32 @@ files:
     sha1: "30c6ad697439de7c2158192ecdb48f5edd37478e"
     md5: "f5cdce5b3749d673ad8f073ccc7371e4"
     note: "High score database, enables persistent high scores across all arcade games. The hash is that of metadata/hiscore.dat at source_commit."
-    source_ref: "source src/burn/hiscore.cpp:154-161, 407, source src/burn/burn.cpp:893"
+    source_ref: "source src/burn/hiscore.cpp:154-161, 407, source src/burn/burn.cpp:966"
+
+  - name: "cheat.7z"
+    path: "fbneo/cheats/cheat.7z"
+    required: false
+    category: game_data
+    system: arcade
+    note: "MAME XML cheat collection. <driver>.xml, then the parent's, is read from loose files under fbneo/cheats first, then from this archive. A console driver is looked up under MAME's software list folder first, megadriv/<name>.xml for md_<name>."
+    source_ref: "source src/burner/conc.cpp:2048-2084, src/burner/conc.cpp:2088-2142, src/burner/conc.cpp:1765-1809"
+
+  - name: "artwork.zip"
+    path: "fbneo/artwork/artwork.zip"
+    required: false
+    category: game_data
+    system: arcade
+    note: "Artwork of every game in one archive, .zip then .7z, read when the running set has no archive or folder of its own under fbneo/artwork. It holds <set>.zip or a <set>/ folder with default.lay, at its root or under artwork/."
+    source_ref: "source src/burn/burn_artwork.cpp:489-558, source src/burn/burn.cpp:982-986"
+
+  - name: "sbi.zip"
+    path: "sbi.zip"
+    load_from: content_dir
+    required: false
+    category: game_data
+    system: sony-playstation
+    note: "Subchannel data of copy-protected discs, read when the disc image has no <image>.sbi beside it: ByName/<image>.sbi, then <serial>.sbi, from sbi.zip or sbi.7z in the image's folder, then in the content folder."
+    source_ref: "source src/burn/drv/psx/psx_cdrom.cpp:204-218, src/burn/drv/psx/psx_cdrom.cpp:275-319"
 
   # Large audio samples (>50MB, stored as release assets)
   - name: "donpachi.zip"
@@ -1513,7 +1579,7 @@ files:
     storage: release
     size: 209000000
     note: "DonPachi CD-quality soundtrack samples (14 WAVs)"
-    source_ref: "source src/burn/snd/samples.cpp"
+    source_ref: "source src/burn/snd/samples.cpp:1182-1207, source src/burn/drv/cave/d_donpachi.cpp:870-871"
 
   - name: "sfz3mix.zip"
     path: "fbneo/samples/sfz3mix.zip"
@@ -1523,7 +1589,7 @@ files:
     storage: release
     size: 116000000
     note: "Street Fighter Zero 3 Mix custom audio samples (43 WAVs)"
-    source_ref: "source src/burn/snd/samples.cpp"
+    source_ref: "source src/burn/snd/samples.cpp:1182-1207, source src/burn/drv/capcom/d_cps2_custom.cpp:1009"
 
   - name: "twotiger.zip"
     path: "fbneo/samples/twotiger.zip"
@@ -1533,7 +1599,7 @@ files:
     storage: release
     size: 155000000
     note: "Two Tigers with Journey CD audio samples (2 WAVs)"
-    source_ref: "source src/burn/snd/samples.cpp, source src/burn/drv/pre90s/d_mcr.cpp:2423, 2469"
+    source_ref: "source src/burn/snd/samples.cpp:1182-1207, source src/burn/drv/pre90s/d_mcr.cpp:2423, 2469"
 
   - name: "gba_bios.bin"
     archive: gba.zip
@@ -1677,4 +1743,496 @@ files:
     required: true
     size: 8192
     crc32: "ebc77f3a"
-    source_ref: "source src/burn/drv/pre90s/d_astrocde.cpp:3034"
+    source_ref: "source src/burn/drv/pre90s/d_astrocde.cpp:3108"
+
+  # -------------------------------------------------------
+  # PC Engine CD System Card (scdsys.zip)
+  # -------------------------------------------------------
+  - name: "Super CD-Rom System Card (Japan, v3.0)(1991).pce"
+    archive: scdsys.zip
+    system: nec-pc-engine-cd
+    required: true
+    size: 262144  # 0x40000
+    crc32: "6d9a73ef"
+    note: "Super CD-ROM System Card v3.0 (Japan), the Bios DIP switch default"
+    source_ref: "source src/burn/drv/pce/d_pce.cpp:312"
+
+  - name: "Super CD-Rom System Card (Japan, v3.0, font hack)(2026).pce"
+    archive: scdsys.zip
+    system: nec-pc-engine-cd
+    required: false
+    size: 262144  # 0x40000
+    crc32: "16a9fda2"
+    note: "Japan v3.0 card with a font hack, second Bios DIP switch value"
+    source_ref: "source src/burn/drv/pce/d_pce.cpp:313"
+
+  - name: "TurboGrafx CD System Card (USA, v3.0)(1992).pce"
+    archive: scdsys.zip
+    system: nec-pc-engine-cd
+    required: false
+    size: 262144  # 0x40000
+    crc32: "2b5b75fe"
+    note: "TurboGrafx CD System Card v3.0 (USA), third Bios DIP switch value"
+    source_ref: "source src/burn/drv/pce/d_pce.cpp:314"
+
+  - name: "Games Express CD Card (Japan)(1993).pce"
+    archive: scdsys.zip
+    system: nec-pc-engine-cd
+    required: false
+    size: 32768  # 0x8000
+    crc32: "51a12d90"
+    note: "Games Express CD Card, loaded in place of the selected card for a Games Express disc"
+    source_ref: "source src/burn/drv/pce/d_pce.cpp:315"
+
+  # -------------------------------------------------------
+  # Sega CD / Mega-CD (segacd.zip)
+  # -------------------------------------------------------
+  - name: "Sega CD BIOS (USA, v1.10).bin"
+    archive: segacd.zip
+    system: sega-megacd
+    required: true
+    size: 131072  # 0x20000
+    crc32: "c6d10268"
+    note: "Sega CD BIOS v1.10 (USA). The Bios DIP switch default picks one of the three from the disc's security code, and all three have to be in the archive."
+    source_ref: "source src/burn/drv/megadrive/d_megadrive.cpp:512"
+
+  - name: "Mega-CD BIOS (Europe, v1.00).bin"
+    archive: segacd.zip
+    system: sega-megacd
+    required: true
+    size: 131072  # 0x20000
+    crc32: "529ac15a"
+    note: "Mega-CD BIOS v1.00 (Europe)"
+    source_ref: "source src/burn/drv/megadrive/d_megadrive.cpp:513"
+
+  - name: "Mega-CD BIOS (Japan, v1.00P).bin"
+    archive: segacd.zip
+    system: sega-megacd
+    required: true
+    size: 131072  # 0x20000
+    crc32: "9d2da8f2"
+    note: "Mega-CD BIOS v1.00P (Japan)"
+    source_ref: "source src/burn/drv/megadrive/d_megadrive.cpp:514"
+
+  # -------------------------------------------------------
+  # Sony PlayStation (psx.zip)
+  # -------------------------------------------------------
+  - name: "scph1001.bin"
+    archive: psx.zip
+    system: sony-playstation
+    group: psx-bios
+    size: 524288  # 0x80000
+    crc32: "37157331"
+    note: "SCPH-1001 v2.2 (USA), the BIOS DIP switch default. One of the three has to load, and a selection missing from the archive falls back to the first one present in this order."
+    source_ref: "source src/burn/drv/psx/d_psx.cpp:900"
+
+  - name: "psxonpsp660.bin"
+    archive: psx.zip
+    system: sony-playstation
+    group: psx-bios
+    size: 524288  # 0x80000
+    crc32: "5660f34f"
+    note: "PlayStation BIOS v4.5 of PSP firmware 6.60 (Japan)"
+    source_ref: "source src/burn/drv/psx/d_psx.cpp:901"
+
+  - name: "scph5502.bin"
+    archive: psx.zip
+    system: sony-playstation
+    group: psx-bios
+    size: 524288  # 0x80000
+    crc32: "d786f0b9"
+    note: "SCPH-5502 v3.0 (Europe)"
+    source_ref: "source src/burn/drv/psx/d_psx.cpp:902"
+
+  # -------------------------------------------------------
+  # Sony ZN-1 / ZN-2 arcade boards (one archive per licensee)
+  # -------------------------------------------------------
+  - name: "m534002c-13.ic353"
+    archive: coh1000c.zip
+    system: capcom-zn1
+    required: true
+    size: 524288  # 0x80000
+    crc32: "50033af6"
+    note: "Capcom ZN-1 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3491"
+
+  - name: "msm27c402zb.ic353"
+    archive: coh1000c.zip
+    system: capcom-zn1
+    required: false
+    size: 524288  # 0x80000
+    crc32: "f20f7fe5"
+    note: "Capcom ZN-1 alternative BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3492"
+
+  - name: "cp01.ic652"
+    archive: coh1000c.zip
+    system: capcom-zn1
+    required: true
+    size: 8  # 0x8
+    crc32: "bb7ba033"
+    note: "Capcom ZN-1 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3493"
+
+  - name: "m534002c-59.ic353"
+    archive: coh3002c.zip
+    system: capcom-zn2
+    required: true
+    size: 524288  # 0x80000
+    crc32: "e860ea8b"
+    note: "Capcom ZN-2 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3513"
+
+  - name: "cp10.ic652"
+    archive: coh3002c.zip
+    system: capcom-zn2
+    required: true
+    size: 8  # 0x8
+    crc32: "7808fcef"
+    note: "Capcom ZN-2 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3514"
+
+  - name: "m534002c-61.ic353"
+    archive: coh1002m.zip
+    system: tecmo-tps
+    required: true
+    size: 524288  # 0x80000
+    crc32: "69ffbcb4"
+    note: "Tecmo TPS BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3534"
+
+  - name: "mg01.ic652"
+    archive: coh1002m.zip
+    system: tecmo-tps
+    required: true
+    size: 8  # 0x8
+    crc32: "50dc8322"
+    note: "Tecmo TPS CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3535"
+
+  - name: "coh-1002v.ic353"
+    archive: coh1002v.zip
+    system: videosystem-zn1
+    required: true
+    size: 524288  # 0x80000
+    crc32: "5ff165f3"
+    note: "Video System ZN-1 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3555"
+
+  - name: "kn01.ic652"
+    archive: coh1002v.zip
+    system: videosystem-zn1
+    required: true
+    size: 8  # 0x8
+    crc32: "1ce271df"
+    note: "Video System ZN-1 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3556"
+
+  - name: "m534002c-14.ic353"
+    archive: coh1000t.zip
+    system: taito-fx1
+    required: true
+    size: 524288  # 0x80000
+    crc32: "e3f23b6e"
+    note: "Taito FX-1 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3576"
+
+  - name: "tt01.ic652"
+    archive: coh1000t.zip
+    system: taito-fx1
+    required: true
+    size: 8  # 0x8
+    crc32: "daac13e7"
+    note: "Taito FX-1 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3577"
+
+  - name: "m27c402cz-54.ic353"
+    archive: coh1002e.zip
+    system: eighting-zn1
+    required: true
+    size: 524288  # 0x80000
+    crc32: "910f3a8b"
+    note: "Eighting / Raizing ZN-1 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3597"
+
+  - name: "et01.ic652"
+    archive: coh1002e.zip
+    system: eighting-zn1
+    required: true
+    size: 8  # 0x8
+    crc32: "a7dd922e"
+    note: "Eighting / Raizing ZN-1 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3598"
+
+  - name: "m534002c-15.ic353"
+    archive: coh1000a.zip
+    system: acclaim-zn1
+    required: true
+    size: 524288  # 0x80000
+    crc32: "8d8d0764"
+    note: "Acclaim ZN-1 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3618"
+
+  - name: "ac01.ic652"
+    archive: coh1000a.zip
+    system: acclaim-zn1
+    required: true
+    size: 8  # 0x8
+    crc32: "c425eaf5"
+    note: "Acclaim ZN-1 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3619"
+
+  - name: "m534002c-17.ic353"
+    archive: coh1001l.zip
+    system: atlus-zn1
+    required: true
+    size: 524288  # 0x80000
+    crc32: "6721146b"
+    note: "Atlus ZN-1 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3639"
+
+  - name: "at01.ic652"
+    archive: coh1001l.zip
+    system: atlus-zn1
+    required: true
+    size: 8  # 0x8
+    crc32: "181668b3"
+    note: "Atlus ZN-1 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:3640"
+
+  - name: "msm27c402zb.ic353"
+    archive: coh1000w.zip
+    system: atari-zn1
+    required: true
+    size: 524288  # 0x80000
+    crc32: "45e8a4b4"
+    note: "Atari ZN-1 BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:5759"
+
+  - name: "tw01.ic652"
+    archive: coh1000w.zip
+    system: atari-zn1
+    required: true
+    size: 8  # 0x8
+    crc32: "1cac067e"
+    note: "Atari ZN-1 CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:5760"
+
+  - name: "m534002c-60.ic353"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: true
+    size: 524288  # 0x80000
+    crc32: "03967fa7"
+    note: "Taito G-NET BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9086"
+
+  - name: "tt10.ic652"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: true
+    size: 8  # 0x8
+    crc32: "235510b1"
+    note: "Taito G-NET CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9087"
+
+  - name: "tt16.u17"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: true
+    size: 8  # 0x8
+    crc32: "6bb167b3"
+    note: "Taito G-NET second CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9088"
+
+  - name: "flash.u30"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: true
+    size: 2097152  # 0x200000
+    crc32: "c48c8236"
+    note: "Taito G-NET BIOS flash"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9089"
+
+  - name: "f35-01_m27c800_v1.bin"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: false
+    size: 1048576  # 0x100000
+    crc32: "cd15cc30"
+    note: "Taito G-NET BIOS flasher v1"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9090"
+
+  - name: "f35-01_m27c800.bin"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: false
+    size: 1048576  # 0x100000
+    crc32: "6225ec11"
+    note: "Taito G-NET BIOS flasher v2"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9091"
+
+  - name: "f35-01_m27c800_modbios_mb-2009_dump_by_aje_fr.bin"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: false
+    size: 1048576  # 0x100000
+    crc32: "6367aedf"
+    note: "Taito G-NET BIOS flasher MB2009"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9092"
+
+  - name: "f35-01_m27c800_modbios_mb-2011.bin"
+    archive: coh3002t.zip
+    system: taito-gnet
+    required: false
+    size: 1048576  # 0x100000
+    crc32: "f98ae118"
+    note: "Taito G-NET BIOS flasher MB2011"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9093"
+
+  - name: "m534002c-14.ic353"
+    archive: coh1002t.zip
+    system: taito-gnet
+    required: true
+    size: 524288  # 0x80000
+    crc32: "e3f23b6e"
+    note: "Taito G-NET (COH-1002T) BIOS"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9113"
+
+  - name: "tt01.ic652"
+    archive: coh1002t.zip
+    system: taito-gnet
+    required: true
+    size: 8  # 0x8
+    crc32: "daac13e7"
+    note: "Taito G-NET (COH-1002T) CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9114"
+
+  - name: "tt99.u17"
+    archive: coh1002t.zip
+    system: taito-gnet
+    required: true
+    size: 8  # 0x8
+    crc32: "2989b6eb"
+    note: "Taito G-NET (COH-1002T) second CAT702 key"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9115"
+
+  - name: "flash.u30"
+    archive: coh1002t.zip
+    system: taito-gnet
+    required: true
+    size: 2097152  # 0x200000
+    crc32: "9100dbf2"
+    note: "Taito G-NET (COH-1002T) BIOS flash"
+    source_ref: "source src/burn/drv/pst90s/d_zn.cpp:9116"
+
+  # -------------------------------------------------------
+  # Namco System 11 and System 22 internal ROMs
+  # -------------------------------------------------------
+  - name: "c76.bin"
+    archive: namcoc76.zip
+    system: namco-system11
+    required: true
+    size: 16384  # 0x4000
+    crc32: "399faac7"
+    note: "C76 (M37702) internal ROM"
+    source_ref: "source src/burn/drv/pst90s/d_namcos11.cpp:891"
+
+  - name: "c71.bin"
+    archive: system22.zip
+    system: namco-system22
+    required: true
+    size: 8192  # 0x2000
+    crc32: "47c623ab"
+    note: "C71 (TMS320C25) internal ROM"
+    source_ref: "source src/burn/drv/pst90s/d_namcos22.cpp:5872"
+
+  - name: "c74.bin"
+    archive: system22.zip
+    system: namco-system22
+    required: true
+    size: 16384  # 0x4000
+    crc32: "a3dce360"
+    note: "C74 (M37702) internal ROM, System 22 sound"
+    source_ref: "source src/burn/drv/pst90s/d_namcos22.cpp:5873"
+
+  # -------------------------------------------------------
+  # Sega Model 1 I/O boards (model1io.zip, model1io2.zip)
+  # -------------------------------------------------------
+  - name: "epr-14869.25"
+    archive: model1io.zip
+    system: sega-model1
+    required: true
+    size: 65536  # 0x10000
+    crc32: "6187cd7a"
+    note: "I/O board program, Virtua Racing"
+    source_ref: "source src/burn/drv/sega/d_model1.cpp:4001"
+
+  - name: "epr-14869b.25"
+    archive: model1io.zip
+    system: sega-model1
+    required: false
+    size: 65536  # 0x10000
+    crc32: "2d093304"
+    note: "I/O board program, Virtua Fighter and Star Wars Arcade"
+    source_ref: "source src/burn/drv/sega/d_model1.cpp:4002"
+
+  - name: "epr-14869c.25"
+    archive: model1io.zip
+    system: sega-model1
+    required: false
+    size: 65536  # 0x10000
+    crc32: "24b68e64"
+    note: "I/O board program, Daytona USA"
+    source_ref: "source src/burn/drv/sega/d_model1.cpp:4003"
+
+  - name: "epr-16891.6"
+    archive: model1io2.zip
+    system: sega-model1
+    required: true
+    size: 65536  # 0x10000
+    crc32: "a33f84d1"
+    note: "Advanced I/O board program, Wing War"
+    source_ref: "source src/burn/drv/sega/d_model1.cpp:4023"
+
+  - name: "epr-18021.6"
+    archive: model1io2.zip
+    system: sega-model1
+    required: false
+    size: 65536  # 0x10000
+    crc32: "5551837e"
+    note: "Advanced I/O board program, NetMerc"
+    source_ref: "source src/burn/drv/sega/d_model1.cpp:4024"
+
+  - name: "epr-17181.6"
+    archive: model1io2.zip
+    system: sega-model1
+    required: false
+    size: 65536  # 0x10000
+    crc32: "1add2b82"
+    note: "Advanced I/O board program, Virtua Cop"
+    source_ref: "source src/burn/drv/sega/d_model1.cpp:4025"
+
+  # -------------------------------------------------------
+  # Konami System GX (konamigx.zip)
+  # -------------------------------------------------------
+  - name: "300a01.34k"
+    archive: konamigx.zip
+    system: konami-gx
+    required: true
+    size: 131072  # 0x20000
+    crc32: "d5fa95f5"
+    note: "68020 BIOS"
+    source_ref: "source src/burn/drv/konami/d_konamigx.cpp:5479"
+
+  # -------------------------------------------------------
+  # SI Electronics System Board Y2 (systemy2.zip)
+  # -------------------------------------------------------
+  - name: "system_y2_m25p40.u801"
+    archive: systemy2.zip
+    system: sielectronics-y2
+    required: true
+    size: 524288  # 0x80000
+    crc32: "2b19f490"
+    note: "FPGA bitstream in the ROM list of every Y2 game, not loaded by the driver"
+    source_ref: "source src/burn/drv/sega/d_y2.cpp:3314"

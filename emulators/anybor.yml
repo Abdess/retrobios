@@ -37,4 +37,11 @@ notes: |
   ref: src/glue/obor_transform.h:83-104, src/glue/obor_packed_prepare.h:22-37,
        src/glue/libretro.cpp:2771-2781
 
-files: []
+files:
+  - name: "AnyBOR.ini"
+    path: "AnyBOR.ini"
+    required: false
+    unsourceable: "transform configuration the user writes for content with a custom header"
+    description: "Input transform configuration"
+    note: "Read when the packed content is no plain PACK structure. Absent, no transform runs. A file that cannot be read or parsed makes the load fail."
+    source_ref: "src/glue/obor_transform.h:83-104, src/glue/obor_packed_prepare.h:22-37"

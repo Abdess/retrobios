@@ -1,0 +1,207 @@
+emulator: "OpenCDI"
+type: libretro
+core_classification: official_port
+source: "https://github.com/sigsantilio/opencdi"
+upstream: "https://github.com/sigsantilio/opencdi"
+profiled_date: "2026-12-30"
+source_commit: "48f4b74eb68417b203fef7582097a727e84445b1"
+upstream_commit: "48f4b74eb68417b203fef7582097a727e84445b1"
+core_version: "0.4.6"
+version_basis:
+  kind: file
+  path: "crates/opencdi-libretro/Cargo.toml"
+  pattern: 'version = "([^"]+)"'
+display_name: "Philips - CD-i (OpenCDI)"
+cores:
+  - "opencdi"
+systems:
+  - philips-cdi
+
+groups:
+  system-rom:
+    required: true
+  dvc-rom:
+    required: false
+
+notes: |
+  A Philips CD-i emulator in Rust. The same workspace builds the desktop
+  program (src/main.rs) and the libretro core (crates/opencdi-libretro).
+  The core emulates the Mono-I board, and the Mono-IV board of the CD-i 490
+  behind an option. It runs the player's system ROM: load fails without a
+  usable one, with or without a disc.
+  ref: crates/opencdi-libretro/src/lib.rs:1086-1092, crates/opencdi-libretro/src/lib.rs:1196-1205
+
+  find_bios lists the system directory and takes the files named, without
+  case, cdi220b.rom, cdi200.rom, cdimono1.zip, cdibios.zip, cdi.rom,
+  cdi220.rom, cdi490a.rom and cdi490a.zip, in that order. Each is checked,
+  the walk stops at the first known good Mono-I image, and the best image
+  checked is loaded: usable without a warning first, then the order of the
+  table, then the order of the names.
+  ref: crates/opencdi-libretro/src/lib.rs:19, crates/opencdi-libretro/src/lib.rs:356-409,
+       src/bios.rs:132-145, src/bios.rs:447-456
+
+  The name only finds the file. The image is identified by size, CRC32 and
+  SHA-1 against a table of dumps, in either byte order, and a word-swapped
+  dump is swapped in memory. Inside a zip every member of 512 KiB is checked
+  the same way, whatever its name. An image of 512 KiB that the table does
+  not know loads with a warning when its reset vector reads as a stack in
+  RAM and an entry point in the ROM window. Any other size, a blank image,
+  a cartridge or MCU ROM is refused. The table also names Mono-II, Mini-MMC
+  and Goldstar images, recognised and not booted.
+  ref: src/bios.rs:75-91, src/bios.rs:230-254, src/bios.rs:308-384, src/bios.rs:544-556,
+       src/machine.rs:22-30
+
+  With CD-i 490 BIOS (opencdi_mono4) on, the Mono-IV image cdi490a.rom
+  counts as usable when no Mono-I image is. It is off by default.
+  ref: crates/opencdi-libretro/src/lib.rs:116-122, crates/opencdi-libretro/src/lib.rs:368-370
+
+  With DVC cartridge (opencdi_dvc) on auto, the default, the Mono-I board
+  gets the Digital Video Cartridge when vmpega.rom, cdimono1.zip or
+  cdibios.zip, tried in that order, holds the known VMPEG dump: a loose file,
+  or a zip member of 256 KiB. Any other cartridge image is not fitted. The
+  Mono-IV board takes only the known IMPEG dump, as the loose file
+  impega.rom. Without the cartridge the player runs and Digital Video
+  titles ask for it.
+  ref: crates/opencdi-libretro/src/lib.rs:21-23, crates/opencdi-libretro/src/lib.rs:514-557,
+       crates/opencdi-libretro/src/lib.rs:1051-1060, src/bios.rs:390-444, src/machine.rs:62-84
+
+  NVRAM is state. Per game it is the frontend's save RAM. In shared mode
+  the core keeps opencdi_shared_nvram.bin (opencdi_shared_nvram490.bin on
+  Mono-IV) in the save directory, and seeds it from nvram_mk48t08.bin or
+  nvram_cdi490a.bin in the system directory when one is there.
+  ref: crates/opencdi-libretro/src/lib.rs:448-501
+
+files:
+  - name: "cdi220b.rom"
+    path: "cdi220b.rom"
+    system: philips-cdi
+    group: {system-rom: 1}
+    size: 524288
+    crc32: "279683ca"
+    sha1: "53360a1f21ddac952e95306ced64186a3fc0b93e"
+    validation: [size, crc32, sha1]
+    on_mismatch: {crc32: warn, sha1: warn}
+    description: "Philips CD-i 220 F2 system ROM (Mono-I)"
+    note: "First name checked and first row of the table. A 512 KiB image the table does not know loads under this name with a warning."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19, src/bios.rs:76, src/bios.rs:308-384"
+
+  - name: "cdi200.rom"
+    path: "cdi200.rom"
+    system: philips-cdi
+    group: {system-rom: 2}
+    size: 524288
+    crc32: "40c4e6b9"
+    sha1: "d961de803c89b3d1902d656ceb9ce7c02dccb40a"
+    validation: [size, crc32, sha1]
+    on_mismatch: {crc32: warn, sha1: warn}
+    description: "Magnavox CD-i 200 system ROM (Mono-I)"
+    note: "Second name checked."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19, src/bios.rs:77, src/bios.rs:308-384"
+
+  - name: "cdimono1.zip"
+    path: "cdimono1.zip"
+    category: bios_zip
+    system: philips-cdi
+    group: {system-rom: 3, dvc-rom: 2}
+    description: "Mono-I ROM set"
+    note: "Third name checked for the system ROM, second for the cartridge ROM. Members are found by size, 512 KiB for a system ROM and 256 KiB for the cartridge, and identified by hash. Their names are not read. Stored or deflated members only."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19-21, src/machine.rs:22-30, src/machine.rs:62-70, src/bios.rs:437-444, src/bios.rs:486-509, src/bios.rs:543-556"
+    contents:
+      - name: "cdi220b.rom"
+        description: "Philips CD-i 220 F2 system ROM"
+        size: 524288
+        crc32: "279683ca"
+        sha1: "53360a1f21ddac952e95306ced64186a3fc0b93e"
+      - name: "cdi200.rom"
+        description: "Magnavox CD-i 200 system ROM"
+        size: 524288
+        crc32: "40c4e6b9"
+        sha1: "d961de803c89b3d1902d656ceb9ce7c02dccb40a"
+      - name: "cdi220.rom"
+        description: "Philips CD-i 220 system ROM, truncated dump"
+        size: 524288
+        crc32: "584c0af8"
+        sha1: "5d757ab46b8c8fc36361555d978d7af768342d47"
+      - name: "vmpega.rom"
+        description: "VMPEG Digital Video Cartridge ROM"
+        size: 262144
+        crc32: "db264e8b"
+        sha1: "be407fbc102f1731a0862554855e963e5a47c17b"
+
+  - name: "cdibios.zip"
+    path: "cdibios.zip"
+    category: bios_zip
+    system: philips-cdi
+    group: {system-rom: 4, dvc-rom: 3}
+    description: "CD-i ROM archive"
+    note: "Fourth name checked for the system ROM, third for the cartridge ROM. Read like cdimono1.zip: every 512 KiB member is checked as a system ROM, every 256 KiB member as a cartridge ROM."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19-21, src/machine.rs:22-30, src/machine.rs:62-70"
+
+  - name: "cdi.rom"
+    path: "cdi.rom"
+    system: philips-cdi
+    group: {system-rom: 5}
+    size: 524288
+    validation: [size]
+    description: "CD-i system ROM, any image the core accepts"
+    note: "Fifth name checked. No table row carries this name: the image is identified by its hash, and an unknown 512 KiB image loads with a warning."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19, src/bios.rs:308-384"
+
+  - name: "cdi220.rom"
+    path: "cdi220.rom"
+    system: philips-cdi
+    group: {system-rom: 6}
+    size: 524288
+    crc32: "584c0af8"
+    sha1: "5d757ab46b8c8fc36361555d978d7af768342d47"
+    validation: [size, crc32, sha1]
+    on_mismatch: {crc32: warn, sha1: warn}
+    description: "Philips CD-i 220 system ROM, truncated dump (Mono-I)"
+    note: "Sixth name checked. The table marks this dump as truncated: every byte from 0x5F88E is zero and the player shell is missing. It loads with a warning, after any good image."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19, src/bios.rs:78, src/bios.rs:326-336"
+
+  - name: "cdi490a.rom"
+    path: "cdi490a.rom"
+    system: philips-cdi
+    required: false
+    size: 524288
+    crc32: "e2f200f6"
+    sha1: "c9bf3c4c7e4fe5cbec3fe3fc993c77a4522ca547"
+    validation: [size, crc32, sha1]
+    on_mismatch: {crc32: warn, sha1: warn}
+    description: "Philips CD-i 490 system ROM (Mono-IV)"
+    note: "Seventh name checked. Booted only with CD-i 490 BIOS on and no usable Mono-I image. The hashes are those of the word-swapped dump, and the dump in CPU order is recognised too."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19, crates/opencdi-libretro/src/lib.rs:368-370, src/bios.rs:79, src/bios.rs:230-254"
+
+  - name: "cdi490a.zip"
+    path: "cdi490a.zip"
+    category: bios_zip
+    system: philips-cdi
+    required: false
+    description: "CD-i 490 ROM archive"
+    note: "Eighth name checked, read like cdimono1.zip for its 512 KiB members. The IMPEG cartridge ROM is not read from a zip."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:19, src/machine.rs:22-30, src/machine.rs:79-84"
+
+  - name: "vmpega.rom"
+    path: "vmpega.rom"
+    system: philips-cdi
+    group: {dvc-rom: 1}
+    size: 262144
+    crc32: "db264e8b"
+    sha1: "be407fbc102f1731a0862554855e963e5a47c17b"
+    validation: [size, crc32, sha1]
+    description: "VMPEG Digital Video Cartridge ROM"
+    note: "First name checked for the cartridge on the Mono-I board. Only this dump is fitted."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:21, crates/opencdi-libretro/src/lib.rs:534-557, src/bios.rs:85, src/bios.rs:410-435"
+
+  - name: "impega.rom"
+    path: "impega.rom"
+    system: philips-cdi
+    required: false
+    size: 262144
+    crc32: "84d6f6aa"
+    sha1: "02526482a0851ea2a7b582d8afaa8ef14a8bd914"
+    validation: [size, crc32, sha1]
+    description: "IMPEG Digital Video Cartridge ROM (CD-i 490)"
+    note: "Read only on the Mono-IV board with DVC cartridge on auto. Only this dump is fitted."
+    source_ref: "crates/opencdi-libretro/src/lib.rs:23, crates/opencdi-libretro/src/lib.rs:514-531, src/bios.rs:86, src/bios.rs:390-407"

@@ -3,21 +3,21 @@ type: libretro
 core_classification: community_fork
 source: "https://gitlab.com/recalbox/packages/recalbox-cores/libretro-eightyone"
 upstream: "https://github.com/charlierobson/EightyOne"
-profiled_date: "2026-10-17"
-source_commit: "39ea0cc26453f4026458cfff62f10223a6bb1724"
-core_version: "v1.2"
+profiled_date: "2026-12-30"
+source_commit: "6f7d48079b3c15f0806868c0ea6dcdb43986940b"
+core_version: "v1.3"
 version_basis:
   kind: tag
-  tag: "v1.2"
+  tag: "v1.3"
   distance: 0
-pin_frozen: "Recalbox, the only platform that ships this core, builds its tag v1.2 (Recalbox package/libretro-eightyone/libretro-eightyone.mk:8 at tag 10.1.1)."
+pin_frozen: "Recalbox, the only platform that ships this core, builds its tag v1.3 (Recalbox package/libretro-eightyone/libretro-eightyone.mk:8 at tag 10.1.2)."
 pin_build:
   - platform: recalbox
     repo: "https://gitlab.com/recalbox/recalbox"
-    revision: "10.1.1"
+    revision: "10.1.2"
     path: "package/libretro-eightyone/libretro-eightyone.mk"
     variable: LIBRETRO_EIGHTYONE_VERSION
-    value: "v1.2"
+    value: "v1.3"
 display_name: "Sinclair - ZX81 / ZX Spectrum (EightyOne, Recalbox)"
 cores: ["eightyone"]
 built_by: [recalbox]
@@ -43,11 +43,11 @@ notes: |
   Machines: ZX80, ZX81, ZX97LE, TS1000, TS1500, TK85, Lambda 8300,
   Ringo R470, Spectrum 16K/48K/+/128K/+2/+2A/+3, TC2048, TC2068, TS2068,
   Jupiter ACE.
-  ref: libretro/libretro_core.cpp:876-1074
+  ref: libretro/libretro_core.cpp:1141-1343
 
   The ROM directory is <system>/eightyone/ with ROMs/, FDCs/ and IDEs/
   subfolders.
-  ref: libretro/libretro_core.cpp:2620-2631
+  ref: libretro/libretro_core.cpp:2899-2910
 
   86 machine, interface, IDE, graphics and speech ROMs are compiled in as
   zlib-compressed arrays and looked up by basename.
@@ -56,12 +56,12 @@ notes: |
   memory_load, memoryLoadToAddress and font_load query the embedded table
   before opening any path, and every ROM name the core requests is in that
   table, so no ROM is read from the system directory.
-  ref: 81/Source/zx81/snap.cpp:1189-1199, 81/Source/zx81/snap.cpp:1285-1299, 81/Source/zx81/snap.cpp:1317-1328, 81/Source/zx81config.cpp:161-210, 81/Source/zx81config.cpp:259-284
+  ref: 81/Source/zx81/snap.cpp:1212-1222, 81/Source/zx81/snap.cpp:1308-1322, 81/Source/zx81/snap.cpp:1340-1351, 81/Source/zx81config.cpp:161-210, 81/Source/zx81config.cpp:259-284
 
   Didaktik D40/D80 tests for eightyone/FDCs/didaktik.gama.rom and stores its
   full path in CurRom when present, and memory_load reduces the path to its
   basename and serves the embedded copy.
-  ref: libretro/libretro_core.cpp:2953-2968, 81/Source/Spectrum/spec48.cpp:361-362
+  ref: libretro/libretro_core.cpp:3232-3247, 81/Source/Spectrum/spec48.cpp:361-362
 
   ZXpand writes zxpand-eeprom.bin (256 bytes of 0xFF) under the ROM
   directory when it is absent.
@@ -71,9 +71,11 @@ notes: |
   linked statically.
   ref: libretro/eo_stubs.cpp:67-68, CMakeLists.txt:267-291
 
-  The core Recalbox 10.1.1 ships (x86_64 image sha1
-  b3d80ff00d46000de73c470c73b0ffa81f23c600, eightyone_libretro.so sha256
+  The embedded files are those of tag v1.2, which the core Recalbox 10.1.1
+  ships (x86_64 image sha1 b3d80ff00d46000de73c470c73b0ffa81f23c600,
+  eightyone_libretro.so sha256
   f3ac944a7b802f44426ec030f10f0a263c1db515d012a9fd9ca035ce8eaf04df) holds
-  the 117 embedded arrays of the files this tag compiles byte for byte.
+  as 117 arrays byte for byte. The commit between the two tags changes the
+  Jupiter ACE snapshot loader and its autorun, and no embedded file.
 
 files: []

@@ -1,0 +1,75 @@
+emulator: "FlashEm"
+type: libretro
+core_classification: official_port
+source: "https://github.com/WizzardSK/flashem-libretro"
+upstream: "https://github.com/WizzardSK/flashem-libretro"
+profiled_date: "2026-12-30"
+source_commit: "e953bdfd0ddcc8acadb363ac3395c4e656883cc0"
+upstream_commit: "e953bdfd0ddcc8acadb363ac3395c4e656883cc0"
+core_version: "0.7"
+version_basis:
+  kind: file
+  path: "src/flashem_libretro.c"
+  pattern: '#define FLASHEM_VERSION "([^"]+)"'
+display_name: "VTech - V.Flash (FlashEm)"
+cores:
+  - "flashem"
+systems:
+  - vtech-vflash
+
+groups:
+  boot-rom:
+    required: true
+
+notes: |
+  A VTech V.Flash emulator. The same tree builds an SDL program (src/main.c)
+  and the libretro core (src/flashem_libretro.c). The machine boots from its
+  boot ROM: retro_load_game fails without one, with or without a disc.
+  ref: src/flashem_libretro.c:361-408, src/vflash.c:113-125
+
+  The Boot ROM core option (flashem_bios) is Automatic by default: the two
+  known names are tried in order, 70004.bin then vflash_us.bin, and the
+  first file accepted is kept. Choosing a name tries that one only. Each
+  name is read from <system>/flashem, then from the system directory. After
+  those come the path in the FLASHEM_BIOS environment variable and the
+  names in the working directory.
+  ref: src/flashem_libretro.c:105, src/flashem_libretro.c:371-384, src/vflash.c:39,
+       src/vflash.c:92-111
+
+  A file is accepted when it is not empty, holds at most 2 MiB, and its
+  first little-endian word is an ARM branch (0xEA......) or a load of the
+  PC (0xE59FF... or 0xE51FF...). A file that fails the word test is skipped
+  and, when nothing else loads, named in the message "Not a V.Flash boot
+  ROM". No hash is computed.
+  ref: src/vflash.c:12, src/vflash.c:54-85, src/flashem_libretro.c:394-402
+
+  The console's system flash and its memory card are state: the core reads
+  and writes them as flashem/sysflash.bin and flashem/memcard.bin in the
+  save directory.
+  ref: src/flashem_libretro.c:410-424, src/flashem_libretro.c:440-457,
+       src/flashem_libretro.c:481-484
+
+files:
+  - name: "70004.bin"
+    path: "flashem/70004.bin"
+    system: vtech-vflash
+    group: boot-rom
+    priority: 1
+    min_size: 32
+    max_size: 2097152
+    validation: [size]
+    description: "V.Flash boot ROM, German console"
+    note: "First name tried on Automatic. Read from flashem/, then from the system directory root. The first word must be an ARM branch or a load of the PC."
+    source_ref: "src/vflash.c:39, src/vflash.c:54-85, src/vflash.c:100-105"
+
+  - name: "vflash_us.bin"
+    path: "flashem/vflash_us.bin"
+    system: vtech-vflash
+    group: boot-rom
+    priority: 2
+    min_size: 32
+    max_size: 2097152
+    validation: [size]
+    description: "V.Flash boot ROM, US console"
+    note: "Second name tried on Automatic. Read from flashem/, then from the system directory root. The first word must be an ARM branch or a load of the PC."
+    source_ref: "src/vflash.c:39, src/vflash.c:54-85, src/vflash.c:100-105"

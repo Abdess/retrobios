@@ -1,0 +1,3183 @@
+emulator: "TRX"
+type: standalone
+core_classification: game_engine
+source: "https://github.com/LostArtefacts/TRX"
+upstream: "https://github.com/LostArtefacts/TRX"
+profiled_date: "2026-12-30"
+source_commit: "fa7807f2db852773313c9840f44bab33a3314352"
+pin_frozen: "Batocera, the only platform that ships it, builds the tag trx-1.11.1 (Batocera package/batocera/ports/trx/trx.mk:19 at batocera-44). Later releases are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/ports/trx/trx.mk"
+    variable: TRX_VERSION
+    value: "trx-1.11.1"
+core_version: "trx-1.11.1"
+version_basis:
+  kind: tag
+  match: "trx-*"
+  tag: "trx-1.11.1"
+  distance: 0
+display_name: "Tomb Raider I-IV (TRX)"
+cores:
+  - "trx"
+built_by: [batocera]
+systems:
+  - tomb-raider-1
+  - tomb-raider-2
+  - tomb-raider-3
+  - tomb-raider-4
+
+notes: |
+  Engine for the first three Tomb Raider games and their expansions,
+  release 1.11.1. Tomb Raider IV is a game of this release too, in progress.
+
+  The TRX root is the folder of the executable, or the one TRX_DIR
+  names. Below it cfg/ holds the settings, games/<game>/ each game and
+  saves/ the saves, and a variable moves each of the three. The games of
+  this release are tr1, tr1-ub, tr1-demo-pc, tr2, tr2-gm, tr3, tr3-la and
+  tr4, and any other folder of games/ with a gameflow.json5 is one more.
+  --mod <game> starts one. tr1-level, tr2-level, tr3-level and tr4-level
+  play the level file --level names.
+  ref: src/trx/game/paths.c:1132-1175, src/trx/game/shell/common.c:92-101,
+       src/trx/game/shell/mod.c:28-49, src/trx/game/shell/mod.c:112-139,
+       src/trx/game/shell/mod.c:368-374,
+       src/trx/game/shell/args.c:158-166, src/trx/game/shell/args.c:168-207
+
+  A game starts when every title, level, demo and cutscene file its game
+  flow names is found. An FMV, a picture, the sample bank or the music
+  that is not found is left out. A file is matched whatever the case of
+  its name, an FMV under any of .mp4 .mkv .mpeg .avi .webm .ogv .rpl .fmv
+  .bik, a picture under any of .webp .png .jpg .jpeg .pcx .bmp.
+  ref: src/trx/game/game_flow/reader.c:164-232,
+       src/trx/game/game_flow/reader.c:855-862,
+       src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-83,
+       src/trx/game/paths.c:338-424
+
+  An expansion or a demo looks in its own folder first, then in the
+  folder of the game it extends, for its title level, FMVs, pictures,
+  sample bank, music, catalogs and scripts.
+  ref: src/trx/game/paths.c:85-245
+
+  The retail files go to levels/, fmv/, music/ or audio/ below
+  games/<game>/, and main.sfx to games/<game>/. A cutscene of Tomb Raider
+  III is read from levels/ first and from cuts/ after it.
+  ref: docs/trx/INSTALLING.md:2824-2866, src/trx/game/paths.c:111-122
+
+  Music comes from the first source that answers: the track files of a
+  music folder or the files catalog_music_files.csv names, then
+  cdaudio.dat with cdaudio.wav or cdaudio.mp3 from Tomb Raider II on,
+  then cdaudio.wad from Tomb Raider III on. The first and the fourth
+  game keep their samples in the level files, II and III read them from
+  main.sfx.
+  ref: src/trx/game/music/common.c:57-101,
+       src/trx/game/level/pipeline.c:176-180
+
+  The settings are cfg/TR<N>X.json5 and cfg/shell.json5, and the saves
+  go to saves/<game>/.
+  ref: src/trx/game/shell/flow.c:275-276, src/trx/game/shell/state.c:24,
+       src/trx/game/savegame/manager.c:25-34
+
+  The release zips of the project carry the executable, the tree of
+  data/trx/ship, and the pictures, demo levels, Golden Mask files and
+  music track its build fetches from its own host. Batocera builds from
+  the source archive and installs data/trx/ship alone, in /usr/bin/trx.
+  ref: tools/download_assets:63-80,
+       Batocera package/batocera/ports/trx/trx.mk:33-37
+
+  Batocera copies /usr/bin/trx into its traider ROM folder, which
+  becomes the TRX root, writes the screen size to cfg/TR<N>X.json5 and
+  runs TRX --mod <game>. The game is the name of the folder of the
+  launched file when that is one of tr1, tr1-ub, tr1-demo-pc, tr1-level,
+  tr2, tr2-gm, tr2-level, tr3, tr3-la and tr3-level, and tr1 otherwise.
+  ref: Batocera python-src/batocera-launch/batocera_launch/emulators/trx.py:34-45,
+       Batocera python-src/batocera-launch/batocera_launch/emulators/trx.py:63-111,
+       Batocera python-src/batocera-launch/batocera_launch/emulator.py:238-240
+
+files:
+  # Shared by every game
+  - name: "base_strings-de.json5"
+    path: "cfg/base_strings-de.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 165632
+    sha1: "da40cd2180698dae9bae32014906824ca274fa60"
+    description: "Interface texts, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "base_strings-en-gb.json5"
+    path: "cfg/base_strings-en-gb.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 8451
+    sha1: "8bc40113251b8bd43de2e03012142ee579ae7924"
+    description: "Interface texts, language en-gb"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "base_strings-fr.json5"
+    path: "cfg/base_strings-fr.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 172117
+    sha1: "302aee5eab9210fa7be652a7734b3ed27b2976b0"
+    description: "Interface texts, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "base_strings-gd.json5"
+    path: "cfg/base_strings-gd.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 160566
+    sha1: "0ca3e544ed14ac62a2e4798fd3714db51a65a443"
+    description: "Interface texts, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "base_strings-it.json5"
+    path: "cfg/base_strings-it.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 160858
+    sha1: "2dec9a4395e396782a1e4300da63f8378847a0e9"
+    description: "Interface texts, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "base_strings-pl.json5"
+    path: "cfg/base_strings-pl.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 158858
+    sha1: "399c8b000bbab720d22d56c59cf2f03dc0c147b7"
+    description: "Interface texts, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "base_strings-ru.json5"
+    path: "cfg/base_strings-ru.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 213308
+    sha1: "fa84f167a600f2b81795c9b52c4ac13a6b3a6a03"
+    description: "Interface texts, language ru"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "base_strings.json5"
+    path: "cfg/base_strings.json5"
+    category: game_data
+    required: true
+    bundled: true
+    size: 152902
+    sha1: "95d0ca95a97d12fb04e83d8076a708bbc4e8dd8f"
+    description: "Interface texts shared by every game"
+    source_ref: "src/trx/game/shell/mod.c:522-526, src/trx/game/game_strings/manager.c:360-362, src/trx/game/paths.c:86-94"
+
+  - name: "object_families.json5"
+    path: "cfg/object_families.json5"
+    category: game_data
+    required: true
+    bundled: true
+    size: 25759
+    sha1: "89f56cba622f87e64efd596e0b7e30c339db1336"
+    description: "Object families"
+    source_ref: "src/trx/game/objects/families.c:78-84, src/trx/game/paths.c:86-94"
+
+  - name: "object_links.json5"
+    path: "cfg/object_links.json5"
+    category: game_data
+    required: true
+    bundled: true
+    size: 9965
+    sha1: "b0f60b1489dbbc71743ef59dfd5bc17d8f08f776"
+    description: "Object links"
+    source_ref: "src/trx/game/objects/links.c:97-103, src/trx/game/paths.c:86-94"
+
+  - name: "outfits.json5"
+    path: "cfg/outfits.json5"
+    category: game_data
+    required: true
+    bundled: true
+    size: 23111
+    sha1: "3b6044fddccbc9fee001ea12770c4b01abe9c285"
+    description: "Lara's outfits"
+    source_ref: "src/trx/game/lara/skin/storage.c:513-522, src/trx/game/paths.c:86-94"
+
+  - name: "poses.json5"
+    path: "cfg/poses.json5"
+    category: game_data
+    required: false
+    bundled: true
+    size: 21679
+    sha1: "7ffd840559bf655f28468303dc193e640b660d6f"
+    description: "Lara's poses"
+    source_ref: "src/trx/game/lara/pose.c:85-89, src/trx/game/paths.c:86-94"
+
+  - name: "ui.json5"
+    path: "cfg/ui.json5"
+    category: game_data
+    required: true
+    bundled: true
+    size: 11153
+    sha1: "c69bf5a112710367f8a97460ee4f0804d7e0b347"
+    description: "Interface layout"
+    source_ref: "src/trx/game/ui/settings.c:673-682, src/trx/game/paths.c:86-94"
+
+  - name: "shaders/"
+    type: directory
+    path: "cfg/shaders/"
+    category: game_data
+    required: true
+    bundled: true
+    description: "GLSL shaders of the renderer"
+    source_ref: "src/trx/gl/program.c:219-220, src/trx/game/paths.c:236-245"
+
+  - name: "presets/"
+    type: directory
+    path: "cfg/presets/"
+    category: game_data
+    required: false
+    bundled: true
+    description: "Setting presets offered in the options"
+    source_ref: "src/trx/config/presets.c:168-180"
+
+  - name: "modules/"
+    type: directory
+    path: "modules/"
+    category: game_data
+    required: true
+    bundled: true
+    description: "Lua modules shared by the games"
+    source_ref: "src/trx/game/lua/common.c:315-318, src/trx/game/paths.c:178-184"
+
+  - name: "scripts/"
+    type: directory
+    path: "scripts/"
+    category: game_data
+    required: true
+    bundled: true
+    description: "Lua scripts run at startup"
+    source_ref: "src/trx/game/lua/startup.c:117-120, src/trx/game/shell/flow.c:392, src/trx/game/paths.c:185-191"
+
+  # tr1: Tomb Raider
+  - name: "gameflow.json5"
+    path: "games/tr1/gameflow.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 20537
+    sha1: "cbc8a8e0555e10a139b5ddabe2d19732da9f507b"
+    description: "Game flow of Tomb Raider"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "catalog_item_actions.csv"
+    path: "games/tr1/catalog_item_actions.csv"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 314
+    sha1: "df5802d756310ebb0b3b367c8c59ef9002ca3b56"
+    description: "Name table the engine looks its item actions up in"
+    source_ref: "src/trx/game/shell/flow.c:268-269, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_anims.csv"
+    path: "games/tr1/catalog_lara_anims.csv"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 11541
+    sha1: "0ecbefcadd3f38c0746d54d6eaadc1e8708fd14d"
+    description: "Name table the engine looks its Lara animations up in"
+    source_ref: "src/trx/game/shell/flow.c:267, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_states.csv"
+    path: "games/tr1/catalog_lara_states.csv"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 2075
+    sha1: "f26222f5bb95ee05d1957c9c14dccd107d273c1d"
+    description: "Name table the engine looks its Lara states up in"
+    source_ref: "src/trx/game/shell/flow.c:266, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_music.csv"
+    path: "games/tr1/catalog_music.csv"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 358
+    sha1: "dd28cc8727573cd295c0b2e5689715c32161d3ec"
+    description: "Name table the engine looks its music tracks up in"
+    source_ref: "src/trx/game/shell/flow.c:264, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_objects.csv"
+    path: "games/tr1/catalog_objects.csv"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 5850
+    sha1: "4916acd4807b076bfc3942a1ca665d0b95efc804"
+    description: "Name table the engine looks its objects up in"
+    source_ref: "src/trx/game/shell/flow.c:263, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_samples.csv"
+    path: "games/tr1/catalog_samples.csv"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 1656
+    sha1: "3a8abad1428154e2e4821e4a36df6fadedbf5382"
+    description: "Name table the engine looks its samples up in"
+    source_ref: "src/trx/game/shell/flow.c:265, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "inv_ring.json5"
+    path: "games/tr1/inv_ring.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 14855
+    sha1: "a99cc1b7900a2a68c091f78f14fefac3aac31946"
+    description: "Inventory ring layout"
+    source_ref: "data/trx/ship/modules/inv_ring.lua:3-6, data/trx/ship/scripts/inv_ring.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "strings-de.json5"
+    path: "games/tr1/strings-de.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 6078
+    sha1: "73c248f5def20f34feecd334c26f661684cb4d63"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-en-gb.json5"
+    path: "games/tr1/strings-en-gb.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 138
+    sha1: "a134829fac8bbfdd884ef5e60430832b7bf8bc07"
+    description: "Texts of the game, language en-gb"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr1/strings-fr.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 5994
+    sha1: "7119290d2dd2444ab1559b45aedd34ca1ab4f0a4"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr1/strings-gd.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 5911
+    sha1: "61fea1496c6e880ad5a68c38a02dcc08a3abf5e5"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr1/strings-it.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 5963
+    sha1: "780141a6a7649b89c322d9552b57c4a80dba6123"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr1/strings-pl.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 5879
+    sha1: "d2f3ccba8197d194f7e736642338a88c7fdbd5ef"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-ru.json5"
+    path: "games/tr1/strings-ru.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 6611
+    sha1: "6518eda0501a94b73c9b2921b68dfe8277dd5e0f"
+    description: "Texts of the game, language ru"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr1/strings.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 5744
+    sha1: "aa0e43120f2343497f39525b58c02416c12955fe"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "weapons.json5"
+    path: "games/tr1/weapons.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 18759
+    sha1: "d958466220364770ef25ae000b2f14e257e391c8"
+    description: "Weapon table"
+    source_ref: "data/trx/ship/modules/weapons.lua:4-7, data/trx/ship/scripts/weapons.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "injections/"
+    type: directory
+    path: "games/tr1/injections/"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    description: "Level corrections the game flow names"
+    source_ref: "src/trx/game/game_flow/reader.c:792-799, src/trx/game/inject/common.c:667-673, src/trx/game/paths.c:144-153"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr1/scripts/"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    description: "Lua script of the game and of its levels"
+    source_ref: "src/trx/game/lua/common.c:552-563, src/trx/game/game_flow/reader.c:865-875, src/trx/game/paths.c:154-170"
+
+  - name: "title.phd"
+    path: "games/tr1/levels/title.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:37, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "gym.phd"
+    path: "games/tr1/levels/gym.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:58, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "level1.phd"
+    path: "games/tr1/levels/level1.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:94, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level2.phd"
+    path: "games/tr1/levels/level2.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:115, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level3a.phd"
+    path: "games/tr1/levels/level3a.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:133, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level3b.phd"
+    path: "games/tr1/levels/level3b.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:152, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level4.phd"
+    path: "games/tr1/levels/level4.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:172, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level5.phd"
+    path: "games/tr1/levels/level5.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:193, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level6.phd"
+    path: "games/tr1/levels/level6.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:213, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level7a.phd"
+    path: "games/tr1/levels/level7a.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:231, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level7b.phd"
+    path: "games/tr1/levels/level7b.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:251, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level8a.phd"
+    path: "games/tr1/levels/level8a.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:277, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level8b.phd"
+    path: "games/tr1/levels/level8b.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:299, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level8c.phd"
+    path: "games/tr1/levels/level8c.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:320, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level10a.phd"
+    path: "games/tr1/levels/level10a.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:342, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level10b.phd"
+    path: "games/tr1/levels/level10b.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:375, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level10c.phd"
+    path: "games/tr1/levels/level10c.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:400, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut1.phd"
+    path: "games/tr1/levels/cut1.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:489, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut2.phd"
+    path: "games/tr1/levels/cut2.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:510, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut3.phd"
+    path: "games/tr1/levels/cut3.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:530, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut4.phd"
+    path: "games/tr1/levels/cut4.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:551, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "core.avi"
+    path: "games/tr1/fmv/core.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:575, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "escape.avi"
+    aliases: ["escape.rpl"]
+    path: "games/tr1/fmv/escape.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:576, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "cafe.avi"
+    aliases: ["cafe.rpl"]
+    path: "games/tr1/fmv/cafe.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:577, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "mansion.avi"
+    aliases: ["mansion.rpl"]
+    path: "games/tr1/fmv/mansion.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:578, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "snow.avi"
+    aliases: ["snow.rpl"]
+    path: "games/tr1/fmv/snow.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:579, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "lift.avi"
+    aliases: ["lift.rpl"]
+    path: "games/tr1/fmv/lift.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:580, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "vision.avi"
+    aliases: ["vision.rpl"]
+    path: "games/tr1/fmv/vision.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:581, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "canyon.avi"
+    aliases: ["canyon.rpl"]
+    path: "games/tr1/fmv/canyon.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:582, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "pyramid.avi"
+    aliases: ["pyramid.rpl"]
+    path: "games/tr1/fmv/pyramid.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:583, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "prison.avi"
+    aliases: ["prison.rpl"]
+    path: "games/tr1/fmv/prison.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:584, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "end.avi"
+    aliases: ["end.rpl"]
+    path: "games/tr1/fmv/end.avi"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:585, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "music/"
+    type: directory
+    path: "games/tr1/music/"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    description: "Music tracks, track02 to track60 of the disc"
+    note: "Each track is track<NN> or <N> with one of .flac, .ogg, .mp3, .wav and .wma. The project's installer offers the tracks as tr1-music.zip."
+    source_ref: "src/trx/game/music/common.c:57-69, src/trx/game/music/backend_files.c:25-53, src/trx/game/music/backend_files.c:281-299, src/trx/game/paths.c:225-235, docs/trx/INSTALLING.md:300-358, tools/installer/TRX_Installer/InstallComponentFactory.cs:69"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr1/images/"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    description: "Title, legal, loading and credit pictures the game flow names"
+    note: "Part of the release zips of the project, fetched at build time from its own host. A picture that is not found is not shown."
+    source_ref: "data/trx/ship/games/tr1/gameflow.json5:8, src/trx/game/game_flow/reader.c:365-368, src/trx/game/game_flow/reader.c:459-461, src/trx/game/output/sources/overlay.c:282-336, src/trx/game/paths.c:133-143, tools/download_assets:63-80"
+
+  # tr1-ub: Tomb Raider: Unfinished Business
+  - name: "gameflow.json5"
+    path: "games/tr1-ub/gameflow.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 7146
+    sha1: "8083b89a5a26688cfb3fe961468c52de22ec8887"
+    description: "Game flow of Tomb Raider: Unfinished Business"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-de.json5"
+    path: "games/tr1-ub/strings-de.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 790
+    sha1: "6a331bdd4641063acb3e7c4b04efe687aeb2eebf"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr1-ub/strings-fr.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 767
+    sha1: "09ae8f21e8d3544e364158dd117e289bc941f7f9"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr1-ub/strings-gd.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 781
+    sha1: "7d22aa3537054d85b08c8a02d447acfd9fb67f84"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr1-ub/strings-it.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 767
+    sha1: "e5611b01d53fa3161c9dc9f372391da2e2eb5b8c"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr1-ub/strings-pl.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 767
+    sha1: "4d1b898c9f93fc1c2d8c9a517aed56f0faa49c8b"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-ru.json5"
+    path: "games/tr1-ub/strings-ru.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 868
+    sha1: "0dc4073c67ad6b6edd45ea2fbe896a48ff3c1b61"
+    description: "Texts of the game, language ru"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr1-ub/strings.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 755
+    sha1: "5b30c16c2ea8086dbeac3e69eca4a0488615e06d"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr1-ub/scripts/"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    description: "Lua script of the game and of its levels"
+    source_ref: "src/trx/game/lua/common.c:552-563, src/trx/game/game_flow/reader.c:865-875, src/trx/game/paths.c:154-170"
+
+  - name: "egypt.phd"
+    path: "games/tr1-ub/levels/egypt.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    note: "The project's installer downloads the levels from its own host, in an original edition and a fan-patched one."
+    source_ref: "data/trx/ship/games/tr1-ub/gameflow.json5:62, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122, tools/installer/TRX_Installer/InstallComponentFactory.cs:72-81"
+
+  - name: "cat.phd"
+    path: "games/tr1-ub/levels/cat.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    note: "The project's installer downloads the levels from its own host, in an original edition and a fan-patched one."
+    source_ref: "data/trx/ship/games/tr1-ub/gameflow.json5:86, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122, tools/installer/TRX_Installer/InstallComponentFactory.cs:72-81"
+
+  - name: "end.phd"
+    path: "games/tr1-ub/levels/end.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    note: "The project's installer downloads the levels from its own host, in an original edition and a fan-patched one."
+    source_ref: "data/trx/ship/games/tr1-ub/gameflow.json5:109, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122, tools/installer/TRX_Installer/InstallComponentFactory.cs:72-81"
+
+  - name: "end2.phd"
+    path: "games/tr1-ub/levels/end2.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    note: "The project's installer downloads the levels from its own host, in an original edition and a fan-patched one."
+    source_ref: "data/trx/ship/games/tr1-ub/gameflow.json5:131, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122, tools/installer/TRX_Installer/InstallComponentFactory.cs:72-81"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr1-ub/images/"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    description: "Title, legal, loading and credit pictures the game flow names"
+    note: "Part of the release zips of the project, fetched at build time from its own host. A picture that is not found is not shown."
+    source_ref: "data/trx/ship/games/tr1-ub/gameflow.json5:9, src/trx/game/game_flow/reader.c:365-368, src/trx/game/game_flow/reader.c:459-461, src/trx/game/output/sources/overlay.c:282-336, src/trx/game/paths.c:133-143, tools/download_assets:63-80"
+
+  # tr1-demo-pc: Tomb Raider PC demo
+  - name: "gameflow.json5"
+    path: "games/tr1-demo-pc/gameflow.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 2586
+    sha1: "5880441d33320facfec11e00fbf27c9e9c715ce2"
+    description: "Game flow of Tomb Raider PC demo"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-de.json5"
+    path: "games/tr1-demo-pc/strings-de.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 446
+    sha1: "a776889c02d267ed85195f74edc9dbcd77012e30"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr1-demo-pc/strings-fr.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 468
+    sha1: "f8067388e806729fa14da54b77149f1267153c3f"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr1-demo-pc/strings-gd.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 435
+    sha1: "7ea175f779a5029a5f6208aea4f2db82489d7a11"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr1-demo-pc/strings-it.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 438
+    sha1: "a7ddcee39c461c651cbf327675ca9d16a58ca610"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr1-demo-pc/strings-pl.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 437
+    sha1: "add168f5820e4d9314411002a29b28feb5a6864a"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-ru.json5"
+    path: "games/tr1-demo-pc/strings-ru.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 474
+    sha1: "6d322f8d14722d8290d3b6866e49fbf2e082a1aa"
+    description: "Texts of the game, language ru"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr1-demo-pc/strings.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 428
+    sha1: "a62fc6a97ac59c37b6c88a90b2613d6de72282db"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "title.phd"
+    path: "games/tr1-demo-pc/levels/title.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 316138
+    sha1: "27f7a95739e373d06365fb8b60613885c9d36bd8"
+    md5: "20e22cddfb4b796e58c0a2b9fc8b1268"
+    source_ref: "data/trx/ship/games/tr1-demo-pc/gameflow.json5:38, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "level2.phd"
+    path: "games/tr1-demo-pc/levels/level2.phd"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 2873406
+    sha1: "f0fc40ca8df563191dda683bae76522f16f0f535"
+    md5: "3c41eefbd43d477991bee10e4568322b"
+    source_ref: "data/trx/ship/games/tr1-demo-pc/gameflow.json5:56, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  # tr1-level: Tomb Raider, one level given on the command line
+  - name: "gameflow.json5"
+    path: "games/tr1-level/gameflow.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: true
+    bundled: true
+    size: 1080
+    sha1: "9e0e20fa964ee331d6a04ca8c07d37b101f78ab2"
+    description: "Game flow of Tomb Raider, one level given on the command line"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-de.json5"
+    path: "games/tr1-level/strings-de.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 193
+    sha1: "53a3670f43df75a0a9f278d5df458796589f722e"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr1-level/strings-fr.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 208
+    sha1: "3edbe21523945a82caf950d49aa40a384c7851cd"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr1-level/strings-gd.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 199
+    sha1: "8963b980084480bc502fd545506c54cea696c689"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr1-level/strings-it.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 200
+    sha1: "2ceec84b85712ea4a26f22b41b977404db13840a"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr1-level/strings-pl.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 198
+    sha1: "376d6f3b2dcf6672a28a8ad46eca3c2668661a0b"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-ru.json5"
+    path: "games/tr1-level/strings-ru.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 215
+    sha1: "64ffb0e761ccdc314fe18a79463dc3c14b3b6af2"
+    description: "Texts of the game, language ru"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr1-level/strings.json5"
+    system: tomb-raider-1
+    category: game_data
+    required: false
+    bundled: true
+    size: 194
+    sha1: "bd9da92e9e1bcdb47e8b0c03ff1864fd3ab84980"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  # tr2: Tomb Raider II
+  - name: "gameflow.json5"
+    path: "games/tr2/gameflow.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 29801
+    sha1: "7daab5c1b76666600b3306c5e6a97275f35aa01c"
+    description: "Game flow of Tomb Raider II"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "catalog_item_actions.csv"
+    path: "games/tr2/catalog_item_actions.csv"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 567
+    sha1: "a6ae9836884d0118ad56d19120a0e7577f810ad1"
+    description: "Name table the engine looks its item actions up in"
+    source_ref: "src/trx/game/shell/flow.c:268-269, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_anims.csv"
+    path: "games/tr2/catalog_lara_anims.csv"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 11541
+    sha1: "8c7b8118bd63371b1c06e4aac516313e6cdf946f"
+    description: "Name table the engine looks its Lara animations up in"
+    source_ref: "src/trx/game/shell/flow.c:267, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_states.csv"
+    path: "games/tr2/catalog_lara_states.csv"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 2075
+    sha1: "5099c94554a238d8fa07d631d97b7340aeb7f6d9"
+    description: "Name table the engine looks its Lara states up in"
+    source_ref: "src/trx/game/shell/flow.c:266, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_music.csv"
+    path: "games/tr2/catalog_music.csv"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 205
+    sha1: "557361fd4fc368c08cd175206e5344016345b79e"
+    description: "Name table the engine looks its music tracks up in"
+    source_ref: "src/trx/game/shell/flow.c:264, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_objects.csv"
+    path: "games/tr2/catalog_objects.csv"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 6893
+    sha1: "94b6a8b951515429bf73c0d57e9c18ac122c30d9"
+    description: "Name table the engine looks its objects up in"
+    source_ref: "src/trx/game/shell/flow.c:263, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_samples.csv"
+    path: "games/tr2/catalog_samples.csv"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 2062
+    sha1: "efa65a6ba1b9f23dff45de771cebed55bfba8dce"
+    description: "Name table the engine looks its samples up in"
+    source_ref: "src/trx/game/shell/flow.c:265, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "inv_ring.json5"
+    path: "games/tr2/inv_ring.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 15187
+    sha1: "5caad55d4a2469c4d006540e3b5531fef7ab5b7b"
+    description: "Inventory ring layout"
+    source_ref: "data/trx/ship/modules/inv_ring.lua:3-6, data/trx/ship/scripts/inv_ring.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "strings-de.json5"
+    path: "games/tr2/strings-de.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 9626
+    sha1: "baa413c69bd8d791a770b478bfbae060d8baf58a"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-en-gb.json5"
+    path: "games/tr2/strings-en-gb.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 528
+    sha1: "76e9ea984591d77cd301280752aeb6b5f3ad1aae"
+    description: "Texts of the game, language en-gb"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr2/strings-fr.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 10706
+    sha1: "2ea69b3d42f98c4a56155e2ce43661f7c006e4ac"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr2/strings-gd.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 9717
+    sha1: "822538a3c3197d6f7d78cfa6ce5299e1c0636ba7"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr2/strings-it.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 9749
+    sha1: "aa0eb509e2e23938d5173b091e2d5a3c4b5cb71a"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr2/strings-pl.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 9554
+    sha1: "594cfcbe6ce7c765494ef64e475576fcf3bc30eb"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr2/strings.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 9262
+    sha1: "67217d216bce9ef59c3d0f9de1b09913b847c33d"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "weapons.json5"
+    path: "games/tr2/weapons.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 19480
+    sha1: "9a72f50f86038d69615411cc3e7193adef3e2e9b"
+    description: "Weapon table"
+    source_ref: "data/trx/ship/modules/weapons.lua:4-7, data/trx/ship/scripts/weapons.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "injections/"
+    type: directory
+    path: "games/tr2/injections/"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    description: "Level corrections the game flow names"
+    source_ref: "src/trx/game/game_flow/reader.c:792-799, src/trx/game/inject/common.c:667-673, src/trx/game/paths.c:144-153"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr2/scripts/"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    description: "Lua script of the game and of its levels"
+    source_ref: "src/trx/game/lua/common.c:552-563, src/trx/game/game_flow/reader.c:865-875, src/trx/game/paths.c:154-170"
+
+  - name: "title.tr2"
+    path: "games/tr2/levels/title.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:15, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "assault.tr2"
+    path: "games/tr2/levels/assault.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:54, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "wall.tr2"
+    path: "games/tr2/levels/wall.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:84, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "boat.tr2"
+    path: "games/tr2/levels/boat.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:119, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "venice.tr2"
+    path: "games/tr2/levels/venice.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:144, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "opera.tr2"
+    path: "games/tr2/levels/opera.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:171, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "rig.tr2"
+    path: "games/tr2/levels/rig.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:202, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "platform.tr2"
+    path: "games/tr2/levels/platform.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:231, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "unwater.tr2"
+    path: "games/tr2/levels/unwater.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:260, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "keel.tr2"
+    path: "games/tr2/levels/keel.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:289, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "living.tr2"
+    path: "games/tr2/levels/living.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:321, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "deck.tr2"
+    path: "games/tr2/levels/deck.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:351, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "skidoo.tr2"
+    path: "games/tr2/levels/skidoo.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:383, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "monastry.tr2"
+    path: "games/tr2/levels/monastry.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:411, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "catacomb.tr2"
+    path: "games/tr2/levels/catacomb.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:440, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "icecave.tr2"
+    path: "games/tr2/levels/icecave.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:468, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "emprtomb.tr2"
+    path: "games/tr2/levels/emprtomb.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:496, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "floating.tr2"
+    path: "games/tr2/levels/floating.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:526, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "xian.tr2"
+    path: "games/tr2/levels/xian.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:551, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "house.tr2"
+    path: "games/tr2/levels/house.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:576, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut1.tr2"
+    path: "games/tr2/levels/cut1.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:689, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut2.tr2"
+    path: "games/tr2/levels/cut2.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:704, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut3.tr2"
+    path: "games/tr2/levels/cut3.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:719, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut4.tr2"
+    path: "games/tr2/levels/cut4.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:734, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "main.sfx"
+    path: "games/tr2/main.sfx"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    description: "Sample bank of every level"
+    note: "Without it the levels play without their sounds."
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:33, src/trx/game/game_flow/reader.c:260-266, src/trx/game/level/pipeline.c:47-51, src/trx/game/level/pipeline.c:176-180, src/trx/game/paths.c:203-212"
+
+  - name: "LOGO.AVI"
+    aliases: ["logo.rpl"]
+    path: "games/tr2/fmv/LOGO.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:753, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "ANCIENT.AVI"
+    aliases: ["ancient.rpl"]
+    path: "games/tr2/fmv/ANCIENT.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:754, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "MODERN.AVI"
+    aliases: ["modern.rpl"]
+    path: "games/tr2/fmv/MODERN.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:755, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "LANDING.AVI"
+    aliases: ["landing.rpl"]
+    path: "games/tr2/fmv/LANDING.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:756, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "MS.AVI"
+    aliases: ["ms.rpl"]
+    path: "games/tr2/fmv/MS.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:757, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "CRASH.AVI"
+    aliases: ["crash.rpl"]
+    path: "games/tr2/fmv/CRASH.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:758, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "JEEP.AVI"
+    aliases: ["jeep.rpl"]
+    path: "games/tr2/fmv/JEEP.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:759, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "END.AVI"
+    aliases: ["end.rpl"]
+    path: "games/tr2/fmv/END.AVI"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:760, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "music/"
+    type: directory
+    path: "games/tr2/music/"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    description: "Music tracks, 2.mp3 to 61.mp3"
+    note: "Each track is track<NN> or <N> with one of .flac, .ogg, .mp3, .wav and .wma. The project's installer offers the tracks as tr2-music.zip."
+    source_ref: "src/trx/game/music/common.c:57-69, src/trx/game/music/backend_files.c:25-53, src/trx/game/music/backend_files.c:281-299, src/trx/game/paths.c:225-235, docs/trx/INSTALLING.md:728-787, tools/installer/TRX_Installer/InstallComponentFactory.cs:137"
+
+  - name: "57.mp3"
+    path: "games/tr2/music/57.mp3"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 386864
+    sha1: "0873bc661731f6daa8c8a76af4259228b1cbf8ef"
+    md5: "423c7e39256ef8fd82193fefacdb14aa"
+    description: "Music track 57"
+    note: "The one track the release zips of the project carry."
+    source_ref: "src/trx/game/music/backend_files.c:29-53"
+
+  - name: "cdaudio.dat"
+    path: "games/tr2/audio/cdaudio.dat"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    description: "Track table of cdaudio.wav or cdaudio.mp3"
+    note: "Used with cdaudio.wav or cdaudio.mp3 when the game has no music folder."
+    source_ref: "src/trx/game/music/common.c:71-91, src/trx/game/paths.c:213-224"
+
+  - name: "cdaudio.wav"
+    aliases: ["cdaudio.mp3"]
+    path: "games/tr2/audio/cdaudio.wav"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    description: "Music tracks in one file, cut by cdaudio.dat"
+    source_ref: "src/trx/game/music/common.c:71-91, src/trx/game/paths.c:213-224"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr2/images/"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    description: "Title, legal, loading and credit pictures the game flow names"
+    note: "Part of the release zips of the project, fetched at build time from its own host. A picture that is not found is not shown. A <width>x<height> folder beside a picture holds its copy for that screen ratio."
+    source_ref: "data/trx/ship/games/tr2/gameflow.json5:8, src/trx/game/game_flow/reader.c:365-368, src/trx/game/game_flow/reader.c:459-461, src/trx/game/output/sources/overlay.c:282-336, src/trx/game/paths.c:133-143, tools/download_assets:63-80"
+
+  # tr2-gm: Tomb Raider II: The Golden Mask
+  - name: "gameflow.json5"
+    path: "games/tr2-gm/gameflow.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 9324
+    sha1: "514d2c0f8bf53c2fd3c4bf10ee1b11451009c752"
+    description: "Game flow of Tomb Raider II: The Golden Mask"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-de.json5"
+    path: "games/tr2-gm/strings-de.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 2153
+    sha1: "65b1dfc649c426915419ad177eea48f7f4292938"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr2-gm/strings-fr.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 2409
+    sha1: "0ce4f88ba492eb950151b3f78e4f756a6ba0d176"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr2-gm/strings-gd.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 2194
+    sha1: "f9a75df158c128525714b175bd24e8179980c704"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr2-gm/strings-it.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 2207
+    sha1: "63fdb2514458a1a40b874ac324e5d87decfe1bfa"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr2-gm/strings-pl.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 2159
+    sha1: "588dc3cffb2bb03036defc318fe3fabcc86655ec"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr2-gm/strings.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 2109
+    sha1: "fb8b5b76f6bdcbeddded5319b0ea2e5ecc7831d6"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr2-gm/scripts/"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    description: "Lua script of the game and of its levels"
+    source_ref: "src/trx/game/lua/common.c:552-563, src/trx/game/game_flow/reader.c:865-875, src/trx/game/paths.c:154-170"
+
+  - name: "title.tr2"
+    aliases: ["title_gm.tr2"]
+    path: "games/tr2-gm/levels/title.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 611892
+    sha1: "b7dadcbaf38cefdc89a692e85b290caf6409b163"
+    md5: "c5a329491190227bc09ec19317b45f56"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:16, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "level1.tr2"
+    path: "games/tr2-gm/levels/level1.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 4134916
+    sha1: "8d8109c1afbb2b443c1c1f57add4676f17b5dc84"
+    md5: "04ad2f33e48081a6b27a7f0ebf90968d"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:56, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level2.tr2"
+    path: "games/tr2-gm/levels/level2.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 4128016
+    sha1: "6c9417d3b03cc2fd9fac62cea0910d9ef107ee1b"
+    md5: "d9b53b88dd70eec1e4b31182f3286bf5"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:88, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level3.tr2"
+    path: "games/tr2-gm/levels/level3.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 4357268
+    sha1: "e92f045520d6e0aaec2c42dd2c28d34a0677df70"
+    md5: "ca4294e3bd8835ebf06e114b479a22c2"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:113, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level4.tr2"
+    path: "games/tr2-gm/levels/level4.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 4165986
+    sha1: "83ffcd559e656186bc807e1040485f72956dbc00"
+    md5: "63ff8be5c7abf37d7065456afeda029f"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:138, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "level5.tr2"
+    path: "games/tr2-gm/levels/level5.tr2"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 4098568
+    sha1: "4508d23e8475ef6afd7a1756763dd606f23c15a9"
+    md5: "88c8124b6d152b9f3fe1c4eeec4428a5"
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:175, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "main.sfx"
+    aliases: ["main_gm.sfx"]
+    path: "games/tr2-gm/main.sfx"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 7609670
+    sha1: "9de9423b6f12875b8d02dd783d5c1547f15e36fc"
+    md5: "b9045310d16b80638970978a9ce8489e"
+    description: "Sample bank of every level"
+    note: "Without it the levels play without their sounds."
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:34, src/trx/game/game_flow/reader.c:260-266, src/trx/game/level/pipeline.c:47-51, src/trx/game/level/pipeline.c:176-180, src/trx/game/paths.c:203-212"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr2-gm/images/"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    description: "Title, legal, loading and credit pictures the game flow names"
+    note: "Part of the release zips of the project, fetched at build time from its own host. A picture that is not found is not shown. A <width>x<height> folder beside a picture holds its copy for that screen ratio."
+    source_ref: "data/trx/ship/games/tr2-gm/gameflow.json5:9, src/trx/game/game_flow/reader.c:365-368, src/trx/game/game_flow/reader.c:459-461, src/trx/game/output/sources/overlay.c:282-336, src/trx/game/paths.c:133-143, tools/download_assets:63-80"
+
+  # tr2-level: Tomb Raider II, one level given on the command line
+  - name: "gameflow.json5"
+    path: "games/tr2-level/gameflow.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: true
+    bundled: true
+    size: 942
+    sha1: "234dc9d0a7b26c56c891bdcc3c497f8b6333befc"
+    description: "Game flow of Tomb Raider II, one level given on the command line"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-de.json5"
+    path: "games/tr2-level/strings-de.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 193
+    sha1: "53a3670f43df75a0a9f278d5df458796589f722e"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr2-level/strings-fr.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 208
+    sha1: "3edbe21523945a82caf950d49aa40a384c7851cd"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr2-level/strings-gd.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 199
+    sha1: "8963b980084480bc502fd545506c54cea696c689"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr2-level/strings-it.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 200
+    sha1: "2ceec84b85712ea4a26f22b41b977404db13840a"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr2-level/strings-pl.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 198
+    sha1: "376d6f3b2dcf6672a28a8ad46eca3c2668661a0b"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr2-level/strings.json5"
+    system: tomb-raider-2
+    category: game_data
+    required: false
+    bundled: true
+    size: 194
+    sha1: "bd9da92e9e1bcdb47e8b0c03ff1864fd3ab84980"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  # tr3: Tomb Raider III
+  - name: "gameflow.json5"
+    path: "games/tr3/gameflow.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 31200
+    sha1: "0109a6654c1db093c1345094efd716656ffce4ec"
+    description: "Game flow of Tomb Raider III"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "catalog_item_actions.csv"
+    path: "games/tr3/catalog_item_actions.csv"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 1088
+    sha1: "97a9de54007793c795f91599e0d56cedf8d79e79"
+    description: "Name table the engine looks its item actions up in"
+    source_ref: "src/trx/game/shell/flow.c:268-269, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_anims.csv"
+    path: "games/tr3/catalog_lara_anims.csv"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 11541
+    sha1: "4af68b47e78f4e5ed460838a0b07676484b9bf79"
+    description: "Name table the engine looks its Lara animations up in"
+    source_ref: "src/trx/game/shell/flow.c:267, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_states.csv"
+    path: "games/tr3/catalog_lara_states.csv"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 2075
+    sha1: "f73e9317f2593d91f207d0b9894fd06376903257"
+    description: "Name table the engine looks its Lara states up in"
+    source_ref: "src/trx/game/shell/flow.c:266, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_music.csv"
+    path: "games/tr3/catalog_music.csv"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 541
+    sha1: "cf7c06d83b046b8b3efc27bdaa4a4991255a62b9"
+    description: "Name table the engine looks its music tracks up in"
+    source_ref: "src/trx/game/shell/flow.c:264, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_objects.csv"
+    path: "games/tr3/catalog_objects.csv"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 7717
+    sha1: "1b34d4ca4eb8d8aa27347da14a4e8d4488681ff4"
+    description: "Name table the engine looks its objects up in"
+    source_ref: "src/trx/game/shell/flow.c:263, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_samples.csv"
+    path: "games/tr3/catalog_samples.csv"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 2166
+    sha1: "df3ed322e37712f577d962e999e254722c91b591"
+    description: "Name table the engine looks its samples up in"
+    source_ref: "src/trx/game/shell/flow.c:265, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "inv_ring.json5"
+    path: "games/tr3/inv_ring.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 16720
+    sha1: "f4940a3481f648b426375e74d9183b54b7cdeaf3"
+    description: "Inventory ring layout"
+    source_ref: "data/trx/ship/modules/inv_ring.lua:3-6, data/trx/ship/scripts/inv_ring.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "strings-de.json5"
+    path: "games/tr3/strings-de.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 8723
+    sha1: "24a8d5ffc390b322f60815672061a339e237bb2c"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr3/strings-fr.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 8604
+    sha1: "bd6dbba3316044296e8ec49cf9a9be8e49f5c911"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr3/strings-gd.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 8744
+    sha1: "8d14732d7b55172816bd51635299eb477ea42e84"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr3/strings-it.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 8726
+    sha1: "1192dd77f1949db236e802948275c40b8e4bac39"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr3/strings-pl.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 8567
+    sha1: "973a27ce7cadda9103e649d6c342e4ec5259fe8c"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr3/strings.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 8285
+    sha1: "3c43c65f8fc703a95a90eba3413bf6bec03cc976"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "weapons.json5"
+    path: "games/tr3/weapons.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 24018
+    sha1: "24dce391b20793158780eef3a4fb0bf639be80c7"
+    description: "Weapon table"
+    source_ref: "data/trx/ship/modules/weapons.lua:4-7, data/trx/ship/scripts/weapons.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "injections/"
+    type: directory
+    path: "games/tr3/injections/"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    description: "Level corrections the game flow names"
+    source_ref: "src/trx/game/game_flow/reader.c:792-799, src/trx/game/inject/common.c:667-673, src/trx/game/paths.c:144-153"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr3/scripts/"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    description: "Lua script of the game and of its levels"
+    source_ref: "src/trx/game/lua/common.c:552-563, src/trx/game/game_flow/reader.c:865-875, src/trx/game/paths.c:154-170"
+
+  - name: "modules/"
+    type: directory
+    path: "games/tr3/modules/"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    description: "Lua modules the game script requires"
+    source_ref: "data/trx/ship/games/tr3/scripts/_game.lua:35, src/trx/game/lua/common.c:315-318, src/trx/game/paths.c:171-177"
+
+  - name: "title.tr2"
+    path: "games/tr3/levels/title.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:15, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "house.tr2"
+    path: "games/tr3/levels/house.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:64, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "jungle.tr2"
+    path: "games/tr3/levels/jungle.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:97, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "temple.tr2"
+    path: "games/tr3/levels/temple.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:126, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "quadchas.tr2"
+    path: "games/tr3/levels/quadchas.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:149, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "tonyboss.tr2"
+    path: "games/tr3/levels/tonyboss.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:173, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "shore.tr2"
+    path: "games/tr3/levels/shore.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:195, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "crash.tr2"
+    path: "games/tr3/levels/crash.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:225, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "rapids.tr2"
+    path: "games/tr3/levels/rapids.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:250, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "triboss.tr2"
+    path: "games/tr3/levels/triboss.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:276, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "roofs.tr2"
+    path: "games/tr3/levels/roofs.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:299, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "sewer.tr2"
+    path: "games/tr3/levels/sewer.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:325, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "tower.tr2"
+    path: "games/tr3/levels/tower.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:351, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "office.tr2"
+    path: "games/tr3/levels/office.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:378, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "nevada.tr2"
+    path: "games/tr3/levels/nevada.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:403, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "compound.tr2"
+    path: "games/tr3/levels/compound.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:429, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "area51.tr2"
+    path: "games/tr3/levels/area51.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:463, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "antarc.tr2"
+    path: "games/tr3/levels/antarc.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:489, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "mines.tr2"
+    path: "games/tr3/levels/mines.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:518, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "city.tr2"
+    path: "games/tr3/levels/city.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:543, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "chamber.tr2"
+    path: "games/tr3/levels/chamber.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:568, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "stpaul.tr2"
+    path: "games/tr3/levels/stpaul.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:609, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut6.tr2"
+    path: "games/tr3/cuts/cut6.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:637, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut9.tr2"
+    path: "games/tr3/cuts/cut9.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:655, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut1.tr2"
+    path: "games/tr3/cuts/cut1.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:674, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut4.tr2"
+    path: "games/tr3/cuts/cut4.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:693, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut2.tr2"
+    path: "games/tr3/cuts/cut2.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:711, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut5.tr2"
+    path: "games/tr3/cuts/cut5.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:731, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut11.tr2"
+    path: "games/tr3/cuts/cut11.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:750, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut7.tr2"
+    path: "games/tr3/cuts/cut7.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:769, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut8.tr2"
+    path: "games/tr3/cuts/cut8.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:788, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut3.tr2"
+    path: "games/tr3/cuts/cut3.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:806, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cut12.tr2"
+    path: "games/tr3/cuts/cut12.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:826, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "main.sfx"
+    path: "games/tr3/main.sfx"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    description: "Sample bank of every level"
+    note: "Without it the levels play without their sounds."
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:34, src/trx/game/game_flow/reader.c:260-266, src/trx/game/level/pipeline.c:47-51, src/trx/game/level/pipeline.c:176-180, src/trx/game/paths.c:203-212"
+
+  - name: "logo.avi"
+    aliases: ["logo.rpl"]
+    path: "games/tr3/fmv/logo.avi"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:845, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "intr_eng.avi"
+    aliases: ["intr_eng.rpl"]
+    path: "games/tr3/fmv/intr_eng.avi"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:846, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "sail_eng.avi"
+    aliases: ["sail_eng.rpl"]
+    path: "games/tr3/fmv/sail_eng.avi"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:847, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "crsh_eng.avi"
+    aliases: ["crsh_eng.rpl"]
+    path: "games/tr3/fmv/crsh_eng.avi"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:848, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "endgame.avi"
+    aliases: ["endgame.rpl"]
+    path: "games/tr3/fmv/endgame.avi"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:849, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "cdaudio.wad"
+    path: "games/tr3/audio/cdaudio.wad"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    description: "Music tracks of the retail game, one archive"
+    note: "Used when the game has no music folder and no cdaudio.dat with its cdaudio.wav or cdaudio.mp3."
+    source_ref: "src/trx/game/music/common.c:92-101, src/trx/game/paths.c:213-224"
+
+  - name: "cdaudio.dat"
+    path: "games/tr3/audio/cdaudio.dat"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    description: "Track table of cdaudio.wav or cdaudio.mp3"
+    note: "Used with cdaudio.wav or cdaudio.mp3 when the game has no music folder."
+    source_ref: "src/trx/game/music/common.c:71-91, src/trx/game/paths.c:213-224"
+
+  - name: "cdaudio.wav"
+    aliases: ["cdaudio.mp3"]
+    path: "games/tr3/audio/cdaudio.wav"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    description: "Music tracks in one file, cut by cdaudio.dat"
+    source_ref: "src/trx/game/music/common.c:71-91, src/trx/game/paths.c:213-224"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr3/images/"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    description: "Title, legal, loading and credit pictures the game flow names"
+    note: "Part of the release zips of the project, fetched at build time from its own host. A picture that is not found is not shown. A <width>x<height> folder beside a picture holds its copy for that screen ratio."
+    source_ref: "data/trx/ship/games/tr3/gameflow.json5:8, src/trx/game/game_flow/reader.c:365-368, src/trx/game/game_flow/reader.c:459-461, src/trx/game/output/sources/overlay.c:282-336, src/trx/game/paths.c:133-143, tools/download_assets:63-80"
+
+  # tr3-la: Tomb Raider III: The Lost Artifact
+  - name: "gameflow.json5"
+    path: "games/tr3-la/gameflow.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 9247
+    sha1: "594e5ad1af872a79ebf9571da1affe465211f8ea"
+    description: "Game flow of Tomb Raider III: The Lost Artifact"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-de.json5"
+    path: "games/tr3-la/strings-de.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 2491
+    sha1: "98b22e1eb9d907034289518a499334a71ac452bc"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-fr.json5"
+    path: "games/tr3-la/strings-fr.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 2655
+    sha1: "ab7f592c0ce49b38c31419f9b5d1945b53957db7"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr3-la/strings-gd.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 2611
+    sha1: "fa0d7f5ae38f3dd80c550427a2ddb0aa2091e15f"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr3-la/strings-it.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 2467
+    sha1: "ce0005f38276d894dda73c41a25f04c4e8be0603"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr3-la/strings-pl.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 2571
+    sha1: "3cc565ae41dfbe9dec9fd18a39d330292948f7c1"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr3-la/strings.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 2503
+    sha1: "af9a604ca09cc6790b4d2c367d293651d3c596e4"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr3-la/scripts/"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    description: "Lua script of the game and of its levels"
+    source_ref: "src/trx/game/lua/common.c:552-563, src/trx/game/game_flow/reader.c:865-875, src/trx/game/paths.c:154-170"
+
+  - name: "title.tr2"
+    aliases: ["title_la.tr2"]
+    path: "games/tr3-la/levels/title.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:16, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "scotland.tr2"
+    path: "games/tr3-la/levels/scotland.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:58, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "willsden.tr2"
+    path: "games/tr3-la/levels/willsden.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:86, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "chunnel.tr2"
+    path: "games/tr3-la/levels/chunnel.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:109, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "undersea.tr2"
+    path: "games/tr3-la/levels/undersea.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:132, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "zoo.tr2"
+    path: "games/tr3-la/levels/zoo.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:161, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "slinc.tr2"
+    path: "games/tr3-la/levels/slinc.tr2"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:184, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "main.sfx"
+    aliases: ["main_la.sfx"]
+    path: "games/tr3-la/main.sfx"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    description: "Sample bank of every level"
+    note: "Without it the levels play without their sounds."
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:35, src/trx/game/game_flow/reader.c:260-266, src/trx/game/level/pipeline.c:47-51, src/trx/game/level/pipeline.c:176-180, src/trx/game/paths.c:203-212"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr3-la/images/"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    description: "Title, legal, loading and credit pictures the game flow names"
+    note: "Part of the release zips of the project, fetched at build time from its own host. A picture that is not found is not shown. A <width>x<height> folder beside a picture holds its copy for that screen ratio."
+    source_ref: "data/trx/ship/games/tr3-la/gameflow.json5:9, src/trx/game/game_flow/reader.c:365-368, src/trx/game/game_flow/reader.c:459-461, src/trx/game/output/sources/overlay.c:282-336, src/trx/game/paths.c:133-143, tools/download_assets:63-80"
+
+  # tr3-level: Tomb Raider III, one level given on the command line
+  - name: "gameflow.json5"
+    path: "games/tr3-level/gameflow.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: true
+    bundled: true
+    size: 888
+    sha1: "5bc25f37626db4ad2d8baa50680fc0118a7aef54"
+    description: "Game flow of Tomb Raider III, one level given on the command line"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-fr.json5"
+    path: "games/tr3-level/strings-fr.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 198
+    sha1: "7eeb103d59c3db296bf4db07a18cf39c6be55102"
+    description: "Texts of the game, language fr"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-gd.json5"
+    path: "games/tr3-level/strings-gd.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 199
+    sha1: "8963b980084480bc502fd545506c54cea696c689"
+    description: "Texts of the game, language gd"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr3-level/strings-it.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 200
+    sha1: "2ceec84b85712ea4a26f22b41b977404db13840a"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-pl.json5"
+    path: "games/tr3-level/strings-pl.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 198
+    sha1: "376d6f3b2dcf6672a28a8ad46eca3c2668661a0b"
+    description: "Texts of the game, language pl"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr3-level/strings.json5"
+    system: tomb-raider-3
+    category: game_data
+    required: false
+    bundled: true
+    size: 194
+    sha1: "bd9da92e9e1bcdb47e8b0c03ff1864fd3ab84980"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  # tr4: Tomb Raider IV
+  - name: "gameflow.json5"
+    path: "games/tr4/gameflow.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 66560
+    sha1: "912f4abd3f5a47d12803fd8fc910a6c1e4c17155"
+    description: "Game flow of Tomb Raider IV"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "catalog_item_actions.csv"
+    path: "games/tr4/catalog_item_actions.csv"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 379
+    sha1: "bf1ce8f7110cad6d51ef2d5df7e59d076109b75c"
+    description: "Name table the engine looks its item actions up in"
+    source_ref: "src/trx/game/shell/flow.c:268-269, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_anims.csv"
+    path: "games/tr4/catalog_lara_anims.csv"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 11651
+    sha1: "cd4859d2c76391db49d1b68e1080834bd74b3dbd"
+    description: "Name table the engine looks its Lara animations up in"
+    source_ref: "src/trx/game/shell/flow.c:267, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_lara_states.csv"
+    path: "games/tr4/catalog_lara_states.csv"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 2185
+    sha1: "4ff7bdaaff8b7f49cfcd7d68b7934d7160123a93"
+    description: "Name table the engine looks its Lara states up in"
+    source_ref: "src/trx/game/shell/flow.c:266, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_music.csv"
+    path: "games/tr4/catalog_music.csv"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 10
+    sha1: "6717ae637561e4cfab68ff68ba88217b0301c709"
+    description: "Name table the engine looks its music tracks up in"
+    source_ref: "src/trx/game/shell/flow.c:264, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_music_files.csv"
+    path: "games/tr4/catalog_music_files.csv"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    size: 3220
+    sha1: "62988f8f785b19374c53da00e4521771b758708a"
+    description: "Music file of each track number"
+    source_ref: "src/trx/game/music/common.c:62-69, src/trx/game/music/backend_files.c:229-279"
+
+  - name: "catalog_objects.csv"
+    path: "games/tr4/catalog_objects.csv"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 11054
+    sha1: "b5ef94ff26d8a36dc406b8a4b8334d9b21f85d4a"
+    description: "Name table the engine looks its objects up in"
+    source_ref: "src/trx/game/shell/flow.c:263, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "catalog_samples.csv"
+    path: "games/tr4/catalog_samples.csv"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 2226
+    sha1: "6a018253c09b19cbf6ff46308204917c6ea062e3"
+    description: "Name table the engine looks its samples up in"
+    source_ref: "src/trx/game/shell/flow.c:265, src/trx/game/shell/flow.c:143-150, src/trx/game/paths.c:95-103"
+
+  - name: "inv_ring.json5"
+    path: "games/tr4/inv_ring.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 37737
+    sha1: "145296f001817f16ffe24fb5deb75d6acc98f0d2"
+    description: "Inventory ring layout"
+    source_ref: "data/trx/ship/modules/inv_ring.lua:3-6, data/trx/ship/scripts/inv_ring.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "strings-de.json5"
+    path: "games/tr4/strings-de.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    size: 31452
+    sha1: "3d7433defe9e0b65c14de2b8ab286e757ecf62b3"
+    description: "Texts of the game, language de"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings-it.json5"
+    path: "games/tr4/strings-it.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    size: 31558
+    sha1: "9470726159da6939441c5469045be013ea91a126"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr4/strings.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    size: 30452
+    sha1: "4510517c6554fbeeed71edac8b775691a01e8539"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "weapons.json5"
+    path: "games/tr4/weapons.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 12519
+    sha1: "c6d6f539a127db50d3ab9a635b26a9c57cbdb762"
+    description: "Weapon table"
+    source_ref: "data/trx/ship/modules/weapons.lua:4-7, data/trx/ship/scripts/weapons.lua:1, src/trx/game/paths.c:86-94"
+
+  - name: "injections/"
+    type: directory
+    path: "games/tr4/injections/"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    description: "Level corrections the game flow names"
+    source_ref: "src/trx/game/game_flow/reader.c:792-799, src/trx/game/inject/common.c:667-673, src/trx/game/paths.c:144-153"
+
+  - name: "scripts/"
+    type: directory
+    path: "games/tr4/scripts/"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    description: "Lua script of the game and of its levels"
+    source_ref: "src/trx/game/lua/common.c:552-563, src/trx/game/game_flow/reader.c:865-875, src/trx/game/paths.c:154-170"
+
+  - name: "modules/"
+    type: directory
+    path: "games/tr4/modules/"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    description: "Lua modules the game script requires"
+    source_ref: "data/trx/ship/games/tr4/scripts/_game.lua:2-3, src/trx/game/lua/common.c:315-318, src/trx/game/paths.c:171-177"
+
+  - name: "title.tr4"
+    path: "games/tr4/levels/title.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:28, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:123-132"
+
+  - name: "angkor1.tr4"
+    path: "games/tr4/levels/angkor1.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:43, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "ang_race.tr4"
+    path: "games/tr4/levels/ang_race.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:66, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "settomb1.tr4"
+    path: "games/tr4/levels/settomb1.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:87, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "settomb2.tr4"
+    path: "games/tr4/levels/settomb2.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:107, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "jeepchas.tr4"
+    path: "games/tr4/levels/jeepchas.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:128, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "jeepchs2.tr4"
+    path: "games/tr4/levels/jeepchs2.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:147, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "karnak1.tr4"
+    path: "games/tr4/levels/karnak1.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:169, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "hall.tr4"
+    path: "games/tr4/levels/hall.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:191, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "lake.tr4"
+    path: "games/tr4/levels/lake.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:211, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "semer.tr4"
+    path: "games/tr4/levels/semer.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:244, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "semer2.tr4"
+    path: "games/tr4/levels/semer2.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:264, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "train.tr4"
+    path: "games/tr4/levels/train.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:280, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "alexhub.tr4"
+    path: "games/tr4/levels/alexhub.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:301, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "alexhub2.tr4"
+    path: "games/tr4/levels/alexhub2.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:339, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "palaces.tr4"
+    path: "games/tr4/levels/palaces.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:371, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "palaces2.tr4"
+    path: "games/tr4/levels/palaces2.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:399, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "csplit1.tr4"
+    path: "games/tr4/levels/csplit1.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:420, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "csplit2.tr4"
+    path: "games/tr4/levels/csplit2.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:446, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "library.tr4"
+    path: "games/tr4/levels/library.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:471, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "libend.tr4"
+    path: "games/tr4/levels/libend.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:496, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "bikebit.tr4"
+    path: "games/tr4/levels/bikebit.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:516, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "nutrench.tr4"
+    path: "games/tr4/levels/nutrench.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:540, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "cortyard.tr4"
+    path: "games/tr4/levels/cortyard.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:564, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "lowstrt.tr4"
+    path: "games/tr4/levels/lowstrt.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:588, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "highstrt.tr4"
+    path: "games/tr4/levels/highstrt.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:613, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "citnew.tr4"
+    path: "games/tr4/levels/citnew.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:638, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby1a.tr4"
+    path: "games/tr4/levels/joby1a.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:652, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby1b.tr4"
+    path: "games/tr4/levels/joby1b.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:675, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby2.tr4"
+    path: "games/tr4/levels/joby2.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:684, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby3a.tr4"
+    path: "games/tr4/levels/joby3a.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:705, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby3b.tr4"
+    path: "games/tr4/levels/joby3b.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:723, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby4a.tr4"
+    path: "games/tr4/levels/joby4a.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:741, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby4b.tr4"
+    path: "games/tr4/levels/joby4b.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:763, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby4c.tr4"
+    path: "games/tr4/levels/joby4c.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:783, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby5a.tr4"
+    path: "games/tr4/levels/joby5a.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:804, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby5b.tr4"
+    path: "games/tr4/levels/joby5b.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:827, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "joby5c.tr4"
+    path: "games/tr4/levels/joby5c.tr4"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:844, src/trx/game/game_flow/reader.c:855-862, src/trx/game/paths.c:111-122"
+
+  - name: "fmv00.avi"
+    path: "games/tr4/fmv/fmv00.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:862, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv01.avi"
+    path: "games/tr4/fmv/fmv01.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:863, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv02.avi"
+    path: "games/tr4/fmv/fmv02.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:864, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv03.avi"
+    path: "games/tr4/fmv/fmv03.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:865, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv04.avi"
+    path: "games/tr4/fmv/fmv04.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:866, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv05.avi"
+    path: "games/tr4/fmv/fmv05.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:867, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv06.avi"
+    path: "games/tr4/fmv/fmv06.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:868, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv07.avi"
+    path: "games/tr4/fmv/fmv07.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:869, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv08.avi"
+    path: "games/tr4/fmv/fmv08.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:870, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv09.avi"
+    path: "games/tr4/fmv/fmv09.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:871, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv10.avi"
+    path: "games/tr4/fmv/fmv10.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:872, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv11.avi"
+    path: "games/tr4/fmv/fmv11.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:873, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "fmv12.avi"
+    path: "games/tr4/fmv/fmv12.avi"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    source_ref: "data/trx/ship/games/tr4/gameflow.json5:874, src/trx/game/game_flow/reader.c:983-984, src/trx/game/paths.c:76-79, src/trx/game/paths.c:192-202"
+
+  - name: "audio/"
+    type: directory
+    path: "games/tr4/audio/"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    description: "Music tracks, the 112 .wav files catalog_music_files.csv names"
+    note: "A row whose file is not found is dropped, and its track does not play."
+    source_ref: "data/trx/ship/games/tr4/catalog_music_files.csv:1-112, src/trx/game/music/backend_files.c:72-99, src/trx/game/music/backend_files.c:163-227"
+
+  - name: "cutseq.pak"
+    path: "games/tr4/levels/cutseq.pak"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    description: "Cutscene data"
+    note: "Without it the cutscenes are disabled."
+    source_ref: "src/trx/game/cutseq/pak.c:13, src/trx/game/cutseq/pak.c:107-123, src/trx/game/paths.c:111-122"
+
+  - name: "images/"
+    type: directory
+    path: "games/tr4/images/"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    description: "Title logos, one per language"
+    note: "Part of the release zips of the project, fetched at build time from its own host. A picture that is not found is not shown."
+    source_ref: "data/trx/ship/games/tr4/modules/logo.lua:19-24, src/trx/game/lua/capi/ui.c:331-335, src/trx/game/paths.c:133-143, tools/download_assets:63-80"
+
+  # tr4-level: Tomb Raider IV, one level given on the command line
+  - name: "gameflow.json5"
+    path: "games/tr4-level/gameflow.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: true
+    bundled: true
+    size: 699
+    sha1: "a1c233a9b1cb1504fecca81b3a8ea3c564cb3ba5"
+    description: "Game flow of Tomb Raider IV, one level given on the command line"
+    source_ref: "src/trx/game/shell/mod.c:368-374, src/trx/game/paths.c:104-110"
+
+  - name: "strings-it.json5"
+    path: "games/tr4-level/strings-it.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    size: 200
+    sha1: "2ceec84b85712ea4a26f22b41b977404db13840a"
+    description: "Texts of the game, language it"
+    source_ref: "src/trx/game/game_strings/manager.c:287-316"
+
+  - name: "strings.json5"
+    path: "games/tr4-level/strings.json5"
+    system: tomb-raider-4
+    category: game_data
+    required: false
+    bundled: true
+    size: 194
+    sha1: "bd9da92e9e1bcdb47e8b0c03ff1864fd3ab84980"
+    description: "Texts of the game"
+    note: "Found by a scan of the game's folder. A game without one loads the shared texts alone."
+    source_ref: "src/trx/game/shell/mod.c:268-273, src/trx/game/game_strings/manager.c:373-377, src/trx/game/game_strings/manager.c:287-316"

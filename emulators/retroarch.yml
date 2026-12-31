@@ -3,7 +3,7 @@ type: utility
 core_classification: other
 source: "https://github.com/libretro/RetroArch"
 upstream: "https://github.com/libretro/RetroArch"
-profiled_date: "2026-11-11"
+profiled_date: "2026-12-31"
 source_commit: "69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576"
 core_version: "v1.22.2"
 version_basis:
@@ -24,10 +24,10 @@ pin_build:
     value: "69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576"
   - platform: rocknix
     repo: "https://github.com/ROCKNIX/distribution"
-    revision: "20261101"
+    revision: "20261202"
     path: "projects/ROCKNIX/packages/emulators/libretro/retroarch/package.mk"
     variable: PKG_VERSION
-    value: "bdba046fa6766380bc2457532f38e589df769aaf"
+    value: "f726f0955afe9a7dd56977fd43a67c05c09e7512"
 config_reads:
   - file: "retroarch.cfg"
     platforms: [amberelec]
@@ -38,13 +38,13 @@ config_reads:
         condition: "systemfiles_in_content_dir false, its default; LIBRETRO_SYSTEM_DIRECTORY in the environment replaces the value, an empty value hands the content's folder"
   - file: "retroarch.cfg"
     platforms: [rocknix]
-    source_ref: "retroarch.c:7272-7273, 7452-7459, 7548, configuration.c:3565, 3886, 3931, 3970-4010, 5174-5176, libretro-common/file/config_file.c:817"
+    source_ref: "retroarch.c:8661-8662, 8868-8875, 9059, configuration.c:6768-6776, 7134, 7178, 7268-7308, 8696-8698, 8716, libretro-common/file/config_file_io.c:137-148"
     keys:
       - key: "system_directory"
-        source_ref: "configuration.c:1688, 4193-4199, 4240-4245, 4494-4495, libretro-common/file/config_file.c:1190-1199, libretro-common/file/file_path.c:1066-1100, runloop.c:1949-1990"
+        source_ref: "configuration.c:2198, 7598-7604, 7640-7645, 7915-7916, libretro-common/file/config_file.c:2046-2055, libretro-common/file/file_path.c:1132-1179, runloop.c:2671-2712"
         condition: "systemfiles_in_content_dir false; LIBRETRO_SYSTEM_DIRECTORY in the environment replaces the value, an empty value hands the content's folder"
       - key: "systemfiles_in_content_dir"
-        source_ref: "configuration.c:1870, runloop.c:1949-1990"
+        source_ref: "configuration.c:2994, runloop.c:2671-2712"
         condition: "true hands the content's folder in place of system_directory"
 
 notes: |
@@ -54,5 +54,15 @@ notes: |
   expanded to $HOME. The cores read their BIOS files below that folder, so
   their profiles hold the files and this one holds none.
   ref: retroarch.c:7148-7155, configuration.c:3824, runloop.c:1935-1976
+
+exclusion_note: >
+  The frontend reads no BIOS itself. It creates the system_directory folder
+  (retroarch.c:2958), hands its path to the core (runloop.c:1935-1976) and
+  tests whether each firmware name of the core's .info exists below it, to
+  flag it missing and, under check_firmware_before_loading, to refuse the
+  content (core_info.c:2278-2288, tasks/task_content.c:1852-1903). Core
+  system files it downloads are written there
+  (menu/cbs/menu_cbs_ok.c:5257-5259, 5327-5359) and cloud sync mirrors the
+  folder (tasks/task_cloudsync.c:376-381).
 
 files: []

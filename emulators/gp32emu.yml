@@ -1,0 +1,74 @@
+emulator: "GP32emu"
+type: libretro
+core_classification: official_port
+source: "https://github.com/gameblabla/gp32emu"
+upstream: "https://github.com/gameblabla/gp32emu"
+profiled_date: "2026-12-30"
+source_commit: "9ca3a72fac79eb57dd16ec21f3756e243e4a579d"
+pin_frozen: "Batocera, the only platform that ships it, builds the libretro core from this revision (Batocera package/batocera/emulators/retroarch/libretro/libretro-gp32emu/libretro-gp32emu.mk:7 at batocera-44). Later commits are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/retroarch/libretro/libretro-gp32emu/libretro-gp32emu.mk"
+    variable: LIBRETRO_GP32EMU_VERSION
+    value: "9ca3a72fac79eb57dd16ec21f3756e243e4a579d"
+core_version: "v102-libretro-av-fix"
+version_basis:
+  kind: file
+  path: "src/libretro/libretro.c"
+  pattern: 'library_version = "([^"]+)"'
+display_name: "GamePark - GP32 (GP32emu)"
+cores:
+  - "gp32emu"
+built_by: [batocera]
+systems:
+  - gamepark-gp32
+
+notes: |
+  GamePark GP32 emulator. The same tree builds SDL, Qt, Win64 and
+  WebAssembly front ends and the libretro core gp32emu_libretro
+  (Makefile.libretro:22). Content is a SmartMedia image (.smc), a GP32
+  executable (.fxe) or a package (.fpk), opened by path
+  (src/libretro/libretro.c:276-277).
+
+  The firmware is looked for under six names, in the system directory,
+  then the frontend's content directory, the game's folder and the working
+  directory. The first file that opens is used
+  (src/libretro/libretro.c:201-226). A file that starts with the ZIP
+  signature has its first .bin, .rom or .bios member read, root members
+  first (src/s3c2400.c:215-220, src/gp32_zip.c:12-20). At most 524288
+  bytes are accepted, a shorter image is padded with 0xff, and no hash is
+  checked (src/s3c2400.c:10, src/s3c2400.c:227-234).
+
+  The gp32emu_boot_mode option decides how the firmware is used
+  (src/libretro/libretro.c:240, src/libretro/libretro.c:153-157). auto
+  boots a SmartMedia image through the firmware when one is found and
+  starts it directly without, require_bios refuses to load without the
+  firmware, direct_hle never boots it
+  (src/libretro/libretro.c:491-534). .fxe and .fpk content always starts
+  on the built-in replacement, a zero-filled firmware area with the
+  software interrupts answered by the core
+  (src/libretro/libretro.c:461-462, src/gp32.c:3257-3261,
+  src/s3c2400.c:244-252).
+
+  At unload the SmartMedia card is written to <game>.gp32.smc in the save
+  directory. The core does not read it back
+  (src/libretro/libretro.c:182-189, src/libretro/libretro.c:297).
+
+files:
+  - name: "gp32166m.bin"
+    system: gamepark-gp32
+    required: false
+    hle_fallback: true
+    aliases:
+      - "gp32166.bin"
+      - "gp32.bin"
+      - "GP32.BIN"
+      - "bios.bin"
+      - "[BIOS] GamePark GP32 (Europe) (v1.6.6).bin"
+    max_size: 524288
+    validation: [size]
+    description: "GP32 firmware 1.6.6"
+    note: "Needed by the require_bios boot mode. The other modes start content without it."
+    source_ref: "src/libretro/libretro.c:201-226, 499-503, src/s3c2400.c:214-236"

@@ -1,0 +1,584 @@
+emulator: "ParaLLEl GX2"
+type: libretro
+core_classification: enhanced_fork
+source: "https://github.com/libretro/parallel-gx2"
+upstream: "https://github.com/cemu-project/Cemu"
+profiled_date: "2026-12-30"
+source_commit: "69365c2e17651416f67135fc7d5555b7e86dac77"
+upstream_commit: "29f2f1fae4631e2317977debd9eacd55cc28dd7d"
+core_version: "2.6-372-g29f2f1fa"
+version_basis:
+  kind: file
+  path: "src/libretro/CemuLibretro.cpp"
+  pattern: 'info->library_version\s*=\s*"([^"]+)"'
+display_name: "Nintendo - Wii U (ParaLLEl GX2)"
+library_name: "ParaLLEl GX2"
+cores:
+  - "parallel_gx2"
+systems: [nintendo-wiiu]
+
+data_directories:
+  - ref: cemu-gameprofiles
+    destination: "Cemu/gameProfiles/default"
+    source_ref: "source src/Cafe/GameProfile/GameProfile.cpp:182-196, source src/libretro/CemuLibretro.cpp:1844-1927"
+
+notes: |
+  A libretro core built from Cemu. The tree builds the core alone,
+  parallel_gx2_libretro, with the community graphic packs compiled in.
+  Content is a .wud, .wux or .iso disc image, a .wua archive, an .rpx or
+  .elf executable, or the title.tmd of a NUS dump.
+  ref: source Makefile:6, source Makefile.common:21-35,
+       source src/libretro/CemuLibretro.cpp:3975-3984
+
+  The core points Cemu's user data, config, cache and data paths at
+  <system>/Cemu and puts the MLC at <save>/Cemu/mlc01. The Cemu folder is not
+  added again to a directory already named Cemu. settings.xml is not read.
+  The core creates the title folders of a new MLC, the Mii Maker save
+  folders and the language.txt and country.txt of title 0005001b-1005c000.
+  ref: source src/libretro/CemuLibretro.cpp:1844-1927, source src/libretro/CemuLibretro.cpp:3850-3860,
+       source src/libretro/CemuLibretro.cpp:1804-1842
+
+  keys.txt is read again at each content load and created with a template
+  when absent. A .wud or .wux needs its disc key there or in a .key file in
+  the image's folder, and the load is refused with a message when no key
+  fits. The other content types need no key.
+  ref: source src/libretro/CemuLibretro.cpp:5793-5829, source src/Cafe/Filesystem/FST/KeyCache.cpp:33-72,
+       source src/Cafe/Filesystem/FST/KeyCache.cpp:86-130, source src/Cafe/Filesystem/FST/key_cache.c:172-180
+
+  The four shared fonts are read from title 0005001b-10042400 in the MLC,
+  else from <system>/Cemu/resources/sharedFonts/. When one is in neither
+  place, shareddata.bin is read from <system>/Cemu, and without it a title
+  that asks for the shared data gets the placeholder font compiled into the
+  core. The fonts of bin/resources/sharedFonts in the tree are not built in.
+  ref: source src/Cafe/CafeSystem.cpp:299-375, source src/Cafe/OS/libs/coreinit/coreinit.cpp:137-183,
+       source src/resource/CafeDefaultFont.cpp:2562-2570
+
+  A title's game profile is read from <system>/Cemu/gameProfiles/<title
+  id>.ini, then from gameProfiles/default/. The graphic packs compiled into
+  the core are unpacked to <system>/Cemu/graphicPacks when version.txt there
+  names another set. A folder with a rules.txt under customGraphicPacks/
+  replaces the pack at the same path. Updates and DLC are read from
+  <system>/Cemu/titles/.
+  ref: source src/Cafe/GameProfile/GameProfile.cpp:182-196, source src/libretro/LibretroGraphicPacks.cpp:32-89,
+       source src/libretro/CemuLibretro.cpp:3298-3342, source src/libretro/CemuLibretro.cpp:3874-3882
+
+  An .rpl in <system>/Cemu/cafeLibs/ is loaded in place of the core's own
+  module of that name, unless the game profile sets loadSharedLibraries to
+  false. swkbd.rpl and erreula.rpl are taken only when their data pack is in
+  the MLC.
+  ref: source src/Cafe/OS/RPL/rpl.cpp:1901-1911, source src/Cafe/OS/RPL/rpl.cpp:1944-1962,
+       source src/Cafe/OS/RPL/rpl.cpp:2113-2125
+
+  otp.bin and seeprom.bin are read at each start, and with an OTP the
+  certificates of title 0005001b-10054000 are loaded from the MLC. Nothing
+  selects a network service, so the account stays offline and the Miiverse
+  archive resources/miiverse/OfflineDB.zar is never opened.
+  ref: source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-411, source src/config/CemuConfig.cpp:12-37,
+       source src/config/ActiveSettings.cpp:193-201,
+       source src/Cafe/OS/libs/nn_olv/nn_olv_InitializeTypes.cpp:242-248
+
+  The core writes account_name.txt under <system>/Cemu, a line per account,
+  and names the accounts from it when a title starts.
+  ref: source src/libretro/CemuLibretro.cpp:4721-4798
+
+files:
+  - name: "keys.txt"
+    path: "Cemu/keys.txt"
+    required: true
+    description: "Disc title keys, one AES-128 key per line"
+    note: "Each key is tried against the encrypted partition header of a .wud or .wux image, then the keys of the .key files in the image's folder. Created with a template when absent. The core refuses to load an encrypted image when no key fits."
+    source_ref: "source src/Cafe/Filesystem/FST/KeyCache.cpp:28-72, source src/Cafe/Filesystem/FST/KeyCache.cpp:86-130, source src/Cafe/Filesystem/FST/key_cache.c:137-180, source src/libretro/CemuLibretro.cpp:5793-5829"
+
+  - name: "otp.bin"
+    path: "Cemu/otp.bin"
+    required: false
+    size: 1024
+    validation: [size]
+    description: "Wii U OTP dump"
+    note: "Read at each start. Another size is rejected. Its key at offset 0x120 decrypts the client certificate keys."
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:362-411, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202"
+
+  - name: "seeprom.bin"
+    path: "Cemu/seeprom.bin"
+    required: false
+    size: 512
+    validation: [size]
+    description: "Wii U SEEPROM dump"
+    note: "Read at each start. Another size is rejected."
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:362-411"
+
+  - name: "CafeCn.ttf"
+    path: "Cemu/mlc01/sys/title/0005001b/10042400/content/CafeCn.ttf"
+    load_from: save_dir
+    required: false
+    hle_fallback: true
+    description: "Shared font, Simplified Chinese, console dump"
+    note: "Read from the MLC first. The four fonts are loaded as a set: one missing in both places sends the core to shareddata.bin, then to its placeholder font."
+    source_ref: "source src/Cafe/CafeSystem.cpp:301, source src/Cafe/CafeSystem.cpp:308-375"
+
+  - name: "CafeKr.ttf"
+    path: "Cemu/mlc01/sys/title/0005001b/10042400/content/CafeKr.ttf"
+    load_from: save_dir
+    required: false
+    hle_fallback: true
+    description: "Shared font, Korean, console dump"
+    note: "Read from the MLC first. The four fonts are loaded as a set: one missing in both places sends the core to shareddata.bin, then to its placeholder font."
+    source_ref: "source src/Cafe/CafeSystem.cpp:302, source src/Cafe/CafeSystem.cpp:308-375"
+
+  - name: "CafeStd.ttf"
+    path: "Cemu/mlc01/sys/title/0005001b/10042400/content/CafeStd.ttf"
+    load_from: save_dir
+    required: false
+    hle_fallback: true
+    description: "Shared font, standard Latin and Japanese, console dump"
+    note: "Read from the MLC first. The four fonts are loaded as a set: one missing in both places sends the core to shareddata.bin, then to its placeholder font."
+    source_ref: "source src/Cafe/CafeSystem.cpp:303, source src/Cafe/CafeSystem.cpp:308-375"
+
+  - name: "CafeTw.ttf"
+    path: "Cemu/mlc01/sys/title/0005001b/10042400/content/CafeTw.ttf"
+    load_from: save_dir
+    required: false
+    hle_fallback: true
+    description: "Shared font, Traditional Chinese, console dump"
+    note: "Read from the MLC first. The four fonts are loaded as a set: one missing in both places sends the core to shareddata.bin, then to its placeholder font."
+    source_ref: "source src/Cafe/CafeSystem.cpp:304, source src/Cafe/CafeSystem.cpp:308-375"
+
+  - name: "CafeCn.ttf"
+    path: "Cemu/resources/sharedFonts/CafeCn.ttf"
+    required: false
+    hle_fallback: true
+    size: 9664448
+    sha1: "2d95227b9b3eaf1c74d9293ecd0d190ec7ffbbe3"
+    description: "Shared font replacement, Simplified Chinese"
+    note: "Read when the MLC has no copy. The size and SHA-1 are those of the file in bin/resources/sharedFonts of the tree, which the code does not check."
+    source_ref: "source src/Cafe/CafeSystem.cpp:301, source src/Cafe/CafeSystem.cpp:308-375, source bin/resources/sharedFonts/CafeCn.ttf"
+
+  - name: "CafeKr.ttf"
+    path: "Cemu/resources/sharedFonts/CafeKr.ttf"
+    required: false
+    hle_fallback: true
+    size: 5626464
+    sha1: "f0ef38fcc6133c24f4f38ff9b5c06b37e970d3cc"
+    description: "Shared font replacement, Korean"
+    note: "Read when the MLC has no copy. The size and SHA-1 are those of the file in bin/resources/sharedFonts of the tree, which the code does not check."
+    source_ref: "source src/Cafe/CafeSystem.cpp:302, source src/Cafe/CafeSystem.cpp:308-375, source bin/resources/sharedFonts/CafeKr.ttf"
+
+  - name: "CafeStd.ttf"
+    path: "Cemu/resources/sharedFonts/CafeStd.ttf"
+    required: false
+    hle_fallback: true
+    size: 5363768
+    sha1: "da0d4bcc3b13339179bee946eba16adfd731b4d3"
+    description: "Shared font replacement, standard Latin and Japanese"
+    note: "Read when the MLC has no copy. The size and SHA-1 are those of the file in bin/resources/sharedFonts of the tree, which the code does not check."
+    source_ref: "source src/Cafe/CafeSystem.cpp:303, source src/Cafe/CafeSystem.cpp:308-375, source bin/resources/sharedFonts/CafeStd.ttf"
+
+  - name: "CafeTw.ttf"
+    path: "Cemu/resources/sharedFonts/CafeTw.ttf"
+    required: false
+    hle_fallback: true
+    size: 6593548
+    sha1: "8ec796192ebc710f23ab6bd55453cae523b70444"
+    description: "Shared font replacement, Traditional Chinese"
+    note: "Read when the MLC has no copy. The size and SHA-1 are those of the file in bin/resources/sharedFonts of the tree, which the code does not check."
+    source_ref: "source src/Cafe/CafeSystem.cpp:304, source src/Cafe/CafeSystem.cpp:308-375, source bin/resources/sharedFonts/CafeTw.ttf"
+
+  - name: "shareddata.bin"
+    path: "Cemu/shareddata.bin"
+    required: false
+    hle_fallback: true
+    size: 33554432
+    description: "Dump of the shared data region of a console"
+    note: "Read when the four shared fonts are not all found: 32 MiB copied to 0xF8000000. Nothing is checked."
+    source_ref: "source src/Cafe/CafeSystem.cpp:365-374"
+
+  - name: "snd_user.rpl"
+    path: "Cemu/cafeLibs/snd_user.rpl"
+    required: false
+    hle_fallback: true
+    description: "Cafe OS sound library"
+    note: "Loaded in place of the built-in module when a title depends on snd_user. The core's log names it as the module to add when a title uses an audio effect the built-in one lacks."
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1944-1962, source src/Cafe/OS/RPL/rpl.cpp:2113-2125, source src/Cafe/OS/libs/snd_user/snd_user.cpp:1219-1227"
+
+  - name: "snduser2.rpl"
+    path: "Cemu/cafeLibs/snduser2.rpl"
+    required: false
+    hle_fallback: true
+    description: "Cafe OS sound library, second generation"
+    note: "Loaded in place of the built-in module when a title depends on snduser2."
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1944-1962, source src/Cafe/OS/RPL/rpl.cpp:2113-2125, source src/Cafe/OS/libs/snd_user/snd_user.cpp:1219-1227"
+
+  - name: "swkbd.rpl"
+    path: "Cemu/cafeLibs/swkbd.rpl"
+    required: false
+    hle_fallback: true
+    description: "Cafe OS software keyboard applet library"
+    note: "Taken from cafeLibs/ only when swkbd.pack is in the MLC. Otherwise the built-in keyboard is used."
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1901-1905, source src/Cafe/OS/RPL/rpl.cpp:1944-1962"
+
+  - name: "erreula.rpl"
+    path: "Cemu/cafeLibs/erreula.rpl"
+    required: false
+    hle_fallback: true
+    description: "Cafe OS error viewer applet library"
+    note: "Taken from cafeLibs/ only when erreula.pack is in the MLC. Otherwise the built-in error viewer is used."
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1907-1911, source src/Cafe/OS/RPL/rpl.cpp:1944-1962"
+
+  - name: "swkbd.pack"
+    path: "Cemu/mlc01/sys/title/0005001b/1004f000/content/00/swkbd/swkbd.pack"
+    load_from: save_dir
+    required: false
+    description: "Software keyboard applet data, title 0005001b-1004f000"
+    note: "Its presence in the MLC lets a swkbd.rpl from cafeLibs/ be used."
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1901-1905"
+
+  - name: "erreula.pack"
+    path: "Cemu/mlc01/sys/title/0005001b/10051000/content/00/erreula/erreula.pack"
+    load_from: save_dir
+    required: false
+    description: "Error viewer applet data, title 0005001b-10051000"
+    note: "Its presence in the MLC lets an erreula.rpl from cafeLibs/ be used."
+    source_ref: "source src/Cafe/OS/RPL/rpl.cpp:1907-1911"
+
+  - name: "WIIU_COMMON_1_CERT.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_CERT.der"
+    load_from: save_dir
+    required: false
+    description: "Client certificate, common"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:280, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_COMMON_1_RSA_KEY.aes"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_RSA_KEY.aes"
+    load_from: save_dir
+    required: false
+    description: "Client key, common, AES-CBC encrypted"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:280, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_ACCOUNT_1_CERT.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_CERT.der"
+    load_from: save_dir
+    required: false
+    description: "Client certificate, account"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:281, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_ACCOUNT_1_RSA_KEY.aes"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_RSA_KEY.aes"
+    load_from: save_dir
+    required: false
+    description: "Client key, account, AES-CBC encrypted"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:281, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_OLIVE_1_CERT.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_CERT.der"
+    load_from: save_dir
+    required: false
+    description: "Client certificate, olive"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:282, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_OLIVE_1_RSA_KEY.aes"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_RSA_KEY.aes"
+    load_from: save_dir
+    required: false
+    description: "Client key, olive, AES-CBC encrypted"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:282, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_VINO_1_CERT.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_CERT.der"
+    load_from: save_dir
+    required: false
+    description: "Client certificate, vino"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:283, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_VINO_1_RSA_KEY.aes"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_RSA_KEY.aes"
+    load_from: save_dir
+    required: false
+    description: "Client key, vino, AES-CBC encrypted"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:283, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_WOOD_1_CERT.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_CERT.der"
+    load_from: save_dir
+    required: false
+    description: "Client certificate, wood"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:284, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "WIIU_WOOD_1_RSA_KEY.aes"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_RSA_KEY.aes"
+    load_from: save_dir
+    required: false
+    description: "Client key, wood, AES-CBC encrypted"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:284, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:142-202, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "CACERT_NINTENDO_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:289, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "CACERT_NINTENDO_CA_G2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:290, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "CACERT_NINTENDO_CA_G3.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G3.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:291, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "CACERT_NINTENDO_CLASS2_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:292, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "CACERT_NINTENDO_CLASS2_CA_G2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:293, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "CACERT_NINTENDO_CLASS2_CA_G3.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G3.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:294, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "BALTIMORE_CYBERTRUST_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/BALTIMORE_CYBERTRUST_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:297, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "CYBERTRUST_GLOBAL_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/CYBERTRUST_GLOBAL_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:298, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "VERIZON_GLOBAL_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/VERIZON_GLOBAL_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:299, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GLOBALSIGN_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:300, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GLOBALSIGN_ROOT_CA_R2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:301, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GLOBALSIGN_ROOT_CA_R3.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R3.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:302, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G3.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G3.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:303, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "VERISIGN_UNIVERSAL_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_UNIVERSAL_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:304, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G5.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G5.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:305, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "THAWTE_PRIMARY_ROOT_CA_G3.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA_G3.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:306, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "THAWTE_PRIMARY_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:307, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GEOTRUST_GLOBAL_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:308, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GEOTRUST_GLOBAL_CA2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:309, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GEOTRUST_PRIMARY_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:310, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GEOTRUST_PRIMARY_CA_G3.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA_G3.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:311, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "ADDTRUST_EXT_CA_ROOT.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/ADDTRUST_EXT_CA_ROOT.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:312, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "COMODO_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/COMODO_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:313, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "UTN_DATACORP_SGC_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/UTN_DATACORP_SGC_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:314, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "UTN_USERFIRST_HARDWARE_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/UTN_USERFIRST_HARDWARE_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:315, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "DIGICERT_HIGH_ASSURANCE_EV_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_HIGH_ASSURANCE_EV_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:316, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "DIGICERT_ASSURED_ID_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:317, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "DIGICERT_GLOBAL_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:318, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "GTE_CYBERTRUST_GLOBAL_ROOT.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/GTE_CYBERTRUST_GLOBAL_ROOT.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:319, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "VERISIGN_CLASS3_PUBLIC_PRIMARY_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:320, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "THAWTE_PREMIUM_SERVER_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PREMIUM_SERVER_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:321, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "EQUIFAX_SECURE_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/EQUIFAX_SECURE_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:322, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "ENTRUST_SECURE_SERVER_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_SECURE_SERVER_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:323, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:324, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "ENTRUST_CA_2048.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_CA_2048.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:325, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "ENTRUST_ROOT_CA.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:326, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "ENTRUST_ROOT_CA_G2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA_G2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:327, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "DIGICERT_ASSURED_ID_ROOT_CA_G2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA_G2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:328, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"
+
+  - name: "DIGICERT_GLOBAL_ROOT_CA_G2.der"
+    path: "Cemu/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA_G2.der"
+    load_from: save_dir
+    required: false
+    description: "CA certificate"
+    source_ref: "source src/Cafe/IOSU/legacy/iosu_crypto.cpp:329, source src/Cafe/IOSU/legacy/iosu_crypto.cpp:332-360"

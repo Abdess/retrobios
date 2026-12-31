@@ -1,0 +1,104 @@
+emulator: "Model 3-Vulkan"
+type: standalone
+core_classification: enhanced_fork
+source: "https://github.com/Igloo-Garage/Model-3-Vulkan"
+upstream: "https://github.com/trzy/Supermodel"
+profiled_date: "2026-12-30"
+source_commit: "6df477b6df4ecc400d0cb9cb9cca852fc89a35c6"
+upstream_commit: "8b4de239bf3e0fd921f4383edcd3c21c2e62067b"
+upstream_frozen: "Src/Version.h names the Supermodel release the tree was taken from, 0.3a-2026.09.28, the upstream tag v0.3a-20260928-git-8b4de23."
+pin_frozen: "RetroBat, the only platform that ships it, installs this release: the Model3-Vulkan.exe of its model3-vulkan.7z package (16 November 2026) reports Model 3-Vulkan v0.9.9.8 and its Games.xml is the one of tag v0.9.9.8. Later commits are not part of that package."
+core_version: "0.9.9.8"
+version_basis:
+  kind: file
+  path: "Src/Version.h"
+  pattern: '#define\s+MODEL3VULKAN_VERSION\s+"([^"]+)"'
+display_name: "Sega - Model 3 (Model 3-Vulkan)"
+cores:
+  - "model3-vulkan"
+systems:
+  - sega-model3
+
+data_root:
+  windows:
+    path: "<executable directory>/Data"
+    source_ref: "Src/OSD/Windows/FileSystemPath.cpp:73-102, 166-190"
+    note: "Config, Assets, NVRAM, Saves and the log are created under it on demand"
+
+notes: |
+  Sega Model 3 emulator built on the Supermodel core, with a Vulkan renderer
+  and its own interface. Model3-Vulkan is the SDL3 build with the Vulkan
+  renderers only. Supermodel-LegacyOG, the OpenGL build of the same tree, is
+  not in the RetroBat package.
+  ref: CMakeLists.txt:50-63, CMakeLists.txt:688-704
+
+  The content is a MAME set in a ZIP archive. Games.xml declares every set,
+  its parent and the CRC32 of each ROM, and all 63 sets are Model 3 games.
+  No system file is read for the board.
+  ref: Src/OSD/SDL/Main.cpp:8645-8655, Src/GameLoader.cpp:564-574
+
+  Every location is under Data beside the executable. Model3-Vulkan.ini,
+  Model3Vulkan.log, NVRAM/<game>.nv and the save states are written by the
+  emulator. HD texture packs are read from Data/Assets/HDTextures/<set>
+  when LoadHDTextures is on.
+  ref: Src/OSD/Windows/FileSystemPath.cpp:130-147, Src/OSD/SDL/Main.cpp:6763-6770
+
+  The Vulkan build draws the crosshair itself and does not compile the
+  loader of p1crosshair.bmp and p2crosshair.bmp, which the release still
+  carries for the OpenGL build.
+  ref: CMakeLists.txt:57, Src/OSD/SDL/Main.cpp:8920-8934
+
+  RetroBat starts Model3-Vulkan.exe with the path of the set and writes
+  Data\Config\Model3-Vulkan.ini, with ROMPath set to its model3 ROM folder.
+  ref: RetroBat emulatorLauncher/Generators/Model3Vulkan.Generator.cs:40-75,
+       RetroBat emulatorLauncher/Generators/Model3Vulkan.Generator.cs:104-170
+
+files:
+  - name: "Games.xml"
+    path: "Data/Config/Games.xml"
+    sha1: "c2ab260cfc98d9e00217f51843bc07466065adcb"
+    size: 152312
+    required: true
+    bundled: true
+    description: "ROM set definitions"
+    note: "Parsed before a game loads. An unreadable file leaves no set to resolve and the launch ends. GameXMLFile or -game-xml-file names another file, and a value that cannot be read falls back to this one."
+    source_ref: "Src/OSD/SDL/Main.cpp:257, 275-295, 8645-8655, Src/GameLoader.cpp:564-574"
+
+  - name: "Music.xml"
+    path: "Data/Config/Music.xml"
+    sha1: "b44ed959fe2948a03d81b98e67ca32f2b4c37e78"
+    size: 9224
+    required: false
+    bundled: true
+    description: "Custom MPEG music track map"
+    note: "Read only for a game with a DSB board, and skipped when absent. Maps an MPEG ROM offset to an MP3 the user supplies."
+    source_ref: "Src/OSD/SDL/Main.cpp:258, 4304, Src/Sound/MPEG/MpegAudio.cpp:91-105"
+
+  - name: "Model3VulkanBezel.png"
+    path: "Data/Assets/Model3VulkanBezel.png"
+    sha1: "9ab4a62a81d89d1046d8b9c5c477e18568d316d5"
+    size: 5954004
+    required: false
+    bundled: true
+    description: "Built-in backdrop for the side bars"
+    note: "Loaded when BezelMode selects the built-in picture, or the custom one with an empty BezelImage, and never with the widescreen option. A failed load is logged and no backdrop is drawn."
+    source_ref: "Src/Graphics/Vulkan3D/Vulkan2D.cpp:1636-1678"
+
+  - name: "wqy-microhei.ttc"
+    path: "Data/Assets/Fonts/wqy-microhei.ttc"
+    sha1: "cd9c1b74f137db79c5fd403002cb1132d30f749b"
+    size: 5177387
+    required: false
+    bundled: true
+    description: "Interface font"
+    note: "On Windows it is tried after the system fonts msyh, simhei and simsun. Without any of them the built-in face is used, which has no Chinese glyphs."
+    source_ref: "Src/OSD/SDL/Gui.cpp:10020-10028, 10112-10141"
+
+  - name: "Boxarts/"
+    type: directory
+    path: "Data/Assets/Boxarts/"
+    required: false
+    bundled: true
+    description: "Game covers of the interface, one <set>.webp per set"
+    note: "Read by the game list of the interface. A missing cover is skipped."
+    source_ref: "Src/OSD/SDL/Gui.cpp:3351-3371, 3391-3396"

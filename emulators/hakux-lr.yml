@@ -1,0 +1,91 @@
+emulator: "hakuX-lr"
+type: libretro
+core_classification: community_fork
+source: "https://github.com/portare-ch/hakuX-lr"
+upstream: "https://github.com/rfandango/hakuX"
+profiled_date: "2026-12-30"
+source_commit: "a5f67a2121a5985901efa8960fbc3ae272aac6f1"
+upstream_commit: "a90f01ee4629977b36a76175cbd781d383056293"
+pin_frozen: "ROCKNIX, the only platform that ships it, installs the linux-v0.37.3 release, built from this revision (ROCKNIX projects/ROCKNIX/packages/emulators/libretro/hakux-lr/package.mk:11-13 at tag 20261202). Later commits are not part of that build."
+pin_build:
+  - platform: rocknix
+    repo: "https://github.com/ROCKNIX/distribution"
+    revision: "20261202"
+    path: "projects/ROCKNIX/packages/emulators/libretro/hakux-lr/package.mk"
+    variable: PKG_VERSION
+    value: "0.37.3"
+core_version: "0.37.3"
+version_basis:
+  kind: file
+  path: "CHANGELOG.md"
+  pattern: '## linux-v(\d[\d.]*)'
+display_name: "Microsoft - Xbox (hakuX-lr)"
+library_name: "hakuX-lr"
+cores:
+  - "hakux-lr"
+systems:
+  - microsoft-xbox
+
+notes: |
+  A libretro core, hakux-lr_libretro, built from the native runtime of hakuX.
+  Content is an Xbox disc image, ISO or CHD, and the core started without
+  content boots its dashboard. The version it reports is given to the build,
+  the name of the release.
+  ref: source native/cmake/libretro.cmake:7-28, source native/libretro/core.c:298-305,
+       source native/libretro/core.c:248-254, source tools/native/linux-build.sh:22
+
+  The title's XBE is loaded from the disc and run on the core's own
+  implementation of the Xbox kernel. No BIOS, MCPX ROM or hard disk image is
+  read.
+  ref: source native/core/core.c:150, source native/core/core.c:191-194,
+       source native/core/core.c:246, source native/kernel/kernel.c:25-28
+
+  The core never asks for the system directory. The save directory holds
+  hdd/, the console's hard disk as the folders Partition0 to Partition5, and
+  cache/, the renderer's caches.
+  ref: source native/libretro/core.c:205-227, source native/libretro/core.c:464-470
+
+  The dashboard is an XBE compiled into the core. It is written to
+  hdd/Partition2/xboxdash.xbe and hdd/Partition2/xodash/xonlinedash.xbe when
+  the file there differs, another dashboard found under those names included.
+  ref: source native/core/dash_blob.c:3-17, source native/CMakeLists.txt:190-194,
+       source native/dash/hakux-lr-dash.json, source native/core/dash.c:152-177,
+       source native/core/dash.c:191-213, source native/libretro/core.c:331-344
+
+  A title update installed in hdd/Partition1/TDATA/<title id>/$u/ boots in
+  place of the disc's XBE of the same name when it is the same title's and no
+  older. Cheats and XBE patches come from the frontend's cheats.
+  ref: source native/core/core.c:69-100, source native/libretro/core.c:1162-1182
+
+files:
+  - name: "eeprom.bin"
+    path: "hdd/eeprom.bin"
+    load_from: save_dir
+    system: microsoft-xbox
+    required: false
+    has_builtin: true
+    min_size: 256
+    validation: [size]
+    description: "Xbox EEPROM image"
+    note: "The first 256 bytes are read. Absent, an image is created there with a random hard disk key, serial number and MAC address. A shorter file is left alone and a new image serves that run only. The game region, video standard and DVD region follow the running title."
+    source_ref: "source native/kernel/ex.c:108-118, source native/kernel/ex.c:281-284, source native/kernel/ex.c:357-380, source native/kernel/ex.c:437-454"
+
+  - name: "lan-peers.txt"
+    path: "lan-peers.txt"
+    load_from: save_dir
+    system: microsoft-xbox
+    required: false
+    unsourceable: "user authored, no canonical file"
+    description: "Addresses of the consoles to reach for system link"
+    note: "Words of the form IP or IP:PORT, separated by commas or white space, with # starting a comment. A missing file names no console."
+    source_ref: "source native/libretro/net.c:87-122"
+
+  - name: "insignia-dns.txt"
+    path: "insignia-dns.txt"
+    load_from: save_dir
+    system: microsoft-xbox
+    required: false
+    unsourceable: "user authored, no canonical file"
+    description: "DNS server handed to the console for Xbox Live through Insignia"
+    note: "The first word is used when it is an IPv4 address. Otherwise the core uses 46.101.64.175."
+    source_ref: "source native/libretro/net.c:124-145"

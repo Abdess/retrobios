@@ -68,6 +68,8 @@ STEM_NAMED = {
     "simple64": "window title simple64",
     "sixtyforce": "site title sixtyforce",
     "veesem": "README title veesem",
+    "xbased": "window title xbased (native/app/win_frame.c)",
+    "superwhizkid": "README title superwhizkid",
     "zcdi": "README title zcdi",
 }
 

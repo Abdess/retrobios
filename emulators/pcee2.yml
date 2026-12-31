@@ -4,8 +4,8 @@ core_classification: community_fork
 bios_mode: agnostic
 source: "https://github.com/WizzardSK/pcee2-libretro"
 upstream: "https://github.com/PCSX2/pcsx2"
-profiled_date: "2026-11-09"
-source_commit: "2b0edbe67188977c7709b57d6effdc70147eeb0d"
+profiled_date: "2026-12-31"
+source_commit: "2724c75bbb64f495753d163339048d716c07a8d2"
 upstream_commit: "ab0b401f99729ef8da3009f9af28d8ee96e0e7ba"
 core_version: "v2.9.138"
 version_basis:
@@ -24,7 +24,7 @@ data_directories:
   - ref: pcsx2-resources
     destination: "pcsx2/resources"
     bundled: true
-    source_ref: "pcee2-libretro/Libretro.cpp:548-576, pcsx2/Pcsx2Config.cpp:2418-2430, cmake/EmbedResources.cmake:19-31, 46-62"
+    source_ref: "pcee2-libretro/Libretro.cpp:705-733, pcsx2/Pcsx2Config.cpp:2418-2430, cmake/EmbedResources.cmake:19-31, 46-62"
 
 notes: |
   libretro port of current PCSX2, merged up to upstream ab0b401f (v2.9.138,
@@ -36,11 +36,12 @@ notes: |
   InitializeConfig maps the PCSX2 folder layout under <system>/pcsx2:
   AppRoot and DataRoot are that directory, Resources and UserResources are
   pcsx2/resources, Settings is pcsx2/inis, and EmuFolders::LoadConfig
-  derives bios, memcards, cheats, patches, textures, gamesettings, cache,
+  derives bios, cheats, patches, textures, gamesettings, cache,
   snaps, sstates, logs, covers, inputprofiles and videos from DataRoot
-  (pcee2-libretro/Libretro.cpp:548-562, pcsx2/Pcsx2Config.cpp:2349-2366).
+  (pcee2-libretro/Libretro.cpp:705-719, pcsx2/Pcsx2Config.cpp:2349-2366).
+  The memory card folder is set apart, see below.
   A standalone PCSX2.ini dropped in pcsx2/inis contributes nine emulation
-  sections as the baseline (pcee2-libretro/Libretro.cpp:638-669), and the core options and the
+  sections as the baseline (pcee2-libretro/Libretro.cpp:810-841), and the core options and the
   port overrides apply on top.
 
   BIOS detection is filename-agnostic. The core option pcsx2_bios lists every
@@ -49,26 +50,30 @@ notes: |
   USA, Europe, Asia, China, T10K, COH-H, Test, Free). With the option on
   auto, SettingsOverride selects the first accepted file whose zone is not
   COH-H, and clears a COH-H image left selected by an earlier arcade game
-  (pcee2-libretro/Libretro.cpp:712-783, pcsx2/ps2/BiosTools.cpp:80-207, 294-304).
+  (pcee2-libretro/Libretro.cpp:884-955, pcsx2/ps2/BiosTools.cpp:80-207, 294-304).
   An .acgame content runs on the Namco System 246/256 board BIOS instead:
   the first file of pcsx2/bios whose zone is COH-H, whatever the option says.
   Without one the game is started on the BIOS the option or the auto
-  selection gives (pcee2-libretro/Libretro.cpp:2333,
-  pcee2-libretro/Libretro.cpp:712-730). The media image, the dongle memory
-  card, the bootloader ELF and the SRAM file are named by the .acgame and
-  read beside it (pcsx2/VMManager.cpp:1335-1473). When no BIOS is configured or the
+  selection gives (pcee2-libretro/Libretro.cpp:2538,
+  pcee2-libretro/Libretro.cpp:884-902). The .acgame names the game's files.
+  The media image and the bootloader ELF are read from the game's folder
+  beside it. The dongle card found there is copied over the one in the
+  memory card folder at every start, a save card only when that folder has
+  none, and the SRAM file is kept in the memory card folder under the
+  .acgame's name, copied once from beside the game
+  (pcsx2/VMManager.cpp:1358-1525). When no BIOS is configured or the
   configured name is missing, LoadBIOS falls back to FindBiosImage, which
   also filters on size between 4 and 8 MB (pcsx2/ps2/BiosTools.cpp:268-292, 327-379).
   The image is read into the 4 MB ROM region, and a file shorter than 2465792
   bytes turns off the OSDSys parameter HLE. No hash is matched. Booting with
-  no content starts the BIOS (pcee2-libretro/Libretro.cpp:2322-2332).
+  no content starts the BIOS (pcee2-libretro/Libretro.cpp:2527-2537).
 
   Companions derive from the selected image: rom1 and rom2 are tried as the
   full name plus extension, then with the extension replaced, and are skipped
   when absent. The nvm is read at the replaced extension and rebuilt with
   region and language defaults when missing or blank, and the mec is written back
   as 0x00020603 when it cannot be read (pcsx2/ps2/BiosTools.cpp:224-251, 376-377,
-  pcsx2/CDVD/CDVD.cpp:141-214). During an arcade game a rebuilt nvm starts
+  source pcsx2/CDVD/CDVD.cpp:144-217). During an arcade game a rebuilt nvm starts
   from 0xFF bytes, a readable one is kept without the blank check, and a
   missing mec is written as 0x0104020A, the version of a COH-H31100.
 
@@ -77,29 +82,35 @@ notes: |
   pcsx2/CMakeLists.txt:1181-1230)
   and win over the copies on disk unless PCEE2_EXTERNAL_RESOURCES is set in
   the environment (pcsx2/EmbeddedResources.cpp:8-12, pcsx2/GS/Renderers/Common/GSDevice.cpp:441-465,
-  pcsx2/ImGui/ImGuiManager.cpp:473-495, pcsx2/GameDatabase.cpp:1042-1071, pcsx2/Patch.cpp:293-332,
-  pcee2-libretro/Libretro.cpp:585-607). A missing resources directory is a warning, not a
-  failure (pcee2-libretro/Libretro.cpp:567-576). patches.zip is packed at build time from the
+  pcsx2/ImGui/ImGuiManager.cpp:473-495, pcsx2/GameDatabase.cpp:1042-1071, source pcsx2/Patch.cpp:294-333,
+  pcee2-libretro/Libretro.cpp:742-764). A missing resources directory is a warning, not a
+  failure (pcee2-libretro/Libretro.cpp:724-733). patches.zip is packed at build time from the
   3rdparty/pcsx2_patches submodule, so the build carries the patches of the
   commit it points at, and the directory supplies nothing this build reads
   by default. RedumpDatabase.yaml is read only by the Qt game
   summary (pcsx2/GameDatabase.cpp:1218-1231 has no caller in the core),
   game_controller_db.txt only by the SDL input source the port disables
-  (pcee2-libretro/Libretro.cpp:695-696, pcsx2/Input/SDLInputSource.cpp:701-706), the
+  (pcee2-libretro/Libretro.cpp:867-868, pcsx2/Input/SDLInputSource.cpp:701-706), the
   achievement sounds only with achievements enabled, which no core option or
   adopted ini section does (pcsx2/Achievements.cpp:944-952), and
   fullscreenui/no-save.png only by the save state selector, whose hotkeys the
-  port clears (pcee2-libretro/Libretro.cpp:698, pcsx2/ImGui/ImGuiOverlays.cpp:1441-1442).
+  port clears (pcee2-libretro/Libretro.cpp:870, pcsx2/ImGui/ImGuiOverlays.cpp:1441-1442).
   The port supplies Roboto alone to ImGui, so no emoji font is read.
 
   Per-game user files keep their PCSX2 locations under <system>/pcsx2:
   cheats and patches as <serial>_<crc>.pnach, <serial>.pnach for an arcade
-  game, whose crc is 0 (pcsx2/Patch.cpp:334-371),
-  gamesettings/<serial>_<crc>.ini (pcsx2/VMManager.cpp:869-872),
-  textures/<serial>/replacements (pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:269-271),
-  memcards/*.ps2, which the core creates and lists in the memory card
-  options (pcee2-libretro/Libretro.cpp:785-805). The DEV9 HDD image is named in the ini and
-  created on demand.
+  game, whose crc is 0 (source pcsx2/Patch.cpp:335-372),
+  gamesettings/<serial>_<crc>.ini (pcsx2/VMManager.cpp:892-895),
+  textures/<serial>/replacements (pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp:269-271).
+  The DEV9 HDD image is named in the ini and created on demand.
+
+  Memory cards are kept in <saves>/pcsx2/memcards, or in
+  <system>/pcsx2/memcards with the option pcsx2_memcard_folder on System or
+  when the frontend gives no save directory. When the chosen folder holds no
+  .ps2 card and the other one does, the cards are copied over and the other
+  folder keeps its own (pcee2-libretro/Libretro.cpp:118-171, 193-231, 792-805).
+  The memory card options list the .ps2 files and the folder cards found
+  there (pcee2-libretro/Libretro.cpp:957-983).
 
 files:
   - name: "<bios>.bin"
@@ -115,7 +126,7 @@ files:
       extinfo: true
       unreadable_romver: ends_walk
       truncated_walk: ends_walk
-    source_ref: "source pcee2-libretro/Libretro.cpp:712-783, source pcsx2/ps2/BiosTools.cpp:16-17, source pcsx2/ps2/BiosTools.cpp:80-207, source pcsx2/ps2/BiosTools.cpp:268-304, source pcsx2/ps2/BiosTools.cpp:327-379"
+    source_ref: "source pcee2-libretro/Libretro.cpp:884-955, source pcsx2/ps2/BiosTools.cpp:16-17, source pcsx2/ps2/BiosTools.cpp:80-207, source pcsx2/ps2/BiosTools.cpp:268-304, source pcsx2/ps2/BiosTools.cpp:327-379"
     note: >
       Any file of pcsx2/bios whose romdir carries RESET and ROMVER. The 4 to
       8 MB filter applies in FindBiosImage only. The core option scan and the
@@ -138,7 +149,7 @@ files:
       truncated_walk: ends_walk
       zones: ["TZ"]
     description: "Namco System 256 board BIOS"
-    source_ref: "source pcee2-libretro/Libretro.cpp:712-730, source pcee2-libretro/Libretro.cpp:2333, source pcsx2/ps2/BiosTools.cpp:149-153, source pcsx2/ps2/BiosTools.cpp:176-180"
+    source_ref: "source pcee2-libretro/Libretro.cpp:884-902, source pcee2-libretro/Libretro.cpp:2538, source pcsx2/ps2/BiosTools.cpp:149-153, source pcsx2/ps2/BiosTools.cpp:176-180"
     note: >
       Read for an .acgame content only. The first file of pcsx2/bios whose
       ROMVER zone is COH-H is selected, whatever its name or size, and no board
@@ -161,7 +172,7 @@ files:
       truncated_walk: ends_walk
       zones: ["TZ"]
     description: "Namco System 246 Rack C board BIOS"
-    source_ref: "source pcee2-libretro/Libretro.cpp:712-730, source pcee2-libretro/Libretro.cpp:2333, source pcsx2/ps2/BiosTools.cpp:149-153, source pcsx2/ps2/BiosTools.cpp:176-180"
+    source_ref: "source pcee2-libretro/Libretro.cpp:884-902, source pcee2-libretro/Libretro.cpp:2538, source pcsx2/ps2/BiosTools.cpp:149-153, source pcsx2/ps2/BiosTools.cpp:176-180"
     note: >
       Same selection as the System 256 image: any COH-H image serves any
       .acgame content.
@@ -182,7 +193,7 @@ files:
       truncated_walk: ends_walk
       zones: ["TZ"]
     description: "Sony COH-H A-000-010 board BIOS"
-    source_ref: "source pcee2-libretro/Libretro.cpp:712-730, source pcee2-libretro/Libretro.cpp:2333, source pcsx2/ps2/BiosTools.cpp:149-153, source pcsx2/ps2/BiosTools.cpp:176-180"
+    source_ref: "source pcee2-libretro/Libretro.cpp:884-902, source pcee2-libretro/Libretro.cpp:2538, source pcsx2/ps2/BiosTools.cpp:149-153, source pcsx2/ps2/BiosTools.cpp:176-180"
     note: >
       Same selection as the System 256 image: any COH-H image serves any
       .acgame content.
@@ -212,7 +223,7 @@ files:
     size: 1024
     required: false
     hle_fallback: true
-    source_ref: "source pcsx2/CDVD/CDVD.cpp:49, source pcsx2/CDVD/CDVD.cpp:141-197, source pcsx2/CDVD/CDVD.cpp:216-247"
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:52, source pcsx2/CDVD/CDVD.cpp:144-200, source pcsx2/CDVD/CDVD.cpp:219-250"
     note: >
       Read at <bios>.nvm, rebuilt in memory with region and language defaults
       when it is missing, short, or has a blank config block, and written back
@@ -224,7 +235,7 @@ files:
     size: 4
     required: false
     hle_fallback: true
-    source_ref: "source pcsx2/CDVD/CDVD.cpp:51-53, source pcsx2/CDVD/CDVD.cpp:199-213"
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:54-56, source pcsx2/CDVD/CDVD.cpp:202-216"
     note: >
       Read at <bios>.mec, written as 0x00020603 when it cannot be read, or as
       0x0104020A during an arcade game.
@@ -234,7 +245,7 @@ files:
     description: "Built-in game patch archive (pnach per serial and CRC)"
     required: false
     category: game_data
-    source_ref: "upstream pcsx2/Patch.cpp:117, source pcsx2/Patch.cpp:293-332, source pcsx2/Patch.cpp:382-422, source pcsx2/CMakeLists.txt:1194-1216"
+    source_ref: "upstream pcsx2/Patch.cpp:117, source pcsx2/Patch.cpp:294-333, source pcsx2/Patch.cpp:383-423, source pcsx2/CMakeLists.txt:1194-1216"
     note: >
       Embedded in the core, packed from the 3rdparty/pcsx2_patches submodule.
       The copy in the resources directory is opened only when
@@ -249,7 +260,7 @@ files:
     size: 64
     required: false
     hle_fallback: true
-    source_ref: "upstream pcsx2/DEV9/DEV9.cpp:60-73, source pcsx2/DEV9/DEV9.cpp:106-167"
+    source_ref: "upstream pcsx2/DEV9/DEV9.cpp:60-73, source pcsx2/DEV9/DEV9.cpp:110-173"
     note: >
       Opened read-write and mapped from the process working directory by
       DEV9init. The built-in eeprom table is used when it cannot be opened.

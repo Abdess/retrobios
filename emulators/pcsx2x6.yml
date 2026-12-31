@@ -4,15 +4,23 @@ core_classification: enhanced_fork
 bios_mode: agnostic
 source: "https://github.com/PS2Homebrew-arcade/pcsx2x6"
 upstream: "https://github.com/PCSX2/pcsx2"
-profiled_date: "2026-08-08"
-source_commit: "583f0e90907d69bb2db670f570d0865260fcc71b"
+profiled_date: "2026-12-31"
+source_commit: "64f063a6351549b0de9c97971636b23360dbcdab"
 upstream_commit: "3df128d9f9cd89cfc47d08d94b3439136ba22b33"
 prose_written_at: "583f0e90907d69bb2db670f570d0865260fcc71b"
-core_version: "v0.2.22-2-g583f0e9"
+pin_frozen: "Batocera builds the tag v0.2.22 (Batocera package/batocera/emulators/pcsx2x6/pcsx2x6.mk:6 at batocera-44), and the resources of RetroBat's pcsx2x6.7z package (18 August 2026) are the ones of that tag. Later commits are not part of either build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/pcsx2x6/pcsx2x6.mk"
+    variable: PCSX2X6_VERSION
+    value: "v0.2.22"
+core_version: "v0.2.22"
 version_basis:
   kind: tag
   tag: "v0.2.22"
-  distance: 2
+  distance: 0
 display_name: "Namco - System 246 / 256 (PCSX2x6)"
 cores:
   - pcsx2x6
@@ -206,8 +214,8 @@ files:
     system: namco-system246
     required: false
     bundled: true
-    sha1: 35a77f91d4333bafeb2edc2971fe87049077b1c3
-    size: 515563
+    sha1: 823e9c58b3b7674d7e5a1409ce6b7ba3a70d0833
+    size: 518538
     description: "SDL controller mapping database"
     note: "A copy in the user data root takes precedence over the one in resources. Fed to SDL as a hint. Without either, SDL falls back to its built-in mappings and an error is logged."
     source_ref: "source pcsx2/Input/SDLInputSource.cpp:24, source pcsx2/Input/SDLInputSource.cpp:614-629"

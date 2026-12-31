@@ -3,8 +3,8 @@ type: libretro
 core_classification: game_engine
 source: "https://github.com/libretro/boom3"
 upstream: "https://github.com/dhewm/dhewm3"
-profiled_date: "2026-03-23"
-source_commit: "efe140ce8fdf8793f5a6fbba062fb34df7f55a81"
+profiled_date: "2026-12-30"
+source_commit: "ba3fedd8a766f1fef8637c22066b7d42279172cd"
 upstream_commit: "455b88e8dff2be822f08eb498f51b383e851fa38"
 core_version: "1.5.5"
 version_basis:
@@ -13,46 +13,54 @@ version_basis:
   pattern: '#define\s+ENGINE_VERSION\s+"dhewm3 ([^"]+)"'
 display_name: "Doom 3 (boom3)"
 cores: [boom3, boom3_xp]
-systems: [doom3]
+systems: [doom3, quake4]
 verification: existence
 notes: >
   Doom 3 source port based on dhewm3 (GPL Doom 3 engine). The core accepts
-  .pk4 extensions (retro_get_system_info sets valid_extensions = "pk4").
-  Content is loaded directly from the .pk4 file path - the engine extracts
-  the grandparent directory as fs_basepath (neo/sys/libretro/libretro.cpp:4242,4310-4311
-  via extract_directory called twice on info->path) and expects the standard
-  Doom 3 directory layout with base/ containing pak000.pk4 through pak008.pk4.
+  pk4, iso, img, bin, cue, ccd, m3u, zip, rar, 7z and exe content
+  (neo/sys/libretro/libretro.cpp:11544-11551, neo/Makefile.common:347-348).
+  A .pk4 is loaded from its path: the engine takes the grandparent directory
+  as fs_basepath (neo/sys/libretro/libretro.cpp:5013, 5099-5101) and expects
+  the standard Doom 3 directory layout with base/ containing pak000.pk4
+  through pak008.pk4. A disc image, an archive or an Inno Setup installer is
+  mounted as disc: and searched for a base, q4base, demo or d3xp directory
+  holding its packs (neo/sys/libretro/libretro.cpp:4804-4840,
+  neo/sys/libretro/disc_games.h:22-27). What an installer unpacks is kept in
+  boom3/ under the system directory (neo/sys/libretro/libretro.cpp:4791-4802).
   BASE_GAMEDIR is "base" (neo/framework/Licensee.h:58), and content in a
-  directory under another name is mounted in its place through fs_gamedirname
-  (neo/sys/libretro/libretro.cpp:3248-3262). One binary serves both
-  games: content in a directory named d3xp, or the doom_game core option,
-  passes "+set fs_game d3xp" (neo/sys/libretro/libretro.cpp:3238-3246,4245-4271) to load the
+  directory under another name is mounted over it through fs_gamedirname
+  (neo/sys/libretro/libretro.cpp:3729-3743,
+  source neo/framework/FileSystem.cpp:2695-2700). One binary serves both
+  Doom 3 games: content in a directory named d3xp, or the doom_game core option,
+  passes "+set fs_game d3xp" (neo/sys/libretro/libretro.cpp:3719-3727,5016-5042) to load the
   Resurrection of Evil expansion from a d3xp/ subdirectory alongside base/.
-  The filesystem code (neo/framework/FileSystem.cpp:2318)
+  Quake 4 is played from a pack of its q4base/ directory: the engine tells
+  its data by the scripts it holds and drops a Doom 3 base/ installed beside
+  it (source neo/framework/FileSystem.cpp:2597-2628, 3236-3239).
+  The filesystem code (source neo/framework/FileSystem.cpp:2530)
   scans for .pk4 files in the game directory and loads them in order, with
-  higher-numbered paks overriding lower ones. The core requires OpenGL
-  (RETRO_ENVIRONMENT_SET_HW_RENDER) and XRGB8888 pixel format. The game
-  data is the commercial Doom 3 release, not engine firmware. No BIOS or
-  system files are needed in the RetroArch system directory.
+  higher-numbered paks overriding lower ones. The game data is the commercial
+  release of each game, not engine firmware.
 
-  Builds made with HAVE_VR=1 (the Windows x64, Linux x64 and Linux arm64
-  jobs, .gitlab-ci.yml:87, 101, 109) offer the boom3_vr_enable option. With it
-  on, the core passes "+set fs_vr 1" and the filesystem mounts base_vr/ over
-  base/ and d3xp_vr/ over d3xp/ (neo/sys/libretro/libretro.cpp:3264-3272,
-  neo/framework/FileSystem.cpp:2440-2472). These replacement packs carry the
+  Builds made with HAVE_VR=1 (the Windows x64, Linux x64, Linux arm64, macOS
+  x64, macOS arm64 and Android arm64 jobs, .gitlab-ci.yml:91, 105, 113, 127,
+  135, 145) offer the boom3_vr_enable option. With it on, the core passes
+  "+set fs_vr 1" and the filesystem mounts base_vr/ and then boom3/ of the
+  system directory over base/, and d3xp_vr/ over d3xp/
+  (neo/sys/libretro/libretro.cpp:3745-3753,
+  source neo/framework/FileSystem.cpp:2701-2740). These replacement packs carry the
   hand and weapon models of Doom3Quest and ship in the core's repository under
   tools/vr_paks/compiled.
 
 files:
   - name: "pak399.pk4"
-    path: "base_vr/pak399.pk4"
+    path: "boom3/pak399.pk4"
     system: doom3
     category: game_data
-    load_from: content_dir
     required: false
     description: "VR hand and weapon models (Doom3Quest), mounted over base/"
-    source_ref: "neo/sys/libretro/libretro.cpp:4313-4335, neo/framework/FileSystem.cpp:2440-2450"
-    note: "Read in VR builds with boom3_vr_enable on. base_vr/ sits beside base/, one level above the loaded .pk4. When the file is absent the core shows a notification and the game still starts."
+    source_ref: "neo/sys/libretro/libretro.cpp:5103-5131, source neo/framework/FileSystem.cpp:2701-2718"
+    note: "Read in VR builds with boom3_vr_enable on. The core checks boom3/pak399.pk4 under the system directory and mounts every .pk4 of that directory. When the file is absent the core shows a notification and the game still starts. base_vr/ beside base/ is mounted below it, and a pack placed there is read as well."
 
   - name: "pak399roe.pk4"
     path: "d3xp_vr/pak399roe.pk4"
@@ -61,5 +69,5 @@ files:
     load_from: content_dir
     required: false
     description: "VR replacement pack for Resurrection of Evil, mounted over d3xp/"
-    source_ref: "neo/framework/FileSystem.cpp:2465-2472"
+    source_ref: "source neo/framework/FileSystem.cpp:2733-2740"
     note: "Mounted in VR builds when fs_game is d3xp. The code reads every .pk4 in d3xp_vr/ and names none, this is the pack the core's repository ships for it."

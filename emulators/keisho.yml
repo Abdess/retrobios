@@ -1,0 +1,106 @@
+emulator: "Keisho"
+type: standalone
+core_classification: other
+source: "https://github.com/Keisho-Emu/Keisho"
+upstream: "https://github.com/Keisho-Emu/Keisho"
+profiled_date: "2026-12-30"
+source_commit: "64950ba0abb39a94155356b342f4d1ef34007ac0"
+pin_frozen: "RetroBat, the only platform that ships it, installs this release: the keisho.exe of its keisho.7z package (5 December 2026) reports Keisho 0.9.64 and its games.xml is the one of tag v0.9.64, the bump its changelog records (RetroBat CHANGELOG.md:9). Later releases are not part of that package."
+core_version: "0.9.64"
+version_basis:
+  kind: file
+  path: "CMakeLists.txt"
+  pattern: 'project\(keisho\s+VERSION\s+([0-9.]+)'
+display_name: "Sega - Model 1 / Model 2 / Model 3 (Keisho)"
+cores:
+  - "keisho"
+systems:
+  - sega-model1
+  - sega-model2
+  - sega-model3
+
+notes: |
+  Sega Model 1, Model 2 and Model 3 arcade emulator, formerly SM2-Emu.
+
+  The game list is games.xml, shipped with the emulator and looked for in
+  the working directory, beside the executable, in ../share/keisho and in
+  the app bundle. No game loads without it. It names every set, its parent
+  and device sets, the chips of each region and their CRC32. Translations
+  are the .po files of the lang folder beside it.
+  ref: src/rom/game_db.cpp:508-540, src/main.cpp:1430-1437, src/osd/i18n.h:49-52
+
+  The content is a MAME set in .zip or .7z. A chip is found by its CRC32,
+  whatever the member is called. A clone that is short of chips also reads
+  <parent>.zip or .7z beside the content.
+  ref: src/rom/rom_loader.cpp:203-213, src/rom/rom_loader.cpp:667-698
+
+  The Model 1 games, Daytona USA, Desert Tank and Virtua Cop run the Z80
+  program of their I/O board. A set that does not carry it makes the loader
+  read the device set its entry names, model1io or model1io2, as .zip or
+  .7z beside the content. With the chip still missing the game does not
+  load and the message names the device set.
+  ref: src/rom/game_db.cpp:752-764, src/rom/game_db.cpp:1150,
+       src/rom/rom_loader.cpp:700-723, src/rom/rom_loader.cpp:880-906,
+       src/rom/rom_loader.cpp:946-962, src/hw/model1.cpp:169-185,
+       src/hw/model2_original.cpp:198-211
+
+  RetroBat starts keisho.exe with the path of the set, taken from its
+  model1, model2 or model3 ROM folder.
+  ref: RetroBat emulatorLauncher/Generators/Keisho.Generator.cs:43-102
+
+files:
+  - name: "games.xml"
+    sha1: "b683004a9ecb69f2020d4f4e34c3302de5913d9a"
+    size: 528302
+    required: true
+    bundled: true
+    description: "Keisho game database"
+    note: "The data/games.xml of the emulator's own tree at the revision of the build, with the CRLF line ends of the Windows package."
+    source_ref: "src/rom/game_db.cpp:508-540"
+
+  - name: "lang/"
+    type: directory
+    path: "lang/"
+    required: false
+    bundled: true
+    description: "Interface translations, one <language>.po per language"
+    note: "Without the folder the interface stays in English."
+    source_ref: "src/osd/i18n.cpp:767-812, 577-585"
+
+  - name: "model1io.zip"
+    category: bios_zip
+    load_from: content_dir
+    systems: [sega-model1, sega-model2]
+    required: true
+    description: "Sega Model 1 I/O board device set"
+    note: "Named by vr, vformula, vf, swa and swaj on Model 1, by daytona and desert on Model 2, and by the daytona clones through their parent. Also read as model1io.7z. Read only when the game's own set does not carry the chip."
+    source_ref: "data/games.xml:1054, data/games.xml:1072-1073, data/games.xml:1759, data/games.xml:6552, data/games.xml:6569-6570, data/games.xml:6700, data/games.xml:6711-6712, data/games.xml:6767, src/rom/rom_loader.cpp:700-723"
+    contents:
+      - name: "epr-14869.25"
+        crc32: "6187cd7a"
+        description: "vr, vformula"
+      - name: "epr-14869b.25"
+        crc32: "2d093304"
+        description: "vf, swa, swaj"
+      - name: "epr-14869c.25"
+        crc32: "24b68e64"
+        description: "daytona and its clones, desert"
+
+  - name: "model1io2.zip"
+    category: bios_zip
+    load_from: content_dir
+    systems: [sega-model1, sega-model2]
+    required: true
+    description: "Sega Model 1 advanced I/O board device set"
+    note: "Named by wingwar and its clones and by netmerc on Model 1, and by vcop on Model 2. Also read as model1io2.7z. Read only when the game's own set does not carry the chip."
+    source_ref: "data/games.xml:5872, data/games.xml:5918-5919, data/games.xml:6927, data/games.xml:6944-6945, data/games.xml:7256, data/games.xml:7272-7273, src/rom/rom_loader.cpp:700-723"
+    contents:
+      - name: "epr-16891.6"
+        crc32: "a33f84d1"
+        description: "wingwar and its clones"
+      - name: "epr-17181.6"
+        crc32: "1add2b82"
+        description: "vcop"
+      - name: "epr-18021.6"
+        crc32: "5551837e"
+        description: "netmerc"

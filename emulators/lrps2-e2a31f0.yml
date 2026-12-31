@@ -1,0 +1,183 @@
+# LRPS2 at e2a31f0 with Batocera's BIOS directory patch
+# Source: https://github.com/libretro/parallel-ps2
+# Upstream: https://github.com/PCSX2/pcsx2
+
+emulator: "LRPS2 (e2a31f0, Batocera)"
+type: libretro
+core_classification: community_fork
+bios_mode: agnostic
+source: "https://github.com/libretro/parallel-ps2"
+upstream: "https://github.com/PCSX2/pcsx2"
+profiled_date: "2026-12-30"
+source_commit: "e2a31f0048c9b35b45c757d367393b57aed91ff9"
+pin_frozen: "Batocera, the only platform that ships it, builds this revision with package/batocera/emulators/retroarch/libretro/libretro-ps2/001.bios-dir.patch (Batocera package/batocera/emulators/retroarch/libretro/libretro-ps2/libretro-ps2.mk:7 at batocera-44). Later commits are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/retroarch/libretro/libretro-ps2/libretro-ps2.mk"
+    variable: LIBRETRO_PS2_VERSION
+    value: "e2a31f0048c9b35b45c757d367393b57aed91ff9"
+core_version: "v2.0.0"
+version_basis:
+  kind: file
+  path: "libretro/main.cpp"
+  pattern: 'library_version\s*=\s*"(v[0-9.]+)-"'
+display_name: "Sony - PlayStation 2 (LRPS2 e2a31f0 for Batocera)"
+cores: [pcsx2]
+built_by: [batocera]
+systems: [sony-playstation-2]
+
+bios_directory: "ps2/"
+resources_directory: "pcsx2/resources/"
+
+notes: |
+  Batocera installs the build as pcsx2_libretro.so (Batocera
+  package/batocera/emulators/retroarch/libretro/libretro-ps2/libretro-ps2.mk:44-45)
+  and launches it as the libretro core pcsx2 of the ps2 system (Batocera
+  package/batocera/emulators/retroarch/libretro/libretro-ps2/pcsx2.libretro.core.yml:123-124).
+  The library version is v2.0.0 followed by the short commit hash git reports
+  at build time (cmake/BuildParameters.cmake:4-9, libretro/main.cpp:1916).
+
+  Its patch moves the BIOS scan from pcsx2/bios to ps2 below the system
+  directory (libretro/main.cpp:2361) and the BIOS folder default to
+  /userdata/bios/ps2, the same folder on Batocera (pcsx2/Pcsx2Config.cpp:1091).
+  The data root stays system/pcsx2, so resources are read from
+  pcsx2/resources (libretro/main.cpp:2526-2531). Memory cards are written to
+  pcsx2/memcards, or to the save directory when the shared memory card option
+  is off (pcsx2/Pcsx2Config.cpp:1092, libretro/main.cpp:2630-2638).
+
+  BIOS detection is filename-agnostic: ps2/ is scanned for any file between
+  4 and 8 MB with a RESET and a ROMVER romdir entry, no hash is checked, and
+  the list fills the pcsx2_bios core option whose default is the first BIOS
+  found (libretro/main.cpp:2353-2395). retro_load_game refuses to start when
+  no BIOS was found (libretro/main.cpp:2551-2556). The companion files take
+  their path from the selected BIOS.
+
+  GameIndex.yaml is compiled into the core from the copy of the built tree
+  (pcsx2/CMakeLists.txt:2-14). The file in pcsx2/resources is read only when
+  the pcsx2_use_external_gameindex option is enabled, off by default
+  (libretro/main.cpp:3193-3227).
+
+  The DEV9 hard disk image is user storage the core creates, not a file to
+  obtain.
+
+files:
+  - name: "<bios>.bin"
+    found_by: content
+    path: "ps2/<bios>.bin"
+    required: true
+    description: "PS2 BIOS binary"
+    min_size: 4194304
+    max_size: 8388608
+    validation: [size, romdir]
+    romdir:
+      reset_compare: 10
+      missing_reset: ends_walk
+      terminated_names: true
+      extinfo: true
+      unreadable_romver: ends_walk
+      truncated_walk: ends_walk
+    config_key: "pcsx2_bios"
+    source_ref: "source libretro/main.cpp:2353-2395, source libretro/main.cpp:445-450, source libretro/main.cpp:2551-2556, source pcsx2/ps2/BiosTools.cpp:33-34, 63-180, 240-351, source pcsx2/Pcsx2Config.cpp:1043-1049, 1091, 1100-1116"
+    note: >
+      Any file of 4 to 8 MB in ps2/ whose romdir holds RESET and ROMVER. The
+      pcsx2_bios core option picks one, and the first valid image found is used
+      when the configured one is missing.
+
+  - name: "<bios>.rom1"
+    path: "ps2/<bios>.rom1"
+    required: false
+    max_size: 4194304
+    description: "DVD player ROM"
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:197-220, 330, source pcsx2/MemoryTypes.h:24"
+    note: "Tries <bios path>.rom1, then the BIOS path with its extension replaced by rom1. Skipped when neither exists."
+
+  - name: "<bios>.rom2"
+    path: "ps2/<bios>.rom2"
+    required: false
+    max_size: 524288
+    description: "Chinese ROM extension"
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:197-220, 331, source pcsx2/MemoryTypes.h:25"
+    note: "Same naming as rom1. Present only on Chinese consoles."
+
+  - name: "<bios>.nvm"
+    path: "ps2/<bios>.nvm"
+    required: false
+    hle_fallback: true
+    size: 1024
+    description: "NVRAM / EEPROM data"
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:68, source pcsx2/CDVD/CDVD.cpp:191-229"
+    note: >
+      Read at the BIOS path with the extension replaced by nvm. Region and
+      language defaults are filled in when the file is missing, short, or has
+      no language or region parameters.
+
+  - name: "<bios>.mec"
+    path: "ps2/<bios>.mec"
+    required: false
+    hle_fallback: true
+    size: 4
+    description: "Mechacon version"
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:71, source pcsx2/CDVD/CDVD.cpp:191-197, 232-248"
+    note: "Read at the BIOS path with the extension replaced by mec. Written as 0x00020603 when missing."
+
+  - name: "<bios>.flash"
+    path: "ps2/<bios>.flash"
+    required: false
+    hle_fallback: true
+    size: 8650752
+    description: "DEV9 flash memory with ECC"
+    source_ref: "source pcsx2/DEV9/flash.cpp:26-33, source pcsx2/DEV9/flash.cpp:47-52, source pcsx2/DEV9/flash.cpp:109-145"
+    note: >
+      The 64 Mbit flash behind DEV9, 1024 blocks of 16 pages of 528 bytes,
+      read at the BIOS path with the extension replaced by flash. The flash is
+      blank (0xFF) when neither this file nor flash.dat exists. Written back
+      only after the emulated system programs it.
+
+  - name: "GameIndex.yaml"
+    path: "pcsx2/resources/GameIndex.yaml"
+    required: false
+    hle_fallback: true
+    installed_on: [batocera]
+    config_key: "pcsx2_use_external_gameindex"
+    description: "Per-game fixes and settings database"
+    source_ref: "source pcsx2/GameDatabase.cpp:49, source pcsx2/GameDatabase.cpp:958-960, source libretro/main.cpp:913-915, source libretro/main.cpp:3193-3227"
+    note: >
+      Read from pcsx2/resources at the first game lookup when the
+      pcsx2_use_external_gameindex option is enabled. The compiled-in copy
+      applies when the option is off or the file is missing. Batocera installs
+      the copy of the built tree in bios/pcsx2/resources (Batocera
+      package/batocera/emulators/retroarch/libretro/libretro-ps2/libretro-ps2.mk:46-48).
+
+  - name: "cheats_ws.zip"
+    path: "pcsx2/resources/cheats_ws.zip"
+    required: false
+    description: "widescreen patches archive"
+    source_ref: "source pcsx2/VMManager.cpp:385-407, source libretro/main.cpp:3173-3191"
+    note: "Read when the EnableWideScreenPatches setting is on and pcsx2/cheats_ws holds no patch for the game. No core option sets that setting."
+
+  - name: "cheats_ni.zip"
+    path: "pcsx2/resources/cheats_ni.zip"
+    required: false
+    description: "no-interlacing patches archive"
+    source_ref: "source pcsx2/VMManager.cpp:418-440, source libretro/main.cpp:3173-3191"
+    note: "Read when the EnableNoInterlacingPatches setting is on and pcsx2/cheats_ni holds no patch for the game. No core option sets that setting."
+
+  - name: "eeprom.dat"
+    load_from: working_directory
+    required: false
+    hle_fallback: true
+    size: 64
+    description: "DEV9 EEPROM"
+    source_ref: "source pcsx2/DEV9/DEV9.cpp:69, source pcsx2/DEV9/DEV9.cpp:155-170"
+    note: "Opened from the working directory when DEV9 starts and mapped over 64 bytes. A compiled-in image stands in when the file is missing."
+
+  - name: "flash.dat"
+    load_from: working_directory
+    required: false
+    hle_fallback: true
+    size: 8650752
+    description: "DEV9 flash memory with ECC"
+    source_ref: "source pcsx2/DEV9/flash.cpp:26-33, source pcsx2/DEV9/flash.cpp:130-134"
+    note: "Read from the working directory when <bios>.flash is absent."

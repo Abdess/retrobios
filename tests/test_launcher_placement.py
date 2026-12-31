@@ -900,7 +900,7 @@ class MameSearchPaths(unittest.TestCase):
         (tree,) = [e for e in view["files"]
                    if e["name"] == "floppy/" and e.get("mode") == "standalone"]
         members = expand_directory_entries([tree], db, standalone=True)
-        self.assertEqual(len(members), 19)
+        self.assertEqual(len(members), 20)
         for member in members:
             self.assertTrue(member["path"].startswith("mame-sa/samples/floppy/"))
 
@@ -958,7 +958,7 @@ class GzdoomOnRetroDECK(unittest.TestCase):
         self.assertNotIn("standalone_path", pk3)
 
     def test_another_platform_keeps_them(self) -> None:
-        view = standalone_view("gzdoom", "batocera")
+        view = standalone_view("gzdoom", "knulli")
         self.assertFalse(any(e.get("standalone_path") for e in view["files"]))
 
 
@@ -1106,10 +1106,10 @@ class SetsReadBesideTheGame(unittest.TestCase):
             )
         dests = {(f.get("root") or "", f["dest"]) for f in manifest["files"]}
         # ROCKNIX starts mame2003_plus for arcade and mame (arcade.conf, mame.conf),
-        # and no core it runs reads coh1000c.zip at the BIOS root.
-        self.assertIn(("roms", "arcade/coh1000c.zip"), dests)
-        self.assertIn(("roms", "mame/coh1000c.zip"), dests)
-        self.assertNotIn(("", "coh1000c.zip"), dests)
+        # and no core it runs reads cpzn1.zip at the BIOS root.
+        self.assertIn(("roms", "arcade/cpzn1.zip"), dests)
+        self.assertIn(("roms", "mame/cpzn1.zip"), dests)
+        self.assertNotIn(("", "cpzn1.zip"), dests)
 
 
 class MameOnRetroDeckRomPaths(unittest.TestCase):

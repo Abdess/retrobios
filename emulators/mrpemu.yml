@@ -1,0 +1,100 @@
+emulator: "MrpEmu"
+type: standalone + libretro
+core_classification: official_port
+source: "https://github.com/AloysHF/MrpEmu"
+upstream: "https://github.com/AloysHF/MrpEmu"
+profiled_date: "2026-12-30"
+source_commit: "312a3c1015663acb3a1aa3eee16492a25ba48146"
+upstream_commit: "312a3c1015663acb3a1aa3eee16492a25ba48146"
+core_version: "0.1.0"
+version_basis:
+  kind: file
+  path: "Cargo.toml"
+  pattern: 'version\s+=\s+"([^"]+)'
+display_name: "Sky-mobi - Mythroad MRP (MrpEmu)"
+cores:
+  - "mrpemu"
+systems:
+  - skymobi-mythroad
+
+notes: |
+  Emulator of the Sky-mobi Mythroad application platform of MediaTek
+  feature phones, written in Rust by AloysHF. A .mrp package holds MiniJ
+  bytecode for the platform VM and, for some, native ARM libraries. The
+  libretro core and the mrpemu standalone binary share the mrpemu-core
+  crate, which runs the bytecode in its own VM, the native code in an
+  ARMv4T interpreter, and answers the platform calls in Rust. No phone
+  firmware is run and none is loaded.
+  ref: crates/mrpemu-core/src/lib.rs:1-8
+
+  Five device files of the phone storage are optional. The libretro core
+  reads each from the system directory under the same relative path, then
+  from the folder of the content, and places what it finds in the guest
+  storage. The standalone binary reads them from --system-dir, or from the
+  folder of the package when the option is absent. A missing file is
+  skipped. No size or hash is checked.
+  ref: crates/mrpemu-core/src/vfs.rs:11-18, crates/mrpemu-libretro/src/lib.rs:889-914,
+       crates/mrpemu/src/main.rs:238-251, crates/mrpemu-core/src/emulator.rs:256-266
+
+  When a program opens one of the three font files and the guest storage
+  has none, the core builds the 12 and 16 pixel UC2 tables from the GNU
+  Unifont glyphs it embeds, and supplies the eight bytes of the GB12
+  download record.
+  ref: crates/mrpemu-core/src/display.rs:10-49, crates/mrpemu-core/src/cfunction.rs:3264-3273
+
+  The two plugins have no replacement. Network calls are answered inside
+  the core: a store download request receives the running package, so the
+  download step of a program ends without the plugin it asked for.
+  ref: crates/mrpemu-core/src/network.rs:296-310
+
+  The General MIDI SoundFont (FluidR3Mono_GM.sf3) and the screen
+  resolution table are compiled in.
+  ref: crates/mrpemu-core/src/audio/player.rs:9, crates/mrpemu-core/src/resolution_db.rs:25
+
+  Files a program creates are written by the core to the save directory
+  (libretro) or to --persist-dir (standalone).
+  ref: crates/mrpemu-libretro/src/lib.rs:916-932
+
+files:
+  - name: "flaengine.mrp"
+    path: "plugins/flaengine.mrp"
+    system: skymobi-mythroad
+    required: false
+    description: "Mythroad Flash player plugin"
+    note: "Placed in the guest storage as plugins/flaengine.mrp for the packages that run it. No replacement."
+    source_ref: "crates/mrpemu-core/src/vfs.rs:13, crates/mrpemu-libretro/src/lib.rs:905-914, crates/mrpemu/src/main.rs:238-251"
+
+  - name: "netpay.mrp"
+    path: "plugins/netpay.mrp"
+    system: skymobi-mythroad
+    required: false
+    description: "Mythroad payment plugin"
+    note: "Placed in the guest storage as plugins/netpay.mrp for the packages that run it. No replacement."
+    source_ref: "crates/mrpemu-core/src/vfs.rs:14, crates/mrpemu-libretro/src/lib.rs:905-914, crates/mrpemu/src/main.rs:238-251"
+
+  - name: "gb12.uc2"
+    path: "system/gb12.uc2"
+    system: skymobi-mythroad
+    required: false
+    hle_fallback: true
+    description: "Phone 12 pixel UCS-2 bitmap font"
+    note: "Read by programs that open the phone font themselves. Without it the core builds the table from Unifont."
+    source_ref: "crates/mrpemu-core/src/vfs.rs:15, crates/mrpemu-core/src/display.rs:17, crates/mrpemu-core/src/cfunction.rs:3264-3273"
+
+  - name: "gb12_uc2.adl"
+    path: "system/gb12_uc2.adl"
+    system: skymobi-mythroad
+    required: false
+    hle_fallback: true
+    description: "Download record of the 12 pixel font"
+    note: "Looked up beside gb12.uc2 by older font loaders. Without it the core supplies an eight byte record."
+    source_ref: "crates/mrpemu-core/src/vfs.rs:16, crates/mrpemu-core/src/display.rs:14-18, crates/mrpemu-core/src/cfunction.rs:3264-3273"
+
+  - name: "gb16.uc2"
+    path: "system/gb16.uc2"
+    system: skymobi-mythroad
+    required: false
+    hle_fallback: true
+    description: "Phone 16 pixel UCS-2 bitmap font"
+    note: "Read by programs that open the phone font themselves. Without it the core builds the table from Unifont."
+    source_ref: "crates/mrpemu-core/src/vfs.rs:17, crates/mrpemu-core/src/display.rs:19, crates/mrpemu-core/src/cfunction.rs:3264-3273"

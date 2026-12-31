@@ -1,0 +1,50 @@
+emulator: "LavaXEmu"
+type: standalone + libretro
+core_classification: official_port
+source: "https://github.com/AloysHF/LavaXEmu"
+upstream: "https://github.com/AloysHF/LavaXEmu"
+profiled_date: "2026-12-30"
+source_commit: "989855618d3067e81763d6838bb3e8113dee3f3a"
+upstream_commit: "989855618d3067e81763d6838bb3e8113dee3f3a"
+core_version: "0.2.0"
+version_basis:
+  kind: file
+  path: "Cargo.toml"
+  pattern: 'version\s+=\s+"([^"]+)'
+display_name: "Wenquxing - LavaX (LavaXEmu)"
+cores:
+  - "lavaxemu"
+systems:
+  - wenquxing-lavax
+
+notes: |
+  LavaX virtual machine written in Rust by AloysHF. A .lav program is
+  bytecode for that runtime, and a .pac package bundles a program with its
+  resource files. The libretro core and the lavaxemu standalone binary
+  share the lavaxemu-core crate: a bytecode interpreter, with the device
+  services (display, input, files, sound) written in Rust. No device
+  firmware is run and none is loaded.
+  ref: crates/lavaxemu-core/src/vm.rs:162, crates/lavaxemu-core/src/system.rs:13-14
+
+  The text font (ASCII and GB2312 glyphs, LVM.bin) and the 527 icons of
+  the Wenquxing NC and TC devices (wqx-icons-16.bin) are compiled into the
+  binary.
+  ref: crates/lavaxemu-core/src/display.rs:8-9, crates/lavaxemu-core/assets/README.md:5-7
+
+  The libretro core never asks for the system directory. It reads the
+  content file, then every other file under the content root into the
+  guest file system. The root is the folder of the content, or up to three
+  levels above it when the content sits under a GVmaker, LAVA or LAVA2
+  folder next to a LavaData folder. For a .lav program it then looks for a
+  .pac package holding that same program in the content folder and its
+  parent, and takes the missing resources from it. These are files of the
+  game, not of the machine.
+  ref: crates/lavaxemu-libretro/src/lib.rs:292-328, crates/lavaxemu-libretro/src/lib.rs:893-978,
+       crates/lavaxemu-core/src/package.rs:7-39
+
+  The standalone binary loads the same way and, unless --read-only is
+  given, writes the files the program changed back under the content root.
+  ref: crates/lavaxemu/src/standalone/content.rs:9-25, crates/lavaxemu/src/standalone/content.rs:53-77,
+       crates/lavaxemu/src/main.rs:36-38
+
+files: []
