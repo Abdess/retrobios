@@ -436,6 +436,13 @@ class HandedFolders(unittest.TestCase):
         self.assertEqual(amiberry.passes_to, "rom_path")
         self.assertEqual(lines(amiberry), "360")
 
+    def test_fsuae_takes_its_kickstarts_from_the_amiga_folder(self):
+        (fsuae,) = [r for r in handed_folders(tree()) if r.emulator == "fsuae"]
+        self.assertEqual(fsuae.kind, "passes_path")
+        self.assertEqual(fsuae.search_dir, "/userdata/bios/amiga")
+        self.assertEqual(fsuae.passes_to, "command line --kickstarts_dir")
+        self.assertEqual(lines(fsuae), "172-182")
+
     def test_mame_passes_its_search_paths(self):
         found = [r for r in handed_folders(tree()) if r.emulator == "mame"]
         self.assertEqual(
@@ -593,13 +600,15 @@ class WholeExtraction(unittest.TestCase):
         One class now runs both DuckStation cores (duckstation.py:176,
         202-204): a record names both, less the slot the class drops for the
         legacy core (283-285). The Chihiro image xemu named until 43 is one
-        of the two files xemu-chihiro names.
+        of the two files xemu-chihiro names. No 43.1 record named the
+        Kickstart folder FS-UAE is started with (fsuae.py:177).
         """
         now: Counter[tuple[str, str]] = Counter(
             (name, record["kind"])
             for record in self.found.records for name in record_emulators(record)
         )
-        self.assertEqual(dict(now), {**BATOCERA_43, ("xemu-chihiro", "fixed_name"): 2})
+        self.assertEqual(dict(now), {
+            **BATOCERA_43, ("xemu-chihiro", "fixed_name"): 2, ("fsuae", "passes_path"): 1})
 
     def test_the_legacy_core_now_folds_case_and_shares_its_records(self):
         legacy = [
@@ -619,7 +628,7 @@ class Layouts(unittest.TestCase):
         files = launch_tree()
         self.assertIs(layout_of(files.__contains__), LAUNCH_LAYOUT)
         self.assertEqual(LAUNCH_LAYOUT.defaults, f"{LAUNCH}/resources/defaults/config.yml")
-        self.assertEqual(len(LAUNCH_LAYOUT.launchers(files.__getitem__).records), 35)
+        self.assertEqual(len(LAUNCH_LAYOUT.launchers(files.__getitem__).records), 36)
 
     def test_the_tree_that_holds_configgen_is_read_as_such(self):
         self.assertIs(layout_of({PATHS_MODULE}.__contains__), CONFIGGEN_LAYOUT)

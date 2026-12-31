@@ -35,6 +35,7 @@ amiberry = 'batocera_launch.emulators.amiberry:Amiberry'
 duckstation = 'batocera_launch.emulators.duckstation:Duckstation'
 duckstation-legacy = 'batocera_launch.emulators.duckstation:Duckstation'
 dxx-rebirth = 'batocera_launch.emulators.dxx_rebirth:DXXRebirth'
+fsuae = 'batocera_launch.emulators.fsuae:Fsuae'
 gsplus = 'batocera_launch.emulators.gsplus:GSplus'
 hatari = 'batocera_launch.emulators.hatari:Hatari'
 melonds = 'batocera_launch.emulators.melonds:MelonDS'
@@ -559,6 +560,31 @@ class Lexaloffle(Emulator):
                 'LD_LIBRARY_PATH': ld_library_path,
             },
         )""",
+    },
+    "python-src/batocera-launch/batocera_launch/emulators/fsuae.py": {
+        21: """from __future__ import annotations""",
+        29: """from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.paths import BIOS, CONFIGS, SAVES
+from batocera_launch import Command, Emulator, HotkeysContext""",
+        35: """FSUAE_CONFIG_DIR: Final = CONFIGS / 'fs-uae'
+FSUAE_BIOS_DIR: Final = BIOS / 'amiga'""",
+        118: """@cached_dataclass
+class Fsuae(Emulator):
+    ...""",
+        169: """    async def configure(self) -> Command:
+        ...""",
+        172: """        args: list[str | Path] = [
+            '/usr/bin/fs-uae',
+            '--fullscreen',
+            f'--amiga-model={self.core}',
+            f'--base_dir={FSUAE_CONFIG_DIR!s}',
+            f'--kickstarts_dir={FSUAE_BIOS_DIR!s}',
+            f'--save_states_dir={FSUAE_SAVES / self.core / _file_prefix(self.rom)}',
+            '--zoom=auto',
+            f'--bezel={0 if self.config.get_str("bezel") == "none" else 1}',
+            '--theme=fsemu-classic',
+        ]""",
+        183: """        ...""",
     },
     "python-src/batocera-launch/batocera_launch/emulators/amiberry.py": {
         21: """from __future__ import annotations""",

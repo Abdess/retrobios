@@ -222,12 +222,13 @@ def own_folder_files(
 # Classes that hand the emulator a /userdata/bios folder: through its
 # environment (Flycast's FLYCAST_BIOS_PATH), a key of the config it reads
 # (amiberry.conf rom_path), or search paths of its command line (MAME's
-# `-rompath`, `-samplepath`, `-artpath`, `-crosshairpath`). Each is read
-# with the uses reader KNULLI reads its generators with, and keeps the uses
-# its pattern names.
+# `-rompath`, `-samplepath`, `-artpath`, `-crosshairpath`, FS-UAE's
+# `--kickstarts_dir`). Each is read with the uses reader KNULLI reads its
+# generators with, and keeps the uses its pattern names.
 HANDED_FOLDERS = (
     ("batocera-launch-flycast/batocera_launch_flycast/emulator.py", r"environment \w+"),
     ("batocera-launch/batocera_launch/emulators/amiberry.py", r"rom_path"),
+    ("batocera-launch/batocera_launch/emulators/fsuae.py", r"command line --kickstarts_dir"),
     ("batocera-launch-mame/batocera_launch_mame/emulator.py", r"command line -\w+"),
 )
 

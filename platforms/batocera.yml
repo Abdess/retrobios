@@ -6918,6 +6918,14 @@ launchers:
   passes_to: rom_path
   fails_when_missing: false
   source_ref: "python-src/batocera-launch/batocera_launch/emulators/amiberry.py:360"
+- emulator: fsuae
+  build: standalone
+  kind: passes_path
+  names: []
+  search_dir: /userdata/bios/amiga
+  passes_to: command line --kickstarts_dir
+  fails_when_missing: false
+  source_ref: "python-src/batocera-launch/batocera_launch/emulators/fsuae.py:172-182"
 - emulator: mame
   build: standalone
   kind: passes_path
