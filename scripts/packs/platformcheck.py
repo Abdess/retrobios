@@ -168,6 +168,7 @@ def _builder_extras(
     from packs.extraresolver import ExtraResolver, hidden_extras
     from resolve.validation import build_validation_index
     from resolve.acceptance import destination_owners
+    from resolve.standalone import platform_builds
 
     config, emu_profiles = expect.config, expect.emu_profiles
     data_registry = expect.opts.data_registry
@@ -204,7 +205,7 @@ def _builder_extras(
         expect.region_drops or None,
         resolver=ExtraResolver(
             db, BIOS_DIR, build_zip_contents_index(db, collection_root(Path(BIOS_DIR))), data_registry,
-            build_validation_index(platform_profiles),
+            build_validation_index(platform_profiles, platform_builds(config, emu_profiles)),
             destination_owners(platform_profiles), True, profiles=emu_profiles,
         ),
         placed_local=placed_local,

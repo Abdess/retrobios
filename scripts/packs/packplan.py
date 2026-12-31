@@ -22,6 +22,7 @@ from resolve.cores import platform_scope_systems, system_scope_error
 from resolve.gamedata import GameDataCut, without_game_data
 from resolve.nativemode import platform_mode
 from resolve.packfiles import preferred_entries as _preferred_entries
+from resolve.standalone import platform_builds
 from resolve.validation import build_validation_index
 from resolve.acceptance import destination_owners
 
@@ -254,7 +255,9 @@ def plan_platform_pack(
             name: emu_profiles[name]
             for name in resolve_platform_cores(config, emu_profiles)
         }
-        validation_index = build_validation_index(platform_profiles)
+        validation_index = build_validation_index(
+            platform_profiles, platform_builds(config, emu_profiles)
+        )
     validation_owners = destination_owners(platform_profiles)
     slot_overrides = slots.pack_overrides(
         config, emu_profiles or {}, db, zip_contents, opts.data_registry,

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Hashable, Iterable, Mapping
+from collections.abc import Callable, Hashable, Iterable, Mapping
 from dataclasses import dataclass
 
 from model.profiles import profile_names
@@ -97,6 +97,31 @@ def _system_files(config: dict, handed: Iterable) -> frozenset[tuple[str, str]]:
     return frozenset(found)
 
 
+def _named_builds(config: dict, profiles: Mapping[str, dict]) -> PlatformLaunches:
+    """The emulators a platform's lists name standalone, dual or its own
+    build, with none of what its launcher records say."""
+    standalone = frozenset(str(c) for c in config.get("standalone_cores") or [])
+    dual = {str(c) for c in config.get("dual_mode_cores") or []}
+    # A buildbot core the platform's RetroArch installs under the name of an
+    # emulator it runs standalone is that emulator's libretro build: run
+    # both ways, as Batocera runs amiberry standalone and can fetch
+    # amiberry_libretro.
+    dual |= set(map(str, config.get("installable_cores") or [])) & standalone
+    dual |= twin_build_names(config, profiles)
+    return PlatformLaunches(
+        standalone=standalone, dual=frozenset(dual),
+        own_builds=own_builds(config, standalone, profiles),
+    )
+
+
+def platform_builds(
+    config: dict, profiles: Mapping[str, dict]
+) -> Callable[[str, dict], tuple[bool, ...]]:
+    """Which builds of an emulator the platform runs (PlatformLaunches.builds),
+    answered from its lists: a build it does not run reads no file there."""
+    return _named_builds(config, profiles).builds
+
+
 def platform_launches(config: dict, profiles: Mapping[str, dict]) -> PlatformLaunches:
     """The emulators a platform launches standalone, with its dual-mode ones.
 
@@ -106,22 +131,13 @@ def platform_launches(config: dict, profiles: Mapping[str, dict]) -> PlatformLau
     cross-reference proves it, and the platform's own and twin builds are
     read from them.
     """
-    standalone = frozenset(str(c) for c in config.get("standalone_cores") or [])
-    dual = {str(c) for c in config.get("dual_mode_cores") or []}
-    # A buildbot core the platform's RetroArch installs under the name of an
-    # emulator it runs standalone is that emulator's libretro build: run
-    # both ways, as Batocera runs amiberry standalone and can fetch
-    # amiberry_libretro.
-    dual |= set(map(str, config.get("installable_cores") or [])) & standalone
-    builds = own_builds(config, standalone, profiles)
-    dual |= twin_build_names(config, profiles)
-    launches = PlatformLaunches(
-        standalone=standalone, dual=frozenset(dual), own_builds=builds,
+    launches = dataclasses.replace(
+        _named_builds(config, profiles),
         # The system directory each core is handed: platform_layouts places
         # a core's files below it for every reader.
         core_dirs=core_dirs(config), content=content_launches(config),
     )
-    if not (standalone or dual or builds):
+    if not (launches.standalone or launches.dual or launches.own_builds):
         return launches
     from resolve.launchers import executed_files, handed_directories
 
@@ -315,8 +331,6 @@ def _build_layouts(
         # RetroPie's $md_inst. It is marked, never left at the BIOS root
         # where the emulator does not read it.
         standalone = {**profile, "files": placing.placed_files()}
-    if "libretro" in str(profile.get("type", "")) and launches.is_dual(
-        {emu_name, *(str(c) for c in profile.get("cores", []))}
-    ):
+    if False in launches.builds(emu_name, profile):
         return [(profile, False), (standalone, True)]
     return [(standalone, True)]

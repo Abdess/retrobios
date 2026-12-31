@@ -25,6 +25,7 @@ from resolve.contentlayout import TARGET_KEY
 from resolve.cores import platform_scope_systems, resolve_platform_cores as _platform_cores
 from resolve.gamedata import platform_game_data, without_game_data
 from resolve.acceptance import destination_owners
+from resolve.standalone import platform_builds
 from resolve.validation import build_validation_index
 
 if TYPE_CHECKING:
@@ -102,7 +103,9 @@ def _start_manifest(
         name: emu_profiles[name]
         for name in _platform_cores(config, emu_profiles)
     }
-    build.manifest_validation = build_validation_index(build.manifest_profiles)
+    build.manifest_validation = build_validation_index(
+        build.manifest_profiles, platform_builds(config, emu_profiles)
+    )
     build.manifest_owners = destination_owners(build.manifest_profiles)
     _settle_manifest_scope(build)
     return build, full_profiles

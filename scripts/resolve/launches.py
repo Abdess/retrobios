@@ -124,6 +124,16 @@ class PlatformLaunches:
             return False
         return emu_name in self.standalone or bool(self.standalone & names)
 
+    def builds(self, emu_name: str, profile: dict) -> tuple[bool, ...]:
+        """The builds of an emulator the platform runs, True for standalone:
+        the core, the standalone build, or both for one launched either way."""
+        if not self.runs_standalone(emu_name, profile):
+            return (False,)
+        names = {emu_name, *(str(c) for c in profile.get("cores", []))}
+        if "libretro" in str(profile.get("type", "")) and self.is_dual(names):
+            return (True, False)
+        return (True,)
+
     def is_dual(self, names: Iterable[str]) -> bool:
         """Whether the platform also launches, as a libretro core, an emulator of these names."""
         return not self.dual.isdisjoint(names)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 
 from core.paths import sanitize_pack_path
 from resolve.archives import archive_members
@@ -192,6 +192,12 @@ def read_by_build(entry: dict, standalone: bool) -> bool:
 def filter_files_by_mode(files: list[dict], standalone: bool) -> list[dict]:
     """Filter file entries by libretro/standalone mode."""
     return [f for f in files if read_by_build(f, standalone)]
+
+
+def single_build(standalone: bool) -> Callable[[str, dict], tuple[bool, ...]]:
+    """The builds a scope runs when it runs one build of every emulator: an
+    emulator pack or report, asked for the standalone build or the core."""
+    return lambda _name, _profile: (standalone,)
 
 
 def installed_with_emulator(entry: dict, platform: str = "") -> bool:

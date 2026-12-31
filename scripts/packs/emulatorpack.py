@@ -48,7 +48,7 @@ from resolve import packfiles as packresolve
 from resolve.packfiles import download_external, resolve_file
 from resolve.validation import build_validation_index
 from resolve.acceptance import validated_choice
-from resolve.entryscope import with_archive_members
+from resolve.entryscope import single_build, with_archive_members
 
 if TYPE_CHECKING:
     from typing_extensions import Unpack
@@ -491,7 +491,7 @@ def build_emulator_pack(
     record = options.get("record")
     # ZIP naming
     display_names = [file_name_part(p.get("emulator", n)) for n, p in selected]
-    validation_index = build_validation_index(dict(selected))
+    validation_index = build_validation_index(dict(selected), single_build(standalone))
     narrow_tags = "".join(
         tag
         for tag, _label in pack_narrowings(

@@ -8,7 +8,7 @@ truth data for reporting.
 from __future__ import annotations
 
 import os
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 
 from resolve.content import (
     adler32_of,
@@ -22,7 +22,7 @@ from model.profiles import CONTENT_CHECKS, entry_system_ids, lists_files
 from core.hashing import compute_hashes, parse_hash_list
 from core.paths import BIOS_DIR
 
-from resolve.entryscope import opens_by_name
+from resolve.entryscope import opens_by_name, read_by_build
 
 # Validation types that require console-specific cryptographic keys.
 # verify.py cannot reproduce these: size checks still apply if combined.
@@ -354,8 +354,15 @@ def _index_entry(index: dict[str, dict], emu_name: str, f: dict, checks: list[st
     _merge_per_emulator(item, emu_name, f, checks)
 
 
-def build_validation_index(profiles: dict) -> dict[str, dict]:
+def build_validation_index(
+    profiles: dict,
+    builds: Callable[[str, dict], Collection[bool]] | None = None,
+) -> dict[str, dict]:
     """Build per-filename validation rules from emulator profiles.
+
+    ``builds`` answers, for one profile, the builds the scope runs (True for
+    standalone), and an entry none of them reads says nothing: POM2's
+    application checks a sha256 its libretro core never computes.
 
     Returns {filename: {"checks": [str], "size": int|None, "min_size": int|None,
     "max_size": int|None, "crc32": str|None, "md5": str|None, "sha1": str|None,
@@ -379,9 +386,12 @@ def build_validation_index(profiles: dict) -> dict[str, dict]:
     for emu_name, profile in profiles.items():
         if not lists_files(profile):
             continue
+        run = None if builds is None else tuple(builds(emu_name, profile))
         for f in _labels_widened(profile):
             fname = f.get("name", "")
             if not fname:
+                continue
+            if run is not None and not any(read_by_build(f, standalone) for standalone in run):
                 continue
             checks = parse_validation(f.get("validation"))
             slot = (fname, emu_name, f.get("path") or fname)

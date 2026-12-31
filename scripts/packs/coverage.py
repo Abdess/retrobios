@@ -24,6 +24,7 @@ from resolve.categories import EntryCategories
 from resolve.cores import platform_scope_systems, resolve_platform_cores
 from resolve.launcherconfig import launcher_unproven
 from resolve.nativemode import platform_mode, reads_file_contents
+from resolve.standalone import platform_builds
 from resolve.validation import build_validation_index
 from resolve.acceptance import destination_owners
 
@@ -445,7 +446,9 @@ def verify_platform(
         for f in profile.get("files", [])
         if f.get("hle_fallback")
     }
-    validation_index = build_validation_index(platform_profiles)
+    validation_index = build_validation_index(
+        platform_profiles, platform_builds(config, profiles)
+    )
     validation_owners = destination_owners(platform_profiles)
 
     verify_systems = platform_scope_systems(config, profiles, target_cores, system_filter)

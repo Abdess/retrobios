@@ -34,7 +34,7 @@ from packs.verdicts import (
 )
 from resolve.validation import build_validation_index, build_ground_truth
 from resolve.acceptance import validated_choice
-from resolve.entryscope import with_archive_members
+from resolve.entryscope import single_build, with_archive_members
 
 
 # The repository's platforms wherever the script runs from, for library calls
@@ -517,7 +517,7 @@ def verify_emulator(
 
     # Build validation index from selected profiles only
     selected_profiles = dict(selected)
-    validation_index = build_validation_index(selected_profiles)
+    validation_index = build_validation_index(selected_profiles, single_build(standalone))
     data_registry = load_data_dir_registry(platforms_dir)
 
     pack = _EmulatorPack(

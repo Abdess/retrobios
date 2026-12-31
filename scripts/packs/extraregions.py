@@ -303,12 +303,15 @@ def emulator_region_drops(
     from resolve import regions as resolve_regions
     from packs.paths import resolve_destination
     from resolve.validation import build_validation_index
-    from resolve.entryscope import filter_files_by_mode
+    from resolve.entryscope import filter_files_by_mode, single_build
 
     region_index = resolve_regions.build_region_index(dict(selected))
     region_groups: dict[str, list[tuple[str, str]]] = {}
     held: set[str] | None = set() if db is not None else None
-    validation_index = build_validation_index(dict(selected)) if db is not None else {}
+    validation_index = (
+        build_validation_index(dict(selected), single_build(standalone))
+        if db is not None else {}
+    )
     for emu_name, profile in sorted(selected):
         # Decided over what the pack keeps, as on the platform side: an
         # optional winner removed afterwards left its slot empty.
