@@ -148,6 +148,7 @@ def generate_get_page(platform_name: str) -> str:
         f"[{display}](../platforms/{platform_name}.md#install): the folder, "
         "and how to run the command on the device",
         "[All installer options](../wiki/installer.md)",
+        "[Another setup](index.md)",
     ])
     return "\n".join(lines)
 
