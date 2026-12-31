@@ -19,10 +19,16 @@ _ROM_ENTRY_RE = re.compile(
     r'\{\s*"([^"]+)"\s*,\s*(0x[\da-fA-F]+|\d+)\s*,\s*(0x[\da-fA-F]+)\s*,\s*([^}]+)\}',
 )
 
+# A driver struct is not always named BurnDrv<set> (d_spectrum.cpp:
+# ``struct BurnDriver BurnSpecSpectrumBIOS``).
 _BURN_DRIVER_RE = re.compile(
-    r"struct\s+BurnDriver\s+BurnDrv(\w+)\s*=\s*\{(.*?)\};",
+    r"struct\s+BurnDriver\s+\w+\s*=\s*\{(.*?)\};",
     re.DOTALL,
 )
+
+# A RomDesc row that is a macro name (d_zn.cpp: ``coh3002tRomDesc[] = {
+# GNET_BIOS_ROMS };``): the ROMs are in its ``#define``.
+_MACRO_ROW_RE = re.compile(r"^[ \t]*([A-Za-z_]\w*)[ \t]*$", re.MULTILINE)
 
 # The first three fields of a BurnDriver: name, parent, board ROM.
 _DRIVER_HEAD_RE = re.compile(r'\s*("[^"]*"|NULL)\s*,\s*("[^"]*"|NULL)\s*,\s*("[^"]*"|NULL)')
@@ -61,7 +67,7 @@ def find_bios_sets(source: str, filename: str) -> dict[str, dict]:
     zipped_boards: set[str] = set()
 
     for match in _BURN_DRIVER_RE.finditer(source):
-        body = match.group(2)
+        body = match.group(1)
         head = _DRIVER_HEAD_RE.match(body)
         fields = _ZIP_AND_ROMS_RE.search(body)
         own_zip = fields is not None and fields.group(1) != "NULL"
@@ -87,11 +93,23 @@ def find_bios_sets(source: str, filename: str) -> dict[str, dict]:
     }
 
 
+def _macro_text(source: str, name: str) -> str:
+    """The replacement text of an object-like ``#define``, continuation
+    lines included, empty when the source defines no such macro."""
+    match = re.search(
+        r"^[ \t]*#[ \t]*define[ \t]+" + re.escape(name) + r"\b((?:.*\\\r?\n)*.*)$",
+        source,
+        re.MULTILINE,
+    )
+    return match.group(1) if match else ""
+
+
 def parse_rom_info(source: str, set_name: str) -> list[dict]:
     """Parse a BurnRomInfo array for the given set name.
 
     Returns a list of dicts with keys: name, size, crc32.
-    Sentinel entries (empty name) are skipped.
+    Sentinel entries (empty name) are skipped. A row that is a macro name
+    is read from the macro's definition.
     """
     pattern = re.compile(
         r"static\s+struct\s+BurnRomInfo\s+"
@@ -103,7 +121,7 @@ def parse_rom_info(source: str, set_name: str) -> list[dict]:
     if not match:
         return []
 
-    body = match.group(1)
+    body = _MACRO_ROW_RE.sub(lambda row: _macro_text(source, row.group(1)), match.group(1))
     roms: list[dict] = []
 
     for entry in _ROM_ENTRY_RE.finditer(body):

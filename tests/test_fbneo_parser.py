@@ -130,6 +130,46 @@ struct BurnDriver BurnDrvngpc_bakumats = {
 };
 """
 
+# d_spectrum.cpp: the driver struct is not named BurnDrv<set>.
+SPECTRUM_FIXTURE = """\
+static struct BurnRomInfo Spec128RomDesc[] = {
+	{ "zx128_0.rom",   0x04000, 0xe76799d2, BRF_BIOS },
+	{ "zx128_1.rom",   0x04000, 0xb96a36be, BRF_BIOS },
+};
+
+struct BurnDriver BurnSpecSpec128BIOS = {
+	"spec_spec128", NULL, NULL, NULL, "1986",
+	"ZX Spectrum 128 BIOS\\0", "BIOS Only", "Sinclair Research Limited", "ZX Spectrum",
+	NULL, NULL, NULL, NULL,
+	BDF_BOARDROM, 0, HARDWARE_SPECTRUM, GBF_BIOS, 0,
+	SpectrumGetZipName, Spec128RomInfo, Spec128RomName, NULL, NULL, NULL, NULL, SpecInputInfo, SpecDIPInfo,
+	Spec128KInit, SpecExit, SpecFrame, SpecDraw, SpecScan,
+	&SpecRecalc, 0x10, 288, 224, 4, 3
+};
+"""
+
+# d_zn.cpp: the board's ROM list is a macro.
+GNET_FIXTURE = """\
+#define GNET_BIOS_ROMS \\
+	{ "m534002c-60.ic353",	0x080000, 0x03967fa7, BRF_BIOS | BRF_ESS }, \\
+	{ "tt10.ic652",		0x000008, 0x235510b1, BRF_BIOS | BRF_ESS }, \\
+	{ "f35-01_m27c800.bin",	0x100000, 0x6225ec11, BRF_BIOS | BRF_OPT },
+
+static struct BurnRomInfo coh3002tRomDesc[] = {
+	GNET_BIOS_ROMS
+};
+
+struct BurnDriver BurnDrvCoh3002t = {
+	"coh3002t", NULL, NULL, NULL, "1998",
+	"Taito G-NET\\0", "BIOS only", "Taito", "Taito G-NET",
+	NULL, NULL, NULL, NULL,
+	BDF_BOARDROM, 0, HARDWARE_SONY_PSX_ARCADE, GBF_BIOS, 0,
+	NULL, coh3002tRomInfo, coh3002tRomName, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, 0x8000,
+	640, 480, 4, 3
+};
+"""
+
 
 class TestZipName(unittest.TestCase):
     def test_cuts_the_system_prefix(self) -> None:
@@ -167,6 +207,12 @@ class TestFindBiosSets(unittest.TestCase):
     def test_source_line_positive(self) -> None:
         result = find_bios_sets(NEOGEO_FIXTURE, "d_neogeo.cpp")
         self.assertGreater(result["neogeo"]["source_line"], 0)
+
+    def test_driver_struct_with_its_own_name(self) -> None:
+        result = find_bios_sets(SPECTRUM_FIXTURE, "d_spectrum.cpp")
+        self.assertEqual(list(result), ["spec128"])
+        self.assertEqual(result["spec128"]["rom_desc"], "Spec128")
+        self.assertEqual(result["spec128"]["source_line"], 6)
 
 
 class TestParseRomInfo(unittest.TestCase):
@@ -215,6 +261,27 @@ class TestParseRomInfo(unittest.TestCase):
         roms = parse_rom_info(NEOGEO_FIXTURE, "nonexistent")
         self.assertEqual(roms, [])
 
+    def test_macro_row_reads_the_macro(self) -> None:
+        roms = parse_rom_info(GNET_FIXTURE, "coh3002t")
+        self.assertEqual(
+            [(r["name"], r["size"], r["crc32"]) for r in roms],
+            [
+                ("m534002c-60.ic353", 0x80000, "03967fa7"),
+                ("tt10.ic652", 8, "235510b1"),
+                ("f35-01_m27c800.bin", 0x100000, "6225ec11"),
+            ],
+        )
+
+    def test_macro_row_keeps_the_rows_after_it(self) -> None:
+        row = '\t{ "tt16.u17", 0x000008, 0x6bb167b3, BRF_BIOS | BRF_ESS },\n'
+        source = GNET_FIXTURE.replace("\tGNET_BIOS_ROMS\n", "\tGNET_BIOS_ROMS\n" + row)
+        roms = parse_rom_info(source, "coh3002t")
+        self.assertEqual([r["name"] for r in roms][-2:], ["f35-01_m27c800.bin", "tt16.u17"])
+
+    def test_row_naming_no_macro_is_dropped(self) -> None:
+        source = GNET_FIXTURE.replace("#define GNET_BIOS_ROMS", "#define OTHER_ROMS")
+        self.assertEqual(parse_rom_info(source, "coh3002t"), [])
+
 
 class TestParseSourceTree(unittest.TestCase):
     def test_walks_drv_directory(self) -> None:
@@ -249,6 +316,16 @@ class TestParseSourceTree(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             result = parse_fbneo_source_tree(tmpdir)
             self.assertEqual(result, {})
+
+    def test_board_whose_rom_list_is_a_macro(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            drv_dir = Path(tmpdir) / "src" / "burn" / "drv" / "pst90s"
+            drv_dir.mkdir(parents=True)
+            (drv_dir / "d_zn.cpp").write_text(GNET_FIXTURE)
+
+            result = parse_fbneo_source_tree(tmpdir)
+            self.assertEqual(list(result), ["coh3002t"])
+            self.assertEqual(len(result["coh3002t"]["roms"]), 3)
 
     def test_multiple_sets(self) -> None:
         combined = NEOGEO_FIXTURE + "\n" + PGM_FIXTURE
