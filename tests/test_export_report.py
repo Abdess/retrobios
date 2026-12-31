@@ -308,9 +308,13 @@ _HASH_KINDS = {
 
 def _norm(value: object) -> str | None:
     """A value as the frontend reads it: a list split on commas, each value
-    stripped, so the layout of a wrapped attribute is not a change."""
+    stripped, so the layout of a wrapped attribute is not a change. The
+    report states several accepted hashes as a list, the file as one
+    comma-separated attribute."""
     if value in (None, ""):
         return None
+    if isinstance(value, (list, tuple)):
+        value = ",".join(str(v) for v in value)
     return ",".join(v.strip() for v in str(value).casefold().split(","))
 
 
