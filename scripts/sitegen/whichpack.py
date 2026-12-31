@@ -156,6 +156,8 @@ IOS_DEVICES = ("iPhone", "iPad", "iOS", "Delta", "Provenance")
 # The same names as which-pack's search terms, the section's meta field
 # alone leaving "ios" unanswered.
 IOS_TERMS = tuple(name.lower() for name in IOS_DEVICES)
+# The question the page answers, in the words typed for it.
+FOLDER_TERMS = ("where do bios files go", "bios folder", "where to put bios files")
 
 
 def ios_section() -> list[str]:
@@ -202,7 +204,7 @@ def generate_which_pack() -> str:
                           f"With Python 3.8 or newer, `{PACKAGE_COMMAND}` does the same.", ""]
     lines = [
         "---",
-        f"terms: {', '.join(IOS_TERMS)}",
+        f"terms: {', '.join((*FOLDER_TERMS, *IOS_TERMS))}",
         "---",
         "",
         "# Get the files",
