@@ -307,9 +307,12 @@ def _visible_words(page: str) -> int:
 # measured after the change plus 5 %, never above the largest before it.
 # Before: MAME parts 16,680, long emulator pages 14,396 (groovymame),
 # wanted lists 346 (tosec). After: 1,612, 2,000 (yaps2), 118.
+# FinalBurn Neo's profile names 220 files since 2026-12-31 (166 before: the
+# CD system cards, the Mega-CD and PlayStation BIOS), the most a page holds
+# before its cards move to parts: 2,486 words.
 VISIBLE_CEILINGS = {
     "emulator card parts": (r"emulators/[a-z0-9-]+-files-\d+$", 1_693),
-    "long emulator pages": (r"emulators/(groovymame|yaps2|bizhawk|bluemsx|fbneo)$", 2_100),
+    "long emulator pages": (r"emulators/(groovymame|yaps2|bizhawk|bluemsx|fbneo)$", 2_610),
     "wanted lists": (r"provenance-[a-z-]+$", 124),
 }
 

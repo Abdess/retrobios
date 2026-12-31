@@ -242,8 +242,17 @@ class NothingIsLost(unittest.TestCase):
 # its Neo Geo row names the emulators that read the set (AdvanceMAME,
 # FinalBurn Neo, Geolith, MAME) beside FB Alpha 2012, the only one it named
 # while the platforms' snk-neogeo met no profile id.
-PAGE_CEILINGS = {"batocera": 2433, "amberelec": 1311, "romm": 1607, "retroarch": 2192}
-MAIN_PAGE_CEILING = 2459
+# The lists refreshed on 2026-12-31 name more systems, each a row of the
+# overview and a heading: RetroArch's System.dat went from 533 to 644 files
+# (FM Towns, Xbox, 32X, PlayStation 3, Vita, PocketStation, Super A'Can,
+# Game.com, NUON, the Wenquxing dictionaries: 2,428 words), RetroBat 8.4.1
+# lists 108 systems for 90 (2,837, the largest main page), Batocera 44 adds
+# Namco System 22 and 246 and the SAM Coupe (2,489), and FinalBurn Neo is
+# named for the Mega-CD and the PlayStation (AmberELEC 1,315, RomM 1,609).
+# A page whose release pack was built from the list before says so in one
+# line. Measured on the built site of that day.
+PAGE_CEILINGS = {"batocera": 2489, "amberelec": 1315, "romm": 1609, "retroarch": 2428}
+MAIN_PAGE_CEILING = 2837
 PART_PAGE_CEILING = 2219
 
 _SITE = REPO_ROOT / "website" / "dist" / "platforms"
@@ -304,7 +313,10 @@ BEFORE_WEIGHT = {
     # Starlight 0.43 draws the three theme icons inside each of the two theme
     # menus, where 0.42 kept one shared template: 879 bytes a page, 1,409,900
     # bytes on the built site of 2026-12-30.
-    "batocera": (13, 18_854, 1_409_900),
+    # Batocera 44 (2026-12-31): the Coleco Adam's files moved to a part page
+    # of their own, 14 pages, 16,794 elements and 1,480,952 bytes on the
+    # built site of that day.
+    "batocera": (14, 18_854, 1_480_952),
     # AmberELEC's MSX files cite the fMSX ROM loader since 2026-11-11 (fMSX
     # named 82 times instead of 28, the same 295 files): the section moved
     # to a part page of its own, 2 pages, 7,160 elements and 545,681 bytes
@@ -322,8 +334,10 @@ BEFORE_WEIGHT = {
     # deployed from 3effc4a04.
     # Starlight 0.43: 879 bytes a page for the theme icons, and 28 on a page
     # with tabs, whose restore script is indented one level deeper: 548,499
-    # bytes on the built site of 2026-12-30.
-    "amberelec": (2, 7_928, 548_499),
+    # bytes on the built site of 2026-12-30. FinalBurn Neo named for the
+    # Mega-CD and the PlayStation: 548,730 bytes on the built site of
+    # 2026-12-31.
+    "amberelec": (2, 7_928, 548_730),
     # RomM's PS2 page names scph10000.bin, the label LRPS2 reads through
     # RetroDECK's pcsx2_bios option, beside SCPH-10000.bin since 2026-11-13:
     # 572,528 bytes on the built site of that day. The "Wanted files" link
@@ -336,7 +350,11 @@ BEFORE_WEIGHT = {
     # deployed from 3effc4a04.
     # Starlight 0.43, 879 bytes a page for the theme icons: 574,722 bytes on
     # the built site of 2026-12-30.
-    "romm": (2, 9_561, 574_722),
+    # RomM 5.5.2 (2026-12-31): the arcade sets are listed under the romset
+    # folders fbneo, fba and mame too (383 to 410 entries), and the ZX
+    # Spectrum files moved to a part page: 3 pages, 9,782 elements and
+    # 638,285 bytes on the built site of that day.
+    "romm": (3, 9_782, 638_285),
     # RetroArch's MSX files cite the fMSX ROM loader and its ScummVM files
     # the readers of each data file since 2026-11-11 (46,737 and 9,275 bytes
     # more): 1,433,702 bytes on the built site of 964875572. Its PS2 page
@@ -352,7 +370,11 @@ BEFORE_WEIGHT = {
     # Starlight 0.43, 879 bytes a page for the theme icons and 28 for the tabs
     # script of the platform page: 1,447,606 bytes on the built site of
     # 2026-12-30.
-    "retroarch": (14, 21_503, 1_447_606),
+    # System.dat of 2026-12-31 lists 644 files for 533, and each file names
+    # the cores profiled since: the ColecoVision, DOS, FM Towns, Game Boy
+    # and Game Boy Color files moved to part pages, 20 pages, 22,827
+    # elements and 1,946,174 bytes on the built site of that day.
+    "retroarch": (20, 22_827, 1_946_174),
 }
 
 
