@@ -3,8 +3,8 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/quasi88-libretro"
 upstream: "https://www.retropc.net/showzoh/quasi88/"
-profiled_date: "2026-03-29"
-source_commit: "7884be5277776a5d8c4fdc4e574e9b5b589945c9"
+profiled_date: "2026-12-31"
+source_commit: "f1a4c794db12206c8b399e95b3a4285ca3a05443"
 core_version: "0.6.4"
 version_basis:
   kind: file
@@ -21,13 +21,14 @@ systems:
 # Includes pseudo-BIOS (pbios_n88, pbios_disk) by cisc compiled into the core.
 # With pseudo-BIOS, some disk-based games boot but compatibility is limited.
 #
-# ROM search order (src/LIBRETRO/libretro.c:977-1024):
+# ROM search order (src/LIBRETRO/libretro.c:1102-1148):
 #   1. <download_dir>/<filename>
 #   2. <system_dir>/quasi88/<filename>
 #   3. <system_dir>/<filename>
-#   Each ROM entry has up to 4 alternate filenames tried in order.
+#   Each ROM entry has up to 4 alternate filenames. Each name is tried in all
+#   three places before the next one, and the first that reads is taken.
 #
-# ROM loading (src/LIBRETRO/libretro.c:1083-1127):
+# ROM loading (src/LIBRETRO/libretro.c:1206-1250):
 #   N88.ROM and DISK.ROM have pseudo-BIOS fallback if missing.
 #   All other ROMs are loaded silently if present, ignored if absent.
 #
@@ -40,9 +41,9 @@ systems:
 # When missing, the core uses built-in fonts (font.h) or kanji ROM glyphs.
 #
 # Upstream supports 2HD disk ROM (8 KB) via src/memory.c:356-368.
-# The libretro port reads only 2 KB (2D type) at src/LIBRETRO/libretro.c:1085.
+# The libretro port reads only 2 KB (2D type) at src/LIBRETRO/libretro.c:1208.
 #
-# font.rom divergence: src/LIBRETRO/libretro.c:1099-1104 loads 0x1000 bytes then
+# font.rom divergence: src/LIBRETRO/libretro.c:1222-1227 loads 0x1000 bytes then
 # overwrites the buffer with kanji ROM + built-in graph. The font.rom
 # data ends up unused. Upstream src/memory.c:427 loads FONT_SZ
 # (2048) and keeps the font data in the first half.
@@ -69,7 +70,7 @@ files:
     required: true
     hle_fallback: true
     note: "N88-BASIC main ROM (32 KB). Falls back to pseudo-BIOS if missing."
-    source_ref: "src/LIBRETRO/libretro.c:1083-1084"
+    source_ref: "src/LIBRETRO/libretro.c:1206-1207"
     aliases: ["N88.ROM"]
 
   - name: n88_0.rom
@@ -77,7 +78,7 @@ files:
     size: 8192
     required: true
     note: "N88-BASIC V2 extension ROM 0 (8 KB). Needed by most software."
-    source_ref: "src/LIBRETRO/libretro.c:1088"
+    source_ref: "src/LIBRETRO/libretro.c:1211"
     aliases: ["N88_0.ROM", "N88EXT0.ROM", "n88ext0.rom"]
 
   - name: n88_1.rom
@@ -85,7 +86,7 @@ files:
     size: 8192
     required: false
     note: "N88-BASIC V1H extension ROM 1 (8 KB). For V1 High-speed mode."
-    source_ref: "src/LIBRETRO/libretro.c:1089"
+    source_ref: "src/LIBRETRO/libretro.c:1212"
     aliases: ["N88_1.ROM", "N88EXT1.ROM", "n88ext1.rom"]
 
   - name: n88_2.rom
@@ -93,7 +94,7 @@ files:
     size: 8192
     required: false
     note: "N88-BASIC V1S extension ROM 2 (8 KB). For V1 Standard mode."
-    source_ref: "src/LIBRETRO/libretro.c:1090"
+    source_ref: "src/LIBRETRO/libretro.c:1213"
     aliases: ["N88_2.ROM", "N88EXT2.ROM", "n88ext2.rom"]
 
   - name: n88_3.rom
@@ -101,7 +102,7 @@ files:
     size: 8192
     required: false
     note: "N88-BASIC extension ROM 3 (8 KB). Older V2 extension."
-    source_ref: "src/LIBRETRO/libretro.c:1091"
+    source_ref: "src/LIBRETRO/libretro.c:1214"
     aliases: ["N88_3.ROM", "N88EXT3.ROM", "n88ext3.rom"]
 
   - name: n88n.rom
@@ -109,7 +110,7 @@ files:
     size: 32768
     required: false
     note: "N-BASIC ROM (32 KB). For PC-8001 compatible N-BASIC mode."
-    source_ref: "src/LIBRETRO/libretro.c:1092"
+    source_ref: "src/LIBRETRO/libretro.c:1215"
     aliases: ["N88N.ROM", "N80.ROM", "n80.rom"]
 
   - name: n88sub.rom
@@ -118,7 +119,7 @@ files:
     required: false
     hle_fallback: true
     note: "Disk subsystem ROM (2 KB, 2D type). Falls back to pseudo-BIOS if missing."
-    source_ref: "src/LIBRETRO/libretro.c:120, 1085-1086"
+    source_ref: "src/LIBRETRO/libretro.c:121, 1208-1209"
     aliases: ["N88SUB.ROM", "DISK.ROM", "disk.rom"]
 
   - name: n88knj1.rom
@@ -126,7 +127,7 @@ files:
     size: 131072
     required: false
     note: "Kanji ROM level 1 (128 KB). Required for Japanese text display."
-    source_ref: "src/LIBRETRO/libretro.c:1093"
+    source_ref: "src/LIBRETRO/libretro.c:1216"
     aliases: ["N88KNJ1.ROM", "KANJI1.ROM", "kanji1.rom"]
 
   - name: n88knj2.rom
@@ -134,7 +135,7 @@ files:
     size: 131072
     required: false
     note: "Kanji ROM level 2 (128 KB). Extended kanji character set."
-    source_ref: "src/LIBRETRO/libretro.c:1094"
+    source_ref: "src/LIBRETRO/libretro.c:1217"
     aliases: ["N88KNJ2.ROM", "KANJI2.ROM", "kanji2.rom"]
 
   - name: n88jisho.rom
@@ -142,7 +143,7 @@ files:
     size: 524288
     required: false
     note: "Dictionary ROM (512 KB). Japanese dictionary lookup."
-    source_ref: "src/LIBRETRO/libretro.c:1095"
+    source_ref: "src/LIBRETRO/libretro.c:1218"
     aliases: ["N88JISHO.ROM", "JISYO.ROM", "jisyo.rom"]
 
   # Font ROMs (not in .info, core has built-in fallback via font.h)
@@ -153,7 +154,7 @@ files:
     required: false
     hle_fallback: true
     note: "ANK font ROM (2 KB). Falls back to built-in font or kanji ROM glyphs."
-    source_ref: "src/LIBRETRO/libretro.c:1099"
+    source_ref: "src/LIBRETRO/libretro.c:1222"
     aliases: ["FONT.ROM"]
 
   - name: font2.rom
@@ -162,7 +163,7 @@ files:
     required: false
     hle_fallback: true
     note: "Second font ROM (up to 4 KB). Falls back to built-in ANH font."
-    source_ref: "src/LIBRETRO/libretro.c:1109"
+    source_ref: "src/LIBRETRO/libretro.c:1232"
     aliases: ["FONT2.ROM"]
 
   - name: font3.rom
@@ -171,5 +172,5 @@ files:
     required: false
     hle_fallback: true
     note: "Third font ROM (up to 4 KB). Zeroed out if missing."
-    source_ref: "src/LIBRETRO/libretro.c:1121"
+    source_ref: "src/LIBRETRO/libretro.c:1244"
     aliases: ["FONT3.ROM"]

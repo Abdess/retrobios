@@ -2,10 +2,10 @@ emulator: NP2kai
 type: libretro
 core_classification: enhanced_fork
 source: "https://github.com/libretro/NP2kai"
-upstream: "https://github.com/AZO234/NP2kai"
-profiled_date: "2026-03-24"
-source_commit: "1ea561cd7fd62b33f4e7b3f1c2e30fc3e6089f28"
-upstream_commit: "5d47f3a04b0b8ea78f625eeec354ac132c80df06"
+upstream: "https://github.com/AZO234/NP2kai/tree/master"
+profiled_date: "2026-12-31"
+source_commit: "1f9d90c521670ad9dc1df170786f0b854eab8815"
+upstream_commit: "253ef651c9d5d8f6d11f9cc7326b4f05ce5c9ce4"
 core_version: "0.86"
 version_basis:
   kind: file
@@ -18,18 +18,18 @@ systems: [pc-98]
 # NP2kai is a PC-9801/9821 emulator by AZO234, enhanced fork of Neko Project II
 # by Yui (original site: np2.yui.ne.jp). All files load from
 # <system>/np2kai/ subdirectory, set in retro_load_game()
-# (sdl/libretro/libretro.c:1800-1815). All getbiospath() calls resolve
+# (sdl/libretro/libretro.c:1805-1832). All getbiospath() calls resolve
 # relative to that directory.
 #
 # BIOS_SIMULATE is unconditionally #define'd (bios/bios.c:79), so the core
-# always has a built-in BIOS simulator. itf.rom loading (bios.c:579) is dead
-# code behind #else of this define and is never executed.
+# always has a built-in BIOS simulator. itf.rom loading (bios/bios.c:579) is
+# dead code behind #else of this define and is never executed.
 #
 # .info declares firmware_count=11. It does not list the IDE, SCSI, SASI,
-# PCI and GPIB ROMs or key.txt, and it lists itf.rom, which the core never
-# loads (see above).
+# PCI and GPIB ROMs, the PC-8801 fonts, timidity.cfg or key.txt, and it lists
+# itf.rom, which the core never loads (see above).
 #
-# The fmgen YM2608 rhythm engine (fmgen_opna.cpp:1415-1444) loads WAV files
+# The fmgen YM2608 rhythm engine (sound/fmgen/fmgen_opna.cpp:1415-1444) loads WAV files
 # with uppercase names (2608_BD.WAV), the built-in rhythm engine (rhythmc.c)
 # lowercase ones (2608_bd.wav), both from np2kai/. fmgen's 2608_RYM.WAV
 # fallback for the rim sample is opened without the directory.
@@ -37,7 +37,7 @@ systems: [pc-98]
 # Sound ROM has board-specific variants tried before the generic fallback:
 # sound26.rom (26K), sound86.rom (86), sound118.rom (118), soundSPB.rom
 # (Speak Board), soundMO.rom (MO), sound14.rom (14). Built as "sound" +
-# board name + ".rom" in soundrom.c:21-33.
+# board name + ".rom" in sound/soundrom.c:21-33.
 
 files:
   # -- Main BIOS ROM --
@@ -58,10 +58,12 @@ files:
     source_ref: "source bios/bios.c:440-447, source pccore.c:129, upstream common/strres.c:67"
 
   # -- Font file --
-  # Path set in libretro.c:1813 as "<system>/np2kai/font.bmp".
+  # Path set in sdl/libretro/libretro.c:1830 as "<system>/np2kai/font.bmp".
   # font_load() in font/font.c:125 detects type by extension:
   # .bmp/.BMP = PC98 format (fontpc98.c), FONT.ROM = V98 format (fontv98.c).
-  # Without any font file, fontdata_8 provides 8x8 ASCII only.
+  # Glyphs still missing then come from the PC-8801 KANJI1.ROM, KANJI2.ROM and
+  # PC88.FNT (font/font.c:196). Without any font file, fontdata_8 provides 8x8
+  # ASCII only.
   - name: "font.bmp"
     path: "np2kai/font.bmp"
     required: false
@@ -84,14 +86,50 @@ files:
       out. fontv98_read refuses a file shorter than 0x46800 bytes.
     source_ref: "source sdl/libretro/libretro.c:1830-1831, source font/font.c:194-195, source font/fontdata.c:13-14, source font/fontv98.c:8, 45-51"
 
+  - name: "KANJI1.ROM"
+    path: "np2kai/KANJI1.ROM"
+    min_size: 131072
+    validation: [size]
+    required: false
+    hle_fallback: true
+    note: >
+      PC-8801 first level kanji ROM, read after FONT.ROM for the ANK and
+      first level kanji glyphs still missing. A file shorter than 0x20000
+      bytes is ignored.
+    source_ref: "source font/font.c:196, source font/fontdata.c:9, source font/fontpc88.c:92-133"
+
+  - name: "KANJI2.ROM"
+    path: "np2kai/KANJI2.ROM"
+    min_size: 131072
+    validation: [size]
+    required: false
+    hle_fallback: true
+    note: >
+      PC-8801 second level kanji ROM, read for the second level kanji glyphs
+      still missing. A file shorter than 0x20000 bytes is ignored.
+    source_ref: "source font/font.c:196, source font/fontdata.c:10, source font/fontpc88.c:135-152"
+
+  - name: "PC88.FNT"
+    path: "np2kai/PC88.FNT"
+    min_size: 6144
+    validation: [size]
+    required: false
+    hle_fallback: true
+    note: >
+      PC-8801 ANK font, read for the ANK glyphs still missing, 0x1800 bytes.
+      A readable KANJI1.ROM supplies all three ANK blocks first, so the file
+      is opened only without it.
+    source_ref: "source font/font.c:196, source font/fontdata.c:8, source font/fontpc88.c:154-187"
+
   # -- Sound BIOS ROM --
-  # Loaded by soundrom_load() in soundrom.c:93-106 via loadsoundrom().
-  # Filename composed as "sound" + optional board name + ".rom" (soundrom.c:27-32).
+  # Loaded by soundrom_load() in sound/soundrom.c:93-106 via loadsoundrom().
+  # Filename composed as "sound" + optional board name + ".rom" (sound/soundrom.c:27-32).
   # Board-specific variants tried first, then sound.rom as fallback.
   # 16 KB (0x4000). Falls back to 9-byte defsoundrom[] stub.
   - name: "sound.rom"
     path: "np2kai/sound.rom"
-    size: 16384
+    min_size: 16384
+    validation: [size]
     required: false
     hle_fallback: true
     note: >
@@ -102,8 +140,8 @@ files:
     source_ref: "source sound/soundrom.c:15-16, 21-55, 93-106"
 
   # -- YM2608 OPNA rhythm samples --
-  # Two engines, two sets of names: the built-in rhythm engine (rhythmc.c:60-71)
-  # opens the lowercase files, fmgen (fmgen_opna.cpp:1415-1444, selected by the
+  # Two engines, two sets of names: the built-in rhythm engine (sound/rhythmc.c:60-71)
+  # opens the lowercase files, fmgen (sound/fmgen/fmgen_opna.cpp:1415-1444, selected by the
   # np2kai_usefmgen option) the uppercase ones. getbiospath() folds no case
   # (pccore.c:262-275), so a case-sensitive filesystem needs both sets.
   - name: "2608_bd.wav"
@@ -216,10 +254,11 @@ files:
     source_ref: "upstream cbus/scsiio.c:720-732"
 
   # -- SASI BIOS ROM --
-  # Loaded by sasiio.c:455. 4 KB (0x1000). Falls back to sasibios[] stub.
+  # Loaded by cbus/sasiio.c:455. 4 KB (0x1000). Falls back to sasibios[] stub.
   - name: "sasi.rom"
     path: "np2kai/sasi.rom"
-    size: 4096
+    min_size: 4096
+    validation: [size]
     required: false
     hle_fallback: true
     note: >
@@ -228,11 +267,12 @@ files:
     source_ref: "source cbus/sasiio.c:451-467"
 
   # -- PCI BIOS ROM --
-  # Loaded by pcidev.c:360-382. Tries pci.rom then bank0.bin.
+  # Loaded by io/pcidev.c:360-382. Tries pci.rom then bank0.bin.
   # 32 KB (0x8000). Falls back to built-in PCI BIOS simulation.
   - name: "pci.rom"
     path: "np2kai/pci.rom"
-    size: 32768
+    min_size: 32768
+    validation: [size]
     required: false
     hle_fallback: true
     aliases: ["bank0.bin"]
@@ -242,11 +282,12 @@ files:
     source_ref: "source io/pcidev.c:356-382"
 
   # -- GPIB BIOS ROM --
-  # Loaded by gpibio.c:327-356. 8 KB (0x2000). No built-in fallback:
+  # Loaded by cbus/gpibio.c:327-356. 8 KB (0x2000). No built-in fallback:
   # if missing, GPIB is disabled entirely (gpib.enable = 0).
   - name: "gpib.rom"
     path: "np2kai/gpib.rom"
-    size: 8192
+    min_size: 8192
+    validation: [size]
     required: false
     unsourceable: "never publicly dumped, GP-IB emulation is stub code (source comment: not implemented)"
     note: >
@@ -255,7 +296,7 @@ files:
     source_ref: "source cbus/gpibio.c:320-356"
 
   # -- Keyboard remapping config --
-  # Loaded by keystat_initialize() in keystat.c:43 via getbiospath().
+  # Loaded by keystat_initialize() in keystat.c:46 via getbiospath().
   # Plain text file mapping keyboard scancodes. If missing, default
   # built-in table is used.
   - name: "key.txt"
@@ -267,3 +308,18 @@ files:
       Keyboard remapping configuration (text file). User-created file
       for custom keyboard layout. The core uses built-in defaults if absent.
     source_ref: "upstream keystat.c:46, 116-151"
+
+  # -- VERMOUTH patch configuration --
+  # The sound setup builds the VERMOUTH MIDI module (sdl/soundmng.c:277), which
+  # opens timidity.cfg and every instrument it names. No caller plays through
+  # that module: MIDI output in sdl/cmmidi.c:883 uses vermouth_module, which the
+  # libretro branch of soundmng_create() never sets.
+  - name: "timidity.cfg"
+    path: "np2kai/timidity.cfg"
+    required: false
+    unsourceable: "user-written patch configuration, no default distributed in any NP2kai release"
+    note: >
+      TiMidity configuration naming the GUS patches of the VERMOUTH MIDI
+      module. The file is parsed when present, and the core produces no sound
+      from it.
+    source_ref: "source sdl/soundmng.c:275-278, source generic/cmver.c:387-402, source sound/vermouth/midimod.c:355-377, 455-456"

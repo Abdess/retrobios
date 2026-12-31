@@ -3,8 +3,8 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/fmsx-libretro"
 upstream: "https://fms.komkon.org/fMSX/"
-profiled_date: "2026-03-23"
-source_commit: "4de11755ce4f196ac1c8a7bb20bb4eccbc87a7d4"
+profiled_date: "2026-12-31"
+source_commit: "5c468ef2972ae74f20b14e9840f470f3e977b0ca"
 core_version: "6.0"
 version_basis:
   kind: file
@@ -26,21 +26,21 @@ systems:
 #   before calling LoadROM(). All BIOS files must be placed directly in the
 #   system directory root (no subdirectories).
 #
-# Model selection (libretro.c:731-757):
-#   Core option "fmsx_machine_type" picks MSX1/MSX2/MSX2+. Default is MSX2+.
+# Model selection (libretro.c:864-897):
+#   Core option "fmsx_mode" picks MSX1/MSX2/MSX2+. Default is MSX2+.
 #   MSX1 loads MSX.ROM (32 KB main BIOS).
 #   MSX2 loads MSX2.ROM (32 KB) + MSX2EXT.ROM (16 KB extension).
 #   MSX2+ loads MSX2P.ROM (32 KB) + MSX2PEXT.ROM (16 KB extension).
 #
-# Disk support (fMSX/MSX.c:780):
+# Disk support (fMSX/MSX.c:775-788):
 #   DISK.ROM is loaded when "fmsx_simbdos" option is enabled (MSX_PATCHBDOS).
 #   Without it, .dsk files won't boot. The core shows a warning if DISK.ROM
 #   is missing when loading disk content.
 #
-# Optional ROMs (fMSX/MSX.c:526-582):
+# Optional ROMs (fMSX/MSX.c:531-589):
 #   KANJI.ROM - Kanji font (128 KB), loaded unconditionally if present
 #   FMPAC.ROM - FM-PAC cartridge (64 KB), loaded into first free slot
-#   MSXDOS2.ROM - MSX-DOS 2 (64 KB), loaded when "fmsx_dos2" enabled and MSX2+
+#   MSXDOS2.ROM - MSX-DOS 2 (64 KB), loaded when "fmsx_dos2" enabled and MSX2/MSX2+
 #   PAINTER.ROM - Paint utility (64 KB), loaded for MSX2/MSX2+
 #   RS232.ROM - RS-232C serial (16 KB + 256 B), loaded into slot 3:3
 #   GMASTER2.ROM - Konami GameMaster2 cart, loaded when "fmsx_game_master" enabled
@@ -71,7 +71,7 @@ files:
     required: true
     system: msx
     note: "MSX1 main BIOS (32 KB). Loaded for MSX1 model (fMSX/MSX.c:697)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 697, 2810-2831"
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 697, 2836-2859"
 
   # -- MSX2 BIOS --
 
@@ -83,7 +83,7 @@ files:
     required: true
     system: msx2
     note: "MSX2 main BIOS (32 KB). Loaded for MSX2 model (fMSX/MSX.c:713)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 713, 2810-2831"
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 713, 2836-2859"
 
   - name: MSX2EXT.ROM
     installed_on: [recalbox]
@@ -93,7 +93,7 @@ files:
     required: true
     system: msx2
     note: "MSX2 extension BIOS (16 KB). Loaded alongside MSX2.ROM (fMSX/MSX.c:714)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 714, 2810-2831"
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 714, 2836-2859"
 
   # -- MSX2+ BIOS (default model) --
 
@@ -105,7 +105,7 @@ files:
     required: true
     system: msx2plus
     note: "MSX2+ main BIOS (32 KB). Loaded for MSX2+ model, the default (fMSX/MSX.c:735)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 735, 2810-2831"
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 735, 2836-2859"
 
   - name: MSX2PEXT.ROM
     installed_on: [recalbox]
@@ -115,7 +115,7 @@ files:
     required: true
     system: msx2plus
     note: "MSX2+ extension BIOS (16 KB). Loaded alongside MSX2P.ROM (fMSX/MSX.c:736)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 736, 2810-2831"
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 736, 2836-2859"
 
   # -- Disk support --
 
@@ -126,7 +126,7 @@ files:
     sha1: 032cb1c1c75b9a191fa1230978971698d9d2a17f
     required: false
     note: "Disk controller BIOS (16 KB). Needed for .dsk content. Enable 'Simulate DiskROM' option (fMSX/MSX.c:784)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 784, 2810-2831"
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 784, 2836-2859"
 
   # -- Optional expansion ROMs --
 
@@ -136,8 +136,8 @@ files:
     md5: 6f69cc8b5ed761b03afd78000dfb0e19
     sha1: 9d789166e3caf28e4742fe933d962e99618c633d
     required: false
-    note: "FM-PAC cartridge ROM (64 KB, YM2413 FM synthesis). Auto-loaded into first free slot (fMSX/MSX.c:561)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 561, 2875-2890"
+    note: "FM-PAC cartridge ROM (64 KB, YM2413 FM synthesis). Auto-loaded into first free slot (fMSX/MSX.c:568)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 568, 2905-2920, 2981"
 
   - name: KANJI.ROM
     installed_on: [recalbox]
@@ -145,8 +145,8 @@ files:
     md5: febe8782b466d7c3b16de6d104826b34
     sha1: 84a645becec0a25d3ab7a909cde1b242699a8662
     required: false
-    note: "Kanji font ROM (128 KB). Auto-loaded if present, no option needed (fMSX/MSX.c:534)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 534, 2810-2831"
+    note: "Kanji font ROM (128 KB). Auto-loaded if present, no option needed (fMSX/MSX.c:541)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 541, 2836-2859"
 
   - name: MSXDOS2.ROM
     installed_on: [recalbox]
@@ -154,8 +154,8 @@ files:
     md5: 6418d091cd6907bbcf940324339e43bb
     sha1: c36c9e0f96738a340381e23b4f97245388801a46
     required: false
-    note: "MSX-DOS 2 ROM (64 KB). Loaded when 'fmsx_dos2' option enabled and model is MSX2 or MSX2+ (fMSX/MSX.c:549)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 549, 2875-2890"
+    note: "MSX-DOS 2 ROM (64 KB). Loaded when 'fmsx_dos2' option enabled and model is MSX2 or MSX2+ (fMSX/MSX.c:556)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 556, 2905-2920, 2981"
 
   - name: PAINTER.ROM
     installed_on: [recalbox]
@@ -163,8 +163,8 @@ files:
     md5: 403cdea1cbd2bb24fae506941f8f655e
     sha1: 7fd2a28c4fdaeb140f3c8c8fb90271b1472c97b9
     required: false
-    note: "Paint utility ROM (64 KB). Auto-loaded for MSX2 and MSX2+ models (fMSX/MSX.c:556)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 556, 2875-2890"
+    note: "Paint utility ROM (64 KB). Auto-loaded for MSX2 and MSX2+ models (fMSX/MSX.c:563)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 563, 2905-2920, 2981"
 
   - name: RS232.ROM
     installed_on: [recalbox]
@@ -172,27 +172,30 @@ files:
     md5: 279efd1eae0d358eecd4edc7d9adedf3
     sha1: 7aec0134ad6a5177f4056fcb6047083e8e00529b
     required: false
-    note: "RS-232C serial interface ROM (16 KB + 256 B). Loaded into slot 3:3 (fMSX/MSX.c:537)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 537, 2810-2831"
+    note: "RS-232C serial interface ROM (16 KB + 256 B). Loaded into slot 3:3 (fMSX/MSX.c:544)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 544, 2836-2859"
 
   # -- GameMaster (not bundled, requires core option) --
 
   - name: GMASTER2.ROM
     required: false
     bundled: false
-    note: "Konami GameMaster2 cartridge ROM. Loaded when 'fmsx_game_master' option enabled (fMSX/MSX.c:580)."
+    note: "Konami GameMaster2 cartridge ROM. Loaded when 'fmsx_game_master' option enabled (fMSX/MSX.c:584)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 584, 2905-2920, 2981"
 
   - name: GMASTER.ROM
     required: false
     bundled: false
-    note: "Konami GameMaster cartridge ROM. Fallback if GMASTER2.ROM is missing (fMSX/MSX.c:584)."
+    note: "Konami GameMaster cartridge ROM. Fallback if GMASTER2.ROM is missing (fMSX/MSX.c:588)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 588, 2905-2920, 2981"
 
   # -- CMOS persistence (auto-generated, not a BIOS) --
 
   - name: CMOS.ROM
     required: false
     bundled: false
-    note: "RTC/CMOS settings. Auto-saved by the core on exit, auto-loaded on start (fMSX/MSX.c:530)."
+    note: "RTC/CMOS settings. Auto-saved by the core on exit, auto-loaded on start (fMSX/MSX.c:536)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 536, 623-633, 2836-2859"
 
   # -- Text fonts (selectable via fmsx_font core option) --
 
@@ -200,43 +203,43 @@ files:
     installed_on: [recalbox]
     required: false
     md5: 85b38e4128bbc300e675f55b278683a8
-    note: "Default text font. Loaded by LoadFNT() (fMSX/MSX.c:527). Same content as CYRILLIC.FNT."
-    source_ref: "libretro.c:955-963, 1186, 1547, fMSX/MSX.c:523-527, 2787-2794"
+    note: "Default text font. Loaded by LoadFNT() (fMSX/MSX.c:533). Same content as CYRILLIC.FNT."
+    source_ref: "libretro.c:1094-1102, 1327, 1725, fMSX/MSX.c:529-533, 2813-2820"
 
   - name: ITALIC.FNT
     installed_on: [recalbox]
     required: false
     md5: c83e50e9f33b8dd893c414691822740d
     note: "Italic text font."
-    source_ref: "libretro.c:955-963, 1186, 1547, fMSX/MSX.c:523-527, 2787-2794"
+    source_ref: "libretro.c:1094-1102, 1327, 1725, fMSX/MSX.c:529-533, 2813-2820"
 
   - name: INTERNAT.FNT
     installed_on: [recalbox]
     required: false
     md5: ac4f4a90c1b1887db48ded39c9d9c847
     note: "International text font."
-    source_ref: "libretro.c:955-963, 1186, 1547, fMSX/MSX.c:523-527, 2787-2794"
+    source_ref: "libretro.c:1094-1102, 1327, 1725, fMSX/MSX.c:529-533, 2813-2820"
 
   - name: CYRILLIC.FNT
     installed_on: [recalbox]
     required: false
     md5: 85b38e4128bbc300e675f55b278683a8
     note: "Cyrillic text font. Same content as DEFAULT.FNT."
-    source_ref: "libretro.c:955-963, 1186, 1547, fMSX/MSX.c:523-527, 2787-2794"
+    source_ref: "libretro.c:1094-1102, 1327, 1725, fMSX/MSX.c:529-533, 2813-2820"
 
   - name: KOREAN.FNT
     installed_on: [recalbox]
     required: false
     md5: 73291e76638a2f5aa2eceb843df468f4
     note: "Korean text font."
-    source_ref: "libretro.c:955-963, 1186, 1547, fMSX/MSX.c:523-527, 2787-2794"
+    source_ref: "libretro.c:1094-1102, 1327, 1725, fMSX/MSX.c:529-533, 2813-2820"
 
   - name: JAPANESE.FNT
     installed_on: [recalbox]
     required: false
     md5: aa28f0703b951a6be8df3e28e20d263d
     note: "Japanese text font."
-    source_ref: "libretro.c:955-963, 1186, 1547, fMSX/MSX.c:523-527, 2787-2794"
+    source_ref: "libretro.c:1094-1102, 1327, 1725, fMSX/MSX.c:529-533, 2813-2820"
 
   # -- Cartridge identification database --
 
@@ -244,12 +247,12 @@ files:
     required: false
     bundled: false
     unsourceable: "no fMSX release examined ships one, and the mapper database the author distributes is CARTS.SHA"
-    source_ref: "fMSX/MSX.c:2697-2713"
+    source_ref: "fMSX/MSX.c:2724-2739"
     note: "Mapper database opened in the system directory before CARTS.SHA. Each line holds the sum of the ROM bytes as eight hexadecimal digits and a mapper number (%08X %d). A matching line sets the mapper and CARTS.SHA is not read."
 
   - name: CARTS.SHA
     installed_on: [recalbox, retropie]
     required: false
     md5: 74b0f217fa0e2b8bb5a2f8e2ecc69da3
-    note: "SHA1 database for cartridge identification and mapper detection. Read when CARTS.CRC is absent or holds no matching line (fMSX/MSX.c:2716)."
-    source_ref: "libretro.c:1186, fMSX/MSX.c:523, 2716"
+    note: "SHA1 database for cartridge identification and mapper detection. Read when CARTS.CRC is absent or holds no matching line (fMSX/MSX.c:2742)."
+    source_ref: "libretro.c:1327, fMSX/MSX.c:529, 2742"

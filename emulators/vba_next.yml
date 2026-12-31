@@ -3,9 +3,9 @@ type: libretro
 core_classification: frozen_snapshot
 source: "https://github.com/libretro/vba-next"
 upstream: "https://github.com/visualboyadvance-m/visualboyadvance-m"
-upstream_commit: "46cc9f6bda114737e99304a4bd8427c038e63084"
-profiled_date: "2026-03-25"
-source_commit: "788192f215ad0a1413f1625b40ebba3423fa0ade"
+upstream_commit: "fdd801a16605b0461fc6599db03e1c856df105cd"
+profiled_date: "2026-12-31"
+source_commit: "3bab02be00131526142149e9267e720576ef186b"
 core_version: "v1.0.2"
 version_basis:
   kind: file
@@ -21,29 +21,31 @@ systems:
 notes: |
   Frozen snapshot of VBA-M circa 2011, optimized for libretro by Squarepusher.
 
-  Built-in HLE BIOS (myROM array, src/gba.c:8930) handles all standard SWI
+  Built-in HLE BIOS (myROM array, src/gba.c:8346) handles all standard SWI
   calls. No external BIOS file needed for most games.
 
   BIOS loading gated by HAVE_HLE_BIOS (build/Makefile.common:3) and core option
   vbanext_bios (default: enabled). When enabled, retro_init resolves gba_bios.bin
   in system_dir (libretro/libretro.c:213-218). CPUInit loads via utilLoad(),
-  validates size == 0x4000, sets useBios = true (src/gba.c:12943-12950). On
-  failure, myROM is memcpy'd as HLE fallback (src/gba.c:12954-12956).
+  which reads at most 0x4000 bytes (src/gba.c:8965-8980), and sets
+  useBios = true when all 0x4000 were read (src/gba.c:11102-11111). On
+  failure, myROM is memcpy'd as HLE fallback (src/gba.c:11113-11115).
 
   With real BIOS, execution starts at 0x00000000 (BIOS entry point). Without,
   jumps to 0x08000000 (ROM entry), skipping boot animation
-  (src/gba.c:13134-13151).
+  (src/gba.c:11298-11315).
 
-  Upstream VBA-M CPUInit (src/core/gba/gba.cpp:5152-5180) is functionally
-  identical. No divergences in BIOS handling.
+  Upstream VBA-M CPUInit (src/core/gba/gba.cpp:4906-4942) applies the same
+  0x4000 test, and patches its built-in BIOS with multiboot and BIOS call code
+  that this core does not carry.
 
 files:
   - name: gba_bios.bin
     system: nintendo-gba
     required: false
     hle_fallback: true
-    size: 16384
+    min_size: 16384
     validation: [size]
     description: "GBA BIOS"
     note: "Optional. HLE replacement handles all standard SWI calls. Real BIOS adds startup logo and may improve edge-case accuracy."
-    source_ref: "source libretro/libretro.c:213-218, source src/gba.c:12954-12963"
+    source_ref: "source libretro/libretro.c:213-218, source src/gba.c:8965-8980, 11102-11115"
