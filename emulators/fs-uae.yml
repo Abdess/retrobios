@@ -1,65 +1,2203 @@
-emulator: FS-UAE 3.1
+emulator: "FS-UAE 3.1"
 type: standalone
-core_classification: other
+core_classification: frozen_snapshot
 source: "https://github.com/FrodeSolheim/fs-uae"
-profiled_date: "2026-10-20"
+upstream: "https://github.com/tonioni/WinUAE"
+profiled_date: "2026-12-31"
 source_commit: "596d803944f6498c305ac48d338f6252cbde7ecb"
-core_version: "v3.1.64"
+pin_frozen: "RetroPie installs a distribution package and builds nothing (RetroPie-Setup scriptmodules/emulators/fs-uae.sh:68-70 at 506a49909ffcf5b10219b6abfd7f279740035785, no version named). The author's package repository the module names is empty. Debian 12 and 13 and Ubuntu 22.04 to 25.04 carry 3.1.66, whose two commits after v3.1.64 touch the SDL2 build script and controller files only."
+core_version: "3.1.64"
 version_basis:
-  kind: tag
-  tag: "v3.1.64"
-  distance: 0
+  kind: file
+  path: "BASEVERSION.FS"
+  pattern: '^([0-9.]+)'
 display_name: "Commodore - Amiga (FS-UAE 3.1)"
-cores: [fs-uae]
-systems: [commodore-amiga]
+mode: standalone
+cores: ["fs-uae"]
+built_by: ["retropie"]
+systems:
+  - commodore-amiga
+  - commodore-cd32
+  - commodore-cdtv
+standalone_directories:
+  - "~/FS-UAE"
+  - "~/Documents/FS-UAE"
+  - "kickstarts_dir = Kickstarts"
+  - "--kickstarts_dir = Kickstarts"
+  - "floppies_dir = Floppies"
 
 notes: |
-  FS-UAE 3.1.64 by Frode Solheim, the build published in the stable
-  repository of the author's openSUSE Build Service project for Debian 11
-  and 12 and Ubuntu 20.04 to 25.04 (BASEVERSION.FS:1). RetroPie installs
-  that package rather than building the source.
+  FS-UAE 3.1.64 (BASEVERSION.FS:1), on the WinUAE 3300b2 core
+  (configure.ac:32). RetroPie installs the fs-uae package apt offers.
 
-  A kickstart_file other than "internal" is expanded, resolved against the
-  ROM search paths and handed to UAE as kickstart_rom_file, and
-  kickstart_ext_file the same way as the extended ROM
-  (src/fs-uae/config.c:80-101). Unless kickstart_file is "internal", the
-  Kickstarts directory and AmigaForever/Amiga Files/Shared/rom under the base
-  directory are scanned for .rom and .bin files, so that a model chosen
-  without a kickstart_file finds its ROM there (src/fs-uae/config.c:121-140,
-  src/fs-uae/main.c:431-470).
+  The base directory is the base_dir option, else FS_UAE_BASE_DIR, the folder
+  of a Portable.ini, the folder written in fs-uae/base-dir below the user
+  configuration folder, then ~/FS-UAE when it exists, then FS-UAE in the
+  documents folder. Each folder below it has its own option: kickstarts_dir
+  or roms_dir replaces Kickstarts, floppies_dir replaces Floppies
+  (src/fs-uae/paths.c:100-200, 257-265, 371-379).
 
-  load_kickstart opens the named file and falls back to roms/kick.rom,
-  kick.rom, ../shared/rom/kick.rom and ../System/rom/kick.rom under the data
-  path, then to a guess from the ROM list (src/memory.cpp:1583-1612). A ROM
-  that is not in the table still loads, a known one is only logged by name
-  (src/memory.cpp:2374-2385). With no ROM at all the error is logged and the
-  built-in AROS replacement is loaded instead (src/memory.cpp:2374-2379,
-  1512-1581), whose ext and rom halves come from share/fs-uae in the
-  installed package.
+  kickstart_file and kickstart_ext_file name the Kickstart and the extended
+  ROM, a file the table does not know loads too. Unless kickstart_file is
+  internal, the .rom and .bin files directly in Kickstarts and in
+  AmigaForever/Amiga Files/Shared/rom below the base directory are scanned,
+  case ignored. A file over 1 MiB is skipped, an AMIROMTYPE1 file is
+  decrypted with rom.key and a byte-swapped image is turned back. SHA-1 names
+  the ROM, whatever the file is called (src/fs-uae/config.c:80-101, 121-140,
+  src/fs-uae/main.c:431-494, src/od-fs/roms.cpp:88-147,
+  src/rommgr.cpp:1009-1022, src/memory.cpp:1583-1625). The even and odd
+  halves of the table are identified the same way and joined
+  (src/rommgr.cpp:147-148, 1447-1492).
 
-  rom.key is looked for next to the kickstart file and in each scanned
-  directory, to decrypt Cloanto ROMs (src/rommgr.cpp:803-819,
-  src/fs-uae/main.c:443-461).
+  Each model takes the first ROM id present in its list. A model whose
+  Kickstart is absent starts on the AROS replacement of fs-uae.dat
+  (src/rommgr.cpp:1664-1699, src/memory.cpp:1512-1549, 2374-2379).
+
+  HRTMon is built in (src/ar.cpp:1847-1859). The Arcadia sets of the table
+  have no checksum, so the scan does not match them (src/rommgr.cpp:488-517),
+  nor the A4091 40.9 ROM (src/rommgr.cpp:316-317). No code opens the ACA 500
+  flash file the table names (src/cpuboard.cpp:2121-2123).
+
+  A user can add drive sounds in Floppy Sounds, shaders in Shaders of the
+  data folder, themes in Themes, controller files in Controllers and
+  libraries for uaenative in Plugins (src/fs-uae/config-paths.c:99-117,
+  libfsemu/src/emu/xml_shader.c:618-631, libfsemu/src/emu/theme.c:354-377,
+  libfsemu/src/emu/input.c:1578-1588).
 
 files:
-  - name: "kick13.rom"
+  - name: "KS ROM v23.93 (Velvet).rom"
+    path: "Kickstarts/KS ROM v23.93 (Velvet).rom"
+    load_from: user_dir
     system: commodore-amiga
+    found_by: content
     required: false
     hle_fallback: true
+    size: 131072
+    crc32: "adcb44c9"
+    sha1: "7c36b2ba298da3dace60d0ba8511d47076a40d5c"
+    validation: [sha1]
+    note: >
+      KS ROM Velvet 23.93, ROM id 125. Read when kickstart_file names it.
+    source_ref: "source src/rommgr.cpp:124-125, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v1.0 (A1000)(NTSC).rom"
+    path: "Kickstarts/KS ROM v1.0 (A1000)(NTSC).rom"
+    load_from: user_dir
+    system: commodore-amiga
     found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "299790ff"
+    sha1: "00c15406beb4b8ab1a16aa66c05860e1a7c1ad79"
+    validation: [sha1]
+    note: >
+      KS ROM v1.0 (A1000)(NTSC), ROM id 1. Read when kickstart_file names
+      it.
+    source_ref: "source src/rommgr.cpp:131-132, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v1.1 (A1000)(NTSC).rom"
+    path: "Kickstarts/KS ROM v1.1 (A1000)(NTSC).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "d060572a"
+    sha1: "4192c505d130f446b2ada6bdc91dae730acafb4c"
+    validation: [sha1]
+    note: >
+      KS ROM v1.1 (A1000)(NTSC), ROM id 2. Read when kickstart_file names
+      it.
+    source_ref: "source src/rommgr.cpp:133-134, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v1.1 (A1000)(PAL).rom"
+    path: "Kickstarts/KS ROM v1.1 (A1000)(PAL).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "ec86dae2"
+    sha1: "16df8b5fd524c5a1c7584b2457ac15aff9e3ad6d"
+    validation: [sha1]
+    note: >
+      KS ROM v1.1 (A1000)(PAL), ROM id 3. Read when kickstart_file names
+      it.
+    source_ref: "source src/rommgr.cpp:135-136, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v1.2 (A1000).rom"
+    path: "Kickstarts/KS ROM v1.2 (A1000).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "9ed783d0"
+    sha1: "6a7bfb5dbd6b8f179f03da84d8d9528267b6273b"
+    validation: [sha1]
+    note: >
+      KS ROM v1.2 (A1000), ROM id 4. Read when kickstart_file names it.
+    source_ref: "source src/rommgr.cpp:137-138, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-120.rom"
+    path: "Kickstarts/amiga-os-120.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "a6ce1636"
+    sha1: "11f9e62cf299f72184835b7b2a70a16333fc0d88"
+    validation: [sha1]
+    note: >
+      KS ROM v1.2 (A500,A1000,A2000), ROM id 5. Taken by model A1000.
+    source_ref: "source src/rommgr.cpp:139-140, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6740-6770, source src/memory.cpp:1583-1625"
+
+  - name: "kick13.rom"
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
     size: 262144
     crc32: "c4f0f55f"
     sha1: "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
-    source_ref: "src/rommgr.cpp:141-142, src/fs-uae/config.c:80-101, 121-140, src/fs-uae/main.c:431-470, src/memory.cpp:2374-2379"
-    note: >-
-      KS ROM v1.3 (A500, A1000, A2000), ROM id 6, the one the A500 quickstart
-      selects, identified by its checksum whatever the file is called.
-      Without a Kickstart the AROS replacement is loaded.
+    validation: [sha1]
+    note: >
+      KS ROM v1.3 (A500,A1000,A2000), ROM id 6. Taken by models A500,
+      A500/512K and CDTV from the Kickstarts folder, or read from the path
+      kickstart_file gives.
+    source_ref: "source src/rommgr.cpp:141-142, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6805-6841, 6996-7046, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v1.3 (A3000)(SK).rom"
+    path: "Kickstarts/KS ROM v1.3 (A3000)(SK).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "e0f37258"
+    sha1: "c39bd9094d4e5f4e28c1411f3086950406062e87"
+    validation: [sha1]
+    note: >
+      KS ROM v1.3 (A3000)(SK), ROM id 32. Taken by models A500, A500/512K
+      and CDTV. Patched in memory into id 6 before it is identified.
+    source_ref: "source src/rommgr.cpp:143-144, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6805-6841, 6996-7046, source src/od-fs/roms.cpp:33-58, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v1.4 (A3000).rom"
+    path: "Kickstarts/KS ROM v1.4 (A3000).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "bc0ec13f"
+    sha1: "f76316bf36dff14b20fa349ed02e4b11dd932b07"
+    validation: [sha1]
+    note: >
+      KS ROM v1.4 (A3000), ROM id 59. Read when kickstart_file names it.
+    source_ref: "source src/rommgr.cpp:145-146, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-204.rom"
+    path: "Kickstarts/amiga-os-204.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "c3bdb240"
+    sha1: "c5839f5cb98a7a8947065c3ed2f14f5f42e334a1"
+    validation: [sha1]
+    note: >
+      KS ROM v2.04 (A500+), ROM id 7. Taken by model A500+.
+    source_ref: "source src/rommgr.cpp:149-150, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6976-6995, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v2.05 (A600).rom"
+    path: "Kickstarts/KS ROM v2.05 (A600).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "83028fb5"
+    sha1: "87508de834dc7eb47359cede72d2e3c8a2e5d8db"
+    validation: [sha1]
+    note: >
+      KS ROM v2.05 (A600), ROM id 8. Taken by model A600, after ids 10 and
+      9.
+    source_ref: "source src/rommgr.cpp:151-152, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6953-6974, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v2.05 (A600HD).rom"
+    path: "Kickstarts/KS ROM v2.05 (A600HD).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "64466c2a"
+    sha1: "f72d89148dac39c696e30b10859ebc859226637b"
+    validation: [sha1]
+    note: >
+      KS ROM v2.05 (A600HD), ROM id 9. Taken by model A600, after id 10.
+    source_ref: "source src/rommgr.cpp:153-154, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6953-6974, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-205.rom"
+    path: "Kickstarts/amiga-os-205.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "43b0df7b"
+    sha1: "02843c4253bbd29aba535b0aa3bd9a85034ecde4"
+    validation: [sha1]
+    note: >
+      KS ROM v2.05 (A600HD), ROM id 10. Taken by model A600.
+    source_ref: "source src/rommgr.cpp:155-156, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6953-6974, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v2.04 (A3000).rom"
+    path: "Kickstarts/KS ROM v2.04 (A3000).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "234a7233"
+    sha1: "d82ebb59afc53540ddf2d7187ecf239b7ea91590"
+    validation: [sha1]
+    note: >
+      KS ROM v2.04 (A3000), ROM id 71. Read when kickstart_file names it.
+    source_ref: "source src/rommgr.cpp:157-158, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-300-a1200.rom"
+    path: "Kickstarts/amiga-os-300-a1200.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "6c9b07d2"
+    sha1: "70033828182fffc7ed106e5373a8b89dda76faa5"
+    validation: [sha1]
+    note: >
+      KS ROM v3.0 (A1200), ROM id 11. Taken by models A1200/3.0 and SUPER.
+    source_ref: "source src/rommgr.cpp:162-163, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6879-6950, 7048-7064, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-300-a4000.rom"
+    path: "Kickstarts/amiga-os-300-a4000.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "9e6ac152"
+    sha1: "f0b4e9e29e12218c2d5bd7020e4e785297d91fd7"
+    validation: [sha1]
+    note: >
+      KS ROM v3.0 (A4000), ROM id 12. Taken by models A4000 and SUPER.
+    source_ref: "source src/rommgr.cpp:166-167, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6642-6686, 7048-7064, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v3.1 (A4000).rom"
+    path: "Kickstarts/KS ROM v3.1 (A4000).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "2b4566f1"
+    sha1: "81c631dd096bbb31d2af90299c76b774db74076c"
+    validation: [sha1]
+    note: >
+      KS ROM v3.1 (A4000), ROM id 13. Taken by model A4000, after ids 16
+      and 31.
+    source_ref: "source src/rommgr.cpp:170-171, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6642-6686, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-310-a600.rom"
+    path: "Kickstarts/amiga-os-310-a600.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "fc24ae0d"
+    sha1: "3b7f1493b27e212830f989f26ca76c02049f09ca"
+    validation: [sha1]
+    note: >
+      KS ROM v3.1 (A500,A600,A2000), ROM id 14. Taken by model SUPER.
+    source_ref: "source src/rommgr.cpp:174-175, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:7048-7064, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-310-a1200.rom"
+    path: "Kickstarts/amiga-os-310-a1200.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "1483a091"
+    sha1: "e21545723fe8374e91342617604f1b3d703094f1"
+    validation: [sha1]
+    note: >
+      KS ROM v3.1 (A1200), ROM id 15. Taken by models A1200 and SUPER.
+    source_ref: "source src/rommgr.cpp:176-177, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6879-6950, 7048-7064, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-310-a3000.rom"
+    path: "Kickstarts/amiga-os-310-a3000.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "efb239cc"
+    sha1: "f8e210d72b4c4853e0c9b85d223ba20e3d1b36ee"
+    validation: [sha1]
+    note: >
+      KS ROM v3.1 (A3000), ROM id 61. Taken by model A3000.
+    source_ref: "source src/rommgr.cpp:180-181, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6608-6640, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-310.rom"
+    path: "Kickstarts/amiga-os-310.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "43b6dd22"
+    sha1: "c3c481160866e60d085e436a24db3617ff60b5f9"
+    validation: [sha1]
+    note: >
+      KS ROM v3.1 (A4000)(Cloanto), ROM id 31. Taken by models A4000 and
+      SUPER, after id 16. Patched in memory into id 16 before it is
+      identified.
+    source_ref: "source src/rommgr.cpp:184-185, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6642-6686, 7048-7064, source src/od-fs/roms.cpp:37-68, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-310-a4000.rom"
+    path: "Kickstarts/amiga-os-310-a4000.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "d6bae334"
+    sha1: "5fe04842d04a489720f0f4bb0e46948199406f49"
+    validation: [sha1]
+    note: >
+      KS ROM v3.1 (A4000), ROM id 16. Taken by models A4000 and SUPER.
+    source_ref: "source src/rommgr.cpp:186-187, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6642-6686, 7048-7064, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-310-a4000t.rom"
+    path: "Kickstarts/amiga-os-310-a4000t.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "75932c3a"
+    sha1: "b0ec8b84d6768321e01209f11e6248f2f5281a21"
+    validation: [sha1]
+    note: >
+      KS ROM v3.1 (A4000T), ROM id 17. Read when kickstart_file names it.
+    source_ref: "source src/rommgr.cpp:190-191, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "KS ROM v3.X (A4000)(Cloanto).rom"
+    path: "Kickstarts/KS ROM v3.X (A4000)(Cloanto).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "3ac99edc"
+    sha1: "3cbfc9e1fe396360157bd161de74fc901abee7ec"
+    validation: [sha1]
+    note: >
+      KS ROM v3.X (A4000)(Cloanto), ROM id 46. Read when kickstart_file
+      names it.
+    source_ref: "source src/rommgr.cpp:194-195, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-os-310-cd32.rom"
+    path: "Kickstarts/amiga-os-310-cd32.rom"
+    load_from: user_dir
+    system: commodore-cd32
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "1e62d4a5"
+    sha1: "3525be8887f79b5929e017b42380a79edfee542d"
+    validation: [sha1]
+    note: >
+      CD32 KS ROM v3.1, ROM id 18. Taken by model CD32 when id 64 is
+      absent.
+    source_ref: "source src/rommgr.cpp:197-198, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6843-6877, source src/memory.cpp:1583-1625"
+
+  - name: "amiga-ext-310-cd32.rom"
+    path: "Kickstarts/amiga-ext-310-cd32.rom"
+    load_from: user_dir
+    system: commodore-cd32
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "87746be2"
+    sha1: "5bef3d628ce59cc02a66e6e4ae0da48f60e78f7f"
+    validation: [sha1]
+    note: >
+      CD32 extended ROM, ROM id 19. Taken by model CD32 when id 64 is
+      absent.
+    source_ref: "source src/rommgr.cpp:199-200, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6843-6877, source src/memory.cpp:1371-1410"
+
+  - name: "cd32-rom-ks-plus-extended.rom"
+    path: "Kickstarts/cd32-rom-ks-plus-extended.rom"
+    load_from: user_dir
+    system: commodore-cd32
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 1048576
+    crc32: "f5d4f3c8"
+    sha1: "9fa14825c40a2475a2eba5cf325bd483c447e7c1"
+    validation: [sha1]
+    note: >
+      CD32 ROM (KS + extended), ROM id 64. Taken by model CD32.
+    source_ref: "source src/rommgr.cpp:203-204, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6843-6877, source src/memory.cpp:1583-1625"
+
+  - name: "cd32fmv.rom"
+    path: "Kickstarts/cd32fmv.rom"
+    load_from: user_dir
+    system: commodore-cd32
+    found_by: content
+    required: false
+    size: 262144
+    crc32: "c35c37bf"
+    sha1: "03ca81c7a7b259cf64bc9582863eca0f6529f435"
+    validation: [sha1]
+    note: >
+      CD32 Full Motion Video Cartridge ROM, ROM id 23. Full Motion Video
+      module of model CD32/FMV, after id 74. Without a ROM the module is
+      not mapped.
+    source_ref: "source src/rommgr.cpp:208-209, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6843-6877, source src/cd32_fmv.cpp:1584-1610"
+
+  - name: "cd32fmv-391777-01.rom"
+    path: "Kickstarts/cd32fmv-391777-01.rom"
+    load_from: user_dir
+    system: commodore-cd32
+    found_by: content
+    required: false
+    size: 262144
+    crc32: "f11158eb"
+    sha1: "94e469a76030dcb299ebc7520aaeef9db54284cf"
+    validation: [sha1]
+    note: >
+      CD32 Full Motion Video Cartridge ROM, ROM id 74. Full Motion Video
+      module of model CD32/FMV. Without a ROM the module is not mapped.
+    source_ref: "source src/rommgr.cpp:210-211, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6843-6877, source src/cd32_fmv.cpp:1584-1610"
+
+  - name: "amiga-ext-130-cdtv.rom"
+    path: "Kickstarts/amiga-ext-130-cdtv.rom"
+    load_from: user_dir
+    system: commodore-cdtv
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "42baa124"
+    sha1: "7ba40ffa17e500ed9fed041f3424bd81d9c907be"
+    validation: [sha1]
+    note: >
+      CDTV extended ROM v1.00, ROM id 20. Taken by model CDTV.
+    source_ref: "source src/rommgr.cpp:213-214, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6805-6841, source src/memory.cpp:1371-1410"
+
+  - name: "cdtv-extended-rom-v2.7.rom"
+    path: "Kickstarts/cdtv-extended-rom-v2.7.rom"
+    load_from: user_dir
+    system: commodore-cdtv
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "ceae68d2"
+    sha1: "5bc114bba29f60a614a311745b3e2464bfa06846"
+    validation: [sha1]
+    note: >
+      CDTV extended ROM v2.07, ROM id 22. Taken by model CDTV, after ids
+      20 and 21.
+    source_ref: "source src/rommgr.cpp:217-218, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6805-6841, source src/memory.cpp:1371-1410"
+
+  - name: "cdtv-a570-extended-rom-v2.30.rom"
+    path: "Kickstarts/cdtv-a570-extended-rom-v2.30.rom"
+    load_from: user_dir
+    system: commodore-cdtv
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "30b54232"
+    sha1: "ed7e461d1fff3cda321631ae42b80e3cd4fa5ebb"
+    validation: [sha1]
+    note: >
+      CDTV/A570 extended ROM v2.30, ROM id 21. Taken by model CDTV, after
+      id 20.
+    source_ref: "source src/rommgr.cpp:221-222, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cfgfile.cpp:6805-6841, source src/memory.cpp:1371-1410"
+
+  - name: "cdtv-cr-extended-rom-v3.32.rom"
+    path: "Kickstarts/cdtv-cr-extended-rom-v3.32.rom"
+    load_from: user_dir
+    system: commodore-cdtv
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "581a85cf"
+    sha1: "d6b8d3f2854eba9b2d5145799529e8b33b85e0b4"
+    validation: [sha1]
+    note: >
+      CDTV-CR extended ROM v3.32, ROM id 107. Read when kickstart_ext_file
+      names it.
+    source_ref: "source src/rommgr.cpp:225-226, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1371-1410"
+
+  - name: "cdtv-cr-extended-rom-v3.44.rom"
+    path: "Kickstarts/cdtv-cr-extended-rom-v3.44.rom"
+    load_from: user_dir
+    system: commodore-cdtv
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 262144
+    crc32: "0b7bd64f"
+    sha1: "3b160c5abe79f10ae69243328004bb9e3162b648"
+    validation: [sha1]
+    note: >
+      CDTV-CR extended ROM v3.44, ROM id 108. Read when kickstart_ext_file
+      names it.
+    source_ref: "source src/rommgr.cpp:227-228, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1371-1410"
+
+  - name: "A1000 bootstrap ROM.rom"
+    path: "Kickstarts/A1000 bootstrap ROM.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 65536
+    crc32: "0b1ad2d0"
+    sha1: "ba93b8b85ca0d83a68225cc33b95050d72d2fdd7"
+    validation: [sha1]
+    note: >
+      A1000 bootstrap ROM, ROM id 24. Read when kickstart_file names it.
+    source_ref: "source src/rommgr.cpp:230-231, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "The Diagnostic 2.0 (Logica).rom"
+    path: "Kickstarts/The Diagnostic 2.0 (Logica).rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    hle_fallback: true
+    size: 524288
+    crc32: "8484f426"
+    sha1: "ba10d16166b2e2d6177c979c99edf8462b21651e"
+    validation: [sha1]
+    note: >
+      The Diagnostic 2.0 (Logica), ROM id 72. Read when kickstart_file
+      names it.
+    source_ref: "source src/rommgr.cpp:236-237, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/fs-uae/config.c:80-101, source src/memory.cpp:1583-1625"
+
+  - name: "action-replay-mk-i-v1.00.rom"
+    path: "Kickstarts/action-replay-mk-i-v1.00.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "2d921771"
+    sha1: "1ead9dda2dad29146441f5ef7218375022e01248"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay Mk I v1.00, ROM id 52. Freezer cartridge ROM,
+      read when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:239-240, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700"
+
+  - name: "action-replay-mk-i-v1.50.rom"
+    path: "Kickstarts/action-replay-mk-i-v1.50.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "f82c4258"
+    sha1: "843b433b2c56640e045d5fdc854dc6b1a4964e7c"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay Mk I v1.50, ROM id 25. Freezer cartridge ROM,
+      read when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:243-244, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700"
+
+  - name: "action-replay-mk-ii-v2.05.rom"
+    path: "Kickstarts/action-replay-mk-ii-v2.05.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "1287301f"
+    sha1: "f6601de8888f005072bf562b9f533bbcaf1b0074"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay Mk II v2.05, ROM id 26. Freezer cartridge
+      ROM, read when the configuration selects it. Also identified with
+      its first four bytes cleared.
+    source_ref: "source src/rommgr.cpp:247-248, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700, source src/rommgr.cpp:1128-1138"
+
+  - name: "action-replay-mk-ii-v2.12.rom"
+    path: "Kickstarts/action-replay-mk-ii-v2.12.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "804d0361"
+    sha1: "3194a07a0a82d8b5f2b6aefa3ca581d68ba8762b"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay Mk II v2.12, ROM id 27. Freezer cartridge
+      ROM, read when the configuration selects it. Also identified with
+      its first four bytes cleared.
+    source_ref: "source src/rommgr.cpp:249-250, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700, source src/rommgr.cpp:1128-1138"
+
+  - name: "action-replay-mk-ii-v2.14.rom"
+    path: "Kickstarts/action-replay-mk-ii-v2.14.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "49650e4f"
+    sha1: "255d6df63a4eab0a838eb1a16a267b0959dff634"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay Mk II v2.14, ROM id 28. Freezer cartridge ROM
+      of the freezer_cartridge value action-replay-2. Also identified with
+      its first four bytes cleared.
+    source_ref: "source src/rommgr.cpp:251-252, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700, source src/fs-uae/config.c:253-266, source src/rommgr.cpp:1128-1138"
+
+  - name: "action-replay-mk-iii-v3.09.rom"
+    path: "Kickstarts/action-replay-mk-iii-v3.09.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 262144
+    crc32: "0ed9b5aa"
+    sha1: "0ff3170abbf0ca64c9dd93d6ec0c7a01b5436824"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay Mk III v3.09, ROM id 29. Freezer cartridge
+      ROM, read when the configuration selects it. Also identified with
+      its first four bytes cleared.
+    source_ref: "source src/rommgr.cpp:253-254, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700, source src/rommgr.cpp:1128-1138"
+
+  - name: "action-replay-mk-iii-v3.17.rom"
+    path: "Kickstarts/action-replay-mk-iii-v3.17.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 262144
+    crc32: "c8a16406"
+    sha1: "5d4987c2e3ffea8b1b02e31430ef190f2db76542"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay Mk III v3.17, ROM id 30. Freezer cartridge
+      ROM of the freezer_cartridge value action-replay-3. Also identified
+      with its first four bytes cleared.
+    source_ref: "source src/rommgr.cpp:257-258, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700, source src/fs-uae/config.c:253-266, source src/rommgr.cpp:1128-1138"
+
+  - name: "action-replay-1200.rom"
+    path: "Kickstarts/action-replay-1200.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 262144
+    crc32: "8d760101"
+    sha1: "0f6ab8342810094ac0642f62ba42f78bc0b07e6a"
+    validation: [sha1]
+    note: >
+      Freezer: Action Replay 1200, ROM id 47. Freezer cartridge ROM, read
+      when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:259-260, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1825-1838"
+
+  - name: "action-cartridge-super-iv-pro-rom-v4.3.rom"
+    path: "Kickstarts/action-cartridge-super-iv-pro-rom-v4.3.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 170368
+    crc32: "e668a0be"
+    sha1: "633a6e65a93580b8ddb0be9c9a64d4a17d4b4801"
+    validation: [sha1]
+    note: >
+      Freezer: Action Cart. Super IV Pro (+ROM v4.3), ROM id 60. Freezer
+      cartridge ROM, read when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:264-265, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1533-1626, 1648-1690"
+
+  - name: "x-power-professional-500-v1.2.rom"
+    path: "Kickstarts/x-power-professional-500-v1.2.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "9e70c231"
+    sha1: "a2977a1c41a8ca7d4af4a168726da542179d5963"
+    validation: [sha1]
+    note: >
+      Freezer: X-Power Professional 500 v1.2, ROM id 65. Freezer cartridge
+      ROM, read when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:266-267, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1533-1626, 1648-1690"
+
+  - name: "x-power-professional-500-v1.3.rom"
+    path: "Kickstarts/x-power-professional-500-v1.3.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "31e057f0"
+    sha1: "84650266465d18597fd71dee00775930b7e450ee"
+    validation: [sha1]
+    note: >
+      Freezer: X-Power Professional 500 v1.3, ROM id 68. Freezer cartridge
+      ROM, read when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:270-271, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1533-1626, 1648-1690"
+
+  - name: "nordic-power-v1.5.rom"
+    path: "Kickstarts/nordic-power-v1.5.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "83b4b21c"
+    sha1: "c56ced25506a5aab3fa138134fc9e5ae0f9d3709"
+    validation: [sha1]
+    note: >
+      Freezer: Nordic Power v1.5, ROM id 69. Freezer cartridge ROM, read
+      when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:274-275, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1533-1626, 1648-1690"
+
+  - name: "nordic-power-v2.0.rom"
+    path: "Kickstarts/nordic-power-v2.0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "a4db2906"
+    sha1: "0aec68f725470c896b699ff46623dec5c777466e"
+    validation: [sha1]
+    note: >
+      Freezer: Nordic Power v2.0, ROM id 67. Freezer cartridge ROM, read
+      when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:278-279, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1533-1626, 1648-1690"
+
+  - name: "nordic-power-v3.0.rom"
+    path: "Kickstarts/nordic-power-v3.0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "72850aef"
+    sha1: "59c91d1fa8f118f90bdba05a9ae788d77a6cc7c9"
+    validation: [sha1]
+    note: >
+      Freezer: Nordic Power v3.0, ROM id 70. Freezer cartridge ROM, read
+      when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:282-283, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1533-1626, 1648-1690"
+
+  - name: "nordic-power-v3.2.rom"
+    path: "Kickstarts/nordic-power-v3.2.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "46158b6e"
+    sha1: "d8c3f5af5f109c615f6acb3868fe6c06580041b5"
+    validation: [sha1]
+    note: >
+      Freezer: Nordic Power v3.2, ROM id 115. Freezer cartridge ROM, read
+      when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:286-287, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1533-1626, 1648-1690"
+
+  - name: "pro-access-v2.17.rom"
+    path: "Kickstarts/pro-access-v2.17.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "c4c265cd"
+    sha1: "6a5c0d9969a624dc1b437aec5dbcd4c72ce9064a"
+    validation: [sha1]
+    note: >
+      Freezer: Pro Access v2.17, ROM id 116. Freezer cartridge ROM, read
+      when the configuration selects it.
+    source_ref: "source src/rommgr.cpp:290-291, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ar.cpp:1648-1700"
+
+  - name: "a2090a.rom"
+    path: "Kickstarts/a2090a.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "73fe45a7"
+    sha1: "77ce90914be5a3bf6f26b343062b5bd8c63c3754"
+    validation: [sha1]
+    note: >
+      A2090a, ROM id 122. Boot ROM read when the board is configured.
+    source_ref: "source src/rommgr.cpp:298-299, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3517-3528"
+
+  - name: "a590-a2091-v6.0.rom"
+    path: "Kickstarts/a590-a2091-v6.0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "8396cf4e"
+    sha1: "5e03bc618c862abe7bf79723b4eef4d21859a0f2"
+    validation: [sha1]
+    note: >
+      A590/A2091 6.0, ROM id 53. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:302-303, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3456-3474"
+
+  - name: "a590-a2091-v6.6.rom"
+    path: "Kickstarts/a590-a2091-v6.6.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "33e00a7a"
+    sha1: "739bb828e874f0649360f59d26b5ed3fbc99bb66"
+    validation: [sha1]
+    note: >
+      A590/A2091 6.6, ROM id 54. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:306-307, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3456-3474"
+
+  - name: "a590-a2091-v7.0.rom"
+    path: "Kickstarts/a590-a2091-v7.0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "714a97a2"
+    sha1: "e50f01baf28998928554786372a82c333c91276e"
+    validation: [sha1]
+    note: >
+      A590/A2091 7.0, ROM id 55. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:310-311, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3456-3474"
+
+  - name: "a590-a2091-guru-rom-v6.14.rom"
+    path: "Kickstarts/a590-a2091-guru-rom-v6.14.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "04e52f93"
+    sha1: "6da21b6f5e8f8837d64507cd8a4d5cdcac4f426b"
+    validation: [sha1]
+    note: >
+      A590/A2091 Guru ROM 6.14, ROM id 56. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:314-315, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3456-3474"
+
+  - name: "a4091-v40.13.rom"
+    path: "Kickstarts/a4091-v40.13.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "54cb9e85"
+    sha1: "3ce66919f6fd67974923a12d91b730f1ffb4a7ba"
+    validation: [sha1]
+    note: >
+      A4091 40.13, ROM id 58. Boot ROM read when the board is configured.
+    source_ref: "source src/rommgr.cpp:318-319, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ncr_scsi.cpp:819-832"
+
+  - name: "supradrive-amab6-16k.rom"
+    path: "Kickstarts/supradrive-amab6-16k.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "f40bd349"
+    sha1: "8216855607525067e92634311fb9c347e737f247"
+    validation: [sha1]
+    note: >
+      SupraDrive AMAB6, ROM id 121. Boot ROM read when the board is
+      configured. The image is the 8 KB ROM written twice.
+    source_ref: "source src/rommgr.cpp:320-321, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3137-3143"
+
+  - name: "supradrive-amab5-16k.rom"
+    path: "Kickstarts/supradrive-amab5-16k.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "75e1b343"
+    sha1: "f15de74b4e2a9c99a6dc4f6c33f64c768c043d1c"
+    validation: [sha1]
+    note: >
+      SupraDrive AMAB5, ROM id 134. Boot ROM read when the board is
+      configured. The image is the 8 KB ROM written twice.
+    source_ref: "source src/rommgr.cpp:322-323, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3137-3143"
+
+  - name: "supradrive-amab4.rom"
+    path: "Kickstarts/supradrive-amab4.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 8192
+    crc32: "de7f3f1c"
+    sha1: "c0acbfc86641a6c1024870cc519f8c4cbdfe8c64"
+    validation: [sha1]
+    note: >
+      SupraDrive AMAB4, ROM id 135. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:324-325, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3137-3143"
+
+  - name: "supradrive-amab3.rom"
+    path: "Kickstarts/supradrive-amab3.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 8192
+    crc32: "3ead39aa"
+    sha1: "02fe79eeef423098ec6add8cb92f849fc64bcd41"
+    validation: [sha1]
+    note: >
+      SupraDrive AMAB3, ROM id 136. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:326-327, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3137-3143"
+
+  - name: "blizzard-1230-iv.rom"
+    path: "Kickstarts/blizzard-1230-iv.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "3078dbdc"
+    sha1: "4d3e7fd0a1a4c3aee17c5de3cbe1af03447aff92"
+    validation: [sha1]
+    note: >
+      Blizzard 1230-IV, ROM id 89. ROM of the accelerator board, read when
+      the board is configured.
+    source_ref: "source src/rommgr.cpp:329-330, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2222-2223, 2251-2303"
+
+  - name: "blizzard-1240-1260.rom"
+    path: "Kickstarts/blizzard-1240-1260.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "f88ae0f1"
+    sha1: "f69aca4bb13e338904676f0c8616f8db074c313d"
+    validation: [sha1]
+    note: >
+      Blizzard 1240/1260, ROM id 90. ROM of the accelerator board, read
+      when the board is configured.
+    source_ref: "source src/rommgr.cpp:331-332, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2226-2227, 2251-2303"
+
+  - name: "blizzard-2060-v8.5.rom"
+    path: "Kickstarts/blizzard-2060-v8.5.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "ce270bc0"
+    sha1: "e043c1aa3bb06e06d4dabff30a8c6317abfef2bb"
+    validation: [sha1]
+    note: >
+      Blizzard 2060, ROM id 92. ROM of the accelerator board, read when
+      the board is configured.
+    source_ref: "source src/rommgr.cpp:333-334, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2230, 2251-2303"
+
+  - name: "blizzard-scsi-kit-iv.rom"
+    path: "Kickstarts/blizzard-scsi-kit-iv.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    aliases: ["Blizzard_SCSI_Kit_IV_v8.5.bin"]
+    required: false
+    size: 32768
+    crc32: "f53a0fca"
+    sha1: "efe17ca588c44a7f0f8c62be20f23278cfe06727"
+    validation: [sha1]
+    note: >
+      Blizzard SCSI Kit IV, ROM id 94. SCSI module ROM of the Blizzard
+      1230-IV and 1240/1260 boards. The blizzard_scsi_kit option opens it
+      as Blizzard_SCSI_Kit_IV_v8.5.bin.
+    source_ref: "source src/rommgr.cpp:337-338, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2221-2228, 2448-2457, source src/fs-uae/config-accelerator.c:94-102"
+
+  - name: "fastlanez3.rom"
+    path: "Kickstarts/fastlanez3.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 20788
+    crc32: "e4f485a5"
+    sha1: "20bf7de505e45d0ac411cfd2806d0fd8e46276de"
+    validation: [sha1]
+    note: >
+      Fastlane, ROM id 102. Boot ROM read when the board is configured.
+      The image is the first 20788 bytes of the 32 KB ROM.
+    source_ref: "source src/rommgr.cpp:339-340, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ncr9x_scsi.cpp:1516-1535"
+
+  - name: "oktagon-2008.rom"
+    path: "Kickstarts/oktagon-2008.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "bb0d2f6a"
+    sha1: "56c441fa37d193393081b2e8ceae823bc7e97e49"
+    validation: [sha1]
+    note: >
+      Oktagon 2008, ROM id 103. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:341-342, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ncr9x_scsi.cpp:1580-1601"
+
+  - name: "warp-engine.rom"
+    path: "Kickstarts/warp-engine.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "4deb574a"
+    sha1: "6e6c95ffe8448391d36c5b68c9065cb0702a7d27"
+    validation: [sha1]
+    note: >
+      Warp Engine A4000, ROM id 93. ROM of the accelerator board, read
+      when the board is configured.
+    source_ref: "source src/rommgr.cpp:343-344, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ncr_scsi.cpp:781-792"
+
+  - name: "tekmagic2060.rom"
+    path: "Kickstarts/tekmagic2060.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "9e9781d5"
+    sha1: "f65b60d14300c50f2ed17cf44dcfdef916697bc9"
+    validation: [sha1]
+    note: >
+      TekMagic 2040/2060, ROM id 104. ROM of the accelerator board, read
+      when the board is configured.
+    source_ref: "source src/rommgr.cpp:345-346, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2191, 2251-2303"
+
+  - name: "a2620-a2630-07.rom"
+    path: "Kickstarts/a2620-a2630-07.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "169d80e9"
+    sha1: "41f518cb41c1dc1fcc63638320676af54969010c"
+    validation: [sha1]
+    note: >
+      A2620/A2630 -07, ROM id 105. ROM of the accelerator board, read when
+      the board is configured.
+    source_ref: "source src/rommgr.cpp:349-350, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2129-2130, 2251-2303"
+
+  - name: "a2620-a2630-06.rom"
+    path: "Kickstarts/a2620-a2630-06.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "eb31fd9e"
+    sha1: "2d6a5c681040f98d7e63ad0890da9e832b5c704d"
+    validation: [sha1]
+    note: >
+      A2620/A2630 -06, ROM id 106. ROM of the accelerator board, read when
+      the board is configured.
+    source_ref: "source src/rommgr.cpp:353-354, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2129-2130, 2251-2303"
+
+  - name: "dkb-12x0.rom"
+    path: "Kickstarts/dkb-12x0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "f3b2b0b3"
+    sha1: "1d539593b1d7514eeb214ab3433a97fc8a010366"
+    validation: [sha1]
+    note: >
+      DKB 12x0, ROM id 112. ROM of the accelerator board, read when the
+      board is configured.
+    source_ref: "source src/rommgr.cpp:357-358, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ncr9x_scsi.cpp:1633-1654"
+
+  - name: "fusion-forty.rom"
+    path: "Kickstarts/fusion-forty.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "48fcb5fd"
+    sha1: "15674dac90b6d8dbdda3a175997184c2a423d733"
+    validation: [sha1]
+    note: >
+      Fusion Forty, ROM id 113. ROM of the accelerator board, read when
+      the board is configured.
+    source_ref: "source src/rommgr.cpp:359-360, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2176, 2251-2303"
+
+  - name: "apollo-1240-1260.rom"
+    path: "Kickstarts/apollo-1240-1260.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "cd009ad9"
+    sha1: "1c3b4851c5a221e3a7ca24fcc1df4a5b9f2343ad"
+    validation: [sha1]
+    note: >
+      Apollo 1240/1260, ROM id 119. ROM of the accelerator board, read
+      when the board is configured.
+    source_ref: "source src/rommgr.cpp:365-366, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2139, 2251-2303"
+
+  - name: "gvp-a3001-series-i.rom"
+    path: "Kickstarts/gvp-a3001-series-i.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 8192
+    crc32: "aaff7c65"
+    sha1: "424cf3dacc9da7940ba7444669dd169144ae87ee"
+    validation: [sha1]
+    note: >
+      GVP A3001 Series I, ROM id 114. ROM of the accelerator board, read
+      when the board is configured.
+    source_ref: "source src/rommgr.cpp:367-368, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1264"
+
+  - name: "kupke-golem-030.rom"
+    path: "Kickstarts/kupke-golem-030.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 8192
+    crc32: "05d473f4"
+    sha1: "574ec567cc67e06f91dcecb98c2043995fe2a09f"
+    validation: [sha1]
+    note: >
+      Kupke Golem 030, ROM id 126. ROM of the accelerator board, read when
+      the board is configured.
+    source_ref: "source src/rommgr.cpp:369-370, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2240, 2251-2303"
+
+  - name: "dkb-wildfire-v1.1.rom"
+    path: "Kickstarts/dkb-wildfire-v1.1.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 18352
+    crc32: "b2dae8c4"
+    sha1: "cdfe2d96e44d4f8d3833a5e8b6c832fdc7b341a9"
+    validation: [sha1]
+    note: >
+      DKB WildFire, ROM id 143. ROM of the accelerator board, read when
+      the board is configured.
+    source_ref: "source src/rommgr.cpp:371-372, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2167, 2251-2303"
+
+  - name: "m-tec-e-matrix-530.rom"
+    path: "Kickstarts/m-tec-e-matrix-530.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "3942d827"
+    sha1: "5aaf118f61fc30831435b87c8bdab6a459b4ee22"
+    validation: [sha1]
+    note: >
+      M-Tec E-Matrix 530, ROM id 144. ROM of the accelerator board, read
+      when the board is configured.
+    source_ref: "source src/rommgr.cpp:373-374, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ncr9x_scsi.cpp:1681-1690, source src/cpuboard.cpp:2148"
+
+  - name: "sx32-pro.rom"
+    path: "Kickstarts/sx32-pro.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "bfd68a88"
+    sha1: "84a5088076917549adf33b168a869adb9e5a6fac"
+    validation: [sha1]
+    note: >
+      SX32 Pro, ROM id 160. ROM of the accelerator board, read when the
+      board is configured.
+    source_ref: "source src/rommgr.cpp:375-376, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/cpuboard.cpp:2244, 2251-2303"
+
+  - name: "preferred-technologies-nexus.rom"
+    path: "Kickstarts/preferred-technologies-nexus.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 8192
+    crc32: "f495879a"
+    sha1: "a3bd0202e14aa5b649d3ce88229759506500dbc2"
+    validation: [sha1]
+    note: >
+      Preferred Technologies Nexus, ROM id 139. Boot ROM read when the
+      board is configured.
+    source_ref: "source src/rommgr.cpp:378-379, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3373"
+
+  - name: "icd-adscsi-2000-v1.6-icddisk-v1.0.rom"
+    path: "Kickstarts/icd-adscsi-2000-v1.6-icddisk-v1.0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "7dba3e1f"
+    sha1: "1e05f284d59a1e5d4e4de44e6f075175625cd6c0"
+    validation: [sha1]
+    note: >
+      ICD AdSCSI 2000, ROM id 133. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:380-381, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3302"
+
+  - name: "archos-add-500.rom"
+    path: "Kickstarts/archos-add-500.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "3f4e4a74"
+    sha1: "9ed96fc0d6381dc33192b0afdfae4b74576c3a69"
+    validation: [sha1]
+    note: >
+      Archos ADD-500, ROM id 132. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:382-383, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3266"
+
+  - name: "protar-a500hd.rom"
+    path: "Kickstarts/protar-a500hd.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "10c1b22c"
+    sha1: "2b800cde79fd559eebd5e432d711af3d0b8ea7e9"
+    validation: [sha1]
+    note: >
+      Protar A500HD, ROM id 131. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:384-385, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3249"
+
+  - name: "m-tec-at500-v1.33w.rom"
+    path: "Kickstarts/m-tec-at500-v1.33w.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "38b6b6b0"
+    sha1: "8bb1093ad592e7df99c48f83b9f842b2b1a6e618"
+    validation: [sha1]
+    note: >
+      M-Tec AT500, ROM id 130. Boot ROM read when the board is configured.
+    source_ref: "source src/rommgr.cpp:386-387, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1525"
+
+  - name: "adide-40-44-v33.rom"
+    path: "Kickstarts/adide-40-44-v33.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "330254ce"
+    sha1: "c91dd3b53f1986bd94fba150e753c2da4dee78e7"
+    validation: [sha1]
+    note: >
+      AdIDE 40/44 v33, ROM id 141. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:388-389, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1498-1500"
+
+  - name: "adide-40-44-v34.rom"
+    path: "Kickstarts/adide-40-44-v34.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "edf84cbe"
+    sha1: "abdbc01daa0b3aaee4401ad7e65525a96bfa2b27"
+    validation: [sha1]
+    note: >
+      AdIDE 40/44 v34, ROM id 129. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:390-391, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1498-1500"
+
+  - name: "vector-falcon-8000-v7.1.rom"
+    path: "Kickstarts/vector-falcon-8000-v7.1.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "a8120c55"
+    sha1: "248935abf4d74036efdafdbb7817e232fc13e0fa"
+    validation: [sha1]
+    note: >
+      Vector Falcon 8000, ROM id 128. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:392-393, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3229-3232"
+
+  - name: "kommos-a500-a2000-v1.8.rom"
+    path: "Kickstarts/kommos-a500-a2000-v1.8.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "c1a5c848"
+    sha1: "291310f125455f2d8e114bcde104ca4c9db51747"
+    validation: [sha1]
+    note: >
+      Kommos A500/A2000 v1.8, ROM id 127. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:394-395, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3201"
+
+  - name: "kommos-a500-a2000-v1.7.rom"
+    path: "Kickstarts/kommos-a500-a2000-v1.7.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "025d7835"
+    sha1: "8205ad6e08dbf5a69ba17956b5237ffe768de5a4"
+    validation: [sha1]
+    note: >
+      Kommos A500/A2000 v1.7, ROM id 140. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:398-399, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3201"
+
+  - name: "kupke-golem-v3.9.rom"
+    path: "Kickstarts/kupke-golem-v3.9.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "49157dd0"
+    sha1: "03b615c92befa474a37303cadc3e830d3c0d9a9f"
+    validation: [sha1]
+    note: >
+      Kupke Golem v3.9, ROM id 124. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:402-403, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3161"
+
+  - name: "gvp-series-i-v1.0.rom"
+    path: "Kickstarts/gvp-series-i-v1.0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "1a4c20aa"
+    sha1: "b9a3377e2d9b516328693c6319ffb65b40ae3618"
+    validation: [sha1]
+    note: >
+      GVP Series I v1.0, ROM id 123. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:406-407, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3631-3654"
+
+  - name: "gvp-series-i-ii-v3.15.rom"
+    path: "Kickstarts/gvp-series-i-ii-v3.15.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "f99c6f11"
+    sha1: "77098a9e35acaef211a546f0c564cdacf52836c4"
+    validation: [sha1]
+    note: >
+      GVP Series I/II v3.15, ROM id 111. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:410-411, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3631-3654"
+
+  - name: "gvp-series-ii-v4.15.rom"
+    path: "Kickstarts/gvp-series-ii-v4.15.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "f89f44d6"
+    sha1: "bf10c12cc72dd040549ea17c24947633e3773297"
+    validation: [sha1]
+    note: >
+      GVP Series II v4.15, ROM id 109. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:412-413, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3631-3654"
+
+  - name: "gvp-series-ii-guru-rom.rom"
+    path: "Kickstarts/gvp-series-ii-guru-rom.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32624
+    crc32: "756103b1"
+    sha1: "7f1335eaf5b7ce73c5231173261da5aae7249645"
+    validation: [sha1]
+    note: >
+      GVP Series II Guru ROM, ROM id 110. Boot ROM read when the board is
+      configured. The table gives 32768 bytes as the largest size.
+    source_ref: "source src/rommgr.cpp:414-415, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/a2091.cpp:3631-3654, source src/rommgr.cpp:1009-1022"
+
+  - name: "alfapower-v6.10.rom"
+    path: "Kickstarts/alfapower-v6.10.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "1cfb0a0b"
+    sha1: "c7275eda547d66645c4eb7a03b5cef37a498365a"
+    validation: [sha1]
+    note: >
+      AlfaPower v6.10, ROM id 117. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:416-417, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1330-1346"
+
+  - name: "alfapower-v8.3.rom"
+    path: "Kickstarts/alfapower-v8.3.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "e8201bad"
+    sha1: "defea015596fce3211e8439723046a315a7726dc"
+    validation: [sha1]
+    note: >
+      AlfaPower v8.3, ROM id 118. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:418-419, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1330-1346"
+
+  - name: "masoboshi-mc-702-v2.201.rom"
+    path: "Kickstarts/masoboshi-mc-702-v2.201.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "cd99b98a"
+    sha1: "3897e46a66d5833f849b8e8130acb3cb319a2fa0"
+    validation: [sha1]
+    note: >
+      Masoboshi MC-702, ROM id 120. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:420-421, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1453"
+
+  - name: "roctec-rochard-rh800c-v1.rom"
+    path: "Kickstarts/roctec-rochard-rh800c-v1.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "0e980aec"
+    sha1: "bcafa14de80576cbe3e0c6381ca90379e078a8bd"
+    validation: [sha1]
+    note: >
+      Roctec RocHard RH800C v1, ROM id 138. Boot ROM read when the board
+      is configured.
+    source_ref: "source src/rommgr.cpp:422-423, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1548"
+
+  - name: "roctec-rochard-rh800c-v2.rom"
+    path: "Kickstarts/roctec-rochard-rh800c-v2.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "5c27be3f"
+    sha1: "acdb8bc764493f659da4c1e83005ceebced73dbc"
+    validation: [sha1]
+    note: >
+      Roctec RocHard RH800C v2, ROM id 146. Boot ROM read when the board
+      is configured.
+    source_ref: "source src/rommgr.cpp:426-427, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1548"
+
+  - name: "apollo-500-2000.rom"
+    path: "Kickstarts/apollo-500-2000.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "931bad25"
+    sha1: "24b4ee4c129c7a93f83ad57066afd80c4179f39c"
+    validation: [sha1]
+    note: >
+      Apollo 500/2000, ROM id 145. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:430-431, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1413"
+
+  - name: "multi-evolution-500-2000-v3.0.rom"
+    path: "Kickstarts/multi-evolution-500-2000-v3.0.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "d13a2c89"
+    sha1: "f9e38c4bf5c6499d486946ba7b7636b80845265b"
+    validation: [sha1]
+    note: >
+      Multi Evolution 500/200, ROM id 156. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:432-433, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/ncr9x_scsi.cpp:1488"
+
+  - name: "kupke-golem-v4.2.rom"
+    path: "Kickstarts/kupke-golem-v4.2.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "5e94ee56"
+    sha1: "f83dae5549f9b73552d5c6e041da4c6c995a7f47"
+    validation: [sha1]
+    note: >
+      Kupke Golem v4.2, ROM id 157. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:436-437, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/idecontrollers.cpp:1583"
+
+  - name: "phoenix-board-scsi-vj.rom"
+    path: "Kickstarts/phoenix-board-scsi-vj.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "1f672e4b"
+    sha1: "b20d50b831ec9823fa732fc6522ecc6aae36ec33"
+    validation: [sha1]
+    note: >
+      Phoenix Board SCSI v.J, ROM id 159. Boot ROM read when the board is
+      configured.
+    source_ref: "source src/rommgr.cpp:440-441, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/scsi.cpp:3676-3677"
+
+  - name: "picasso_iv_flash.rom"
+    path: "Kickstarts/picasso_iv_flash.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 131072
+    crc32: "a8133e7e"
+    sha1: "cafafb916f16b9f3ec9b49aa4b40eb4eeceb5b5b"
+    validation: [sha1]
+    note: >
+      Picasso IV, ROM id 91. Flash ROM of the Picasso IV graphics board.
+      Opened by this name in the Kickstarts folder when the scan does not
+      list it.
+    source_ref: "source src/rommgr.cpp:460-461, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/gfxboard.cpp:2318-2337"
+
+  - name: "a1060-bios-2.06.rom"
+    path: "Kickstarts/a1060-bios-2.06.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "185f2bbd"
+    sha1: "eba74ad1000a5351a5d99179bf75f831ac2d2402"
+    validation: [sha1]
+    note: >
+      A1060 BIOS 2.06, ROM id 147. PC BIOS of the bridgeboard. The board
+      is not added without it.
+    source_ref: "source src/rommgr.cpp:463-464, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3361-3364"
+
+  - name: "a2088-bios-3.4.rom"
+    path: "Kickstarts/a2088-bios-3.4.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "05552160"
+    sha1: "d1defdee1c0eae4107d81e2674915cd29d352f2e"
+    validation: [sha1]
+    note: >
+      A2088 BIOS 3.4, ROM id 148. PC BIOS of the bridgeboard. The board is
+      not added without it.
+    source_ref: "source src/rommgr.cpp:465-466, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3365-3368"
+
+  - name: "a2088-bios-3.5.rom"
+    path: "Kickstarts/a2088-bios-3.5.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "f8e1ad83"
+    sha1: "45a2b7db6e86fe805cfef63c65c331a716a6e9e8"
+    validation: [sha1]
+    note: >
+      A2088 BIOS 3.5, ROM id 158. PC BIOS of the bridgeboard. The board is
+      not added without it.
+    source_ref: "source src/rommgr.cpp:467-468, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3365-3368"
+
+  - name: "a2088-bios-3.6.1.rom"
+    path: "Kickstarts/a2088-bios-3.6.1.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 16384
+    crc32: "5fd93e56"
+    sha1: "c1b707a8a62907d75299f10aa60efd1f44514b26"
+    validation: [sha1]
+    note: >
+      A2088 BIOS 3.6.1, ROM id 149. PC BIOS of the bridgeboard. The board
+      is not added without it.
+    source_ref: "source src/rommgr.cpp:469-470, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3365-3368"
+
+  - name: "a2088t-bios-4.10.rom"
+    path: "Kickstarts/a2088t-bios-4.10.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "20c5d1a9"
+    sha1: "08e3fbb728dfc51424083313373ea7a5a2c3e965"
+    validation: [sha1]
+    note: >
+      A2088T BIOS 4.10, ROM id 150. PC BIOS of the bridgeboard. The board
+      is not added without it.
+    source_ref: "source src/rommgr.cpp:471-472, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3369-3372"
+
+  - name: "a2088t-bios-4.11.rom"
+    path: "Kickstarts/a2088t-bios-4.11.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "074bc9b0"
+    sha1: "2a3f56bce395f20346eb68c4ade7153e3e69f892"
+    validation: [sha1]
+    note: >
+      A2088T BIOS 4.11, ROM id 151. PC BIOS of the bridgeboard. The board
+      is not added without it.
+    source_ref: "source src/rommgr.cpp:473-474, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3369-3372"
+
+  - name: "a2088t-bios-4.12.rom"
+    path: "Kickstarts/a2088t-bios-4.12.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "92447176"
+    sha1: "582fa25473aa2679efcd41a5bdadf1a26a87a75f"
+    validation: [sha1]
+    note: >
+      A2088T BIOS 4.12, ROM id 152. PC BIOS of the bridgeboard. The board
+      is not added without it.
+    source_ref: "source src/rommgr.cpp:475-476, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3369-3372"
+
+  - name: "a2286-bios-3.6.rom"
+    path: "Kickstarts/a2286-bios-3.6.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "63d75f70"
+    sha1: "9f5d6c78656d2fe736608644771b6d3031083264"
+    validation: [sha1]
+    note: >
+      A2286 BIOS 3.6, ROM id 153. PC BIOS of the bridgeboard. The board is
+      not added without it.
+    source_ref: "source src/rommgr.cpp:477-478, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3373-3376"
+
+  - name: "a2286-bios-4.2.rom"
+    path: "Kickstarts/a2286-bios-4.2.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 32768
+    crc32: "d572e205"
+    sha1: "74fdf0f8325fbc412b98c72df5095804831c46b5"
+    validation: [sha1]
+    note: >
+      A2286 BIOS 4.2, ROM id 154. PC BIOS of the bridgeboard. The board is
+      not added without it.
+    source_ref: "source src/rommgr.cpp:481-482, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3373-3376"
+
+  - name: "a2386sx-bios-1.00.rom"
+    path: "Kickstarts/a2386sx-bios-1.00.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: content
+    required: false
+    size: 65536
+    crc32: "37003e0c"
+    sha1: "2e127e9c8581d30c2e46404b21608e3ce935fa27"
+    validation: [sha1]
+    note: >
+      A2386SX BIOS 1.0, ROM id 155. PC BIOS of the bridgeboard. The board
+      is not added without it.
+    source_ref: "source src/rommgr.cpp:485-486, source src/fs-uae/main.c:431-494, source src/od-fs/roms.cpp:88-147, source src/x86.cpp:3344-3349, 3377-3380"
+
+  - name: "cyberstormmk1_040.rom"
+    path: "Kickstarts/cyberstormmk1_040.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    size: 32768
+    note: >
+      Flash ROM of the CyberStorm MK I with a 68040, opened by name and
+      written back. The board is not added without it.
+    source_ref: "source src/rommgr.cpp:443-444, source src/cpuboard.cpp:2010-2050, 2200, 2280-2293"
+
+  - name: "cyberstormmk1_060.rom"
+    path: "Kickstarts/cyberstormmk1_060.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    size: 65536
+    note: >
+      Flash ROM of the CyberStorm MK I with a 68060, opened by name and
+      written back. The board is not added without it.
+    source_ref: "source src/rommgr.cpp:445-446, source src/cpuboard.cpp:2010-2050, 2200, 2280-2293"
+
+  - name: "cyberstormmk2.rom"
+    path: "Kickstarts/cyberstormmk2.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    size: 131072
+    note: >
+      Flash ROM of the CyberStorm MK II, opened by name and written back.
+      The board is not added without it.
+    source_ref: "source src/rommgr.cpp:447-448, source src/cpuboard.cpp:2010-2050, 2204, 2280-2293"
+
+  - name: "cyberstormmk3.rom"
+    path: "Kickstarts/cyberstormmk3.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    size: 131072
+    note: >
+      Flash ROM of the CyberStorm MK III, opened by name and written back.
+      The board is not added without it.
+    source_ref: "source src/rommgr.cpp:449-450, source src/cpuboard.cpp:2010-2050, 2208, 2280-2293"
+
+  - name: "cyberstormppc.rom"
+    path: "Kickstarts/cyberstormppc.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    aliases: ["ralphschmidt-cyberstorm-ppc-4471.rom"]
+    required: false
+    size: 131072
+    note: >
+      Flash ROM of the CyberStorm PPC, opened by name and written back.
+      The board is not added without it. Models A4000/PPC and A4000/OS4
+      use it. The second name is tried when the first is absent.
+    source_ref: "source src/rommgr.cpp:451-452, source src/cpuboard.cpp:2010-2050, 2212, 2280-2293, source src/fs-uae/config-accelerator.c:69-85"
+
+  - name: "blizzardppc_040.rom"
+    path: "Kickstarts/blizzardppc_040.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    size: 524288
+    note: >
+      Flash ROM of the Blizzard PPC with a 68040, opened by name and
+      written back. The board is not added without it.
+    source_ref: "source src/rommgr.cpp:453-454, source src/cpuboard.cpp:2010-2050, 2233, 2280-2293"
+
+  - name: "blizzardppc_060.rom"
+    path: "Kickstarts/blizzardppc_060.rom"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    size: 524288
+    note: >
+      Flash ROM of the Blizzard PPC with a 68060, opened by name and
+      written back. The board is not added without it. Model A1200/PPC
+      uses it.
+    source_ref: "source src/rommgr.cpp:455-456, source src/cpuboard.cpp:2010-2050, 2233, 2280-2293, source src/fs-uae/config-accelerator.c:64-68"
 
   - name: "rom.key"
+    path: "Kickstarts/rom.key"
+    load_from: user_dir
     system: commodore-amiga
+    found_by: name
     required: false
-    source_ref: "src/rommgr.cpp:803-819, src/fs-uae/main.c:443-461"
-    note: >-
-      Cloanto Amiga Forever key, read from the directory of the kickstart
-      file. Needed only when that kickstart is an encrypted Cloanto dump.
+    note: >
+      Cloanto Amiga Forever key that decrypts the ROMs of its folder. Any
+      content is loaded. The table lists three: 2069 bytes, 750 bytes
+      (2006) and 1544 bytes (2010).
+    source_ref: "source src/rommgr.cpp:117-122, 803-819, 831-906, source src/fs-uae/main.c:443-461"
+
+  - name: "kick.rom"
+    path: "roms/kick.rom"
+    load_from: working_directory
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Tried from the working directory when the configured Kickstart
+      cannot be opened: roms/kick.rom, kick.rom, ../shared/rom/kick.rom,
+      then ../System/rom/kick.rom.
+    source_ref: "source src/memory.cpp:1592-1612, source src/od-fs/paths.cpp:89-97"
+
+  - name: "Workbench v1.3.3 rev 34.34 (1990)(Commodore)(A500-A2000)(Disk 1 of 2)(Workbench).adf"
+    path: "Floppies/Workbench v1.3.3 rev 34.34 (1990)(Commodore)(A500-A2000)(Disk 1 of 2)(Workbench).adf"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk inserted in DF0 for the A500 and A500/512K models
+      when workbench_disk is 1.
+    source_ref: "source src/fs-uae/config-model.c:16-18, source src/fs-uae/config-drives.c:396-402, 419-438"
+
+  - name: "Workbench v2.04 rev 37.67 (1991)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    path: "Floppies/Workbench v2.04 rev 37.67 (1991)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk inserted in DF0 for the A500+ models when
+      workbench_disk is 1.
+    source_ref: "source src/fs-uae/config-model.c:19-21, source src/fs-uae/config-drives.c:396-402, 419-438"
+
+  - name: "Workbench v2.05 rev 37.71 (1992)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    path: "Floppies/Workbench v2.05 rev 37.71 (1992)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk inserted in DF0 for the A600 models when
+      workbench_disk is 1.
+    source_ref: "source src/fs-uae/config-model.c:22-24, source src/fs-uae/config-drives.c:396-402, 419-438"
+
+  - name: "Workbench v3.1 rev 40.42 (1994)(Commodore)(M10)(Disk 2 of 6)(Workbench)[!].adf"
+    path: "Floppies/Workbench v3.1 rev 40.42 (1994)(Commodore)(M10)(Disk 2 of 6)(Workbench)[!].adf"
+    load_from: user_dir
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk inserted in DF0 for the A1200, A3000 and A4000 models
+      when workbench_disk is 1.
+    source_ref: "source src/fs-uae/config-model.c:25-27, source src/fs-uae/config-drives.c:396-402, 419-438"
+
+  - name: "fs-uae.dat"
+    path: "share/fs-uae/fs-uae.dat"
+    system: commodore-amiga
+    found_by: name
+    required: false
+    bundled: true
+    unsourceable: "zipped when the package is compiled, with the file times and catalogs of that build"
+    contents:
+      - {name: "share/fs-uae/2x_1920_1080/theme.conf", size: 146, crc32: "dc4a925c", sha1: "652aebd4c6febdfc9f4716f4a4a81c0da7a230dc"}
+      - {name: "share/fs-uae/2x_1920_1080_bezel/overlay.png", size: 22643, crc32: "3c11f797", sha1: "579f65c4b3dadb2abba4d3222de9dab54d30d625"}
+      - {name: "share/fs-uae/2x_1920_1080_bezel/theme.conf", size: 647, crc32: "c74db4a2", sha1: "c4a36444d3891ccd0d7509f105ea81940108470e"}
+      - {name: "share/fs-uae/aros-amiga-m68k-ext.bin", size: 524288, crc32: "a63586e4", sha1: "1e9473fb978d51196e4fe593932274a3743926c3"}
+      - {name: "share/fs-uae/aros-amiga-m68k-rom.bin", size: 524288, crc32: "3ad2601f", sha1: "4623642671375e16f99bd3243c3b2a3c4ba92275"}
+      - {name: "share/fs-uae/bezel/left-overlay.png", size: 245, crc32: "02f7854f", sha1: "12c948cdacc326d74adc72695bdcab8b0ef9ff0b"}
+      - {name: "share/fs-uae/bezel/left.png", size: 2881, crc32: "dcf24594", sha1: "1ae9aa1b4821b38386e492a465a6981f6d317bb3"}
+      - {name: "share/fs-uae/bezel/right-overlay.png", size: 236, crc32: "346f42d3", sha1: "0613af0f4799fcd9a92ef21ae7992df49202d067"}
+      - {name: "share/fs-uae/bezel/right.png", size: 2997, crc32: "14deb813", sha1: "ba76c27638cb28d7ec826ebb0a0a8a9bbd086bda"}
+      - {name: "share/fs-uae/close.png", size: 331, crc32: "d5726c4f", sha1: "e6a2e7882f3f9cca57a633aa9aee8d77f3459e45"}
+      - {name: "share/fs-uae/floppy_sounds/drive_click.wav", size: 17998, crc32: "ac76aefb", sha1: "febca4c437a83525532088821b4f020feccf84b4"}
+      - {name: "share/fs-uae/floppy_sounds/drive_snatch.wav", size: 39828, crc32: "b5464ab8", sha1: "acb336408608c908834afd000ce16319fc5662b1"}
+      - {name: "share/fs-uae/floppy_sounds/drive_spin.wav", size: 20180, crc32: "9d3bc4c2", sha1: "935dfb78e2250629738dba0583ba228560d0147d"}
+      - {name: "share/fs-uae/floppy_sounds/drive_spinnd.wav", size: 20180, crc32: "9d3bc4c2", sha1: "935dfb78e2250629738dba0583ba228560d0147d"}
+      - {name: "share/fs-uae/floppy_sounds/drive_startup.wav", size: 43492, crc32: "d746cc1e", sha1: "38e63f700ee6a5be71ded6c057267562c00f3e31"}
+      - {name: "share/fs-uae/gloss.png", size: 69461, crc32: "6028dd30", sha1: "bf7ba35015ea8f376823b3cbc0ffc19c6c358e51"}
+      - {name: "share/fs-uae/glow_left.png", size: 438, crc32: "d3aa66bb", sha1: "98dfc9dcef0b3cb7b558d1ad87c838816cd126f4"}
+      - {name: "share/fs-uae/glow_top.png", size: 434, crc32: "5766f2a3", sha1: "5192056c8281afeb189147ce38f896d5f076d667"}
+      - {name: "share/fs-uae/glow_top_left.png", size: 1530, crc32: "7d77b03c", sha1: "ff2ef36b7197d79c6132bfa7f6a76283c64077ad"}
+      - {name: "share/fs-uae/heading_strip.png", size: 203, crc32: "4e864575", sha1: "6809d274b2f9ace80beae8d98accc5f5636bf50a"}
+      - {name: "share/fs-uae/item_background.png", size: 5173, crc32: "46b37408", sha1: "2a8e616165a4625a25ff437d6640db91c376c5a9"}
+      - {name: "share/fs-uae/led-bars-edge/audio_led_1.png", size: 849, crc32: "8a095fe5", sha1: "53cfd9368cefabf453b329b0522c3214ee00c053"}
+      - {name: "share/fs-uae/led-bars-edge/audio_led_2.png", size: 851, crc32: "f6e97c6c", sha1: "56e60bdda3136bf7d0bfd40ea8d4ea035d8605d6"}
+      - {name: "share/fs-uae/led-bars-edge/audio_led_3.png", size: 884, crc32: "d0eb6d3d", sha1: "d9f940aab19c0dacc90b34766b34fe6b935bb96b"}
+      - {name: "share/fs-uae/led-bars-edge/cd_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/cd_led_2.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/df0_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/df0_led_2.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/df1_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/df1_led_2.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/df2_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/df2_led_2.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/df3_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/df3_led_2.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/digit_0.png", size: 423, crc32: "9b33982d", sha1: "ba35363e2cdc51133f6f08ea35b8a89ea2746e22"}
+      - {name: "share/fs-uae/led-bars-edge/digit_1.png", size: 897, crc32: "750933bf", sha1: "d81ff2264cd27c68be1cadb4453f254d2c34337c"}
+      - {name: "share/fs-uae/led-bars-edge/digit_10.png", size: 841, crc32: "db4b0bbc", sha1: "a6a84e2cc7a566f185f79b6c1bccb48d38c28df5"}
+      - {name: "share/fs-uae/led-bars-edge/digit_2.png", size: 923, crc32: "f6de9440", sha1: "f43f4a21ac5194f35a32680065c6a701ef7f097f"}
+      - {name: "share/fs-uae/led-bars-edge/digit_3.png", size: 890, crc32: "a82e71f4", sha1: "31843119c7b61786a9616f23097c6e446bd6294d"}
+      - {name: "share/fs-uae/led-bars-edge/digit_4.png", size: 870, crc32: "a0c24318", sha1: "2e5fec87ba5efe1203eb14b1db0c0bc6c98159a1"}
+      - {name: "share/fs-uae/led-bars-edge/digit_5.png", size: 862, crc32: "6e12fb63", sha1: "d0b80b995149d10f75f90bcab191c7cfcbc7b475"}
+      - {name: "share/fs-uae/led-bars-edge/digit_6.png", size: 885, crc32: "c76aacc0", sha1: "837b33e6d7b8785ccbcaa57ebe15cb90d6b2f46b"}
+      - {name: "share/fs-uae/led-bars-edge/digit_7.png", size: 868, crc32: "895f0c1e", sha1: "6a566b594d71c62fce7e6c6d81311413f29adc7d"}
+      - {name: "share/fs-uae/led-bars-edge/digit_8.png", size: 907, crc32: "85fd6f79", sha1: "bf9f66515435fed9323c7bdf6b963a9efd974c2b"}
+      - {name: "share/fs-uae/led-bars-edge/digit_9.png", size: 943, crc32: "ea2efc69", sha1: "b38d376aff97b6343deb7db330fe8d30418ecc4a"}
+      - {name: "share/fs-uae/led-bars-edge/fps_led_1.png", size: 849, crc32: "8a095fe5", sha1: "53cfd9368cefabf453b329b0522c3214ee00c053"}
+      - {name: "share/fs-uae/led-bars-edge/fps_led_2.png", size: 851, crc32: "f6e97c6c", sha1: "56e60bdda3136bf7d0bfd40ea8d4ea035d8605d6"}
+      - {name: "share/fs-uae/led-bars-edge/fps_led_3.png", size: 884, crc32: "d0eb6d3d", sha1: "d9f940aab19c0dacc90b34766b34fe6b935bb96b"}
+      - {name: "share/fs-uae/led-bars-edge/hd_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/hd_led_2.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/md_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/md_led_2.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/power_led_0.png", size: 943, crc32: "d6a0c7d4", sha1: "94d78c265f68423f2471084f4059647b10791c46"}
+      - {name: "share/fs-uae/led-bars-edge/power_led_1.png", size: 944, crc32: "7cadb9db", sha1: "a8dc7398e044e4816291f762043a965194207533"}
+      - {name: "share/fs-uae/led-bars-edge/theme.conf", size: 726, crc32: "9d89762f", sha1: "2d55a62b77c1f87fce389897f71fa5ae871cee42"}
+      - {name: "share/fs-uae/led-bars-edge/top_left_overlay.png", size: 68216, crc32: "393ee45b", sha1: "9f1679808bf7053ac3089a552f9fe61bae2345c0"}
+      - {name: "share/fs-uae/led-bars-edge/top_right_overlay.png", size: 67259, crc32: "f43e575e", sha1: "83c433fb07ada449bfdd1794c8fad71dff22337e"}
+      - {name: "share/fs-uae/led-bars-edge/vsync_led_1.png", size: 849, crc32: "8a095fe5", sha1: "53cfd9368cefabf453b329b0522c3214ee00c053"}
+      - {name: "share/fs-uae/led-bars-edge/vsync_led_2.png", size: 851, crc32: "f6e97c6c", sha1: "56e60bdda3136bf7d0bfd40ea8d4ea035d8605d6"}
+      - {name: "share/fs-uae/led-bars-edge/vsync_led_3.png", size: 884, crc32: "d0eb6d3d", sha1: "d9f940aab19c0dacc90b34766b34fe6b935bb96b"}
+      - {name: "share/fs-uae/logo-32.png", size: 1362, crc32: "7ddc146d", sha1: "4697526418c48a0a73343493876b0e484029fbb4"}
+      - {name: "share/fs-uae/menu_arrow.png", size: 830, crc32: "ba982b0b", sha1: "8f31a59eb134ba8d62ae2baf6cd1f8dc36167404"}
+      - {name: "share/fs-uae/menu_fade_item.png", size: 379, crc32: "f5ae2d17", sha1: "cf263986ade553e2be6574085ae1f96736cb3077"}
+      - {name: "share/fs-uae/menu_fade_selected_item.png", size: 384, crc32: "11eddf7a", sha1: "a0dfd3769bbd1505ac7f42335add8a80052c7e85"}
+      - {name: "share/fs-uae/menu_font.png", size: 26832, crc32: "54f05ce0", sha1: "d9b4ab312a2311659a023c17e3a141465c224bcc"}
+      - {name: "share/fs-uae/pause_indicator.png", size: 290, crc32: "c1c0c759", sha1: "96f41c175b0c539dba020ba96af5a6893d40edd1"}
+      - {name: "share/fs-uae/shaders/atari-color-fix.shader", size: 307, crc32: "3207bbe5", sha1: "f9acf7183aca4938f0084fe1b236abd5ce3bc050"}
+      - {name: "share/fs-uae/shaders/crt-guest.shader", size: 4677, crc32: "4e55e23a", sha1: "4e1d868a397c0947b5dec470dd0699ef8acab8b6"}
+      - {name: "share/fs-uae/shaders/crt-hyllian.shader", size: 6377, crc32: "ef6531fd", sha1: "5392b9f79757526790839d01fa92b1c9d659e1cd"}
+      - {name: "share/fs-uae/shaders/crt-lottes.shader", size: 5216, crc32: "3eb722f5", sha1: "0da88bf81f109512c179c8b8c30ac0a2dcdf15db"}
+      - {name: "share/fs-uae/shaders/crt.shader", size: 14356, crc32: "9b4260bc", sha1: "45ba50e3c4b74da0190d3c5697085f30d7b3886b"}
+      - {name: "share/fs-uae/shaders/curvature.shader", size: 682, crc32: "a2198fef", sha1: "ed40e0658d4f686d29e6b69620c46a7c08dc4e6f"}
+      - {name: "share/fs-uae/shaders/edge-detection.shader", size: 1872, crc32: "7031b41e", sha1: "a255bce0b3324297b694fbe53a6e2a70f5cc4e08"}
+      - {name: "share/fs-uae/shaders/hard-light-bloom-gamma.shader", size: 4785, crc32: "fc08f2f6", sha1: "7d635b8786a1d34308ef2b2c49b0efd99a984eac"}
+      - {name: "share/fs-uae/shaders/hard-light-bloom.shader", size: 5478, crc32: "5d78da97", sha1: "00cb7f9cf27c106e32249ca9468400e195de6b65"}
+      - {name: "share/fs-uae/shaders/hard-light.shader", size: 4549, crc32: "426151b2", sha1: "4db8896143953fd3bcc13904c9652d811244f031"}
+      - {name: "share/fs-uae/shaders/heavybloom.shader", size: 1939, crc32: "cd02a6b2", sha1: "414307ae1e9ec9a139f867b24ca7df46809f6293"}
+      - {name: "share/fs-uae/shaders/horizontal-blur.shader", size: 723, crc32: "f02015b8", sha1: "ce5d3c84280f2db3a8b10dfffc63f840e1bc00a8"}
+      - {name: "share/fs-uae/shaders/hq2x.shader", size: 2906, crc32: "d59c376f", sha1: "e83428d28d135c8c7a8cfc9471a2caa06fa0d61b"}
+      - {name: "share/fs-uae/shaders/lanczos-6tap.shader", size: 4106, crc32: "02a78a69", sha1: "48aa869eea9df980be4619ee000afc1cfef71191"}
+      - {name: "share/fs-uae/shaders/scale2x.shader", size: 1853, crc32: "d5ba507f", sha1: "44ca424875235cb97b60b1b56295b5817b260a03"}
+      - {name: "share/fs-uae/shaders/scale4xhq.shader", size: 4788, crc32: "7f090e34", sha1: "f4238fa54b39103291c4bbb536fbf4e5d6170bf8"}
+      - {name: "share/fs-uae/shaders/scalefx.shader", size: 18551, crc32: "e8972445", sha1: "c052901a3c2992ea875ab1b369aa96804cbce910"}
+      - {name: "share/fs-uae/shaders/scanline-3x.shader", size: 1508, crc32: "7b95a638", sha1: "4dcf1ad99bb0262a8f05ff1f14d7dbcb15ca8e7f"}
+      - {name: "share/fs-uae/shaders/scanline-4x.shader", size: 1499, crc32: "24d24557", sha1: "a119bd962d7b9a520ac46a2aff103b41a2ffa731"}
+      - {name: "share/fs-uae/shaders/scanlines-classic.shader", size: 590, crc32: "430192fb", sha1: "05da8944aadebd5b206a4d5a64deeca87e568cf7"}
+      - {name: "share/fs-uae/shaders/scanlines-nonlinear-blur.shader", size: 1177, crc32: "23d5ec67", sha1: "d9ec14c28e6d940677db05573af979688da474ab"}
+      - {name: "share/fs-uae/shaders/scanlines-nonlinear.shader", size: 884, crc32: "d2d12751", sha1: "558861795333a793b6ec4d569bf2a0178f462016"}
+      - {name: "share/fs-uae/shaders/screenlines-nonlinear-blur-hsl-thick.shader", size: 4255, crc32: "5bb9ee0d", sha1: "2e08bd651e7823717f22ccf110609f8068345ae9"}
+      - {name: "share/fs-uae/shaders/screenlines-nonlinear-blur-hsl.shader", size: 3771, crc32: "12aa50e4", sha1: "0328a37b578c299c9aa557ee0d46d7a55b8b82d4"}
+      - {name: "share/fs-uae/shaders/screenlines-nonlinear-blur-thick.shader", size: 1683, crc32: "9349857a", sha1: "e17da35840c4dc2891e107c6efe1cebeebfbea7e"}
+      - {name: "share/fs-uae/shaders/screenlines-nonlinear-blur.shader", size: 1662, crc32: "761a6315", sha1: "20d2482ca5b69052c3b182aba99dd10d9e98f6c4"}
+      - {name: "share/fs-uae/shaders/screenlines-nonlinear.shader", size: 1025, crc32: "4dbc0f7e", sha1: "26ebd33b48dd92169915c7fe1219214d36365490"}
+      - {name: "share/fs-uae/shaders/sharp-bilinear-simple.shader", size: 2307, crc32: "0913ce5d", sha1: "8ccfade74c7c2f8400006a8e7e70b310d0545010"}
+      - {name: "share/fs-uae/shaders/sharp-bilinear.shader", size: 450, crc32: "ab06772c", sha1: "b9d6660aa83ff200c432af57b9db55add6587b54"}
+      - {name: "share/fs-uae/shaders/simplebloom.shader", size: 1940, crc32: "532b6751", sha1: "ef1283aa7312d6bda63f885d4fac29557c6f712a"}
+      - {name: "share/fs-uae/shaders/super-xbr-3p.shader", size: 25445, crc32: "4f016043", sha1: "2c39ad8de6be4f8761fe60bb8b6b4b5bb16c2126"}
+      - {name: "share/fs-uae/shaders/test-gamma-screenlines.shader", size: 7107, crc32: "7faed4c8", sha1: "d8de02ac685ebac9d96d29dce585192f7fc01d96"}
+      - {name: "share/fs-uae/shaders/test-gamma.shader", size: 417, crc32: "b0578d48", sha1: "07e8841ff6d7eb92735bed4796de9ff9e5319c5d"}
+      - {name: "share/fs-uae/shaders/test.shader", size: 3345, crc32: "c2bb4ac5", sha1: "b28753827b25ce9aa62b2fa891be1741e8495de9"}
+      - {name: "share/fs-uae/shaders/testbloom-2.shader", size: 4819, crc32: "df9b7676", sha1: "56d039301591d065cb6c25df8270dc50e0835111"}
+      - {name: "share/fs-uae/shaders/testbloom.shader", size: 4819, crc32: "df9b7676", sha1: "56d039301591d065cb6c25df8270dc50e0835111"}
+      - {name: "share/fs-uae/shaders/xbrz4x.shader", size: 11923, crc32: "3f4f2f10", sha1: "ce719d624343c0582eb668609352a42dc5845325"}
+      - {name: "share/fs-uae/shaders/xbrz6x.shader", size: 13420, crc32: "166a60c6", sha1: "39320cabb495412112cddaf86a06049721a01343"}
+      - {name: "share/fs-uae/sidebar.png", size: 8020, crc32: "085856bf", sha1: "ac054a623472d2e5d067e046cdae91ecb028c9c1"}
+      - {name: "share/fs-uae/sidebar_edge.png", size: 19455, crc32: "518ce8aa", sha1: "ac355229fefd90f5a5eccb05ec02ceddbc306adc"}
+      - {name: "share/fs-uae/stretch-aspect.png", size: 451, crc32: "076afff0", sha1: "53729b76cff07979eecaf9398642bef033cb3c6f"}
+      - {name: "share/fs-uae/stretch-none.png", size: 440, crc32: "7c173d4f", sha1: "71e6780c646e03da7e99c634e2e280df27ae8f23"}
+      - {name: "share/fs-uae/stretch.png", size: 494, crc32: "dbae7b17", sha1: "7dfaa71cec83419d69077c50aac1b784b08c08c0"}
+      - {name: "share/fs-uae/theme.conf", size: 0, crc32: "00000000", sha1: "da39a3ee5e6b4b0d3255bfef95601890afd80709"}
+      - {name: "share/fs-uae/title_font.png", size: 26822, crc32: "727856be", sha1: "62b28c9a50088a33923dec25e938a0cf3966f807"}
+      - {name: "share/fs-uae/top_background.png", size: 241, crc32: "bb38c403", sha1: "c67a9573a8a2fe8bfe7058dee4cd46a95b316b96"}
+      - {name: "share/fs-uae/top_background_fade.png", size: 4483, crc32: "46e16675", sha1: "06b01ea3322a4d0a6a43f9b24ae26fee6b2fb308"}
+      - {name: "share/fs-uae/top_item_background.png", size: 1021, crc32: "158185d6", sha1: "2a784ea600c39ee762a1b802be1557f1645b89c3"}
+      - {name: "share/fs-uae/ubuntu_12_04/heading_strip.png", size: 218, crc32: "65fc3bc3", sha1: "be8ee9c8c4b4f8b5510153328db81990311b3044"}
+      - {name: "share/fs-uae/ubuntu_12_04/item_background.png", size: 4853, crc32: "105cded2", sha1: "eb5f5e0f303943da1eecff87b5961347b4f97786"}
+      - {name: "share/fs-uae/ubuntu_12_04/sidebar.png", size: 7492, crc32: "956870ab", sha1: "4d19e0a1b6f2d0b1dfbe867c7e51fb47a7a42b80"}
+      - {name: "share/fs-uae/ubuntu_12_04/sidebar_edge.png", size: 18416, crc32: "c1b4f1c5", sha1: "5def4a348aa1f80d06d44e89f41fb72bab3848c5"}
+      - {name: "share/fs-uae/ubuntu_12_04/theme.conf", size: 187, crc32: "8b729086", sha1: "96f625b96b027c44bdbddd32b03a5f590d97a422"}
+      - {name: "share/fs-uae/ubuntu_12_04/top_item_background.png", size: 1076, crc32: "0f7f44a8", sha1: "39da0d3bc6d43e42bcd7847d076a81f6bbe5868b"}
+      - {name: "share/fs-uae/volume.png", size: 360, crc32: "58b856ea", sha1: "42ed27e6809fad94042827cf6c2dd0e45e3d752c"}
+      - {name: "share/fs-uae/volume_muted.png", size: 429, crc32: "61f2d318", sha1: "e741667f5ea282694b36f56f3122fa3c2f0242c7"}
+    note: >
+      ZIP archive of the program data, opened from the executable itself,
+      beside it, then in ../share/fs-uae. It holds the AROS replacement
+      ROM, the floppy sounds, the interface images and fonts, the themes
+      and the shaders. The 1525 game controller files under
+      share/fs-uae/input are not listed here.
+    source_ref: "source Makefile.am:1404-1408, 1412-1418, source libfsemu/src/data.c:142-165, 284-361, source src/memory.cpp:1512-1549, source src/od-fs/driveclick.cpp:32-66, source libfsemu/src/emu/theme.c:119-126, source libfsemu/src/emu/xml_shader.c:655-664"
+
+  - name: "locale/"
+    path: "share/locale/"
+    system: commodore-amiga
+    type: directory
+    required: false
+    bundled: true
+    note: >
+      Interface translations, LC_MESSAGES/fs-uae.mo in 17 languages, found
+      through the empty file fs-uae/share-dir.
+    source_ref: "source src/fs-uae/main.c:792-815, source Makefile.am:1315-1332, 1417-1422"
+
+  - name: "fs-uae.png"
+    path: "share/icons/hicolor/16x16/apps/fs-uae.png"
+    system: commodore-amiga
+    found_by: name
+    required: false
+    bundled: true
+    size: 652
+    crc32: "00610810"
+    sha1: "4f36f9466e5278d454e46369e48a896579c5e2b5"
+    note: >
+      Window icon under X11, 16 by 16 pixels.
+    source_ref: "source libfsemu/src/ml/x11.c:69-94, source Makefile.am:1419-1420"
+
+  - name: "fs-uae.png"
+    path: "share/icons/hicolor/32x32/apps/fs-uae.png"
+    system: commodore-amiga
+    found_by: name
+    required: false
+    bundled: true
+    size: 1479
+    crc32: "4694a9cd"
+    sha1: "80f232659eff2c1bdb73025040cfa7adc48816c2"
+    note: >
+      Window icon under X11, 32 by 32 pixels.
+    source_ref: "source libfsemu/src/ml/x11.c:69-94, source Makefile.am:1419-1420"
+
+  - name: "fs-uae.png"
+    path: "share/icons/hicolor/48x48/apps/fs-uae.png"
+    system: commodore-amiga
+    found_by: name
+    required: false
+    bundled: true
+    size: 2303
+    crc32: "6e32dfd9"
+    sha1: "621d6e7b3fd17ce0803fc037cbe9a1398402ec1e"
+    note: >
+      Window icon under X11, 48 by 48 pixels.
+    source_ref: "source libfsemu/src/ml/x11.c:69-94, source Makefile.am:1419-1420"
+
+  - name: "fs-uae.png"
+    path: "share/icons/hicolor/64x64/apps/fs-uae.png"
+    system: commodore-amiga
+    found_by: name
+    required: false
+    bundled: true
+    size: 2987
+    crc32: "bc800f85"
+    sha1: "2fbe5e5ee299fd0b14f987df7940792990e88781"
+    note: >
+      Window icon under X11, 64 by 64 pixels.
+    source_ref: "source libfsemu/src/ml/x11.c:69-94, source Makefile.am:1419-1420"
+
+  - name: "fs-uae.png"
+    path: "share/icons/hicolor/128x128/apps/fs-uae.png"
+    system: commodore-amiga
+    found_by: name
+    required: false
+    bundled: true
+    size: 6643
+    crc32: "2cd3eeeb"
+    sha1: "0c82045139b010efcb1c4e84c36af4c7a0ed181d"
+    note: >
+      Window icon under X11, 128 by 128 pixels.
+    source_ref: "source libfsemu/src/ml/x11.c:69-94, source Makefile.am:1419-1420"
+
+  - name: "capsimg"
+    path: null
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Software Preservation Society library for IPF disk images, a shared
+      library looked up in the System and Plugins folders, then beside the
+      executable. Without it an IPF image does not open.
+    source_ref: "source src/od-win32/caps/caps_win32.cpp:70-86, source src/fs-uae/plugins.c:57-157, 265-269"
+
+  - name: "qemu-uae"
+    path: null
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      QEMU library that runs the PPC of the accelerator boards, looked up
+      like capsimg.
+    source_ref: "source src/qemu.cpp:57, source src/ppc/ppc.cpp:232-245, source src/fs-uae/plugins.c:57-157, 265-269"

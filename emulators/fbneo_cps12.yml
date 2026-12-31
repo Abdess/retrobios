@@ -3,9 +3,9 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/libretro/FBNeo"
 upstream: "https://github.com/finalburnneo/FBNeo"
-profiled_date: "2026-03-23"
-source_commit: "32958a89abd645ed20387c8d31d21ede3bc48161"
-upstream_commit: "697e385c8285bfc528343b96d948ee3a4f9e24c5"
+profiled_date: "2026-12-31"
+source_commit: "8b3b3d8b56b079116f2fed320bf9de961234c066"
+upstream_commit: "2c4e83f235ba5ac246f955c611083e96d8296cdd"
 core_version: "v1.0.0.03"
 version_basis:
   kind: file
@@ -21,31 +21,83 @@ systems:
   - arcade
 
 notes: |
-  CPS-1/CPS-2 subset of FinalBurn Neo, current codebase (not frozen).
-  Exists for platforms that cannot run the full FBNeo core.
+  CPS-1/CPS-2 subset of FinalBurn Neo, current codebase (not frozen). Built
+  with SUBSET=cps12, from d_cps1.cpp and d_cps2.cpp without
+  d_cps2_custom.cpp (src/burner/libretro/Makefile:64-70,
+  src/burner/libretro/Makefile.cps12:27-51). The CI builds it for the
+  Nintendo 3DS (.gitlab-ci.yml:216-219).
 
-  CPS-1 and CPS-2 have no system BIOS. Each game ROM set is self-contained:
-  68000 program + Z80 sound + GFX + QSound samples (CPS-2).
+  CPS-1 and CPS-2 have no system BIOS, and no driver names a BIOS set. QSound
+  is emulated in software, with no DSP ROM
+  (src/burn/drv/capcom/qs_c.cpp:744-756). The PLD dumps (buf1, ioa1, prg1,
+  prg2, rom1, sou1) are BRF_OPT (src/burn/drv/capcom/d_cps1.cpp:5716-5720).
 
-  Zero BRF_BIOS entries in d_cps1.cpp and d_cps2.cpp. QSound emulated in
-  software (qs_c.cpp:QscInit, panning table). No DSP ROM needed.
+  Romsets are searched in this order
+  (src/burner/libretro/libretro.cpp:916-1001):
+    1. {system_dir}/fbneo/romdata/{romName}, only while a RomData file is
+       being started with patched romsets enabled
+    2. {system_dir}/fbneo/patched/{romName}, with patched romsets enabled
+    3. {rom_dir}/{romName}
+    4. {system_dir}/fbneo/{romName}
+    5. {system_dir}/{romName}
+  ZipOpen appends .zip, then .7z (src/burner/zipfn.cpp:30, 45). A ROM is
+  matched by CRC32, and a missing one stops the load unless its entry is
+  BRF_OPT (src/burner/libretro/libretro.cpp:1075, 1136-1157).
 
-  Board PLDs (buf1, ioa1, prg1/prg2, rom1, sou1) are BRF_OPT: GAL/PAL
-  dumps for hardware preservation, never loaded by the emulator.
+  Per-game packs are read from {system_dir}/fbneo when present
+  (src/burner/libretro/libretro.cpp:2285-2303). A game opens ost/<set>.ost,
+  then the parent's, with its tracks in ost/<name>.zip, .7z or folder
+  (src/burn/snd/burn_ost.cpp:258-270, 614-648,
+  src/burn/drv/capcom/cps_rw.cpp:109-120). Sprite transparency is read from
+  blend/<set>.bld, then the parent's (src/burn/drv/capcom/cps_obj.cpp:53-76).
+  MAME layout artwork is read from artwork/<set>.zip, .7z or folder, then from
+  artwork/artwork.zip (src/burn/burn_artwork.cpp:489-558). Patches are the
+  .dat files of ips/<set>/ and RomData files the .dat files of romdata/.
+  path/ips_path.opt and path/romdata_path.opt, or the same files beside the
+  content, name more folders
+  (src/burner/libretro/ips_manager.cpp:58-78, 246-288,
+  src/burner/libretro/romdata.cpp:38-58, 471-503).
 
-  hiscore.dat enables persistent high scores across all arcade games.
+  No driver of the subset declares samples, so fbneo/samples is created and
+  not read (src/burner/libretro/libretro.cpp:2313).
 
-  ROM path: game ZIPs loaded from content directory.
-  system/fbneo/ used for hiscore.dat, samples, cheats, blend files, IPS patches.
-
-  need_fullpath=false, extensions=zip|7z, savestate=deterministic.
+  The content is opened by path, with the extensions zip, 7z, cue, ccd, m3u
+  and, in a build with CHD support, chd
+  (src/burner/libretro/libretro.cpp:491-496).
 
 archive_prefix: fbneo
+
+data_directories:
+  - ref: fbneo-cheats
+    destination: fbneo/cheats
+    required: false
+    # The running driver's <name>.ini, .dat and MAME <name>.xml, cheat.dat and
+    # wayder_cheat.dat.
+    systems: [arcade]
+    source_ref: "source src/burner/conc.cpp:181-190, src/burner/conc.cpp:835-849, src/burner/conc.cpp:2113-2122, src/burner/conc.cpp:2164-2182"
 
 files:
   - name: "hiscore.dat"
     path: "fbneo/hiscore.dat"
     required: false
     system: arcade
-    note: "High score database, enables persistent high scores across all arcade games"
-    source_ref: "source src/burn/hiscore.cpp:154-161, 407, source src/burn/burn.cpp:876"
+    sha1: "30c6ad697439de7c2158192ecdb48f5edd37478e"
+    md5: "f5cdce5b3749d673ad8f073ccc7371e4"
+    note: "High score database, enables persistent high scores. The hash is that of metadata/hiscore.dat at source_commit."
+    source_ref: "source src/burn/hiscore.cpp:154-161, 407, source src/burn/burn.cpp:966"
+
+  - name: "cheat.7z"
+    path: "fbneo/cheats/cheat.7z"
+    required: false
+    category: game_data
+    system: arcade
+    note: "MAME XML cheat collection. <driver>.xml, then the parent's, is read from loose files under fbneo/cheats first, then from this archive."
+    source_ref: "source src/burner/conc.cpp:2048-2084, src/burner/conc.cpp:2088-2142, src/burner/conc.cpp:1765-1809"
+
+  - name: "artwork.zip"
+    path: "fbneo/artwork/artwork.zip"
+    required: false
+    category: game_data
+    system: arcade
+    note: "Artwork of every game in one archive, .zip then .7z, read when the running set has no archive or folder of its own under fbneo/artwork. It holds <set>.zip or a <set>/ folder with default.lay, at its root or under artwork/."
+    source_ref: "source src/burn/burn_artwork.cpp:489-558, source src/burn/burn.cpp:982-986"

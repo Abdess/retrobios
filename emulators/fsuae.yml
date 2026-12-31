@@ -4095,6 +4095,62 @@ files:
       QEMU plugin for PPC accelerators, looked up like CAPSImg.
     source_ref: "upstream qemuvga/qemu.cpp:59-62, upstream od-fs/fs/uae/plugins.cpp:87-125"
 
+  - name: "Workbench v1.3.3 rev 34.34 (1990)(Commodore)(A500-A2000)(Disk 1 of 2)(Workbench).adf"
+    path: "fsuae/Floppies/Workbench v1.3.3 rev 34.34 (1990)(Commodore)(A500-A2000)(Disk 1 of 2)(Workbench).adf"
+    mode: libretro
+    load_from: {libretro: save_dir}
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk of the A500 and A500/512K models, inserted in DF0
+      when the configuration given as content sets workbench_disk to 1.
+      Looked up in the working directory, then in Floppies. Without it a
+      warning is shown and the drive stays empty.
+    source_ref: "source sources/src/fs-uae/config-model.c:16-18, 138, 143, source sources/src/fs-uae/config-drives.c:396-438, source sources/src/fs-uae/paths.c:196-198, 372-380, 611-622, source libretro/libretro.c:295, 428"
+
+  - name: "Workbench v2.04 rev 37.67 (1991)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    path: "fsuae/Floppies/Workbench v2.04 rev 37.67 (1991)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    mode: libretro
+    load_from: {libretro: save_dir}
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk of the A500+ models, inserted in DF0 when the
+      configuration given as content sets workbench_disk to 1. Looked up
+      in the working directory, then in Floppies. Without it a warning
+      is shown and the drive stays empty.
+    source_ref: "source sources/src/fs-uae/config-model.c:19-21, 147, source sources/src/fs-uae/config-drives.c:396-438, source sources/src/fs-uae/paths.c:196-198, 372-380, 611-622, source libretro/libretro.c:295, 428"
+
+  - name: "Workbench v2.05 rev 37.71 (1992)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    path: "fsuae/Floppies/Workbench v2.05 rev 37.71 (1992)(Commodore)(Disk 1 of 4)(Workbench).adf"
+    mode: libretro
+    load_from: {libretro: save_dir}
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk of the A600 models, inserted in DF0 when the
+      configuration given as content sets workbench_disk to 1. Looked up
+      in the working directory, then in Floppies. Without it a warning
+      is shown and the drive stays empty.
+    source_ref: "source sources/src/fs-uae/config-model.c:22-24, 151, source sources/src/fs-uae/config-drives.c:396-438, source sources/src/fs-uae/paths.c:196-198, 372-380, 611-622, source libretro/libretro.c:295, 428"
+
+  - name: "Workbench v3.1 rev 40.42 (1994)(Commodore)(M10)(Disk 2 of 6)(Workbench)[!].adf"
+    path: "fsuae/Floppies/Workbench v3.1 rev 40.42 (1994)(Commodore)(M10)(Disk 2 of 6)(Workbench)[!].adf"
+    mode: libretro
+    load_from: {libretro: save_dir}
+    system: commodore-amiga
+    found_by: name
+    required: false
+    note: >
+      Workbench disk of the A1200, A3000 and A4000 models, inserted in
+      DF0 when the configuration given as content sets workbench_disk to
+      1. Looked up in the working directory, then in Floppies. Without
+      it a warning is shown and the drive stays empty.
+    source_ref: "source sources/src/fs-uae/config-model.c:25-27, 52, 70, 84, source sources/src/fs-uae/config-drives.c:396-438, source sources/src/fs-uae/paths.c:196-198, 372-380, 611-622, source libretro/libretro.c:295, 428"
+
   - name: "fs-uae.dat"
     path: null
     mode: libretro

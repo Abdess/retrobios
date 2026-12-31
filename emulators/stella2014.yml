@@ -3,9 +3,10 @@ type: libretro
 core_classification: frozen_snapshot
 source: "https://github.com/libretro/stella2014-libretro"
 upstream: "https://github.com/stella-emu/stella"
-profiled_date: "2026-03-25"
+profiled_date: "2026-12-31"
 source_commit: "7d1361e407e63f29e52892655069e5fb4096e691"
-upstream_commit: "289a40f1b63022b8bbe5b722061c660009d5de2c"
+upstream_commit: "8ab9090451a850b001bc102306ced492ee41c1ac"
+upstream_frozen: "The stella/ tree is release-3.9.3 of Stella, imported by commit aceaf80a248d79a76ff91b95a6f4ca13e7adf48f and changed in the port since. Of the 586 files the two trees share at the import, 572 are equal, line endings, $Id lines and trailing blanks aside."
 core_version: "3.9.3"
 version_basis:
   kind: file
@@ -18,8 +19,9 @@ systems:
   - atari_2600
 
 notes: |
-  Frozen snapshot of Stella 3.9.3. The Atari 2600 has no BIOS ROM: the TIA,
-  RIOT, and 6507 CPU are fully emulated in software. The SuperCharger (Starpath)
+  Snapshot of Stella 3.9.3, with cartridge mappers added in the port. The
+  Atari 2600 has no BIOS ROM: the TIA, RIOT, and 6507 CPU are fully emulated
+  in software. The SuperCharger (Starpath)
   BIOS is emulated via a built-in dummy ROM (ourDummyROMCode in stella/src/emucore/CartAR.cxx:518).
   Game properties database (stella.pro) is compiled into DefProps.hxx, and external
   loading is disabled in the libretro port (stella/src/emucore/PropsSet.cxx:35). The core does not
