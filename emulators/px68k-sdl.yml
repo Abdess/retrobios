@@ -2,8 +2,9 @@ emulator: "px68k (SDL)"
 type: standalone
 core_classification: community_fork
 source: "https://github.com/TurtleBazooka/px68k"
-profiled_date: "2026-10-23"
-source_commit: "bdc3d87efb9f09df88c5c6eb271f9535aaf13210"
+profiled_date: "2026-12-31"
+source_commit: "7a7652577d1f08857959e67506ee0d661f83d441"
+pin_follows: "RetroPie, the only platform that ships this build, clones the master branch at no fixed revision (RetroPie scriptmodules/emulators/px68k.sh:15, 28-30)."
 core_version: "0.15+K"
 version_basis:
   kind: file
@@ -19,31 +20,27 @@ systems:
 notes: |
   SDL build of Kenjo's WinX68k (Keropi) by TurtleBazooka, forked from
   kenyahiro/px68k and hissorii/px68k. The Makefile builds the SDL3 front end by
-  default and the SDL2 one with SDL2=1 (Makefile:21-24,236-243). Both read the
-  same files: the SDL3 lists are at SDL/SDL3/winx68k.cpp:189-190,273-278.
+  default and the SDL2 one with SDL2=1 (Makefile:21-24,236-246). Both read the
+  same files: the SDL3 lists are at SDL/SDL3/winx68k.cpp:189-190,279-286.
 
   Every file is opened by name inside one folder. set_modulepath builds it as
   $HOME/.keropi, or ./.keropi when HOME is unset, and creates it when missing
-  (SDL/prop.c:172-194). WinMain hands it to File_Setcd
-  (SDL/SDL2/winx68k.cpp:713-717), and File_OpenCurDir joins each name to it
-  (win32api/dosio.c:170-194). The same folder holds the config file
-  (SDL/prop.c:196). Android uses /sdcard/px68k or the folder named in dir.txt,
-  iOS /var/mobile/px68k (SDL/prop.c:112-170). Paths below are relative to that
-  folder.
+  (SDL/prop.c:173-196). WinMain hands it to File_Setcd
+  (SDL/SDL2/winx68k.cpp:721-725), and File_OpenCurDir joins each name to it
+  (SDL/SDL2/fileio.c:149-171,182-188, SDL/SDL3/fileio.c:168-174). The same
+  folder holds the config file (SDL/prop.c:197). Android uses /sdcard/px68k or the folder named in dir.txt,
+  iOS /var/mobile/px68k (SDL/prop.c:114-171). Paths below are relative to that
+  folder. Each ROM name is tried in lower case, then in upper case.
 
   When no IPL or no font loads, WinX68k_LoadROMs returns false and WinMain
   shows an error and never starts the CPU loop
-  (SDL/SDL2/winx68k.cpp:798-800,811,866-868).
+  (SDL/SDL2/winx68k.cpp:806-808,819,874-877).
 
-  sram.dat is the 16 KB battery backed SRAM. It is read when present and
-  written back on exit (x68k/sram.c:25,151-201), so the emulator creates it.
-  keyconf.dat is an optional key table read on start (SDL/keyboard.c:49,85-114),
-  and the repository ships a US layout as "keyconf.dat(us)". The printer output
-  goes to a file in the same folder (x68k/ioc.c:33-35).
+  The printer output goes to a file in the same folder (x68k/ioc.c:25-42).
 
   With FLUID=1 MIDI goes through FluidSynth, which loads the SoundFont named by
   SoundFontFile in the config, else /usr/local/share/soundfonts/default.sf2
-  (x68k/midi_fluid.c:27,52-66, SDL/prop.c:358-362, Makefile:165-195). Any
+  (x68k/midi_fluid.c:30,127-140, SDL/prop.c:359-363, Makefile:165-201). Any
   General MIDI SoundFont works. The Mercury unit is compiled out
   (Makefile:120-123).
 
@@ -57,50 +54,56 @@ files:
   - name: "iplrom.dat"
     system: sharp-x68000
     path: "iplrom.dat"
+    aliases: ["IPLROM.DAT"]
     group: ipl
     priority: 1
     size: 131072
-    source_ref: "SDL/SDL2/winx68k.cpp:277-279,288-307"
+    source_ref: "SDL/SDL2/winx68k.cpp:283-286,296-315"
     note: >
       X68000 IPL ROM. The four IPL names are tried in the order iplrom.dat,
       iplromxv.dat, iplromco.dat, iplrom30.dat and the first that opens is
       read, 0x20000 bytes into the upper half of the IPL area. The name sets
-      the window title and iplrom30.dat marks the X68030.
+      the window title and iplrom30.dat marks the X68030. Each name is tried
+      again in capitals right after its lower-case form, IPLROM.DAT here.
 
   - name: "iplromxv.dat"
     system: sharp-x68000
     path: "iplromxv.dat"
+    aliases: ["IPLROMXV.DAT"]
     group: ipl
     priority: 2
     size: 131072
-    source_ref: "SDL/SDL2/winx68k.cpp:277-279,288-307"
-    note: "X68000 XVI IPL ROM, read when iplrom.dat is absent."
+    source_ref: "SDL/SDL2/winx68k.cpp:283-286,296-315"
+    note: "X68000 XVI IPL ROM, read when iplrom.dat is absent. Also tried as IPLROMXV.DAT."
 
   - name: "iplromco.dat"
     system: sharp-x68000
     path: "iplromco.dat"
+    aliases: ["IPLROMCO.DAT"]
     group: ipl
     priority: 3
     size: 131072
-    source_ref: "SDL/SDL2/winx68k.cpp:277-279,288-307"
-    note: "X68000 Compact IPL ROM, read when the first two names are absent."
+    source_ref: "SDL/SDL2/winx68k.cpp:283-286,296-315"
+    note: "X68000 Compact IPL ROM, read when the first two names are absent. Also tried as IPLROMCO.DAT."
 
   - name: "iplrom30.dat"
     system: sharp-x68000
     path: "iplrom30.dat"
+    aliases: ["IPLROM30.DAT"]
     group: ipl
     priority: 4
     size: 131072
-    source_ref: "SDL/SDL2/winx68k.cpp:277-279,288-307"
-    note: "X68030 IPL ROM, read when the three other names are absent."
+    source_ref: "SDL/SDL2/winx68k.cpp:283-286,296-315"
+    note: "X68030 IPL ROM, read when the three other names are absent. Also tried as IPLROM30.DAT."
 
   - name: "cgrom30.dat"
     system: sharp-x68000
     path: "cgrom30.dat"
+    aliases: ["CGROM30.DAT"]
     group: font
     priority: 1
     size: 786432
-    source_ref: "SDL/SDL2/winx68k.cpp:280-282,317-331"
+    source_ref: "SDL/SDL2/winx68k.cpp:287-290,325-339"
     note: >
       X68030 character generator ROM. The font names are tried in the order
       cgrom30.dat, cgrom30.tmp, cgrom.dat, cgrom.tmp whatever IPL was loaded,
@@ -109,30 +112,33 @@ files:
   - name: "cgrom30.tmp"
     system: sharp-x68000
     path: "cgrom30.tmp"
+    aliases: ["CGROM30.TMP"]
     group: font
     priority: 2
     unsourceable: "rendered from TrueType fonts by the font generator, no canonical file"
     size: 786432
-    source_ref: "SDL/SDL2/winx68k.cpp:280-282,317-331"
+    source_ref: "SDL/SDL2/winx68k.cpp:287-290,325-339"
     note: "Substitute X68030 font, read when cgrom30.dat is absent."
 
   - name: "cgrom.dat"
     system: sharp-x68000
     path: "cgrom.dat"
+    aliases: ["CGROM.DAT"]
     group: font
     priority: 3
     size: 786432
-    source_ref: "SDL/SDL2/winx68k.cpp:280-282,317-331"
-    note: "X68000 character generator ROM, read when neither X68030 font is present."
+    source_ref: "SDL/SDL2/winx68k.cpp:287-290,325-339"
+    note: "X68000 character generator ROM, read when neither X68030 font is present. Also tried as CGROM.DAT."
 
   - name: "cgrom.tmp"
     system: sharp-x68000
     path: "cgrom.tmp"
+    aliases: ["CGROM.TMP"]
     group: font
     priority: 4
     unsourceable: "rendered from TrueType fonts by the font generator, no canonical file"
     size: 786432
-    source_ref: "SDL/SDL2/winx68k.cpp:280-282,317-331, SDL/tool/create_cgrom.c:20"
+    source_ref: "SDL/SDL2/winx68k.cpp:287-290,325-339, SDL/tool/create_cgrom.c:20"
     note: >
       Substitute font, read last. The separate mkcgrom tool (make cgrom)
       renders it from TrueType fonts.
@@ -140,10 +146,11 @@ files:
   - name: "scsiinrom.dat"
     system: sharp-x68000
     path: "scsiinrom.dat"
+    aliases: ["SCSIINROM.DAT"]
     required: false
     hle_fallback: true
     size: 8192
-    source_ref: "SDL/SDL2/winx68k.cpp:140-271"
+    source_ref: "SDL/SDL2/winx68k.cpp:140-277"
     note: >
       Built-in SCSI IPL of the XVI, Compact and X68030. It is read only when
       the loaded IPL points at the built-in SCSI ROM at 0xFC0000, 0x2000 bytes,
@@ -153,12 +160,38 @@ files:
   - name: "scsiexrom.dat"
     system: sharp-x68000
     path: "scsiexrom.dat"
+    aliases: ["SCSIEXROM.DAT"]
     required: false
     size: 8192
-    source_ref: "SDL/SDL2/winx68k.cpp:140-271"
+    source_ref: "SDL/SDL2/winx68k.cpp:140-277"
     note: >
       CZ-6BS1 external SCSI board IPL, mapped at 0xEA0000 with any IPL. The
       code reads 0x1FD0 bytes and accepts a dump taken from 0xEA0020 or from
       0xEA0000, located by the SCSIEX signature, then patches the IOCS entry
       after the NuSCSI tag. Absent, the board ROM area is left empty and no
       external SCSI drive boots.
+
+  - name: "sram.dat"
+    system: sharp-x68000
+    path: "sram.dat"
+    unsourceable: "battery backed memory of one machine, no canonical file"
+    required: false
+    size: 16384
+    source_ref: "x68k/sram.c:25,151-201, SDL/SDL2/fileio.c:67-76,89-100, SDL/SDL3/fileio.c:34-51,64-81"
+    note: >
+      SRAM image holding the boot device and memory switches, 0x4000 bytes
+      read on start. Absent, the SRAM is filled with 0xff. The SDL3 build
+      writes it back on exit and creates it when missing. The SDL2 build opens
+      it read-only and its create call uses the mode "rwb+", which opens an
+      existing file only, so it neither creates nor updates it.
+
+  - name: "keyconf.dat"
+    system: sharp-x68000
+    path: "keyconf.dat"
+    unsourceable: "key table written by the user, no canonical file"
+    required: false
+    source_ref: "SDL/keyboard.c:49,86-114"
+    note: >
+      Text key table read on start, one line per key: shift state, SDL
+      scancode and X68000 key code in hexadecimal. Absent, the built-in table
+      is used. The repository ships a US layout as "keyconf.dat(us)".

@@ -3,33 +3,33 @@ type: standalone
 core_classification: enhanced_fork
 source: "https://github.com/amadvance/advancemame"
 upstream: "https://www.mamedev.org"
-profiled_date: "2026-11-11"
-source_commit: "96237a5f97a61bb9ae424536dc4223de26afce04"
-core_version: "v5.0-484-g96237a5"
+profiled_date: "2026-12-31"
+source_commit: "043908b73be34ca02c63157ec0c529b00d539e04"
+core_version: "v5.0-2124-g043908b"
 version_basis:
   kind: tag
   match: "v*"
   tag: "v5.0"
-  distance: 484
+  distance: 2124
 mame_version: "0.106"
 display_name: "Arcade (AdvanceMAME master)"
 pin_follows: "RetroPie, the only platform that ships this build, clones the branch tip at no fixed revision (RetroPie scriptmodules/emulators/advmame.sh:16, 39-41)."
 pin_build:
   - platform: retropie
     repo: "https://github.com/RetroPie/RetroPie-Setup"
-    revision: "427e76216633591861791cfb28807ac1039c5ea8"
+    revision: "506a49909ffcf5b10219b6abfd7f279740035785"
     path: "scriptmodules/emulators/advmame.sh"
     variable: rp_module_repo
     value: "git https://github.com/amadvance/advancemame"
 config_reads:
   - file: "advmame.rc"
     platforms: [retropie]
-    revision: "96237a5f97a61bb9ae424536dc4223de26afce04"
-    revision_from: "the profile pin, the branch tip (RetroPie scriptmodules/emulators/advmame.sh:16, 39-41 at 427e762)"
-    source_ref: "advance/osd/emu.c:763-766, 788-800"
+    revision: "043908b73be34ca02c63157ec0c529b00d539e04"
+    revision_from: "the profile pin, the branch tip (RetroPie scriptmodules/emulators/advmame.sh:16, 39-41 at 506a499)"
+    source_ref: "advance/osd/emu.c:769-773, 795-809"
     keys:
       - key: "dir_rom"
-        source_ref: "advance/osd/fileio.c:72-86, 687-712, 798-829"
+        source_ref: "advance/osd/fileio.c:72-95, 783-807, 859-891"
 mode: standalone
 
 cores:
@@ -70,7 +70,25 @@ systems:
   - atari-system1
   - efo-cedar-magnet
   - taito-gnet
+  - hyper-neogeo64
+  - sega-naomi
+  - sega-naomigd
+  - sega-naomi2
+  - sammy-atomiswave
+  - sega-systemsp
+  - sega-hikaru
+  - namco-system246
+  - namco-system256
+  - namco-system573
+  - konami-viper
+  - itech-eagle
+  - commodore-cubo
+  - panasonic-3do
+  - sielectronics-y2
+  - sega-isgsm
+  - sammy-medal
   - sega-model1
+  - sega-model2
   - midway-mcr
   - namco-na1
 
@@ -78,120 +96,142 @@ standalone_pools:
   dir_rom: ""
 
 notes: |
-  MAME 0.106 core (mame/version.c:11) under the Advance video, input and
-  sound layer, with driver backports from later MAME releases and the BIOS
-  and device archive names of current MAME. RetroPie builds the branch tip
-  with make install (RetroPie scriptmodules/emulators/advmame.sh:39-62).
+  MAME 0.106 core under the Advance video, input and sound layer, with
+  drivers backported from later MAME releases and the romset of MAME 0.290
+  (doc/faq.d:44-46). RetroPie builds the branch tip with make install
+  (RetroPie scriptmodules/emulators/advmame.sh:39-62).
 
-  Twenty-eight BIOS root sets registered in mame/mamedriv.c, each declared
-  with BIOS, BIOSB or the NOT_A_DRIVER flag (mame/driver.h:183-187,
-  526-530). bctvidbs is one of them and declares no ROM of its own
-  (mame/drivers/mpu4.c:2016-2019), so it has no entry below.
-  mame/drivers/macs.c:615 declares macs2bios, which mame/mamedriv.c never
-  registers. Fifteen device archives are registered too, declared with
-  DEVICE or DEVICEB (mame/driver.h:520-524). mame/devices/namcoc75.c
-  declares a sixteenth that mame/mamedriv.c never registers. A BIOS or
-  device entry cannot be run (mame/mame.c:266-270, advance/osd/emu.c:90-93).
+  Forty-nine BIOS root sets are registered in mame/mamedriv.c, each declared
+  with BIOS, BIOSB or the GAME_IS_BIOS or NOT_A_DRIVER flag
+  (mame/driver.h:174-178, 493-497). mame/drivers/macs.c:609 declares
+  macs2bios, which mame/mamedriv.c never registers. Twenty device archives
+  are registered too, declared with DEVICE, DEVICEB or the GAME_IS_DEVICE
+  flag (mame/driver.h:175, 487-491). A BIOS or device entry cannot be run
+  (mame/mame.c:250-254, advance/osd/emu.c:95-98).
 
   ROM archives are searched under dir_rom, defaulting to $home/rom:$data/rom
-  on Linux and Mac OS X and to rom on DOS and Windows, in the forms
+  on Linux and macOS and to rom on DOS and Windows, in the forms
   DIR/GAME/ROM.EXT, DIR/GAME.zip/ROM.EXT and DIR/GAME/ROM.zip/ROM
-  (advance/osd/fileio.c:74, doc/advmame.d:680,699-701). $home is $ADVANCE,
-  or $HOME/.advance when that variable is unset (doc/advmame.d:503-509).
+  (advance/osd/fileio.c:74, doc/advmame.d:754,773-775). $home is $ADVANCE,
+  or $HOME/.advance when that variable is unset (doc/advmame.d:570-574).
   RetroPie sets dir_rom to $romdir/mame-advmame:$romdir/arcade (RetroPie
   scriptmodules/emulators/advmame.sh:100). A ROM is looked up along the
   parent chain, so a child game reads its BIOS from the root set's archive.
   A ROM a driver declares with BIOS_LOAD is looked up in the named device
   archive first, under the name the device lists, then along the parent
-  chain (mame/romload.h:290-296, mame/romload.c:250-268). BIOS_LOAD naming
-  an unregistered archive is fatal (mame/romload.c:194-248, 1320-1321).
-  Inside an archive a member is matched by name, then by its printable
-  CRC32 (mame/fileio.c:1191-1201).
+  chain (mame/romload.h:245-249, mame/romload.c:252-272). BIOS_LOAD naming
+  an unregistered archive is fatal (mame/romload.c:149-194, 1187-1188). A ROM
+  still not found is searched in the archives mame/fallback.dat lists for
+  its CRC32 and size (mame/romload.c:202-250). That table is compiled into
+  the binary and names clone and older sets, cvs and bctvidbs among them.
+  Inside an archive a member is matched by name, then by its printable CRC32
+  (mame/fileio.c:1029-1040).
 
-  No BIOS or device ROM carries ROM_OPTIONAL or a no-good-dump marker, so a
-  missing one counts as an error and aborts with "required files are
-  missing, the game cannot be run" (mame/romload.c:407-430, 549-552).
-  Loaded ROMs are checked for exact length and against the declared CRC32
-  and SHA1, both mismatches being warnings (mame/romload.c:489-533). The
-  three laserdisc player programs are opened directly by name and any
-  mismatch there is fatal (see their entries).
+  No BIOS or device ROM carries ROM_OPTIONAL, and hd6473644h.18e of sys573 is
+  the only one declared NO_DUMP. Any other missing ROM counts as an error and
+  aborts with "required files are missing, the game cannot be run"
+  (mame/romload.c:387-407, 512-516). Loaded ROMs are checked for exact length
+  and against the declared CRC32 and SHA1, both mismatches being warnings
+  (mame/romload.c:460-500). The laserdisc player programs and the SC-01
+  speech ROM are opened directly by name and any mismatch there is fatal (see
+  their entries).
 
   Where a system offers several BIOS revisions, SYSTEM_BIOS_ADD names them
   and misc_bios selects one, the default being the ROM_BIOS_DEFAULT the set
-  names, else entry 0 (doc/advmame.d:2142-2150, mame/romload.c:299-345).
+  names, else entry 0 (doc/advmame.d:2448-2456, mame/romload.c:298-352).
   Only the selected revision is read, and the others share the archive as
-  alternatives. Neo Geo lists MVS revisions alone, the AES, Universe and
-  debug entries being commented out (mame/drivers/neogeo.c:1422-1425,
-  1441-1444).
+  alternatives.
+
+  The cvs.c games load their sound program and PROMs from their own sets
+  (mame/drivers/cvs.c:441), with no BIOS root.
 
   The support files sit directly in $home or $data
-  (advance/osd/fileio.c:81,88-90, advance/linux/file.c:249-256). A language
-  file is read too, under whatever name misc_languagefile carries
-  (advance/osd/glue.c:899-900). The project ships none, English being built
-  into the binary (mame/ui_text.c:262-264). Samples and artwork are
-  per-game, under dir_sample and dir_artwork. Samples are ZIP archives
-  named after the driver with WAV members (mame/sound/samples.c:228-230).
-  Artwork is a folder or ZIP archive named after the driver or one of its
-  parents, holding default.lay and the PNG or JPEG images it names
-  (mame/artwork_package.c:43-81, mame/artwork_lay.c:1615-1625). Laserdisc
+  (advance/osd/fileio.c:81,89-90, advance/linux/file.c:248-255). A language
+  file is read too, under the name misc_languagefile carries, english.lng by
+  default (advance/osd/glue.c:1136-1137, 4189). The project ships none,
+  English being built into the binary (mame/ui_text.c:252-254). ui_font and
+  ui_helpimage can name a font and a PNG image, both built in by default
+  (advance/osd/ui.c:2145-2151, 2240-2246). Samples and artwork are per-game,
+  under dir_sample and dir_artwork. Samples are ZIP archives named after the
+  driver with WAV members (mame/sound/samples.c:204-207). Artwork is a folder
+  or ZIP archive named after the driver or one of its parents, holding
+  default.lay and the PNG or JPEG images it names
+  (mame/artwork_package.c:41-75, mame/artwork_lay.c:1529-1537). Laserdisc
   games read their disc as a CHD named in their own ROM list.
 
   misc_historyfile and misc_infofile were retired and are discarded when found
-  in a configuration file (advance/osd/emu.c:520-521), leaving history.dat and
+  in a configuration file (advance/osd/emu.c:528-529), leaving history.dat and
   mameinfo.dat unread. options.controller is pinned to zero
-  (advance/osd/glue.c:892), so no controller file is read either. blitmax.dat,
-  startup.dat and help.dat are compiled into the binary
-  (advance/osd/video.c:1794,1802, advance/osd/ui.c:1575).
+  (advance/osd/glue.c:1106), so no controller file is read either.
+  blitmax.dat, startup.dat and help.dat are compiled into the binary
+  (advance/osd/video.c:2318,2326, advance/osd/ui.c:2116).
 
 files:
+  # Support files ($home or $data)
   # Support files ($home or $data)
   - name: hiscore.dat
     required: false
     bundled: true
     category: game_data
     system: arcade
-    sha1: "23e0dec66680aa4545eafe436c23d2bf5622e32e"
-    md5: "2490bad5079ec0991c23c579092cca19"
-    size: 176851
-    source_ref: "mame/hiscore.c:27,132-146,312, mame/mame.c:1109-1110"
+    sha1: "f7593a03d69caf2c889dfc32628cef20efa6c9ea"
+    md5: "04337e858b89183c87e31f18631aa64c"
+    size: 175744
+    source_ref: "mame/hiscore.c:23,107-120,275, mame/mame.c:1169-1170"
     note: >-
       High score definitions, selected by misc_hiscorefile
-      (advance/osd/glue.c:984,3518). Absent, hiscore_open matches no entry and
-      no high score is restored or saved. support/hiscore.dat, installed by
-      MAME_INSTALL_DATAFILES (advance/advance.mak:24-29). is_mem_range reads
-      only "cpu:addr:len:start:end" lines under a "gamename:" header.
+      (advance/osd/glue.c:1119,4192). Absent, hiscore_open matches no entry
+      and no high score is restored or saved. support/hiscore.dat, installed
+      by MAME_INSTALL_DATAFILES (advance/advance.mak:25-31). is_mem_range
+      reads only "cpu:addr:len:start:end" lines under a "gamename:" header.
 
   - name: cheat.dat
     required: false
     bundled: true
     category: game_data
     system: arcade
-    sha1: "4978ecafc4634cf20b639d8801c044dc156ab162"
-    md5: "69c6bbe7194e4bc62d53764dd6c6d890"
-    size: 13923773
-    source_ref: "mame/cheat.c:8681,8750"
+    sha1: "840b0a24a264b611ac7ed45581655eebb7b16db1"
+    md5: "0c48de514910d93d0b9f0846cecab0e0"
+    size: 13691204
+    source_ref: "mame/cheat.c:7706,7859-7862"
     note: >-
       Cheat definitions, selected by misc_cheatfile
-      (advance/osd/glue.c:983,3516) and read only when misc_cheat is on, which
-      it is not by default. Absent, the cheat menu reads "cheat database not
-      found" (mame/cheat.c:2535). Installed beside hiscore.dat by
-      MAME_INSTALL_DATAFILES, and shipped in the 5.0 Windows zip and .deb.
+      (advance/osd/glue.c:1118,4190) and read only when misc_cheat is on,
+      which it is not by default (advance/osd/glue.c:4188). Absent, the cheat
+      menu reads "cheat database not found" (mame/cheat.c:2293).
+      support/cheat.dat, installed beside hiscore.dat by
+      MAME_INSTALL_DATAFILES.
 
   - name: event.dat
     required: false
     bundled: true
     category: game_data
     system: arcade
-    sha1: "8c34c85f92bc6771d789e880953a1cc43341485e"
-    md5: "ee99bb541116967f8785a5bc09932475"
-    size: 22066
+    sha1: "11ccb37a1f3b67f85bbab08eeca5f564cf966efe"
+    md5: "7f318ed8fa971fbdb0afecaf05562683"
+    size: 22413
     source_ref: "advance/osd/safequit.c:165-180,260"
     note: >-
       Event and safequit definitions, selected by misc_eventfile and read
       straight from $home then $data rather than through the file type table.
       Absent, the exit menu always prompts instead of checking coin and play
-      state. The hash is support/event.dat as make install copies it. The
-      Windows zip carries the same file with CRLF line endings.
+      state. The hash is support/event.dat as make install copies it.
+
+  - name: gamecontrollerdb.txt
+    required: false
+    bundled: true
+    category: game_data
+    system: arcade
+    sha1: "4953cd8b0b8414112822eba1f1bda06f351d41e0"
+    md5: "3d34f3b0421a5d6681f203adc7756e87"
+    size: 616963
+    source_ref: "advance/lib/joydrv.c:54,496-512, advance/linux/jevent.c:547,1910-1912, advance/sdl/jsdl.c:718-720"
+    note: >-
+      SDL gamepad mappings, selected by device_joystick_mapping and searched
+      in $home then $data by the Linux event and SDL joystick drivers. Absent,
+      a line is logged and the drivers fall back on their internal database.
+      support/gamecontrollerdb.txt, installed by MAME_INSTALL_DATAFILES
+      (advance/advance.mak:25-31).
 
   # Neo-Geo
   - name: neogeo.zip
@@ -201,7 +241,7 @@ files:
     systems:
       - snk-neogeo-mvs
       - arcade
-    source_ref: "mame/drivers/neogeo.c:1431-1440,7941-7955,8555"
+    source_ref: "mame/drivers/neogeo.c:1267-1277,1287-1295,7936-7950,8522"
     note: >-
       Eight MVS BIOS variants selected with misc_bios (euro, euro-s1, us,
       us-e, asia, japan, japan-s2, japan-s1), euro by default. sm1.sm1,
@@ -271,10 +311,18 @@ files:
     systems:
       - igs-pgm
       - arcade
-    source_ref: "mame/drivers/pgm.c:4415-4426,6904"
+    source_ref: "mame/drivers/pgm.c:4262-4265,4270-4272,4275-4286,6977"
+    note: >-
+      Two BIOS variants selected with misc_bios (v2, v1), v2 by default. The
+      text layer tiles and samples are loaded whichever variant is selected.
     contents:
-      - name: pgm_p01s.rom
-        description: 68000 BIOS
+      - name: pgm_p02s.u20
+        description: "68000 BIOS (V2)"
+        size: 131072
+        crc32: "78c15fa2"
+        sha1: "885a6558e022602cc6f482ac9667ba9f61e75092"
+      - name: pgm_p01s.u20
+        description: "68000 BIOS (V1)"
         size: 131072
         crc32: "e42b166e"
         sha1: "2a9df9ec746b14b74fae48b1a438da14973702ea"
@@ -297,7 +345,7 @@ files:
     systems:
       - sega-stv
       - arcade
-    source_ref: "mame/drivers/stv.c:3236-3250,3251-3253,4296"
+    source_ref: "mame/drivers/stv.c:3066-3079,3081-3083,3085-3099,4095"
     note: >-
       Nine BIOS variants selected with misc_bios (japan, japana, us, japanb,
       taiwan, europe, unknown, dev1061, japanc), japan by default.
@@ -356,7 +404,7 @@ files:
     systems:
       - sega-megaplay
       - arcade
-    source_ref: "mame/drivers/megaplay.c:789-792,793-796,991"
+    source_ref: "mame/drivers/megaplay.c:829-832,837-839,841-844,1050"
     note: >-
       Two BIOS variants selected with misc_bios (ver1, ver2), ver1 by default.
     contents:
@@ -379,12 +427,31 @@ files:
     systems:
       - sega-megatech
       - arcade
-    source_ref: "mame/drivers/megatech.c:456-459,868"
+    source_ref: "mame/drivers/megatech.c:433-438,443-447,449-452,859"
+    note: >-
+      Four BIOS variants selected with misc_bios (ver1, ver0a, ver0b, ver0aa),
+      ver1 by default.
     contents:
-      - name: epr12664.20
+      - name: epr-12664.20
+        description: Ver 1
         size: 32768
         crc32: "f71e9526"
         sha1: "1c7887541d02c41426992d17f8e3db9e03975953"
+      - name: epr-12263a.20
+        description: Ver 0 Rev A
+        size: 32768
+        crc32: "07c3f423"
+        sha1: "50c28bbc2d4349c820d988ae3f20aae3f808545f"
+      - name: epr-12263b.20
+        description: Ver 0 Rev B
+        size: 32768
+        crc32: "ca26c87a"
+        sha1: "987a18bede6e54cd73c4434426eb6c302a37cdc5"
+      - name: epr-12604a.20
+        description: Ver 0 Rev B (alt?)
+        size: 32768
+        crc32: "884e4aa5"
+        sha1: "c9008c431a937c084fb475273093ca0b434b5f47"
 
   # Cassette System
   - name: decocass.zip
@@ -394,7 +461,7 @@ files:
     systems:
       - deco-cassette
       - arcade
-    source_ref: "mame/drivers/decocass.c:709-722,729-732,1215"
+    source_ref: "mame/drivers/decocass.c:1290-1294,1296-1308,1355-1358,1360-1363,1914"
     note: >-
       Two main CPU BIOS variants selected with misc_bios (bios0, bios1), bios0
       by default. The audio CPU, MCU and PROMs are loaded whichever variant is
@@ -449,7 +516,7 @@ files:
     systems:
       - nintendo-playch10
       - arcade
-    source_ref: "mame/drivers/playch10.c:793-797,798-806,1650-1653,1661"
+    source_ref: "mame/drivers/playch10.c:767-770,775-778,780-788,1716-1719,1726"
     note: >-
       Two BIOS variants selected with misc_bios (dual, single), dual by
       default. Tiles and PROMs are loaded whichever variant is selected.
@@ -503,11 +570,11 @@ files:
     systems:
       - nintendo-nss
       - arcade
-    source_ref: "mame/drivers/nss.c:519-529,530-532,663"
+    source_ref: "mame/drivers/nss.c:502-511,513-515,647"
     note: >-
       nss-c.dat and nss-ic14.02 are read from this archive. The games take
       spc700.rom from s_smp.zip and dsp1b.bin from sns_dsp1bleg.zip first
-      (mame/drivers/nss.c:521, 523).
+      (mame/drivers/nss.c:504, 506).
     contents:
       - name: nss-c.dat
         description: BIOS CPU
@@ -528,7 +595,7 @@ files:
     systems:
       - super-kaneko-nova
       - arcade
-    source_ref: "mame/drivers/suprnova.c:1272-1279,1767"
+    source_ref: "mame/drivers/suprnova.c:1347-1354,2012"
     note: >-
       Five region BIOS ROMs, all loaded into the same region.
     contents:
@@ -566,7 +633,7 @@ files:
     systems:
       - konami-gx
       - arcade
-    source_ref: "mame/drivers/konamigx.c:2178,2180-2183,3521"
+    source_ref: "mame/drivers/konamigx.c:2443,2445-2448,3922"
     contents:
       - name: 300a01.34k
         size: 131072
@@ -581,38 +648,12 @@ files:
     systems:
       - konami-gv
       - arcade
-    source_ref: "mame/drivers/konamigv.c:970-972,974-978,1060"
+    source_ref: "mame/drivers/konamigv.c:1044-1046,1084-1088,1180"
     contents:
       - name: 999a01.7e
         size: 524288
         crc32: "ad498d2d"
         sha1: "02a82a2fe1fba0404517c3602324bfa64e23e478"
-
-  # CVS Bios
-  - name: cvs.zip
-    path: "cvs.zip"
-    required: true
-    category: bios_zip
-    systems:
-      - century-cvs
-      - arcade
-    source_ref: "mame/drivers/cvs.c:422-432,1403"
-    contents:
-      - name: 5b.bin
-        description: sound CPU
-        size: 2048
-        crc32: "f055a624"
-        sha1: "5dfe89d7271092e665cdd5cd59d15a2b70f92f43"
-      - name: 82s185.10h
-        description: PROM
-        size: 2048
-        crc32: "c205bca6"
-        sha1: "ec9bd220e75f7b067ede6139763ef8aca0fb7a29"
-      - name: 82s123.10k
-        description: PROM
-        size: 32
-        crc32: "b5221cec"
-        sha1: "71d9830b33b1a8140b0fe1a2ba8024ba8e6e48e0"
 
   # ZN1
   - name: coh1000c.zip
@@ -622,12 +663,25 @@ files:
     systems:
       - capcom-zn1
       - arcade
-    source_ref: "mame/drivers/zn.c:3342-3344,3346-3348,4801"
+    source_ref: "mame/drivers/zn.c:4436-4441,4490-4492,7366-7369,7376"
+    note: >-
+      Two BIOS variants selected with misc_bios (j, e), j by default.
     contents:
-      - name: coh-1000c.353
+      - name: m534002c-13.ic353
+        description: BIOS (japan)
         size: 524288
         crc32: "50033af6"
         sha1: "486d92ff6c7f1e54f8e0ef41cd9116eca0e10e1a"
+      - name: msm27c402zb.ic353
+        description: BIOS (english, debug)
+        size: 524288
+        crc32: "f20f7fe5"
+        sha1: "9aac7d3b3d0cc0bbbe4056164b73078dce41d91c"
+      - name: cp01.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "bb7ba033"
+        sha1: "966f3aee5d00e1312c455f855915d621e6cb0672"
 
   # ZN2
   - name: coh3002c.zip
@@ -637,12 +691,17 @@ files:
     systems:
       - capcom-zn2
       - arcade
-    source_ref: "mame/drivers/zn.c:3577-3579,3581-3583,4819"
+    source_ref: "mame/drivers/zn.c:4917-4921,4923-4925,7401"
     contents:
-      - name: coh-3002c.353
+      - name: m534002c-59.ic353
         size: 524288
         crc32: "e860ea8b"
         sha1: "66e7e1d4e426466b8f48a2ba055a91b475569504"
+      - name: cp10.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "7808fcef"
+        sha1: "3c3fb8227b05dace042dc1429b9f2355b1a15638"
 
   # TPS
   - name: coh1002m.zip
@@ -652,12 +711,17 @@ files:
     systems:
       - tecmo-tps
       - arcade
-    source_ref: "mame/drivers/zn.c:4020-4022,4024-4026,4866"
+    source_ref: "mame/drivers/zn.c:5648-5652,5654-5656,7458"
     contents:
-      - name: coh-1002m.353
+      - name: m534002c-61.ic353
         size: 524288
         crc32: "69ffbcb4"
         sha1: "03eb2febfab3fcde716defff291babd9392de965"
+      - name: mg01.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "50dc8322"
+        sha1: "cef4011c6c06d6fce546e1db5d9fbae155eabf57"
 
   # Taito FX1
   - name: coh1000t.zip
@@ -667,12 +731,17 @@ files:
     systems:
       - taito-fx1
       - arcade
-    source_ref: "mame/drivers/zn.c:4316-4318,4320-4322,4899"
+    source_ref: "mame/drivers/zn.c:6091-6095,6097-6099,7499"
     contents:
-      - name: coh-1000t.353
+      - name: m534002c-14.ic353
         size: 524288
         crc32: "e3f23b6e"
         sha1: "e18907cf8c6ba54d96edba0a9a00487a90219e0d"
+      - name: tt01.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "daac13e7"
+        sha1: "96d94f2b06fb7ecd91454969f4959a583ffb9d5a"
 
   # PS Arcade 95
   - name: coh1002e.zip
@@ -682,12 +751,17 @@ files:
     systems:
       - eighting-zn1
       - arcade
-    source_ref: "mame/drivers/zn.c:4588-4590,4592-4594,4926"
+    source_ref: "mame/drivers/zn.c:6904-6908,6910-6912,7571"
     contents:
-      - name: coh-1002e.353
+      - name: m27c402cz-54.ic353
         size: 524288
         crc32: "910f3a8b"
         sha1: "cd68532967a25f476a6d73473ec6b6f4df2e1689"
+      - name: et01.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "a7dd922e"
+        sha1: "1069c1d9015028a51a1b314cfacb014ea90aa425"
 
   # Atlus PSX
   - name: coh1001l.zip
@@ -697,12 +771,17 @@ files:
     systems:
       - atlus-zn1
       - arcade
-    source_ref: "mame/drivers/zn.c:4767-4769,4771-4773,4938"
+    source_ref: "mame/drivers/zn.c:7332-7336,7338-7340,7587"
     contents:
-      - name: coh-1001l.353
+      - name: m534002c-17.ic353
         size: 524288
         crc32: "6721146b"
         sha1: "9511d24bfe25eb180fb2db0835b131cb4a12730e"
+      - name: at01.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "181668b3"
+        sha1: "8d2fe1facb4473cc20b4b477aaf881f9280939cf"
 
   # Time Warner ZN-1
   - name: coh1000w.zip
@@ -712,7 +791,7 @@ files:
     systems:
       - atari-zn1
       - arcade
-    source_ref: "mame/drivers/zn.c:4674-4678,4680-4682,4846"
+    source_ref: "mame/drivers/zn.c:7201-7205,7207-7209,7437"
     contents:
       - name: msm27c402zb.ic353
         size: 524288
@@ -732,12 +811,17 @@ files:
     systems:
       - acclaim-zn1
       - arcade
-    source_ref: "mame/drivers/zn.c:4705-4707,4709-4711,4855"
+    source_ref: "mame/drivers/zn.c:7232-7236,7238-7240,7446"
     contents:
-      - name: coh-1000a.353
+      - name: m534002c-15.ic353
         size: 524288
         crc32: "8d8d0764"
         sha1: "7ee83d317190bb1cef2f8f01c81eaaae47150ebb"
+      - name: ac01.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "c425eaf5"
+        sha1: "decf77ab50f7f58c641c3214a11647924f3a8998"
 
   # Video System PSX
   - name: coh1002v.zip
@@ -747,12 +831,103 @@ files:
     systems:
       - videosystem-zn1
       - arcade
-    source_ref: "mame/drivers/zn.c:4248-4250,4252-4254,4888"
+    source_ref: "mame/drivers/zn.c:6013-6017,6019-6021,7488"
     contents:
       - name: coh-1002v.ic353
         size: 524288
         crc32: "5ff165f3"
         sha1: "8f59314c1093446b9bcb06d232244da6df78e206"
+      - name: kn01.ic652
+        description: CAT702 security
+        size: 8
+        crc32: "1ce271df"
+        sha1: "b01479dc75a4a8a86bee7ac7cd10af2bda332544"
+
+  # Taito G-NET (COH-3002T)
+  - name: coh3002t.zip
+    path: "coh3002t.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - taito-gnet
+      - arcade
+    source_ref: "mame/drivers/zn.c:6541-6551,6578-6585,7524"
+    note: >-
+      BIOS root of the G-NET games. Each game loads the main board and G-NET
+      board ROMs and one of the bios eproms, and the root set lists all four
+      (mame/drivers/zn.c:6566-6576).
+    contents:
+      - name: m534002c-60.ic353
+        description: BIOS (english)
+        size: 524288
+        crc32: "03967fa7"
+        sha1: "0e17fec2286e4e25deb23d40e41ce0986f373d49"
+      - name: tt10.ic652
+        description: CAT702 security, main board
+        size: 8
+        crc32: "235510b1"
+        sha1: "2cc02113207a8f0b078152d31ce6503411750e70"
+      - name: tt16.u17
+        description: CAT702 security, G-NET board
+        size: 8
+        crc32: "6bb167b3"
+        sha1: "9dcba08f10775a9adf2b1f382c947460edd3d239"
+      - name: flash.u30
+        description: flash U30
+        size: 2097152
+        crc32: "c48c8236"
+        sha1: "c6dad60266ce2ff635696bc0d91903c543273559"
+      - name: f35-01_m27c800_v1.bin
+        description: bios eprom
+        size: 1048576
+        crc32: "cd15cc30"
+        sha1: "78361f46fa7186d5058937c86c66247a86b1257f"
+      - name: f35-01_m27c800.bin
+        description: bios eprom
+        size: 1048576
+        crc32: "6225ec11"
+        sha1: "047852d456b6ff85f8e640887caa03cf3e63ffad"
+      - name: f35-01_m27c800_modbios_mb-2009_dump_by_aje_fr.bin
+        description: bios eprom
+        size: 1048576
+        crc32: "6367aedf"
+        sha1: "8400775e0c974c8b017e26ef9339144cad457c63"
+      - name: f35-01_m27c800_modbios_mb-2011.bin
+        description: bios eprom
+        size: 1048576
+        crc32: "f98ae118"
+        sha1: "c6918dfbb6fcf686dde4b731e84f740177ab31f0"
+
+  # Taito G-NET (COH-1002T)
+  - name: coh1002t.zip
+    path: "coh1002t.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - taito-gnet
+      - arcade
+    source_ref: "mame/drivers/zn.c:6553-6564,6587-6589,7525"
+    contents:
+      - name: m534002c-14.ic353
+        description: BIOS (japanese)
+        size: 524288
+        crc32: "e3f23b6e"
+        sha1: "e18907cf8c6ba54d96edba0a9a00487a90219e0d"
+      - name: tt01.ic652
+        description: CAT702 security, main board
+        size: 8
+        crc32: "daac13e7"
+        sha1: "96d94f2b06fb7ecd91454969f4959a583ffb9d5a"
+      - name: tt99.u17
+        description: CAT702 security, G-NET board
+        size: 8
+        crc32: "2989b6eb"
+        sha1: "89981ec68d30729c27d31f820cbfd0c23ed14a03"
+      - name: flash.u30
+        description: flash U30
+        size: 2097152
+        crc32: "9100dbf2"
+        sha1: "9ce888bd2a7e575c8ca71d978cb85de22afb5660"
 
   # Aleck64 PIF BIOS
   - name: aleck64.zip
@@ -762,7 +937,7 @@ files:
     systems:
       - nintendo-aleck64
       - arcade
-    source_ref: "mame/drivers/aleck64.c:697-704,778"
+    source_ref: "mame/drivers/aleck64.c:706-713,787"
     contents:
       - name: pifdata.bin
         size: 2048
@@ -777,12 +952,12 @@ files:
     systems:
       - atari-system1
       - arcade
-    source_ref: "mame/drivers/atarisy1.c:847-853,855-858,860-875,2302"
+    source_ref: "mame/drivers/atarisy1.c:699-703,709-715,717-720,722-737,2120"
     note: >-
       Device archive of the three motherboard revisions, selected with
       misc_bios (ttl, ttl1, lsi), lsi by default
-      (mame/drivers/atarisy1.c:861). The games take the BIOS and alphanumerics
-      ROMs from it first (mame/drivers/atarisy1.c:844-845). The TTL
+      (mame/drivers/atarisy1.c:723). The games take the BIOS and alphanumerics
+      ROMs from it first (mame/drivers/atarisy1.c:706-707). The TTL
       motherboard PROMs are listed in the archive and read by no game.
     contents:
       - name: 136032.205.l13
@@ -825,12 +1000,12 @@ files:
         size: 8192
         crc32: "7a29dc07"
         sha1: "72ba464da01bd6d3a91b8d9997d5ac14b6f47aad"
-      - name: 136032.101.e3
+      - name: "136032.101.e3"
         description: TTL motherboard PROM
         size: 256
         crc32: "7e84972a"
         sha1: "84d422b53547271e3a07342704a05ef481db3f99"
-      - name: 136032.102.e5
+      - name: "136032.102.e5"
         description: TTL motherboard PROM
         size: 256
         crc32: "ebf1e0ae"
@@ -849,7 +1024,7 @@ files:
     systems:
       - efo-cedar-magnet
       - arcade
-    source_ref: "mame/drivers/cedar_magnet.c:881-883,885-890,948"
+    source_ref: "mame/drivers/cedar_magnet.c:1017-1019,1021-1026,1177"
     contents:
       - name: magnet-master-vid-e03.bin
         size: 8192
@@ -864,7 +1039,7 @@ files:
     systems:
       - arcadia-systems
       - arcade
-    source_ref: "mame/drivers/arsystems.c:356-371,375-377,823"
+    source_ref: "mame/drivers/arsystems.c:313-328,330-332,334-338,770"
     note: >-
       Three BIOS variants selected with misc_bios (onep300, onep211, tenp211),
       onep300 by default. kick12.rom is loaded whichever variant is selected.
@@ -933,7 +1108,7 @@ files:
     systems:
       - exidy-maxaflex
       - arcade
-    source_ref: "mame/drivers/maxaflex.c:520-529,585"
+    source_ref: "mame/drivers/maxaflex.c:530-539,595"
     contents:
       - name: atarixl.rom
         description: main CPU ROM
@@ -959,7 +1134,7 @@ files:
     systems:
       - brezzasoft-crystal
       - arcade
-    source_ref: "mame/drivers/crystal.c:924-929,1032"
+    source_ref: "mame/drivers/crystal.c:1429-1434,1564"
     contents:
       - name: mx27l1000.u14
         size: 131072
@@ -974,7 +1149,7 @@ files:
     systems:
       - imax-macs
       - arcade
-    source_ref: "mame/drivers/macs.c:386-390,396-404,614"
+    source_ref: "mame/drivers/macs.c:383-386,393-401,608"
     contents:
       - name: macsos_l.u43
         description: BIOS low byte
@@ -987,36 +1162,997 @@ files:
         crc32: "538b68e4"
         sha1: "a0534147791e94e726f49451d0e95671ae0a87d5"
 
-  # Taito GNET BIOS
-  - name: coh3002t.zip
-    path: "coh3002t.zip"
+  # Naomi
+  - name: naomi.zip
+    path: "naomi.zip"
     required: true
     category: bios_zip
     systems:
-      - taito-gnet
+      - sega-naomi
       - arcade
-    source_ref: "mame/devices/coh3002t.c:7-10,12"
+    source_ref: "mame/drivers/dc_naomi.c:3693-3723,3725-3757,3871-3875,3881-3886,9567"
     note: >-
-      Taito G-NET BIOS, taken from this archive first by taitogn, the G-NET
-      driver that runs no game (mame/drivers/zn.c:4572-4584, 4919).
+      Twenty-nine BIOS variants selected with misc_bios (bios0 to bios28),
+      bios0 by default. A game can name its own default with ROM_BIOS_DEFAULT,
+      as bios14 or bios4 (mame/drivers/dc_naomi.c:4104, 4624). The other ROMs
+      are loaded whichever variant is selected.
     contents:
-      - name: m534002c-60.ic353
+      - name: epr-21576h.ic27
+        description: epr-21576h (Japan)
+        size: 2097152
+        crc32: "d4895685"
+        sha1: "91424d481ff99a8d3f4c45cea6d3f0eada049a6d"
+      - name: epr-21576g.ic27
+        description: epr-21576g (Japan)
+        size: 2097152
+        crc32: "d2a1c6bf"
+        sha1: "6d27d71aec4dfba98f66316ae74a1426d567698a"
+      - name: epr-21576e.ic27
+        description: epr-21576e (Japan)
+        size: 2097152
+        crc32: "08c0add7"
+        sha1: "e7c1a7673cb2ccb21748ef44105e46d1bad7266d"
+      - name: epr-21576d.ic27
+        description: epr-21576d (Japan)
+        size: 2097152
+        crc32: "3b2afa7b"
+        sha1: "d007e1d321c198a38c5baff86eb2ab84385d150a"
+      - name: epr-21576c.ic27
+        description: epr-21576c (Japan)
+        size: 2097152
+        crc32: "4599ad13"
+        sha1: "7e730e9452a792d76f210c33a955d385538682c7"
+      - name: epr-21576b.ic27
+        description: epr-21576b (Japan)
+        size: 2097152
+        crc32: "755a6e07"
+        sha1: "7e8b8ccfc063144d89668e7224dcd8a36c54f3b3"
+      - name: epr-21576a.ic27
+        description: epr-21576a (Japan)
+        size: 2097152
+        crc32: "cedfe439"
+        sha1: "f27798bf3d890863ef0c1d9dcb4e7782249dca27"
+      - name: epr-21576.ic27
+        description: epr-21576 (Japan)
+        size: 2097152
+        crc32: "9dad3495"
+        sha1: "5fb66f9a2b68d120f059c72758e65d34f461044a"
+      - name: epr-21578h.ic27
+        description: epr-21578h (Export)
+        size: 2097152
+        crc32: "7b452946"
+        sha1: "8e9f153bbada24b37066dc45b64a7bf0d4f26a9b"
+      - name: epr-21578g.ic27
+        description: epr-21578g (Export)
+        size: 2097152
+        crc32: "55413214"
+        sha1: "bd2748365a9fc1821c9369aa7155d7c41c4df43e"
+      - name: epr-21578f.ic27
+        description: epr-21578f (Export)
+        size: 2097152
+        crc32: "628a27fd"
+        sha1: "dae7add616b1a2478f00608823e88c3b82a0e78f"
+      - name: epr-21578e.ic27
+        description: epr-21578e (Export)
+        size: 2097152
+        crc32: "087f09a3"
+        sha1: "0418eb2cf9766f0b1b874a4e92528779e22c0a4a"
+      - name: epr-21578d.ic27
+        description: epr-21578d (Export)
+        size: 2097152
+        crc32: "dfd5f42a"
+        sha1: "614a0db4743a5e5a206190d6786ade24325afbfd"
+      - name: epr-21578a.ic27
+        description: epr-21578a (Export)
+        size: 2097152
+        crc32: "6c9aad83"
+        sha1: "555918de76d8dbee2a97d8a95297ef694b3e803f"
+      - name: epr-21577h.ic27
+        description: epr-21577h (USA)
+        size: 2097152
+        crc32: "fdf17452"
+        sha1: "5f3e4b677f0046ce690a4f096b0481e5dd8bb6e6"
+      - name: epr-21577g.ic27
+        description: epr-21577g (USA)
+        size: 2097152
+        crc32: "25f64af7"
+        sha1: "99f9e6cc0642319bd2da492611220540add573e8"
+      - name: epr-21577e.ic27
+        description: epr-21577e (USA)
+        size: 2097152
+        crc32: "cf36e97b"
+        sha1: "b085305982e7572e58b03a9d35f17ae319c3bbc6"
+      - name: epr-21577d.ic27
+        description: epr-21577d (USA)
+        size: 2097152
+        crc32: "60ddcbbe"
+        sha1: "58b15096d269d6df617ca1810b66b47deb184958"
+      - name: epr-21577a.ic27
+        description: epr-21577a (USA)
+        size: 2097152
+        crc32: "969dc491"
+        sha1: "581d1eae328b87b67508a7586ffc60cee256f70f"
+      - name: epr-21579d.ic27
+        description: epr-21579d (Korea)
+        size: 2097152
+        crc32: "33513691"
+        sha1: "b1d8c7c516e1471a788fcf7a02a794ad2f05aeeb"
+      - name: epr-21579.ic27
+        description: epr-21579 (Korea)
+        size: 2097152
+        crc32: "71f9c918"
+        sha1: "d15af8b947f41eea7c203b565cd403e3f37a2017"
+      - name: boot_rom_64b8.ic606
+        description: Set4 Dev BIOS
         size: 524288
-        crc32: "03967fa7"
-        sha1: "0e17fec2286e4e25deb23d40e41ce0986f373d49"
+        crc32: "7a50fab9"
+        sha1: "ef79f448e0bf735d1264ad4f051d24178822110f"
+      - name: develop110.ic27
+        description: Dev BIOS v1.10
+        size: 2097152
+        crc32: "de7cfdb0"
+        sha1: "da16800edc4d49f70481c124d487f544c2fa8ce7"
+      - name: develop.ic27
+        description: Dev BIOS (Nov 1998)
+        size: 2097152
+        crc32: "309a196a"
+        sha1: "409b50371feb648f10efd6b7ac420bf08d9a3b5a"
+      - name: zukinver0930.ic25
+        description: Development ROM Board
+        size: 2097152
+        crc32: "58e17c23"
+        sha1: "19330f906accf1b859f56bbcedc2edff73747599"
+      - name: epr-21576h_multi.ic27
+        description: epr-21576h (multi-region hack)
+        size: 2097152
+        crc32: "cce01f1f"
+        sha1: "cca17119ad13e3a4ef7cb6902a37b65d6a844aee"
+      - name: epr-21336a.ic27
+        description: Dev BIOS v1.2
+        size: 2097152
+        crc32: "d3d57af8"
+        sha1: "0eb72c2a20ad8b86d442b77760eab5e89521d469"
+      - name: naomi_boot_2491.ic27
+        description: Dev Naomi Boot 2491
+        size: 2097152
+        crc32: "5b28f868"
+        sha1: "d101f58c69d9835e87a969688e43dc9b699b89d0"
+      - name: epr-21580a.ic27
+        description: epr-21580a (Australia)
+        size: 2097152
+        crc32: "46dbe90f"
+        sha1: "822b2ea8e254ea3ce66f0ea67e80a8c7e1125ec9"
+      - name: 315-6188.ic31
+        description: main board Altera EPC1064
+        size: 8244
+        crc32: "7c9fea46"
+        sha1: "f77c07ae65dfed18c1c4c632c8945be21d02ddaf"
+      - name: main_eeprom.bin
+        description: main board EEPROM
+        size: 128
+        crc32: "fea29cbb"
+        sha1: "4099f1747aafa07db34f6e072cd9bfaa83bae10e"
+      - name: x76f100_eeprom.bin
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "3ea24b6a"
+        sha1: "3a730ebcf56e0060fef6b1b02eb2eb7cfb7e61dc"
+
+  # Naomi, The House of the Dead 2
+  - name: hod2bios.zip
+    path: "hod2bios.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-naomi
+      - arcade
+    source_ref: "mame/drivers/dc_naomi.c:3759-3765,3767-3773,3871-3875,3888-3893,9568"
+    note: >-
+      Five BIOS variants selected with misc_bios (bios0 to bios4), bios0 by
+      default.
+    contents:
+      - name: epr-21331.ic27
+        description: HOTD2 (Export)
+        size: 2097152
+        crc32: "065f8500"
+        sha1: "49a3881e8d76f952ef5e887200d77b4a415d47fe"
+      - name: epr-21330.ic27
+        description: HOTD2 (USA)
+        size: 2097152
+        crc32: "9e3bfa1b"
+        sha1: "b539d38c767b0551b8e7956c1ff795de8bbe2fbc"
+      - name: epr-21329.ic27
+        description: HOTD2 (Japan)
+        size: 2097152
+        crc32: "d99e5b9b"
+        sha1: "453ffb41b6197cac6d12e7814bb1d7281ccf1659"
+      - name: epr-21332.ic27
+        description: HOTD2 (Korea)
+        size: 2097152
+        crc32: "bd6ce0ec"
+        sha1: "3d1ce5cb6978afe57967d8b53bc969259dd64749"
+      - name: hotd2biosproto.ic27
+        description: HOTD2 (Proto)
+        size: 2097152
+        crc32: "ea74e967"
+        sha1: "e4d037480eb6555d335a8ab9cd6c56122335586d"
+      - name: main_eeprom.bin
+        description: main board EEPROM
+        size: 128
+        crc32: "fea29cbb"
+        sha1: "4099f1747aafa07db34f6e072cd9bfaa83bae10e"
+      - name: x76f100_eeprom.bin
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "3ea24b6a"
+        sha1: "3a730ebcf56e0060fef6b1b02eb2eb7cfb7e61dc"
+
+  # Naomi, Ferrari F355 Challenge Deluxe
+  - name: f355dlx.zip
+    path: "f355dlx.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-naomi
+      - arcade
+    source_ref: "mame/drivers/dc_naomi.c:3775-3781,3783-3789,3871-3875,3895-3900,9569"
+    note: >-
+      Five BIOS variants selected with misc_bios (bios0 to bios4), bios0 by
+      default.
+    contents:
+      - name: epr-21864.ic27
+        description: Ferrari F355 Deluxe (Export)
+        size: 2097152
+        crc32: "12ed7c66"
+        sha1: "046be66e92eae766f3e05594aa837fc8888534ed"
+      - name: epr-21863.ic27
+        description: Ferrari F355 Deluxe (USA)
+        size: 2097152
+        crc32: "0615a4d1"
+        sha1: "2c6986580b84278af75f396229fdd587bebc1768"
+      - name: epr-21862.ic27
+        description: Ferrari F355 Deluxe (Japan)
+        size: 2097152
+        crc32: "1f630716"
+        sha1: "8d157809770467c3e7618c6299f3b96b5f10518c"
+      - name: epr-21864p.ic27
+        description: Ferrari F355 Deluxe (Export, prototype)
+        size: 2097152
+        crc32: "05128861"
+        sha1: "5bdb320d84015b8429527a8eb4524958031862aa"
+      - name: epr-21862p.ic27
+        description: Ferrari F355 Deluxe (Japan, prototype)
+        size: 2097152
+        crc32: "f0cd4aaa"
+        sha1: "9a9157992bf7a104c096efcdb8b02ceece186cbb"
+      - name: main_eeprom.bin
+        description: main board EEPROM
+        size: 128
+        crc32: "fea29cbb"
+        sha1: "4099f1747aafa07db34f6e072cd9bfaa83bae10e"
+      - name: x76f100_eeprom.bin
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "3ea24b6a"
+        sha1: "3a730ebcf56e0060fef6b1b02eb2eb7cfb7e61dc"
+
+  # Naomi, Ferrari F355 Challenge Twin
+  - name: f355bios.zip
+    path: "f355bios.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-naomi
+      - arcade
+    source_ref: "mame/drivers/dc_naomi.c:3791-3795,3797-3801,3871-3875,3902-3907,9570"
+    note: >-
+      Three BIOS variants selected with misc_bios (bios0 to bios2), bios0 by
+      default.
+    contents:
+      - name: epr-22851.ic27
+        description: Ferrari F355 (Export)
+        size: 2097152
+        crc32: "62483677"
+        sha1: "3e3bcacf5f972c376b569f45307ee7fd0b5031b7"
+      - name: epr-22850.ic27
+        description: Ferrari F355 (USA)
+        size: 2097152
+        crc32: "28aa539d"
+        sha1: "14485368656af80504b212da620179c49f84c1a2"
+      - name: epr-22849.ic27
+        description: Ferrari F355 (Japan)
+        size: 2097152
+        crc32: "121e009c"
+        sha1: "3beb91f660e60590491b209b6be8584b05a90548"
+      - name: main_eeprom.bin
+        description: main board EEPROM
+        size: 128
+        crc32: "fea29cbb"
+        sha1: "4099f1747aafa07db34f6e072cd9bfaa83bae10e"
+      - name: x76f100_eeprom.bin
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "3ea24b6a"
+        sha1: "3a730ebcf56e0060fef6b1b02eb2eb7cfb7e61dc"
+
+  # Naomi, Airline Pilots Deluxe
+  - name: airlbios.zip
+    path: "airlbios.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-naomi
+      - arcade
+    source_ref: "mame/drivers/dc_naomi.c:3803-3806,3808-3811,3871-3875,3909-3914,9571"
+    note: >-
+      Two BIOS variants selected with misc_bios (bios0, bios1), bios0 by
+      default.
+    contents:
+      - name: epr-21802.ic27
+        description: Airline Pilots Deluxe (Export)
+        size: 2097152
+        crc32: "a77c6b1c"
+        sha1: "bd50a6bb8fa9bac121b076e21ea048a83a240a48"
+      - name: epr-21801.ic27
+        description: Airline Pilots Deluxe (USA)
+        size: 2097152
+        crc32: "a21bef24"
+        sha1: "c6c6ed09772b63a9a84ef0678fc1b7527484038a"
+      - name: main_eeprom.bin
+        description: main board EEPROM
+        size: 128
+        crc32: "fea29cbb"
+        sha1: "4099f1747aafa07db34f6e072cd9bfaa83bae10e"
+      - name: x76f100_eeprom.bin
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "3ea24b6a"
+        sha1: "3a730ebcf56e0060fef6b1b02eb2eb7cfb7e61dc"
+
+  # Naomi GD-ROM
+  - name: naomigd.zip
+    path: "naomigd.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-naomigd
+      - arcade
+    source_ref: "mame/drivers/dc_naomi.c:3813-3823,3825-3835,3871-3875,3916-3921,9572"
+    note: >-
+      Nine BIOS variants selected with misc_bios (bios0 to bios8), bios0 by
+      default. A game can name its own default with ROM_BIOS_DEFAULT, as bios2
+      (mame/drivers/dc_naomi.c:7287).
+    contents:
+      - name: epr-21576e.ic27
+        description: epr-21576e (Japan)
+        size: 2097152
+        crc32: "08c0add7"
+        sha1: "e7c1a7673cb2ccb21748ef44105e46d1bad7266d"
+      - name: epr-21576g.ic27
+        description: epr-21576g (Japan)
+        size: 2097152
+        crc32: "d2a1c6bf"
+        sha1: "6d27d71aec4dfba98f66316ae74a1426d567698a"
+      - name: epr-21576h.ic27
+        description: epr-21576h (Japan)
+        size: 2097152
+        crc32: "d4895685"
+        sha1: "91424d481ff99a8d3f4c45cea6d3f0eada049a6d"
+      - name: epr-21578h.ic27
+        description: epr-21578h (Export)
+        size: 2097152
+        crc32: "7b452946"
+        sha1: "8e9f153bbada24b37066dc45b64a7bf0d4f26a9b"
+      - name: epr-21578g.ic27
+        description: epr-21578g (Export)
+        size: 2097152
+        crc32: "55413214"
+        sha1: "bd2748365a9fc1821c9369aa7155d7c41c4df43e"
+      - name: epr-21578e.ic27
+        description: epr-21578e (Export)
+        size: 2097152
+        crc32: "087f09a3"
+        sha1: "0418eb2cf9766f0b1b874a4e92528779e22c0a4a"
+      - name: epr-21577h.ic27
+        description: epr-21577h (USA)
+        size: 2097152
+        crc32: "fdf17452"
+        sha1: "5f3e4b677f0046ce690a4f096b0481e5dd8bb6e6"
+      - name: epr-21577g.ic27
+        description: epr-21577g (USA)
+        size: 2097152
+        crc32: "25f64af7"
+        sha1: "99f9e6cc0642319bd2da492611220540add573e8"
+      - name: epr-21577e.ic27
+        description: epr-21577e (USA)
+        size: 2097152
+        crc32: "cf36e97b"
+        sha1: "b085305982e7572e58b03a9d35f17ae319c3bbc6"
+      - name: main_eeprom.bin
+        description: main board EEPROM
+        size: 128
+        crc32: "fea29cbb"
+        sha1: "4099f1747aafa07db34f6e072cd9bfaa83bae10e"
+      - name: x76f100_eeprom.bin
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "3ea24b6a"
+        sha1: "3a730ebcf56e0060fef6b1b02eb2eb7cfb7e61dc"
+
+  # Naomi 2
+  - name: naomi2.zip
+    path: "naomi2.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-naomi2
+      - arcade
+    source_ref: "mame/drivers/dc_naomi.c:3837-3852,3854-3869,3871-3875,8406-8411,9573"
+    note: >-
+      Fourteen BIOS variants selected with misc_bios (bios0 to bios13), bios0
+      by default.
+    contents:
+      - name: epr-23605c.ic27
+        description: epr-23605c (Japan)
+        size: 2097152
+        crc32: "297ea6ed"
+        sha1: "cfbfe57c80e6ee86a101fa83aec0a01e00c0f42a"
+      - name: epr-23605b.ic27
+        description: epr-23605b (Japan)
+        size: 2097152
+        crc32: "3a3242d4"
+        sha1: "aaca4df51ef91d926f8191d372f3dfe1d20d9484"
+      - name: epr-23605a.ic27
+        description: epr-23605a (Japan)
+        size: 2097152
+        crc32: "7bc3fc2d"
+        sha1: "a4a9531a7c66ff30046908cf71f6c7b6fb59c392"
+      - name: epr-23605.ic27
+        description: epr-23605 (Japan)
+        size: 2097152
+        crc32: "5731e446"
+        sha1: "787b0844fc408cf124c12405c095c59948709ea6"
+      - name: epr-23608c.ic27
+        description: epr-23608c (Export)
+        size: 2097152
+        crc32: "6ef1dd8e"
+        sha1: "25ef957ec1c58fdaff5e89102002bca6c38832c5"
+      - name: epr-23608b.ic27
+        description: epr-23608b (Export)
+        size: 2097152
+        crc32: "a554b1e3"
+        sha1: "343b727a3619d1c75a9b6d4cc156a9050447f155"
+      - name: epr-23608a.ic27
+        description: epr-23608a (Export)
+        size: 2097152
+        crc32: "e8f884d1"
+        sha1: "28f4de747bb3cf860b9ebf897322fbc5d7c1e156"
+      - name: epr-23608.ic27
+        description: epr-23608 (Export)
+        size: 2097152
+        crc32: "929cc3a6"
+        sha1: "47d00c818de23f733a4a33b1bbc72eb8aa729246"
+      - name: epr-23607c.ic27
+        description: epr-23607c (USA)
+        size: 2097152
+        crc32: "750e254b"
+        sha1: "81d0b1a076c274c6bd7c53b65e7b80e14fe039e1"
+      - name: epr-23607b.ic27
+        description: epr-23607b (USA)
+        size: 2097152
+        crc32: "f308c5e9"
+        sha1: "5470ab1cee6afecbd8ca8cf40f8fbe4ec2cb1471"
+      - name: epr-23607.ic27
+        description: epr-23607 (USA)
+        size: 2097152
+        crc32: "2b55add2"
+        sha1: "547de5f97d3183c8cd069c4fa3c09f13d8b637d9"
+      - name: epr-23609b.ic27
+        description: epr-23609b (Korea)
+        size: 2097152
+        crc32: "99e3751f"
+        sha1: "8a244f75595c49d2a37a42ab96b6bab35163ca0e"
+      - name: epr-23610b.ic27
+        description: epr-23610b (Australia)
+        size: 2097152
+        crc32: "de8e1267"
+        sha1: "0b3a36446c308fcbfe3647df45c848091e8797f1"
+      - name: epr-23605c_multi.ic27
+        description: epr-23605c (multi-region hack)
+        size: 2097152
+        crc32: "353fdbcd"
+        sha1: "a8b7dce572b74e02e65cb949b2c366c87625157f"
+      - name: main_eeprom.bin
+        description: main board EEPROM
+        size: 128
+        crc32: "fea29cbb"
+        sha1: "4099f1747aafa07db34f6e072cd9bfaa83bae10e"
+      - name: x76f100_eeprom.bin
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "3ea24b6a"
+        sha1: "3a730ebcf56e0060fef6b1b02eb2eb7cfb7e61dc"
+
+  # Atomiswave
+  - name: awbios.zip
+    path: "awbios.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sammy-atomiswave
+      - arcade
+    source_ref: "mame/drivers/dc_atomiswave.c:889-892,894-901,903-905,1536"
+    note: >-
+      Two BIOS variants selected with misc_bios (bios0, bios1), bios0 by
+      default. bios0.ic23 and bios1.ic23 carry the same variant number and
+      load at the same address, so both are required and the second overwrites
+      the first.
+    contents:
+      - name: bios0.ic23
+        description: Sammy BIOS
+        size: 131072
+        crc32: "719b2b0b"
+        sha1: "b4c1a26bc8906d5275eb28c701dff2b9365bcdfa"
+      - name: bios1.ic23
+        description: Sammy BIOS
+        size: 131072
+        crc32: "d3e80a9f"
+        sha1: "33024f9d51c04884c2b44ce146f340e7a857b959"
+      - name: fpr-24363.ic48
+        description: Sega BIOS
+        size: 524288
+        crc32: "82a105f0"
+        sha1: "5128fe2ddcced77332bdcab691c09958051fa564"
+
+  # System SP
+  - name: segasp.zip
+    path: "segasp.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-systemsp
+      - arcade
+    source_ref: "mame/drivers/dc_segasp.c:505-509,511-517,531-538,676"
+    note: >-
+      Three BIOS variants selected with misc_bios (v201, v200, v101), v201 by
+      default.
+    contents:
+      - name: epr-24328a.ic50
+        description: BOOT VER 2.01
+        size: 2097152
+        crc32: "03ec3805"
+        sha1: "a8fbaea826ca257be0b2b86952f247254929e046"
+      - name: epr-24328.ic50
+        description: BOOT VER 2.00
+        size: 2097152
+        crc32: "25f2ef00"
+        sha1: "e58dec9f171e52b3ded213b3fcd9a0de8a438076"
+      - name: epr-24236a.ic50
+        description: BOOT VER 1.01
+        size: 2097152
+        crc32: "ca7df0de"
+        sha1: "504c74d5fc96c53ef9f7753e9e37fb8b39cb628c"
+      - name: mb_serial.ic57
+        description: main board serial EEPROM
+        size: 128
+        crc32: "e1e3c009"
+        sha1: "66bc636c527389c3338f631d78c788b4bd4e93be"
+
+  # System 246
+  - name: sys246.zip
+    path: "sys246.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - namco-system246
+      - arcade
+    source_ref: "mame/drivers/namcops2.c:754,757-762,1400-1402,1408"
+    contents:
+      - name: r27v1602f.7d
+        size: 2097152
+        crc32: "2b2e41a2"
+        sha1: "f0a74bbcaf801f3fd0b7002ebd0118564aae3528"
+
+  # System 256
+  - name: sys256.zip
+    path: "sys256.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - namco-system256
+      - arcade
+    source_ref: "mame/drivers/namcops2.c:755,764-769,1404-1406,1409"
+    contents:
+      - name: r27v1602f.8g
+        size: 2097152
+        crc32: "b2a8eeb6"
+        sha1: "bc4fb4e1e53adbd92385f1726bd69663ff870f1e"
+
+  # Hyper Neo Geo 64
+  - name: hng64.zip
+    path: "hng64.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - hyper-neogeo64
+      - arcade
+    source_ref: "mame/drivers/hng64.c:1290-1295,1300-1315,1317-1330,1776"
+    note: >-
+      Four BIOS variants selected with misc_bios (export, japan, us, korea),
+      export by default. The other ROMs are loaded whichever variant is
+      selected.
+    contents:
+      - name: brom1.bin
+        description: Japan
+        size: 524288
+        crc32: "a30dd3de"
+        sha1: "3e2fd0a56214e6f5dcb93687e409af13d065ea30"
+      - name: bios_us.bin
+        description: USA
+        size: 524288
+        crc32: "ab5948d6"
+        sha1: "f8b940c1ae5ce2d3b2cd0c9bfaf6e5b063cec06e"
+      - name: bios_export.bin
+        description: Export
+        size: 524288
+        crc32: "bbf07ec6"
+        sha1: "5656aa077f6a6d43953f15b5123eea102a9d5313"
+      - name: bios_korea.bin
+        description: Korea
+        size: 524288
+        crc32: "ac953e2e"
+        sha1: "f502188ef252b7c9d04934c4b525730a116de48b"
+      - name: from1.bin
+        size: 524288
+        crc32: "6b933005"
+        sha1: "e992747f46c48b66e5509fe0adf19c91250b00c7"
+      - name: rom1.bin
+        size: 130866
+        crc32: "4a6832dc"
+        sha1: "ae504f7733c2f40450157cd1d3b85bc83fac8569"
+      - name: tmp87ph40an.bin
+        size: 32768
+        crc32: "b70df21f"
+        sha1: "5b742e8a0bbf4c0ae4f4398d34c7058fb24acc92"
+      - name: lvs-ioj-br9020f.u2
+        size: 256
+        crc32: "78b7020d"
+        sha1: "2b8549532ef5e1e8102dbe71af55fdfb27ccbba6"
+      - name: lvs-igx-br9020f.u3
+        size: 256
+        crc32: "af9f4287"
+        sha1: "6df0e35c77dbfee2fab7ff490dcd651db420e367"
+      - name: lvs-jam-br9020f.u3
+        size: 256
+        crc32: "dabec5d2"
+        sha1: "19c5be89c57387d6ea563b3dc55674d0692af98e"
+
+  # System 573
+  - name: sys573.zip
+    path: "sys573.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - namco-system573
+      - arcade
+    source_ref: "mame/drivers/ksys573.c:1446-1456,1458-1462,1464-1466,1705"
+    note: >-
+      Three BIOS variants selected with misc_bios (std, gchgchmp, dsem2), std
+      by default. hd6473644h.18e is declared NO_DUMP, so its absence is a
+      warning (mame/drivers/ksys573.c:1452).
+    contents:
+      - name: 700a01.22g
+        description: Standard
+        size: 524288
+        crc32: "11812ef8"
+        sha1: "e1284add4aaddd5337bd7f4e27614460d52b5b48"
+      - name: "700a01,gchgchmp.22g"
+        description: Found on Gacha Gachamp
+        size: 524288
+        crc32: "39ebb0ca"
+        sha1: "9aab8c637dd2be84d79007e52f108abe92bf29dd"
+      - name: 700b01.22g
+        description: Found on Dancing Stage Euro Mix 2
+        size: 524288
+        crc32: "6cf852af"
+        sha1: "a2421d0a494892c0e71003c96995ce8f945064dd"
+      - name: h8a01.bin
+        description: Standard
+        size: 64
+        crc32: "131e0359"
+        sha1: "967f66578ebc0cf6b044d71af09b59bce1f4a1d0"
+      - name: h8b01.bin
+        description: Found on Dancing Stage Euro Mix 2
+        size: 64
+        crc32: "508b057d"
+        sha1: "779177e6312ef272483eeb64a5e84bbae6e301f2"
+
+  # System Board Y2
+  - name: systemy2.zip
+    path: "systemy2.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sielectronics-y2
+      - arcade
+    source_ref: "mame/drivers/y2.c:1212-1214,1216-1221,1260"
+    contents:
+      - name: system_y2_m25p40.u801
+        description: FPGA bitstream
+        size: 524288
+        crc32: "2b19f490"
+        sha1: "b6a0482926d02fb5bb9a2c05ffdba6a2347fe658"
+
+  # Sega 315-6146 MIE
+  - name: mie.zip
+    path: "mie.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-hikaru
+      - arcade
+    source_ref: "mame/drivers/hikaru.c:1521-1526,1550-1553,1865"
+    note: >-
+      Parent of the hikaru set. The Hikaru games look 315-6146.bin up in their
+      own archive, in hikaru.zip, then in this one
+      (mame/drivers/hikaru.c:1541, 1866).
+    contents:
+      - name: 315-6146.bin
+        description: MIE program
+        size: 2048
+        crc32: "9b197e35"
+        sha1: "864d14d58732dd4e2ee538ccc71fa8df7013ba06"
+
+  # Hikaru
+  - name: hikaru.zip
+    path: "hikaru.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-hikaru
+      - arcade
+    source_ref: "mame/drivers/hikaru.c:1521-1526,1534-1541,1543-1547,1555-1558,1866"
+    note: >-
+      Four BIOS variants selected with misc_bios (bios0 to bios3), bios0 by
+      default. The set also loads 315-6146.bin, which mie.zip holds.
+    contents:
+      - name: epr-23400a.ic94
+        description: epr23400a (0.96)
+        size: 2097152
+        crc32: "2aa906a7"
+        sha1: "098c9909b123ed6c338ac874f2ee90e3b2da4c02"
+      - name: epr-23400.ic94
+        description: epr23400 (0.92)
+        size: 2097152
+        crc32: "3d557104"
+        sha1: "d39879f5a1acbd54ad8ee4fbd412f870c9ff4aa5"
+      - name: epr-21904.ic94
+        description: epr21904 (0.84)
+        size: 2097152
+        crc32: "d96298b6"
+        sha1: "d10d837bc7d68eb7125c34beffe21a91305627b0"
+      - name: prot_bot.ic94
+        description: Development / prototype (0.74)
+        size: 2097152
+        crc32: "7cbf2fb6"
+        sha1: "7384e3c9314add7d61f93c9edd9fb7788d08f423"
+      - name: 93c46.ic115
+        description: main board EEPROM
+        size: 128
+        crc32: "737dc714"
+        sha1: "852a90319ac2e787b94a4fc769424b79afbaaf9d"
+      - name: x76f100.ic85
+        description: X76F100 security EEPROM
+        size: 132
+        crc32: "194c6c18"
+        sha1: "6c2de7dae32bef855d9bc556568c3a170f54caa5"
+
+  # Viper
+  - name: kviper.zip
+    path: "kviper.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - konami-viper
+      - arcade
+    source_ref: "mame/drivers/viper.c:2430-2433,2435-2438,2440-2448,3197"
+    note: >-
+      Two BIOS variants selected with misc_bios (bios0, bios1), bios0 by
+      default.
+    contents:
+      - name: 941b01.u25
+        description: GM941B01 (01/15/01)
+        size: 262144
+        crc32: "233e5159"
+        sha1: "66ff268d5bf78fbfa48cdc3e1b08f8956cfd6cfb"
+      - name: 941a01.u25
+        description: GM941A01 (03/10/00)
+        size: 262144
+        crc32: "df6f88d6"
+        sha1: "2bc10e4fbec36573aa8b6878492d37665f074d87"
+      - name: ds2430.u3
+        description: DS2430 EEPROM, read by the root set alone
+        size: 40
+        crc32: "f1511505"
+        sha1: "ed7cd9b2763b3e377df9663943160f9871f65105"
+
+  # Eagle
+  - name: iteagle.zip
+    path: "iteagle.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - itech-eagle
+      - arcade
+    source_ref: "mame/drivers/iteagle.c:1298-1311,1313-1333,1335-1337,1541"
+    note: >-
+      Twelve bootrom revisions, 2.09 by default. The option values start at 1
+      while a ROM loads when its number is the selected value plus one
+      (mame/romload.c:835), so naming a revision in misc_bios loads the next
+      one in the list and 101 loads none.
+    contents:
+      - name: eagle_u15_v209.u15
+        description: Eagle 40MB bootrom 2.09
+        size: 1048576
+        crc32: "e0fc1a16"
+        sha1: "c9524f7ee6b95bd484a3b75bcbe2243cb273f84c"
+      - name: eagle_u15_v208.u15
+        description: Eagle 40MB bootrom 2.08
+        size: 1048576
+        crc32: "772f2864"
+        sha1: "085063a4e34f29ebe3814823cd2c6323a050da36"
+      - name: eagle_u15_v204.u15
+        description: Eagle 40MB bootrom 2.04
+        size: 1048576
+        crc32: "f02e5523"
+        sha1: "b979cf72a6992f1ecad9695a08c8d51e315ab537"
+      - name: eagle_u15_v201.u15
+        description: Eagle 40MB bootrom 2.01
+        size: 1048576
+        crc32: "e180442b"
+        sha1: "4f50821fed5bcd786d989520aa2559d6c416fb1f"
+      - name: golf_fore_u15_v107.u15
+        description: Eagle 40MB bootrom 1.07
+        size: 1048576
+        crc32: "97a01fc9"
+        sha1: "a421dbf4d097b2f50cc005d3cd0d63e562e03df8"
+      - name: golf_fore_u15_v106a.u15
+        description: Eagle 40MB bootrom 1.06a
+        size: 1048576
+        crc32: "9c79b7ad"
+        sha1: "ccf1c86e79d65bee30f399e0fa33a7839570d93b"
+      - name: golf_fore_u15_v106.u15
+        description: Eagle 40MB bootrom 1.06
+        size: 1048576
+        crc32: "56bc193d"
+        sha1: "e531d208ef27f777d0784414885f390d1be654b9"
+      - name: golf_fore_u15_v105.u15
+        description: Eagle 40MB bootrom 1.05
+        size: 1048576
+        crc32: "3870dbe0"
+        sha1: "09be2d86c7259cd81d945c757044b167a76f30db"
+      - name: golf_fore_u15_v103.u15
+        description: Eagle bootrom 1.03
+        size: 1048576
+        crc32: "c35f4cf2"
+        sha1: "45301c18c7f8f78754c8ad60ea4d2da5a7dc55fb"
+      - name: bbh_u15_v102.u15
+        description: BBH 8meg bootrom 1.02
+        size: 1048576
+        crc32: "1fd39e73"
+        sha1: "d1ac758f94defc5c55c62594b3999a406dd9ef1f"
+      - name: golf_fore_u15_v102.u15
+        description: Eagle bootrom 1.02
+        size: 1048576
+        crc32: "4c000c5e"
+        sha1: "4fd5ea2a0874759b621c9cd52cee55d282443e5d"
+      - name: golf_fore_u15_v101.u15
+        description: Eagle bootrom 1.01
+        size: 1048576
+        crc32: "2600bc2b"
+        sha1: "c4b89e69c51e4a3bb1874407c4d30b6caed4f396"
+      - name: 17s20lpc_sb4.u26
+        size: 32768
+        crc32: "62c4af8a"
+        sha1: "6eca277b9c66a401990599e98fdca64a9e38cc9a"
+      - name: 17s20lpc_sb5.u26
+        size: 32768
+        crc32: "c88b9d42"
+        sha1: "b912d0fc50ecdc6a198c626f6e1644e8405fac6e"
+      - name: 17s50a_red1.u26
+        size: 131072
+        crc32: "f5cf3187"
+        sha1: "83b4a14de9959e5a776d97d424945d43501bda7f"
+      - name: e2-card1.u22.jed
+        size: 3025
+        crc32: "9d1e1ace"
+        sha1: "287d6a30e9f32137ef4eba54f0effa092c97a6eb"
+      - name: e2-res3.u117.jed
+        size: 3025
+        crc32: "4f1ff45a"
+        sha1: "213cbdd6cd37ad9b5bfc9545084892a68d29f5ff"
+
+  # Cubo CD32
+  - name: cubo.zip
+    path: "cubo.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - commodore-cubo
+      - arcade
+    source_ref: "mame/drivers/cubo.c:572-574,576-578,748"
+    contents:
+      - name: 391640-03.u6a
+        size: 1048576
+        crc32: "d3837ae4"
+        sha1: "06807db3181637455f4d46582d9972afec8956d9"
+
+  # ALG 3DO
+  - name: alg3do.zip
+    path: "alg3do.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - panasonic-3do
+      - arcade
+    source_ref: "mame/drivers/3do.c:490-492,494-496,522"
+    contents:
+      - name: saot_rom2.bin
+        size: 524288
+        crc32: "b832da9a"
+        sha1: "520d3d1b5897800af47f92efd2444a26b7a7dead"
+
+  # Sega Model 1 I/O board
+  - name: model1io.zip
+    path: "model1io.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-model2
+      - arcade
+    source_ref: "mame/drivers/model2.c:3572-3575,7285"
+    note: >-
+      Parent of Daytona USA and Desert Tank (mame/drivers/model2.c:7288-7289).
+    contents:
+      - name: epr-14869c.25
+        description: I/O board program
+        size: 65536
+        crc32: "24b68e64"
+        sha1: "c19d044d4c2fe551474492aa51922587394dd371"
+
+  # Sega Model 1 I/O board (advanced)
+  - name: model1io2.zip
+    path: "model1io2.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-model2
+      - arcade
+    source_ref: "mame/drivers/model2.c:3577-3580,7286"
+    note: >-
+      Parent of Virtua Cop (mame/drivers/model2.c:7287).
+    contents:
+      - name: epr-17181.6
+        description: I/O board program
+        size: 65536
+        crc32: "1add2b82"
+        sha1: "81892251d466f630a96af25bde652c20e47d7ede"
 
   # Model 1 Communication Board
   - name: m1comm.zip
     path: "m1comm.zip"
-    required: true
+    required: false
     category: bios_zip
     systems:
       - sega-model1
       - arcade
     source_ref: "mame/devices/m1comm.c:7-11,13"
     note: >-
-      Model 1 communication board programs. Virtua Formula takes epr-15624.17
-      from this archive first (mame/drivers/model1.c:1344, 1387).
+      Model 1 communication board programs. Virtua Formula declares
+      epr-15624.17 in its own set, and this archive is searched for it only
+      when neither vformula.zip nor vr.zip holds it
+      (mame/drivers/model1.c:1760, mame/romload.c:202-250,
+      mame/fallback.dat:74028-74030). epr-15112.17 is read by no game.
     contents:
       - name: epr-15112.17
         size: 131072
@@ -1054,12 +2190,29 @@ files:
     source_ref: "mame/devices/namcoc65.c:7-10,12"
     note: >-
       C65 I/O MCU program, taken from this archive by the System 2 and System
-      21 games first (mame/drivers/namcos2.c, mame/drivers/namcos21.c).
+      21 games first (mame/drivers/namcos2.c, mame/drivers/namcos21.c,
+      mame/drivers/namcos21_c67.c).
     contents:
       - name: sys2mcpu.bin
         size: 8192
         crc32: "a342a97e"
         sha1: "2c420d34dba21e409bf78ddca710fc7de65a6642"
+
+  # Namco C67 (TMS320C25)
+  - name: namcoc67.zip
+    path: "namcoc67.zip"
+    required: true
+    category: bios_zip
+    system: arcade
+    source_ref: "mame/devices/namcoc67.c:7-10,12"
+    note: >-
+      C67 DSP program, taken from this archive by the System 21 games on the
+      C67 board first (mame/drivers/namcos21_c67.c:1792, 1794).
+    contents:
+      - name: c67.bin
+        size: 8192
+        crc32: "6bd8988e"
+        sha1: "c9ec18d5f88d53976b94444eedc64d5568155958"
 
   # Namco C68 I/O
   - name: namcoc68.zip
@@ -1070,7 +2223,7 @@ files:
     source_ref: "mame/devices/namcoc68.c:7-10,12"
     note: >-
       C68 I/O MCU program, taken from this archive by three System 2 games
-      first (mame/drivers/namcos2.c:3812, 3856, 3902).
+      first (mame/drivers/namcos2.c:3917, 3961, 4007).
     contents:
       - name: c68.bin
         size: 32768
@@ -1104,7 +2257,7 @@ files:
     source_ref: "mame/devices/namcoc71.c:7-10,12"
     note: >-
       C71 DSP program, taken from this archive by the System 22 games first
-      (mame/drivers/namcos22.c:2043, 2045).
+      (mame/drivers/namcos22.c:1988, 1990).
     contents:
       - name: c71.bin
         size: 8192
@@ -1119,13 +2272,29 @@ files:
     system: arcade
     source_ref: "mame/devices/namcoc74.c:7-10,12"
     note: >-
-      C74 MCU program, taken from this archive by the Super System 22 games
-      first (mame/drivers/namcos22.c:2085).
+      C74 MCU program, taken from this archive by the System 22 games first
+      (mame/drivers/namcos22.c:2030).
     contents:
       - name: c74.bin
         size: 16384
         crc32: "a3dce360"
         sha1: "8f3248b1890abb2e649927240ae46f73bb171e3b"
+
+  # Namco C75 (M37702)
+  - name: namcoc75.zip
+    path: "namcoc75.zip"
+    required: true
+    category: bios_zip
+    system: arcade
+    source_ref: "mame/devices/namcoc75.c:7-10,12"
+    note: >-
+      C75 MCU program, taken from this archive by Speed Racer and Final Lap R
+      first (mame/drivers/namcofl.c:567, 607).
+    contents:
+      - name: c75.bin
+        size: 16384
+        crc32: "42f539a5"
+        sha1: "3103e5a0a2867620309fd4fe478a2be0effbeff8"
 
   # Nintendo/Sony S-SMP
   - name: s_smp.zip
@@ -1138,7 +2307,8 @@ files:
     source_ref: "mame/devices/s_smp.c:7-10,12"
     note: >-
       S-SMP IPL ROM, taken from this archive by the Nintendo Super System and
-      SNES bootleg games first (mame/drivers/nss.c:521, mame/drivers/snesb.c).
+      SNES bootleg games first (mame/drivers/nss.c:504, mame/drivers/snesb.c,
+      mame/drivers/snesb51.c).
     contents:
       - name: spc700.rom
         size: 64
@@ -1154,7 +2324,7 @@ files:
     source_ref: "mame/devices/saa5050.c:7-10,12"
     note: >-
       Teletext character generator, taken from this archive by the Malzak
-      games first (mame/drivers/malzak.c:532, 556).
+      games first (mame/drivers/malzak.c:512, 536).
     contents:
       - name: saa5050
         size: 960
@@ -1172,7 +2342,7 @@ files:
       6VB audio board program, taken from this archive by the Bally/Sente
       games first (mame/drivers/balsente.c).
     contents:
-      - name: 8002-10 9-25-84.5
+      - name: "8002-10 9-25-84.5"
         size: 8192
         crc32: "4dd0a525"
         sha1: "f0c447adc5b67917851a9df978df851247e75c43"
@@ -1188,7 +2358,7 @@ files:
     source_ref: "mame/devices/sns_dsp1bleg.c:7-10,12"
     note: >-
       DSP1B program, taken from this archive by the Nintendo Super System
-      games first (mame/drivers/nss.c:523).
+      games first (mame/drivers/nss.c:506).
     contents:
       - name: dsp1b.bin
         size: 10240
@@ -1203,8 +2373,9 @@ files:
     system: arcade
     source_ref: "mame/devices/t5182.c:7-10,12"
     note: >-
-      T5182 MCU program, taken from this archive by Dark Mist and Mustache Boy
-      first (mame/drivers/darkmist.c:330, mame/drivers/mustache.c:231).
+      T5182 MCU program, taken from this archive by Dark Mist, Metal Freezer
+      and Mustache Boy first (mame/drivers/darkmist.c:325,
+      mame/drivers/metlfrzr.c:311, mame/drivers/mustache.c:235).
     contents:
       - name: t5182.rom
         size: 8192
@@ -1222,14 +2393,79 @@ files:
     source_ref: "mame/devices/v4bios.c:7-10,12"
     note: >-
       MPU4 video firmware, taken from this archive by the MPU4 video games
-      first (mame/drivers/mpu4.c:2013-2014). bctvidbs, the BIOS root those
-      games parent to, declares no ROM of its own
-      (mame/drivers/mpu4.c:2016-2019).
+      first (mame/drivers/mpu4.c:1802-1803).
     contents:
       - name: vid.p1
         size: 65536
         crc32: "e996bc18"
         sha1: "49798165640627eb31024319353da04380787b10"
+
+  # Taito C-Chip
+  - name: cchip.zip
+    path: "cchip.zip"
+    required: true
+    category: bios_zip
+    system: arcade
+    source_ref: "mame/devices/cchip.c:7-10,12"
+    note: >-
+      C-Chip internal program, taken from this archive first by Superman,
+      Operation Wolf, Rainbow Islands, Volfied, Bonze Adventure and Jigoku
+      Meguri (mame/machine/taitocchip.h:10-11, mame/drivers/taito_x.c:1050,
+      mame/drivers/opwolf.c:750, mame/drivers/rainbow.c:682,
+      mame/drivers/volfied.c:409, mame/drivers/asuka.c:1260).
+    contents:
+      - name: cchip_upd78c11.bin
+        size: 4096
+        crc32: "43021521"
+        sha1: "73bc4b46cd2d6805ec926f39f22af00e38a3f822"
+
+  # ISG Selection Master
+  - name: isgsm.zip
+    path: "isgsm.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sega-isgsm
+      - arcade
+    source_ref: "mame/drivers/segas16b.c:3955-3961,3963-3966,7090"
+    note: >-
+      Program ROM of the ISG Selection Master, taken from this archive first
+      by its two games (mame/drivers/segas16b.c:3951-3952, 3969, 3976).
+    contents:
+      - name: ism2006v00.u1
+        size: 131072
+        crc32: "2292585c"
+        sha1: "97ba0e0f0be832a5114d95151e519bc027f6675b"
+
+  # Sammy Medal Game System
+  - name: sammymdl.zip
+    path: "sammymdl.zip"
+    required: true
+    category: bios_zip
+    systems:
+      - sammy-medal
+      - arcade
+    source_ref: "mame/drivers/sammymdl.c:1353-1357,1363-1366,1368-1372,1447"
+    note: >-
+      Three BIOS variants selected with misc_bios (v5, v4, v1), v5 by default.
+      The games take them from this archive first
+      (mame/drivers/sammymdl.c:1360-1361).
+    contents:
+      - name: vm1211l01.u2
+        description: IPL Ver. 5.0
+        size: 524288
+        crc32: "c3c74dc5"
+        sha1: "07352e6dba7514214e778ba39e1ca773e4698858"
+      - name: mt201l04.u012
+        description: IPL Ver. 4.0
+        size: 524288
+        crc32: "c8c6d25f"
+        sha1: "5be39fa72b65f2e455ccc146dbab58d24ab46505"
+      - name: vm1201l01.u012
+        description: IPL Ver. 1.0
+        size: 524288
+        crc32: "21b2ccbd"
+        sha1: "c3ceea196e5c1c6a9e03cf3a22e9f25f0099a38e"
 
   # Pioneer PR-8210 laserdisc player
   - name: pr8210.zip
@@ -1237,7 +2473,7 @@ files:
     required: true
     category: bios_zip
     system: arcade
-    source_ref: "mame/drivers/cliffhgr.c:98-113, mame/drivers/cubeqst.c:109-121,125-126"
+    source_ref: "mame/drivers/cliffhgr.c:112-126, mame/drivers/cubeqst.c:134-146,152-153"
     note: >-
       Player MCU program, opened by name in pr8210.zip for Cliff Hanger and
       Cube Quest outside the driver's ROM list. A missing file, a length other
@@ -1254,7 +2490,7 @@ files:
     required: true
     category: bios_zip
     system: arcade
-    source_ref: "mame/machine/ldvp931.c:147-160, mame/drivers/firefox.c:314-317"
+    source_ref: "mame/machine/ldvp931.c:137-151, mame/drivers/firefox.c:387"
     note: >-
       Player program, opened by name in 22vp931.zip for Fire Fox outside the
       driver's ROM list. A missing file, a length other than 2048 bytes or
@@ -1271,7 +2507,7 @@ files:
     required: true
     category: bios_zip
     system: arcade
-    source_ref: "mame/drivers/cubeqst.c:109-121,127-128,339"
+    source_ref: "mame/drivers/cubeqst.c:134-146,154-155"
     note: >-
       Interface MCU program, opened by name in simutrek.zip for Cube Quest
       outside the driver's ROM list. A missing file, a length other than 1024
@@ -1281,3 +2517,20 @@ files:
         size: 1024
         crc32: "eed3e728"
         sha1: "1eb3467f1c41553375b2c21952cd593b167f5416"
+
+  # Votrax SC-01 speech ROM
+  - name: votrsc01.zip
+    path: "votrsc01.zip"
+    required: true
+    category: bios_zip
+    system: arcade
+    source_ref: "mame/sound/ssi263.c:679-691, mame/drivers/thayers.c:349-350"
+    note: >-
+      Speech ROM, opened by name in votrsc01.zip for Thayer's Quest outside
+      the driver's ROM list. A missing file, a length other than 512 bytes or
+      another CRC32 or SHA1 is fatal.
+    contents:
+      - name: sc01.bin
+        size: 512
+        crc32: "528d1c57"
+        sha1: "268b5884dce04e49e2376df3e2dc82e852b708c1"

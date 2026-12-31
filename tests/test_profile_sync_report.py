@@ -1172,15 +1172,9 @@ class TestDeliberatelyFrozenPin(TestBuildReport):
         # builds mame2014, mess2015 and cdi2015, three system sets. And a
         # live build can add a system its frozen revision lacked
         # (advancemame's coh1002v, after advmame-1.4), so the frozen one's
-        # systems are a subset, not an equal set. A live build can also drop
-        # a system upstream deleted: AdvanceMAME removed its Hyper Neo Geo 64
-        # driver in dff25b6ee7, which advmame-1.4 and advancemame (AmberELEC's
-        # 0f6a767) still carry.
-        removed_upstream = {
-            ("advmame-1.4", "advancemame"): {"hyper-neogeo64"},
-            ("advmame-1.4", "advmame"): {"hyper-neogeo64"},
-            ("advancemame", "advmame"): {"hyper-neogeo64"},
-        }
+        # systems are a subset, not an equal set. AdvanceMAME deleted its
+        # Hyper Neo Geo 64 driver in dff25b6ee7 and brought it back in
+        # cd1c7dfa, so no pair needs an exception today.
         pairs = 0
         for names in by_source.values():
             frozen = [
@@ -1197,8 +1191,7 @@ class TestDeliberatelyFrozenPin(TestBuildReport):
                     pairs += 1
                     with self.subTest(frozen=old, live=new):
                         self.assertLessEqual(
-                            set(profiles[old].get("systems") or [])
-                            - removed_upstream.get((old, new), set()),
+                            set(profiles[old].get("systems") or []),
                             set(profiles[new].get("systems") or []),
                         )
                         if (old, new) not in builds_differ:
