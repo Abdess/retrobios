@@ -3,8 +3,8 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/dxx-rebirth/dxx-rebirth"
 upstream: ~
-profiled_date: "2026-10-04"
-source_commit: "6943b924bea749543ef5729f31a28345e79716d2"
+profiled_date: "2026-12-31"
+source_commit: "3701664cf381e2ddef28c79ee9aa304b3d08d293"
 core_version: "0.61.0"
 version_basis:
   kind: file
@@ -42,18 +42,28 @@ notes: |
     7595079 / 7107354 bytes          = D2 PC full v1.1-1.2 / v1.0
     7110007 bytes                    = D2 Mac full v1.1-1.2
 
-  For Descent 2 the engine also expects descent2.ham (binary tables) and
-  one of the PIG graphics families (groupa.pig / alien1.pig / alien2.pig
-  / fire.pig / ice.pig / water.pig for retail, d2demo.pig for shareware)
-  plus the sampled sound bank (descent2.s11 for 11 kHz or descent2.s22
-  for 22 kHz, similar/main/piggy.cpp:79). Mac shareware additionally bundles exit.ham.
+  Descent 1 stops when descent.pig is missing (similar/main/piggy.cpp:588-592)
+  and recognises the edition by its size (common/main/piggy.h:69-77).
+
+  Descent 2 needs its binary tables and one graphics archive. It opens
+  descent2.ham, else d2demo.ham (similar/main/piggy.cpp:1165-1169), and stops
+  when neither is present (similar/main/bm.cpp:320-321). It then opens
+  groupa.pig, else d2demo.pig (similar/main/inferno.cpp:693-694,
+  similar/main/piggy.cpp:757-771). A level names its own PIG among groupa,
+  alien1, alien2, fire, ice and water, with d2demo.pig as the same fallback
+  (similar/main/piggy.cpp:877-892). With the registered HAM (version 3) the
+  sound bank is required: descent2.s22, or descent2.s11 at the 11 kHz sample
+  rate (similar/main/piggy.cpp:87-90, 1300-1303). d2demo.ham carries its own
+  sounds (similar/main/piggy.cpp:1192).
   d2x.hog is the Descent 2: Vertigo expansion mission, probed in the
   MISSION_DIR by similar/main/inferno.cpp:542 to toggle the "Vertigo Enhanced" title.
   The movie libraries are named from three stems (intro, other, robots,
-  d2x-rebirth/main/movie.cpp:93-95) and a resolution letter: <stem>-h.mvl
-  is tried first, then <stem>-l.mvl (d2x-rebirth/main/movie.cpp:660,
-  672-677). A library that fails to mount is logged and skipped, and the
-  game plays without movies.
+  d2x-rebirth/main/movie.cpp:94-96) and a resolution letter: <stem>-h.mvl
+  is tried first, then <stem>-l.mvl (d2x-rebirth/main/movie.cpp:661,
+  673-682). A library that fails to mount is logged and skipped, and the
+  game plays without movies. An expansion mission adds the library named after
+  it, d2x for Vertigo (similar/main/mission.cpp:1180,
+  d2x-rebirth/main/movie.cpp:709-726).
 
   Only the free PC shareware pair (desc14sw.tar.gz = descent.hog +
   descent.pig, d2shar10.tar.gz = d2demo.hog/pig/ham) is redistributable.
@@ -67,7 +77,13 @@ notes: |
 groups:
   d1-hog:
     required: true
+  d1-pig:
+    required: true
   d2-hog:
+    required: true
+  d2-ham:
+    required: true
+  d2-pig:
     required: true
 
 files:
@@ -82,16 +98,19 @@ files:
     validation: [size]
     description: "Descent 1 PC shareware v1.4 HOG"
     note: "freely redistributable (icculus.org/d2x/data/desc14sw.tar.gz)"
-    source_ref: "similar/main/mission.cpp:80; common/main/mission.h:67; similar/main/inferno.cpp:472, 500-512"
+    source_ref: "similar/main/mission.cpp:81; common/main/mission.h:67; similar/main/inferno.cpp:472, 500-512"
 
   - name: descent.pig
+    group: d1-pig
     installed_on: [retropie]
     path: descent.pig
     system: descent
     category: game_data
-    required: false
-    description: "Descent 1 PC shareware PIG (ships with desc14sw.tar.gz)"
-    source_ref: "common/main/fwd-piggy.h:55"
+    size: 5092871
+    validation: [size]
+    description: "Descent 1 PC shareware v1.4 PIG (ships with desc14sw.tar.gz)"
+    note: "The size tells the edition, 2529454 and 2509799 being the other shareware copies. The Descent 2 build reads the file for Descent 1 levels."
+    source_ref: "similar/main/piggy.cpp:70, similar/main/piggy.cpp:588-601, common/main/piggy.h:69, common/main/fwd-piggy.h:62, similar/main/piggy.cpp:2169-2173"
 
   # ------ Descent 1 retail ------
   - name: descent.hog
@@ -103,15 +122,20 @@ files:
     validation: [size]
     description: "Descent 1 PC retail v1.5 HOG (GOG)"
     note: "commercial, alternative sizes 6856183 (v1.5 alt), 7261423 (v1.0), 7456179 (Mac retail)"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "common/main/mission.h:61-64; similar/main/inferno.cpp:472, 500-512"
 
   - name: descent.pig
     path: descent.pig
     system: descent
     category: game_data
-    required: false
-    description: "Descent 1 PC retail PIG"
-    source_ref: "similar/main/piggy.cpp:69"
+    group: d1-pig
+    size: 4920305
+    validation: [size]
+    description: "Descent 1 PC retail v1.4-1.5 PIG"
+    note: "Alternative sizes 4520145 and 7640220 (v1.0), 5039735 (OEM v1.0), 3975533 (Mac)."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:70, similar/main/piggy.cpp:588-622, common/main/piggy.h:72-76"
 
   # ------ Descent 2 shareware (free) ------
   - name: d2demo.hog
@@ -125,25 +149,27 @@ files:
     validation: [size]
     description: "Descent 2 PC shareware HOG"
     note: "freely redistributable (icculus.org/d2x/data/d2shar10.tar.gz)"
-    source_ref: "similar/main/mission.cpp:107-108; common/main/mission.h:71; similar/main/inferno.cpp:476, 500-512"
+    source_ref: "similar/main/mission.cpp:109; common/main/mission.h:71; similar/main/inferno.cpp:476, 500-512"
 
   - name: d2demo.pig
+    group: d2-pig
+    priority: 2
     installed_on: [retropie]
     path: d2demo.pig
     system: descent2
     category: game_data
-    required: false
     description: "Descent 2 shareware PIG"
-    source_ref: "similar/main/piggy.cpp:73"
+    source_ref: "similar/main/piggy.cpp:74, similar/main/piggy.cpp:762-771"
 
   - name: d2demo.ham
+    group: d2-ham
+    priority: 2
     installed_on: [retropie]
     path: d2demo.ham
     system: descent2
     category: game_data
-    required: false
     description: "Descent 2 shareware HAM"
-    source_ref: "similar/main/piggy.cpp:75"
+    source_ref: "similar/main/piggy.cpp:76, similar/main/piggy.cpp:1167-1180"
 
   # ------ Descent 2 retail ------
   - name: descent2.hog
@@ -156,23 +182,28 @@ files:
     validation: [size]
     description: "Descent 2 PC full v1.1-1.2 HOG (GOG)"
     note: "commercial, alternative sizes 7107354 (v1.0), 7110007 (Mac full), 6132957 (OEM v1.1), 4292746 (Mac shareware)"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "common/main/mission.h:73-76; similar/main/inferno.cpp:476, 500-512"
 
   - name: descent2.ham
+    group: d2-ham
+    priority: 1
     path: descent2.ham
     system: descent2
     category: game_data
-    required: false
     description: "Descent 2 retail HAM (tables)"
-    source_ref: "similar/main/piggy.cpp:74"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:75, similar/main/piggy.cpp:1165"
 
   - name: groupa.pig
+    group: d2-pig
+    priority: 1
     path: groupa.pig
     system: descent2
     category: game_data
-    required: false
     description: "Descent 2 retail default PIG (loaded by piggy_init_pigfile)"
-    source_ref: "similar/main/piggy.cpp:72; similar/main/inferno.cpp:689"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:73, similar/main/inferno.cpp:693-694"
 
   - name: alien1.pig
     path: alien1.pig
@@ -180,7 +211,8 @@ files:
     category: game_data
     required: false
     description: "Descent 2 Alien-1 textures PIG"
-    source_ref: "similar/main/piggy.cpp:87"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:94, similar/main/piggy.cpp:877-892"
 
   - name: alien2.pig
     path: alien2.pig
@@ -188,7 +220,8 @@ files:
     category: game_data
     required: false
     description: "Descent 2 Alien-2 textures PIG"
-    source_ref: "similar/main/piggy.cpp:88"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:95, similar/main/piggy.cpp:877-892"
 
   - name: fire.pig
     path: fire.pig
@@ -196,7 +229,8 @@ files:
     category: game_data
     required: false
     description: "Descent 2 Fire textures PIG"
-    source_ref: "similar/main/piggy.cpp:89"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:96, similar/main/piggy.cpp:877-892"
 
   - name: ice.pig
     path: ice.pig
@@ -204,7 +238,8 @@ files:
     category: game_data
     required: false
     description: "Descent 2 Ice textures PIG"
-    source_ref: "similar/main/piggy.cpp:91"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:98, similar/main/piggy.cpp:877-892"
 
   - name: water.pig
     path: water.pig
@@ -212,23 +247,28 @@ files:
     category: game_data
     required: false
     description: "Descent 2 Water textures PIG"
-    source_ref: "similar/main/piggy.cpp:92"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:99, similar/main/piggy.cpp:877-892"
 
   - name: descent2.s22
     path: descent2.s22
     system: descent2
     category: game_data
     required: false
-    description: "Descent 2 22 kHz digital sound bank (default for retail)"
-    source_ref: "similar/main/piggy.cpp:79"
+    description: "Descent 2 22 kHz digital sound bank (default rate)"
+    note: "The game stops when the registered HAM is loaded and the bank of the chosen sample rate is missing."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:87-90, similar/main/piggy.cpp:1236-1246, similar/main/piggy.cpp:1300-1303"
 
   - name: descent2.s11
     path: descent2.s11
     system: descent2
     category: game_data
     required: false
-    description: "Descent 2 11 kHz digital sound bank (shareware/Mac default)"
-    source_ref: "similar/main/piggy.cpp:79"
+    description: "Descent 2 11 kHz digital sound bank (11 kHz option)"
+    note: "The game stops when the registered HAM is loaded and the bank of the chosen sample rate is missing."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/piggy.cpp:87-90, similar/main/piggy.cpp:1236-1246, similar/main/piggy.cpp:1300-1303"
 
   - name: d2x.hog
     path: missions/d2x.hog
@@ -236,6 +276,7 @@ files:
     category: game_data
     required: false
     description: "Descent 2: Vertigo expansion mission HOG"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "similar/main/inferno.cpp:542"
 
   - name: intro-h.mvl
@@ -244,7 +285,8 @@ files:
     category: game_data
     required: false
     description: "Descent 2 intro cinematic (high-res)"
-    source_ref: "d2x-rebirth/main/movie.cpp:93-95 (movielib_files), 660 (name format), similar/main/titles.cpp:354 (intro.mve)"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "d2x-rebirth/main/movie.cpp:94-96 (movielib_files), 661 (name format), similar/main/titles.cpp:366 (intro.mve)"
 
   - name: robots-h.mvl
     path: robots-h.mvl
@@ -252,7 +294,8 @@ files:
     category: game_data
     required: false
     description: "Descent 2 robot briefings (high-res)"
-    source_ref: "d2x-rebirth/main/movie.cpp:93-95 (movielib_files), 660 (name format)"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "d2x-rebirth/main/movie.cpp:94-96 (movielib_files), 661 (name format)"
 
   - name: other-h.mvl
     path: other-h.mvl
@@ -260,7 +303,87 @@ files:
     category: game_data
     required: false
     description: "Descent 2 misc cinematics (high-res)"
-    source_ref: "d2x-rebirth/main/movie.cpp:93-95 (movielib_files), 660 (name format)"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "d2x-rebirth/main/movie.cpp:94-96 (movielib_files), 661 (name format)"
+
+  - name: intro-l.mvl
+    path: intro-l.mvl
+    system: descent2
+    category: game_data
+    required: false
+    description: "Descent 2 intro cinematic (low-res)"
+    note: "Tried when the high-res library does not mount."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "d2x-rebirth/main/movie.cpp:94-96 (movielib_files), 661 (name format), 673-682"
+
+  - name: robots-l.mvl
+    path: robots-l.mvl
+    system: descent2
+    category: game_data
+    required: false
+    description: "Descent 2 robot briefings (low-res)"
+    note: "Tried when the high-res library does not mount."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "d2x-rebirth/main/movie.cpp:94-96 (movielib_files), 661 (name format), 673-682"
+
+  - name: other-l.mvl
+    path: other-l.mvl
+    system: descent2
+    category: game_data
+    required: false
+    description: "Descent 2 misc cinematics (low-res)"
+    note: "Tried when the high-res library does not mount."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "d2x-rebirth/main/movie.cpp:94-96 (movielib_files), 661 (name format), 673-682"
+
+  - name: d2x-h.mvl
+    path: d2x-h.mvl
+    system: descent2
+    category: game_data
+    required: false
+    description: "Descent 2: Vertigo robot briefings (high-res)"
+    note: "Named after the mission file."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/mission.cpp:1180, d2x-rebirth/main/movie.cpp:709-726, 661 (name format)"
+
+  - name: d2x-l.mvl
+    path: d2x-l.mvl
+    system: descent2
+    category: game_data
+    required: false
+    description: "Descent 2: Vertigo robot briefings (low-res)"
+    note: "Tried when the high-res library does not mount."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/mission.cpp:1180, d2x-rebirth/main/movie.cpp:709-726, 661 (name format)"
+
+  - name: hoard.ham
+    path: hoard.ham
+    system: descent2
+    category: game_data
+    required: false
+    description: "Descent 2 Hoard mode graphics and sounds"
+    note: "Its presence makes the Hoard multiplayer modes available."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/multi.cpp:147, similar/main/multi.cpp:5587, similar/main/multi.cpp:5624-5626"
+
+  - name: exit.ham
+    path: exit.ham
+    system: descent2
+    category: game_data
+    required: false
+    description: "Exit models of the Mac shareware"
+    note: "Tried first. Else exit01.pof and exit01d.pof, then descent.pig of Descent 1."
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "similar/main/bm.cpp:765-781"
+
+  - name: gamecontrollerdb.txt
+    path: gamecontrollerdb.txt
+    system: descent2
+    category: game_data
+    required: false
+    description: "SDL game controller mappings"
+    note: "Read by both games from the search path, then beside the executable. SDL built-in mappings are used without it."
+    source_ref: "common/arch/sdl/gamecontroller.cpp:175-221"
 
   # ------ Add-on archives ------
   # add_archives_to_search_path() mounts every *.dxa found at the root of
@@ -275,7 +398,7 @@ files:
     required: false
     description: "High resolution title, briefing and ending screens for Descent 1"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "d1xr-briefings-ger.dxa"
     path: "d1x-rebirth/d1xr-briefings-ger.dxa"
@@ -284,7 +407,7 @@ files:
     required: false
     description: "German briefing texts for Descent 1"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "d1xr-mac-demo-sounds.dxa"
     path: "d1x-rebirth/d1xr-mac-demo-sounds.dxa"
@@ -293,7 +416,7 @@ files:
     required: false
     description: "Sound set of the Macintosh Descent 1 demo"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "d1xr-opl3-music.dxa"
     path: "d1x-rebirth/d1xr-opl3-music.dxa"
@@ -302,7 +425,7 @@ files:
     required: false
     description: "Descent 1 music as Ogg Vorbis files, OPL3 rendering"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "d1xr-sc55-music.dxa"
     installed_on: [retropie]
@@ -312,7 +435,7 @@ files:
     required: false
     description: "Descent 1 music as Ogg Vorbis files, Roland SC-55 rendering"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "editor.dxa"
     path: "d1x-rebirth/editor.dxa"
@@ -321,7 +444,7 @@ files:
     required: false
     description: "Level editor data for the Descent 1 build"
     note: "Mounted only by a build with the editor enabled, when the editor opens."
-    source_ref: "similar/editor/med.cpp:367-370, SConstruct:4364"
+    source_ref: "similar/editor/med.cpp:367-370, SConstruct:4367"
 
   - name: "d2xr-briefings-ger.dxa"
     path: "d2x-rebirth/d2xr-briefings-ger.dxa"
@@ -330,7 +453,7 @@ files:
     required: false
     description: "German briefing texts for Descent 2"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "d2xr-opl3-music.dxa"
     path: "d2x-rebirth/d2xr-opl3-music.dxa"
@@ -339,7 +462,7 @@ files:
     required: false
     description: "Descent 2 music as Ogg Vorbis files, OPL3 rendering"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "d2xr-sc55-music.dxa"
     installed_on: [retropie]
@@ -349,7 +472,7 @@ files:
     required: false
     description: "Descent 2 music as Ogg Vorbis files, Roland SC-55 rendering"
     note: "Mounted at startup when present, and its files extend or replace the game content."
-    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4364"
+    source_ref: "common/misc/physfsx.cpp:23, 377-394, similar/main/inferno.cpp:603, SConstruct:4367"
 
   - name: "editor.dxa"
     path: "d2x-rebirth/editor.dxa"
@@ -358,4 +481,4 @@ files:
     required: false
     description: "Level editor data for the Descent 2 build"
     note: "Mounted only by a build with the editor enabled, when the editor opens."
-    source_ref: "similar/editor/med.cpp:367-370, SConstruct:4364"
+    source_ref: "similar/editor/med.cpp:367-370, SConstruct:4367"

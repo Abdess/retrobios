@@ -3,8 +3,8 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/etlegacy/etlegacy"
 upstream: "https://github.com/etlegacy/etlegacy"
-profiled_date: "2026-10-04"
-source_commit: "13d8bea7b484f4eec993d2c8723b8756c6300963"
+profiled_date: "2026-12-31"
+source_commit: "ebdc22a41c2d5034164b903a64ba087ee2a87b6c"
 core_version: "2.86.2"
 version_basis:
   kind: file
@@ -17,28 +17,27 @@ systems: [enemyterritory]
 
 notes: |
   Wolfenstein: Enemy Territory source port. BASEGAME = "etmain"
-  (src/qcommon/qcommon.h:785). FS_InitFilesystem
-  (src/qcommon/files.c:5104-5132) refuses to start if pak0.pk3 is not reachable under etmain
-  and prints "Please copy pak0.pk3 from the 'etmain' path of your
-  Wolfenstein: Enemy Territory installation to <path>". pak1.pk3 and
-  pak2.pk3 are checked against the server's requested pak list in
-  FS_ComparePaks (src/qcommon/files.c:4049-4056) but neither is a
-  startup gate. Third-party mods pull them in as needed (see README.md
-  "In addition, third party mods might also require pak1.pk3 and
-  pak2.pk3"). mp_bin.pk3 ships in the retail release and holds the
-  stock multiplayer binaries.
+  (src/qcommon/qcommon.h:786). FS_CheckRequiredFiles
+  (src/qcommon/files.c:5172-5203) refuses to start if pak0.pk3 is not
+  reachable and asks for a copy of the one in the etmain folder of a Wolfenstein:
+  Enemy Territory installation. On macOS the client first offers to install
+  the original data into the etmain folder of fs_homepath
+  (src/qcommon/files.c:5137-5161). Every pk3 of a game folder is mounted
+  (src/qcommon/files.c:3952).
 
-  NUM_ID_PAKS = 9 (src/qcommon/qcommon.h:813) counts the names recognised
-  by FS_idPak. Retail Enemy Territory 2.60b publishes only pak0, pak1,
-  pak2 and mp_bin, so the extra slots are reserved for forward compatible
-  server lists, never filled by id.
+  FS_idPak recognises pak0 to pak8 (src/qcommon/files.c:4079-4094,
+  NUM_ID_PAKS at src/qcommon/qcommon.h:814). Such a pak is never offered as a
+  download from a server (src/qcommon/files.c:4261-4264), and a client whose
+  copies do not match the server's is refused
+  (src/qcommon/files.c:4111-4175). Retail Enemy Territory 2.60b publishes pak0,
+  pak1, pak2 and mp_bin. Third-party mods may need pak1 and pak2 (README.md).
 
-  fs_game defaults to the legacy mod (src/qcommon/files.c:5179-5186). The
+  fs_game defaults to the legacy mod (src/qcommon/files.c:5246-5253). The
   build packs the cgame and ui libraries with the source tree's etmain/
   assets (configs, presets, locale files) into legacy/legacy_<version>.pk3
   and installs it with the engine (cmake/ETLBuildMod.cmake:281-298). The
   client extracts its cgame and ui libraries from that pk3 at load
-  (src/sys/sys_main.c:935-947). The user still has to supply the retail
+  (src/sys/sys_main.c:947-959). The user still has to supply the retail
   pak0.pk3 from the free Enemy Territory 2.60b download. pak0.pk3 holds
   every id map, model, texture and sound.
 
@@ -48,7 +47,7 @@ files:
     system: enemyterritory
     path: "etmain/pak0.pk3"
     required: true
-    source_ref: "src/qcommon/files.c:5104-5132 (fatal if absent), src/qcommon/files.c:5114 (FS_FOpenFileRead \"pak0.pk3\"), src/qcommon/qcommon.h:785 (BASEGAME \"etmain\")"
+    source_ref: "src/qcommon/files.c:5172-5203 (fatal if absent), src/qcommon/files.c:5174 (FS_FOpenFileRead \"pak0.pk3\"), src/qcommon/qcommon.h:786 (BASEGAME \"etmain\")"
     note: "Retail Wolfenstein: Enemy Territory 2.60b data pak. Startup gate."
 
   - name: "pak1.pk3"
@@ -56,15 +55,15 @@ files:
     system: enemyterritory
     path: "etmain/pak1.pk3"
     required: false
-    source_ref: "src/qcommon/files.c:4049-4056 (FS_idPak, NUM_ID_PAKS=9), README.md"
-    note: "Retail content update pak. Required by servers running 2.60b, pulled in by FS_ComparePaks."
+    source_ref: "src/qcommon/files.c:4079-4094 (FS_idPak, NUM_ID_PAKS=9), README.md"
+    note: "Retail content update pak. A server that loads it refuses a client without the same copy."
 
   - name: "pak2.pk3"
     category: game_data
     system: enemyterritory
     path: "etmain/pak2.pk3"
     required: false
-    source_ref: "src/qcommon/files.c:4049-4056 (FS_idPak), README.md"
+    source_ref: "src/qcommon/files.c:4079-4094 (FS_idPak), README.md"
     note: "Retail content update pak."
 
   - name: "mp_bin.pk3"
@@ -72,8 +71,27 @@ files:
     system: enemyterritory
     path: "etmain/mp_bin.pk3"
     required: false
-    source_ref: "src/qcommon/files.c:4049-4056 (FS_idPak)"
+    source_ref: "src/qcommon/files.c:3952 (every pk3 of the folder)"
     note: "Retail multiplayer QVM binaries. ET Legacy ships its own cgame/ui binaries, and the retail pack is for pure clients joining stock servers."
+
+  - name: "GeoIP.dat"
+    category: game_data
+    system: enemyterritory
+    path: "legacy/GeoIP.dat"
+    required: false
+    size: 2151077
+    sha1: "5f6f74ecca7b70b802c1fa048a69a76fc3af588f"
+    source_ref: "src/game/g_geoip.c:167-203, cmake/ETLInstallGeoIP.cmake:7-22, CMakeLists.txt:108-111"
+    note: "Country database of the server game module, read when g_countryflags is on. Country flags are off without it. The code reads no hash. A build with INSTALL_EXTRA and INSTALL_GEOIP on installs the file from the archive its cmake script downloads, and size and sha1 are those of that file. A build with INSTALL_EXTRA off installs none."
+
+  - name: "cacert.pem"
+    category: game_data
+    system: enemyterritory
+    path: "cacert.pem"
+    required: false
+    unsourceable: "downloaded by the engine, which replaces it when it is older than two weeks"
+    source_ref: "src/qcommon/qcommon.h:1330, src/qcommon/download.c:594-623, src/qcommon/dl_main_curl.c:183"
+    note: "Certificate list for HTTPS downloads, at the root of fs_homepath. Used by builds with OpenSSL or wolfSSL."
 
 exclusion_note: >
   legacy/legacy_<version>.pk3 is not listed. It is the engine's own build

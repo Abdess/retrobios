@@ -8,19 +8,19 @@ upstream: "https://voidpoint.io/terminx/eduke32"
 version_source:
   url: "https://dukeworld.com/eduke32/synthesis/latest/"
   pattern: 'eduke32_src_(\d{8}-\d+-[0-9a-f]+)\.tar'
-profiled_date: "2026-11-09"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "ec5824db81817866f70da326d3811bb0f52b3517"
-  libretro: "b5918d5cf3fc698700c86693fce3ce5200c28b96"
+  standalone: "1ca05156a456ee0a60a6a0cb1c73c814369bea8c"
+  libretro: "4dad47a7bdcf2765323559783e4d78f388e87707"
 core_version:
-  standalone: "20260807-10669-ec5824db8"
+  standalone: "20261211-10676-1ca05156a"
   libretro: "1.0.0"
 version_basis:
   standalone:
     kind: package
-    url: "https://dukeworld.com/eduke32/synthesis/20260807-10669-ec5824db8/eduke32_src_20260807-10669-ec5824db8.tar.xz"
+    url: "https://dukeworld.com/eduke32/synthesis/20261211-10676-1ca05156a/eduke32_src_20261211-10676-1ca05156a.tar.xz"
     pattern: 'eduke32_src_(\d{8}-\d+-[0-9a-f]+)\.tar'
-    artifact: "eduke32_src_20260807-10669-ec5824db8.tar.xz"
+    artifact: "eduke32_src_20261211-10676-1ca05156a.tar.xz"
   libretro:
     kind: file
     path: "platform/Libretro/core.cpp"
@@ -57,15 +57,16 @@ notes: |
   The libretro build is the same tree at ec5824db with platform/Libretro/
   added and the file access routed through the frontend VFS. The content
   is a GRP, ZIP, PK3 or PK4 opened by full path
-  (platform/Libretro/core.cpp:615-623). It is mounted as the first group,
+  (platform/Libretro/core.cpp:656-664). It is mounted as the first group,
   and the folder that holds it is the search path the core adds
-  (platform/Libretro/core.cpp:652-670). G_AddSearchPaths is never called.
-  The scan then runs over that folder and keeps the GRP named DUKE3D.GRP, else the first one it
-  recognises, which sets the game type and its CON, DEF and RTS names
-  (source/duke3d/src/common.cpp:339-358, 420-443). Every file below is
-  therefore read beside the content, never from the system directory.
+  (platform/Libretro/core.cpp:692-719). G_AddSearchPaths is never called.
+  The scan then runs over that folder and keeps the GRP that has the file
+  name of the content, else the first one it recognises, which sets the game
+  type and its CON, DEF and RTS names (source/duke3d/src/common.cpp:339-358,
+  420-443). Every file below is therefore read beside the content, never from
+  the system directory.
   Relative paths, the config and the GRP cache among them, resolve below
-  the save directory (platform/Libretro/core.cpp:486-489,
+  the save directory (platform/Libretro/core.cpp:518-521,
   platform/Libretro/vfs_libretro.cpp:31-40).
 
 files:
@@ -83,12 +84,12 @@ files:
     source_ref: "source/duke3d/src/common.cpp:36 (defaultgamegrp GAME_DUKE), source/duke3d/src/grpscan.cpp:41-50 (CRC-indexed variants)"
     note: >
       Any retail variant plays: Atomic Edition / Plus / World Tour
-      (DUKE15_CRC 0xFD3DCFF1, 44356548 bytes, grpscan.h:35), v1.3D
-      registered (DUKE13_CRC 0xBBC9CE44, 26524524 bytes, grpscan.h:33),
+      (DUKE15_CRC 0xFD3DCFF1, 44356548 bytes, source/duke3d/src/grpscan.h:35), v1.3D
+      registered (DUKE13_CRC 0xBBC9CE44, 26524524 bytes, source/duke3d/src/grpscan.h:33),
       Shareware v1.3D (DUKESW_CRC 0x983AD923, 11035779 bytes,
-      grpscan.h:41), World Tour (DUKEWT_CRC 0x982AFE4A, grpscan.h:37),
-      Plutonium Pak (DUKEPP_CRC 0xF514A6AC, grpscan.h:36), South Korean
-      censored (DUKEKR_CRC 0xAA4F6A40, grpscan.h:34). CRC32 identifies
+      source/duke3d/src/grpscan.h:41), World Tour (DUKEWT_CRC 0x982AFE4A, source/duke3d/src/grpscan.h:37),
+      Plutonium Pak (DUKEPP_CRC 0xF514A6AC, source/duke3d/src/grpscan.h:36), South Korean
+      censored (DUKEKR_CRC 0xAA4F6A40, source/duke3d/src/grpscan.h:34). CRC32 identifies
       the variant and selects the matching entry in internalgrpfiles[],
       and no MD5 or SHA1 is read.
       The RetroPie package extracts the shareware v1.3D GRP into
@@ -100,6 +101,7 @@ files:
       libretro: content_dir
     system: duke3d
     required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/common.cpp:38 (defaultgameconfilename GAME_DUKE)"
     note: "EDuke32 CON script. Shipped inside the GRP by default, external copy only when the user overrides it."
 
@@ -121,6 +123,7 @@ files:
       libretro: content_dir
     system: duke3d
     required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/grpscan.cpp:56-59 (Duke it out in D.C., GAMEFLAG_ADDON)"
 
   - name: "VACATION.GRP"
@@ -129,6 +132,7 @@ files:
       libretro: content_dir
     system: duke3d
     required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/grpscan.cpp:60-64 (Duke Caribbean: Life's a Beach, GAMEFLAG_ADDON)"
 
   - name: "NWINTER.GRP"
@@ -141,6 +145,7 @@ files:
     size: 16169365
     crc32: "f1cae8e4"
     validation: [size, crc32]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/grpscan.cpp:65 (Duke: Nuclear Winter, GAMEFLAG_ADDON), 366 (crc and size compare), source/duke3d/src/grpscan.h:51 (DUKENW_CRC)"
 
   - name: "NWINTER.GRP"
@@ -162,6 +167,7 @@ files:
       libretro: content_dir
     system: duke3d
     required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/grpscan.cpp:67-69 (Duke!ZONE II, GAMEFLAG_ADDON)"
 
   - name: "penthous.zip"
@@ -187,6 +193,7 @@ files:
     size: 4247491
     crc32: "cf928a58"
     validation: [size, crc32]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/grpscan.cpp:71 (Penthouse Paradise, ZOOM Platform repacked .grp), 366 (crc and size compare)"
 
   # ================================================================
@@ -199,8 +206,11 @@ files:
       libretro: content_dir
     system: nam
     size: 43448927
+    crc32: "75c1f07b"
+    validation: [size, crc32]
     required: false
-    source_ref: "source/duke3d/src/grpscan.h:54 (NAM_CRC 0x75C1F07B), source/duke3d/src/grpscan.cpp:72"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "source/duke3d/src/grpscan.h:54 (NAM_CRC 0x75C1F07B), source/duke3d/src/grpscan.cpp:72, 366 (crc and size compare)"
 
   - name: "NAM.CON"
     category: game_data
@@ -208,7 +218,18 @@ files:
       libretro: content_dir
     system: nam
     required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/common.cpp:38 (defaultgameconfilename GAME_NAM)"
+
+  - name: "NAM.RTS"
+    category: game_data
+    load_from:
+      libretro: content_dir
+    system: nam
+    required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "source/duke3d/src/game.cpp:96 (defaultrtsfilename), source/duke3d/src/game.cpp:6873-6874 (RTS_Init)"
+    note: "Speech bank of the game. RTS_Init returns without error when the file cannot be opened."
 
   # ================================================================
   # NAPALM (GAMEFLAG_NAM | GAMEFLAG_NAPALM)
@@ -220,8 +241,11 @@ files:
       libretro: content_dir
     system: napalm
     size: 44365728
+    crc32: "3de1589a"
+    validation: [size, crc32]
     required: false
-    source_ref: "source/duke3d/src/grpscan.h:55 (NAPALM_CRC 0x3DE1589A), source/duke3d/src/grpscan.cpp:73"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "source/duke3d/src/grpscan.h:55 (NAPALM_CRC 0x3DE1589A), source/duke3d/src/grpscan.cpp:73, 366 (crc and size compare)"
 
   - name: "NAPALM.CON"
     category: game_data
@@ -229,7 +253,18 @@ files:
       libretro: content_dir
     system: napalm
     required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/common.cpp:38 (defaultgameconfilename GAME_NAPALM)"
+
+  - name: "NAPALM.RTS"
+    category: game_data
+    load_from:
+      libretro: content_dir
+    system: napalm
+    required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "source/duke3d/src/game.cpp:96 (defaultrtsfilename), source/duke3d/src/game.cpp:6873-6874 (RTS_Init)"
+    note: "Speech bank of the game. RTS_Init returns without error when the file cannot be opened."
 
   # ================================================================
   # WWII GI (GAMEFLAG_WW2GI)
@@ -241,8 +276,11 @@ files:
       libretro: content_dir
     system: ww2gi
     size: 77939508
+    crc32: "907b82bf"
+    validation: [size, crc32]
     required: false
-    source_ref: "source/duke3d/src/grpscan.h:56 (WW2GI_CRC 0x907B82BF), source/duke3d/src/grpscan.cpp:74"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "source/duke3d/src/grpscan.h:56 (WW2GI_CRC 0x907B82BF), source/duke3d/src/grpscan.cpp:74, 366 (crc and size compare)"
 
   - name: "WW2GI.CON"
     category: game_data
@@ -250,7 +288,18 @@ files:
       libretro: content_dir
     system: ww2gi
     required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "source/duke3d/src/common.cpp:38 (defaultgameconfilename GAME_WW2GI)"
+
+  - name: "WW2GI.RTS"
+    category: game_data
+    load_from:
+      libretro: content_dir
+    system: ww2gi
+    required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "source/duke3d/src/game.cpp:96 (defaultrtsfilename), source/duke3d/src/game.cpp:6873-6874 (RTS_Init)"
+    note: "Speech bank of the game. RTS_Init returns without error when the file cannot be opened."
 
   - name: "PLATOONL.GRP"
     category: game_data
@@ -258,5 +307,21 @@ files:
       libretro: content_dir
     system: ww2gi
     size: 37852572
+    crc32: "d1ed8c0c"
+    validation: [size, crc32]
     required: false
-    source_ref: "source/duke3d/src/grpscan.h:57 (PLATOONL_CRC 0xD1ED8C0C), source/duke3d/src/grpscan.cpp:75 (Platoon Leader, GAMEFLAG_ADDON)"
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "source/duke3d/src/grpscan.h:57 (PLATOONL_CRC 0xD1ED8C0C), source/duke3d/src/grpscan.cpp:75 (Platoon Leader, GAMEFLAG_ADDON), 366 (crc and size compare)"
+
+  # ================================================================
+  # Every game
+  # ================================================================
+
+  - name: "gamecontrollerdb.txt"
+    mode: standalone
+    category: game_data
+    system: duke3d
+    required: false
+    description: "SDL game controller mappings"
+    source_ref: "source/build/src/sdlayer.cpp:832-860"
+    note: "Read from the search path when a controller is set up. SDL built-in mappings are used without it."

@@ -3,9 +3,17 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/ArnoAnsems/CatacombGL"
 upstream: "https://github.com/ArnoAnsems/CatacombGL"
-profiled_date: "2026-10-04"
-source_commit: "6f243e42fc99b830982cf58bc19bd8a369fe9e6a"
-prose_written_at: "6f243e42fc99b830982cf58bc19bd8a369fe9e6a"
+profiled_date: "2026-12-31"
+source_commit: "fc0e70bf69276939d8f2b02a9dd89817263095e5"
+pin_frozen: "Batocera 44, the only platform that ships it, builds this revision. Later upstream commits are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/ports/catacombgl/catacombgl.mk"
+    variable: CATACOMBGL_VERSION
+    value: "fc0e70bf69276939d8f2b02a9dd89817263095e5"
+prose_written_at: "fc0e70bf69276939d8f2b02a9dd89817263095e5"
 core_version: "0.5.7 Beta"
 version_basis:
   kind: file
@@ -32,7 +40,7 @@ notes: |
   from the table. A release is detected only at score 0, so every file of its
   table must be present with the listed size. A game whose score is not 0
   cannot start: the launch ends in a fatal error naming the offending files
-  (src/System/CatacombGL.cpp:411-446). No hash is computed.
+  (src/System/CatacombGL.cpp:418-453). No hash is computed.
 
   Folders tried for each release, until one scores 0: the working directory
   (src/System/Finder.cpp:139-143), the folder stored in the configuration for
@@ -45,24 +53,27 @@ notes: |
   The selection menu groups the releases as "Catacombs Pack (GOG)" (3-D v1.22,
   Abyss v1.24, Armageddon, Apocalypse), "Shareware" (Abyss v1.12 and v1.13)
   and "Catacomb 3-D Big Box" (3-D v1.00) (src/Engine/GameSelection.cpp:71-73,
-  src/System/CatacombGL.cpp:252-277). Abyss v1.12 is listed and selected with
-  key 5 like the others (src/System/CatacombGL.cpp:266-268, 310-313).
+  src/System/CatacombGL.cpp:254-282). Abyss v1.12 is listed there as not
+  supported and its key 5 is compiled out unless CATABYSSV112 is defined
+  (src/System/CatacombGL.cpp:268-273, 315-320). The --abyss_sw12 option starts
+  it in every build (src/Engine/CommandLineParser.cpp:80-83).
 
   Once a game starts, EGAGRAPH, GAMEMAPS and AUDIO are read through the
   static tables of each game and a failed open or short read is fatal
   (src/Engine/EgaGraph.cpp:50-70, src/Engine/AudioRepository.cpp:43-58). The
-  SHP files are the intro pictures, SHP10.ABS, SHP13.ARM and SHP13.APC
-  being the "back for more" slide (src/Abyss/IntroViewAbyss.cpp:48-94,
-  src/Armageddon/IntroViewArmageddon.cpp:27-80,
-  src/Apocalypse/IntroViewApocalypse.cpp:27-80). Abyss v1.12 uses SDLOGO,
-  TITLE, CREDITS, BEGIN and FINALE instead (src/Abyss/IntroViewAbyss.cpp:28-45,
+  SHP files are the intro pictures (src/Abyss/IntroViewAbyss.cpp:48-90,
+  src/Armageddon/IntroViewArmageddon.cpp:26-76,
+  src/Apocalypse/IntroViewApocalypse.cpp:26-76). SHP10.ABS, SHP13.ARM and
+  SHP13.APC, the "back for more" slide, are checked by the detection and never
+  drawn. Abyss v1.12 uses SDLOGO,
+  TITLE, CREDITS, BEGIN and FINALE instead (src/Abyss/IntroViewAbyss.cpp:28-44,
   src/Abyss/GameAbyss.cpp:53-58).
 
   Catacomb 3-D also reads CONFIG.C3D (474 bytes, written by the DOS game) from
   the game folder to import its high scores when the port has none of its own
   (src/Catacomb3D/GameCatacomb3D.cpp:52-57, src/Engine/HighScores.cpp:57-72).
   Builds defining SAVEDGAMESINDOSFORMAT also import DOS saved games from the
-  game folder (src/Engine/EngineCore.cpp:124-149). Both are user state.
+  game folder (src/Engine/EngineCore.cpp:123-177). Both are user state.
 
 files:
   # Catacomb 3-D v1.00 (menu group "Catacomb 3-D Big Box")
@@ -74,6 +85,7 @@ files:
     required: false
     size: 5062
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Catacomb3D/GameDetectionCatacomb3D.h:29 (catacomb3Dv100Files)"
 
   - name: "EGAGRAPH.C3D"
@@ -84,6 +96,7 @@ files:
     required: false
     size: 258007
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Catacomb3D/GameDetectionCatacomb3D.h:30 (catacomb3Dv100Files)"
 
   - name: "GAMEMAPS.C3D"
@@ -94,6 +107,7 @@ files:
     required: false
     size: 14288
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Catacomb3D/GameDetectionCatacomb3D.h:31 (catacomb3Dv100Files)"
 
   # Catacomb 3-D: The Descent v1.22 (menu group "Catacombs Pack (GOG)")
@@ -105,6 +119,7 @@ files:
     required: false
     size: 5062
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Catacomb3D/GameDetectionCatacomb3D.h:36 (catacomb3Dv122Files)"
 
   - name: "EGAGRAPH.C3D"
@@ -115,6 +130,7 @@ files:
     required: false
     size: 256899
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Catacomb3D/GameDetectionCatacomb3D.h:37 (catacomb3Dv122Files)"
 
   - name: "GAMEMAPS.C3D"
@@ -125,6 +141,7 @@ files:
     required: false
     size: 14288
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Catacomb3D/GameDetectionCatacomb3D.h:38 (catacomb3Dv122Files)"
 
   # Catacomb Abyss v1.12 (menu group "Shareware")
@@ -378,6 +395,7 @@ files:
     required: false
     size: 335994
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Abyss/GameDetectionAbyss.h:62 (abyssFilesv124)"
 
   - name: "GAMEMAPS.ABS"
@@ -408,6 +426,7 @@ files:
     required: false
     size: 14912
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Abyss/GameDetectionAbyss.h:65 (abyssFilesv124)"
 
   - name: "SHP03.ABS"
@@ -418,6 +437,7 @@ files:
     required: false
     size: 13186
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Abyss/GameDetectionAbyss.h:66 (abyssFilesv124)"
 
   - name: "SHP04.ABS"
@@ -498,6 +518,7 @@ files:
     required: false
     size: 10328
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Abyss/GameDetectionAbyss.h:74 (abyssFilesv124)"
 
   - name: "SHP12.ABS"
@@ -508,6 +529,7 @@ files:
     required: false
     size: 1652
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Abyss/GameDetectionAbyss.h:75 (abyssFilesv124)"
 
   # Catacomb Armageddon v1.02 (menu group "Catacombs Pack (GOG)")
@@ -519,6 +541,7 @@ files:
     required: false
     size: 7104
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:29 (armageddonFiles)"
 
   - name: "EGAGRAPH.ARM"
@@ -529,6 +552,7 @@ files:
     required: false
     size: 355832
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:30 (armageddonFiles)"
 
   - name: "GAMEMAPS.ARM"
@@ -539,6 +563,7 @@ files:
     required: false
     size: 17653
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:31 (armageddonFiles)"
 
   - name: "SHP1.ARM"
@@ -559,6 +584,7 @@ files:
     required: false
     size: 3991
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:33 (armageddonFiles)"
 
   - name: "SHP3.ARM"
@@ -569,6 +595,7 @@ files:
     required: false
     size: 15036
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:34 (armageddonFiles)"
 
   - name: "SHP4.ARM"
@@ -579,6 +606,7 @@ files:
     required: false
     size: 15568
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:35 (armageddonFiles)"
 
   - name: "SHP5.ARM"
@@ -589,6 +617,7 @@ files:
     required: false
     size: 13234
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:36 (armageddonFiles)"
 
   - name: "SHP6.ARM"
@@ -599,6 +628,7 @@ files:
     required: false
     size: 10861
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:37 (armageddonFiles)"
 
   - name: "SHP7.ARM"
@@ -609,6 +639,7 @@ files:
     required: false
     size: 9414
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:38 (armageddonFiles)"
 
   - name: "SHP8.ARM"
@@ -619,6 +650,7 @@ files:
     required: false
     size: 749
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:39 (armageddonFiles)"
 
   - name: "SHP9.ARM"
@@ -679,6 +711,7 @@ files:
     required: false
     size: 1688
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Armageddon/GameDetectionArmageddon.h:45 (armageddonFiles)"
 
   # Catacomb Apocalypse v1.01 (menu group "Catacombs Pack (GOG)")
@@ -690,6 +723,7 @@ files:
     required: false
     size: 7366
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:29 (apocalypseFiles)"
 
   - name: "EGAGRAPH.APC"
@@ -700,6 +734,7 @@ files:
     required: false
     size: 382078
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:30 (apocalypseFiles)"
 
   - name: "GAMEMAPS.APC"
@@ -710,6 +745,7 @@ files:
     required: false
     size: 18855
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:31 (apocalypseFiles)"
 
   - name: "SHP1.APC"
@@ -730,6 +766,7 @@ files:
     required: false
     size: 6329
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:33 (apocalypseFiles)"
 
   - name: "SHP3.APC"
@@ -740,6 +777,7 @@ files:
     required: false
     size: 13187
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:34 (apocalypseFiles)"
 
   - name: "SHP4.APC"
@@ -750,6 +788,7 @@ files:
     required: false
     size: 13592
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:35 (apocalypseFiles)"
 
   - name: "SHP5.APC"
@@ -760,6 +799,7 @@ files:
     required: false
     size: 12698
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:36 (apocalypseFiles)"
 
   - name: "SHP6.APC"
@@ -770,6 +810,7 @@ files:
     required: false
     size: 11131
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:37 (apocalypseFiles)"
 
   - name: "SHP7.APC"
@@ -780,6 +821,7 @@ files:
     required: false
     size: 13266
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:38 (apocalypseFiles)"
 
   - name: "SHP8.APC"
@@ -790,6 +832,7 @@ files:
     required: false
     size: 640
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:39 (apocalypseFiles)"
 
   - name: "SHP9.APC"
@@ -850,4 +893,16 @@ files:
     required: false
     size: 1668
     validation: [size]
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "src/Apocalypse/GameDetectionApocalypse.h:45 (apocalypseFiles)"
+
+  # Read by the three Abyss releases, outside the detection tables
+  - name: "HELP.TXT"
+    path: "HELP.TXT"
+    category: game_data
+    system: catacomb-adventure
+    description: "Hints and Solutions text of Catacomb Abyss"
+    required: false
+    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
+    source_ref: "src/Abyss/GameAbyss.cpp:720-745"
+    note: "Without it the help screen shows an error text. The game runs."

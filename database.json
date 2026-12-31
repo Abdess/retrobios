@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:31:16Z",
-  "total_files": 23091,
-  "total_size": 18010671220,
+  "generated_at": "2026-12-31T11:36:58Z",
+  "total_files": 23092,
+  "total_size": 18012822297,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -127693,6 +127693,16 @@
       "crc32": "617c32bd",
       "adler32": "da74050b"
     },
+    "5f6f74ecca7b70b802c1fa048a69a76fc3af588f": {
+      "path": "bios/Id Software/Wolfenstein Enemy Territory/legacy/GeoIP.dat",
+      "name": "GeoIP.dat",
+      "size": 2151077,
+      "sha1": "5f6f74ecca7b70b802c1fa048a69a76fc3af588f",
+      "md5": "62435f3e0f74a47b966e46e789268e02",
+      "sha256": "dba55bc8fa957c45b555af0c996060487ba26aba70ccccfedd9406f730bd33af",
+      "crc32": "b98cb90e",
+      "adler32": "6cc25868"
+    },
     "33b50cec88bc1569431a7885c0cc2692fddb004b": {
       "path": "bios/Infocom/Z-Machine/zcdata.dat",
       "name": "zcdata.dat",
@@ -249150,6 +249160,7 @@
       "9558347f477bfbdc65b06768ce2e31d1": "381660cd64aff71b87919c0883fb6b9d082a3835",
       "2502d531f5505d920ee1129baf392925": "25ab5c29c9534f7593e0dae33052478bb5b8a64e",
       "256da2aa10c43728f36515ddad1aa582": "64301bab7170e8e675e9ea8b94b4f77e1091e6c9",
+      "62435f3e0f74a47b966e46e789268e02": "5f6f74ecca7b70b802c1fa048a69a76fc3af588f",
       "033d7392985841027909c4c32b9f2076": "33b50cec88bc1569431a7885c0cc2692fddb004b",
       "e0ba7a8634b12cfee4b6760a6f89051a": "286b2e1fb21cc79851da01666db6c0b0e88f25e3",
       "aa9fb0e9697a009dfb9d876351dd8f48": "405806c97378abcf7c7b0d549430c78c7fc60ba2",
@@ -292357,6 +292368,9 @@
         "f3f2a11f3ecd91cd62d74c3acfad68a4cc6ddbd9",
         "9259b87edfe9b9f6d0749788a75a6ccf158f50aa"
       ],
+      "GeoIP.dat": [
+        "5f6f74ecca7b70b802c1fa048a69a76fc3af588f"
+      ],
       "zcdata.dat": [
         "33b50cec88bc1569431a7885c0cc2692fddb004b"
       ],
@@ -323642,6 +323656,9 @@
       "blizzard_scsi_kit_iv.rom": [
         "efe17ca588c44a7f0f8c62be20f23278cfe06727"
       ],
+      "Blizzard_SCSI_Kit_IV_v8.5.bin": [
+        "efe17ca588c44a7f0f8c62be20f23278cfe06727"
+      ],
       "fastlanez3.rom": [
         "2644e7cbba5cc54e880b4b4249fd1dd12eb4a3bc"
       ],
@@ -324121,6 +324138,9 @@
       ],
       "naomi2_bios.bin.bin": [
         "a8b7dce572b74e02e65cb949b2c366c87625157f"
+      ],
+      "ralphschmidt-cyberstorm-ppc-4471.rom": [
+        "41f30a0acbe93d2f309f1dd2077fffa21be8f8e2"
       ],
       "fuse/plus2-0.rom": [
         "72703f9a3e734f3c23ec34c0727aae4ccbef9a91"
@@ -337849,6 +337869,7 @@
       "30f6e524": "381660cd64aff71b87919c0883fb6b9d082a3835",
       "ac924cc4": "25ab5c29c9534f7593e0dae33052478bb5b8a64e",
       "617c32bd": "64301bab7170e8e675e9ea8b94b4f77e1091e6c9",
+      "b98cb90e": "5f6f74ecca7b70b802c1fa048a69a76fc3af588f",
       "4c0d2dbc": "33b50cec88bc1569431a7885c0cc2692fddb004b",
       "35930faa": "286b2e1fb21cc79851da01666db6c0b0e88f25e3",
       "1aa50444": "405806c97378abcf7c7b0d549430c78c7fc60ba2",
@@ -360941,6 +360962,7 @@
       "712966b20e06523fe81419516500e499c86b2b4fec823856ddbd333fcb3d26e5": "381660cd64aff71b87919c0883fb6b9d082a3835",
       "5610fd749024405b4425a7ce6397e58187b941d22092ef11d4844b427df53e5d": "25ab5c29c9534f7593e0dae33052478bb5b8a64e",
       "a48ab749a1a12ab4d9137286b1f23d642c29da59845b2bafc8f64e052cf06f3e": "64301bab7170e8e675e9ea8b94b4f77e1091e6c9",
+      "dba55bc8fa957c45b555af0c996060487ba26aba70ccccfedd9406f730bd33af": "5f6f74ecca7b70b802c1fa048a69a76fc3af588f",
       "fa234fb14cb77bba14cc4bd40253010346702e96d82b5481ec0a0d8758958df7": "33b50cec88bc1569431a7885c0cc2692fddb004b",
       "d6b60c4196b9bb51f4bf779bad1c27af47389514de87fdb98d8131c941ba6341": "286b2e1fb21cc79851da01666db6c0b0e88f25e3",
       "e0888ba82382aabb7557aa4a3445e613bd7f33bae1af5ece211e2cb6bc9ffa82": "405806c97378abcf7c7b0d549430c78c7fc60ba2",
@@ -530008,6 +530030,15 @@
       ],
       "etmain/pak2.pk3": [
         "64301bab7170e8e675e9ea8b94b4f77e1091e6c9"
+      ],
+      "Id Software/Wolfenstein Enemy Territory/legacy/GeoIP.dat": [
+        "5f6f74ecca7b70b802c1fa048a69a76fc3af588f"
+      ],
+      "Wolfenstein Enemy Territory/legacy/GeoIP.dat": [
+        "5f6f74ecca7b70b802c1fa048a69a76fc3af588f"
+      ],
+      "legacy/GeoIP.dat": [
+        "5f6f74ecca7b70b802c1fa048a69a76fc3af588f"
       ],
       "Infocom/Z-Machine/zcdata.dat": [
         "33b50cec88bc1569431a7885c0cc2692fddb004b"
