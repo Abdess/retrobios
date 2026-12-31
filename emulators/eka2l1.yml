@@ -5,12 +5,12 @@ source:
   standalone: "https://github.com/EKA2L1/EKA2L1"
   libretro: "https://github.com/WizzardSK/eka2l1-libretro/tree/libretro"
 upstream: "https://github.com/EKA2L1/EKA2L1"
-profiled_date: "2026-10-27"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "6ad873a07ee3d745cd17179026dca247f6d11f6b"
-  libretro: "e39ccac46e631be7470b4f420fb8eebed9c24eca"
+  standalone: "e5d99dae2a4539f5836fcf6462c4a0ee5f387901"
+  libretro: "1afc5f9d4c5cb83bd988e1da70c62886ff3850c0"
 upstream_commit:
-  libretro: "11f5b6cd141c0884a130ee45743f1f5e17bb1783"
+  libretro: "4150e2dadf1fa739da8f41b726528243b8ecfc52"
 core_version:
   standalone: "0.0.9"
   libretro: "0.0.9"
@@ -25,7 +25,7 @@ version_basis:
     pattern: '#define\s+CURRENT_EKA2L1_VERSION_STRING\s+"([^"]+)"'
 display_name: "Nokia - Symbian / N-Gage (EKA2L1)"
 cores:
-  - eka2l1
+  - "eka2l1"
 systems:
   - ngage
   - symbian
@@ -35,46 +35,50 @@ standalone_directories:
 data_root:
   android:
     path: "Android/data/com.github.eka2l1/files"
-    source_ref: "src/emu/android/app/src/main/java/com/github/eka2l1/emu/Emulator.java:183-198, src/emu/android/app/src/main/java/com/github/eka2l1/emu/Emulator.java:245, src/emu/android/app/src/main/cpp/src/native-lib.cpp:118-129"
+    source_ref: "src/emu/android/app/src/main/java/com/github/eka2l1/emu/Emulator.java:183-198, src/emu/android/app/src/main/java/com/github/eka2l1/emu/Emulator.java:245, src/emu/android/app/src/main/cpp/src/native-lib.cpp:121-132"
     note: "EKA2L1 at the root of shared storage when the app runs with legacy external storage. A working folder chosen in the settings replaces it"
   ios:
     path: "Documents/data"
-    source_ref: "src/emu/ios/App/EKA2L1Bridge.swift:7-9, src/emu/ios/Bridge/IosEmulator.mm:1068-1070, src/emu/ios/Bridge/IosEmulator.mm:1100, src/emu/ios/Bridge/IosEmulator.mm:1115"
-    note: "the data-storage folder is this folder itself, so roms and drives sit directly in it. The shipped patch and resources folders are read from the app bundle"
+    source_ref: "src/emu/ios/App/EKA2L1Bridge.swift:7-9, src/emu/ios/Bridge/IosEmulator.mm:1074-1076, src/emu/ios/Bridge/IosEmulator.mm:1106, src/emu/ios/Bridge/IosEmulator.mm:1121, src/emu/ios/Bridge/IosEmulator.mm:1092-1094, src/emu/ios/CMakeLists.txt:139-143"
+    note: "the data-storage folder is this folder itself, so roms and drives sit directly in it. The shipped patch, resources and compat folders are read from the app bundle"
   windows:
     path: "<folder of eka2l1_qt.exe>"
-    source_ref: "src/emu/qt/src/main.cpp:105-126"
+    source_ref: "src/emu/qt/src/main.cpp:106-127"
     note: "the working directory the program is started from, which nothing changes on Windows"
   macos:
     path: "~/Library/Application Support/EKA2L1"
-    source_ref: "src/emu/qt/src/main.cpp:105-126"
+    source_ref: "src/emu/qt/src/main.cpp:106-127"
   linux:
     path: "$XDG_DATA_HOME/EKA2L1, else ~/.local/share/EKA2L1"
-    source_ref: "src/emu/qt/src/main.cpp:105-126"
+    source_ref: "src/emu/qt/src/main.cpp:106-127"
 
 outside_data_root:
   - files: ["data/"]
     systems: [ios]
     note: "on iOS the data folder is the data-storage folder itself, so data/ would be one level too deep"
-    source_ref: "src/emu/ios/App/EKA2L1Bridge.swift:7-9, src/emu/ios/Bridge/IosEmulator.mm:1068-1070"
+    source_ref: "src/emu/ios/App/EKA2L1Bridge.swift:7-9, src/emu/ios/Bridge/IosEmulator.mm:1074-1076"
 
 notes: |
   Symbian OS and N-Gage emulator: the EKA1 and EKA2 kernels are emulated and
   the critical application servers and libraries reimplemented in C++, while
   the ROM of a real phone supplies the rest of the operating system, so every
   device to emulate is built from a firmware dump. Covers the N-Gage and
-  N-Gage 2.0 libraries and the game libraries from S60v1 to Symbian Belle. One
-  tree builds the Qt desktop frontend, the Android and iOS applications, and a
-  libretro core. The core lives on the libretro branch of the WizzardSK fork,
-  rebased on the upstream revision named in its upstream.version, 11f5b6cd.
+  N-Gage 2.0 libraries and the game libraries from S60v1 to Symbian Belle. The
+  upstream tree builds the Qt desktop frontend and the Android and iOS
+  applications. The libretro core is built from the libretro branch of the
+  WizzardSK fork, whose .upstream-excluded lists the frontends, tools and
+  tests the tree leaves out. The branch holds the upstream history up to
+  4150e2da and its library_version carries the commit named in
+  upstream.version, c1d921ac.
   content.cpp passes isolate_drives false to install_firmware and
   install_rom_with_optional_rpkg, so drives C, D and E are shared between
   devices.
-  ref: README.md:20, README.md:29-32, src/emu/CMakeLists.txt:62-63,
-       CMakeLists.txt:18, .gitlab-ci.yml:17-25, src/emu/libretro/CMakeLists.txt:40-46,
-       src/emu/libretro/src/content.cpp:178-184,
-       src/emu/system/src/installation/rpkg.cpp:208-210,
-       src/emu/system/src/installation/firmware.cpp:290-293
+  ref: README.md:20, README.md:29-32, src/emu/CMakeLists.txt:57-64,
+       .gitlab-ci.yml:17-25, src/emu/libretro/CMakeLists.txt:98-104,
+       upstream.version:1, src/emu/libretro/src/main.cpp:755,
+       src/emu/libretro/src/content.cpp:277-283,
+       src/emu/system/src/installation/rpkg.cpp:206-208,
+       src/emu/system/src/installation/firmware.cpp:354-357
 
   A device is registered in <storage>/devices.yml and holds its ROM image at
   <storage>/roms/<firmware code, lower case>/SYM.ROM with the unpacked ROFS
@@ -84,8 +88,8 @@ notes: |
   list and never checked against a size or a hash. <storage> is the
   data-storage option, "data" by default, relative to the working directory.
   ref: src/emu/system/include/system/consts.h:23-25,
-       src/emu/system/src/epoc.cpp:1487-1495, src/emu/system/src/epoc.cpp:824-848,
-       src/emu/loader/src/rom.cpp:281-299, src/emu/system/src/devices.cpp:177-202,
+       src/emu/system/src/epoc.cpp:1827-1835, src/emu/system/src/epoc.cpp:1159-1183,
+       src/emu/loader/src/rom.cpp:282-300, src/emu/system/src/devices.cpp:178-203,
        src/emu/config/include/config/options.inl:45
 
   Three installers produce that layout from a dump. A bare ROM image is enough
@@ -99,15 +103,17 @@ notes: |
   from which the core image, the ROFS and the drive contents are extracted.
   The names of the dump files are free. SYM.ROM is the name the installers
   give the resident copy.
-  ref: src/emu/system/src/installation/rpkg.cpp:44-68,
-       src/emu/system/src/software.cpp:396-408,
-       src/emu/system/src/installation/rpkg.cpp:132-199,
-       src/emu/system/src/installation/rpkg.cpp:208-255,
-       src/emu/system/src/installation/rpkg.cpp:257-259,
-       src/emu/system/src/installation/firmware.cpp:290-293, 303,
-       src/emu/system/src/installation/firmware.cpp:381-406,
-       src/emu/system/src/installation/firmware.cpp:438-441,
-       src/emu/system/src/installation/firmware.cpp:480-515
+  ref: src/emu/system/src/installation/rpkg.cpp:45-69,
+       src/emu/system/src/software.cpp:411-423,
+       src/emu/system/src/installation/rpkg.cpp:130-197,
+       src/emu/system/src/installation/rpkg.cpp:206-253,
+       src/emu/system/src/installation/rpkg.cpp:255-257,
+       src/emu/system/src/installation/firmware.cpp:354-357, 367,
+       src/emu/system/src/installation/firmware.cpp:283-287,
+       src/emu/system/src/installation/firmware.cpp:332-346,
+       src/emu/system/src/installation/firmware.cpp:395-406,
+       src/emu/system/src/installation/firmware.cpp:429-432,
+       src/emu/system/src/installation/firmware.cpp:471-507
 
   Standalone, the Qt frontend installs through its device dialog, from a ROM,
   a ROM with its RPKG, or a VPL, and the settings dialog can also rescan drives/z/
@@ -118,40 +124,63 @@ notes: |
   location and the shipped patch, resources, scripts and compat folders are
   copied there at startup. On Windows it is the directory the executable is
   started from.
-  ref: src/emu/qt/src/device_install_dialog.cpp:162-172,
-       src/emu/qt/src/device_install_dialog.cpp:181-185,
-       src/emu/qt/src/settings_dialog.cpp:535, src/emu/system/src/epoc.cpp:396-462,
-       src/emu/qt/src/device_install_dialog.cpp:138,
-       src/emu/system/src/devices.cpp:378-385, src/emu/system/src/epoc.cpp:877-884,
-       src/emu/qt/src/main.cpp:106-126
+  ref: src/emu/qt/src/device_install_dialog.cpp:163-173,
+       src/emu/qt/src/device_install_dialog.cpp:182-186,
+       src/emu/qt/src/settings_dialog.cpp:541, src/emu/system/src/epoc.cpp:436-502,
+       src/emu/qt/src/device_install_dialog.cpp:139,
+       src/emu/system/src/devices.cpp:382-389, src/emu/system/src/epoc.cpp:1212-1219,
+       src/emu/qt/src/main.cpp:107-127
 
   The libretro core keeps everything under <system>/eka2l1: data-storage is
-  forced to that directory whatever config.yml carries. On retro_init, when no
-  device is registered, <system>/eka2l1/firmware is scanned once and the first
-  .vpl found is installed, otherwise the first .rom or .fpsx with the first
-  .rpkg beside it. The result is saved to devices.yml and device 0 is selected.
-  Without a device the core logs where the dump goes and refuses to start when
-  the GL context arrives, so the firmware folder is required. Content is a
-  .sis, .sisx or .n-gage package, installed on first load and remembered in
-  <system>/eka2l1/libretro-content.txt against the UID it registered, or a
-  .eka2l1 text shortcut naming the UID of an application already installed.
+  forced to that directory whatever config.yml carries. On retro_init every
+  dump in <system>/eka2l1/firmware and in each folder directly inside it is
+  installed as a device of its own: per folder the first .vpl found,
+  otherwise the first .rom or .fpsx with the first .rpkg beside it. A dump
+  already installed is listed by file name and size in firmware/installed.txt
+  and skipped. New devices are saved to devices.yml and, when none existed,
+  device 0 is selected. Without a device the core logs where the dump goes
+  and refuses to start when the GL context arrives, so the firmware folder is
+  required. Content is a .sis, .sisx or .n-gage package, installed on first
+  load and remembered in <system>/eka2l1/libretro-content.txt against the UID
+  it registered, an N-Gage game card as a .zip, .7z or .rar archive or a
+  folder, copied onto drive E, an N-Gage 2.0 .n-gage game, copied to
+  E:\n-gage for the N-Gage application of the device, or a .eka2l1 text
+  shortcut naming the UID of an application already installed. With the
+  eka2l1_device_choice option on Automatic, its default, the installed device
+  matching the platform of the content is selected when it loads.
   supports_no_game is false. is_experimental is true in the .info.
-  ref: src/emu/libretro/src/main.cpp:55-57, src/emu/libretro/src/state.cpp:12-17,
-       src/emu/libretro/src/main.cpp:92-110, src/emu/libretro/src/content.cpp:129-195,
-       src/emu/libretro/src/main.cpp:173-181, src/emu/libretro/src/main.cpp:72-73,
-       src/emu/libretro/src/main.cpp:126-127, src/emu/libretro/src/content.cpp:203,
-       src/emu/libretro/src/content.cpp:350-355
+  ref: src/emu/libretro/src/main.cpp:684-689, src/emu/libretro/src/state.cpp:148-152,
+       src/emu/libretro/src/main.cpp:721-742, src/emu/libretro/src/content.cpp:185-210,
+       src/emu/libretro/src/content.cpp:213-320, src/emu/libretro/src/main.cpp:839-849,
+       src/emu/libretro/src/main.cpp:701-702, src/emu/libretro/src/main.cpp:758,
+       src/emu/libretro/src/content.cpp:51-63, src/emu/libretro/src/content.cpp:324-326,
+       src/emu/libretro/src/content.cpp:453-486, src/emu/libretro/src/content.cpp:488-555,
+       src/emu/libretro/src/content.cpp:557-606, src/emu/libretro/src/content.cpp:766-829,
+       src/emu/libretro/src/main.cpp:238-274, src/emu/libretro/src/main.cpp:853-854,
+       src/emu/libretro/src/content.cpp:732-764,
+       eka2l1_libretro.info:18, eka2l1_libretro.info:31
 
-  At this revision the libretro build stages none of the shipped resource
-  folders and never calls set_runtime_resource_root, so the GL shaders, the
-  compat folder and panic.json are looked up relative to the process working
-  directory. It calls neither initialize_user_parties nor mount for drive Z
-  and creates no audio or controller driver, so the patch libraries, the Lua
-  scripts, the MIDI banks and the controller database are not read there.
-  Those entries carry mode standalone.
-  ref: src/emu/libretro/CMakeLists.txt:8-80, src/emu/libretro/src/thread.cpp:20-61,
-       src/emu/libretro/src/thread.cpp:87-93,
-       src/emu/common/src/path.cpp:427-450, src/emu/system/src/epoc.cpp:1389-1410
+  The libretro build compiles the OpenGL shaders, the GLES set on Android,
+  the upscale filters, the two MIDI banks and every patch DLL and map into
+  the core. At start each one is written under <system>/eka2l1, in resources,
+  resources/upscale and patch, when the file there is missing or differs, and
+  that directory becomes the runtime resource root those files and the compat
+  folder are read from. The entries of those files carry mode standalone. The
+  OS thread mounts drive Z, creates the audio driver with the two bank paths
+  and calls initialize_user_parties, which loads the patch libraries, then
+  copies goommonitor_general.dll and avkonfep_general.dll over the ROM's own
+  DLLs from S60v5 and from S60v3 FP1 on. compat is not compiled in:
+  <system>/eka2l1/compat is read when the user provides it. panic.json and a
+  second compat folder are looked up relative to the process working
+  directory. No controller driver is created, so the controller database is
+  not read there.
+  ref: src/emu/libretro/CMakeLists.txt:8-56, src/emu/libretro/src/state.cpp:33-64,
+       src/emu/libretro/src/state.cpp:143-146, src/emu/libretro/src/state.cpp:155,
+       src/emu/libretro/src/state.cpp:66-123, src/emu/libretro/src/thread.cpp:22-72,
+       src/emu/libretro/src/thread.cpp:100-123,
+       src/emu/config/src/app_settings.cpp:85-126, src/emu/config/src/panic_blacklist.cpp:28-36,
+       src/emu/utils/src/panic.cpp:32-46,
+       src/emu/common/src/path.cpp:429-450, src/emu/system/src/epoc.cpp:1722-1744
 
   Shipped runtime files are read at their own name below the working
   directory. Patch libraries: every patch/*.map is parsed, the DLL is
@@ -164,46 +193,65 @@ notes: |
   route: its DLL is loaded in place of the image of that name, and with
   qt-plugin only when the Qt plugin verification data of the original accepts
   it. goommonitor_general.dll and avkonfep_general.dll are reached by no map:
-  when patch/ holds them, the Qt and Android frontends copy them over the
+  when patch/ holds them, the Qt, Android and iOS frontends copy them over the
   ROM's own Z:\sys\bin DLL, kept as .bak, from S60v5 and from S60v3 FP1
   on. Shaders:
   the eight files under resources are compiled by the OpenGL driver at start
   and an unreadable one leaves the program without source. The upscale filter
-  named in an application's screen-upscale setting is read from
+  named in an application's filter-shader-path setting is read from
   resources/upscale/<name>.frag, and the 21 filters ship from the upscale-shaders
   submodule, pinned at 49dd304c. MIDI: resources/defaultbank.sf2 feeds the
   TinySoundFont player and resources/defaultbank.hsb the miniBAE player, the
   paths being the sf2-bank-path and hsb-bank-path options. SDL2 controller
   mappings come from resources/gamecontrollerdb.txt. compat/panicBlackList.json
   names thread panics to swallow and compat/<UID>.yml carries per-application
-  settings. panic.json holds the panic category descriptions. Lua scripts under
+  settings. Where a runtime resource root is set, on iOS and in the libretro
+  core, panicBlackList.json is read from its compat folder and the <UID>.yml
+  files from there first, then from compat/ of the working directory on top.
+  panic.json holds the panic category descriptions. Lua scripts under
   scripts/ are loaded when the build carries LuaJIT and require the eka2l1.*
-  modules from scripts/eka2l1/; the libretro recipe builds without it. Fonts
+  modules from scripts/eka2l1/. The builds without LuaJIT, the iOS
+  application and the libretro recipe, compile the patches of the shipped
+  scripts in instead. Fonts
   the user imports live in <storage>/fonts and are added to the font store
   after the ROM fonts.
-  ref: src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:468-471,
-       src/emu/kernel/src/libmanager.cpp:503-531, src/emu/kernel/src/libmanager.cpp:533-584,
-       src/emu/kernel/src/libmanager.cpp:586-597, src/emu/kernel/src/libmanager.cpp:614-618,
-       src/emu/kernel/src/libmanager.cpp:725-808, src/emu/kernel/src/libmanager.cpp:1219-1221,
-       src/emu/qt/src/state.cpp:179-204,
-       src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:292-310,
-       src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189,
-       src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437,
-       src/emu/drivers/src/audio/backend/tinysoundfont/player_tsf.cpp:66-77,
-       src/emu/drivers/src/audio/backend/minibae/player_minibae.cpp:86-96,
+  ref: src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:474-477,
+       src/emu/kernel/src/libmanager.cpp:509-537, src/emu/kernel/src/libmanager.cpp:539-590,
+       src/emu/kernel/src/libmanager.cpp:592-603, src/emu/kernel/src/libmanager.cpp:620-624,
+       src/emu/kernel/src/libmanager.cpp:731-814, src/emu/kernel/src/libmanager.cpp:1301-1303,
+       src/emu/qt/src/state.cpp:180-205,
+       src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:292-299,
+       src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:301-310,
+       src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190,
+       src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438,
+       src/emu/drivers/src/audio/backend/tinysoundfont/player_tsf.cpp:67-78,
+       src/emu/drivers/src/audio/backend/minibae/player_minibae.cpp:88-99,
        src/emu/config/include/config/options.inl:72-73,
        src/emu/drivers/src/input/backend/emu_controller_sdl2.cpp:143-145,
-       src/emu/config/src/panic_blacklist.cpp:27-35, src/emu/config/src/app_settings.cpp:82-114,
-       src/emu/utils/src/panic.cpp:32-38, src/emu/scripting/src/manager.cpp:196-202,
-       src/emu/scripting/src/manager.cpp:230-256, src/emu/services/src/fbs/fbs.cpp:444,
-       src/emu/services/src/fbs/impls/font.cpp:1185-1208, .gitlab-ci.yml:22,
+       src/emu/config/src/panic_blacklist.cpp:28-36, src/emu/config/src/app_settings.cpp:85-126,
+       src/emu/utils/src/panic.cpp:32-46, src/emu/scripting/src/manager.cpp:196-212,
+       src/emu/scripting/src/manager.cpp:227-253, src/emu/services/src/fbs/fbs.cpp:450,
+       src/emu/services/src/fbs/impls/font.cpp:1208-1231, .gitlab-ci.yml:22,
        src/emu/qt/CMakeLists.txt:267-281, src/emu/qt/CMakeLists.txt:292-293,
-       src/emu/qt/CMakeLists.txt:379-380, cmake/Symbian.cmake:20-31
+       src/emu/qt/CMakeLists.txt:379-380, cmake/Symbian.cmake:20-31,
+       src/emu/config/include/config/app_settings.inl:31,
+       src/emu/services/src/window/screen.cpp:646-648,
+       src/emu/ios/Bridge/IosEmulator.mm:1092-1094, src/emu/ios/CMakeLists.txt:139-143,
+       src/emu/libretro/src/state.cpp:146, src/emu/scripting/src/manager.cpp:219-222,
+       src/emu/scripting/src/builtin_patches.cpp:172-182, CMakeLists.txt:82-83,
+       src/emu/android/app/src/main/cpp/src/state.cpp:226-251,
+       src/emu/ios/Bridge/IosEmulator.mm:940-977
 
   config.yml, bindings/<profile>.yml, devices.yml, the drives/ tree and
-  libretro-content.txt are written by the emulator itself.
-  ref: src/emu/config/src/config.cpp:344-350, src/emu/config/src/config.cpp:358-368,
-       src/emu/system/src/devices.cpp:260-261
+  libretro-content.txt are written by the emulator itself, as are the
+  firmware/installed.txt list, the cache and libretro-import folders and the
+  per-game touch maps under <save directory>/eka2l1/touch of the libretro
+  core.
+  ref: src/emu/config/src/config.cpp:350-356, src/emu/config/src/config.cpp:364-374,
+       src/emu/system/src/devices.cpp:261-262,
+       src/emu/libretro/src/content.cpp:296-301, src/emu/libretro/src/state.cpp:165,
+       src/emu/libretro/src/content.cpp:515-516, src/emu/libretro/src/main.cpp:389-400,
+       src/emu/libretro/src/main.cpp:432-443
 
 files:
   - name: SYM.ROM
@@ -215,14 +263,15 @@ files:
     description: "Nokia N-Gage (NEM-4) firmware 4.03 ROM image, EKA1"
     note: >-
       An EKA1 image carrying sw.txt installs on its own: the libretro core
-      picks it up from the firmware folder under any name ending in .rom and
-      the standalone frontends take it through the device dialog. The
-      installers copy it to roms/nem-4/SYM.ROM, the path the emulator opens
-      whenever the device is selected. Every other phone model needs its own
-      dump, an EKA2 image with its RPKG, or a VPL with its .fpsx images.
+      picks it up from the firmware folder, or from a folder inside it, under
+      any name ending in .rom and the standalone frontends take it through
+      the device dialog. The installers copy it to roms/nem-4/SYM.ROM, the
+      path the emulator opens whenever the device is selected. Every other
+      phone model needs its own dump, an EKA2 image with its RPKG, or a VPL
+      with its .fpsx images.
     source_ref:
-      standalone: "src/emu/system/src/epoc.cpp:1487-1495, src/emu/system/src/epoc.cpp:824-848, src/emu/system/include/system/consts.h:23-25, src/emu/system/src/installation/rpkg.cpp:44-68, src/emu/system/src/installation/rpkg.cpp:196-199, src/emu/qt/src/device_install_dialog.cpp:162-172"
-      libretro: "src/emu/libretro/src/main.cpp:92-110, src/emu/libretro/src/content.cpp:129-195, src/emu/libretro/src/main.cpp:173-181, src/emu/system/src/installation/rpkg.cpp:208-255"
+      standalone: "src/emu/system/src/epoc.cpp:1827-1835, src/emu/system/src/epoc.cpp:1159-1183, src/emu/system/include/system/consts.h:23-25, src/emu/system/src/installation/rpkg.cpp:45-69, src/emu/system/src/installation/rpkg.cpp:194-197, src/emu/qt/src/device_install_dialog.cpp:163-173"
+      libretro: "src/emu/libretro/src/main.cpp:721-742, src/emu/libretro/src/content.cpp:185-210, src/emu/libretro/src/content.cpp:213-320, src/emu/libretro/src/main.cpp:839-849, src/emu/system/src/installation/rpkg.cpp:206-253"
 
   - name: audiooutputrouting.dll.map
     size: 50
@@ -232,27 +281,27 @@ files:
     required: false
     bundled: true
     description: "Export map routing audiooutputrouting.dll to the host"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:533-584, cmake/Symbian.cmake:20-31, src/patch/CMakeLists.txt:6"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:539-590, cmake/Symbian.cmake:20-31, src/patch/CMakeLists.txt:6"
 
   - name: audiooutputrouting_general.dll
-    size: 845
-    sha1: 639348bd6c608d8029f3f50332398bbcaccb8122
+    size: 844
+    sha1: b8887d0df8f31807698c4a542833dc47975112bd
     standalone_path: patch/audiooutputrouting_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched audiooutputrouting.dll, EKA2 versions"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:614-618, src/patch/audiooutputrouting/group/audiooutputrouting.dll.map:1"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:620-624, src/patch/audiooutputrouting/group/audiooutputrouting.dll.map:1"
 
   - name: avkonfep_general.dll
-    size: 7720
-    sha1: e1605720312460eaf2db91b14f4929961f68f45f
+    size: 7758
+    sha1: 1929598b11cc3d9fe02d77a777ba05bc30e3b74b
     standalone_path: patch/avkonfep_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Avkon FEP bridged to the host input method, copied over Z:\\sys\\bin\\avkonfep.dll on S60v3 FP1 and later"
-    source_ref: "src/emu/qt/src/state.cpp:179-204, src/patch/CMakeLists.txt:5"
+    source_ref: "src/emu/qt/src/state.cpp:180-205, src/patch/CMakeLists.txt:5"
 
   - name: avkonfep_v81a.dll
     size: 6088
@@ -262,7 +311,7 @@ files:
     required: false
     bundled: true
     description: "FEP bridged to the host input method for EKA1, routed to from hwrfep.fep on Symbian 7.0s"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:533-546, src/emu/kernel/src/libmanager.cpp:549-566, src/patch/avkonfep/group/hwrfep.fep.map:1, src/patch/avkonfep/group/hwrfep.fep.map:7-9, src/patch/CMakeLists.txt:5"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:539-552, src/emu/kernel/src/libmanager.cpp:555-572, src/patch/avkonfep/group/hwrfep.fep.map:1, src/patch/avkonfep/group/hwrfep.fep.map:7-9, src/patch/CMakeLists.txt:5"
 
   - name: backlightctrl.dll.map
     size: 372
@@ -272,17 +321,17 @@ files:
     required: false
     bundled: true
     description: "Export map for backlightctrl.dll, bound to the DLL UIDs it names"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:481-497, src/patch/CMakeLists.txt:10"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:487-503, src/patch/CMakeLists.txt:10"
 
   - name: backlightctrl_v81a.dll
-    size: 3624
-    sha1: 18a21011edc280cd20a1b5e8c528ff330cc469bc
+    size: 3620
+    sha1: d291c98d7af84508d2276d2807fd9f7c4de8ea50
     standalone_path: patch/backlightctrl_v81a.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched backlightctrl.dll built for Symbian 8.1a, routed to on Symbian 6.1, 7.0s and 8.0a: the epoc81 section of the map matches no version name"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/emu/kernel/src/libmanager.cpp:515-530, src/emu/common/src/types.cpp:140-141, src/patch/backlightctrl/group/backlightctrl.dll.map:1-5, src/patch/backlightctrl/group/backlightctrl.dll.map:17, src/patch/backlightctrl/group/backlightctrl.dll.map:29, src/patch/backlightctrl/group/backlightctrl.dll.map:41"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/emu/kernel/src/libmanager.cpp:521-536, src/emu/common/src/types.cpp:140-141, src/patch/backlightctrl/group/backlightctrl.dll.map:1-5, src/patch/backlightctrl/group/backlightctrl.dll.map:17, src/patch/backlightctrl/group/backlightctrl.dll.map:29, src/patch/backlightctrl/group/backlightctrl.dll.map:41"
 
   - name: commdb.dll.map
     size: 67
@@ -292,7 +341,7 @@ files:
     required: false
     bundled: true
     description: "Export map for the in-ROM commdb.dll of Symbian 6"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:481-497, src/patch/CMakeLists.txt:18"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:487-503, src/patch/CMakeLists.txt:18"
 
   - name: commdb_v6.dll
     size: 3980
@@ -302,37 +351,37 @@ files:
     required: false
     bundled: true
     description: "Patched commdb.dll for Symbian 6"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/commdb/group/commdb.dll.map:1-7"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/commdb/group/commdb.dll.map:1-7"
 
   - name: ecam.dll.map
-    size: 10152
-    sha1: 4d6adbe38278a7bc8d92a989571b6b2950376d9f
+    size: 10195
+    sha1: 03d14ea6fa9519971f3f8faaa57a59bdad5e0df2
     standalone_path: patch/ecam.dll.map
     mode: standalone
     required: false
     bundled: true
     description: "Export map for ecam.dll, the camera API"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:533-584, src/patch/CMakeLists.txt:8"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:539-590, src/patch/CMakeLists.txt:8"
 
   - name: ecam_general.dll
-    size: 13727
-    sha1: 26958dbc1d78d19450bca176c902ddc4a0fad612
+    size: 13990
+    sha1: 9221d67147613874c056a4456fae96cbe4053396
     standalone_path: patch/ecam_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched ecam.dll, EKA2 versions"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:614-618, src/patch/ecam/group/ecam.dll.map:1-4"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:620-624, src/patch/ecam/group/ecam.dll.map:1-4"
 
   - name: ecam_v81a.dll
-    size: 15648
-    sha1: f58ff2dba055fd8e4544dc0ab8cf636fe4fa7c6e
+    size: 15644
+    sha1: 5eb8759db9a766035184452f202eb0d6b50148a9
     standalone_path: patch/ecam_v81a.dll
     mode: standalone
     required: false
     bundled: true
-    description: "Patched ecam.dll for Symbian 8.1a"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/ecam/group/ecam.dll.map:190-193"
+    description: "Patched ecam.dll built for Symbian 8.1a, routed to on Symbian 7.0s, 8.0a and 8.1a"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/ecam/group/ecam.dll.map:190-193, src/patch/ecam/group/ecam.dll.map:195-198, src/patch/ecam/group/ecam.dll.map:200-203"
 
   - name: goommonitor_general.dll
     size: 925
@@ -342,7 +391,7 @@ files:
     required: false
     bundled: true
     description: "Global OOM monitor client, copied over Z:\\sys\\bin\\goommonitor.dll on S60v5 and later"
-    source_ref: "src/emu/qt/src/state.cpp:179-204, src/patch/CMakeLists.txt:15"
+    source_ref: "src/emu/qt/src/state.cpp:180-205, src/patch/CMakeLists.txt:15"
 
   - name: hwrfep.fep.map
     size: 81
@@ -352,37 +401,37 @@ files:
     required: false
     bundled: true
     description: "Export map for hwrfep.fep on Symbian 7.0s, bound to the UIDs it names and served by avkonfep_v81a.dll through its source key"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:481-497, src/emu/kernel/src/libmanager.cpp:533-546, src/patch/avkonfep/group/hwrfep.fep.map:1-9, src/patch/CMakeLists.txt:5"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:487-503, src/emu/kernel/src/libmanager.cpp:539-552, src/patch/avkonfep/group/hwrfep.fep.map:1-9, src/patch/CMakeLists.txt:5"
 
   - name: mediaclientaudio.dll.map
-    size: 48796
-    sha1: 2d732f89f1738559e3557b471725362c571906f9
+    size: 55910
+    sha1: 35009d0f518e00153add11e5106cb50b6c39655d
     standalone_path: patch/mediaclientaudio.dll.map
     mode: standalone
     required: false
     bundled: true
     description: "Export map for mediaclientaudio.dll, CMdaAudioPlayerUtility and friends"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:533-584, src/patch/CMakeLists.txt:11"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:539-590, src/patch/CMakeLists.txt:11"
 
   - name: mediaclientaudio_general.dll
-    size: 14893
-    sha1: c0055b430294b938934ae48d85cc9c73bda435e1
+    size: 16243
+    sha1: 56109d294ccad4ecd5b5d58fa02ad0a9c9483185
     standalone_path: patch/mediaclientaudio_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched mediaclientaudio.dll, EKA2 versions"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:614-618, src/patch/mediaclientaudio/group/mediaclientaudio.dll.map:1-4"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:620-624, src/patch/mediaclientaudio/group/mediaclientaudio.dll.map:1-4"
 
   - name: mediaclientaudio_v81a.dll
-    size: 24424
-    sha1: 4bf5305b64984ad8de186959b17c77cbdd1294c4
+    size: 24448
+    sha1: 8308242f93d1702ef9a6877715b55e042e14e971
     standalone_path: patch/mediaclientaudio_v81a.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched mediaclientaudio.dll for Symbian 8.1a and earlier EKA1 releases"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/mediaclientaudio/group/mediaclientaudio.dll.map:428-431"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/mediaclientaudio/group/mediaclientaudio.dll.map:537-540"
 
   - name: mediaclientaudioinputstream.dll.map
     size: 7489
@@ -392,87 +441,87 @@ files:
     required: false
     bundled: true
     description: "Export map for mediaclientaudioinputstream.dll, served by the mediaclientaudiostream DLLs through its source key"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:533-546, src/patch/mediaclientaudiostream/group/mediaclientaudioinputstream.dll.map:1"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:539-552, src/patch/mediaclientaudiostream/group/mediaclientaudioinputstream.dll.map:1"
 
   - name: mediaclientaudiostream.dll.map
-    size: 5027
-    sha1: a0c910c25cb4b4e6a1abd3dec3dd93987e59ebd8
+    size: 5871
+    sha1: 8b38bf26ffdd3edf9c80919be675e05eb026892f
     standalone_path: patch/mediaclientaudiostream.dll.map
     mode: standalone
     required: false
     bundled: true
     description: "Export map for mediaclientaudiostream.dll"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:533-584, src/patch/CMakeLists.txt:12"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:539-590, src/patch/CMakeLists.txt:12"
 
   - name: mediaclientaudiostream_general.dll
-    size: 9493
-    sha1: 5ff84271a4fff2d06117acde51d87917669d0c4d
+    size: 9780
+    sha1: 4382f04d38cff83dc776318febd7812781a029e0
     standalone_path: patch/mediaclientaudiostream_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched mediaclientaudiostream.dll, EKA2 versions"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:614-618, src/patch/mediaclientaudiostream/group/mediaclientaudiostream.dll.map:1"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:620-624, src/patch/mediaclientaudiostream/group/mediaclientaudiostream.dll.map:1"
 
   - name: mediaclientaudiostream_v81a.dll
-    size: 11608
-    sha1: db7047676f6e3b27aeb0a4d3467cb93184b441cd
+    size: 11852
+    sha1: 3f0dec6ca03864bc71ad2c36138c6722a6319c42
     standalone_path: patch/mediaclientaudiostream_v81a.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched mediaclientaudiostream.dll for Symbian 8.1a and earlier EKA1 releases"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/mediaclientaudiostream/group/mediaclientaudiostream.dll.map:1"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/mediaclientaudiostream/group/mediaclientaudiostream.dll.map:1"
 
   - name: mediaclientvideo.dll.map
-    size: 11393
-    sha1: 24bdc9d77afdef9877b51e4548cb2ded00c37b43
+    size: 12507
+    sha1: 209be3f520832404da99c6e6a443e5aa8c17733d
     standalone_path: patch/mediaclientvideo.dll.map
     mode: standalone
     required: false
     bundled: true
     description: "Export map for mediaclientvideo.dll"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:533-584, src/patch/CMakeLists.txt:13"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:539-590, src/patch/CMakeLists.txt:13"
 
   - name: mediaclientvideo_v100.dll
-    size: 10232
-    sha1: c968cbbbaa955c6d47ffca312853018b2b2a8f7f
+    size: 10403
+    sha1: 1cb321c2b383947bb33fc0a3c7c8396681ec01c1
     standalone_path: patch/mediaclientvideo_v100.dll
     mode: standalone
     required: false
     bundled: true
-    description: "Patched mediaclientvideo.dll, routed to from the epoc93fp1, epoc93fp2, epoc94 and epoc100 sections of the map"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:1, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:168, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:335, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:502"
+    description: "Patched mediaclientvideo.dll, routed to from the epoc93fp1, epoc93fp2, epoc94, epoc95 and epoc100 sections of the map"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:1, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:168, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:335, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:502, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:669"
 
   - name: mediaclientvideo_v81a.dll
-    size: 12800
-    sha1: 5a026862591251994feba372707cfc0ad620dd54
+    size: 12796
+    sha1: b767a3f43d6ee6d432ddcf9c5ad048affaf74421
     standalone_path: patch/mediaclientvideo_v81a.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched mediaclientvideo.dll for Symbian 8.0a and 8.1a"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:669, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:721"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:836, src/patch/mediaclientvideo/group/mediaclientvideo.dll.map:888"
 
   - name: postingsurfacefactory.dll.map
-    size: 357
-    sha1: 45cff5dcc6c8f7e843cfd41b0477f1e5d56b4dcd
+    size: 445
+    sha1: 1669e26b6a8b6badc10e6d3607767f92a5b7b454
     standalone_path: patch/postingsurfacefactory.dll.map
     mode: standalone
     required: false
     bundled: true
     description: "Export map for postingsurfacefactory.dll, the video posting surface"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:533-584, src/patch/CMakeLists.txt:14"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:539-590, src/patch/CMakeLists.txt:14"
 
   - name: postingsurfacefactory_general.dll
-    size: 5450
-    sha1: ad748086afdc328b5b466ffa0181b9c989d1051c
+    size: 5493
+    sha1: 120c5068cd4b48ce7e3b22748117f5376e7944b5
     standalone_path: patch/postingsurfacefactory_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched postingsurfacefactory.dll, EKA2 versions"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:614-618, src/patch/postingsurfacefactory/group/postingsurfacefactory.dll.map:1"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:620-624, src/patch/postingsurfacefactory/group/postingsurfacefactory.dll.map:1"
 
   - name: qjpeg.dll.map
     size: 71
@@ -482,47 +531,47 @@ files:
     required: false
     bundled: true
     description: "Replacement map for the in-ROM Qt JPEG plugin qjpeg.dll: replace and qt-plugin requirements, no export route"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:503, src/emu/kernel/src/libmanager.cpp:586-597, src/patch/qjpeg/group/qjpeg.dll.map:1-6, src/patch/CMakeLists.txt:16"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:509, src/emu/kernel/src/libmanager.cpp:592-603, src/patch/qjpeg/group/qjpeg.dll.map:1-6, src/patch/CMakeLists.txt:16"
 
   - name: qjpeg_general.dll
     size: 6997
-    sha1: e03f8eab6b8926f1fd146816f7373f314de19c0d
+    sha1: 7df5c002282ddf5dd84d2bcbc871dacf09714fb5
     standalone_path: patch/qjpeg_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Qt JPEG plugin decoding on the host, loaded in place of the ROM's qjpeg.dll on EKA2 when the Qt of the ROM accepts it"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:725-808, src/emu/kernel/src/libmanager.cpp:1219-1221, src/patch/qjpeg/group/qjpeg.dll.map:1-6"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:731-814, src/emu/kernel/src/libmanager.cpp:1301-1303, src/patch/qjpeg/group/qjpeg.dll.map:1-6"
 
   - name: scdv.dll.map
-    size: 1793
-    sha1: 1b2dbc1a3f48db6604f03e82ca158b2b7ba92faf
+    size: 2264
+    sha1: c35f2bfbfa8cb78eaad947fa03dc3f940e58b311
     standalone_path: patch/scdv.dll.map
     mode: standalone
     required: false
     bundled: true
     description: "Export map for scdv.dll, CFbsDrawDevice and CDirectScreenBitmap"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:533-584, src/patch/CMakeLists.txt:7"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:539-590, src/patch/CMakeLists.txt:7"
 
   - name: scdv_general.dll
-    size: 17742
-    sha1: 562fcf7fa03a6467f35ed7546c370df98850fab2
+    size: 19794
+    sha1: 2bc5d25cd5b87713d770fffb59f175730aac7b55
     standalone_path: patch/scdv_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched scdv.dll, EKA2 versions"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:614-618, src/patch/scdv/group/scdv.dll.map:1-28"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:620-624, src/patch/scdv/group/scdv.dll.map:1-39"
 
   - name: scdv_v81a.dll
-    size: 26552
-    sha1: 9041db96b52dd23a179e168da6fe69bd1e28f404
+    size: 31312
+    sha1: 327e496c4dc8a270ec791b12704cd03337ec313f
     standalone_path: patch/scdv_v81a.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched scdv.dll for Symbian 8.1a and earlier EKA1 releases"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/scdv/group/scdv.dll.map:29-45"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/scdv/group/scdv.dll.map:41-58"
 
   - name: ssl.dll.map
     size: 78
@@ -532,17 +581,17 @@ files:
     required: false
     bundled: true
     description: "Export map for ssl.dll routed to the host TLS stack, skipped below S60v3 FP1"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:468-471, src/patch/ssl/group/ssl.dll.map:1-4, src/patch/CMakeLists.txt:17"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:474-477, src/patch/ssl/group/ssl.dll.map:1-4, src/patch/CMakeLists.txt:17"
 
   - name: ssl_general.dll
     size: 7543
-    sha1: 9754bc9f91c796702bd9a0046bb42b690f0ed67b
+    sha1: f385552fb560005b683e982289b4a96d6632624a
     standalone_path: patch/ssl_general.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched ssl.dll, S60v3 FP1 and later"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:568-584, src/emu/kernel/src/libmanager.cpp:614-618, src/patch/ssl/group/ssl.dll.map:6-9"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:574-590, src/emu/kernel/src/libmanager.cpp:620-624, src/patch/ssl/group/ssl.dll.map:6-9"
 
   - name: vibractrl.dll.map
     size: 317
@@ -552,17 +601,17 @@ files:
     required: false
     bundled: true
     description: "Export map for vibractrl.dll, bound to the DLL UIDs it names"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:439-443, src/emu/kernel/src/libmanager.cpp:481-497, src/patch/CMakeLists.txt:9"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:445-449, src/emu/kernel/src/libmanager.cpp:487-503, src/patch/CMakeLists.txt:9"
 
   - name: vibractrl_v81a.dll
-    size: 3716
-    sha1: 685abb883343ec80e4fcf1ac078633cce4ca4865
+    size: 3712
+    sha1: d46a88810c48305f90e8dea350ed6ad1c1be6e17
     standalone_path: patch/vibractrl_v81a.dll
     mode: standalone
     required: false
     bundled: true
     description: "Patched vibractrl.dll for Symbian 8.1a and earlier EKA1 releases"
-    source_ref: "src/emu/kernel/src/libmanager.cpp:549-566, src/patch/vibractrl/group/vibractrl.dll.map:1-4"
+    source_ref: "src/emu/kernel/src/libmanager.cpp:555-572, src/patch/vibractrl/group/vibractrl.dll.map:1-4"
 
   - name: sprite_norm.vert
     size: 334
@@ -572,7 +621,7 @@ files:
     required: true
     bundled: true
     description: "Vertex shader shared by the sprite, mask and upscale programs"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:292, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:302, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189, src/emu/qt/CMakeLists.txt:275"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:292, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:302, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190, src/emu/qt/CMakeLists.txt:275"
 
   - name: sprite_norm.frag
     size: 178
@@ -582,7 +631,7 @@ files:
     required: true
     bundled: true
     description: "Fragment shader of the sprite program"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:293, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:306, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:293, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:306, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190"
 
   - name: sprite_mask.frag
     size: 524
@@ -592,7 +641,7 @@ files:
     required: true
     bundled: true
     description: "Fragment shader of the masked sprite program"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:294, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:307, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:294, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:307, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190"
 
   - name: sprite_upscaled.frag
     size: 178
@@ -602,7 +651,7 @@ files:
     required: true
     bundled: true
     description: "Fragment shader of the default upscale program"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:295, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:308, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-426, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:295, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:308, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-427, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190"
 
   - name: brush.vert
     size: 197
@@ -612,7 +661,7 @@ files:
     required: true
     bundled: true
     description: "Vertex shader of the brush program"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:296, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:303, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:296, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:303, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190"
 
   - name: brush.frag
     size: 103
@@ -622,7 +671,7 @@ files:
     required: true
     bundled: true
     description: "Fragment shader of the brush program"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:297, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:309, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:297, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:309, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190"
 
   - name: pen.vert
     size: 737
@@ -632,7 +681,7 @@ files:
     required: true
     bundled: true
     description: "Vertex shader of the pen program"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:298, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:304, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:298, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:304, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190"
 
   - name: pen.frag
     size: 618
@@ -642,7 +691,7 @@ files:
     required: true
     bundled: true
     description: "Fragment shader of the pen program"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:298-299, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:310, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:184-189"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:298-299, src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:310, src/emu/drivers/src/graphics/backend/ogl/shader_ogl.cpp:185-190"
 
   - name: 2xBR.frag
     size: 2457
@@ -652,7 +701,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: 4xBR.frag
     size: 2915
@@ -662,7 +711,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: 4xhq.frag
     size: 2699
@@ -672,7 +721,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: 5xBR-lv2.frag
     size: 8923
@@ -682,7 +731,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: 5xBR.frag
     size: 5385
@@ -692,7 +741,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: aacolor.frag
     size: 2120
@@ -702,7 +751,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: CRT-Hyllian.frag
     size: 6253
@@ -712,7 +761,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: CRT-Lottes-TV.frag
     size: 6828
@@ -722,7 +771,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: CRT-Lottes.frag
     size: 5318
@@ -732,7 +781,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: dot.frag
     size: 3066
@@ -742,7 +791,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: dot_mobile.frag
     size: 3060
@@ -752,7 +801,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: dotpsp_color_mobile.frag
     size: 3677
@@ -762,7 +811,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: fxaa.frag
     size: 2476
@@ -772,7 +821,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: grayscale.frag
     size: 336
@@ -782,7 +831,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: inversecolors.frag
     size: 416
@@ -792,7 +841,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: natural.frag
     size: 1938
@@ -802,7 +851,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: scanline-emu.frag
     size: 682
@@ -812,7 +861,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: scanline.frag
     size: 729
@@ -822,7 +871,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: sharpen.frag
     size: 408
@@ -832,7 +881,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: zfast_lcd.frag
     size: 1797
@@ -842,7 +891,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: zfast_lcd_mobile.frag
     size: 1888
@@ -852,7 +901,7 @@ files:
     required: false
     bundled: true
     description: "Upscale filter selected by an application's filter-shader-path setting"
-    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:425-437, src/emu/services/src/window/screen.cpp:595-597, src/emu/qt/src/settings_dialog.cpp:318-319, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
+    source_ref: "src/emu/drivers/src/graphics/backend/ogl/graphics_ogl.cpp:426-438, src/emu/services/src/window/screen.cpp:646-648, src/emu/qt/src/settings_dialog.cpp:324-325, .gitmodules:70-72, src/emu/qt/CMakeLists.txt:276"
 
   - name: defaultbank.sf2
     size: 768010
@@ -862,7 +911,7 @@ files:
     required: false
     bundled: true
     description: "SoundFont bank of the TinySoundFont MIDI player, the sf2-bank-path option"
-    source_ref: "src/emu/drivers/src/audio/backend/tinysoundfont/player_tsf.cpp:66-77, src/emu/drivers/src/audio/backend/tinysoundfont/player_tsf.cpp:192-196, src/emu/config/include/config/options.inl:73, src/emu/config/src/config.cpp:404-406, src/emu/qt/src/state.cpp:155-156, src/emu/qt/CMakeLists.txt:278"
+    source_ref: "src/emu/drivers/src/audio/backend/tinysoundfont/player_tsf.cpp:67-78, src/emu/drivers/src/audio/backend/tinysoundfont/player_tsf.cpp:193-197, src/emu/config/include/config/options.inl:73, src/emu/config/src/config.cpp:410-412, src/emu/qt/src/state.cpp:156-157, src/emu/qt/CMakeLists.txt:278"
 
   - name: defaultbank.hsb
     size: 298094
@@ -872,7 +921,7 @@ files:
     required: false
     bundled: true
     description: "Beatnik bank of the miniBAE MIDI player, the hsb-bank-path option"
-    source_ref: "src/emu/drivers/src/audio/backend/minibae/player_minibae.cpp:86-96, src/emu/config/include/config/options.inl:72, src/emu/config/src/config.cpp:400-402, src/emu/qt/src/state.cpp:155-156, src/emu/qt/CMakeLists.txt:277"
+    source_ref: "src/emu/drivers/src/audio/backend/minibae/player_minibae.cpp:88-99, src/emu/config/include/config/options.inl:72, src/emu/config/src/config.cpp:406-408, src/emu/qt/src/state.cpp:156-157, src/emu/qt/CMakeLists.txt:277"
 
   - name: gamecontrollerdb.txt
     standalone_path: resources/gamecontrollerdb.txt
@@ -914,7 +963,7 @@ files:
     required: false
     bundled: true
     description: "Thread panics the kernel swallows instead of killing the thread, by process, thread, category and code"
-    source_ref: "src/emu/config/src/panic_blacklist.cpp:27-35, src/emu/kernel/src/kernel.cpp:1536, src/emu/qt/CMakeLists.txt:279"
+    source_ref: "src/emu/config/src/panic_blacklist.cpp:28-36, src/emu/kernel/src/kernel.cpp:1662, src/emu/qt/CMakeLists.txt:279"
 
   - name: 101FD3DE.yml
     size: 59
@@ -924,7 +973,7 @@ files:
     required: false
     bundled: true
     description: "Per-application settings for UID 0x101FD3DE: frame rate and launch delay"
-    source_ref: "src/emu/config/src/app_settings.cpp:82-114, src/emu/qt/CMakeLists.txt:279"
+    source_ref: "src/emu/config/src/app_settings.cpp:85-126, src/emu/qt/CMakeLists.txt:279"
 
   - name: 101FD3F5.yml
     size: 59
@@ -934,7 +983,7 @@ files:
     required: false
     bundled: true
     description: "Per-application settings for UID 0x101FD3F5: frame rate and launch delay"
-    source_ref: "src/emu/config/src/app_settings.cpp:82-114, src/emu/qt/CMakeLists.txt:279"
+    source_ref: "src/emu/config/src/app_settings.cpp:85-126, src/emu/qt/CMakeLists.txt:279"
 
   - name: 101FD3F6.yml
     size: 59
@@ -944,7 +993,7 @@ files:
     required: false
     bundled: true
     description: "Per-application settings for UID 0x101FD3F6: frame rate and launch delay"
-    source_ref: "src/emu/config/src/app_settings.cpp:82-114, src/emu/qt/CMakeLists.txt:279"
+    source_ref: "src/emu/config/src/app_settings.cpp:85-126, src/emu/qt/CMakeLists.txt:279"
 
   - name: 101FD3FD.yml
     size: 56
@@ -954,7 +1003,7 @@ files:
     required: false
     bundled: true
     description: "Per-application settings for UID 0x101FD3FD: frame rate and launch delay"
-    source_ref: "src/emu/config/src/app_settings.cpp:82-114, src/emu/qt/CMakeLists.txt:279"
+    source_ref: "src/emu/config/src/app_settings.cpp:85-126, src/emu/qt/CMakeLists.txt:279"
 
   - name: 101FD409.yml
     size: 44
@@ -964,7 +1013,7 @@ files:
     required: false
     bundled: true
     description: "Per-application settings for UID 0x101FD409, The ONE: T9 bypass"
-    source_ref: "src/emu/config/src/app_settings.cpp:82-114, src/emu/qt/CMakeLists.txt:279"
+    source_ref: "src/emu/config/src/app_settings.cpp:85-126, src/emu/qt/CMakeLists.txt:279"
 
   - name: 101FE1CA.yml
     size: 56
@@ -974,7 +1023,63 @@ files:
     required: false
     bundled: true
     description: "Per-application settings for UID 0x101FE1CA: frame rate and launch delay"
-    source_ref: "src/emu/config/src/app_settings.cpp:82-114, src/emu/qt/CMakeLists.txt:279"
+    source_ref: "src/emu/config/src/app_settings.cpp:85-126, src/emu/qt/CMakeLists.txt:279"
+
+  - name: panicBlackList.json
+    path: eka2l1/compat/panicBlackList.json
+    mode: libretro
+    required: false
+    description: "Thread panics the kernel swallows instead of killing the thread, by process, thread, category and code"
+    note: "Not compiled into the core. Read from the compat folder of its data directory when present."
+    source_ref: "src/emu/libretro/src/state.cpp:143-146, src/emu/config/src/panic_blacklist.cpp:28-36"
+
+  - name: 101FD3DE.yml
+    path: eka2l1/compat/101FD3DE.yml
+    mode: libretro
+    required: false
+    description: "Per-application settings for UID 0x101FD3DE: frame rate and launch delay"
+    note: "Not compiled into the core. Read from the compat folder of its data directory when present."
+    source_ref: "src/emu/libretro/src/state.cpp:143-146, src/emu/libretro/src/state.cpp:155, src/emu/config/src/app_settings.cpp:85-126"
+
+  - name: 101FD3F5.yml
+    path: eka2l1/compat/101FD3F5.yml
+    mode: libretro
+    required: false
+    description: "Per-application settings for UID 0x101FD3F5: frame rate and launch delay"
+    note: "Not compiled into the core. Read from the compat folder of its data directory when present."
+    source_ref: "src/emu/libretro/src/state.cpp:143-146, src/emu/libretro/src/state.cpp:155, src/emu/config/src/app_settings.cpp:85-126"
+
+  - name: 101FD3F6.yml
+    path: eka2l1/compat/101FD3F6.yml
+    mode: libretro
+    required: false
+    description: "Per-application settings for UID 0x101FD3F6: frame rate and launch delay"
+    note: "Not compiled into the core. Read from the compat folder of its data directory when present."
+    source_ref: "src/emu/libretro/src/state.cpp:143-146, src/emu/libretro/src/state.cpp:155, src/emu/config/src/app_settings.cpp:85-126"
+
+  - name: 101FD3FD.yml
+    path: eka2l1/compat/101FD3FD.yml
+    mode: libretro
+    required: false
+    description: "Per-application settings for UID 0x101FD3FD: frame rate and launch delay"
+    note: "Not compiled into the core. Read from the compat folder of its data directory when present."
+    source_ref: "src/emu/libretro/src/state.cpp:143-146, src/emu/libretro/src/state.cpp:155, src/emu/config/src/app_settings.cpp:85-126"
+
+  - name: 101FD409.yml
+    path: eka2l1/compat/101FD409.yml
+    mode: libretro
+    required: false
+    description: "Per-application settings for UID 0x101FD409, The ONE: T9 bypass"
+    note: "Not compiled into the core. Read from the compat folder of its data directory when present."
+    source_ref: "src/emu/libretro/src/state.cpp:143-146, src/emu/libretro/src/state.cpp:155, src/emu/config/src/app_settings.cpp:85-126"
+
+  - name: 101FE1CA.yml
+    path: eka2l1/compat/101FE1CA.yml
+    mode: libretro
+    required: false
+    description: "Per-application settings for UID 0x101FE1CA: frame rate and launch delay"
+    note: "Not compiled into the core. Read from the compat folder of its data directory when present."
+    source_ref: "src/emu/libretro/src/state.cpp:143-146, src/emu/libretro/src/state.cpp:155, src/emu/config/src/app_settings.cpp:85-126"
 
   - name: panic.json
     installed_on: [retrobat]
@@ -983,7 +1088,7 @@ files:
     required: false
     description: "Panic category descriptions read when the system is created"
     note: "Shipped in the desktop archives but not in the Android APK."
-    source_ref: "src/emu/utils/src/panic.cpp:32-38, src/emu/system/src/epoc.cpp:653, src/emu/qt/CMakeLists.txt:272"
+    source_ref: "src/emu/utils/src/panic.cpp:32-38, src/emu/system/src/epoc.cpp:701, src/emu/qt/CMakeLists.txt:272"
 
   - name: aq_crash_fix.lua
     size: 552
@@ -993,7 +1098,7 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: eternal_legacy_crash_fix.lua
     size: 764
@@ -1003,7 +1108,7 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: hero_of_sparta_crash_fix.lua
     size: 771
@@ -1013,7 +1118,7 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: pottery_startup_fix.lua
     size: 486
@@ -1023,7 +1128,7 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: qt_font_extras_fix.lua
     size: 814
@@ -1033,7 +1138,7 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: s3_driver_patch.lua
     size: 1225
@@ -1043,17 +1148,17 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: s60v3_empty_avkon_menu_fix.lua
-    size: 785
-    sha1: 5e5ffc28d8b1bffbf8b391b5aa02b2e9102b8220
+    size: 2100
+    sha1: 49ce67bc703ca254c4484c0e44b3a36d985c7a7c
     standalone_path: scripts/s60v3_empty_avkon_menu_fix.lua
     mode: standalone
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: ssx_cash_unlock_fix.lua
     size: 478
@@ -1063,7 +1168,7 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: wave_crash_fix.lua
     size: 951
@@ -1073,7 +1178,7 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: wh40k_slow_load_fix.lua
     size: 2156
@@ -1083,7 +1188,17 @@ files:
     required: false
     bundled: true
     description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
-    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:230-256, src/emu/qt/CMakeLists.txt:274"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
+
+  - name: worms_mophun_clock_fix.lua
+    size: 271
+    sha1: 2e7574a88831a1199ae634b2fc95548aa9a4166b
+    standalone_path: scripts/worms_mophun_clock_fix.lua
+    mode: standalone
+    required: false
+    bundled: true
+    description: "Compatibility script, loaded from scripts/ by builds carrying LuaJIT"
+    source_ref: "src/emu/scripting/src/manager.cpp:196-202, src/emu/scripting/src/manager.cpp:227-253, src/emu/qt/CMakeLists.txt:274"
 
   - name: common.lua
     size: 1245
@@ -1093,7 +1208,7 @@ files:
     required: false
     bundled: true
     description: "eka2l1.common module the shipped scripts require through package.path"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/scripts/aq_crash_fix.lua:1, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/scripts/aq_crash_fix.lua:1, src/emu/qt/CMakeLists.txt:292-293"
 
   - name: context.lua
     size: 3690
@@ -1103,7 +1218,7 @@ files:
     required: false
     bundled: true
     description: "eka2l1.ipc.context module required by eka2l1.events"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/emu/scripting/lua/eka2l1/events.lua:11, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/emu/scripting/lua/eka2l1/events.lua:11, src/emu/qt/CMakeLists.txt:292-293"
 
   - name: cpu.lua
     size: 2085
@@ -1113,7 +1228,7 @@ files:
     required: false
     bundled: true
     description: "eka2l1.cpu module the shipped scripts require through package.path"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/scripts/aq_crash_fix.lua:3, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/scripts/aq_crash_fix.lua:3, src/emu/qt/CMakeLists.txt:292-293"
 
   - name: events.lua
     size: 9576
@@ -1123,7 +1238,7 @@ files:
     required: false
     bundled: true
     description: "eka2l1.events module the shipped scripts require through package.path"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/scripts/aq_crash_fix.lua:2, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/scripts/aq_crash_fix.lua:2, src/emu/qt/CMakeLists.txt:292-293"
 
   - name: helper.lua
     size: 1269
@@ -1133,17 +1248,17 @@ files:
     required: false
     bundled: true
     description: "eka2l1.helper module required by the other eka2l1 modules"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/emu/qt/CMakeLists.txt:292-293"
 
   - name: kernel.lua
-    size: 23419
-    sha1: 35b99d01756395d829cef7dbeec227fd2c18d7de
+    size: 23758
+    sha1: 9df09ebc749d4680ae3bf40c21da160c76ecf505
     standalone_path: scripts/eka2l1/kernel.lua
     mode: standalone
     required: false
     bundled: true
     description: "eka2l1.kernel module the shipped scripts require through package.path"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/scripts/aq_crash_fix.lua:4, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/scripts/aq_crash_fix.lua:4, src/emu/qt/CMakeLists.txt:292-293"
 
   - name: mem.lua
     size: 3304
@@ -1153,7 +1268,7 @@ files:
     required: false
     bundled: true
     description: "eka2l1.mem module required by pottery_startup_fix.lua"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/scripts/pottery_startup_fix.lua:3, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/scripts/pottery_startup_fix.lua:3, src/emu/qt/CMakeLists.txt:292-293"
 
   - name: std.lua
     size: 4973
@@ -1163,4 +1278,4 @@ files:
     required: false
     bundled: true
     description: "eka2l1.std module the shipped scripts require through package.path"
-    source_ref: "src/emu/scripting/src/manager.cpp:252, src/scripts/aq_crash_fix.lua:5, src/emu/qt/CMakeLists.txt:292-293"
+    source_ref: "src/emu/scripting/src/manager.cpp:249, src/scripts/aq_crash_fix.lua:5, src/emu/qt/CMakeLists.txt:292-293"
