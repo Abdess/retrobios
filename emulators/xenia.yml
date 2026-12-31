@@ -3,12 +3,12 @@ type: standalone
 core_classification: community_fork
 source: "https://github.com/xenia-canary/xenia-canary"
 upstream: "https://github.com/xenia-canary/xenia-canary"
-profiled_date: "2026-03-26"
-source_commit: "72c2afa3ba2b1b232f89de71577251d6edafb1bd"
-core_version: "72c2afa"
+profiled_date: "2026-12-31"
+source_commit: "22f90086f83326cefe4ea13153f96dc4d7df038e"
+core_version: "22f9008"
 version_basis:
   kind: tag
-  tag: "72c2afa"
+  tag: "22f9008"
   distance: 0
 display_name: "Xenia Canary (Xbox 360)"
 cores:
@@ -18,17 +18,19 @@ cores:
   - xenianative
 systems:
   - microsoft-xbox-360
-analysis_date: "2026-03-26"
-analysis_commit: "3efc88a (depth=1)"
+analysis_date: "2026-12-31"
+analysis_commit: "22f9008"
 mode: standalone
 
 notes: |
   Xenia Canary is an experimental open-source Xbox 360 emulator (BSD license)
   originally by Ben Vanik, now maintained by the xenia-canary community. Pure
   HLE: the Xbox 360 kernel (xboxkrnl), XAM, and XBDM modules are fully
-  reimplemented in C++. XConfig system settings are hardcoded with user-
-  configurable overrides (language, region, audio, video). No BIOS, firmware,
-  NAND dump, flash dump, or keyvault file is loaded at any point.
+  reimplemented in C++. XConfig system settings (language, region, audio,
+  video) are kept in xconfig.settings in the storage root, which Xenia creates
+  with default values when it is absent (src/xenia/kernel/xconfig.cc:25-44).
+  No BIOS, firmware, NAND dump, flash dump, or keyvault file is loaded at any
+  point.
 
   EmuDeck installs xenia_canary.exe into the xbox360 ROMs folder. Config via
   xenia-canary.config.toml. Game patches downloaded separately into patches/.
@@ -44,8 +46,8 @@ exclusion_note: >
   Xenia is a pure high-level emulation (HLE) Xbox 360 emulator. The entire
   Xbox 360 operating system (kernel, XAM dashboard services, XBDM debug
   manager) is reimplemented in C++ as HLE modules loaded at startup
-  (src/xenia/emulator.cc:320-325). System configuration (XConfig) returns hardcoded
-  values from xboxkrnl_xconfig.cc. Memory, CPU (JIT), GPU, APU, and HID
+  (src/xenia/emulator.cc:340-345). System configuration (XConfig) starts from default
+  values set in the code. Memory, CPU (JIT), GPU, APU, and HID
   subsystems are all software-emulated. No external BIOS, firmware, NAND
   flash dump, or system files are loaded from disk. The wiki confirms:
   "Xenia doesn't require any Xbox 360 system files."

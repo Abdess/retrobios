@@ -3,13 +3,14 @@ type: standalone + libretro
 core_classification: pure_libretro
 source: "https://github.com/AloysHF/DingooEmu"
 upstream: "https://github.com/AloysHF/DingooEmu"
-profiled_date: "2026-09-17"
-source_commit: "f57c9339e6021cd37c4bd694c14b0813a9b5ee72"
-core_version: "v0.3.0"
+profiled_date: "2026-12-31"
+source_commit: "dd4e3e9f20d4d5312f523f9809a559e677fa6b38"
+core_version: "v0.4.0-18-gdd4e3e9"
 version_basis:
   kind: tag
-  tag: "v0.3.0"
-  distance: 0
+  tag: "v0.4.0"
+  distance: 18
+  match: "v*"
 display_name: "Dingoo - A320 / Gemei A330 (DingooEmu)"
 cores:
   - dingooemu
@@ -18,33 +19,33 @@ systems:
   - gemei-a330
 
 notes: |
-  Dingoo A320 and Gemei A330 emulator written in Rust by AloysHF. The
-  libretro core and the dingoo-emu standalone binary share the
+  Dingoo A320, Gemei X760+ and Gemei A330 emulator written in Rust by
+  AloysHF. The libretro core and the dingoo-emu standalone binary share the
   dingooemu-core crate. Content is read from its full path (need_fullpath
-  = true, crates/dingooemu-libretro/src/api.rs:87,
-  crates/dingooemu/src/main.rs:226, crates/dingooemu-core/src/emulator.rs:33-37,
+  = true, crates/dingooemu-libretro/src/api.rs:122,
+  crates/dingooemu/src/main.rs:243, crates/dingooemu-core/src/emulator.rs:34-38,
   crates/dingooemu-core/src/package.rs:124-135). The CCDL package's load
   address selects the runtime: a .app loaded in the 0x8xxxxxxx range runs on
-  the MIPS32 interpreter as an A320, a .cc, .c2s or .c3s loaded at
+  the MIPS32 interpreter as an A320, a .cc, .c2m, .c2s or .c3s loaded at
   0x10100000 (retail SDK) or 0x13800000 (homebrew SDK) runs on the
   ARM32/Thumb interpreter as an A330
-  (crates/dingooemu-core/src/content.rs:66-74, 104-121,
-  crates/dingooemu-core/src/emulator.rs:44-55). Both runtimes bind the
+  (crates/dingooemu-core/src/content.rs:71-79, 112-129,
+  crates/dingooemu-core/src/emulator.rs:45-56). Both runtimes bind the
   package's imports to Rust implementations of the device SDK
   (crates/dingooemu-core/src/a320/runtime/sdk_hle/mod.rs:22-30,
-  crates/dingooemu-core/src/a330/runtime/sdk_hle/mod.rs:226-234). No
+  crates/dingooemu-core/src/a330/runtime/sdk_hle/mod.rs:250-258). No
   firmware code is executed and no font or system file backs those calls.
 
   The A320 guest file API
   (crates/dingooemu-core/src/a320/runtime/sdk_hle/files.rs:43-128)
   resolves a name in three steps: a file under the save directory, a
   resource packed inside the .app, then a host file relative to the .app's
-  own directory (crates/dingooemu-core/src/a320/runtime.rs:1645-1665,
-  crates/dingooemu-core/src/a320/runtime.rs:1592-1618,
-  crates/dingooemu-core/src/a320/runtime.rs:1424-1428,
-  crates/dingooemu-core/src/a320/runtime.rs:1449-1462). fsys_findfirst
+  own directory (crates/dingooemu-core/src/a320/runtime.rs:1663-1683,
+  crates/dingooemu-core/src/a320/runtime.rs:1610-1636,
+  crates/dingooemu-core/src/a320/runtime.rs:1442-1446,
+  crates/dingooemu-core/src/a320/runtime.rs:1467-1480). fsys_findfirst
   enumerates the .app's directory and refuses to leave it
-  (crates/dingooemu-core/src/a320/runtime.rs:1519-1529).
+  (crates/dingooemu-core/src/a320/runtime.rs:1537-1547).
 
   The A330 guest file API
   (crates/dingooemu-core/src/a330/runtime/sdk_hle/files.rs:74-135)
@@ -57,18 +58,18 @@ notes: |
   (crates/dingooemu-core/src/a330/runtime/sdk_hle/files.rs:381-395).
 
   Files the game creates land in the frontend save directory
-  (crates/dingooemu-libretro/src/api.rs:150-155,
-  crates/dingooemu-core/src/emulator.rs:173-179) or, when the frontend
-  gives none and in the standalone, beside the content
+  (crates/dingooemu-libretro/src/api.rs:188-196,
+  crates/dingooemu-core/src/emulator.rs:174-180). The libretro core refuses
+  the load when the frontend gives none. The standalone writes beside the content
   (crates/dingooemu-core/src/a320/runtime.rs:372,
   crates/dingooemu-core/src/a330/runtime.rs:415-417). The core queries
   RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY only
-  (crates/dingooemu-libretro/src/constants.rs:30), and no system directory
+  (crates/dingooemu-libretro/src/constants.rs:31), and no system directory
   constant exists in the crate.
 
   With the diagnostic core option on, dingooemu-diagnostic.txt is written
-  to the save directory, or beside the content without one
-  (crates/dingooemu-libretro/src/api.rs:156-159,
+  to the save directory
+  (crates/dingooemu-libretro/src/api.rs:197,
   crates/dingooemu-libretro/src/diagnostics.rs:8,
   crates/dingooemu-libretro/src/diagnostics.rs:83-89,
   crates/dingooemu-libretro/src/diagnostics.rs:310-318). No include_bytes!

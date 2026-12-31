@@ -4,17 +4,17 @@ core_classification: game_engine
 source:
   standalone: "https://github.com/UZDoom/UZDoom"
   libretro: "https://git.libretro.com/libretro/uzdoom"
-profiled_date: "2026-11-09"
+profiled_date: "2026-12-31"
 source_commit:
-  standalone: "7910df7102033fd7754a317f3254f24101135926"
+  standalone: "ae1f58895484f9ffa302e037b446a4b3a82a8b10"
   libretro: "829f29959d01203c1971f75ee784912edc2297e8"
 core_version:
-  standalone: "5.0.3"
+  standalone: "5.0.5"
   libretro: "5.1.0-pre"
 version_basis:
   standalone:
     kind: tag
-    tag: "5.0.3"
+    tag: "5.0.5"
     distance: 0
   libretro:
     kind: file
@@ -33,9 +33,9 @@ notes: |
 
   Engine resources (built from wadsrc*/static/ via add_pk3):
     uzdoom.pk3            BASEWAD, searched by BaseFileSearch
-                          ref: src/version.h:85, src/d_main.cpp:4148-4151
+                          ref: src/version.h:85, src/d_main.cpp:4183-4186
     game_support.pk3      OPTIONALWAD, filter/game assets per IWAD
-                          ref: src/version.h:87, src/d_main.cpp:4205
+                          ref: src/version.h:87, src/d_main.cpp:4238
     lights.pk3            dynamic light definitions
     brightmaps.pk3        brightmap textures
     game_widescreen_gfx.pk3  widescreen HUD/menu replacements
@@ -48,19 +48,19 @@ notes: |
   not by its name. The Names block also lists doomu.wad, doom1.wad,
   bfgdoom.wad, bfgdoom2.wad, freedoomu.wad, freedoom.wad, hereticsr.wad,
   heretic1.wad, hexendemo.wad, hexdemo.wad, strife0.wad and strife.wad.
-  ref: wadsrc_extra/static/iwadinfo.txt:650-703, src/d_iwad.cpp:518-546
+  ref: wadsrc_extra/static/iwadinfo.txt:650-703, src/d_iwad.cpp:536-564
 
   Startup refuses to run if BASEWAD (uzdoom.pk3) is absent, and stops
   with "Cannot find a game IWAD" when no candidate is identified.
-  ref: src/d_main.cpp:4148-4151, src/d_iwad.cpp:816
+  ref: src/d_main.cpp:4183-4186, src/d_iwad.cpp:834
 
   RetroBat starts uzdoom.exe with -iwad on the IWAD it finds in the ROM
   folder and writes that folder into the IWADSearch.Directories section
   of uzdoom_portable.ini.
 
-  Hashes of the engine resources are those of the files in the 5.0.3
+  Hashes of the engine resources are those of the files in the 5.0.5
   Windows release archive (Windows-UZDoom-Release-x86_64.zip, sha256
-  3a41131845415bc4bb5474f8de301a77736bd858e2ab489926325a2675e8263f,
+  2299211e41ca9a371d61afaa3d0e26e8e45d7f2e593e63bc77c9509ea81a189c,
   built from this commit). They are rebuilt with every release.
 
   The libretro build lives on the libretro branch of libretro's copy of
@@ -101,10 +101,10 @@ files:
     mode: standalone
     bundled: true
     required: true
-    size: 7159816
-    md5: "fee855c33d28648ea5e54f224decb7d2"
-    sha1: "6eb2c1775651752944a6782d08d129b1d37d2fdf"
-    source_ref: "src/version.h:85, src/d_main.cpp:4148-4151, wadsrc/CMakeLists.txt:1"
+    size: 7236721
+    md5: "2e88e0fd84a8f14c527ce9740be5abf4"
+    sha1: "e88f260cade6fb801b117337f8c7574b194400fc"
+    source_ref: "src/version.h:85, src/d_main.cpp:4183-4186, wadsrc/CMakeLists.txt:1"
     note: "Fonts, menus, zscript, textures. Fatal if absent. Built from wadsrc/ and shipped beside the binary with the engine resources below."
 
   - name: "game_support.pk3"
@@ -112,10 +112,10 @@ files:
     mode: standalone
     bundled: true
     required: false
-    size: 2918075
-    md5: "5bc45497dee76cc183a9245abecec9a8"
-    sha1: "a74ed16c272962af4646b049f26c383ba384e1e1"
-    source_ref: "src/version.h:87, src/d_main.cpp:4205, wadsrc_extra/CMakeLists.txt:1"
+    size: 2955287
+    md5: "618d4f4e1c3b6c49eacbcc6e284bc487"
+    sha1: "10282eb3adc4704095a49deffdb5f9d3addf8f7c"
+    source_ref: "src/version.h:87, src/d_main.cpp:4238, wadsrc_extra/CMakeLists.txt:1"
     note: "Per-game filters under static/filter/ (doom.id, strife, hexen, heretic, chex...)."
 
   - name: "lights.pk3"
@@ -123,9 +123,9 @@ files:
     mode: standalone
     bundled: true
     required: false
-    size: 23637
-    md5: "faeb9de6a307417aa809d6055c280e85"
-    sha1: "aad904eec722503845348fdf9fa47586d58df5df"
+    size: 24520
+    md5: "5b49759722e9255a64f44e5766177cd7"
+    sha1: "ff97ac642d3b3af8fdec4bdcf8bea03b32517043"
     source_ref: "src/d_main.cpp:2394-2399, wadsrc_lights/CMakeLists.txt:1"
 
   - name: "lights.pk3"
@@ -141,9 +141,9 @@ files:
     mode: standalone
     bundled: true
     required: false
-    size: 246507
-    md5: "3de91b4ea157b852422150156360f81a"
-    sha1: "b47d9397c4dc00a4ea079053167d317118c26b0a"
+    size: 249014
+    md5: "7386917789ad936d246334faaca1295e"
+    sha1: "4f6dd4286737f7daa0db1ca21d9dff8de57fdf52"
     source_ref: "src/d_main.cpp:2400-2405, wadsrc_bm/CMakeLists.txt:1-2"
 
   - name: "brightmaps.pk3"
@@ -159,9 +159,9 @@ files:
     mode: standalone
     bundled: true
     required: false
-    size: 5565904
-    md5: "e7dee49bb28efd9db1eb2bdb2fe7b894"
-    sha1: "457494b0d6961773686bf1a3555c0bc595ef8ec4"
+    size: 5686712
+    md5: "976a31d7787dfd70d1f9f0ff560a0a1b"
+    sha1: "20d9f9c601e60073410ad02da020aa5cac399dec"
     source_ref: "src/d_main.cpp:2406-2411, wadsrc_widepix/CMakeLists.txt:1-2"
 
   - name: "game_widescreen_gfx.pk3"
@@ -181,7 +181,7 @@ files:
     size: 3299098
     md5: "f306ebc541a428d296cd3b7ee996d872"
     sha1: "4394193fb95c1e59916efe9ac3a47952ab5002f5"
-    source_ref: "src/common/audio/music/i_soundfont.cpp:323-347, 435-439, src/common/audio/music/music_config.cpp:137, src/CMakeLists.txt:1445-1451"
+    source_ref: "src/common/audio/music/i_soundfont.cpp:323-347, 435-439, src/common/audio/music/music_config.cpp:137, src/CMakeLists.txt:1435-1438"
     note: "Default soundfont, used when the soundfont directories hold none. Every file of those directories is taken by its content. fluid_patchset defaults to uzdoom, and when no soundfont carries that name the first SF2 found is used."
 
   - name: "uzdoom.sf2"
@@ -202,7 +202,7 @@ files:
     size: 118767
     md5: "29570afc6ccea3d9ef7d2734f02e6cab"
     sha1: "538d220d87b86b997f539265eb12a6c319e17a1c"
-    source_ref: "src/CMakeLists.txt:1453-1455, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:349-354"
+    source_ref: "src/CMakeLists.txt:1439-1442, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:349-354"
     note: "OPL3 bank copied next to the executable. fm_banks is one of the scanned soundfont directories."
 
   - name: "GENMIDI.GS.wopl"
@@ -223,7 +223,55 @@ files:
     size: 274864
     md5: "4978fd39a6d78de1cf1021e24424f822"
     sha1: "eaca5d7a9fe1db6094990be0d8916b7f97920db1"
-    source_ref: "src/CMakeLists.txt:1457-1459, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:355-360"
+    source_ref: "src/CMakeLists.txt:1439-1442, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:355-360"
+    note: "OPN2 bank copied next to the executable."
+
+  - name: "fmmidi.wopn"
+    category: game_data
+    mode: standalone
+    bundled: true
+    path: "fm_banks/fmmidi.wopn"
+    required: false
+    size: 17750
+    md5: "5fa6805b351804213d497a3b3a1349a9"
+    sha1: "f01b56dc437652132c69a021eb7a63d1adffa61b"
+    source_ref: "src/CMakeLists.txt:1439-1442, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:355-360"
+    note: "OPN2 bank copied next to the executable."
+
+  - name: "gems-fmlib-gmize.wopn"
+    category: game_data
+    mode: standalone
+    bundled: true
+    path: "fm_banks/gems-fmlib-gmize.wopn"
+    required: false
+    size: 62080
+    md5: "e0487d0bddec8604c9d1c0fd863411a5"
+    sha1: "7eff68428cb7bd70c15b5364e6e26db4fa0882df"
+    source_ref: "src/CMakeLists.txt:1439-1442, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:355-360"
+    note: "OPN2 bank copied next to the executable."
+
+  - name: "Tomsoft.wopn"
+    category: game_data
+    mode: standalone
+    bundled: true
+    path: "fm_banks/Tomsoft.wopn"
+    required: false
+    size: 62080
+    md5: "a5dfcb9854b3da83dd1051169fbb9a31"
+    sha1: "4a11d3105a7a48952a4264ac7a81aad88c6915b2"
+    source_ref: "src/CMakeLists.txt:1439-1442, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:355-360"
+    note: "OPN2 bank copied next to the executable."
+
+  - name: "xg.wopn"
+    category: game_data
+    mode: standalone
+    bundled: true
+    path: "fm_banks/xg.wopn"
+    required: false
+    size: 186204
+    md5: "46c2371172e5e75ef840f242ae0773b4"
+    sha1: "6e751542a227a9f2ffbfa2a7baa85a6bfd9a33ae"
+    source_ref: "src/CMakeLists.txt:1439-1442, src/gameconfigfile.cpp:223-230, src/common/audio/music/i_soundfont.cpp:355-360"
     note: "OPN2 bank copied next to the executable."
 
   # ================================================================
@@ -247,7 +295,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:420, 437, 659, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:420, 437, 659, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:420, 437, 659, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
     note: "The Ultimate DOOM and DOOM Registered both use this name and are told apart by their lumps."
 
@@ -256,7 +304,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:640, 653, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:640, 653, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:640, 653, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doom2f.wad"
@@ -264,7 +312,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:625, 657, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:625, 657, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:625, 657, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doombfg.wad"
@@ -272,7 +320,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:332, 666, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:332, 666, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:332, 666, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doom2bfg.wad"
@@ -280,7 +328,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:560, 667, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:560, 667, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:560, 667, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doomunity.wad"
@@ -288,7 +336,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:369, 661, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:369, 661, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:369, 661, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doom2unity.wad"
@@ -296,7 +344,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:592, 655, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:592, 655, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:592, 655, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doomkex.wad"
@@ -304,7 +352,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:350, 662, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:350, 662, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:350, 662, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doom2kex.wad"
@@ -312,7 +360,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:576, 656, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:576, 656, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:576, 656, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doomxbox.wad"
@@ -320,7 +368,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:403, 660, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:403, 660, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:403, 660, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doom2xbox.wad"
@@ -328,7 +376,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:608, 654, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:608, 654, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:608, 654, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "doom_complete.pk3"
@@ -336,7 +384,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:389, 652, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:389, 652, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:389, 652, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "plutonia.wad"
@@ -344,7 +392,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:545, 670, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:545, 670, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:545, 668, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "plutoniaunity.wad"
@@ -352,7 +400,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:514, 671, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:514, 671, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:514, 669, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "plutoniakex.wad"
@@ -360,7 +408,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:529, 672, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:529, 672, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:529, 670, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "tnt.wad"
@@ -368,7 +416,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:499, 673, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:499, 673, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:499, 671, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "tntunity.wad"
@@ -376,7 +424,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:468, 674, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:468, 674, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:468, 672, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "tntkex.wad"
@@ -384,7 +432,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:483, 675, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:483, 675, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:483, 673, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "nerve.wad"
@@ -392,7 +440,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:565, 614, src/d_iwad.cpp:924-950"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:565, 614, src/d_iwad.cpp:942-968"
       libretro: "wadsrc_extra/static/iwadinfo.txt:565, 614, src/d_iwad.cpp:948-974"
     note: "No Rest for the Living. Autoloaded by Doom 2 BFG and Xbox editions."
 
@@ -401,7 +449,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:598, src/d_iwad.cpp:924-950"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:598, src/d_iwad.cpp:942-968"
       libretro: "wadsrc_extra/static/iwadinfo.txt:598, src/d_iwad.cpp:948-974"
     note: "Loaded from the IWAD directory by DOOM 2: Unity Edition."
 
@@ -410,7 +458,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:357, 376, 488, 534, 582, 598, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:214-221, 326-352, 924-947"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:357, 376, 488, 534, 582, 598, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:220-227, 332-358, 942-965"
       libretro: "wadsrc_extra/static/iwadinfo.txt:357, 376, 488, 534, 582, 598, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:221-228, 333-359, 948-971, src/common/platform/libretro/retro_core.cpp:61"
     note: "Loaded from the IWAD directory by the KEX and Unity editions."
 
@@ -419,7 +467,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:376, 598, src/d_iwad.cpp:924-950"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:376, 598, src/d_iwad.cpp:942-968"
       libretro: "wadsrc_extra/static/iwadinfo.txt:376, 598, src/d_iwad.cpp:948-974"
     note: "Loaded from the IWAD directory by the DOOM and DOOM 2 Unity editions."
 
@@ -428,7 +476,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:341, 360, 379, src/d_iwad.cpp:896-912"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:341, 360, 379, src/d_iwad.cpp:914-930"
       libretro: "wadsrc_extra/static/iwadinfo.txt:341, 360, 379, src/d_iwad.cpp:920-936"
     note: "id24 resource WAD. SupportWAD of every id IWAD block, loaded when found and i_loadsupportwad is set."
 
@@ -439,7 +487,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:307, 676, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:307, 676, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:307, 674, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "freedoom2.wad"
@@ -447,7 +495,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:294, 677, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:294, 677, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:294, 675, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "freedm.wad"
@@ -455,7 +503,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:281, 680, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:281, 680, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:281, 678, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   # ---- Heretic ----
@@ -465,7 +513,7 @@ files:
     system: heretic
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:241, 244, 254, 257, 681, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:241, 244, 254, 257, 681, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:241, 244, 254, 257, 679, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
     note: "Both Heretic and Shadow of the Serpent Riders use this name and are told apart by the EXTENDED lump."
 
@@ -475,7 +523,7 @@ files:
     system: heretic
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:228, 692-693, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:228, 692-693, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:228, 690-691, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   # ---- Hexen ----
@@ -485,7 +533,7 @@ files:
     system: hexen
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:188, 684, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:188, 684, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:188, 682, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "hexdd.wad"
@@ -493,7 +541,7 @@ files:
     system: hexen
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:196-207, 685, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:196-207, 685, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:196-207, 683, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
     note: "Deathkings expansion. Requires hexen.wad (Required = Hexen: Beyond Heretic)."
 
@@ -504,7 +552,7 @@ files:
     system: strife
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:151, 688, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:151, 688, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:151, 686, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "sve.wad"
@@ -512,7 +560,7 @@ files:
     system: strife
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:136, 140, 689, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:136, 140, 689, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:136, 140, 687, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
     note: "Veteran Edition. Required = Strife: Quest for the Sigil (loads voices.wad)."
 
@@ -521,7 +569,7 @@ files:
     system: strife
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:142, 155, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:214-221, 326-352, 924-947"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:142, 155, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:220-227, 332-358, 942-965"
       libretro: "wadsrc_extra/static/iwadinfo.txt:142, 155, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:221-228, 333-359, 948-971, src/common/platform/libretro/retro_core.cpp:61"
 
   # ---- Chex Quest ----
@@ -531,7 +579,7 @@ files:
     system: chex
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:123, 694, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:123, 694, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:123, 692, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "chex3.wad"
@@ -539,7 +587,7 @@ files:
     system: chex
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:109, 695, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:109, 695, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:109, 693, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   # ---- Standalone commercial / community IWADs ----
@@ -549,7 +597,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:83, 698, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:83, 698, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:83, 696, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "hacx2.wad"
@@ -557,7 +605,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:65-75, 699, src/d_iwad.cpp:362-407, src/common/filesystem/source/resourcefile.cpp:150-165"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:65-75, 699, src/d_iwad.cpp:368-413, src/common/filesystem/source/resourcefile.cpp:150-165"
       libretro: "wadsrc_extra/static/iwadinfo.txt:65-75, 697, src/d_iwad.cpp:369-414, src/common/filesystem/source/resourcefile.cpp:150-165"
     note: "Identified by the MAP01 map and the HACX-E lump, whatever the container: every candidate is opened by its magic, so a zip under this name is read as a pk3. The Hacx 2.0 repository builds that zip from src/, where hacx-e.txt is the HACX-E lump and maps/MAP01.wad the first map."
 
@@ -566,7 +614,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:97, 696, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:97, 696, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:97, 694, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "harm1.wad"
@@ -574,7 +622,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:57, 697, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:57, 697, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:57, 695, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "square.pk3"
@@ -582,7 +630,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:33, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:326-352, 362-407, 643-692"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:33, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:332-358, 368-413, 661-710"
       libretro: "wadsrc_extra/static/iwadinfo.txt:33, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:333-359, 369-414, 663-716, src/common/platform/libretro/retro_core.cpp:61"
     note: "Absent from the Names block: picked up only when named with -iwad."
 
@@ -591,7 +639,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:45, 700, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:45, 700, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:45, 698, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "delaweare.wad"
@@ -599,7 +647,7 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:22, 701, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:22, 701, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:22, 699, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"
 
   - name: "rotwb.wad"
@@ -607,5 +655,5 @@ files:
     system: doom
     required: false
     source_ref:
-      standalone: "wadsrc_extra/static/iwadinfo.txt:9, 702, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4207, src/d_iwad.cpp:292-302, 326-352, 362-407, 518-547"
+      standalone: "wadsrc_extra/static/iwadinfo.txt:9, 702, wadsrc_extra/CMakeLists.txt:1, src/d_main.cpp:4240, src/d_iwad.cpp:298-308, 332-358, 368-413, 536-565"
       libretro: "wadsrc_extra/static/iwadinfo.txt:9, 700, wadsrc_extra/CMakeLists.txt:1, src/common/platform/libretro/embedded_pk3.S.in:26-31, src/common/platform/libretro/retro_resources.h:18-19, src/d_main.cpp:4243, src/d_iwad.cpp:299-309, 333-359, 369-414, 537-566, src/common/platform/libretro/retro_core.cpp:61"

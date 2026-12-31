@@ -5,6 +5,7 @@ source: "https://github.com/AzaharPlus/AzaharPlus"
 upstream: "https://github.com/AzaharPlus/AzaharPlus"
 profiled_date: "2026-08-08"
 source_commit: "cf9068844820f819a6eabbeeeb6a70d546e3e85a"
+pin_frozen: "RetroBat, the only platform that ships it, installs the Windows release AZAHAR_PLUS_2126_2_A, its azahar.exe being the one of azaharplus-2126.2-A-windows.zip (emulators/versions.xml on its download server lists azahar-plus 0.26.10.09 for the stable channel, which emulatorLauncher/Installer.cs:26, 199-237 reads). No repository holds that list. Later releases are not part of that build."
 core_version: "AZAHAR_PLUS_2126_2_A"
 version_basis:
   kind: tag

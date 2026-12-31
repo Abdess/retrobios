@@ -294,7 +294,7 @@ systems:
         preference: [U, J, K, E, B, T, A, L]
         otherwise: unknown
         overridden_by: the mednafen_stv_region option when not auto. Its disc database is empty in this fork.
-        source_ref: beudbeud/libretro-stv@e6571347 mednafen/ss/db.cpp:48, mednafen/ss/ss.cpp:1532-1537, libretro/libretro.cpp:428-437
+        source_ref: beudbeud/libretro-stv@2e42ef0c mednafen/ss/db.cpp:48, mednafen/ss/ss.cpp:1447-1452, libretro/libretro.cpp:426-435
         re_read: true
       ymir:
         order: [saturn-area]
@@ -938,7 +938,7 @@ systems:
         order: []
         selects_bios: false
         note: geargrafx_cdrom_bios defaults to System Card 3 and always loads gexpress.pce beside it.
-        source_ref: drhelius/Geargrafx@7c447b0b platforms/libretro/libretro.cpp:761-802, platforms/libretro/libretro.cpp:1645-1668
+        source_ref: drhelius/Geargrafx@3192499f platforms/libretro/libretro.cpp:865-906, platforms/libretro/libretro.cpp:1839-1862
         re_read: true
 
   snk-neogeo-cd:

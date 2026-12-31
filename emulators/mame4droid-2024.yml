@@ -4,13 +4,13 @@ core_classification: community_fork
 source: "https://github.com/seleuco/MAME4droid-Current"
 upstream: "https://github.com/mamedev/mame/tree/mame0289"
 logo: "https://raw.githubusercontent.com/mamedev/mame/master/docs/source/images/MAMElogo.svg"
-profiled_date: "2026-08-11"
-source_commit: "32d781923fc0fb7621f3d78903f1b37fd4a5694a"
+profiled_date: "2026-12-31"
+source_commit: "9df33ca197df96d8e206740b94fc54be4e379550"
 upstream_commit: "f34f02505e32c1993c6a782b6814232cbfc74e36"
-core_version: "v1.38.1"
+core_version: "v1.41.2"
 version_basis:
   kind: tag
-  tag: "v1.38.1"
+  tag: "v1.41.2"
   distance: 0
 display_name: "Arcade (MAME4droid 2024)"
 mame_version: "0.289"
@@ -100,13 +100,13 @@ systems:
 data_root:
   android:
     path: "Android/data/com.seleuco.mame4d2024/files"
-    source_ref: "source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/helpers/MainHelper.java:175-211, source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/helpers/DialogHelper.java:131-150, source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/MAME4droid.java:188-212, source android-MAME4droid/app/build.gradle:20"
+    source_ref: "source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/helpers/MainHelper.java:175-211, source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/helpers/DialogHelper.java:133-152, source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/MAME4droid.java:193-217, source android-MAME4droid/app/build.gradle:20"
     note: "Android/media/com.seleuco.mame4d2024 on Android TV. The installation path setting can name another folder"
 
 notes: |
   Android port of MAME 0.289 by David Valdeita (Seleuco), package
-  com.seleuco.mame4d2024, app version 1.38.1. The repository carries the
-  Android app, the myosd OSD MAME is built against and 16 patches over stock
+  com.seleuco.mame4d2024, app version 1.41.2. The repository carries the
+  Android app, the myosd OSD MAME is built against and 25 patches over stock
   sources, and none of them changes which external files a user has to supply.
   res/values/strings.xml reads 0.289 and the whatsnew.txt in the asset
   bundle is MAME's own for 0.289, dated 2026-07-31. The README titles the
@@ -169,7 +169,7 @@ files:
     category: game_data
     description: "GNU Unifont, the UI font used for CJK and for the low-resolution OSD"
     note: "Passed as -uifont when the language is Chinese, Japanese or Korean on the low-resolution OSD, or when the unifont setting is on. render_font opens it from fontpath, which defaults to the installation root, and a miss falls back to the font compiled into the binary. Seeded from the package assets on first run. The hash identifies that drop, the loader checks nothing."
-    source_ref: "source src/osd/myosd/droid/myosd_droid.cpp:1620-1624, upstream src/emu/rendfont.cpp:526-534, 853-863"
+    source_ref: "source src/osd/myosd/droid/myosd_droid.cpp:1777-1781, upstream src/emu/rendfont.cpp:526-534, 853-863"
 
   - name: unifont.bdc
     path: unifont.bdc
@@ -191,7 +191,7 @@ files:
     category: game_data
     description: "MAME's own UI font, used for the low-resolution OSD"
     note: "Passed as -uifont for the low-resolution OSD in a Latin language. Same content as MAME 0.289's uismall.bdf, with CRLF line endings. The identical font is also compiled into the binary as the last fallback."
-    source_ref: "source src/osd/myosd/droid/myosd_droid.cpp:1625-1629, upstream src/emu/rendfont.cpp:537-540"
+    source_ref: "source src/osd/myosd/droid/myosd_droid.cpp:1782-1786, upstream src/emu/rendfont.cpp:537-540"
 
   - name: hiscore.dat
     path: plugins/hiscore/hiscore.dat
@@ -202,7 +202,7 @@ files:
     category: game_data
     description: "high score memory ranges per game"
     note: "read_hiscore_dat opens hiscore.dat from the installation root first, then the copy in the plugin's own directory, once per session when the hiscore plugin runs. The hash is that of plugins/hiscore/hiscore.dat in android-MAME4droid/app/src/main/res/raw/files.zip at the pinned revision, which copyFiles unpacks into the installation directory on first start. Same content as MAME 0.289's plugins/hiscore/hiscore.dat, with CRLF line endings. Definitions are keyed to driver names, so another MAME generation's file is a different one."
-    source_ref: "upstream plugins/hiscore/init.lua:105, 151-155, source src/osd/myosd/droid/myosd_droid.cpp:1640-1652, source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/helpers/MainHelper.java:307-345"
+    source_ref: "upstream plugins/hiscore/init.lua:105, 151-155, source src/osd/myosd/droid/myosd_droid.cpp:1797-1809, source android-MAME4droid/app/src/main/java/com/seleuco/mame4droid/helpers/MainHelper.java:307-345"
 
   - name: history.db
     path: data/history.db
@@ -224,7 +224,7 @@ files:
     category: game_data
     description: "per-game XML cheat files"
     note: "cheat_manager::load_cheats opens <basename>.xml over cheatpath, which defaults to cheat, and emu_file's archive fallback rewrites the directory component to cheat.7z or cheat.zip before looking inside. It runs when -cheat is on, which the app passes from its cheats setting, and the Lua cheat plugin reads the same collection when it is enabled. The collection distributed with it dates itself 03 April 2024, base release for MAME 0.264."
-    source_ref: "upstream src/frontend/mame/cheat.cpp:1143-1190, 1400-1412, upstream plugins/cheat/init.lua:96-122, upstream src/emu/fileio.cpp:713-716, upstream src/emu/emuopts.cpp:51, source src/osd/myosd/droid/myosd_droid.cpp:1536-1538"
+    source_ref: "upstream src/frontend/mame/cheat.cpp:1143-1190, 1400-1412, upstream plugins/cheat/init.lua:96-122, upstream src/emu/fileio.cpp:713-716, upstream src/emu/emuopts.cpp:51, source src/osd/myosd/droid/myosd_droid.cpp:1693-1695"
 
   - name: boot.lua
     path: plugins/boot.lua

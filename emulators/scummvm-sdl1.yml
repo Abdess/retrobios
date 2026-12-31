@@ -4,12 +4,20 @@ core_classification: game_engine
 source: "https://github.com/scummvm/scummvm"
 upstream: "https://github.com/scummvm/scummvm"
 logo: "https://raw.githubusercontent.com/scummvm/scummvm/master/icons/scummvm.svg"
-profiled_date: "2026-10-20"
-source_commit: "fed42f2068dcafc6aafa1c28c77e4c88def74b66"
-core_version: "v2026.3.0"
+profiled_date: "2026-12-31"
+source_commit: "7d2709da5136866589f7602f5f5a7b17de03420e"
+pin_frozen: "RetroPie, the only platform that ships it, builds the tag v2026.4.0 (RetroPie scriptmodules/emulators/scummvm-sdl1.sh:16 at 506a4990). Later releases are not part of that build."
+pin_build:
+  - platform: retropie
+    repo: "https://github.com/RetroPie/RetroPie-Setup"
+    revision: "506a49909ffcf5b10219b6abfd7f279740035785"
+    path: "scriptmodules/emulators/scummvm-sdl1.sh"
+    variable: rp_module_repo
+    value: "git https://github.com/scummvm/scummvm.git v2026.4.0"
+core_version: "v2026.4.0"
 version_basis:
   kind: tag
-  tag: "v2026.3.0"
+  tag: "v2026.4.0"
   distance: 0
 display_name: "ScummVM (SDL1)"
 cores: [scummvm-sdl1]
@@ -17,7 +25,7 @@ systems: [scummvm]
 verification: existence
 
 notes: |
-  Standalone ScummVM at tag v2026.3.0, as RetroPie's scummvm-sdl1 package
+  Standalone ScummVM at tag v2026.4.0, as RetroPie's scummvm-sdl1 package
   builds it: ./configure --enable-release --enable-vkeybd with SDL1
   (SDL_CONFIG=sdl-config), and --opengl-mode=none on the Raspberry Pi. The
   package then runs make install with --prefix set to its install
@@ -26,9 +34,9 @@ notes: |
 
   Paths below are relative to that install prefix. configure sets datadir
   to ${datarootdir}/scummvm and passes it to the code as DATA_PATH
-  (configure:391, configure:7462). OSystem_SDL::addSysArchivesToSearchSet
+  (configure:401, configure:7565). OSystem_SDL::addSysArchivesToSearchSet
   adds DATA_PATH to the search set, four levels deep, then the current
-  directory (backends/platform/sdl/sdl.cpp:639-652). base/main.cpp:281-291
+  directory (backends/platform/sdl/sdl.cpp:649-662). base/main.cpp:281-291
   also adds the extrapath. RetroPie's launch script passes
   --extrapath=<prefix>/extra unless scummvm.ini already sets one, and
   copies the virtual keyboard packs there. Every file is opened by name
@@ -42,9 +50,11 @@ notes: |
   build enables the engines marked yes in their configure.engine. Hashes
   below are those of the files in the tagged tree.
 
-  Files the build does not read at this configuration: cryo.dat,
-  macventure.dat and monkey4-patch.m4b belong to engines that default to
-  off. fonts-imgui.dat needs ImGui, which RetroPie disables. wwwroot.zip
+  Files the build does not read at this configuration: cryo.dat
+  and monkey4-patch.m4b belong to engines that default to off.
+  fonts-imgui.dat needs ImGui, which RetroPie disables, and
+  macs2_translation.dat belongs to the MACS2 engine, which configure turns
+  off without ImGui (engines/macs2/configure.engine:3). wwwroot.zip
   needs SDL_net, which RetroPie's dependencies do not install. The engine
   GLSL shaders are installed only with USE_OPENGL_SHADERS.
 
@@ -87,40 +97,40 @@ files:
     path: "share/scummvm/scummremastered.zip"
     required: false
     bundled: true
-    size: 96612
-    sha1: "6bb54dde77f7c2968f1fcfb9f1de0eeebfda0dec"
-    md5: "e5232366f07efcd7a9f5358812addbd1"
-    source_ref: "gui/gui-manager.cpp:87-100, gui/ThemeEngine.cpp:2003-2017"
+    size: 93901
+    sha1: "03e53349eefc39ce25220bfcb1ae4a580704d29d"
+    md5: "0d990484d0dfc1680b20cfabcae373cd"
+    source_ref: "gui/gui-manager.cpp:87-100, gui/ThemeEngine.cpp:2052-2066"
     note: "Default GUI theme (gui_theme defaults to scummremastered). Without it the launcher falls back to the built-in theme."
 
   - name: "scummmodern.zip"
     path: "share/scummvm/scummmodern.zip"
     required: false
     bundled: true
-    size: 68063
-    sha1: "e09657fec585c1b7fb1c4ce0fcdbf7e4dd13d121"
-    md5: "20549cceb5c91e0c7900965777052b77"
-    source_ref: "gui/ThemeEngine.cpp:2003-2017"
+    size: 68087
+    sha1: "aa2dfd12c11c6e6f3baaf7bf199bd6bcd71a520c"
+    md5: "ee71d6cd464c618c632e6fd62b430d2c"
+    source_ref: "gui/ThemeEngine.cpp:2052-2066"
     note: "Modern GUI theme, listed by listUsableThemes from the search path."
 
   - name: "scummclassic.zip"
     path: "share/scummvm/scummclassic.zip"
     required: false
     bundled: true
-    size: 16342
-    sha1: "f987edf629a10e020c228714067dad9b7ca2fe1f"
-    md5: "247382a8001da6a71e1e34d23bbe7de1"
-    source_ref: "gui/ThemeEngine.cpp:2003-2017"
+    size: 16488
+    sha1: "69836fb392710f2182df07bab8960e8a2d92c1a9"
+    md5: "8f37bd19dd51be456ac8f005fd5669a8"
+    source_ref: "gui/ThemeEngine.cpp:2052-2066"
     note: "Classic GUI theme."
 
   - name: "residualvm.zip"
     path: "share/scummvm/residualvm.zip"
     required: false
     bundled: true
-    size: 97266
-    sha1: "fda75a8f762fe93b5da33bc61a236d69530365cb"
-    md5: "53ce2b27f1ec22efb72328f96f70e30a"
-    source_ref: "gui/ThemeEngine.cpp:2003-2017"
+    size: 94555
+    sha1: "589b622f55c9944c4883e4163d4d49508e22e056"
+    md5: "b2811fa9b209733b61cd49ddb21e1e95"
+    source_ref: "gui/ThemeEngine.cpp:2052-2066"
     note: "ResidualVM GUI theme."
 
   - name: "gui-icons.dat"
@@ -147,9 +157,9 @@ files:
     path: "share/scummvm/translations.dat"
     required: false
     bundled: true
-    size: 3693914
-    sha1: "e5b6f6d6473e2d6aa0a250fd9983b573ebf6fbe4"
-    md5: "a206e54bac1af13559ac8b2d9e550577"
+    size: 3722762
+    sha1: "d24b7ec7379d3fc3feb7cd5072192b922eeb52d8"
+    md5: "fc03476c37389a074834877f83c01d93"
     source_ref: "common/translation.cpp:282-300"
     note: "GUI translations. Installed because the build keeps USE_TRANSLATION. Without it the GUI stays in English."
 
@@ -170,7 +180,7 @@ files:
     size: 184946
     sha1: "4d787bd5a071c729c4f374e6e7c7d7b06d7f9f63"
     md5: "bf51a61f07625ea20e891058afaa892c"
-    source_ref: "backends/events/default/default-events.cpp:74-77, backends/vkeybd/virtual-keyboard.cpp:118-128, configure:229, Makefile.common:414-416"
+    source_ref: "backends/events/default/default-events.cpp:74-77, backends/vkeybd/virtual-keyboard.cpp:118-128, configure:231, Makefile.common:414-416"
     note: "Default virtual keyboard pack, read and installed only when configure enables the virtual keyboard (ENABLE_VKEYBD, off by default). RetroPie passes --enable-vkeybd and also copies it to extra/."
 
   - name: "vkeybd_small.zip"
@@ -190,7 +200,7 @@ files:
     size: 3283278
     sha1: "9dba9212f2e34446ab034595665809f09f303d63"
     md5: "dbb97c34404b753724a66fe0108a32e1"
-    source_ref: "base/commandLine.cpp:349-351, audio/softsynth/fluidsynth.cpp:284-310, configure:178, Makefile.common:468-470"
+    source_ref: "base/commandLine.cpp:349-351, audio/softsynth/fluidsynth.cpp:284-310, configure:179, Makefile.common:468-470"
     note: "Default soundfont of a build with FluidSynth, installed with it. configure enables FluidSynth when the library is found, and RetroPie installs libfluidsynth-dev. FluidSynth music is off when no soundfont is found."
 
   # Engine data shared by every engine.
@@ -295,6 +305,16 @@ files:
     source_ref: "engines/drascula/drascula.cpp:985-1000"
     note: "Drascula: The Vampire Strikes Back."
 
+  - name: "eem.dat"
+    path: "share/scummvm/eem.dat"
+    required: false
+    bundled: true
+    size: 7654
+    sha1: "ceff1c845adb0e869d2d4b363db109ae89561357"
+    md5: "85c4deb9a77803f60972a048a7fcfba6"
+    source_ref: "engines/eem/eem.cpp:561-570"
+    note: "Eagle Eye Mysteries restored content, read for a CD release when the restored_content option is on. Without it the engine warns and runs the original content."
+
   - name: "got.gfx"
     path: "share/scummvm/got.gfx"
     required: false
@@ -339,10 +359,10 @@ files:
     path: "share/scummvm/kyra.dat"
     required: true
     bundled: true
-    size: 2026288
-    sha1: "1a754b9e73fd06b0ad40b5ccb246f3ad7d5b68d3"
-    md5: "325ee8f363f38d7f6449bbf64a7f6f10"
-    source_ref: "engines/kyra/resource/staticres.cpp:147-198, engines/kyra/resource/resource.h:1252"
+    size: 2028520
+    sha1: "31b0b9418af2f9dd4e4094aada05d48eb355975b"
+    md5: "ebddd7bbd97135a427083db5daf6f9fc"
+    source_ref: "engines/kyra/resource/staticres.cpp:147-172, engines/kyra/resource/resource.h:1252"
     note: "Kyrandia, Lands of Lore and Eye of the Beholder engines. Opened as KYRA.DAT."
 
   - name: "lure.dat"
@@ -354,6 +374,16 @@ files:
     md5: "6f90cf73f36453d332d5c9cee311f81c"
     source_ref: "engines/lure/lure.cpp:56-58"
     note: "Lure of the Temptress."
+
+  - name: "macventure.dat"
+    path: "share/scummvm/macventure.dat"
+    required: true
+    bundled: true
+    size: 4146
+    sha1: "e431e718e3c784532422ea2654d5fc6042a95c09"
+    md5: "3b1faf40e685b955372e02f54ed70263"
+    source_ref: "engines/macventure/datafiles.cpp:40, 75-80"
+    note: "MacVenture engine: Deja Vu, Uninvited, Shadowgate."
 
   - name: "mort.dat"
     path: "share/scummvm/mort.dat"
@@ -369,10 +399,10 @@ files:
     path: "share/scummvm/nancy.dat"
     required: true
     bundled: true
-    size: 254950
-    sha1: "198e3dbf47cf8c0ffc65d92094f7d78ec5e6a4ed"
-    md5: "575504ef7071c7fbfa2e3e1609f6bfc5"
-    source_ref: "engines/nancy/nancy.cpp:661-668"
+    size: 255042
+    sha1: "7c8907d33da59afd4e4b62eee67541910e0b78d9"
+    md5: "eb7cfdb3f74972beb8f43196e4e44001"
+    source_ref: "engines/nancy/nancy.cpp:894-901"
     note: "Nancy Drew engine."
 
   - name: "neverhood.dat"
@@ -492,16 +522,16 @@ files:
     size: 4520
     sha1: "5302f543384b21fb55466118a6966e5ef46b85f6"
     md5: "9783248899f9cb531f0a3e0a711ab8b3"
-    source_ref: "engines/wintermute/base/base_file_manager.cpp:396-400"
+    source_ref: "engines/wintermute/base/base_file_manager.cpp:407-411"
     note: "Wintermute engine system font and placeholder images."
 
   - name: "mm.dat"
     path: "share/scummvm/mm.dat"
     required: true
     bundled: true
-    size: 268022
-    sha1: "ccbbd746d0413b4183aaf72e2b45c453978aa7b0"
-    md5: "e4ff5ad05afe5d1591678df2001e639c"
+    size: 281949
+    sha1: "2ec13db3f9b90cf3dd4ef72952918f07d21247d5"
+    md5: "22f52f43508e7ccfbda5cbfb81b961f8"
     source_ref: "engines/mm/mm1/globals.cpp:60-64, engines/mm/xeen/files.cpp:70-75"
     note: "Might and Magic 1 and the Xeen games."
 
@@ -552,6 +582,6 @@ files:
     size: 38277312
     sha1: "b46f5a744387d1991d66a06292811f217ae063e2"
     md5: "18b8811c1bbc297be45f38c3bd6a0728"
-    source_ref: "graphics/fonts/ttf.cpp:965-976"
+    source_ref: "graphics/fonts/ttf.cpp:970-981"
     note: "CJK TrueType fonts, a fallback when a game asks for a font the other bundles lack."
 

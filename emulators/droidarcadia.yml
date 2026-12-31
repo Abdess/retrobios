@@ -7,12 +7,12 @@ version_source:
   url: "https://amigan.1emu.net/releases/"
   pattern: 'Download DroidArcadia ([0-9.]+) for Android'
 author: "James Jacobs (Amigan Software)"
-profiled_date: "2026-10-24"
-core_version: "4.76"
+profiled_date: "2026-12-31"
+core_version: "4.8"
 version_basis:
   kind: package
   url: "https://amigan.1emu.net/releases/"
-  artifact: "DroidArcadia-src.rar, release 4.76 on the author's releases page"
+  artifact: "DroidArcadia-src.rar, release 4.8 on the author's releases page"
 display_name: "Emerson Arcadia 2001 / Interton VC 4000 (DroidArcadia)"
 cores:
   - droidarcadia
@@ -30,19 +30,19 @@ notes: |
   by the manifest under MIME type application/octet-stream or application/zip,
   a zip yielding its first member only, and the read stops at 32768 bytes. This
   reading is taken from the author's own source archive DroidArcadia-src.rar
-  4.76, md5 05c7fa854e4f37ce7d16e60b41dea4ea, and confirmed against the
-  published DroidArcadia.apk, md5 89dbf79f04a9b0904eff06fc57eef3a6, signed
+  4.8, md5 4ff8bf6c30313d255fd11ba2ae583399, and confirmed against the
+  published DroidArcadia.apk, md5 4edf1a0e0d24e44a22ed783d54f04566, signed
   by the Amigan Software key with certificate sha256
   B4904B06F8BB0832BB90472F1655E776C4A859CEB72753C51CDDB5DD360086A5.
   ref: app/src/main/cpp/da.h:3-5, app/src/main/AndroidManifest.xml:21-37,
-       app/build.gradle:22-28, MainActivity.java:1514-1570,
+       app/build.gradle:22-28, MainActivity.java:1517-1573,
        res/values/strings.xml:5-6
 
   Fifteen memory maps over five machines: Interton VC 4000 types A to D,
   Elektor TV Games Computer basic and expanded, Emerson Arcadia 2001 types G
   (Emerson), H (Tele-Fever) and I (Palladium), and the coin-ops Astro Wars,
   Galaxia, Laser Battle and Lazarian (Zaccaria) with Malzak 1 and 2 (Kitronix).
-  ref: android.c:245-261, da.h:455-477
+  ref: android.c:249-265, da.h:459-481
 
   Every ROM those machines run is a const array compiled into
   libdroidarcadia.so and copied into memory when the machine is set up:
@@ -52,7 +52,7 @@ notes: |
   astrowars_game, lb_game and lz_game for the Zaccaria coin-ops, m1_bios and
   m2_bios for the Malzak pair. All ten arrays are present byte for byte in the
   arm64 library of the published apk.
-  ref: android.c:890-901, arcadia.h:279 with arcadia.c:426, interton.h:1 with
+  ref: android.c:894-905, arcadia.h:279 with arcadia.c:426, interton.h:1 with
        interton.c:36, elektor.h:1,130 with elektor.c:95-103,
        zaccaria.h:1,644,1599,3653 with zaccaria.c:243,325,423,436,
        malzak.h:1,558 with malzak.c:363,373
@@ -65,9 +65,9 @@ notes: |
   argument left NULL, so the file reader of the bundled rcheevos is never
   reached. A coin-op is stepped to through the machine button rather than
   loaded, and a raw binary aimed at Zaccaria or Malzak hardware is refused.
-  ref: android.c:1177-1194, android.c:2466-2492, android.c:2382-2396,
-       android.c:1310-1313, android.c:5586-5625, elektor.c:95-103,
-       OptionsActivity.java:457-467
+  ref: android.c:1181-1198, android.c:2470-2496, android.c:2386-2400,
+       android.c:1314-1317, android.c:5603-5642, elektor.c:95-103,
+       OptionsActivity.java:458-468
 
 exclusion_note: >
   Nothing to obtain. The app reads back only what it writes in its own private
@@ -78,8 +78,8 @@ exclusion_note: >
   traffic, login and badge and game images alike, is decoded in memory. The apk
   carries no assets directory and no raw resource, so no payload is unpacked on
   first run either.
-  ref: MainActivity.java:1135,1196,1254,1324,1352,1427,
-       OptionsActivity.java:225-237,684,744, RAActivity.java:239-240,270-271,
+  ref: MainActivity.java:1138,1199,1257,1327,1356,1431,
+       OptionsActivity.java:226-238,685,745, RAActivity.java:239-240,270-271,
        NetworkUtil.java:17-38
 
 files: []

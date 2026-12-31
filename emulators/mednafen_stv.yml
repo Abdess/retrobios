@@ -3,13 +3,21 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/beudbeud/libretro-stv"
 upstream: "https://mednafen.github.io/"
-profiled_date: "2026-10-27"
-source_commit: "e65713478870dd494afd5c0bcd852fc76c383f14"
-core_version: "v1.8.3"
+profiled_date: "2026-12-31"
+source_commit: "2e42ef0c5d8238c170bcf182e68951c214fc6867"
+pin_frozen: "Recalbox, the only platform that ships it, builds this commit (Recalbox package/libretro-mednafen-stv/libretro-mednafen-stv.mk:8 at 10.1.2). Later commits also search the directory of the loaded game and are not part of that build."
+pin_build:
+  - platform: recalbox
+    repo: "https://gitlab.com/recalbox/recalbox"
+    revision: "10.1.2"
+    path: "package/libretro-mednafen-stv/libretro-mednafen-stv.mk"
+    variable: LIBRETRO_MEDNAFEN_STV_VERSION
+    value: "2e42ef0c5d8238c170bcf182e68951c214fc6867"
+core_version: "v1.5.1-1-g2e42ef0"
 version_basis:
   kind: tag
-  tag: "v1.8.3"
-  distance: 0
+  tag: "v1.5.1"
+  distance: 1
 display_name: "Sega - ST-V (Mednafen STV)"
 cores:
   - "mednafen_stv"
@@ -25,26 +33,25 @@ notes: |
 
   retro_init() points filesys.path_firmware at the frontend system
   directory and names the BIOS of every region
-  (ref: libretro/libretro.cpp:608-634). The ST-V BIOS is picked by SMPC
+  (ref: libretro/libretro.cpp:615-641). The ST-V BIOS is picked by SMPC
   area: Japan, Asia NTSC, Europe PAL, and North America for every other
-  area (ref: mednafen/ss/ss.cpp:1521-1531, mednafen/ss/smpc.h:32-40).
+  area (ref: mednafen/ss/ss.cpp:1436-1446, mednafen/ss/smpc.h:32-40).
   A Saturn disc takes sega_101.bin for Japan and Asia NTSC and
-  mpr-17933.bin otherwise (ref: mednafen/ss/ss.cpp:1532-1538).
+  mpr-17933.bin otherwise (ref: mednafen/ss/ss.cpp:1447-1453).
 
-  The BIOS is searched in the system directory, then in the directory of
-  the loaded game. In each, the loose file is tried first and must be
-  exactly 524288 bytes. When it is missing or the wrong size, the same
-  name is looked up at the root of stvbios.zip in that directory, then
-  without the leading slash (ref: mednafen/ss/ss.cpp:1540-1582). With
-  ss.bios_sanity on, the default, a file named like one of the five
-  Saturn BIOS images must match its SHA-256. The ST-V images are not in
-  that table and only the size check applies
-  (ref: mednafen/ss/ss.cpp:1586-1633, 2647).
+  The BIOS is read from the system directory alone. The loose file is tried
+  first and must be exactly 524288 bytes. When it is missing or the wrong
+  size, the same name is looked up at the root of stvbios.zip in that
+  directory, then without the leading slash
+  (ref: mednafen/ss/ss.cpp:1455-1491). With ss.bios_sanity on, the default,
+  a file named like one of the five Saturn BIOS images must match its
+  SHA-256. The ST-V images are not in that table and only the size check
+  applies (ref: mednafen/ss/ss.cpp:1493-1540, 2549).
 
   Saturn games that need the KoF 95 or Ultraman ROM cartridge, and the
   Action Replay 4M Plus cart type, open their ROM from the firmware
   directory under the default names below
-  (ref: mednafen/ss/ss.cpp:1421-1423, 1477-1485, 2640-2642).
+  (ref: mednafen/ss/ss.cpp:1348-1350, 1404-1412, 2542-2544).
 
 files:
   - name: "epr-20091.ic8"
@@ -54,7 +61,7 @@ files:
     size: 524288
     validation: [size]
     description: "ST-V BIOS (Japan)"
-    source_ref: "libretro/libretro.cpp:629, mednafen/ss/ss.cpp:1523-1524, mednafen/ss/ss.cpp:1556-1562"
+    source_ref: "libretro/libretro.cpp:636, mednafen/ss/ss.cpp:1438-1439, mednafen/ss/ss.cpp:1464-1470"
   - name: "epr-19854.ic8"
     system: "sega-stv"
     region: [asia-ntsc]
@@ -62,7 +69,7 @@ files:
     size: 524288
     validation: [size]
     description: "ST-V BIOS (Asia/Taiwan)"
-    source_ref: "libretro/libretro.cpp:630, mednafen/ss/ss.cpp:1525-1526, mednafen/ss/ss.cpp:1556-1562"
+    source_ref: "libretro/libretro.cpp:637, mednafen/ss/ss.cpp:1440-1441, mednafen/ss/ss.cpp:1464-1470"
   - name: "epr-17952a.ic8"
     system: "sega-stv"
     region: [north-america, latin-america, brazil, south-korea, asia-pal]
@@ -70,7 +77,7 @@ files:
     size: 524288
     validation: [size]
     description: "ST-V BIOS (North America)"
-    source_ref: "libretro/libretro.cpp:631, mednafen/ss/ss.cpp:1529-1530, mednafen/ss/ss.cpp:1556-1562"
+    source_ref: "libretro/libretro.cpp:638, mednafen/ss/ss.cpp:1444-1445, mednafen/ss/ss.cpp:1464-1470"
     note: "Used for every SMPC area other than Japan, Asia NTSC and Europe PAL."
   - name: "epr-17954a.ic8"
     system: "sega-stv"
@@ -79,14 +86,14 @@ files:
     size: 524288
     validation: [size]
     description: "ST-V BIOS (Europe)"
-    source_ref: "libretro/libretro.cpp:632, mednafen/ss/ss.cpp:1527-1528, mednafen/ss/ss.cpp:1556-1562"
+    source_ref: "libretro/libretro.cpp:639, mednafen/ss/ss.cpp:1442-1443, mednafen/ss/ss.cpp:1464-1470"
   - name: "stvbios.zip"
     system: "sega-stv"
     category: bios_zip
     required: false
     description: "ST-V BIOS archive"
-    source_ref: "mednafen/ss/ss.cpp:1546-1548, mednafen/ss/ss.cpp:1567-1582"
-    note: "Read only when the loose BIOS file in the same directory is missing or not 524288 bytes. The system directory comes before the directory of the loaded game. The member is found by the BIOS file name, and its size is not checked."
+    source_ref: "mednafen/ss/ss.cpp:1459-1460, mednafen/ss/ss.cpp:1472-1491"
+    note: "Read only when the loose BIOS file in the system directory is missing or not 524288 bytes. The member is found by the BIOS file name, and its size is not checked."
     contents:
       - name: "epr-20091.ic8"
       - name: "epr-19854.ic8"
@@ -100,7 +107,7 @@ files:
     sha256: "dcfef4b99605f872b6c3b6d05c045385cdea3d1b702906a0ed930df7bcb7deac"
     validation: [size, sha256]
     description: "Saturn BIOS (Japan)"
-    source_ref: "libretro/libretro.cpp:633, mednafen/ss/ss.cpp:1534-1535, mednafen/ss/ss.cpp:1600, mednafen/ss/ss.cpp:1613-1614"
+    source_ref: "libretro/libretro.cpp:640, mednafen/ss/ss.cpp:1449-1450, mednafen/ss/ss.cpp:1507, mednafen/ss/ss.cpp:1520-1521"
   - name: "mpr-17933.bin"
     system: "sega-saturn"
     region: [north-america, latin-america, brazil, south-korea, asia-pal, europe, oceania]
@@ -109,22 +116,22 @@ files:
     sha256: "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f"
     validation: [size, sha256]
     description: "Saturn BIOS (North America/Europe)"
-    source_ref: "libretro/libretro.cpp:634, mednafen/ss/ss.cpp:1536-1537, mednafen/ss/ss.cpp:1602, mednafen/ss/ss.cpp:1613-1614"
+    source_ref: "libretro/libretro.cpp:641, mednafen/ss/ss.cpp:1451-1452, mednafen/ss/ss.cpp:1509, mednafen/ss/ss.cpp:1520-1521"
   - name: "mpr-18811-mx.ic1"
     system: "sega-saturn"
     required: false
     description: "The King of Fighters '95 ROM cartridge"
-    source_ref: "mednafen/ss/ss.cpp:1421, mednafen/ss/ss.cpp:1477-1485, mednafen/ss/ss.cpp:2640"
+    source_ref: "mednafen/ss/ss.cpp:1348, mednafen/ss/ss.cpp:1404-1412, mednafen/ss/ss.cpp:2542"
     note: "Opened only for the game that needs the cart, and that game does not start without it."
   - name: "mpr-19367-mx.ic1"
     system: "sega-saturn"
     required: false
     description: "Ultraman ROM cartridge"
-    source_ref: "mednafen/ss/ss.cpp:1422, mednafen/ss/ss.cpp:1477-1485, mednafen/ss/ss.cpp:2641"
+    source_ref: "mednafen/ss/ss.cpp:1349, mednafen/ss/ss.cpp:1404-1412, mednafen/ss/ss.cpp:2543"
     note: "Opened only for the game that needs the cart, and that game does not start without it."
   - name: "satar4mp.bin"
     system: "sega-saturn"
     required: false
     description: "Action Replay 4M Plus firmware"
-    source_ref: "mednafen/ss/ss.cpp:1423, mednafen/ss/ss.cpp:1477-1485, mednafen/ss/ss.cpp:2642"
+    source_ref: "mednafen/ss/ss.cpp:1350, mednafen/ss/ss.cpp:1404-1412, mednafen/ss/ss.cpp:2544"
     note: "Opened only when the Action Replay 4M Plus cart type is selected."

@@ -4,12 +4,12 @@ core_classification: official_port
 source: "https://github.com/picocomputer/rp6502"
 source_branch: libretro
 upstream: "https://github.com/picocomputer/rp6502"
-profiled_date: "2026-09-17"
-source_commit: "02bfc3cbc9b2700795ce0a40fb49b413784cb832"
-core_version: "v0.33"
+profiled_date: "2026-12-31"
+source_commit: "912540c143e326edfd6faa3598a8e6a08a6af6fb"
+core_version: "v0.47"
 version_basis:
   kind: tag
-  tag: "v0.33"
+  tag: "v0.47"
   distance: 0
 display_name: "Picocomputer 6502"
 cores:
@@ -22,38 +22,44 @@ notes: |
   Picos acting as RIA and VGA. The libretro core, the desktop emulator and the
   Pico firmware live in one repository: src/host/libretro is the core and
   src/host/sokol the standalone, both linked over the same emu_core library
-  (src/core/emu.cmake:31-105). A release fast-forwards the libretro branch to
-  the tag, which is what the buildbot builds (version.cmake:14-19), and the
-  core reports that tag as its version (src/core/sys/version.c:16-19).
+  (src/core/emu.cmake:18-112). A release fast-forwards the libretro branch to
+  the tag, which is what the buildbot builds
+  (.github/workflows/ci.yml:1250-1268). The core reports the tag its build was
+  given as its version (version.cmake:8-24, src/core/sys/version.c:16-19).
 
   The content is a .rp6502 program image and nothing else is loaded.
-  retro_load_game refuses a null path (src/host/libretro/retro.c:520-526),
-  makes it absolute and hands it to proc_boot (src/host/libretro/retro.c:545-563,
-  src/host/libretro/retro.c:498-518), which fills SRAM and XRAM from the
-  file's records through rom_load (src/core/sys/proc.c:83-104,
-  src/core/rom/rom.c:46-82). The file is opened with fs_rom_open and must
-  begin with #!RP6502 (src/core/rom/pump.c:96-115). Assets a program bundles
-  are read on demand from the same file, hence need_fullpath
-  (src/host/libretro/retro.c:344-354).
+  retro_load_game refuses a null path (src/host/libretro/retro.c:490-496),
+  makes it absolute (src/host/libretro/retro.c:507-514) and boots it as the
+  one ROM of the null drive (src/host/libretro/retro.c:457-488,
+  src/core/rom/nodrive.c:47-61). proc_boot fills SRAM and XRAM from the file's
+  records through rom_load (src/core/sys/proc.c:172-220,
+  src/core/rom/rom.c:31-75). The first line must be a #! line that names
+  rp6502 (src/core/rom/pump.c:134-144, 178-186). Assets a program bundles are
+  read on demand from the same file, hence need_fullpath
+  (src/host/libretro/retro.c:355-357).
 
   The RIA and VGA firmware are reimplemented inside emu_core, not read from
-  disk: the terminal fonts are hex arrays (src/core/term/font.c:13-25) and the
-  OEM code page tables are generated at build time from fatfs
-  (src/core/gen.cmake:46-61, src/core/emu.cmake:28,83). The core never asks
-  for the system directory. The frontend's save directory, or failing that the
-  content's own directory, becomes the program's working directory on the host
-  filesystem (src/host/libretro/retro.c:444-494), and the machine's stdio
-  drivers are the ROM and that filesystem (src/host/libretro/drivers.h:60).
-  The libretro machine declares no CONFIG_SAVE driver, so its settings are
-  never written to disk (src/host/libretro/drivers.h:48-58,
-  src/core/sys/config.c:62-64).
+  disk: the terminal fonts are hex arrays (src/core/term/font.c:51, 117) and
+  the OEM code page tables are generated at build time from fatfs
+  (src/core/str/unicode.py:6-13, src/core/gen.cmake:7-16). The core never asks
+  for the system directory. A program in the libretro core sees no host
+  folder: its only drive is SAVE: (src/host/libretro/machine.h:10-13,
+  src/host/sokol/drivers.h:100-117), a FAT16 volume the core keeps in
+  <content>.sav in the frontend's save directory, or beside the content
+  without one (src/host/libretro/retro.c:516-529, src/osal/fat/save.c:114-129,
+  src/osal/fat/sav.h:10-21). No CONFIG_SAVE row exists for this machine, so
+  its settings are never written to disk (src/core/sys/config.c:63-75).
 
-  The standalone takes the program on the command line, installs --rom files
-  as :basename aliases on a null drive and, given no program, waits for one to
-  be dropped on the window (src/host/sokol/cli/cli.c:122-137,
-  src/host/sokol/cli/main.c:210, src/host/sokol/cli/main.c:292-311). The
-  debugger's ImGui layout file and the cc65 .dbg or llvm-mos ELF a DAP session
-  names are the program's own build outputs (src/host/sokol/cli/cli.c:154,
-  src/core/dap/cc65dbg.c:315, src/core/dap/dwarf_elf.c:44).
+  The standalone takes the program on the command line
+  (src/host/sokol/cli/cli.c:350-358) and, given none, waits for one to be
+  dropped on the window (src/host/sokol/cli/main.c:339-356,
+  src/host/sokol/app/evq_machine.c:83-122). Its programs also see the host's
+  drives, and --save-file names another .sav
+  (src/host/sokol/cli/main.c:269-274). The debugger's ImGui layout is written
+  and read back as dbgui.ini in the configuration directory
+  (src/host/sokol/dbg/dbgui_layout.cc:38-74). The cc65 .dbg or llvm-mos ELF a
+  DAP session names and the file given to --script are the user's own
+  (src/core/dap/cc65dbg.c:309, src/core/dap/dwarf_elf.c:44,
+  src/host/sokol/cli/main.c:391-395).
 
 files: []

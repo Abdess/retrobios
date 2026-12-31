@@ -3,14 +3,14 @@ type: libretro
 core_classification: community_fork
 source: "https://github.com/Sundownersport/gametank-libretro"
 upstream: "https://github.com/clydeshaffer/GameTankEmulator"
-profiled_date: "2026-10-20"
-source_commit: "1a6f2608ae302d613ac17ae8584c7239ae47044b"
+profiled_date: "2026-12-31"
+source_commit: "b9d0436ba70786912e9ef2dda9b3b3ee8e1c3c13"
 upstream_commit: "be32deab74b7778647273fa5616d1ea92e3e1267"
-core_version: "v1.0.1"
+core_version: "v1.0.2-2-gb9d0436"
 version_basis:
   kind: tag
-  tag: "v1.0.1"
-  distance: 0
+  tag: "v1.0.2"
+  distance: 2
 display_name: "Clydeware - GameTank (GameTank)"
 cores:
   - gametank
@@ -20,9 +20,13 @@ systems:
 notes: |
   Libretro port by SundownerSport of Clyde Shaffer's GameTankEmulator. The
   GameTank has no boot ROM: the cartridge image (.gtr) is the whole program,
-  loaded from the frontend's buffer (src/libretro.cpp:257-258, 320-361).
+  loaded from the frontend's buffer (src/libretro.cpp:281-282, 344-387).
   The only files the core opens are its own: a flash cartridge's writes go to
-  <rom>.xor in the save directory, read back at load and written at unload
-  (src/libretro.cpp:113-154). Nothing is read from the system directory.
+  <rom>.xor in the save directory, read back at load (src/libretro.cpp:122-133)
+  and written at unload or when the cartridge asks for it during a frame
+  (src/libretro.cpp:135-152, 319-321, 396-399). A game loaded from inside a
+  .zip, .7z or .apk names its save after the archive, and a save named after
+  the entry is still read when that one is absent (src/libretro.cpp:154-179,
+  376-383). Nothing is read from the system directory.
 
 files: []

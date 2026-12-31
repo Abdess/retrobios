@@ -3,12 +3,12 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/tiberiusbrown/ardens"
 upstream: "https://github.com/tiberiusbrown/ardens"
-profiled_date: "2026-03-23"
-source_commit: "e811cc6be72c8a802bd3265a84daf4165c177b93"
-core_version: "v0.25.12"
+profiled_date: "2026-12-31"
+source_commit: "4a664fe45538ac456d16272eeaf1410547eb8aef"
+core_version: "v0.25.16"
 version_basis:
   kind: tag
-  tag: "v0.25.12"
+  tag: "v0.25.16"
   distance: 0
 display_name: "Arduboy (Ardens)"
 cores:
@@ -20,8 +20,10 @@ notes: |
   Arduboy FX simulator (ATmega32U4 + SSD1306 + W25Q128). All boot code
   embedded as C arrays: Caterina/Arduboy3K bootloaders for D1/D2/E2
   hardware revisions and flashcart header. EEPROM and flash state handled
-  via RETRO_MEMORY_SAVE_RAM. The libretro port never accesses the system
-  directory. firmware_count = 0.
+  via RETRO_MEMORY_SAVE_RAM, and also kept by the core as
+  ardens_<game hash>.save in the frontend save directory
+  (src/libretro_core/libretro_impl.cpp:65-113, 127-133). The libretro port
+  never accesses the system directory. firmware_count = 0.
 
 files: []
 
@@ -59,7 +61,7 @@ platform_details:
       on whether a flashcart image was loaded and the boot_to_menu config
       flag (src/absim_arduboy.cpp:151-181). The bootloader is written to the
       top of the ATmega32U4 program memory at the address defined by the
-      BOOTSZ fuse bits (src/absim.hpp:811).
+      BOOTSZ fuse bits (src/absim.hpp:1110, 1114-1118).
 
   embedded_flashcart_header:
     source_ref: "src/boot/boot_flashcart.c, src/absim_w25q128.hpp:14"

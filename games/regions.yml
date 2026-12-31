@@ -205,14 +205,14 @@ systems:
           keeps: all-regions
           source_ref: "libretro/beetle-saturn-libretro@863e8760 libretro_core_options.h:79-97, libretro.c:476-497"
     mednafen_stv:
-      source_ref: "beudbeud/libretro-stv@e6571347 mednafen/ss/ss.cpp:1532-1537, mednafen/ss/ss.cpp:2599-2600, mednafen/ss/ss.cpp:1596-1630, mednafen/ss/db.cpp:48"
+      source_ref: "beudbeud/libretro-stv@2e42ef0c mednafen/ss/ss.cpp:1447-1452, mednafen/ss/ss.cpp:2505-2506, mednafen/ss/ss.cpp:1503-1537, mednafen/ss/db.cpp:48"
       keep_all_regions:
         - case: user-region-option
           condition: option
           option: mednafen_stv_region
           default: auto
           keeps: all-regions
-          source_ref: "beudbeud/libretro-stv@e6571347 libretro/libretro.cpp:428-437, libretro/libretro_core_options.h:36-37"
+          source_ref: "beudbeud/libretro-stv@2e42ef0c libretro/libretro.cpp:426-435, libretro/libretro_core_options.h:36-37"
     ymir:
       fallback_across_regions: true
       source_ref: "ymir-emu/Ymir@1cb86a16 libs/ymir-core/src/ymir/media/saturn_header.cpp:29-40, libs/ymir-core/src/ymir/sys/saturn.cpp:313-355, apps/ymir-sdl3/src/app/services/rom_service.cpp:127-200"
@@ -240,18 +240,18 @@ systems:
           keeps: all-regions
           source_ref: "libretro/beetle-saturn-libretro@863e8760 mednafen/ss/db.c:382-1640, libretro.c:1064-1094"
     mednafen_stv:
-      source_ref: "beudbeud/libretro-stv@e6571347 mednafen/ss/ss.cpp:1800-1820, mednafen/ss/ss.cpp:1521-1531, mednafen/ss/ss.cpp:2602-2605"
+      source_ref: "beudbeud/libretro-stv@2e42ef0c mednafen/ss/ss.cpp:1800-1820, mednafen/ss/ss.cpp:1521-1531, mednafen/ss/ss.cpp:2602-2605"
       keep_all_regions:
         - case: saturn-disc-database
           condition: always
           keeps: all-regions
-          source_ref: "beudbeud/libretro-stv@e6571347 mednafen/ss/ss.cpp:1800-1820, mednafen/ss/db.cpp:169-1633"
+          source_ref: "beudbeud/libretro-stv@2e42ef0c mednafen/ss/ss.cpp:1800-1820, mednafen/ss/db.cpp:169-1633"
         - case: user-region-option
           condition: option
           option: mednafen_stv_region
           default: auto
           keeps: all-regions
-          source_ref: "beudbeud/libretro-stv@e6571347 libretro/libretro.cpp:428-437"
+          source_ref: "beudbeud/libretro-stv@2e42ef0c libretro/libretro.cpp:426-435"
     kronos:
       region_free: [stvbios.zip]
       source_ref: "libretro/yabause@3791ffb2 yabause/src/ctrl/src/stv.c:112-136, yabause/src/ctrl/src/stv.c:2560-2570, yabause/src/libretro/libretro.c:1039-1051"
@@ -299,14 +299,14 @@ systems:
 
   laseractive:
     geargrafx:
-      source_ref: "drhelius/Geargrafx@7c447b0b platforms/libretro/libretro.cpp:830-850, platforms/libretro/libretro.cpp:513-529"
+      source_ref: "drhelius/Geargrafx@3192499f platforms/libretro/libretro.cpp:934-954, platforms/libretro/libretro.cpp:556-572"
       keep_all_regions:
         - case: user-region-option
           condition: option
           option: geargrafx_laseractive_region
           default: Auto
           keeps: all-regions
-          source_ref: "drhelius/Geargrafx@7c447b0b platforms/libretro/libretro.cpp:830-850"
+          source_ref: "drhelius/Geargrafx@3192499f platforms/libretro/libretro.cpp:934-954"
 
   sega-naomi:
     flycast:
