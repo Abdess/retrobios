@@ -3,9 +3,9 @@ type: standalone + libretro
 core_classification: pure_libretro
 source: "https://github.com/AloysHF/BBKEmu"
 upstream: "https://github.com/AloysHF/BBKEmu"
-profiled_date: "2026-10-26"
-source_commit: "0b698480d93b1bbf0717c658d89b551559a2ae3f"
-core_version: "0.1.0"
+profiled_date: "2026-12-31"
+source_commit: "5ab77aa8229b291f29efc1075a1da28195682f72"
+core_version: "0.3.0"
 version_basis:
   kind: file
   path: "Cargo.toml"
@@ -16,123 +16,728 @@ cores:
 systems:
   - bbk-longman-4980
   - bbk-longman-4988
+  - bbk-5980
+  - bbk-6988
+  - bbk-7980
+  - bbk-9188
+  - bbk-9288
+  - bbk-9288s
+  - bbk-9288t
+  - bbk-9388
+  - bbk-9588
+  - bbk-9688
+  - bbk-a100
+  - bbk-t800
+  - bbk-t900
 
 notes: |
-  BBK A-series electronic dictionary game emulator written in Rust by
-  AloysHF. The libretro core and the bbk-emu standalone binary share the
-  bbkemu-core crate. A .gam game is 6502 code that calls into the
-  dictionary's OS ROM for LCD, keyboard, audio, timer and file services.
+  Emulator for BBK electronic dictionaries and point-reading pens written
+  in Rust by AloysHF. The libretro core and the bbk-emu standalone binary
+  share the bbkemu-core crate, which runs the original firmware of fifteen
+  models (crates/bbkemu-core/src/firmware/layout.rs:10-13): the 6502
+  A-series 4980, 4988 and 5980, the 7980, the A100, the S1C33 6988, 9288,
+  9288S and 9288T, the MIPS 9188, 9388, 9588 and 9688, and the T800 and
+  T900 pens.
 
-  Two ROM images are read per model from a fixed layout below the system
-  directory: bbkemu/<model>/8.BIN, the font ROM mapped at physical
-  0x800000-0x9FFFFF, and bbkemu/<model>/E.BIN, the OS ROM mapped at
-  0xE00000-0xFFFFFF. The model folder is a4980 or a4988. Every component
-  is matched byte for byte against the directory entries, so 8.bin, e.bin
-  or BBKEmu/ are not found, on Windows as well
-  (crates/bbkemu-core/src/firmware.rs:25-29,
-  crates/bbkemu-core/src/firmware.rs:38-53,
-  crates/bbkemu-core/src/memory.rs:377-398). firmware::load reads both
-  files and fails naming every missing one, and the libretro core then
-  refuses the content with that message
-  (crates/bbkemu-core/src/firmware.rs:56-95,
-  crates/bbkemu-libretro/src/lib.rs:415-427,
-  crates/bbkemu-libretro/src/lib.rs:807-834). Each image is copied into a
-  2 MiB zero-filled buffer (crates/bbkemu-core/src/memory.rs:196-209), and
-  nothing checks its size or contents.
+  Every image is read from a fixed layout below the system directory,
+  bbkemu/<model>/<file>, the model folder being the model id: 4980, 9288S,
+  A100, T800 (crates/bbkemu-core/src/model.rs:368-396). Each component is
+  matched byte for byte against the directory entries, so 8.bin or
+  BBKEmu/ are not found, on Windows as well
+  (crates/bbkemu-core/src/firmware.rs:41-56). The size of an image is
+  checked before it is read, against an exact value or a range
+  (crates/bbkemu-core/src/firmware/layout.rs:40-108), except for the
+  speech bank and the T800 and T900 volumes. A missing required
+  file or a wrong size stops the start with a message naming the file.
 
-  The libretro core reads the system directory from the frontend
-  (crates/bbkemu-libretro/src/lib.rs:233-246) and the model from the
-  bbkemu_model core option, a4980 by default
-  (crates/bbkemu-libretro/src/lib.rs:207-208,
-  crates/bbkemu-libretro/src/lib.rs:430-434). The Emscripten build used by
-  EmulatorJS takes the root of its virtual filesystem, where the firmware
-  archive is extracted, and picks the model from the only
-  bbkemu/<model>/ folder found there
-  (crates/bbkemu-libretro/src/lib.rs:403-412,
-  crates/bbkemu-libretro/src/lib.rs:442-479).
+  The model comes from the bbkemu_model core option, 4980 when unset
+  (crates/bbkemu-libretro/src/lib.rs:299-300,
+  crates/bbkemu-libretro/src/lib.rs:631-636). The Emscripten build used by
+  EmulatorJS reads the same layout from the root of its virtual
+  filesystem and takes the model from the only bbkemu/<model>/ folder
+  found there. Several model folders stop the start
+  (crates/bbkemu-libretro/src/lib.rs:575-584,
+  crates/bbkemu-libretro/src/lib.rs:643-681).
+
+  The A-series runs .gam cards, or boots its own firmware when started
+  without content (crates/bbkemu-libretro/src/lib.rs:1554-1611). The A100,
+  T800 and T900 refuse content
+  (crates/bbkemu-libretro/src/lib.rs:1213-1218). On the other models a
+  content file replaces an image of the system directory: nand.bin on the
+  6988, 9288, 9288S, 9288T, 9388 and 9588, kernel.bin on the 9188 and
+  9688, and the NAND contents on the 7980
+  (crates/bbkemu-libretro/src/lib.rs:1289-1385).
 
   The standalone binary reads the same layout below --system-dir, system
-  relative to the working directory by default, with --model a4980
-  (default) or a4988 (crates/bbkemu/src/main.rs:31-33,
-  crates/bbkemu/src/main.rs:43-45, crates/bbkemu/src/main.rs:135-139).
-  The A4988 model differs by its flash save-area offset and key layout
-  (crates/bbkemu-core/src/emulator.rs:148-153,
-  crates/bbkemu-libretro/src/lib.rs:991-1001).
+  relative to the working directory by default, with --model 4980 by
+  default (crates/bbkemu/src/main.rs:45-47,
+  crates/bbkemu/src/main.rs:57-60, crates/bbkemu/src/main.rs:232-410). It
+  also draws the shells of nine models without an emulated board, 3288,
+  3289, 3680, 3980, 3988, 4668, 4680, 5988 and 6980, and reads no
+  firmware for them (crates/bbkemu-core/src/model.rs:345-350,
+  crates/bbkemu/src/main.rs:212-226).
 
-  During init the OS maps its own bank at logical bank D: 0xEA8 for the
-  A4980 OS, 0xE88 for the A4988 OS (crates/bbkemu-core/src/model.rs:14-16).
-  The core never reads that value back: detect_model
-  (crates/bbkemu-core/src/model.rs:51-63) has no caller. The
-  include_bytes! font in crates/bbkemu-core/src/font.rs is not declared in
-  lib.rs and is not compiled. Content is read from its path
-  (need_fullpath = true, crates/bbkemu-libretro/src/lib.rs:732,
-  crates/bbkemu-libretro/src/lib.rs:485-490). Save RAM is the first
-  0x14000 bytes of the emulated flash
-  (crates/bbkemu-libretro/src/lib.rs:1277-1278).
+  Firmware images are never written. Dictionary flash, changed NAND
+  blocks, pen settings (sysinfo.bin) and disk overlays are created by the
+  emulator in the frontend save directory, or below --save-dir for the
+  standalone binary (crates/bbkemu-libretro/src/lib.rs:468-477,
+  crates/bbkemu-core/src/s1c33/mod.rs:168-189,
+  crates/bbkemu-core/src/firmware.rs:259-290,
+  crates/bbkemu/src/main.rs:190-203). Save RAM is the first 0x14000 bytes
+  of the A-series flash (crates/bbkemu-libretro/src/lib.rs:2266-2269).
+  The T800 and T900 shell photos are compiled into the binaries
+  (crates/bbkemu-ui/src/code_skin/bbk_t800.rs:44,
+  crates/bbkemu-ui/src/code_skin/bbk_t900.rs:38).
 
 files:
   - name: 8.BIN
-    path: bbkemu/a4980/8.BIN
-    standalone_path: system/bbkemu/a4980/8.BIN
+    path: bbkemu/4980/8.BIN
+    standalone_path: system/bbkemu/4980/8.BIN
     system: bbk-longman-4980
-    size: 2097152
     required: true
+    size: 2097152
+    validation: [size]
     description: "BBK A-series font ROM, A4980"
     note: >-
-      Read whole from {system}/bbkemu/a4980/8.BIN, name matched exactly, into
-      the 2 MiB window at physical 0x800000. Without it the content is
-      refused with a missing firmware message. No size or hash check. Size
-      is the window the image fills.
-    source_ref: "crates/bbkemu-core/src/firmware.rs:25-29, crates/bbkemu-core/src/firmware.rs:56-95, crates/bbkemu-core/src/memory.rs:8, crates/bbkemu-core/src/memory.rs:196-201, crates/bbkemu-core/src/memory.rs:384-390, crates/bbkemu-libretro/src/lib.rs:415-427, crates/bbkemu/src/main.rs:135-139"
+      Read whole from {system}/bbkemu/4980/8.BIN into the 2 MiB window
+      at physical 0x800000. Any size other than 2 MiB fails the start.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:13, crates/bbkemu-core/src/firmware.rs:79-136, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:9, crates/bbkemu-core/src/memory.rs:223-228, crates/bbkemu-core/src/memory.rs:422, crates/bbkemu-libretro/src/lib.rs:586-598, crates/bbkemu/src/main.rs:377-380"
 
   - name: E.BIN
-    path: bbkemu/a4980/E.BIN
-    standalone_path: system/bbkemu/a4980/E.BIN
+    path: bbkemu/4980/E.BIN
+    standalone_path: system/bbkemu/4980/E.BIN
     system: bbk-longman-4980
-    size: 2097152
     required: true
+    size: 2097152
+    validation: [size]
     description: "BBK A-series OS ROM, A4980"
     note: >-
-      Read whole from {system}/bbkemu/a4980/E.BIN, name matched exactly, into
-      the 2 MiB window at physical 0xE00000. The last 256 bytes also serve
-      as the interrupt vector page at 0x0300. Without it the content is
-      refused with a missing firmware message. No size or hash check. Size
-      is the window the image fills.
-    source_ref: "crates/bbkemu-core/src/firmware.rs:25-29, crates/bbkemu-core/src/firmware.rs:56-95, crates/bbkemu-core/src/memory.rs:9, crates/bbkemu-core/src/memory.rs:204-209, crates/bbkemu-core/src/memory.rs:224-226, crates/bbkemu-core/src/memory.rs:391-397, crates/bbkemu-core/src/emulator.rs:231-252, crates/bbkemu-libretro/src/lib.rs:415-427, crates/bbkemu/src/main.rs:135-139"
+      Read whole from {system}/bbkemu/4980/E.BIN into the 2 MiB window
+      at physical 0xE00000. Its last 256 bytes also serve as the
+      interrupt vector page at 0x0300. Any size other than 2 MiB fails
+      the start.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:15, crates/bbkemu-core/src/firmware.rs:79-136, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:10, crates/bbkemu-core/src/memory.rs:231-236, crates/bbkemu-core/src/memory.rs:250-252, crates/bbkemu-core/src/memory.rs:429, crates/bbkemu-core/src/emulator.rs:265-286, crates/bbkemu-libretro/src/lib.rs:586-598, crates/bbkemu/src/main.rs:377-380"
+
+  - name: 4.BIN
+    path: bbkemu/4980/4.BIN
+    standalone_path: system/bbkemu/4980/4.BIN
+    system: bbk-longman-4980
+    required: false
+    size: 16777216
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Dictionary ROM, four 4 MiB banks, A4980"
+    note: >-
+      Read when present and mapped bank by bank at physical 0x400000. It
+      gives the machine its dictionary data and turns on the speech ROM
+      window. Without it that window reads 0x00 and games still run.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:11, crates/bbkemu-core/src/firmware.rs:97-102, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:8, crates/bbkemu-core/src/memory.rs:410-413"
+
+  - name: A.BIN
+    path: bbkemu/4980/A.BIN
+    standalone_path: system/bbkemu/4980/A.BIN
+    system: bbk-longman-4980
+    required: false
+    size: 2097152
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Speech ROM, first 2 MiB, A4980"
+    note: >-
+      Read only beside 4.BIN, and joined with C.BIN into the 4 MiB
+      window at physical 0xA00000. With 4.BIN held and only one of the
+      pair present, the start fails. With neither, the window reads
+      0x00.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:111-125, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:414-420"
+
+  - name: C.BIN
+    path: bbkemu/4980/C.BIN
+    standalone_path: system/bbkemu/4980/C.BIN
+    system: bbk-longman-4980
+    required: false
+    size: 2097152
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Speech ROM, second 2 MiB, A4980"
+    note: >-
+      Read only beside 4.BIN, and joined with A.BIN into the 4 MiB
+      window at physical 0xA00000. With 4.BIN held and only one of the
+      pair present, the start fails. With neither, the window reads
+      0x00.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:111-125, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:414-420"
 
   - name: 8.BIN
-    path: bbkemu/a4988/8.BIN
-    standalone_path: system/bbkemu/a4988/8.BIN
+    path: bbkemu/4988/8.BIN
+    standalone_path: system/bbkemu/4988/8.BIN
     system: bbk-longman-4988
-    size: 2097152
     required: true
+    size: 2097152
+    validation: [size]
     description: "BBK A-series font ROM, A4988"
     note: >-
-      Read from {system}/bbkemu/a4988/8.BIN when the bbkemu_model core
-      option or --model selects a4988, or when it is the only model folder
-      in an EmulatorJS firmware archive. Without it that model refuses the
-      content.
-    source_ref: "crates/bbkemu-core/src/firmware.rs:48-53, crates/bbkemu-core/src/model.rs:42-48, crates/bbkemu-libretro/src/lib.rs:207-208, crates/bbkemu-libretro/src/lib.rs:430-434, crates/bbkemu-libretro/src/lib.rs:442-479, crates/bbkemu/src/main.rs:43-45"
+      Read whole from {system}/bbkemu/4988/8.BIN into the 2 MiB window
+      at physical 0x800000. Any size other than 2 MiB fails the start.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:13, crates/bbkemu-core/src/firmware.rs:79-136, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:9, crates/bbkemu-core/src/memory.rs:223-228, crates/bbkemu-core/src/memory.rs:422, crates/bbkemu-libretro/src/lib.rs:586-598, crates/bbkemu/src/main.rs:377-380"
 
   - name: E.BIN
-    path: bbkemu/a4988/E.BIN
-    standalone_path: system/bbkemu/a4988/E.BIN
+    path: bbkemu/4988/E.BIN
+    standalone_path: system/bbkemu/4988/E.BIN
     system: bbk-longman-4988
-    size: 2097152
     required: true
+    size: 2097152
+    validation: [size]
     description: "BBK A-series OS ROM, A4988"
     note: >-
-      Read from {system}/bbkemu/a4988/E.BIN when the bbkemu_model core
-      option or --model selects a4988, or when it is the only model folder
-      in an EmulatorJS firmware archive. Without it that model refuses the
-      content.
-    source_ref: "crates/bbkemu-core/src/firmware.rs:48-53, crates/bbkemu-core/src/model.rs:42-48, crates/bbkemu-libretro/src/lib.rs:207-208, crates/bbkemu-libretro/src/lib.rs:430-434, crates/bbkemu-libretro/src/lib.rs:442-479, crates/bbkemu-core/src/emulator.rs:148-153"
+      Read whole from {system}/bbkemu/4988/E.BIN into the 2 MiB window
+      at physical 0xE00000. Its last 256 bytes also serve as the
+      interrupt vector page at 0x0300. Any size other than 2 MiB fails
+      the start.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:15, crates/bbkemu-core/src/firmware.rs:79-136, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:10, crates/bbkemu-core/src/memory.rs:231-236, crates/bbkemu-core/src/memory.rs:250-252, crates/bbkemu-core/src/memory.rs:429, crates/bbkemu-core/src/emulator.rs:265-286, crates/bbkemu-libretro/src/lib.rs:586-598, crates/bbkemu/src/main.rs:377-380"
+
+  - name: 4.BIN
+    path: bbkemu/4988/4.BIN
+    standalone_path: system/bbkemu/4988/4.BIN
+    system: bbk-longman-4988
+    required: false
+    size: 16777216
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Dictionary ROM, four 4 MiB banks, A4988"
+    note: >-
+      Read when present and mapped bank by bank at physical 0x400000. It
+      gives the machine its dictionary data and turns on the speech ROM
+      window. Without it that window reads 0x00 and games still run.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:11, crates/bbkemu-core/src/firmware.rs:97-102, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:8, crates/bbkemu-core/src/memory.rs:410-413"
+
+  - name: A.BIN
+    path: bbkemu/4988/A.BIN
+    standalone_path: system/bbkemu/4988/A.BIN
+    system: bbk-longman-4988
+    required: false
+    size: 2097152
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Speech ROM, first 2 MiB, A4988"
+    note: >-
+      Read only beside 4.BIN, and joined with C.BIN into the 4 MiB
+      window at physical 0xA00000. With 4.BIN held and only one of the
+      pair present, the start fails. With neither, the window reads
+      0x00.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:111-125, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:414-420"
+
+  - name: C.BIN
+    path: bbkemu/4988/C.BIN
+    standalone_path: system/bbkemu/4988/C.BIN
+    system: bbk-longman-4988
+    required: false
+    size: 2097152
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Speech ROM, second 2 MiB, A4988"
+    note: >-
+      Read only beside 4.BIN, and joined with A.BIN into the 4 MiB
+      window at physical 0xA00000. With 4.BIN held and only one of the
+      pair present, the start fails. With neither, the window reads
+      0x00.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:111-125, crates/bbkemu-core/src/firmware/layout.rs:46-52, crates/bbkemu-core/src/memory.rs:414-420"
+
+  - name: 4.BIN
+    path: bbkemu/5980/4.BIN
+    standalone_path: system/bbkemu/5980/4.BIN
+    system: bbk-5980
+    required: true
+    size: 16777216
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Dictionary ROM, four 4 MiB banks, 5980"
+    note: >-
+      Mapped bank by bank at physical 0x400000. The 5980 does not start
+      without it.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:11, crates/bbkemu-core/src/firmware.rs:97-109, crates/bbkemu-core/src/firmware/layout.rs:53, crates/bbkemu-core/src/memory.rs:8, crates/bbkemu-core/src/memory.rs:410-413"
+
+  - name: 8.BIN
+    path: bbkemu/5980/8.BIN
+    standalone_path: system/bbkemu/5980/8.BIN
+    system: bbk-5980
+    required: true
+    size: 2097152
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "Font ROM, 5980"
+    note: >-
+      Read whole into the 2 MiB window at physical 0x800000, repeated at
+      0xC00000.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:13, crates/bbkemu-core/src/firmware.rs:79-136, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:53, crates/bbkemu-core/src/memory.rs:9, crates/bbkemu-core/src/memory.rs:421-428"
+
+  - name: E.BIN
+    path: bbkemu/5980/E.BIN
+    standalone_path: system/bbkemu/5980/E.BIN
+    system: bbk-5980
+    required: true
+    size: 2097152
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "OS ROM, 5980"
+    note: >-
+      Read whole into the 2 MiB window at physical 0xE00000, repeated at
+      0xA00000.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:15, crates/bbkemu-core/src/firmware.rs:79-136, crates/bbkemu-core/src/firmware.rs:138-159, crates/bbkemu-core/src/firmware/layout.rs:53, crates/bbkemu-core/src/memory.rs:10, crates/bbkemu-core/src/memory.rs:423-429"
+
+  - name: speech.pcm
+    path: bbkemu/shared/speech.pcm
+    standalone_path: system/bbkemu/shared/speech.pcm
+    systems:
+      - bbk-longman-4980
+      - bbk-longman-4988
+      - bbk-5980
+    required: false
+    unsourceable: "index the user builds from recordings they decoded, with no canonical file"
+    description: "Decoded pronunciation recordings of the A-series"
+    note: >-
+      Opened from {system}/bbkemu/shared/speech.pcm when the model has
+      its 4.BIN. The file starts with BBKPCM01 and an index of at most
+      150,000 compressed records, each paired with 11,025 Hz mono PCM. A
+      file that fails this check is logged and ignored. Without it
+      dictionary pronunciations stay silent.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:126-128, crates/bbkemu-core/src/firmware/layout.rs:17, crates/bbkemu-core/src/audio/speech.rs:16-56, crates/bbkemu-core/src/emulator.rs:244-248"
+
+  - name: nand.bin
+    path: bbkemu/6988/nand.bin
+    standalone_path: system/bbkemu/6988/nand.bin
+    system: bbk-6988
+    required: true
+    size: 276824064
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "6988 raw NAND image, 2048 blocks of 64 pages of 2112 bytes"
+    note: >-
+      The whole system of the 6988, read from
+      {system}/bbkemu/6988/nand.bin. Any other size fails the start. The
+      kernel is then read from kernel.bin on the FAT16 volume of the
+      image, whose header has to unpack to KNL.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:74-76, crates/bbkemu-core/src/firmware.rs:59-72, crates/bbkemu-core/src/firmware/layout.rs:54, crates/bbkemu-core/src/s1c33/nand.rs:2-4, crates/bbkemu-core/src/s1c33/mod.rs:103-167, crates/bbkemu-core/src/s1c33/mod.rs:321-351, crates/bbkemu-libretro/src/lib.rs:1305-1322, crates/bbkemu/src/main.rs:281-288"
+
+  - name: nand.bin
+    path: bbkemu/9288/nand.bin
+    standalone_path: system/bbkemu/9288/nand.bin
+    system: bbk-9288
+    required: true
+    size: 276824064
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9288 raw NAND image, 2048 blocks of 64 pages of 2112 bytes"
+    note: >-
+      The whole system of the 9288, read from
+      {system}/bbkemu/9288/nand.bin. Any other size fails the start. The
+      CPU starts from the 240 bytes of boot records at the head of the
+      image, and an erased head is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:74-76, crates/bbkemu-core/src/firmware.rs:59-72, crates/bbkemu-core/src/firmware/layout.rs:54, crates/bbkemu-core/src/s1c33/nand.rs:2-4, crates/bbkemu-core/src/s1c33/mod.rs:103-167, crates/bbkemu-libretro/src/lib.rs:1305-1322, crates/bbkemu/src/main.rs:281-288"
+
+  - name: nand.bin
+    path: bbkemu/9288S/nand.bin
+    standalone_path: system/bbkemu/9288S/nand.bin
+    system: bbk-9288s
+    required: true
+    size: 276824064
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9288S raw NAND image, 2048 blocks of 64 pages of 2112 bytes"
+    note: >-
+      The whole system of the 9288S, read from
+      {system}/bbkemu/9288S/nand.bin. Any other size fails the start.
+      The kernel is then read from kernel.bin on the FAT16 volume of the
+      image, whose header has to start with KNL.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:74-76, crates/bbkemu-core/src/firmware.rs:59-72, crates/bbkemu-core/src/firmware/layout.rs:54, crates/bbkemu-core/src/s1c33/nand.rs:2-4, crates/bbkemu-core/src/s1c33/mod.rs:103-167, crates/bbkemu-core/src/s1c33/mod.rs:321-351, crates/bbkemu-libretro/src/lib.rs:1305-1322, crates/bbkemu/src/main.rs:281-288"
+
+  - name: nand.bin
+    path: bbkemu/9288T/nand.bin
+    standalone_path: system/bbkemu/9288T/nand.bin
+    system: bbk-9288t
+    required: true
+    size: 276824064
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9288T raw NAND image, 2048 blocks of 64 pages of 2112 bytes"
+    note: >-
+      The whole system of the 9288T, read from
+      {system}/bbkemu/9288T/nand.bin. Any other size fails the start.
+      The CPU starts from the 240 bytes of boot records at the head of
+      the image, and an erased head is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:74-76, crates/bbkemu-core/src/firmware.rs:59-72, crates/bbkemu-core/src/firmware/layout.rs:54, crates/bbkemu-core/src/s1c33/nand.rs:2-4, crates/bbkemu-core/src/s1c33/mod.rs:103-167, crates/bbkemu-libretro/src/lib.rs:1305-1322, crates/bbkemu/src/main.rs:281-288"
+
+  - name: nor.bin
+    path: bbkemu/7980/nor.bin
+    standalone_path: system/bbkemu/7980/nor.bin
+    system: bbk-7980
+    required: true
+    size: 524288
+    validation: [size]
+    description: "7980 NOR firmware, 512 KiB"
+    note: >-
+      Read whole from {system}/bbkemu/7980/nor.bin. The machine boots
+      from it and does not start without it.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:17, crates/bbkemu-core/src/firmware.rs:170-189, crates/bbkemu-core/src/firmware/layout.rs:55-58, crates/bbkemu-core/src/bbk7980/bus.rs:32, crates/bbkemu-core/src/bbk7980/bus.rs:170-171, crates/bbkemu-libretro/src/lib.rs:1381-1385, crates/bbkemu/src/main.rs:337-351"
+
+  - name: nand.bin
+    path: bbkemu/7980/nand.bin
+    standalone_path: system/bbkemu/7980/nand.bin
+    system: bbk-7980
+    required: false
+    size: 69206016
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "7980 raw NAND image, 131072 pages of 528 bytes"
+    note: >-
+      Read when present, and a wrong size fails the start. The
+      standalone binary uses it as the internal storage. The libretro
+      core checks it but takes the NAND contents from the content file
+      only. Without an image the chip is blank and the firmware formats
+      it.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:19, crates/bbkemu-core/src/firmware.rs:190-199, crates/bbkemu-core/src/firmware/layout.rs:55-58, crates/bbkemu-core/src/bbk7980/nand.rs:9-19, crates/bbkemu-core/src/machine.rs:241-247, crates/bbkemu-libretro/src/lib.rs:1381-1385, crates/bbkemu/src/main.rs:347-351"
+
+  - name: kernel.bin
+    path: bbkemu/9188/kernel.bin
+    standalone_path: system/bbkemu/9188/kernel.bin
+    system: bbk-9188
+    required: true
+    min_size: 400
+    max_size: 4194304
+    size_multiple: 4
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9188 OS2 executable, big-endian MIPS"
+    note: >-
+      Read whole from {system}/bbkemu/9188/kernel.bin unless a content
+      file replaces it, and loaded at physical 0x10000. The code accepts
+      400 bytes to 4 MiB in whole words, with 0x10000062 as second
+      big-endian word.
+    source_ref: "crates/bbkemu-core/src/firmware/layout.rs:15, crates/bbkemu-core/src/firmware/layout.rs:59, crates/bbkemu-core/src/firmware/layout.rs:98, crates/bbkemu-core/src/machine.rs:318-323, crates/bbkemu-core/src/bbk9188.rs:290-302"
+
+  - name: disk.img
+    path: bbkemu/9188/disk.img
+    standalone_path: system/bbkemu/9188/disk.img
+    system: bbk-9188
+    required: true
+    min_size: 16384
+    max_size: 127925760
+    size_multiple: 512
+    validation: [size]
+    unsourceable: "system volume the collection does not hold, and a same-named disk image of another machine must not stand in"
+    description: "9188 FAT16 system volume"
+    note: >-
+      Read whole from {system}/bbkemu/9188/disk.img and placed in the
+      emulated NAND behind its block map. The code accepts 32 to 249855
+      whole sectors of 512 bytes.
+    source_ref: "crates/bbkemu-core/src/firmware/layout.rs:16, crates/bbkemu-core/src/firmware/layout.rs:59, crates/bbkemu-core/src/firmware/layout.rs:97, crates/bbkemu-core/src/machine.rs:324-326, crates/bbkemu-core/src/bbk9188.rs:32-55"
+
+  - name: nand.bin
+    path: bbkemu/9388/nand.bin
+    standalone_path: system/bbkemu/9388/nand.bin
+    system: bbk-9388
+    required: true
+    size: 553648128
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9388 raw NAND image, 4096 blocks of 64 pages of 2112 bytes"
+    note: >-
+      The whole system of the 9388, read from
+      {system}/bbkemu/9388/nand.bin. The boot ROM path decodes the first
+      four pages with their Reed-Solomon parity, and an image whose
+      first page has no valid marker or cannot be corrected is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:23, crates/bbkemu-core/src/firmware.rs:309-311, crates/bbkemu-core/src/firmware.rs:59-72, crates/bbkemu-core/src/firmware/layout.rs:14, crates/bbkemu-core/src/firmware/layout.rs:60, crates/bbkemu-core/src/bbk9588/machine.rs:90-104, crates/bbkemu-core/src/bbk9588/boot.rs:49-95, crates/bbkemu-libretro/src/lib.rs:1341-1366, crates/bbkemu/src/main.rs:304-327"
+
+  - name: nand.bin
+    path: bbkemu/9588/nand.bin
+    standalone_path: system/bbkemu/9588/nand.bin
+    system: bbk-9588
+    required: true
+    size: 553648128
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9588 raw NAND image, 4096 blocks of 64 pages of 2112 bytes"
+    note: >-
+      The whole system of the 9588, read from
+      {system}/bbkemu/9588/nand.bin. The boot ROM path decodes the first
+      four pages with their Reed-Solomon parity, and an image whose
+      first page has no valid marker or cannot be corrected is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:21, crates/bbkemu-core/src/firmware.rs:303-305, crates/bbkemu-core/src/firmware.rs:59-72, crates/bbkemu-core/src/firmware/layout.rs:14, crates/bbkemu-core/src/firmware/layout.rs:60, crates/bbkemu-core/src/bbk9588/machine.rs:90-104, crates/bbkemu-core/src/bbk9588/boot.rs:49-95, crates/bbkemu-libretro/src/lib.rs:1341-1366, crates/bbkemu/src/main.rs:304-327"
+
+  - name: kernel.bin
+    path: bbkemu/9688/kernel.bin
+    standalone_path: system/bbkemu/9688/kernel.bin
+    system: bbk-9688
+    required: true
+    min_size: 16384
+    max_size: 8388608
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9688 linked JZ4740 kernel"
+    note: >-
+      Read whole from {system}/bbkemu/9688/kernel.bin unless a content
+      file replaces it, and started at 0x80004000. The code accepts 16
+      KiB to 8 MiB and compares the first eight bytes and bytes 16 to 19
+      with the JZ4740 build.
+    source_ref: "crates/bbkemu-core/src/firmware/layout.rs:15, crates/bbkemu-core/src/firmware/layout.rs:61, crates/bbkemu-core/src/firmware/layout.rs:99, crates/bbkemu-core/src/machine.rs:304-308, crates/bbkemu-core/src/bbk9588/machine.rs:242-258"
+
+  - name: nand.bin
+    path: bbkemu/9688/nand.bin
+    standalone_path: system/bbkemu/9688/nand.bin
+    system: bbk-9688
+    required: true
+    size: 553648128
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "9688 raw NAND image, 4096 blocks of 64 pages of 2112 bytes"
+    note: >-
+      Read whole from {system}/bbkemu/9688/nand.bin as the system and
+      data volume. Any other size fails the start.
+    source_ref: "crates/bbkemu-core/src/firmware/layout.rs:14, crates/bbkemu-core/src/firmware/layout.rs:61, crates/bbkemu-core/src/machine.rs:309-315, crates/bbkemu-core/src/firmware.rs:59-72"
+
+  - name: rom.bin
+    path: bbkemu/A100/rom.bin
+    standalone_path: system/bbkemu/A100/rom.bin
+    system: bbk-a100
+    required: true
+    size: 8388608
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another machine must not stand in"
+    description: "A100 program ROM, 8 MiB"
+    note: >-
+      Read whole from {system}/bbkemu/A100/rom.bin. The A100 does not
+      start without it, and any other size is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:25, crates/bbkemu-core/src/firmware.rs:323-348, crates/bbkemu-core/src/firmware/layout.rs:62-66, crates/bbkemu-core/src/a100/bus.rs:8, crates/bbkemu-libretro/src/lib.rs:1241-1248, crates/bbkemu/src/main.rs:233-262"
+
+  - name: flash.bin
+    path: bbkemu/A100/flash.bin
+    standalone_path: system/bbkemu/A100/flash.bin
+    system: bbk-a100
+    required: true
+    size: 2097152
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another machine must not stand in"
+    description: "A100 flash chip, 2 MiB"
+    note: >-
+      Read whole from {system}/bbkemu/A100/flash.bin. The A100 does not
+      start without it, and any other size is refused. A flash image
+      kept in the save directory takes its place at the next start.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:27, crates/bbkemu-core/src/firmware.rs:323-348, crates/bbkemu-core/src/firmware/layout.rs:62-66, crates/bbkemu-core/src/a100/bus.rs:10, crates/bbkemu-libretro/src/lib.rs:1249-1285, crates/bbkemu/src/main.rs:233-262"
+
+  - name: ram.bin
+    path: bbkemu/A100/ram.bin
+    standalone_path: system/bbkemu/A100/ram.bin
+    system: bbk-a100
+    required: true
+    size: 32768
+    validation: [size]
+    description: "A100 initial RAM, 32 KiB"
+    note: >-
+      Read whole from {system}/bbkemu/A100/ram.bin. The A100 does not
+      start without it, and any other size is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:29, crates/bbkemu-core/src/firmware.rs:323-348, crates/bbkemu-core/src/firmware/layout.rs:62-66, crates/bbkemu-core/src/a100/bus.rs:12, crates/bbkemu-libretro/src/lib.rs:1241-1248, crates/bbkemu/src/main.rs:233-262"
+
+  - name: sec0_kernel.bin
+    path: bbkemu/T800/sec0_kernel.bin
+    standalone_path: system/bbkemu/T800/sec0_kernel.bin
+    system: bbk-t800
+    required: true
+    size: 6446592
+    crc32: "04383748"
+    validation: [size, crc32]
+    description: "T800 linked OS kernel"
+    note: >-
+      Read whole from {system}/bbkemu/T800/sec0_kernel.bin and started
+      at 0x80004000. The code accepts one build only, by size and
+      CRC-32.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:203, crates/bbkemu-core/src/firmware.rs:234-258, crates/bbkemu-core/src/firmware/layout.rs:67-80, crates/bbkemu-core/src/bbk9588/machine.rs:49-50, crates/bbkemu-core/src/bbk9588/machine.rs:116-128, crates/bbkemu-core/src/machine.rs:269-275"
+
+  - name: sec1_mplayer.bin
+    path: bbkemu/T800/sec1_mplayer.bin
+    standalone_path: system/bbkemu/T800/sec1_mplayer.bin
+    system: bbk-t800
+    required: true
+    min_size: 1
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T800 media player overlay"
+    note: >-
+      Read whole at start and copied into SDRAM when the kernel loads
+      the media player. An empty file is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:205, crates/bbkemu-core/src/firmware.rs:234-258, crates/bbkemu-core/src/firmware/layout.rs:67-80, crates/bbkemu-core/src/firmware/layout.rs:101, crates/bbkemu-core/src/bbk9588/hle.rs:781-800"
+
+  - name: sec2_engine.bin
+    path: bbkemu/T800/sec2_engine.bin
+    standalone_path: system/bbkemu/T800/sec2_engine.bin
+    system: bbk-t800
+    required: true
+    min_size: 1
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T800 reading engine overlay"
+    note: >-
+      Read whole at start and copied into SDRAM when the kernel loads
+      the reading engine. An empty file is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:207, crates/bbkemu-core/src/firmware.rs:234-258, crates/bbkemu-core/src/firmware/layout.rs:67-80, crates/bbkemu-core/src/firmware/layout.rs:101, crates/bbkemu-core/src/bbk9588/hle.rs:781-800"
+
+  - name: disk_a.img
+    path: bbkemu/T800/disk_a.img
+    standalone_path: system/bbkemu/T800/disk_a.img
+    system: bbk-t800
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T800 book volume 0, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T800/disk_a.img as volume 0 of the pen
+      and read by 512-byte sectors. Writes go to disk_a.img.overlay in
+      the save directory. Without the file the volume starts blank. The
+      standalone --import-book and --list-books options work on this
+      volume.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725, crates/bbkemu/src/books.rs:201-222"
+
+  - name: disk_res.img
+    path: bbkemu/T800/disk_res.img
+    standalone_path: system/bbkemu/T800/disk_res.img
+    system: bbk-t800
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T800 book volume 1, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T800/disk_res.img as volume 1 of the
+      pen and read by 512-byte sectors. Writes go to
+      disk_res.img.overlay in the save directory. Without the file the
+      volume starts blank.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725"
+
+  - name: disk_hide.img
+    path: bbkemu/T800/disk_hide.img
+    standalone_path: system/bbkemu/T800/disk_hide.img
+    system: bbk-t800
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T800 book volume 2, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T800/disk_hide.img as volume 2 of the
+      pen and read by 512-byte sectors. Writes go to
+      disk_hide.img.overlay in the save directory. Without the file the
+      volume starts blank.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725"
+
+  - name: disk_3.img
+    path: bbkemu/T800/disk_3.img
+    standalone_path: system/bbkemu/T800/disk_3.img
+    system: bbk-t800
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T800 book volume 3, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T800/disk_3.img as volume 3 of the pen
+      and read by 512-byte sectors. Writes go to disk_3.img.overlay in
+      the save directory. Without the file the volume starts blank.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725"
+
+  - name: sec0_kernel.bin
+    path: bbkemu/T900/sec0_kernel.bin
+    standalone_path: system/bbkemu/T900/sec0_kernel.bin
+    system: bbk-t900
+    required: true
+    size: 6757888
+    crc32: "bc4dacbf"
+    validation: [size, crc32]
+    description: "T900 linked OS kernel"
+    note: >-
+      Read whole from {system}/bbkemu/T900/sec0_kernel.bin and started
+      at 0x80004000. The code accepts one build only, by size and
+      CRC-32.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:203, crates/bbkemu-core/src/firmware.rs:234-258, crates/bbkemu-core/src/firmware/layout.rs:67-80, crates/bbkemu-core/src/bbk9588/machine.rs:25-26, crates/bbkemu-core/src/bbk9588/machine.rs:116-128, crates/bbkemu-core/src/machine.rs:278-284"
+
+  - name: sec1_mplayer.bin
+    path: bbkemu/T900/sec1_mplayer.bin
+    standalone_path: system/bbkemu/T900/sec1_mplayer.bin
+    system: bbk-t900
+    required: true
+    min_size: 1
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T900 media player overlay"
+    note: >-
+      Read whole at start and copied into SDRAM when the kernel loads
+      the media player. An empty file is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:205, crates/bbkemu-core/src/firmware.rs:234-258, crates/bbkemu-core/src/firmware/layout.rs:67-80, crates/bbkemu-core/src/firmware/layout.rs:101, crates/bbkemu-core/src/bbk9588/hle.rs:781-800"
+
+  - name: sec2_engine.bin
+    path: bbkemu/T900/sec2_engine.bin
+    standalone_path: system/bbkemu/T900/sec2_engine.bin
+    system: bbk-t900
+    required: true
+    min_size: 1
+    validation: [size]
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T900 reading engine overlay"
+    note: >-
+      Read whole at start and copied into SDRAM when the kernel loads
+      the reading engine. An empty file is refused.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:207, crates/bbkemu-core/src/firmware.rs:234-258, crates/bbkemu-core/src/firmware/layout.rs:67-80, crates/bbkemu-core/src/firmware/layout.rs:101, crates/bbkemu-core/src/bbk9588/hle.rs:781-800"
+
+  - name: disk_a.img
+    path: bbkemu/T900/disk_a.img
+    standalone_path: system/bbkemu/T900/disk_a.img
+    system: bbk-t900
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T900 book volume 0, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T900/disk_a.img as volume 0 of the pen
+      and read by 512-byte sectors. Writes go to disk_a.img.overlay in
+      the save directory. Without the file the volume starts blank. The
+      standalone --import-book and --list-books options work on this
+      volume.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725, crates/bbkemu/src/books.rs:201-222"
+
+  - name: disk_res.img
+    path: bbkemu/T900/disk_res.img
+    standalone_path: system/bbkemu/T900/disk_res.img
+    system: bbk-t900
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T900 book volume 1, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T900/disk_res.img as volume 1 of the
+      pen and read by 512-byte sectors. Writes go to
+      disk_res.img.overlay in the save directory. Without the file the
+      volume starts blank.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725"
+
+  - name: disk_hide.img
+    path: bbkemu/T900/disk_hide.img
+    standalone_path: system/bbkemu/T900/disk_hide.img
+    system: bbk-t900
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T900 book volume 2, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T900/disk_hide.img as volume 2 of the
+      pen and read by 512-byte sectors. Writes go to
+      disk_hide.img.overlay in the save directory. Without the file the
+      volume starts blank.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725"
+
+  - name: disk_3.img
+    path: bbkemu/T900/disk_3.img
+    standalone_path: system/bbkemu/T900/disk_3.img
+    system: bbk-t900
+    required: false
+    unsourceable: "firmware image the collection does not hold, and a same-named image of another model must not stand in"
+    description: "T900 book volume 3, raw FAT16 image"
+    note: >-
+      Opened from {system}/bbkemu/T900/disk_3.img as volume 3 of the pen
+      and read by 512-byte sectors. Writes go to disk_3.img.overlay in
+      the save directory. Without the file the volume starts blank.
+    source_ref: "crates/bbkemu-core/src/firmware.rs:278-290, crates/bbkemu-core/src/firmware/layout.rs:78, crates/bbkemu-core/src/bbk9588/hle.rs:112, crates/bbkemu-core/src/bbk9588/hle.rs:157-166, crates/bbkemu-core/src/bbk9588/hle.rs:707-725"
 
 platform_details:
   memory_map:
-    source_ref: "crates/bbkemu-core/src/memory.rs:377-398"
+    source_ref: "crates/bbkemu-core/src/memory.rs:405-432"
     note: |
-      Physical space seen through sixteen 4 KiB bank registers: RAM below
-      0x8000, 2 MiB flash at 0x200000, 8.BIN at 0x800000, E.BIN at
+      A-series physical space seen through sixteen 4 KiB bank registers: RAM
+      below 0x8000, 2 MiB flash at 0x200000, 4.BIN at 0x400000 in four
+      banks, 8.BIN at 0x800000, the speech window at 0xA00000 and E.BIN at
       0xE00000. Reads outside a loaded image return 0x00, and ROM windows
       ignore writes.

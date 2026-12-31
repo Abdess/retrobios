@@ -3,10 +3,10 @@ type: standalone + libretro
 core_classification: official_port
 source: "https://git.libretro.com/libretro/wqxemu"
 upstream: "https://github.com/AloysHF/WQXEmu"
-profiled_date: "2026-11-09"
-source_commit: "44f492cfac4c47e9e2470144c972264779c5f9bf"
-upstream_commit: "44f492cfac4c47e9e2470144c972264779c5f9bf"
-core_version: "0.1.0"
+profiled_date: "2026-12-31"
+source_commit: "a75d431b6a58a18f185a4a4ba7daac538c317cc5"
+upstream_commit: "a75d431b6a58a18f185a4a4ba7daac538c317cc5"
+core_version: "0.2.0"
 version_basis:
   kind: file
   path: "Cargo.toml"
@@ -29,17 +29,21 @@ notes: |
   git.libretro.com repository is a mirror of the GitHub one at the same
   commit, and the buildbot consumes its .gitlab-ci.yml.
 
-  The core takes no content. retro_load_game ignores the game info it
-  is given and starts the machine, supports_no_game being set
-  (crates/wqxemu-libretro/src/lib.rs:776-793,
-  crates/wqxemu-libretro/src/lib.rs:608-612). The model comes from the
+  The core starts without content, supports_no_game being set
+  (crates/wqxemu-libretro/src/lib.rs:659-663). A .bin application, or a
+  tokenized .bas program on the NC1020, is installed into the in-memory
+  NOR flash of a separate session. The NC2000 and NC3000 refuse content,
+  and the Emscripten build ignores it
+  (crates/wqxemu-libretro/src/lib.rs:483-518,
+  crates/wqxemu-libretro/src/lib.rs:892-908,
+  crates/wqxemu-libretro/src/lib.rs:963-971). The model comes from the
   wqxemu_model core option, NC1020 when unset
-  (crates/wqxemu-libretro/src/lib.rs:325-345,
-  crates/wqxemu-libretro/src/lib.rs:1111-1129).
+  (crates/wqxemu-libretro/src/lib.rs:349-369,
+  crates/wqxemu-libretro/src/lib.rs:1291-1311).
 
   The firmware set is read from {system}/wqxemu/<model>/
-  (crates/wqxemu-libretro/src/lib.rs:310-323,
-  crates/wqxemu-libretro/src/lib.rs:389-407). The folder names and file
+  (crates/wqxemu-libretro/src/lib.rs:334-347,
+  crates/wqxemu-libretro/src/lib.rs:413-431). The folder names and file
   names are fixed and compared byte for byte against the directory
   entries, so a folder or file that differs only in case is not found
   (crates/wqxemu-core/src/machine.rs:111-131, model names in
@@ -53,43 +57,49 @@ notes: |
   missing required file fails the start with a message listing every
   missing name (crates/wqxemu-core/src/machine.rs:153-175,
   crates/wqxemu-core/src/machine.rs:196-204), shown by the core before
-  retro_load_game returns false (crates/wqxemu-libretro/src/lib.rs:787-793).
+  retro_load_game returns false (crates/wqxemu-libretro/src/lib.rs:884-890).
   Other files in the folder are ignored.
 
   The Emscripten build used by EmulatorJS reads the same layout from the
   root of the extracted firmware archive, and there the model is the only
   wqxemu/<model>/ folder the archive holds. Several model folders stop
-  the start (crates/wqxemu-libretro/src/lib.rs:347-387).
+  the start (crates/wqxemu-libretro/src/lib.rs:371-411).
 
   Each machine reads its files whole with std::fs::read and checks their
   size only: a ROM or NOR image must be at least as large as the window
   it fills, the PC1000 ROM must be exactly 12 MiB or 16 MiB, and NAND
   images are copied without any check. A file that fails the check makes
   Emulator::new fail and retro_load_game returns false with the loader's
-  message (crates/wqxemu-libretro/src/lib.rs:806-812). No hash is
+  message (crates/wqxemu-libretro/src/lib.rs:921-927). No hash is
   verified.
 
   The firmware files are never written. The writable flash, NAND, RAM
   and peripheral state of a session is serialized to
-  {save}/<model>/<fingerprint>.wqxs, a gzip file the core creates on
-  unload and reloads at the next start of the same model and firmware
-  set (crates/wqxemu-libretro/src/lib.rs:441-467,
-  crates/wqxemu-libretro/src/lib.rs:814-842,
-  crates/wqxemu-core/src/save.rs:46-96). The Emscripten build writes no
+  {save}/<model>/<fingerprint>.wqxs, or to
+  {save}/<model>/<fingerprint>/<application>.wqxs with content, a gzip
+  file the core creates on unload and reloads at the next start of the
+  same model, firmware set and application
+  (crates/wqxemu-libretro/src/lib.rs:465-474,
+  crates/wqxemu-libretro/src/lib.rs:520-544,
+  crates/wqxemu-libretro/src/lib.rs:938-973,
+  crates/wqxemu-core/src/save.rs:46-56,
+  crates/wqxemu-core/src/save.rs:58-96). The Emscripten build writes no
   session file. The fingerprint is an FNV-1a over the slot layout and
   the content of every file of the set
-  (crates/wqxemu-core/src/machine.rs:252-276). That file is created by
-  the core. retro_get_memory_data returns null for every memory id
-  (crates/wqxemu-libretro/src/lib.rs:1025-1032).
+  (crates/wqxemu-core/src/machine.rs:252-276). retro_get_memory_data
+  returns null for every memory id
+  (crates/wqxemu-libretro/src/lib.rs:1194-1201).
 
   The standalone binary reads the same wqxemu/<model>/ layout below
   --system-dir, ./system by default, and --model selects the machine,
-  nc1020 by default (crates/wqxemu/src/main.rs:27-42,
-  crates/wqxemu/src/main.rs:235-249). It keeps a session only in the file
-  named by --state-file (crates/wqxemu/src/main.rs:179-233). Its device
-  skin is drawn by code by default, or taken from include_bytes! PNGs
-  with --skin image (crates/wqxemu/src/main.rs:53-55,
-  crates/wqxemu/src/keypad.rs:72-91).
+  nc1020 by default (crates/wqxemu/src/main.rs:46-60,
+  crates/wqxemu/src/main.rs:258-267). It installs the application named on
+  its command line on any of the five models, .bas on the NC1020 and .lav
+  on the NC3000 only (crates/wqxemu/src/main.rs:291-312,
+  crates/wqxemu-core/src/application/mod.rs:62-82). It keeps a session
+  only in the file named by --state-file
+  (crates/wqxemu/src/main.rs:197-251). The device skin is drawn by code in
+  both frontends (crates/wqxemu-ui/src/lib.rs:65-76).
 
 files:
   - name: obj_lu.bin
@@ -105,7 +115,7 @@ files:
       is kept whole. Each 32 KiB bank is stored with its 16 KiB halves
       swapped and is swapped back on load, and the BBS pages are mapped
       from it.
-    source_ref: "source crates/wqxemu-core/src/machine.rs:65-72, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/nc1020.rs:61-98, source crates/wqxemu-core/src/memory.rs:24"
+    source_ref: "source crates/wqxemu-core/src/machine.rs:65-72, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/nc1020.rs:64-101, source crates/wqxemu-core/src/memory.rs:24"
 
   - name: nc1020.fls
     path: wqxemu/nc1020/nc1020.fls
@@ -120,7 +130,7 @@ files:
       1 MiB is used, with the same 16 KiB half swap as the ROM. Writes go
       to the in-memory copy and are persisted in the .wqxs session file,
       never to this file.
-    source_ref: "source crates/wqxemu-core/src/machine.rs:76-84, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/nc1020.rs:101-122, source crates/wqxemu-core/src/memory.rs:26"
+    source_ref: "source crates/wqxemu-core/src/machine.rs:76-84, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/nc1020.rs:104-125, source crates/wqxemu-core/src/memory.rs:26"
 
   - name: pc1000.rom
     path: wqxemu/pc1000/pc1000.rom
@@ -135,7 +145,7 @@ files:
       (the PC1000EMUX and Android layout, obj3 at 12 MiB with 8 to 12 MiB
       unused) is accepted. Any other size fails the loader. The volume
       tables are rebuilt for the layout found.
-    source_ref: "source crates/wqxemu-core/src/machine.rs:65-72, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/pc1000.rs:38-40, source crates/wqxemu-core/src/machines/pc1000.rs:236-283"
+    source_ref: "source crates/wqxemu-core/src/machine.rs:65-72, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/pc1000.rs:38-40, source crates/wqxemu-core/src/machines/pc1000.rs:245-290"
 
   - name: pc1000.nor
     path: wqxemu/pc1000/pc1000.nor
@@ -150,7 +160,7 @@ files:
       512 KiB is used. A dump stored with swapped 16 KiB halves is
       recognised by the info-block signature at bank 0 offset 0x4000 and
       unswapped.
-    source_ref: "source crates/wqxemu-core/src/machine.rs:76-84, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/pc1000.rs:42, source crates/wqxemu-core/src/machines/pc1000.rs:284-313"
+    source_ref: "source crates/wqxemu-core/src/machine.rs:76-84, source crates/wqxemu-core/src/machine.rs:178-183, source crates/wqxemu-core/src/machines/pc1000.rs:42, source crates/wqxemu-core/src/machines/pc1000.rs:291-320"
 
   - name: obj.bin
     path: wqxemu/cc800/obj.bin
@@ -232,7 +242,7 @@ files:
       order, no bank swap. The image must be at least 32 * 0x8000 bytes or the
       loader fails. Only the first 1 MiB is used. Bank 0 is the fixed
       BIOS page at 0xE000.
-    source_ref: "source crates/wqxemu-core/src/machine.rs:76-84, source crates/wqxemu-core/src/machine.rs:189-193, source crates/wqxemu-core/src/machines/nc3000.rs:23, source crates/wqxemu-core/src/machines/nc3000.rs:33, source crates/wqxemu-core/src/machines/nc3000.rs:272-284"
+    source_ref: "source crates/wqxemu-core/src/machine.rs:76-84, source crates/wqxemu-core/src/machine.rs:189-193, source crates/wqxemu-core/src/machines/nc3000.rs:23, source crates/wqxemu-core/src/machines/nc3000.rs:33, source crates/wqxemu-core/src/machines/nc3000.rs:271-283"
 
   - name: nc3000.nand
     path: wqxemu/nc3000/nc3000.nand
@@ -246,7 +256,7 @@ files:
       the 64-page first plane, up to 131072 pages of 512 data plus 16
       spare bytes. No size check: bytes beyond that are ignored and a
       shorter file leaves the remainder erased at 0xFF.
-    source_ref: "source crates/wqxemu-core/src/machine.rs:189-193, source crates/wqxemu-core/src/machines/nc3000.rs:25-29, source crates/wqxemu-core/src/machines/nc3000.rs:285-289, source crates/wqxemu-core/src/machines/nc3000.rs:336-340"
+    source_ref: "source crates/wqxemu-core/src/machine.rs:189-193, source crates/wqxemu-core/src/machines/nc3000.rs:25-29, source crates/wqxemu-core/src/machines/nc3000.rs:284-288, source crates/wqxemu-core/src/machines/nc3000.rs:335-339"
 
   - name: nc3000.nand0
     path: wqxemu/nc3000/nc3000.nand0
@@ -260,4 +270,4 @@ files:
       this model does not require it. Without it the core writes the
       marker "ggv nc3000" at offset 528 of an erased first plane and the
       machine boots the same way.
-    source_ref: "source crates/wqxemu-core/src/machine.rs:189-193, source crates/wqxemu-core/src/machines/nc3000.rs:27-31, source crates/wqxemu-core/src/machines/nc3000.rs:290-297, source crates/wqxemu-core/src/machines/nc3000.rs:342-350"
+    source_ref: "source crates/wqxemu-core/src/machine.rs:189-193, source crates/wqxemu-core/src/machines/nc3000.rs:27-31, source crates/wqxemu-core/src/machines/nc3000.rs:289-296, source crates/wqxemu-core/src/machines/nc3000.rs:341-349"

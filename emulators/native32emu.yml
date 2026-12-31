@@ -3,9 +3,9 @@ type: standalone + libretro
 core_classification: pure_libretro
 source: "https://github.com/AloysHF/Native32Emu"
 upstream: "https://github.com/AloysHF/Native32Emu"
-profiled_date: "2026-10-26"
-source_commit: "c9111273f97c67471358c8d9507a19c7cceb70f5"
-core_version: "1.4.0"
+profiled_date: "2026-12-31"
+source_commit: "7bea11d2dd601dce6b79ba9002180a36fe5ce903"
+core_version: "1.5.0"
 version_basis:
   kind: file
   path: "Cargo.toml"
@@ -32,12 +32,13 @@ notes: |
   crates/native32emu-core/src/des_constants.rs).
 
   A .zip package is extracted to a temporary directory
-  (crates/native32emu-core/src/archive_loader.rs:17-67) and booted from
+  (crates/native32emu-core/src/archive_loader.rs:13-67) and booted from
   the menu found at its root, FHUI.smf first, then NA32UI.smf. A package
   without a root menu boots its only .smf, or the one named like the
   archive (crates/native32emu-core/src/archive_loader.rs:11,
   crates/native32emu-core/src/archive_loader.rs:94-98,
-  crates/native32emu-core/src/archive_loader.rs:152-211). The Emscripten
+  crates/native32emu-core/src/archive_loader.rs:152-182,
+  crates/native32emu-core/src/archive_loader.rs:184-211). The Emscripten
   build receives the archive already extracted by EmulatorJS and switches to
   the root menu when one exists
   (crates/native32emu-libretro/src/libretro/api.rs:181-194,
