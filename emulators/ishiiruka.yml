@@ -170,6 +170,8 @@ files:
   - name: "nand.bin"
     path: null
     required: false
+    size: [553648128, 553649152]
+    validation: [size]
     hle_fallback: true
     mode: standalone
     note: "BootMii NAND backup. Can be imported to populate Wii NAND with channels, saves, system menu"

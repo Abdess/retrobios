@@ -354,6 +354,8 @@ files:
     path: null
     description: "BootMii NAND backup, imported through the NAND importer"
     required: false
+    size: [553648128, 553649152]
+    validation: [size]
     hle_fallback: true
     source_ref: "source Source/Core/DiscIO/NANDImporter.cpp:26-40, 42-57"
     note: >
