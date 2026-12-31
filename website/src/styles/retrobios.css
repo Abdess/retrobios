@@ -520,7 +520,7 @@ body:has(.rb-sys-file, .rb-file-entry) { --sl-content-width: var(--rb-grid-width
 	vertical-align: middle;
 }
 .rb-download:hover { background: var(--sl-color-accent-low); }
-/* The download beside a "Start with" file (site.ts startDownloads): the
+/* The download beside a "Start with" file (starlight.py start_downloads): the
    card's button, at the size of the line it sits in. */
 .sl-markdown-content a.rb-start-download {
 	display: inline-flex;

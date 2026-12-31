@@ -404,6 +404,38 @@ def search_field(key: str, words: list[str]) -> str:
     return f'\n<span data-pagefind-meta="{html.escape(f"{key}:{value}", quote=True)}" hidden></span>\n'
 
 
+_START_BLOCK = re.compile(r"^\*\*Start with\*\*(.*)$((?:\n+- .*)*)", re.M)
+_CARD_LINK = re.compile(r"\[`[^`]*`\]\(#([^)\s]+)\)")
+_CARD_DOWNLOAD = re.compile(
+    r'<h[34] id="([^"]+)"[^>]*>(?:(?!</h[34]>).)*?<a class="rb-download" (href="[^"]*" aria-label="[^"]*")')
+
+
+def start_downloads(body: str) -> str:
+    """The download of each file a "Start with" line names, beside its name.
+
+    A console's first file is the most downloaded of the site, and its card
+    is further down. The browser added the link once the page was drawn: on a
+    phone the line grew and moved the page under it (a layout shift of 0.157
+    on the PlayStation 2 page, over the 0.1 Google calls good). The link is
+    the card's own, never a second address.
+    """
+    downloads = dict(_CARD_DOWNLOAD.findall(body))
+
+    def beside(link: re.Match) -> str:
+        found = downloads.get(link[1])
+        if not found:
+            return link[0]
+        return f'{link[0]} <a class="rb-start-download" {found} data-pagefind-ignore>Download</a>'
+
+    def block(match: re.Match) -> str:
+        # "Start with the files of the machine:" names them in its list.
+        if _CARD_LINK.search(match[1]):
+            return f"**Start with**{_CARD_LINK.sub(beside, match[1])}{match[2]}"
+        return f"**Start with**{match[1]}{_CARD_LINK.sub(beside, match[2])}"
+
+    return _START_BLOCK.sub(block, body)
+
+
 def file_names_meta(body: str) -> str:
     """The names of the files a system page holds cards for, as a search
     field of the page. A page of 250 cards is long, and the search weighs a
@@ -565,6 +597,7 @@ def _page_body(rel: str, markdown: str, terms: dict[str, str], authored: dict,
     if rel.startswith("systems/"):
         from sitegen.runlinks import page_aliases
 
+        body = start_downloads(body)
         body += file_names_meta(body) + search_field("aliases", page_aliases(rel))
     consoles = field_words(authored.get("consoles"))
     body += search_field("consoles", consoles)

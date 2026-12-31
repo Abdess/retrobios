@@ -1229,30 +1229,6 @@ const filterFiles = () => {
 	}
 };
 
-// "Start with" names the file to get first and links its card, where the
-// download is. A console's first file is the most downloaded of the site
-// (the PS2's: 436 in three days): its download sits beside its name too,
-// the card's own link reused, never a second address.
-const startDownloads = () => {
-	for (const strong of document.querySelectorAll<HTMLElement>('.sl-markdown-content strong')) {
-		if (strong.textContent?.trim() !== 'Start with') continue;
-		const block = strong.closest('p')?.nextElementSibling?.matches('ul') && !strong.closest('p')?.querySelector('a[href^="#sha1-"]')
-			? strong.closest('p')!.nextElementSibling!
-			: strong.closest('p');
-		for (const named of block?.querySelectorAll<HTMLAnchorElement>('a[href^="#sha1-"]') ?? []) {
-			const card = document.getElementById(named.hash.slice(1))?.closest('.rb-sys-file');
-			const source = card?.querySelector<HTMLAnchorElement>('a.rb-download');
-			if (!source || named.nextElementSibling?.classList.contains('rb-start-download')) continue;
-			const download = document.createElement('a');
-			download.className = 'rb-start-download';
-			download.href = source.href;
-			download.textContent = 'Download';
-			download.setAttribute('aria-label', source.getAttribute('aria-label') ?? 'Download');
-			named.after(' ', download);
-		}
-	}
-};
-
 // The GitHub page of a repository path typed under this site, or null.
 // The address is split before it is decoded, so an encoded slash stays in
 // its segment, and a segment that decodes to nothing, '.', '..' or a slash
@@ -1407,5 +1383,4 @@ filterFiles();
 osTabs();
 installPickers();
 showCurrentPage();
-startDownloads();
 notFound();

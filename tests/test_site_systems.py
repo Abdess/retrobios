@@ -50,6 +50,7 @@ from sitegen import consolecards
 from sitegen import decorate
 from sitegen import install as sitegen_install
 from sitegen import lookup
+from sitegen import starlight as sitestarlight
 from sitegen import startwith
 from sitegen import systempages
 from sitegen import systemsindex
@@ -175,6 +176,54 @@ class TheConsoleBiosComesFirst(unittest.TestCase):
         heading = page.index("## Saturn")
         self.assertLess(heading, page.index("**Start with**"))
         self.assertLess(page.index("**Start with**"), page.index('class="rb-sys-file"'))
+
+
+class ConsolesRankedByTheirReaders(unittest.TestCase):
+    """A manufacturer's title and description name first the consoles the
+    most emulators read a file of."""
+
+    def test_most_read_first(self):
+        consoles = {"PC-88": [{"sha1": "a"}], "PC Engine": [{"sha1": "b"}, {"sha1": "c"}], "PC-FX": [{"sha1": "d"}]}
+        consumers = types.SimpleNamespace(emulators={"a": {"one"}, "b": {"one", "two"}, "c": {"two"}})
+        ranked = systempages.consoles_by_readers("NEC", consoles, consumers)
+        self.assertEqual(ranked, ["PC Engine", "PC-88", "PC-FX"])
+        # A folder no emulator reads stays out of the title.
+        self.assertEqual(systempages.consoles_by_readers("NEC", consoles, consumers, for_title=True), ranked[:2])
+        self.assertEqual(systempages.consoles_by_readers("Arcade", consoles, consumers), [])
+
+
+class TheStartFileDownloadsFromItsLine(unittest.TestCase):
+    """The browser added the download beside the start file once the page was
+    drawn, and moved the page under it (a layout shift of 0.157)."""
+
+    CARD = ('<h3 id="sha1-{0}" class="rb-file-title" data-pagefind-weight="10"><code>{1}</code> '
+            '<span class="rb-badge">4 MB</span> <a class="rb-download" href="https://x/{1}" '
+            'aria-label="Download {1}" data-pagefind-ignore>Download</a></h3>\n')
+    LINK = ('<a class="rb-start-download" href="https://x/{0}" aria-label="Download {0}" '
+            'data-pagefind-ignore>Download</a>')
+
+    def cards(self) -> str:
+        return self.CARD.format("a" * 12, "a.bin") + self.CARD.format("b" * 12, "b.bin")
+
+    def test_the_line_carries_the_cards_download(self):
+        line = f"**Start with**: [`a.bin`](#sha1-{'a' * 12}).\n\n"
+        page = sitestarlight.start_downloads(line + self.cards())
+        self.assertTrue(page.startswith(line[:-3] + " " + self.LINK.format("a.bin") + ".\n"), page)
+
+    def test_a_list_under_the_line_carries_each(self):
+        page = sitestarlight.start_downloads(
+            f"**Start with** the files of the machine:\n\n- **One**: [`a.bin`](#sha1-{'a' * 12})\n"
+            f"- **Two**: [`b.bin`](#sha1-{'b' * 12})\n\n" + self.cards())
+        self.assertEqual(page.count("rb-start-download"), 2)
+        self.assertIn(self.LINK.format("b.bin"), page)
+
+    def test_a_file_with_no_card_here_gets_none(self):
+        line = f"**Start with**: [`c.bin`](#sha1-{'c' * 12}).\n\n"
+        self.assertEqual(sitestarlight.start_downloads(line + self.cards()), line + self.cards())
+
+    def test_the_browser_adds_nothing(self):
+        script = (REPO_ROOT / "website" / "src" / "scripts" / "site.ts").read_text(encoding="utf-8")
+        self.assertNotIn("rb-start-download", script)
 
 
 class ThePermalinkIsAnIcon(unittest.TestCase):
@@ -1028,8 +1077,13 @@ def _system_page(stem: str) -> str:
 
 
 def _start_line(text: str) -> str:
+    """The line as read, its download buttons left out."""
     match = re.search(r"^\*\*(Start with|No file needed)\*\*.*$", text, re.M)
-    return match[0] if match else ""
+    return _undownloaded(match[0]) if match else ""
+
+
+def _undownloaded(line: str) -> str:
+    return re.sub(r' <a class="rb-start-download".*?</a>', "", line)
 
 
 def _database() -> dict:
@@ -1341,7 +1395,7 @@ class EachFileDownloadsFromItsCard(unittest.TestCase):
         line = next(row for row in start.splitlines() if row.startswith("- **Apple II**: "))
         # The files to start with come before the first sentence ("MAME MESS
         # reads ... instead"), which names what other emulators read.
-        named = line.removeprefix("- **Apple II**: ").split(". ", 1)[0].rstrip(".")
+        named = _undownloaded(line).removeprefix("- **Apple II**: ").split(". ", 1)[0].rstrip(".")
         names = [part.strip() for part in named.split(", ")]
         self.assertTrue(names)
         for name in names:
