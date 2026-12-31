@@ -140,7 +140,6 @@ files:
     category: game_data
     system: rott
     required: false
-    unsourceable: "retail data the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "rott/rt_menu.c:1143, rott/rt_menu.c:1163-1213"
     note: "Episode The HUNT Begins in the episode menu of the registered game. Taken before huntbgin.rtl."
 
@@ -164,7 +163,6 @@ files:
     category: game_data
     system: rott
     required: false
-    unsourceable: "level pack the collection does not hold, and a same-named file of another game must not stand in"
     source_ref: "rott/rt_menu.c:1148, rott/rt_menu.c:1163-1213"
     note: "Episode Extreme ROTT in the episode menu of the registered game."
 

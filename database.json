@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:49:36Z",
-  "total_files": 23112,
-  "total_size": 18038072248,
+  "generated_at": "2026-12-31T12:10:36Z",
+  "total_files": 23114,
+  "total_size": 18038475322,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -984,6 +984,16 @@
       "crc32": "96bb414e",
       "adler32": "94e86977"
     },
+    "098885bbd9a649d47f0792f563b6ef217e099951": {
+      "path": "bios/Apogee/Rise of the Triad/EXTREME.RTL",
+      "name": "EXTREME.RTL",
+      "size": 282646,
+      "sha1": "098885bbd9a649d47f0792f563b6ef217e099951",
+      "md5": "576acd279638958127caaa4c677007b6",
+      "sha256": "bf6bddb70aeffffcdfbd80c375ddf628113d11d1e1468f69cd11b2a6aedd854d",
+      "crc32": "74d3eb57",
+      "adler32": "04668f32"
+    },
     "f0f530d700405ac75e3773b8f185568c787924e2": {
       "path": "bios/Apogee/Rise of the Triad/HUNTBGIN.RTC",
       "name": "HUNTBGIN.RTC",
@@ -1013,6 +1023,16 @@
       "sha256": "863212c2c9af490271f32487e333c44de71f4f368d93e887181d4f7d9525e893",
       "crc32": "7cef3fc2",
       "adler32": "63181b21"
+    },
+    "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b": {
+      "path": "bios/Apogee/Rise of the Triad/HUNTBGN2.RTL",
+      "name": "HUNTBGN2.RTL",
+      "size": 120428,
+      "sha1": "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b",
+      "md5": "647d67aac26094ba6f4ce0272edcdc9c",
+      "sha256": "194e477062a683e51f213ccecc46ec204f468ab69bf83f685522879b3aad2728",
+      "crc32": "23884ab1",
+      "adler32": "d9ddbecf"
     },
     "945f1c126de553cd6e11b9c40e9dd05a103ee25a": {
       "path": "bios/Apogee/Rise of the Triad/REMOTE1.RTS",
@@ -236846,9 +236866,11 @@
       "3eafe45253ef83669ac9c8476fa97de7": "4f89d2b24fd6d42ea82ddfcccfa87951b0b5d8d7",
       "f63eeeeb24c07f73b8fb4da56653e690": "19e693d5a210f1ab0c955f6ed59d2aef83429af0",
       "98f0584c244df06d13f367206445cb72": "bf23458d322ee4603af6be705a154740c972dac9",
+      "576acd279638958127caaa4c677007b6": "098885bbd9a649d47f0792f563b6ef217e099951",
       "4d90dec2da07a8eee1162efd3e23d98d": "f0f530d700405ac75e3773b8f185568c787924e2",
       "b9b0a3be46a4f7fccabb1c1e8cf5455f": "9a2bcd49a6a9710f95158edee5f3111baca0cea2",
       "37793500e3b1de2125a98604b69838e3": "faa232a2078c209c7d4ba125655a55213369c8de",
+      "647d67aac26094ba6f4ce0272edcdc9c": "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b",
       "190c69835af502e4d8f08ee733c3fcc5": "945f1c126de553cd6e11b9c40e9dd05a103ee25a",
       "c6618768730c75aec14316842f110d15": "b8663f4e178176830cf2a76544f17d358912a80d",
       "e6d453d8738e6df4f73df8c8051df3e8": "7060de104046736529c1e8a687a0dd7b84f8c51b",
@@ -260129,6 +260151,9 @@
       "NUKEM2.F5": [
         "bf23458d322ee4603af6be705a154740c972dac9"
       ],
+      "EXTREME.RTL": [
+        "098885bbd9a649d47f0792f563b6ef217e099951"
+      ],
       "HUNTBGIN.RTC": [
         "f0f530d700405ac75e3773b8f185568c787924e2"
       ],
@@ -260137,6 +260162,9 @@
       ],
       "HUNTBGIN.WAD": [
         "faa232a2078c209c7d4ba125655a55213369c8de"
+      ],
+      "HUNTBGN2.RTL": [
+        "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b"
       ],
       "REMOTE1.RTS": [
         "945f1c126de553cd6e11b9c40e9dd05a103ee25a"
@@ -325612,9 +325640,11 @@
       "5cbc97a6": "4f89d2b24fd6d42ea82ddfcccfa87951b0b5d8d7",
       "d5b8b979": "19e693d5a210f1ab0c955f6ed59d2aef83429af0",
       "96bb414e": "bf23458d322ee4603af6be705a154740c972dac9",
+      "74d3eb57": "098885bbd9a649d47f0792f563b6ef217e099951",
       "1f924274": "f0f530d700405ac75e3773b8f185568c787924e2",
       "45095e4c": "9a2bcd49a6a9710f95158edee5f3111baca0cea2",
       "7cef3fc2": "faa232a2078c209c7d4ba125655a55213369c8de",
+      "23884ab1": "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b",
       "ef6f48b7": "945f1c126de553cd6e11b9c40e9dd05a103ee25a",
       "b6598c90": "b8663f4e178176830cf2a76544f17d358912a80d",
       "b081df66": "7060de104046736529c1e8a687a0dd7b84f8c51b",
@@ -348725,9 +348755,11 @@
       "ed06be886a6a311c2fd3c890d2b3d6adacbf710b5c0e5d4d0b503038aad11343": "4f89d2b24fd6d42ea82ddfcccfa87951b0b5d8d7",
       "d628e685d04d84839c86ec7f6802451c4efe62cf748918ecc4e5460df7396bc1": "19e693d5a210f1ab0c955f6ed59d2aef83429af0",
       "fdad9a21240db893a3ce098c96de2ce80ee389b7ebb7193b5587f0611ea7aec3": "bf23458d322ee4603af6be705a154740c972dac9",
+      "bf6bddb70aeffffcdfbd80c375ddf628113d11d1e1468f69cd11b2a6aedd854d": "098885bbd9a649d47f0792f563b6ef217e099951",
       "a914e8c120d67801969582f44a4ba117f088904714ee6101c6d64a4a86f51146": "f0f530d700405ac75e3773b8f185568c787924e2",
       "96fd5f16735b75151a7a1878ad77b653883fb53f0462b5dd231f6e841a35bfee": "9a2bcd49a6a9710f95158edee5f3111baca0cea2",
       "863212c2c9af490271f32487e333c44de71f4f368d93e887181d4f7d9525e893": "faa232a2078c209c7d4ba125655a55213369c8de",
+      "194e477062a683e51f213ccecc46ec204f468ab69bf83f685522879b3aad2728": "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b",
       "7901e0102436b3d153a747e1d7b7fe18a4af113701e4dc9ba4764fb997d7d88b": "945f1c126de553cd6e11b9c40e9dd05a103ee25a",
       "6ecfd57f181355d5868e55cb912fa4ad4a3ad298f7eef36f3cfeebe377d2b80b": "b8663f4e178176830cf2a76544f17d358912a80d",
       "0d54ff735c060c55d54b8a22d0112af78a6465ce9c9aae4a865d207e5c8ff1e7": "7060de104046736529c1e8a687a0dd7b84f8c51b",
@@ -372337,6 +372369,12 @@
       "Duke Nukem II/NUKEM2.F5": [
         "bf23458d322ee4603af6be705a154740c972dac9"
       ],
+      "Apogee/Rise of the Triad/EXTREME.RTL": [
+        "098885bbd9a649d47f0792f563b6ef217e099951"
+      ],
+      "Rise of the Triad/EXTREME.RTL": [
+        "098885bbd9a649d47f0792f563b6ef217e099951"
+      ],
       "Apogee/Rise of the Triad/HUNTBGIN.RTC": [
         "f0f530d700405ac75e3773b8f185568c787924e2"
       ],
@@ -372354,6 +372392,12 @@
       ],
       "Rise of the Triad/HUNTBGIN.WAD": [
         "faa232a2078c209c7d4ba125655a55213369c8de"
+      ],
+      "Apogee/Rise of the Triad/HUNTBGN2.RTL": [
+        "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b"
+      ],
+      "Rise of the Triad/HUNTBGN2.RTL": [
+        "f9ffd9cde3ec5b7b44140731ce61e30d4ee1a68b"
       ],
       "Apogee/Rise of the Triad/REMOTE1.RTS": [
         "945f1c126de553cd6e11b9c40e9dd05a103ee25a"
