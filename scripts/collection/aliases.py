@@ -238,6 +238,10 @@ KNOWN_ALIAS_GROUPS = [
     ],
     # Arcade - FBNeo spectrum
     ["spectrum.zip", "fbneo/spectrum.zip", "spec48k.zip"],
+    # PC Engine CD system cards. FBNeo opens scdsys.zip, the name of its
+    # pce_scdsys driver without the prefix (PceGetZipName,
+    # src/burn/drv/pce/pce.cpp). RetroBat's list names the driver.
+    ["scdsys.zip", "pce_scdsys.zip"],
 ]
 
 

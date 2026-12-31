@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T10:45:19Z",
+  "generated_at": "2026-12-31T10:50:50Z",
   "total_files": 23065,
   "total_size": 17937262788,
   "bios_dir": "bios",
@@ -324809,6 +324809,9 @@
       ],
       "fbneo/spectrum.zip": [
         "e5403cb209cf0df473bf1251cade7e70f94644fb"
+      ],
+      "pce_scdsys.zip": [
+        "a01a6bd558e4433828d2d2167aecc736daf134ef"
       ]
     },
     "by_crc32": {
