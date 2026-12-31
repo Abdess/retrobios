@@ -19,7 +19,7 @@ systems:
   - ibm-pc
   - ibm-pcjr
   - tandy-1000
-  - pc-98
+  - nec-pc-98
 mode: standalone
 
 data_root:
@@ -341,7 +341,7 @@ files:
   - name: "FONT.ROM"
     description: "PC-98 character generator ROM, T98Tools layout"
     required: false
-    system: pc-98
+    system: nec-pc-98
     hle_fallback: true
     size: 288768
     validation: [size]
@@ -354,7 +354,7 @@ files:
   - name: "ANEX86.BMP"
     description: "PC-98 character generator, Anex86 bitmap"
     required: false
-    system: pc-98
+    system: nec-pc-98
     hle_fallback: true
     note: >
       2048 by 2048 monochrome Windows bitmap, biSize 40, one plane, one bit per
@@ -366,7 +366,7 @@ files:
   - name: "FREECG98.BMP"
     description: "PC-98 character generator, free generated bitmap"
     required: false
-    system: pc-98
+    system: nec-pc-98
     bundled: true
     sha1: "e00b77cabd5960646abc5dbce5568f121d37ae48"
     md5: "268affbc64edb845b5e4f3c8200629d6"
@@ -482,7 +482,7 @@ files:
     description: "PC-9801-26K/86 FM board BIOS"
     aliases: ["sound.rom", "sound26.rom"]
     required: false
-    system: pc-98
+    system: nec-pc-98
     hle_fallback: true
     load_from: working_directory
     min_size: 16384
@@ -501,7 +501,7 @@ files:
   - name: "2608_bd.wav"
     description: "YM2608 rhythm sample, bass drum"
     required: false
-    system: pc-98
+    system: nec-pc-98
     load_from: working_directory
     note: "Without it this rhythm voice is silent."
     source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:9, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
@@ -509,7 +509,7 @@ files:
   - name: "2608_sd.wav"
     description: "YM2608 rhythm sample, snare drum"
     required: false
-    system: pc-98
+    system: nec-pc-98
     load_from: working_directory
     note: "Without it this rhythm voice is silent."
     source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:10, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
@@ -517,7 +517,7 @@ files:
   - name: "2608_top.wav"
     description: "YM2608 rhythm sample, top cymbal"
     required: false
-    system: pc-98
+    system: nec-pc-98
     load_from: working_directory
     note: "Without it this rhythm voice is silent."
     source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:11, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
@@ -525,7 +525,7 @@ files:
   - name: "2608_hh.wav"
     description: "YM2608 rhythm sample, hi-hat"
     required: false
-    system: pc-98
+    system: nec-pc-98
     load_from: working_directory
     note: "Without it this rhythm voice is silent."
     source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:12, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
@@ -533,7 +533,7 @@ files:
   - name: "2608_tom.wav"
     description: "YM2608 rhythm sample, tom"
     required: false
-    system: pc-98
+    system: nec-pc-98
     load_from: working_directory
     note: "Without it this rhythm voice is silent."
     source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:13, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
@@ -541,7 +541,7 @@ files:
   - name: "2608_rim.wav"
     description: "YM2608 rhythm sample, rim shot"
     required: false
-    system: pc-98
+    system: nec-pc-98
     load_from: working_directory
     note: "Without it this rhythm voice is silent."
     source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:14, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
@@ -650,7 +650,7 @@ files:
   - name: "ITF.ROM"
     description: "PC-98 Initial Firmware Test BIOS"
     required: false
-    system: pc-98
+    system: nec-pc-98
     max_size: 32768
     validation: [size]
     note: >

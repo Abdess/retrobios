@@ -12,7 +12,7 @@ version_basis:
   pattern: 'AC_INIT\(Xnp2,([0-9][\w.+-]*)'
 display_name: "NEC - PC-98 (Neko Project II)"
 cores: [nekop2, meowpc98]
-systems: [pc-98]
+systems: [nec-pc-98]
 
 # Neko Project II (NP2) by Yui, ported to libretro by meepingsnesroms.
 # np2.yui.ne.jp now serves its host's invalid-URL page (checked 2026-10-19).

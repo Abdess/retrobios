@@ -13,7 +13,7 @@ version_basis:
   pattern: '#define\s+NP2VER_CORE\s+"([0-9][0-9.]*)"'
 display_name: "NEC - PC-98 (Neko Project II Kai)"
 cores: [np2kai]
-systems: [pc-98]
+systems: [nec-pc-98]
 
 # NP2kai is a PC-9801/9821 emulator by AZO234, enhanced fork of Neko Project II
 # by Yui (original site: np2.yui.ne.jp). All files load from
