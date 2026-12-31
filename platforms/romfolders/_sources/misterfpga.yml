@@ -8,7 +8,7 @@ params:
 sources:
   main:
     repo: https://github.com/MiSTer-devel/Main_MiSTer
-    commit: fc16ab87e32ba6d7ee86ac89c1e1554364ac4ef1
+    commit: 6d95c5373486cce30276e1cde9e04ccfe9aba66b
   dist:
     repo: https://github.com/MiSTer-devel/Distribution_MiSTer
     commit: ab7a78093e95ac61696559a3403204a92a16fa30
