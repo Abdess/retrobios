@@ -190,6 +190,33 @@ class SearchLists(unittest.TestCase):
             bind(cfg, ["~/.openMSX"], self.POOLS), {"share/systemroms": ("", "openmsx")}
         )
 
+    def test_of_two_entries_the_list_fills_the_fuller_one_wins(self) -> None:
+        # Batocera 44 declares one ColecoVision ROM below bios/Machines, for
+        # blueMSX, and keeps its openMSX ROMs in bios/openmsx.
+        cfg = config(self.filepool("Machines", 1), self.filepool("openmsx", 2))
+        cfg["systems"] = {
+            "coleco": {"files": [
+                {"name": "coleco.rom", "destination": "Machines/COL - ColecoVision/coleco.rom"},
+            ]},
+            "msx": {"files": [
+                {"name": "a.rom", "destination": "openmsx/a.rom"},
+                {"name": "b.rom", "destination": "openmsx/b.rom"},
+            ]},
+        }
+        self.assertEqual(
+            bind(cfg, ["~/.openMSX"], self.POOLS), {"share/systemroms": ("", "openmsx")}
+        )
+
+    def test_entries_filled_alike_give_the_first_one(self) -> None:
+        cfg = config(self.filepool("Machines", 1), self.filepool("openmsx", 2))
+        cfg["systems"] = {"msx": {"files": [
+            {"name": "a.rom", "destination": "Machines/a.rom"},
+            {"name": "b.rom", "destination": "openmsx/b.rom"},
+        ]}}
+        self.assertEqual(
+            bind(cfg, ["~/.openMSX"], self.POOLS), {"share/systemroms": ("", "Machines")}
+        )
+
     def test_without_the_pool_two_folders_give_nothing(self) -> None:
         cfg = config(self.filepool("Machines", 1), self.filepool("openmsx", 2))
         self.assertEqual(bind(cfg, ["~/.openMSX", "filepool"]), {})

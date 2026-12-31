@@ -128,8 +128,8 @@ class HandedDirectory:
     # The platform systems, by our ids, the record applies to. Empty when
     # the launcher hands the directory whatever the system.
     systems: frozenset[str] = frozenset()
-    # Whether the platform's own list declares files in the folder.
-    holds_declared: bool = False
+    # How many files the platform's own list declares in the folder.
+    holds_declared: int = 0
 
     def place(self) -> Place | None:
         """The folder as a place, None when it lies outside both roots."""
@@ -256,9 +256,9 @@ def handed_directories(
                             or _emulators_place(folder_in_emulators(part, config))
                         ),
                         systems=systems,
-                        holds_declared=bool(folder) and any(
-                            d.startswith(f"{(folder or '').lower()}/") for d in declared
-                        ),
+                        holds_declared=sum(
+                            d.startswith(f"{folder.lower()}/") for d in declared
+                        ) if folder else 0,
                     )
                     for emulator in record_emulators(record)
                 )
@@ -315,9 +315,15 @@ def folder_in_roms(directory: str, config: dict) -> str | None:
 
 
 def folder_in_root(directory: str, config: dict, root: str) -> str | None:
-    """A directory relative to an outer root's path, None outside it."""
+    """A directory relative to an outer root's path, None outside it.
+
+    The root itself is "": Batocera 44 hands shadPS4 its configs folder as
+    XDG_DATA_HOME, and the user folder is the one below it.
+    """
     roms = str((outer_layout(config, root) or {}).get("path") or "").rstrip("/")
     directory = directory.strip().rstrip("/")
+    if roms and directory == roms:
+        return ""
     if not roms or not directory.startswith(roms + "/"):
         return None
     rest = directory[len(roms) + 1:]
@@ -459,8 +465,9 @@ def _bind(
     A handle in ``pools`` names a list of directories the program searches
     one after the other: openMSX's filepool, XRoar's rompath. A file in any
     of them is read, so the pool gives one: the directory the platform's own
-    list already fills (Batocera's bios/openmsx beside bios/Machines), else
-    the first of the BIOS tree, else the first a pack can fill. A list that
+    list fills the most (Batocera's bios/openmsx beside bios/Machines, where
+    its list keeps one ColecoVision ROM), else the first of the BIOS tree,
+    else the first a pack can fill. A list that
     already holds the folder the layout's files take without the launcher
     keeps them there: KNULLI starts MAME with `-rompath`
     <romDirname>;/userdata/bios/mame;/userdata/bios, and the sets at the BIOS
@@ -469,7 +476,7 @@ def _bind(
     samples/ through other settings.
     """
     found: dict[str, set[Place]] = {}
-    pooled: dict[str, list[tuple[bool, Place]]] = {}
+    pooled: dict[str, list[tuple[int, Place]]] = {}
     for record in records:
         for handle in record.handles:
             if handle in pools:
@@ -501,10 +508,11 @@ def _bind(
                     found.setdefault(rest, set()).add(place)
     for sub, entries in pooled.items():
         # The folder the files already take, else the directory the
-        # platform's own list fills, else the first of the BIOS tree, else
-        # the first a pack fills.
+        # platform's own list fills the most, else the first of the BIOS
+        # tree, else the first a pack fills.
         unmoved = [p for _held, p in entries if p == (BIOS_TREE, sub)]
-        filled = [p for held, p in entries if held]
+        most = max(held for held, _p in entries)
+        filled = [p for held, p in entries if held and held == most]
         in_bios = [p for _held, p in entries if p[0] == BIOS_TREE]
         chosen = (unmoved or filled or in_bios or [p for _h, p in entries])[0]
         found.setdefault(sub or SEARCHED_FILES, set()).add(chosen)

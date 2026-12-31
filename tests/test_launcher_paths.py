@@ -142,6 +142,32 @@ class AVariableADeclaredFolderIsSpelledFrom(unittest.TestCase):
         self.assertEqual(found, {"": ("", "data/emu")})
 
 
+class TheConfigsFolderHandedWhole(unittest.TestCase):
+    """Batocera 44 starts shadPS4 with XDG_DATA_HOME set to the configs
+    folder itself: the user folder is configs/shadPS4."""
+
+    CONFIGS_ROOT = {"path": "/userdata/system/configs", "from_bios": "../system/configs"}
+
+    def bindings(self, search_dir: str) -> dict:
+        record = {"emulator": "emu", "build": "standalone", "kind": "passes_path",
+                  "names": [], "search_dir": search_dir,
+                  "passes_to": "environment XDG_DATA_HOME", "source_ref": "x.py:1"}
+        config = {"base_destination": "bios", "standalone_cores": ["emu"],
+                  "launchers": [record], "configs_root": self.CONFIGS_ROOT}
+        return standalone_bindings({"emu"}, ["$XDG_DATA_HOME/Emu"], handed_directories(config, {}))
+
+    def test_the_root_itself_binds_the_folder_below_it(self):
+        self.assertEqual(self.bindings("/userdata/system/configs"), {"": ("configs", "Emu")})
+
+    def test_a_folder_of_the_root_still_binds_below_it(self):
+        self.assertEqual(
+            self.bindings("/userdata/system/configs/data"), {"": ("configs", "data/Emu")}
+        )
+
+    def test_a_folder_beside_the_root_stays_outside(self):
+        self.assertEqual(self.bindings("/userdata/system/configs2"), {"": ("outside", "")})
+
+
 class APortableUserFolder(unittest.TestCase):
     CITRON = """
         public override System.Diagnostics.ProcessStartInfo Generate(string system, string emulator, string core, string rom, string playersControllers, ScreenResolution resolution)
@@ -343,8 +369,9 @@ class OnlyWhatABoardBuildsIsRun(unittest.TestCase):
 
 
 class AUserFolderInTheConfigsFolder(unittest.TestCase):
-    """Batocera starts shadPS4 from /userdata/system/configs/shadps4, a folder
-    of the configs root its batoceraPaths builds (../system/configs)."""
+    """Batocera starts shadPS4 with XDG_DATA_HOME on /userdata/system/configs,
+    the configs root its paths module builds (../system/configs): the user
+    folder is configs/shadPS4 (shadps4.py:236, 248 at batocera-44)."""
 
     def test_the_sys_modules_go_below_the_configs_root(self):
         from model.profiles import load_emulator_profiles
@@ -363,8 +390,8 @@ class AUserFolderInTheConfigsFolder(unittest.TestCase):
             with self.subTest(platform=platform):
                 self.assertEqual(
                     {(f.get("root"), f["standalone_path"].rsplit("/", 1)[0]) for f in view["files"]},
-                    {("configs", "shadps4/user/sys_modules"), ("configs", "shadps4/user/fonts/font"),
-                     ("configs", "shadps4/user/fonts/font2")},
+                    {("configs", "shadPS4/sys_modules"), ("configs", "shadPS4/fonts/font"),
+                     ("configs", "shadPS4/fonts/font2")},
                 )
 
     def test_the_installer_follows_from_bios_to_the_configs_folder(self):
