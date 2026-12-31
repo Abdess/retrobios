@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T04:15:02Z",
-  "total_files": 22929,
-  "total_size": 17928426067,
+  "generated_at": "2026-12-31T10:30:27Z",
+  "total_files": 22935,
+  "total_size": 17928445469,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -144129,6 +144129,16 @@
       "crc32": "38b97ae3",
       "adler32": "6c6eac57"
     },
+    "002474c83daae96ff03a1104bb49be4ac08ef661": {
+      "path": "bios/Other/armsx2/.variants/armsx2_overrides.yaml.bb49e02d",
+      "name": "armsx2_overrides.yaml",
+      "size": 19062,
+      "sha1": "002474c83daae96ff03a1104bb49be4ac08ef661",
+      "md5": "bb49e02d9078cad73e29c1225c1d0182",
+      "sha256": "f52cba3eac88db89fbf7de2725136c7f7dbda40df9cc9417604d8789c26535af",
+      "crc32": "3e02c6e3",
+      "adler32": "2363cb66"
+    },
     "cf42e9d792747ccb06ff243672ed37b30db23def": {
       "path": "bios/Other/armsx2/AppBanner.svg",
       "name": "AppBanner.svg",
@@ -150675,6 +150685,56 @@
       "sha256": "72685b5ce6c7ea3e18e3e0d98be1a99de8197299ee15429687b27df614ec92b9",
       "crc32": "6e98cf0d",
       "adler32": "a6dcd189"
+    },
+    "599050ef6c1dfbaa6e3053ec659b548b591142dd": {
+      "path": "bios/Other/eka2l1/compat/101FD3DE.yml",
+      "name": "101FD3DE.yml",
+      "size": 59,
+      "sha1": "599050ef6c1dfbaa6e3053ec659b548b591142dd",
+      "md5": "d5ac874fd8fb0471f82636b2726ae219",
+      "sha256": "94230890f5b55d84bde901b4b8af313f16ea368aef16a362eb87021f5905d358",
+      "crc32": "69fb4ee3",
+      "adler32": "46561425"
+    },
+    "8530cc43fc100027644ce24481398d6367281694": {
+      "path": "bios/Other/eka2l1/compat/101FD3F5.yml",
+      "name": "101FD3F5.yml",
+      "size": 59,
+      "sha1": "8530cc43fc100027644ce24481398d6367281694",
+      "md5": "95faad37e49103117aaf675b48932c3c",
+      "sha256": "3017a3e582bfb4d5c7d752ace5f654f36835790c34e05430365644b48e5cc786",
+      "crc32": "d2904d7a",
+      "adler32": "3f8f1449"
+    },
+    "039a1a10c3511585904eedda4a2566913e20c2b4": {
+      "path": "bios/Other/eka2l1/compat/101FD3FD.yml",
+      "name": "101FD3FD.yml",
+      "size": 56,
+      "sha1": "039a1a10c3511585904eedda4a2566913e20c2b4",
+      "md5": "1e76fc9e663156dd08949fa5b2195d9a",
+      "sha256": "2f54ce0a6b73d1076888f3df53726eb1a2c768a464d11270b43c7f0432e0e978",
+      "crc32": "5c12b158",
+      "adler32": "16fd13b8"
+    },
+    "6eede04bf10fb927cc9ebb64ff632c8241c10cce": {
+      "path": "bios/Other/eka2l1/compat/101FD409.yml",
+      "name": "101FD409.yml",
+      "size": 44,
+      "sha1": "6eede04bf10fb927cc9ebb64ff632c8241c10cce",
+      "md5": "38f19907b755fce55af654c324162cae",
+      "sha256": "b894674279a54265bcb72e13bce05568d56e57894d8785e6faadc5b4a86a7154",
+      "crc32": "82eb3462",
+      "adler32": "1cec0da8"
+    },
+    "c1cd73c874f660a4feb06bd1464f5a3f527ac47d": {
+      "path": "bios/Other/eka2l1/compat/panicBlackList.json",
+      "name": "panicBlackList.json",
+      "size": 122,
+      "sha1": "c1cd73c874f660a4feb06bd1464f5a3f527ac47d",
+      "md5": "03afcfe1eef6898fc5f934c214437de6",
+      "sha256": "bdc75f86b58740538b356459e23a0b461462f35bcc63b988a03a9842d5001e68",
+      "crc32": "1552c708",
+      "adler32": "6dee1ce4"
     },
     "135b51b024575b5c8f6458704e2ea3c0d9c8ddad": {
       "path": "bios/Other/eka2l1/panic.json",
@@ -249041,6 +249101,7 @@
       "b36334d2c174c7516cdc36287a7f43d1": "7c2c6498724cb4117efff9ce0dc0069a2bb9b95c",
       "0b435bb09192a3a4582b1b5b16d3e808": "dd66f6c19da8709e9b0b590334e1d3ff15010fcb",
       "dc9fcf6525261cbac3e1d90ec0357d8f": "f6a785b3823462e2f906dffb241503686490a481",
+      "bb49e02d9078cad73e29c1225c1d0182": "002474c83daae96ff03a1104bb49be4ac08ef661",
       "9e841d4d44b56af842c67a0fcf009f84": "cf42e9d792747ccb06ff243672ed37b30db23def",
       "65e1739196c3163ec5e77f49eea118ae": "bd9262879f8a72ec610a9554b503d747194a0f49",
       "4981d3d22bda9c3d0791c13cb612e95d": "343f90558952049a0232faf6cf136fc2b8d4be84",
@@ -249695,6 +249756,11 @@
       "b6b6c03d8e793abf717f01172b04f7e1": "e1f0296ed8f9e912fbafa652c752af613a7e1111",
       "bae4cb62265d0212911e1c6fcd23de78": "bcc9fd3be24170eace44f3816ed52f128cb2248c",
       "50d796b124cbceddec441e726f4ed381": "fc916ff462b842983d4061d09230163ac4b38f16",
+      "d5ac874fd8fb0471f82636b2726ae219": "599050ef6c1dfbaa6e3053ec659b548b591142dd",
+      "95faad37e49103117aaf675b48932c3c": "8530cc43fc100027644ce24481398d6367281694",
+      "1e76fc9e663156dd08949fa5b2195d9a": "039a1a10c3511585904eedda4a2566913e20c2b4",
+      "38f19907b755fce55af654c324162cae": "6eede04bf10fb927cc9ebb64ff632c8241c10cce",
+      "03afcfe1eef6898fc5f934c214437de6": "c1cd73c874f660a4feb06bd1464f5a3f527ac47d",
       "f540e32977f46dada0a5a2be1fa36d80": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
       "6a31f6516da0816c937b9f6719986da5": "74218fe6387704336a92c7206ebfc890889d45b5",
       "c101b32115b609898dd69bb2f65a70f8": "c38239617660627cc9d4deea9bbc67fec16afe5f",
@@ -294695,6 +294761,10 @@
       "xf551-7.7.rom": [
         "f6a785b3823462e2f906dffb241503686490a481"
       ],
+      "armsx2_overrides.yaml": [
+        "002474c83daae96ff03a1104bb49be4ac08ef661",
+        "7dde3ae005090da1b892f9b7d7fd048bd1711289"
+      ],
       "AppBanner.svg": [
         "cf42e9d792747ccb06ff243672ed37b30db23def"
       ],
@@ -294719,9 +294789,6 @@
       ],
       "proverb.zip": [
         "65ae93ae9308be0f4a36fb401a82ebab57af531b"
-      ],
-      "armsx2_overrides.yaml": [
-        "7dde3ae005090da1b892f9b7d7fd048bd1711289"
       ],
       "back-icon.svg": [
         "9b754fe9c868225a922dd3e6fc2f9d447ff5442c"
@@ -296651,6 +296718,21 @@
       ],
       "dev.keys": [
         "fc916ff462b842983d4061d09230163ac4b38f16"
+      ],
+      "101FD3DE.yml": [
+        "599050ef6c1dfbaa6e3053ec659b548b591142dd"
+      ],
+      "101FD3F5.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "101FD3FD.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
+      "101FD409.yml": [
+        "6eede04bf10fb927cc9ebb64ff632c8241c10cce"
+      ],
+      "panicBlackList.json": [
+        "c1cd73c874f660a4feb06bd1464f5a3f527ac47d"
       ],
       "panic.json": [
         "135b51b024575b5c8f6458704e2ea3c0d9c8ddad"
@@ -316821,6 +316903,12 @@
       "Nhl_Blades_Of_Steel_99.png": [
         "224904cb0b90c484755adc3b8e1e5711c5f07439"
       ],
+      "101FD3F6.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "101FE1CA.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
       "msdash.xbe": [
         "4d8d6b1d3f7ace05cbaf03565382b0e6e40c706c"
       ],
@@ -317850,6 +317938,12 @@
       "tandy1000sl2.bin": [
         "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
       ],
+      "Tandy 1000 HX EEPROM": [
+        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
+      ],
+      "Tandy 1000 SL/2 EEPROM": [
+        "c04eca197b3a8b668f039ae80ac6e3b45b5d6ee6"
+      ],
       "[BIOS] LaserActive PAC-S10 (US) (v1.04).bin": [
         "aa811861f8874775075bd3f53008c8aaf59b07db"
       ],
@@ -318264,6 +318358,9 @@
       "cm32l_ctrl_1_02.rom": [
         "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
       ],
+      "mt32-roms/ctrl_cm32l_1_02.rom": [
+        "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
+      ],
       "mt32_control.rom": [
         "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
       ],
@@ -318271,6 +318368,9 @@
         "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
       ],
       "mt32_ctrl_1_07.rom": [
+        "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
+      ],
+      "mt32-roms/ctrl_mt32_1_07.rom": [
         "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
       ],
       "pcm_cm32l.rom": [
@@ -318282,10 +318382,16 @@
       "cm32l_pcm.rom": [
         "289cc298ad532b702461bfc738009d9ebe8025ea"
       ],
+      "mt32-roms/pcm_cm32l.rom": [
+        "289cc298ad532b702461bfc738009d9ebe8025ea"
+      ],
       "pcm_mt32.rom": [
         "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
       ],
       "mt32_pcm.rom": [
+        "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
+      ],
+      "mt32-roms/pcm_mt32.rom": [
         "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
       ],
       "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp": [
@@ -318695,6 +318801,9 @@
       ],
       "n88knj1.rom": [
         "82e11a177af6a5091dd67f50a2f4bafda84d6556"
+      ],
+      "sound26.rom": [
+        "34137c287c39c44300b04ee97c1e6459bb826b60"
       ],
       "iplrom.x1t": [
         "44620f57a25f0bcac2b57ca2b0f1ebad3bf305d3",
@@ -321609,6 +321718,9 @@
       "cm32ln_ctrl_1_00.rom": [
         "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
       ],
+      "mt32-roms/ctrl_cm32ln_1_00.rom": [
+        "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
+      ],
       "GeneralUser_GS.sf2": [
         "a00461dbea40093cb9ca1694de9c0ec7ca5650c1"
       ],
@@ -321627,6 +321739,9 @@
       "mt32_ctrl_1_04.rom": [
         "5a5cb5a77d7d55ee69657c2f870416daed52dea7"
       ],
+      "mt32-roms/ctrl_mt32_1_04.rom": [
+        "5a5cb5a77d7d55ee69657c2f870416daed52dea7"
+      ],
       "mt32_ctrl_1_04_a.rom": [
         "9cd4858014c4e8a9dff96053f784bfaac1092a2e"
       ],
@@ -321636,6 +321751,9 @@
       "mt32_ctrl_1_05.rom": [
         "e17a3a6d265bf1fa150312061134293d2b58288c"
       ],
+      "mt32-roms/ctrl_mt32_1_05.rom": [
+        "e17a3a6d265bf1fa150312061134293d2b58288c"
+      ],
       "mt32_ctrl_1_05_a.rom": [
         "57a09d80d2f7ca5b9734edbe9645e6e700f83701"
       ],
@@ -321643,6 +321761,9 @@
         "52e3c6666db9ef962591a8ee99be0cde17f3a6b6"
       ],
       "mt32_ctrl_1_06.rom": [
+        "a553481f4e2794c10cfe597fef154eef0d8257de"
+      ],
+      "mt32-roms/ctrl_mt32_1_06.rom": [
         "a553481f4e2794c10cfe597fef154eef0d8257de"
       ],
       "mt32_ctrl_1_06_a.rom": [
@@ -321660,6 +321781,9 @@
       "mt32_ctrl_bluer.rom": [
         "7b8c2a5ddb42fd0732e2f22b3340dcf5360edf92"
       ],
+      "mt32-roms/ctrl_mt32_bluer.rom": [
+        "7b8c2a5ddb42fd0732e2f22b3340dcf5360edf92"
+      ],
       "mt32_ctrl_bluer_a.rom": [
         "11a6ae5d8b6ee328b371af7f1e40b82125aa6b4d"
       ],
@@ -321669,16 +321793,31 @@
       "mt32_ctrl_2_03.rom": [
         "5837064c9df4741a55f7c4d8787ac158dff2d3ce"
       ],
+      "mt32-roms/ctrl_mt32_2_03.rom": [
+        "5837064c9df4741a55f7c4d8787ac158dff2d3ce"
+      ],
       "mt32_ctrl_2_04.rom": [
+        "2c16432b6c73dd2a3947cba950a0f4c19d6180eb"
+      ],
+      "mt32-roms/ctrl_mt32_2_04.rom": [
         "2c16432b6c73dd2a3947cba950a0f4c19d6180eb"
       ],
       "mt32_ctrl_2_06.rom": [
         "2869cf4c235d671668cfcb62415e2ce8323ad4ed"
       ],
+      "mt32-roms/ctrl_mt32_2_06.rom": [
+        "2869cf4c235d671668cfcb62415e2ce8323ad4ed"
+      ],
       "mt32_ctrl_2_07.rom": [
         "47b52adefedaec475c925e54340e37673c11707c"
       ],
+      "mt32-roms/ctrl_mt32_2_07.rom": [
+        "47b52adefedaec475c925e54340e37673c11707c"
+      ],
       "cm32l_ctrl_1_00.rom": [
+        "73683d585cd6948cc19547942ca0e14a0319456d"
+      ],
+      "mt32-roms/ctrl_cm32l_1_00.rom": [
         "73683d585cd6948cc19547942ca0e14a0319456d"
       ],
       "mt32_pcm_l.rom": [
@@ -322108,6 +322247,60 @@
       "fpr-23887.bin": [
         "a13cf9c5cdfe8605d82150b7573652f419b30197",
         "77197fba2781ed1d81402c48bd743adb26d3161a"
+      ],
+      "NVR: Amstrad PC1512": [
+        "0a0aa1d359a169e78e5ae90175300d7bafc17e41"
+      ],
+      "NVR: Amstrad PC1640": [
+        "a40a26e51deec0778cae49e8968a9187d3499ff3"
+      ],
+      "NVR: Amstrad PC2086": [
+        "91000555df532e02045d025946093851ab87d8e1"
+      ],
+      "NVR: Amstrad PC3086": [
+        "0d4b54355a91c9afcb29a878ee5d44148fe00af1"
+      ],
+      "NVR: IBM AT": [
+        "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
+      ],
+      "NVR: IBM XT model 286": [
+        "29fb95bcece4ce5b8e788aa56c8907fb5cdf4df8"
+      ],
+      "NVR: IBM PS/1 model 2011": [
+        "646c2472ff4e8868edce64847ad35d71dadbb917"
+      ],
+      "NVR: Commodore PC 30 III": [
+        "794a7326135babe43032fce8867cdd0905aaabf4"
+      ],
+      "NVR: AMI 286": [
+        "8cb73c584f366e9aaae1200002b428189f8ba31a"
+      ],
+      "NVR: Dell System 200": [
+        "191e2bdad95437b275acfc6c12012484e427b525"
+      ],
+      "NVR: Compaq Deskpro 386": [
+        "43184ffd8cad9a5b466edbb758e79723141d7178"
+      ],
+      "NVR: Acer 386SX": [
+        "2377b1dfb00a9d84420aff88b5886520e3f7664b"
+      ],
+      "NVR: Amstrad MegaPC": [
+        "61e0b51461ea2dd53a607133a59311f21a92aa09"
+      ],
+      "NVR: AMI 386": [
+        "cb95a656e3b4b70806ee997dfa18b1240f8ff33b"
+      ],
+      "NVR: AMI 486": [
+        "5c5d57315515f032197d7f7070f1d2a87d1842c1"
+      ],
+      "NVR: AMI WinBIOS 486": [
+        "be736634b81595b3ca072bc097a4cfc365d7ce7c"
+      ],
+      "NVR: HOT-433 PCI 486": [
+        "456564a48e4988b3aa154e019c298308aeabda03"
+      ],
+      "AdLib Gold EEPROM": [
+        "e3b28842515140c82e2e897a53ad39333ed9512c"
       ],
       "apple2e_unenh.rom": [
         "61fa9254628e5bb7236fb474006116d67684d747"
@@ -336911,6 +337104,7 @@
       "0e117428": "7c2c6498724cb4117efff9ce0dc0069a2bb9b95c",
       "37dda8b1": "dd66f6c19da8709e9b0b590334e1d3ff15010fcb",
       "38b97ae3": "f6a785b3823462e2f906dffb241503686490a481",
+      "3e02c6e3": "002474c83daae96ff03a1104bb49be4ac08ef661",
       "7746f82f": "cf42e9d792747ccb06ff243672ed37b30db23def",
       "1094a89e": "bd9262879f8a72ec610a9554b503d747194a0f49",
       "a5b357e6": "343f90558952049a0232faf6cf136fc2b8d4be84",
@@ -337565,6 +337759,11 @@
       "d4365678": "e1f0296ed8f9e912fbafa652c752af613a7e1111",
       "e9021e6f": "bcc9fd3be24170eace44f3816ed52f128cb2248c",
       "6e98cf0d": "fc916ff462b842983d4061d09230163ac4b38f16",
+      "69fb4ee3": "599050ef6c1dfbaa6e3053ec659b548b591142dd",
+      "d2904d7a": "8530cc43fc100027644ce24481398d6367281694",
+      "5c12b158": "039a1a10c3511585904eedda4a2566913e20c2b4",
+      "82eb3462": "6eede04bf10fb927cc9ebb64ff632c8241c10cce",
+      "1552c708": "c1cd73c874f660a4feb06bd1464f5a3f527ac47d",
       "f2fe0559": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
       "9d9f6029": "74218fe6387704336a92c7206ebfc890889d45b5",
       "0ee41813": "c38239617660627cc9d4deea9bbc67fec16afe5f",
@@ -359841,6 +360040,7 @@
       "8c9005be4ac64cabb0f512ba10bb3def379b3decad3888b9f4477e564594cb7d": "7c2c6498724cb4117efff9ce0dc0069a2bb9b95c",
       "3beba09626987328cc9443b2aeab6b6d2b47df00cdd026235f4b335b651e173d": "dd66f6c19da8709e9b0b590334e1d3ff15010fcb",
       "c9622eaca687ac26dbb4be19ed209cff5762bf67858c4cb49ea0e3d96a85d9f2": "f6a785b3823462e2f906dffb241503686490a481",
+      "f52cba3eac88db89fbf7de2725136c7f7dbda40df9cc9417604d8789c26535af": "002474c83daae96ff03a1104bb49be4ac08ef661",
       "4bb22e528622898ca5afdb01e2d9190449f1ed0c7b82d56c6e5074553ed4fa27": "cf42e9d792747ccb06ff243672ed37b30db23def",
       "c217cc125856b0ee9776208b8e0bf5f1a4f04561ff2fa644f690518f87f55942": "bd9262879f8a72ec610a9554b503d747194a0f49",
       "1ca0775b9dc92d8d959cd06dd773e2d4dacc97301ad81e6b5aa02cd5e7233a27": "343f90558952049a0232faf6cf136fc2b8d4be84",
@@ -360495,6 +360695,11 @@
       "2e131823861483b966f87ca23063ba6f3c0cecf9ac5d785d71ed1710dab477d5": "e1f0296ed8f9e912fbafa652c752af613a7e1111",
       "a69264226312f584caf43343d27f0d38213d4fb01758ca01880f509c98fbeb29": "bcc9fd3be24170eace44f3816ed52f128cb2248c",
       "72685b5ce6c7ea3e18e3e0d98be1a99de8197299ee15429687b27df614ec92b9": "fc916ff462b842983d4061d09230163ac4b38f16",
+      "94230890f5b55d84bde901b4b8af313f16ea368aef16a362eb87021f5905d358": "599050ef6c1dfbaa6e3053ec659b548b591142dd",
+      "3017a3e582bfb4d5c7d752ace5f654f36835790c34e05430365644b48e5cc786": "8530cc43fc100027644ce24481398d6367281694",
+      "2f54ce0a6b73d1076888f3df53726eb1a2c768a464d11270b43c7f0432e0e978": "039a1a10c3511585904eedda4a2566913e20c2b4",
+      "b894674279a54265bcb72e13bce05568d56e57894d8785e6faadc5b4a86a7154": "6eede04bf10fb927cc9ebb64ff632c8241c10cce",
+      "bdc75f86b58740538b356459e23a0b461462f35bcc63b988a03a9842d5001e68": "c1cd73c874f660a4feb06bd1464f5a3f527ac47d",
       "c43d94ed236a36a83dd3f150bbd6f75cc5b5616408ba26391fc021bf7876c91a": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
       "436c86d2da912d0929aa3343297c415bd080951018604eb40c65ed52b8cece56": "74218fe6387704336a92c7206ebfc890889d45b5",
       "ca60f6263eabc187ba250c2ff3843ba4b18f1447838a0cea3058152e5ba72060": "c38239617660627cc9d4deea9bbc67fec16afe5f",
@@ -544146,6 +544351,15 @@
       "altirra/xf551-7.7.rom": [
         "f6a785b3823462e2f906dffb241503686490a481"
       ],
+      "Other/armsx2/.variants/armsx2_overrides.yaml.bb49e02d": [
+        "002474c83daae96ff03a1104bb49be4ac08ef661"
+      ],
+      "armsx2/.variants/armsx2_overrides.yaml.bb49e02d": [
+        "002474c83daae96ff03a1104bb49be4ac08ef661"
+      ],
+      ".variants/armsx2_overrides.yaml.bb49e02d": [
+        "002474c83daae96ff03a1104bb49be4ac08ef661"
+      ],
       "Other/armsx2/AppBanner.svg": [
         "cf42e9d792747ccb06ff243672ed37b30db23def"
       ],
@@ -551807,6 +552021,51 @@
       ],
       "switch/dev.keys": [
         "fc916ff462b842983d4061d09230163ac4b38f16"
+      ],
+      "Other/eka2l1/compat/101FD3DE.yml": [
+        "599050ef6c1dfbaa6e3053ec659b548b591142dd"
+      ],
+      "eka2l1/compat/101FD3DE.yml": [
+        "599050ef6c1dfbaa6e3053ec659b548b591142dd"
+      ],
+      "compat/101FD3DE.yml": [
+        "599050ef6c1dfbaa6e3053ec659b548b591142dd"
+      ],
+      "Other/eka2l1/compat/101FD3F5.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "eka2l1/compat/101FD3F5.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "compat/101FD3F5.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "Other/eka2l1/compat/101FD3FD.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
+      "eka2l1/compat/101FD3FD.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
+      "compat/101FD3FD.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
+      "Other/eka2l1/compat/101FD409.yml": [
+        "6eede04bf10fb927cc9ebb64ff632c8241c10cce"
+      ],
+      "eka2l1/compat/101FD409.yml": [
+        "6eede04bf10fb927cc9ebb64ff632c8241c10cce"
+      ],
+      "compat/101FD409.yml": [
+        "6eede04bf10fb927cc9ebb64ff632c8241c10cce"
+      ],
+      "Other/eka2l1/compat/panicBlackList.json": [
+        "c1cd73c874f660a4feb06bd1464f5a3f527ac47d"
+      ],
+      "eka2l1/compat/panicBlackList.json": [
+        "c1cd73c874f660a4feb06bd1464f5a3f527ac47d"
+      ],
+      "compat/panicBlackList.json": [
+        "c1cd73c874f660a4feb06bd1464f5a3f527ac47d"
       ],
       "Other/eka2l1/panic.json": [
         "135b51b024575b5c8f6458704e2ea3c0d9c8ddad"
@@ -673717,6 +673976,24 @@
       "Preview/Nhl_Blades_Of_Steel_99.png": [
         "224904cb0b90c484755adc3b8e1e5711c5f07439"
       ],
+      "Other/eka2l1/compat/101FD3F6.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "eka2l1/compat/101FD3F6.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "compat/101FD3F6.yml": [
+        "8530cc43fc100027644ce24481398d6367281694"
+      ],
+      "Other/eka2l1/compat/101FE1CA.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
+      "eka2l1/compat/101FE1CA.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
+      "compat/101FE1CA.yml": [
+        "039a1a10c3511585904eedda4a2566913e20c2b4"
+      ],
       "Other/hakux/C/msdash.xbe": [
         "4d8d6b1d3f7ace05cbaf03565382b0e6e40c706c"
       ],
@@ -692808,6 +693085,9 @@
       ],
       "sega_100a.bin": [
         "df94c5b4d47eb3cc404d88b33a8fda237eaf4720"
+      ],
+      "sound.rom": [
+        "34137c287c39c44300b04ee97c1e6459bb826b60"
       ],
       "vsaturn.bin": [
         "df94c5b4d47eb3cc404d88b33a8fda237eaf4720"
