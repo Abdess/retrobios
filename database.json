@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T12:26:29Z",
-  "total_files": 23119,
-  "total_size": 18336795194,
+  "generated_at": "2026-12-31T12:42:32Z",
+  "total_files": 23205,
+  "total_size": 18353850938,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -132850,6 +132850,16 @@
       "crc32": "b5506b0c",
       "adler32": "43928a95"
     },
+    "b4c9a06054cda5fd31311a79cc06e6f018cf828f": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/bruc100_2_firmware.rom.fea379d8",
+      "name": "bruc100_2_firmware.rom",
+      "size": 8192,
+      "sha1": "b4c9a06054cda5fd31311a79cc06e6f018cf828f",
+      "md5": "fea379d8df0bc977c5a39fec8bd2f5e4",
+      "sha256": "5196de67f193210f505582a5b16d4d9e8014ad4dfa8a31441723cb0c8b702aa2",
+      "crc32": "54d60863",
+      "adler32": "d882a102"
+    },
     "28b617abe15bfa07c0e33ef7382c62eca862830f": {
       "path": "bios/Microsoft/MSX/share/systemroms/.variants/carnivore2.rom.62baec3f",
       "name": "carnivore2.rom",
@@ -132896,6 +132906,16 @@
       "sha256": "0db133c5318df955b726b419afcae62af3ab1987d218eeea25705f966e41eb6c",
       "crc32": "ec1aca6e",
       "adler32": "5b171de2"
+    },
+    "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/fs-a1fm_firmware.rom.079f06e6",
+      "name": "fs-a1fm_firmware.rom",
+      "size": 1048576,
+      "sha1": "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5",
+      "md5": "079f06e6f9c22ca207e6bad8f4070ef3",
+      "sha256": "5a56c518a68e72c2dc97c1f647c5a10433343aa61886be919ab4e94d1eda700e",
+      "crc32": "8ce0ece7",
+      "adler32": "b1390379"
     },
     "4b84465c2faa802bfd5f772118c4d31f993f29d0": {
       "path": "bios/Microsoft/MSX/share/systemroms/.variants/fs-a1st_firmware.rom.2da883fa",
@@ -133078,6 +133098,16 @@
         }
       }
     },
+    "c5bfa85f7315fb11928b27a721a908c93b7d3fbf": {
+      "path": "bios/Microsoft/MSX/share/systemroms/2+FM cks-B414h.ROM",
+      "name": "2+FM cks-B414h.ROM",
+      "size": 65536,
+      "sha1": "c5bfa85f7315fb11928b27a721a908c93b7d3fbf",
+      "md5": "02d15d37fc02877824792d879d2b4669",
+      "sha256": "4d9e150beaea0f53cbc623589ee2b3767a04731ba7414909bd871c1886617adf",
+      "crc32": "dcb23dba",
+      "adler32": "70068cc4"
+    },
     "7e6a267e1a3e075dcdad3669b651b1050f6375ac": {
       "path": "bios/Microsoft/MSX/share/systemroms/7e6a267e/NMS8245SystemROM1.05.bin",
       "name": "NMS8245SystemROM1.05.bin",
@@ -133087,6 +133117,46 @@
       "sha256": "c1999293e69a4988356826662a4e3934085782255d65dba226605efa4b09f200",
       "crc32": "5c49db82",
       "adler32": "acdac5fd"
+    },
+    "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347": {
+      "path": "bios/Microsoft/MSX/share/systemroms/CPC-400S.U38",
+      "name": "CPC-400S.U38",
+      "size": 65536,
+      "sha1": "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347",
+      "md5": "7d295eebfc54310afdd253fe95600adc",
+      "sha256": "54c4527ac48552a29aa14685a0ba172312670b7cf36efbe846e2f5976377b5f5",
+      "crc32": "dbb0f26d",
+      "adler32": "efaeb5fb"
+    },
+    "6b640c1d8cbeda6ca7d6facd16a206b62e059eee": {
+      "path": "bios/Microsoft/MSX/share/systemroms/CPC-400S.U44",
+      "name": "CPC-400S.U44",
+      "size": 65536,
+      "sha1": "6b640c1d8cbeda6ca7d6facd16a206b62e059eee",
+      "md5": "6bf0f9697935ad2dc8567a234909700c",
+      "sha256": "85e545c9c382bbc91641b340bdaf12a54fb47013eec85f2e29b46c21ec2c1ea5",
+      "crc32": "5fdb493c",
+      "adler32": "3fd860be"
+    },
+    "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2": {
+      "path": "bios/Microsoft/MSX/share/systemroms/CPC64122.ROM",
+      "name": "CPC64122.ROM",
+      "size": 65536,
+      "sha1": "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2",
+      "md5": "cddb1dfc59986e674e209d57d68ffae0",
+      "sha256": "15d07f98a9161d045aa92af2b97586aa4889a17e9d8059c59da945933c65951f",
+      "crc32": "914dcad9",
+      "adler32": "9b9932de"
+    },
+    "9a62d7a5ccda974261f7c0600476d85e10deb99b": {
+      "path": "bios/Microsoft/MSX/share/systemroms/DA1024D0365R.rom",
+      "name": "DA1024D0365R.rom",
+      "size": 131072,
+      "sha1": "9a62d7a5ccda974261f7c0600476d85e10deb99b",
+      "md5": "9177517edf0fdc97c4886c4d80ce4716",
+      "sha256": "6a878a86b7b5e7e4eaae82e1df175d1eafb20f813fc7157ab6aff9506736b420",
+      "crc32": "64a53ec8",
+      "adler32": "6c298ac7"
     },
     "8ef4c1777db8a913fa4694204228c4af44077ffe": {
       "path": "bios/Microsoft/MSX/share/systemroms/ESPUNAPI_IO.rom",
@@ -133098,6 +133168,46 @@
       "crc32": "a33aaee5",
       "adler32": "15aeb3c6"
     },
+    "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ExpertTurbo_basic-bios2p.rom",
+      "name": "ExpertTurbo_basic-bios2p.rom",
+      "size": 32768,
+      "sha1": "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9",
+      "md5": "009c7a685db838b2e12a7d4abf46696a",
+      "sha256": "d2d86e02f44c70fc95ee0c469e959d52660740f1ddfceaa9419a728115123846",
+      "crc32": "a10bb1ce",
+      "adler32": "15eed4ff"
+    },
+    "befebc916bfdb5e8057040f0ae82b5517a7750db": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ExpertTurbo_fmbasic.rom",
+      "name": "ExpertTurbo_fmbasic.rom",
+      "size": 16384,
+      "sha1": "befebc916bfdb5e8057040f0ae82b5517a7750db",
+      "md5": "b12a604834ea5a952459836dee7f6fb7",
+      "sha256": "e21dc824fc052b4b7bce17f2253cdca4e4131ff21a13c44f9a0cc4023491ca54",
+      "crc32": "9881b3fd",
+      "adler32": "2c5c239e"
+    },
+    "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ExpertTurbo_msx2psub-fmbasic.rom",
+      "name": "ExpertTurbo_msx2psub-fmbasic.rom",
+      "size": 32768,
+      "sha1": "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825",
+      "md5": "e0e25cf5a897479e494c66abbe06446e",
+      "sha256": "e734e9919f72713b71205f3031797c8320b4b48d511b60794d37797d7285921b",
+      "crc32": "1537752b",
+      "adler32": "f7e9b7b7"
+    },
+    "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ExpertTurbo_msx2psub.rom",
+      "name": "ExpertTurbo_msx2psub.rom",
+      "size": 16384,
+      "sha1": "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f",
+      "md5": "21d0f9dde81903be9f0be990255ad13d",
+      "sha256": "2115345678778dd2ec29c58acb0e3ab67f9defd9dd39016e50c1a638ea4285a9",
+      "crc32": "6bcf4100",
+      "adler32": "6015941a"
+    },
     "4b08a057e5863ade179dcf8bc9377e90940e6d61": {
       "path": "bios/Microsoft/MSX/share/systemroms/FD-051.BIN",
       "name": "FD-051.BIN",
@@ -133107,6 +133217,26 @@
       "sha256": "ebde8e704c79eb4febd3046094bcf5e0a15c102a8d5a0930212efa008416f759",
       "crc32": "ab94a273",
       "adler32": "fd795333"
+    },
+    "0340707c5de2310dcf5e569b7db4c6a6a5590cb7": {
+      "path": "bios/Microsoft/MSX/share/systemroms/IC125.BIN",
+      "name": "IC125.BIN",
+      "size": 131072,
+      "sha1": "0340707c5de2310dcf5e569b7db4c6a6a5590cb7",
+      "md5": "b07d584f9538a6c530d3558bab105992",
+      "sha256": "fa8fa321451b4373297e4c5164904f5d41dca9860d4d77fff37f2ab195c363f5",
+      "crc32": "f1a3e650",
+      "adler32": "47b9afc3"
+    },
+    "620a209bdfdb65a22380031fce654bd1df61def2": {
+      "path": "bios/Microsoft/MSX/share/systemroms/IC127.BIN",
+      "name": "IC127.BIN",
+      "size": 1048576,
+      "sha1": "620a209bdfdb65a22380031fce654bd1df61def2",
+      "md5": "e1764a69ad3d80b3eaa61207567fa70e",
+      "sha256": "12407f5dff723f15808099d3c8f95452eb044d60f8329d0389491cbc5a5243a4",
+      "crc32": "103c11c4",
+      "adler32": "1a849004"
     },
     "4180544158a57c99162269e33e4f2c77c9fce84e": {
       "path": "bios/Microsoft/MSX/share/systemroms/Japanese MSX-Write (1986) (Ascii) (J).rom",
@@ -133212,6 +133342,16 @@
       "crc32": "cc1cde04",
       "adler32": "5d8297e9"
     },
+    "7bbe3f355d3129592268ae87f40ea7e3ced88f98": {
+      "path": "bios/Microsoft/MSX/share/systemroms/Panasonic_FS-A1_firmware.rom",
+      "name": "Panasonic_FS-A1_firmware.rom",
+      "size": 131072,
+      "sha1": "7bbe3f355d3129592268ae87f40ea7e3ced88f98",
+      "md5": "93a537940f15686771acf1e432b36f2c",
+      "sha256": "ebba4b1135f15fc38af925853366f301d9ccc42f6cb7464442cfeb8046b0be4d",
+      "crc32": "4d6dae42",
+      "adler32": "48bb9e2d"
+    },
     "77b886b3ed4048a099099d6b9b0d4cca3a05dce1": {
       "path": "bios/Microsoft/MSX/share/systemroms/ROM_Hunter_Mk2.rom",
       "name": "ROM_Hunter_Mk2.rom",
@@ -133221,6 +133361,16 @@
       "sha256": "014a2854d97a1ca889edd85c19a2b151b2bfeaf400a7ccb129f3b01273b2456a",
       "crc32": "ee80a832",
       "adler32": "6d6673f8"
+    },
+    "9efa744be8355675e7bfdd3976bbbfaf85d62e1d": {
+      "path": "bios/Microsoft/MSX/share/systemroms/Sanyo_PHC-70FD2_disk.rom",
+      "name": "Sanyo_PHC-70FD2_disk.rom",
+      "size": 16384,
+      "sha1": "9efa744be8355675e7bfdd3976bbbfaf85d62e1d",
+      "md5": "06d09a6c645391ce73459903c60c8502",
+      "sha256": "dfa348bd1e71ba72b81b5651484c0cc1c9d5cfaa3776bf9c82620425067973a1",
+      "crc32": "db7f1125",
+      "adler32": "8eeddf78"
     },
     "f2a1d326d72d4c70ea214d7883838de8847a82b7": {
       "path": "bios/Microsoft/MSX/share/systemroms/Sony_HB-F1XV.rom",
@@ -133272,6 +133422,86 @@
       "crc32": "938f51b0",
       "adler32": "4f607991"
     },
+    "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ax370_msx2sub.rom",
+      "name": "ax370_msx2sub.rom",
+      "size": 16384,
+      "sha1": "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c",
+      "md5": "c16a4f7684c7b25db2f3fe29ad6653ff",
+      "sha256": "e7eaa49f5289e123295294204e68df7bcbb423b36be379fb3717c2ab8d1f1347",
+      "crc32": "3c011d12",
+      "adler32": "c750515e"
+    },
+    "1c9a5867d39f6f02a0a4ef291904623e2521c2c5": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ax370_painter.rom",
+      "name": "ax370_painter.rom",
+      "size": 65536,
+      "sha1": "1c9a5867d39f6f02a0a4ef291904623e2521c2c5",
+      "md5": "4e83aceeb848d67a46678a13eaa872bf",
+      "sha256": "4487c14faebef918ce515ad4c6114b8757d4b000828ea3221227656f8acbae7b",
+      "crc32": "0394cb41",
+      "adler32": "6cf05ae7"
+    },
+    "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ax370_rom01.rom",
+      "name": "ax370_rom01.rom",
+      "size": 32768,
+      "sha1": "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc",
+      "md5": "2c23769bbb301fd6f9ecf55b4929b845",
+      "sha256": "91bd8c8b5515e03a1093d1002711cca3ea2c23a14167a531ef298d41d6fa3446",
+      "crc32": "66c2c71e",
+      "adler32": "55609c56"
+    },
+    "8167117a003824220c36775682acbb36b3733c5e": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ax370_sb.rom",
+      "name": "ax370_sb.rom",
+      "size": 32768,
+      "sha1": "8167117a003824220c36775682acbb36b3733c5e",
+      "md5": "df182c16f19aa31d4e4958a40dc1a953",
+      "sha256": "79cf5e6400b0f43a4c900831adbedfd890f6756459ef0dec72a3391b870835f6",
+      "crc32": "71a356ce",
+      "adler32": "202f15b2"
+    },
+    "3abca440cba16ac5e162b602557d30169f77adab": {
+      "path": "bios/Microsoft/MSX/share/systemroms/bruc100_1_basic-bios1.rom",
+      "name": "bruc100_1_basic-bios1.rom",
+      "size": 32768,
+      "sha1": "3abca440cba16ac5e162b602557d30169f77adab",
+      "md5": "da9bce56e0eee571a51b780c11205903",
+      "sha256": "7aa055cce41de75bc5d1fa0b85bb31cca49c04c05c7886a28e861ece944116be",
+      "crc32": "c7bc4298",
+      "adler32": "1f284fe8"
+    },
+    "e4ffe02abbda17986cb161c332e9e54d24fd053c": {
+      "path": "bios/Microsoft/MSX/share/systemroms/bruc100_1_firmware.rom",
+      "name": "bruc100_1_firmware.rom",
+      "size": 8192,
+      "sha1": "e4ffe02abbda17986cb161c332e9e54d24fd053c",
+      "md5": "ea172b7417dd2760962c1a88d6a4f10a",
+      "sha256": "56ab640466b70d46a643330b7ed06778253510c867403722569db35335aee87b",
+      "crc32": "707a62b6",
+      "adler32": "01f2a26f"
+    },
+    "88611b54cdbb79aa5380570f3dfef8b3a1cc2057": {
+      "path": "bios/Microsoft/MSX/share/systemroms/bruc100_2_basic-bios1.rom",
+      "name": "bruc100_2_basic-bios1.rom",
+      "size": 32768,
+      "sha1": "88611b54cdbb79aa5380570f3dfef8b3a1cc2057",
+      "md5": "f69b54a29c702db0af78c65a9245daa8",
+      "sha256": "8c7247232e00120bd9a5640ac79d1b5eef7936e740192ddb533b47425d107c62",
+      "crc32": "24464a7b",
+      "adler32": "1fd04fe8"
+    },
+    "85ab6946950d4e329d5703b5defcce46cd96a50e": {
+      "path": "bios/Microsoft/MSX/share/systemroms/bruc100_2_firmware.rom",
+      "name": "bruc100_2_firmware.rom",
+      "size": 32768,
+      "sha1": "85ab6946950d4e329d5703b5defcce46cd96a50e",
+      "md5": "0c48595cca3379f9bfb0ab3c89a117fb",
+      "sha256": "39f771b7b73777b67a13009be75aae726942509f1805c4ab3e51da28066ae0b4",
+      "crc32": "286fd001",
+      "adler32": "987bf104"
+    },
     "1b315d4168ee3a6452589aaa50463193e438760a": {
       "path": "bios/Microsoft/MSX/share/systemroms/carnivore2.rom",
       "name": "carnivore2.rom",
@@ -133298,6 +133528,26 @@
           "description": "Microsol Tecnologia CDX2 1986 - Port Based (19xx)(-)[CDX-2.ROM]"
         }
       }
+    },
+    "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3": {
+      "path": "bios/Microsoft/MSX/share/systemroms/cf-2700_basic-bios1_gb.rom",
+      "name": "cf-2700_basic-bios1_gb.rom",
+      "size": 32768,
+      "sha1": "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3",
+      "md5": "da9e96f53e93fb409e2202dc0d3c547e",
+      "sha256": "0aeb57308b577e1cdf509d54b802326d06d239db70b0c6e4074b407b5fdfcf60",
+      "crc32": "15e503de",
+      "adler32": "76d449ea"
+    },
+    "69bf27b610e11437dad1f7a1c37a63179a293d12": {
+      "path": "bios/Microsoft/MSX/share/systemroms/cf-2700_basic-bios1_german.rom",
+      "name": "cf-2700_basic-bios1_german.rom",
+      "size": 32768,
+      "sha1": "69bf27b610e11437dad1f7a1c37a63179a293d12",
+      "md5": "b4895f2489f3d2890875fb19c07abc66",
+      "sha256": "f22c3d42eb1d76cf8f60070c6e7946f1dd124f81ab17971fcb266c07ebd7823e",
+      "crc32": "4aa194f4",
+      "adler32": "249e3cf7"
     },
     "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c": {
       "path": "bios/Microsoft/MSX/share/systemroms/cf-3300_basic-bios1.rom",
@@ -133343,6 +133593,70 @@
       "crc32": "3a8f200d",
       "adler32": "ae0b55ac"
     },
+    "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef": {
+      "path": "bios/Microsoft/MSX/share/systemroms/cpc-300_hangul.rom",
+      "name": "cpc-300_hangul.rom",
+      "size": 32768,
+      "sha1": "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef",
+      "md5": "597ae1a6fb6afcee4e907d05d23af253",
+      "sha256": "91924d42a3fa0c85faefc838010215a178a6eb73a4a808ec7f4ae46c644e4f57",
+      "crc32": "e78cd87f",
+      "adler32": "9ecc1634",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "MSX2 v2.0 Korean Han (1985)(Microsoft)(US)[MSX2HAN.ROM].rom",
+          "description": "MSX2 v2.0 Korean Han (1985)(Microsoft)(US)[MSX2HAN.ROM]"
+        }
+      }
+    },
+    "fb51c505adfbc174df94289fa894ef969f5357bc": {
+      "path": "bios/Microsoft/MSX/share/systemroms/cpc-300_msx2sub.rom",
+      "name": "cpc-300_msx2sub.rom",
+      "size": 32768,
+      "sha1": "fb51c505adfbc174df94289fa894ef969f5357bc",
+      "md5": "810d8b696625a0231faf68e1f3150093",
+      "sha256": "62bc6648f5ce88eb269587a46c3dd667bcb36985510dbf9a7188325ff1e8b4c0",
+      "crc32": "d64da39c",
+      "adler32": "2a5c7e0a",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "MSX2 System Extension Korean (19xx)(-)[MSX2EXT.ROM].rom",
+          "description": "MSX2 System Extension Korean (19xx)(-)[MSX2EXT.ROM]"
+        }
+      }
+    },
+    "09f7d788698a23aa7eec140237e907d4c37cbfe0": {
+      "path": "bios/Microsoft/MSX/share/systemroms/cpc-300e_msx2sub.rom",
+      "name": "cpc-300e_msx2sub.rom",
+      "size": 32768,
+      "sha1": "09f7d788698a23aa7eec140237e907d4c37cbfe0",
+      "md5": "f17f7d41762160d4364b4ba1c7a12bb1",
+      "sha256": "5754b70edfae4e8a14ae6170fe9efd16a72369ff1d26a4d84dc4767af8fd2e65",
+      "crc32": "c52bddda",
+      "adler32": "bb817917"
+    },
+    "22d5f4e522250dc5eb17e15b68f4a51bb752cba1": {
+      "path": "bios/Microsoft/MSX/share/systemroms/cpc-400s_hangulfont.rom",
+      "name": "cpc-400s_hangulfont.rom",
+      "size": 262144,
+      "sha1": "22d5f4e522250dc5eb17e15b68f4a51bb752cba1",
+      "md5": "4cf42c1b0bfc8e91fd8a2533ec609192",
+      "sha256": "3da12e6580fdfd9316285404f5913d5dab30b0df34f0e4a376c68fa22573913d",
+      "crc32": "9a3cf67c",
+      "adler32": "8a62e3fa"
+    },
+    "a08a940aa87313509e00bc5ac7494d53d8e03492": {
+      "path": "bios/Microsoft/MSX/share/systemroms/cpc-51_basic-bios.rom",
+      "name": "cpc-51_basic-bios.rom",
+      "size": 32768,
+      "sha1": "a08a940aa87313509e00bc5ac7494d53d8e03492",
+      "md5": "534bd6602079b44c347a6cf35c16cbf9",
+      "sha256": "9a4a81d127b9bde7b671fe3790581b444f992b0b34d7fab011e8c72723d2cfba",
+      "crc32": "c3a868ef",
+      "adler32": "08e1958f"
+    },
     "e89eb87f295a2c93688265c4f6f25a9ccb4e3697": {
       "path": "bios/Microsoft/MSX/share/systemroms/ct-80e.rom",
       "name": "ct-80e.rom",
@@ -133370,6 +133684,23 @@
         }
       }
     },
+    "4421fa2504cbce18f7c84b5ea97f04e017007f07": {
+      "path": "bios/Microsoft/MSX/share/systemroms/dpc-100_hangul.rom",
+      "name": "dpc-100_hangul.rom",
+      "size": 16384,
+      "sha1": "4421fa2504cbce18f7c84b5ea97f04e017007f07",
+      "md5": "546afc078124698cae4c4b8dfb7ccbc3",
+      "sha256": "0e1b3ffb8a8cabd6abf74bbbaa369c787a3d934f013f53c799c736a0f815e5a6",
+      "crc32": "97478efb",
+      "adler32": "f6129e51",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX - Firmware",
+          "name": "MSX v2.0 Korean Han (1984)(Qnix)[MSXHAN.ROM].rom",
+          "description": "MSX v2.0 Korean Han (1984)(Qnix)[MSXHAN.ROM]"
+        }
+      }
+    },
     "d9c82e091b5fa1b5ee9b7f012f0084611762eb93": {
       "path": "bios/Microsoft/MSX/share/systemroms/dpf-550_disk.rom",
       "name": "dpf-550_disk.rom",
@@ -133379,6 +133710,43 @@
       "sha256": "73dea5e4b5534b9829fc89e1bc88af46c89bb9bd84a8a1712df3723bec270647",
       "crc32": "bed64b97",
       "adler32": "219fe626"
+    },
+    "ef3e010eb57e4476700a3bbff9d2119ab3acdf62": {
+      "path": "bios/Microsoft/MSX/share/systemroms/expert_1.0_basic-bios1.rom",
+      "name": "expert_1.0_basic-bios1.rom",
+      "size": 32768,
+      "sha1": "ef3e010eb57e4476700a3bbff9d2119ab3acdf62",
+      "md5": "616d17cb4e205205f3b56979ae3d4372",
+      "sha256": "21c2ce3a35b9de0e711a5ad29aedc7b1545fc037c18fd379ca752bd0386e2e09",
+      "crc32": "07610d77",
+      "adler32": "59ca539f",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX - Firmware",
+          "name": "Sistema MSX v1.0 Br + MSX BASIC Gradiente (19xx)(-)[MSX.ROM].rom",
+          "description": "Sistema MSX v1.0 Br + MSX BASIC Gradiente (19xx)(-)[MSX.ROM]"
+        }
+      }
+    },
+    "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b": {
+      "path": "bios/Microsoft/MSX/share/systemroms/expert_plus_demo.rom",
+      "name": "expert_plus_demo.rom",
+      "size": 16384,
+      "sha1": "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b",
+      "md5": "369510cbef96d993ce68809bd21c2ce2",
+      "sha256": "e2481f153d6ba91e5376234e3c10c09968025d67a80d551abe4bb4162bac5121",
+      "crc32": "a9bbef64",
+      "adler32": "1bc9a666"
+    },
+    "58dbe73ae80c2c409e766c3ace730ecd7bec89d0": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fc-80u_hangul.rom",
+      "name": "fc-80u_hangul.rom",
+      "size": 8192,
+      "sha1": "58dbe73ae80c2c409e766c3ace730ecd7bec89d0",
+      "md5": "9c41c50beb782ece63529e310de4386c",
+      "sha256": "988b70c9bc7ab705b3c7faf572dd472c7e63fb367f5f9e0707b13510466a95ad",
+      "crc32": "0cdb8501",
+      "adler32": "1e7abe71"
     },
     "ea3c1d20310e7fbaacfdede839be0118ecea015e": {
       "path": "bios/Microsoft/MSX/share/systemroms/fd-03.rom",
@@ -133399,6 +133767,256 @@
       "sha256": "300f871a076132f894a2cb9c22aeabcb3125629264b3267d74300ab902b69036",
       "crc32": "e57d6580",
       "adler32": "1c7b4889"
+    },
+    "77bd67d5d10d459d343e79eafcd8e17eb0f209dd": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4000_kanjibasic.rom",
+      "name": "fs-4000_kanjibasic.rom",
+      "size": 32768,
+      "sha1": "77bd67d5d10d459d343e79eafcd8e17eb0f209dd",
+      "md5": "ea67465ff992c11e4b146479e5a16e32",
+      "sha256": "285abcacba1c7c5f96c7be5258049c930da6873825d6264b8d737227a0fcf492",
+      "crc32": "ebaa5a1e",
+      "adler32": "aa6f1f5b",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX - Firmware",
+          "name": "National Matsushita FS-4000 MSX Standard Kanji Driver (1985)(Matsushita Electric Industrial)(JP)[MSXKANJI.ROM].rom",
+          "description": "National Matsushita FS-4000 MSX Standard Kanji Driver (1985)(Matsushita Electric Industrial)(JP)[MSXKANJI.ROM]"
+        }
+      }
+    },
+    "931d6318774bd495a32ec3dabf8d0edfc9913324": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4000_msxword.rom",
+      "name": "fs-4000_msxword.rom",
+      "size": 32768,
+      "sha1": "931d6318774bd495a32ec3dabf8d0edfc9913324",
+      "md5": "8b81959ffc63982e32e484fe94b7cec4",
+      "sha256": "27c2290f8f12fb24aaec9314eb6c2622b4b693c87a2495d92f0cb95831f5fafb",
+      "crc32": "950b6c87",
+      "adler32": "962eddb4",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX - Firmware",
+          "name": "National Matsushita FS-4000 MSX Word Processor (1985)(Matsushita Electric Industrial)(JP)[MSXWORD.ROM].rom",
+          "description": "National Matsushita FS-4000 MSX Word Processor (1985)(Matsushita Electric Industrial)(JP)[MSXWORD.ROM]"
+        }
+      }
+    },
+    "df07e89fa0b1c7874f9cdf184c136f964fea4ff4": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_kanjibasic1.rom",
+      "name": "fs-4500_kanjibasic1.rom",
+      "size": 16384,
+      "sha1": "df07e89fa0b1c7874f9cdf184c136f964fea4ff4",
+      "md5": "53e434d764c3221a22082edac958d537",
+      "sha256": "e7d13cc14b81bb867b96c96ad67e3f0714be4a62be5301edb73e1e878c93bf1b",
+      "crc32": "f8c7f0db",
+      "adler32": "f44b8a75",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Standard Kanji Driver 1 (1986)(Matsushita Electric Industrial)(JP)[MSXKANJ1.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Standard Kanji Driver 1 (1986)(Matsushita Electric Industrial)(JP)[MSXKANJ1.ROM]"
+        }
+      }
+    },
+    "c63db26660da96af56f8a7d3ea18544b9ae5a37c": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_kanjibasic2.rom",
+      "name": "fs-4500_kanjibasic2.rom",
+      "size": 16384,
+      "sha1": "c63db26660da96af56f8a7d3ea18544b9ae5a37c",
+      "md5": "bd607b5e9b63b5aa8f9aa614d60e0aa8",
+      "sha256": "a90d466c5c49e7ae60ecea56d520757aa3c6299ec0cc3e14760df804c70a24e4",
+      "crc32": "69e87c31",
+      "adler32": "21e30660",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Standard Kanji Driver 2 (1986)(Matsushita Electric Industrial)(JP)[MSXKANJ2.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Standard Kanji Driver 2 (1986)(Matsushita Electric Industrial)(JP)[MSXKANJ2.ROM]"
+        }
+      }
+    },
+    "1ebb06062428fcdc66808a03761818db2bba3c73": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_msxbudic.rom",
+      "name": "fs-4500_msxbudic.rom",
+      "size": 131072,
+      "sha1": "1ebb06062428fcdc66808a03761818db2bba3c73",
+      "md5": "86b6b1054c4415e9cc7867d1ed219fb4",
+      "sha256": "effe55739e99b3ecb904c9de8c14ef112b41f19f7a5d3f8f1add5d06bfc49398",
+      "crc32": "f94590f8",
+      "adler32": "0b0c5fb1",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Japanese Phrase Dictionary Data v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSXBUDIC.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Japanese Phrase Dictionary Data v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSXBUDIC.ROM]"
+        }
+      }
+    },
+    "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_msxbunse.rom",
+      "name": "fs-4500_msxbunse.rom",
+      "size": 32768,
+      "sha1": "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91",
+      "md5": "6e11d27c971d8ccb20f492cafa4650ec",
+      "sha256": "1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d",
+      "crc32": "c9398e11",
+      "adler32": "892de680",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Japanese Sentence Phragraph Exchanger v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSXBUNSE.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Japanese Sentence Phragraph Exchanger v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSXBUNSE.ROM]"
+        }
+      }
+    },
+    "6442c1c5cece64c6dae90cc6ae3675f070d93e06": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_msxjusho.rom",
+      "name": "fs-4500_msxjusho.rom",
+      "size": 32768,
+      "sha1": "6442c1c5cece64c6dae90cc6ae3675f070d93e06",
+      "md5": "85b108bd05fa43bfeef704413d7bdad3",
+      "sha256": "9cb6ff1accf31eb1b73c4f585ee73ae0a5828631c411842c45c414591eb2f746",
+      "crc32": "4debfd2d",
+      "adler32": "8d265a52",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Address Book + Name Card (1986)(Matsushita Electric Industrial)(JP)[MSXJUSHO.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Address Book + Name Card (1986)(Matsushita Electric Industrial)(JP)[MSXJUSHO.ROM]"
+        }
+      }
+    },
+    "3f047469b62d93904005a0ea29092e892724ce0b": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_msxword1.rom",
+      "name": "fs-4500_msxword1.rom",
+      "size": 49152,
+      "sha1": "3f047469b62d93904005a0ea29092e892724ce0b",
+      "md5": "31820eaf403b031e3693c2eddf4df76b",
+      "sha256": "100e210f849ae439b992a3969134170d4278b112ef96d90cb8ef99e4c31e8856",
+      "crc32": "0c8b5cfb",
+      "adler32": "65dffc49",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Word Processor II v1.0 (1986)(Matsushita Electric Industrial)(JP)[MSXWORD1.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Word Processor II v1.0 (1986)(Matsushita Electric Industrial)(JP)[MSXWORD1.ROM]"
+        }
+      }
+    },
+    "4c8ea05c09b40c41888fa18db065575a317fda16": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_msxword2.rom",
+      "name": "fs-4500_msxword2.rom",
+      "size": 49152,
+      "sha1": "4c8ea05c09b40c41888fa18db065575a317fda16",
+      "md5": "236d5a0fe6dacb401e6c90c77149066b",
+      "sha256": "6c5380e7977ce8a0cea229d7cb132636f58c5d555b2176d2275594d95d4781ba",
+      "crc32": "d9909451",
+      "adler32": "88006312",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Word Processor II v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSXWORD2.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Word Processor II v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSXWORD2.ROM]"
+        }
+      }
+    },
+    "3ce8e35790eb4689b21e14c7ecdd4b63943ee158": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4500_wordfont.rom",
+      "name": "fs-4500_wordfont.rom",
+      "size": 16384,
+      "sha1": "3ce8e35790eb4689b21e14c7ecdd4b63943ee158",
+      "md5": "82ffcb0f405ddb2c89605e8b826338b9",
+      "sha256": "44e8506e513eb5afa3f1098aa5b68d7fce643ef6b42b439ffd61efefdaef7ec1",
+      "crc32": "4bd54f95",
+      "adler32": "828f4b2e",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Word Processor II's Font (1986)(Matsushita Electric Industrial)(JP)[MSXWORD2.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Word Processor II's Font (1986)(Matsushita Electric Industrial)(JP)[MSXWORD2.ROM]"
+        }
+      }
+    },
+    "073feb8bb645d935e099afaf61e6f04f52adee42": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4600f_disk.rom",
+      "name": "fs-4600f_disk.rom",
+      "size": 16384,
+      "sha1": "073feb8bb645d935e099afaf61e6f04f52adee42",
+      "md5": "a244129a91b264fec3263e4b3af6a020",
+      "sha256": "bf139b62b2b1a1b08aa4a141d472c5b8fd5fcf0a8f422c2f5bdf531b523c3412",
+      "crc32": "ae4e65b7",
+      "adler32": "dddb3492"
+    },
+    "a7a23dc01314e88381eee88b4878b39931ab4818": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4600f_kanjifont12.rom",
+      "name": "fs-4600f_kanjifont12.rom",
+      "size": 131072,
+      "sha1": "a7a23dc01314e88381eee88b4878b39931ab4818",
+      "md5": "4dde8840989415fbd3bffed98eb514be",
+      "sha256": "657e725633f69a3ae78341dcad2722ce4ce06c31875ca92d828fc6a84febcbcc",
+      "crc32": "340d1ef7",
+      "adler32": "57992c51"
+    },
+    "005794c10a4237de3907ba4a44d436078d3c06c2": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4600f_msxword.rom",
+      "name": "fs-4600f_msxword.rom",
+      "size": 1048576,
+      "sha1": "005794c10a4237de3907ba4a44d436078d3c06c2",
+      "md5": "3701c17fb604b41bdf8396cad0924287",
+      "sha256": "d47e969fde55f697ee5a3cd4d94afee8620c6909dedb9febcbea62a91b063de5",
+      "crc32": "1df57472",
+      "adler32": "3d11d58c"
+    },
+    "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4600f_wordfont1.rom",
+      "name": "fs-4600f_wordfont1.rom",
+      "size": 16384,
+      "sha1": "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e",
+      "md5": "18e4e0f0cf8d7d36316530014d2f802b",
+      "sha256": "ad156ccb040036af280717ccb6ac580eb767cda7b9580235db3fe01b32ad9267",
+      "crc32": "7391389b",
+      "adler32": "607d61f3"
+    },
+    "02155fc25c9bd23e1654fe81c74486351e1ecc28": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4600f_wordfont2.rom",
+      "name": "fs-4600f_wordfont2.rom",
+      "size": 16384,
+      "sha1": "02155fc25c9bd23e1654fe81c74486351e1ecc28",
+      "md5": "1e3676275ea2007e6baad75eecdc5d5c",
+      "sha256": "bec3db6bacf75a21307bc869f400842af1bfc73d0e607fed77f06d6eef8bac30",
+      "crc32": "c3a6b445",
+      "adler32": "183d4a87"
+    },
+    "f5af1d2a8bcf247f78847e1a9d995e581df87e8e": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-4700f_msxword1.rom",
+      "name": "fs-4700f_msxword1.rom",
+      "size": 49152,
+      "sha1": "f5af1d2a8bcf247f78847e1a9d995e581df87e8e",
+      "md5": "388c5e0e13cae841268864da21dbe165",
+      "sha256": "4696b00f61fc2e4b082101916721ddd0cb8fe8400d968f45747668610d2204af",
+      "crc32": "5f39a727",
+      "adler32": "6f6efc21"
+    },
+    "59967765d6e9328909dee4dac1cbe4cf9d47d315": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-5000f2_basic-bios2.rom",
+      "name": "fs-5000f2_basic-bios2.rom",
+      "size": 32768,
+      "sha1": "59967765d6e9328909dee4dac1cbe4cf9d47d315",
+      "md5": "980cbbe5fcf4a562ba7bcd5365fc4589",
+      "sha256": "2e8571086f5dd5e6146e14ead5b27128fd7013f45cb79abfd7f6d8dc93e142c7",
+      "crc32": "a44ea707",
+      "adler32": "d14f663d"
+    },
+    "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-5000f2_setuprtc.rom",
+      "name": "fs-5000f2_setuprtc.rom",
+      "size": 32768,
+      "sha1": "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86",
+      "md5": "ca5a2d1ce15b28f952cbd048dfb2bd9c",
+      "sha256": "231c3b076e450364e8456fdfc1cef7e972bbed4a554069a831183aefda2efb59",
+      "crc32": "03351598",
+      "adler32": "27e4fba6"
     },
     "44e0dd215b2a9f0770dd76fb49187c05b083eed9": {
       "path": "bios/Microsoft/MSX/share/systemroms/fs-5500_basic-bios2.rom",
@@ -133466,6 +134084,110 @@
       "sha256": "6f74869ae36d7dc7e9e23bf1f3c7456f0f4b693e004e84b06b65dd961e97a0d5",
       "crc32": "6173a88c",
       "adler32": "48ff83da"
+    },
+    "63098f27beac9eca6b39d837d2a552395df33fe1": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1_deskpac1.rom",
+      "name": "fs-a1_deskpac1.rom",
+      "size": 32768,
+      "sha1": "63098f27beac9eca6b39d837d2a552395df33fe1",
+      "md5": "25bf422462135029bd6c2ef0a722339e",
+      "sha256": "40cbb56f8538efa1b8a734ca81fbfc65242c363d61826ec6f88a47b1fbb75ade",
+      "crc32": "99c48147",
+      "adler32": "e0bcec0d"
+    },
+    "7f5b76605e3d898cc4b5aacf1d7682b82fe84353": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1_deskpac2.rom",
+      "name": "fs-a1_deskpac2.rom",
+      "size": 32768,
+      "sha1": "7f5b76605e3d898cc4b5aacf1d7682b82fe84353",
+      "md5": "5f6ec5c3eade9e91c59ebd1bb77bdf81",
+      "sha256": "37ba7bc2b3827bf5cb4cb72e6bcb1e06defb4ef7b9245a4abb1f0842c3f43c3d",
+      "crc32": "7f6f4aa1",
+      "adler32": "770956f1"
+    },
+    "141e61cc8e0e51382e508fbd77a34b778a4f8444": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1fm_disk.rom",
+      "name": "fs-a1fm_disk.rom",
+      "size": 16384,
+      "sha1": "141e61cc8e0e51382e508fbd77a34b778a4f8444",
+      "md5": "f969d4edfc20306bbb6527aa0a0a27b1",
+      "sha256": "bbb6cb6ad34e009878a6c153939bc8b0c77d7a0010d9a07a6841bb268ee2b2d4",
+      "crc32": "d24cd452",
+      "adler32": "6aa8f323"
+    },
+    "716952eab41077f18e6835d11caad6761b17d400": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1fm_firmware.rom",
+      "name": "fs-a1fm_firmware.rom",
+      "size": 2097152,
+      "sha1": "716952eab41077f18e6835d11caad6761b17d400",
+      "md5": "07cadb9f56a2f7ef0978dff02d82e0d2",
+      "sha256": "158fa33fe754ae1a627e48c7a3c6cfbc317f1b2f236b4e0cd9fbd9060e1cd26e",
+      "crc32": "c93a68b9",
+      "adler32": "d0310d9e"
+    },
+    "d552319a19814494e3016de4b8f010e8f7b97e02": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1fm_msx2sub.rom",
+      "name": "fs-a1fm_msx2sub.rom",
+      "size": 16384,
+      "sha1": "d552319a19814494e3016de4b8f010e8f7b97e02",
+      "md5": "62638d0053d698b65932523335b2e89f",
+      "sha256": "9bead07bf75a10794344eb91e17217031d2bb5efcd2e908b703271485e3fa15b",
+      "crc32": "ad295b5d",
+      "adler32": "53e45a30"
+    },
+    "623cbca109b6410df08ee7062150a6bda4b5d5d4": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1fx_IC16.rom",
+      "name": "fs-a1fx_IC16.rom",
+      "size": 262144,
+      "sha1": "623cbca109b6410df08ee7062150a6bda4b5d5d4",
+      "md5": "d3022d4c11dbc343ba1c5d7cff766e76",
+      "sha256": "61d42e32586c316627170cb78797ddad6ffdc7f13c1b6a33b49a60fe7fde57de",
+      "crc32": "c0b2d882",
+      "adler32": "ece565eb"
+    },
+    "bb59c849898d46a23fdbd0cc04ab35088e74a18d": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1fx_disk.rom",
+      "name": "fs-a1fx_disk.rom",
+      "size": 16384,
+      "sha1": "bb59c849898d46a23fdbd0cc04ab35088e74a18d",
+      "md5": "51148ca1138c9f4570617b7ab6daec77",
+      "sha256": "445e39b2d8644885d9b8ce79566ad3678b60c35e00fb1d6a1c65495aa15a8f73",
+      "crc32": "905daa1b",
+      "adler32": "8350de46",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2+ - Firmware",
+          "name": "Panasonic FS-A1WX MSX Disk BASIC v1.0 (1988)(Matsushita Electric Industrial)(JP)[DISK.ROM].rom",
+          "description": "Panasonic FS-A1WX MSX Disk BASIC v1.0 (1988)(Matsushita Electric Industrial)(JP)[DISK.ROM]"
+        }
+      }
+    },
+    "e0e99cd91e88ce2676445663f832c835d74d6fd4": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1fx_kanjifont.rom",
+      "name": "fs-a1fx_kanjifont.rom",
+      "size": 131072,
+      "sha1": "e0e99cd91e88ce2676445663f832c835d74d6fd4",
+      "md5": "9a8b4adf9d1ff09a88006874dcd4da9c",
+      "sha256": "5b72a604bb8a1dfdd13b042c5ef3aa41333f032ea1b79d1aab984eb0c312bd94",
+      "crc32": "b244f6cf",
+      "adler32": "aeb4d23e",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2+ - Firmware",
+          "name": "Panasonic FS-A1FX MSX Standard Kanji BASIC (1988)(Matsushita Electric Industrial)(JP)[KANJI.ROM].rom",
+          "description": "Panasonic FS-A1FX MSX Standard Kanji BASIC (1988)(Matsushita Electric Industrial)(JP)[KANJI.ROM]"
+        }
+      }
+    },
+    "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea": {
+      "path": "bios/Microsoft/MSX/share/systemroms/fs-a1gt_firmware.rom",
+      "name": "fs-a1gt_firmware.rom",
+      "size": 4194304,
+      "sha1": "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea",
+      "md5": "843bd408703389f686714da9ee042bf4",
+      "sha256": "75f102801e877f4a6250e88f6713a17ee5fbeab4e83072a7c9256265fce8ec4a",
+      "crc32": "2fa19a5a",
+      "adler32": "ec3b422e"
     },
     "c212b11fda13f83dafed688c54d098e7e47ab225": {
       "path": "bios/Microsoft/MSX/share/systemroms/fs-a1st_firmware.rom",
@@ -133736,6 +134458,36 @@
         }
       }
     },
+    "3e005832138ffde8b1c36025754f81c2112b236d": {
+      "path": "bios/Microsoft/MSX/share/systemroms/mb-h1_firmware.rom",
+      "name": "mb-h1_firmware.rom",
+      "size": 8192,
+      "sha1": "3e005832138ffde8b1c36025754f81c2112b236d",
+      "md5": "f2e6e44e6f4c9529831d7f7d3cfc95d7",
+      "sha256": "4bd0c1784a3fac487de6d0043c18b556d33576603ea6132ccfc6efa2156baa1e",
+      "crc32": "83f5662b",
+      "adler32": "b2b5ccb9"
+    },
+    "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b": {
+      "path": "bios/Microsoft/MSX/share/systemroms/mb-h2_firmware.rom",
+      "name": "mb-h2_firmware.rom",
+      "size": 16384,
+      "sha1": "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b",
+      "md5": "646a9afe5fb1d6ab376bb9acd1f1cd3f",
+      "sha256": "e10056f2b3073c2ed1cdb28b63405f75f01b2ccf87d4d633cc4696c82b2c7eb9",
+      "crc32": "4f03c947",
+      "adler32": "e306ef1c"
+    },
+    "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c": {
+      "path": "bios/Microsoft/MSX/share/systemroms/mb-h3_firmware.rom",
+      "name": "mb-h3_firmware.rom",
+      "size": 32768,
+      "sha1": "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c",
+      "md5": "65e1aa2412e8afdf7fcc0c82033fe38b",
+      "sha256": "635720a9a42d7bf0fe4831d45ecd7c834cd7e0daec8cc9754d6faec83302e278",
+      "crc32": "8c844173",
+      "adler32": "cdac33f8"
+    },
     "1621f623b834dc57cb2983f30b36bcc3ac56cafd": {
       "path": "bios/Microsoft/MSX/share/systemroms/megaflashrom_scc+_sd.rom",
       "name": "megaflashrom_scc+_sd.rom",
@@ -133765,6 +134517,123 @@
       "sha256": "b84703bf5c6d51227bc2f17c68ef7b8be3367f84265105e5307adcb2ab669812",
       "crc32": "0ed4d468",
       "adler32": "2d572652"
+    },
+    "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-f120_firmware.rom",
+      "name": "ml-f120_firmware.rom",
+      "size": 16384,
+      "sha1": "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560",
+      "md5": "cde4df851f10d496fba98c77ce184a2c",
+      "sha256": "cb34d855c4a8588f320d2c85ba356c5e582c6740b251a1193d65dd2f52fd30ce",
+      "crc32": "4b5f3173",
+      "adler32": "f8505b3a"
+    },
+    "0cbe0df4af45e8f531e9c761403ac9e71808f20c": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-fx1_basic-bios1.rom",
+      "name": "ml-fx1_basic-bios1.rom",
+      "size": 32768,
+      "sha1": "0cbe0df4af45e8f531e9c761403ac9e71808f20c",
+      "md5": "16e5a4ca948c636a868fd0e267da61c6",
+      "sha256": "c4cf782659d47d5567421d5cba2972812d7a008cc58d8564b9c1dc5e56e8330a",
+      "crc32": "62867dce",
+      "adler32": "36f80e27",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX - Firmware",
+          "name": "Mitsubishi MLFX1 BASIC BIOS (1983)(Mitsubishi Electronics)(JP).rom",
+          "description": "Mitsubishi MLFX1 BASIC BIOS (1983)(Mitsubishi Electronics)(JP)"
+        }
+      }
+    },
+    "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g10_basic-bios2.rom",
+      "name": "ml-g10_basic-bios2.rom",
+      "size": 32768,
+      "sha1": "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f",
+      "md5": "75c8e28609c50afb67f64c46a60cf7d2",
+      "sha256": "713331518c09951f5f9e979b0b341e8af49c715c6e565b39af722d82c4499306",
+      "crc32": "a27c563d",
+      "adler32": "1cea6674"
+    },
+    "789bb6cdb2d1ed0348f36336da11b149d74e4d9f": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g10_firmware.rom",
+      "name": "ml-g10_firmware.rom",
+      "size": 32768,
+      "sha1": "789bb6cdb2d1ed0348f36336da11b149d74e4d9f",
+      "md5": "e6400d5ced73d6472aab1a0df6ef0e9c",
+      "sha256": "92706cb94360b9f176056c619f4cd3af061b70b5c3494a87a636f5c6df0f758a",
+      "crc32": "dd4007f9",
+      "adler32": "24936015"
+    },
+    "e4fdf518a8b9c8ab4290c21b83be2c347965fc24": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g1_es_basic-bios2.rom",
+      "name": "ml-g1_es_basic-bios2.rom",
+      "size": 32768,
+      "sha1": "e4fdf518a8b9c8ab4290c21b83be2c347965fc24",
+      "md5": "9d851155a12d4f4dce50868d241c0938",
+      "sha256": "d71ac291d61ca55fae10d3ddf0037b7d43c42e6f49c2724314a806795b694a3b",
+      "crc32": "0cc7f817",
+      "adler32": "604b92ca"
+    },
+    "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g1_paint.rom",
+      "name": "ml-g1_paint.rom",
+      "size": 32768,
+      "sha1": "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6",
+      "md5": "f84bd82f368c2c5f011d86139fb56cbf",
+      "sha256": "df78c8bb721124657c1f81020acd42e6791e133d0dafd3c90558283facd3a9e7",
+      "crc32": "64df1750",
+      "adler32": "67011a88"
+    },
+    "f7c3ac138918a493eb91628ed88cf37999059579": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g30m1_disk.rom",
+      "name": "ml-g30m1_disk.rom",
+      "size": 16384,
+      "sha1": "f7c3ac138918a493eb91628ed88cf37999059579",
+      "md5": "ac24428065af8659842f5a8ebc8cfaa3",
+      "sha256": "d0bb2ba8dfa9b6764cf9755a1d0b6db1f4e95813f456b579db3dac3e0e07ded2",
+      "crc32": "a90be8d5",
+      "adler32": "bd813a02"
+    },
+    "6069d63c68b03fa56de040fb5f52eeadbffe2a2c": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g30m2_disk.rom",
+      "name": "ml-g30m2_disk.rom",
+      "size": 16384,
+      "sha1": "6069d63c68b03fa56de040fb5f52eeadbffe2a2c",
+      "md5": "cfb82a6d53f0b5b02f238dfc227e5f94",
+      "sha256": "d78a324e66e803e10323c944d677343bdbbd0e800ac64bd00d6d07625d5b7c55",
+      "crc32": "995e6bf6",
+      "adler32": "62a62b68"
+    },
+    "782e54cf88eb4a974631eaa707aad97d3eb1ea14": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g30m2_rs232.rom",
+      "name": "ml-g30m2_rs232.rom",
+      "size": 8192,
+      "sha1": "782e54cf88eb4a974631eaa707aad97d3eb1ea14",
+      "md5": "79cf8e5b91e914936fba8b25a1aa35ae",
+      "sha256": "67920f687e6ce5ca14bbf68c2a0cce45cd3cd2e4dc8f03dd82dcd3317061b9ec",
+      "crc32": "15d6ba9e",
+      "adler32": "a13d22d1"
+    },
+    "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g3_es_disk.rom",
+      "name": "ml-g3_es_disk.rom",
+      "size": 16384,
+      "sha1": "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6",
+      "md5": "742ac436a96c2906c1ea46e0b2b1180a",
+      "sha256": "716515a120418f56edcf6e1bc767af8ebae121e8a21143b74ce7c68acd7d9ad1",
+      "crc32": "b94ebc7a",
+      "adler32": "a2ab3572"
+    },
+    "b1ac74c2550d553579c1176f5dfde814218ec311": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ml-g3_es_rs232.rom",
+      "name": "ml-g3_es_rs232.rom",
+      "size": 8192,
+      "sha1": "b1ac74c2550d553579c1176f5dfde814218ec311",
+      "md5": "2d8ee7fb168a3a987a1d4983f4ae0f0b",
+      "sha256": "04bd768ab0d4613739b137ddea7be6f591058a70eede141d2d2d028165364ddc",
+      "crc32": "849b325e",
+      "adler32": "ea6a4024"
     },
     "f0abc38f345c05e2112079239d09f25fb08a7c56": {
       "path": "bios/Microsoft/MSX/share/systemroms/mr512.rom",
@@ -133880,6 +134749,36 @@
       "crc32": "faa97d0a",
       "adler32": "e2defb3e"
     },
+    "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972": {
+      "path": "bios/Microsoft/MSX/share/systemroms/mx-15_basic-bios1.rom",
+      "name": "mx-15_basic-bios1.rom",
+      "size": 32768,
+      "sha1": "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972",
+      "md5": "76866cb46a399aa0cfc333956ce0b58a",
+      "sha256": "863613ef4bbaa11992c24858433cad9224355f4f7f29ea8661915f85d62ff311",
+      "crc32": "6481230f",
+      "adler32": "2e460925"
+    },
+    "d51eb5bdce84c23d3279b99e282ba1605f2bb80b": {
+      "path": "bios/Microsoft/MSX/share/systemroms/nia-2001_firmware.rom",
+      "name": "nia-2001_firmware.rom",
+      "size": 4194304,
+      "sha1": "d51eb5bdce84c23d3279b99e282ba1605f2bb80b",
+      "md5": "c6c1af70197a470490ff0073f5da31cb",
+      "sha256": "a0326beb0b17d0f3d43147d9d34ce11e786cfa07a739c42b030d52cec895ddb1",
+      "crc32": "388622cd",
+      "adler32": "4b9766fd"
+    },
+    "db03211b7db46899df41db2b1dfbec972109a967": {
+      "path": "bios/Microsoft/MSX/share/systemroms/nia-2001_kanjifont.rom",
+      "name": "nia-2001_kanjifont.rom",
+      "size": 131072,
+      "sha1": "db03211b7db46899df41db2b1dfbec972109a967",
+      "md5": "29f0cee1e2fb77507b6e40d8a743d99e",
+      "sha256": "adfa25530afd6b729fee82ae6f590e68130dabe3c6c014a0436de60d03176515",
+      "crc32": "d23d4d2d",
+      "adler32": "162995aa"
+    },
     "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d": {
       "path": "bios/Microsoft/MSX/share/systemroms/nms1200_6.rom",
       "name": "nms1200_6.rom",
@@ -133950,6 +134849,26 @@
           "description": "MSX2 System Extension Unknown (19xx)(-)[MSX2EXT.ROM]"
         }
       }
+    },
+    "dab3e6f36843392665b71b04178aadd8762c6589": {
+      "path": "bios/Microsoft/MSX/share/systemroms/nms8250_1.08_disk.rom",
+      "name": "nms8250_1.08_disk.rom",
+      "size": 16384,
+      "sha1": "dab3e6f36843392665b71b04178aadd8762c6589",
+      "md5": "bbea5894b15e90ea8357be5947d07689",
+      "sha256": "b47b7744552641e39f0292f5a0880ff86ed5b82ecab7d0ad5ad86adf3b679c51",
+      "crc32": "61f6fcd3",
+      "adler32": "f60c5e66"
+    },
+    "29a9169b605b5881e4a15fcfd65209a4e8679285": {
+      "path": "bios/Microsoft/MSX/share/systemroms/perfect_msx1_arabic.rom",
+      "name": "perfect_msx1_arabic.rom",
+      "size": 32768,
+      "sha1": "29a9169b605b5881e4a15fcfd65209a4e8679285",
+      "md5": "46e9da1bafb4dae194bf02c4c5bc8f35",
+      "sha256": "19d3e71a43f68bc36ed79417626fa9e25beb45cfda7ee615df6455d8178c145b",
+      "crc32": "d6373270",
+      "adler32": "b5612758"
     },
     "794aca3c2136933f1fe6405e56e0ce7fdbb10385": {
       "path": "bios/Microsoft/MSX/share/systemroms/sensor-kid.rom",
@@ -134034,6 +134953,73 @@
           "description": "Spectravideo SVI-738 MSX Disk BASIC v1.0 (1983)(Spectravideo)(GB)[DISKO.ROM]"
         }
       }
+    },
+    "7f8c94cb8913db32a696dec80ffc78e46693f1b7": {
+      "path": "bios/Microsoft/MSX/share/systemroms/uk1msx048.ic37",
+      "name": "uk1msx048.ic37",
+      "size": 16384,
+      "sha1": "7f8c94cb8913db32a696dec80ffc78e46693f1b7",
+      "md5": "eb9945b5302b851f89f52d0aafe3c87c",
+      "sha256": "cf88f9ecc086f532c099a152573af5faa66af042daff3b6a705d419e54df6a42",
+      "crc32": "24c198be",
+      "adler32": "baaccd1e"
+    },
+    "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62": {
+      "path": "bios/Microsoft/MSX/share/systemroms/uk2msx058.ic6",
+      "name": "uk2msx058.ic6",
+      "size": 16384,
+      "sha1": "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62",
+      "md5": "554342a8c35d022a1c939235cc932a11",
+      "sha256": "b06ae008b9a3e52de4744f3f6ae54ce4a637d82faae8c634b32292e21b768fad",
+      "crc32": "e516e7e5",
+      "adler32": "9eb04077"
+    },
+    "d3af963e2529662eae63f04a2530454685a1989f": {
+      "path": "bios/Microsoft/MSX/share/systemroms/v-20fr_basic-bios1.rom",
+      "name": "v-20fr_basic-bios1.rom",
+      "size": 32768,
+      "sha1": "d3af963e2529662eae63f04a2530454685a1989f",
+      "md5": "f21f403f70161163360e48556acf7d60",
+      "sha256": "5923f76a3f8d3aa239b0c303b3bb5ac18eab4d1785acfc7145166fad526f1436",
+      "crc32": "d2110d66",
+      "adler32": "2531e993"
+    },
+    "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33": {
+      "path": "bios/Microsoft/MSX/share/systemroms/v-25_msx2sub.rom",
+      "name": "v-25_msx2sub.rom",
+      "size": 16384,
+      "sha1": "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33",
+      "md5": "60b6a10f68bfd076d35ff58797405f76",
+      "sha256": "e0fa9dc73ea196028b6137dd4a0faf0aea994ee650dd71a7c61c9618ba760b38",
+      "crc32": "4a48779c",
+      "adler32": "dabb59fa",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX2 - Firmware",
+          "name": "National Matsushita FS-4500 MSX Extended BASIC v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSX2EXT.ROM].rom",
+          "description": "National Matsushita FS-4500 MSX Extended BASIC v2.0 (1986)(Matsushita Electric Industrial)(JP)[MSX2EXT.ROM]"
+        }
+      }
+    },
+    "33117c47543a4eb00392cb9ff4e503004999a97a": {
+      "path": "bios/Microsoft/MSX/share/systemroms/v-30f_disk.rom",
+      "name": "v-30f_disk.rom",
+      "size": 16384,
+      "sha1": "33117c47543a4eb00392cb9ff4e503004999a97a",
+      "md5": "e9321d8ed986fd9b2e4f6ff022135acd",
+      "sha256": "ef62a3258f2ef220518cb5ee027437f9523ad2beeee912e5df626192f9c4d299",
+      "crc32": "b499277c",
+      "adler32": "7a004d32"
+    },
+    "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c": {
+      "path": "bios/Microsoft/MSX/share/systemroms/v-8_basic-bios1.rom",
+      "name": "v-8_basic-bios1.rom",
+      "size": 32768,
+      "sha1": "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c",
+      "md5": "b51b71767b11a85cfb002e6050adb3d0",
+      "sha256": "6216e76e081978d26c9b908a3ef313e08ddfdea4c0ba803ddf259a75685d8aa1",
+      "crc32": "e941b08e",
+      "adler32": "bf922195"
     },
     "829c00c3114f25b3dae5157c0a238b52a3ac37db": {
       "path": "bios/Microsoft/MSX/share/systemroms/vg8020_basic-bios1.rom",
@@ -249904,10 +250890,12 @@
       "42af93619160ef2116416f74a6cb12f2": "32760893ce06dbe3930627755ba065cc3d8ec6ca",
       "f653256d69fff8d0b127abc4dc7d1edc": "bad9ae862957b6fe7752647e0799537448a8568e",
       "c9e6cc75d5a557711564b6cc74b6293c": "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
+      "fea379d8df0bc977c5a39fec8bd2f5e4": "b4c9a06054cda5fd31311a79cc06e6f018cf828f",
       "62baec3f3aac7790de7ee6ce1b4f4986": "28b617abe15bfa07c0e33ef7382c62eca862830f",
       "f7bf332da9acadafdf04c3bbe4802aca": "3e46f003b5eeb514a40b1c02884f2b653e34b937",
       "abdbc70a4393c3272a7718ae99f8cc54": "a363015286341ffabcdc38ef0d890897ed51e322",
       "06f24f6f8ef5786ba8f2a10be85c625e": "5a5cc35ffb7f78ef440df9548c7360ab56719c5a",
+      "079f06e6f9c22ca207e6bad8f4070ef3": "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5",
       "2da883fac7e483956e52001009df3e0c": "4b84465c2faa802bfd5f772118c4d31f993f29d0",
       "337c2abc33dc539c6aa2dbe0f5e7f523": "930eae7057af1652abae794072b296a59decd61b",
       "ebe7f40865c39d0a67921a79137cbe11": "36d47cf70618fdb460f97a8ceb75013ec4529063",
@@ -249924,9 +250912,20 @@
       "3a15f5f1de879be93dd433f8ae230407": "6acd4261795b6ce5f6a5ea432610d1d1d1d8b091",
       "f71a1e662850337d47d454dc044c4d9c": "58ba1887e8fd21c912b6859cae6514bd874ffcca",
       "41cb37b71775919827e42db57bf2176b": "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
+      "02d15d37fc02877824792d879d2b4669": "c5bfa85f7315fb11928b27a721a908c93b7d3fbf",
       "b9b69446c8a3b21b4ed05439fde54bd0": "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
+      "7d295eebfc54310afdd253fe95600adc": "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347",
+      "6bf0f9697935ad2dc8567a234909700c": "6b640c1d8cbeda6ca7d6facd16a206b62e059eee",
+      "cddb1dfc59986e674e209d57d68ffae0": "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2",
+      "9177517edf0fdc97c4886c4d80ce4716": "9a62d7a5ccda974261f7c0600476d85e10deb99b",
       "9e4b0fb685ae47a50187f05b34dc4a3a": "8ef4c1777db8a913fa4694204228c4af44077ffe",
+      "009c7a685db838b2e12a7d4abf46696a": "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9",
+      "b12a604834ea5a952459836dee7f6fb7": "befebc916bfdb5e8057040f0ae82b5517a7750db",
+      "e0e25cf5a897479e494c66abbe06446e": "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825",
+      "21d0f9dde81903be9f0be990255ad13d": "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f",
       "44bb9d23d7ae7971f155132b87b35819": "4b08a057e5863ade179dcf8bc9377e90940e6d61",
+      "b07d584f9538a6c530d3558bab105992": "0340707c5de2310dcf5e569b7db4c6a6a5590cb7",
+      "e1764a69ad3d80b3eaa61207567fa70e": "620a209bdfdb65a22380031fce654bd1df61def2",
       "151f3659d993f68b1694fd1bfde022d5": "4180544158a57c99162269e33e4f2c77c9fce84e",
       "1e4ef11e18575f052ea5de49872d4f4b": "9afdee40e7b243f99cc50dd1ad710ab0928dd820",
       "94dcefb962e82e7046e3781a3d30acae": "661c7261dc261e9ef2106755946f95d8b9b699b4",
@@ -249936,28 +250935,76 @@
       "a851d1013e4d5dbf1b5bf2e28995b2dc": "816ceb21088b116ec34be0ff869d02222b525e58",
       "8c6fe27ab789741b14b31015df0ec5bf": "b746192dc333eaf2a725a44777303808a3649d63",
       "0a0958e60d39c196b7db4eebf082db24": "61cba1680ac6cb448dc3e8c710a43f4e7ab49457",
+      "93a537940f15686771acf1e432b36f2c": "7bbe3f355d3129592268ae87f40ea7e3ced88f98",
       "e53955e11e0bbf7c20e5f7428a4c190a": "77b886b3ed4048a099099d6b9b0d4cca3a05dce1",
+      "06d09a6c645391ce73459903c60c8502": "9efa744be8355675e7bfdd3976bbbfaf85d62e1d",
       "e4dee6157589e1bb36591ee6eb4b1288": "f2a1d326d72d4c70ea214d7883838de8847a82b7",
       "6aea7568e18da5d450eb728ec1c6efce": "29cacf13e45447a9e6d336483935ccb44b3b2d5d",
       "c60a5040634b088e8f36c867270b7d74": "2ba40f6520e3045326a985956f7d32ff6d7cd99a",
       "9b7d6c55eb37d287fa9edb1c7e63f777": "42f4e3360eb134857b0efa82c1abedf342680124",
       "00c388a67a25a26824cc5f35857c8f4f": "633ad62599361bbb8ba6803cdcfaa14c54521c43",
+      "c16a4f7684c7b25db2f3fe29ad6653ff": "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c",
+      "4e83aceeb848d67a46678a13eaa872bf": "1c9a5867d39f6f02a0a4ef291904623e2521c2c5",
+      "2c23769bbb301fd6f9ecf55b4929b845": "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc",
+      "df182c16f19aa31d4e4958a40dc1a953": "8167117a003824220c36775682acbb36b3733c5e",
+      "da9bce56e0eee571a51b780c11205903": "3abca440cba16ac5e162b602557d30169f77adab",
+      "ea172b7417dd2760962c1a88d6a4f10a": "e4ffe02abbda17986cb161c332e9e54d24fd053c",
+      "f69b54a29c702db0af78c65a9245daa8": "88611b54cdbb79aa5380570f3dfef8b3a1cc2057",
+      "0c48595cca3379f9bfb0ab3c89a117fb": "85ab6946950d4e329d5703b5defcce46cd96a50e",
       "494aa4a30a3464bb341d66d4cd73bcef": "1b315d4168ee3a6452589aaa50463193e438760a",
       "6b29d76005d573cf7bf7cf04500cff9b": "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89",
+      "da9e96f53e93fb409e2202dc0d3c547e": "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3",
+      "b4895f2489f3d2890875fb19c07abc66": "69bf27b610e11437dad1f7a1c37a63179a293d12",
       "f873f1260b14f1468fa118778ae1c3d2": "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c",
       "318b6aa76da71c54ccad7734356e1902": "f1525de4e0b60a6687156c2a96f8a8b2044b6c56",
       "2134ce3d00f0fc2e451a16bc39137ae2": "aa98b0822d768acb73ab729d736c8fb682685492",
+      "597ae1a6fb6afcee4e907d05d23af253": "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef",
+      "810d8b696625a0231faf68e1f3150093": "fb51c505adfbc174df94289fa894ef969f5357bc",
+      "f17f7d41762160d4364b4ba1c7a12bb1": "09f7d788698a23aa7eec140237e907d4c37cbfe0",
+      "4cf42c1b0bfc8e91fd8a2533ec609192": "22d5f4e522250dc5eb17e15b68f4a51bb752cba1",
+      "534bd6602079b44c347a6cf35c16cbf9": "a08a940aa87313509e00bc5ac7494d53d8e03492",
       "193ee56ebe64a499d942b7f61e0e9ce6": "e89eb87f295a2c93688265c4f6f25a9ccb4e3697",
       "6072bc6c0016dbc7cba76948458bf69b": "124126cee840e43c7668c11c2bec2f34b3d00c68",
+      "546afc078124698cae4c4b8dfb7ccbc3": "4421fa2504cbce18f7c84b5ea97f04e017007f07",
       "d2913b67c8d6fc43e5e5c437cddbcc2b": "d9c82e091b5fa1b5ee9b7f012f0084611762eb93",
+      "616d17cb4e205205f3b56979ae3d4372": "ef3e010eb57e4476700a3bbff9d2119ab3acdf62",
+      "369510cbef96d993ce68809bd21c2ce2": "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b",
+      "9c41c50beb782ece63529e310de4386c": "58dbe73ae80c2c409e766c3ace730ecd7bec89d0",
       "bbfd0222547841d4c0d960111d4692e5": "ea3c1d20310e7fbaacfdede839be0118ecea015e",
       "f89f131048d14e160f5a5f65e2eb91d7": "19bf90b8d2e695ffad61fff6f47f7fcda2f24a1d",
+      "ea67465ff992c11e4b146479e5a16e32": "77bd67d5d10d459d343e79eafcd8e17eb0f209dd",
+      "8b81959ffc63982e32e484fe94b7cec4": "931d6318774bd495a32ec3dabf8d0edfc9913324",
+      "53e434d764c3221a22082edac958d537": "df07e89fa0b1c7874f9cdf184c136f964fea4ff4",
+      "bd607b5e9b63b5aa8f9aa614d60e0aa8": "c63db26660da96af56f8a7d3ea18544b9ae5a37c",
+      "86b6b1054c4415e9cc7867d1ed219fb4": "1ebb06062428fcdc66808a03761818db2bba3c73",
+      "6e11d27c971d8ccb20f492cafa4650ec": "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91",
+      "85b108bd05fa43bfeef704413d7bdad3": "6442c1c5cece64c6dae90cc6ae3675f070d93e06",
+      "31820eaf403b031e3693c2eddf4df76b": "3f047469b62d93904005a0ea29092e892724ce0b",
+      "236d5a0fe6dacb401e6c90c77149066b": "4c8ea05c09b40c41888fa18db065575a317fda16",
+      "82ffcb0f405ddb2c89605e8b826338b9": "3ce8e35790eb4689b21e14c7ecdd4b63943ee158",
+      "a244129a91b264fec3263e4b3af6a020": "073feb8bb645d935e099afaf61e6f04f52adee42",
+      "4dde8840989415fbd3bffed98eb514be": "a7a23dc01314e88381eee88b4878b39931ab4818",
+      "3701c17fb604b41bdf8396cad0924287": "005794c10a4237de3907ba4a44d436078d3c06c2",
+      "18e4e0f0cf8d7d36316530014d2f802b": "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e",
+      "1e3676275ea2007e6baad75eecdc5d5c": "02155fc25c9bd23e1654fe81c74486351e1ecc28",
+      "388c5e0e13cae841268864da21dbe165": "f5af1d2a8bcf247f78847e1a9d995e581df87e8e",
+      "980cbbe5fcf4a562ba7bcd5365fc4589": "59967765d6e9328909dee4dac1cbe4cf9d47d315",
+      "ca5a2d1ce15b28f952cbd048dfb2bd9c": "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86",
       "5bf4fdfd3c3ffea3e573b386550cb3fa": "44e0dd215b2a9f0770dd76fb49187c05b083eed9",
       "86269da485e852d9f581ac27f4ba32ff": "78cd7f847e77fd8cd51a647efb2725ba93f4c471",
       "afbe6ba903453902540ae988cc89dc7b": "3a9a942ed888dd641cddf8deada1879c454df3c6",
       "090539674630c1338a90a1df943a93e2": "9ed3ab6d893632b9246e91b412cd5db519e7586b",
       "dcd5e2388115172f2fb48875b2089dbf": "4be8371f3b03e70ddaca495958345f3c4f8e2d36",
       "7eb6ae0fbe9736b20dda8dcbd5064f67": "b677a861b67e8763a11d5dcf52416b42493ade57",
+      "25bf422462135029bd6c2ef0a722339e": "63098f27beac9eca6b39d837d2a552395df33fe1",
+      "5f6ec5c3eade9e91c59ebd1bb77bdf81": "7f5b76605e3d898cc4b5aacf1d7682b82fe84353",
+      "f969d4edfc20306bbb6527aa0a0a27b1": "141e61cc8e0e51382e508fbd77a34b778a4f8444",
+      "07cadb9f56a2f7ef0978dff02d82e0d2": "716952eab41077f18e6835d11caad6761b17d400",
+      "62638d0053d698b65932523335b2e89f": "d552319a19814494e3016de4b8f010e8f7b97e02",
+      "d3022d4c11dbc343ba1c5d7cff766e76": "623cbca109b6410df08ee7062150a6bda4b5d5d4",
+      "51148ca1138c9f4570617b7ab6daec77": "bb59c849898d46a23fdbd0cc04ab35088e74a18d",
+      "9a8b4adf9d1ff09a88006874dcd4da9c": "e0e99cd91e88ce2676445663f832c835d74d6fd4",
+      "843bd408703389f686714da9ee042bf4": "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea",
       "dcf6f64dee38e3c2996678deabf0b0fc": "c212b11fda13f83dafed688c54d098e7e47ab225",
       "69203698f393d26043a059a6733fa9bd": "a45692849acf29ddb653707a62747985439f6d4f",
       "506b3c31e19178adbd2be5b73f6121e7": "a2f70f911ccaa6831008bd473e92a3f0eb1e8b0f",
@@ -249980,9 +251027,23 @@
       "a29e8e1a862d78c442475e1c4ec41ddc": "4dad9de7c28b452351cc12910849b51bd9a37ab3",
       "9e960fc3090671bb5464dba6106a97cc": "b88c507720a0617a27141c329755de1a48b89deb",
       "38eb2e535b8fe6886597081f79f27243": "0d246b0e3edc63803fcce861ea07eadf29dc488c",
+      "f2e6e44e6f4c9529831d7f7d3cfc95d7": "3e005832138ffde8b1c36025754f81c2112b236d",
+      "646a9afe5fb1d6ab376bb9acd1f1cd3f": "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b",
+      "65e1aa2412e8afdf7fcc0c82033fe38b": "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c",
       "aef0f9ff05c83c05fff02f4ffac2b675": "1621f623b834dc57cb2983f30b36bcc3ac56cafd",
       "eaab6f1152427a68bc02c33699c467f2": "bb72819da1160bc375fa3623f2d0a5424d08c89b",
       "0ddedb30a4b688e845cb988eb3acaf7e": "658bc7cd4b19bd5face14f09e4e2904157a5c298",
+      "cde4df851f10d496fba98c77ce184a2c": "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560",
+      "16e5a4ca948c636a868fd0e267da61c6": "0cbe0df4af45e8f531e9c761403ac9e71808f20c",
+      "75c8e28609c50afb67f64c46a60cf7d2": "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f",
+      "e6400d5ced73d6472aab1a0df6ef0e9c": "789bb6cdb2d1ed0348f36336da11b149d74e4d9f",
+      "9d851155a12d4f4dce50868d241c0938": "e4fdf518a8b9c8ab4290c21b83be2c347965fc24",
+      "f84bd82f368c2c5f011d86139fb56cbf": "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6",
+      "ac24428065af8659842f5a8ebc8cfaa3": "f7c3ac138918a493eb91628ed88cf37999059579",
+      "cfb82a6d53f0b5b02f238dfc227e5f94": "6069d63c68b03fa56de040fb5f52eeadbffe2a2c",
+      "79cf8e5b91e914936fba8b25a1aa35ae": "782e54cf88eb4a974631eaa707aad97d3eb1ea14",
+      "742ac436a96c2906c1ea46e0b2b1180a": "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6",
+      "2d8ee7fb168a3a987a1d4983f4ae0f0b": "b1ac74c2550d553579c1176f5dfde814218ec311",
       "d66309cf1742765835f01717b1ad5e86": "f0abc38f345c05e2112079239d09f25fb08a7c56",
       "f0cd74a735e3aa96aa94a54615b183fe": "41c4810ec56ed0f61e0fc8b355d2aae91de12d99",
       "cb30a978bd4bddf957c66d1d05273658": "f4dba5ba267b5dd1a35eb74a6ec4fd4d5ca9a1b4",
@@ -249992,11 +251053,16 @@
       "00d7758773ee20fe9d3ecb87b9818480": "9c924cc79b17cfe468fc7c969868be86ccbe9d46",
       "fa9535cfb0f60e59c02b5df57efff0c2": "3cfffa59afef160439085a8a496953edcaeb0662",
       "f78eb4dc81bab537d385e93d011f6f7b": "e88ca790ab58e7709cd99cbbb23ff7d33631b71f",
+      "76866cb46a399aa0cfc333956ce0b58a": "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972",
+      "c6c1af70197a470490ff0073f5da31cb": "d51eb5bdce84c23d3279b99e282ba1605f2bb80b",
+      "29f0cee1e2fb77507b6e40d8a743d99e": "db03211b7db46899df41db2b1dfbec972109a967",
       "a26585a3214ac8ea5830e9f9abb825ff": "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d",
       "b4415a26072ed955d83cc88d0dc16405": "c7463e1fd0433c5d41b70670d6c10fd781b66426",
       "3525ea046ddedc66991790eeae32acfd": "c3f3ca454d66a0bc791f1d4b60e6857b44eb8755",
       "57509815f93e2817d3eb57e20286c7fb": "b484c8fa4549b79cff976001ac4beb19abf7cfb5",
       "248514aba82a0ec7fe2a9106862b05cd": "e7905d16d2ccd57a013c122dc432106cd59ef52c",
+      "bbea5894b15e90ea8357be5947d07689": "dab3e6f36843392665b71b04178aadd8762c6589",
+      "46e9da1bafb4dae194bf02c4c5bc8f35": "29a9169b605b5881e4a15fcfd65209a4e8679285",
       "7c0730892da70e703c7c1c0a55e8c09a": "794aca3c2136933f1fe6405e56e0ce7fdbb10385",
       "04e6467d5da11f64dd944c6bcffa2281": "49a1750c10e407293af6bce27a02e99307ceba12",
       "036325e1de5b125c2c25778f3ebc7695": "6680d7118d85418813f1db9449bf3e20942b16da",
@@ -250004,6 +251070,12 @@
       "0918a31446a3840e18b01e6f65e86c73": "a337c9aede83cf684339f61a80468e73af31ebeb",
       "bb53012ac162bd9a9644d163c0b924e0": "c53b3f2c00f31683914f7452f3f4d94ae2929c0d",
       "a063a2acbcf12b5f1d2919b119a6fe19": "99a40266bc296cef1d432cb0caa8df1a7e570be4",
+      "eb9945b5302b851f89f52d0aafe3c87c": "7f8c94cb8913db32a696dec80ffc78e46693f1b7",
+      "554342a8c35d022a1c939235cc932a11": "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62",
+      "f21f403f70161163360e48556acf7d60": "d3af963e2529662eae63f04a2530454685a1989f",
+      "60b6a10f68bfd076d35ff58797405f76": "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33",
+      "e9321d8ed986fd9b2e4f6ff022135acd": "33117c47543a4eb00392cb9ff4e503004999a97a",
+      "b51b71767b11a85cfb002e6050adb3d0": "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c",
       "a0452dbf5ace7d2e49d0a8029efed09a": "829c00c3114f25b3dae5157c0a238b52a3ac37db",
       "16b90b3e334779f2e922a9bce98984d6": "adb90803ba6fd25df35d10ac0d90da23f1b9c164",
       "65a8ebf870420316a939ac44fd4c731d": "b15c6a834b7029e2dfed22127cf905b06857e6f5",
@@ -293988,7 +295060,8 @@
         "fec451b9256570a0e4869355a40329c57f40705f"
       ],
       "fs-a1gt_firmware.rom": [
-        "e779c338eb91a7dea3ff75f3fde76b8af22c4a3a"
+        "e779c338eb91a7dea3ff75f3fde76b8af22c4a3a",
+        "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea"
       ],
       "fs-a1wsx_basic-bios2p.rom": [
         "f4433752d3bf876bfefb363c749d4d2e08a218b6"
@@ -294034,6 +295107,10 @@
         "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
         "61cba1680ac6cb448dc3e8c710a43f4e7ab49457"
       ],
+      "bruc100_2_firmware.rom": [
+        "b4c9a06054cda5fd31311a79cc06e6f018cf828f",
+        "85ab6946950d4e329d5703b5defcce46cd96a50e"
+      ],
       "carnivore2.rom": [
         "28b617abe15bfa07c0e33ef7382c62eca862830f",
         "3e46f003b5eeb514a40b1c02884f2b653e34b937",
@@ -294046,6 +295123,10 @@
       "fd-03.rom": [
         "5a5cc35ffb7f78ef440df9548c7360ab56719c5a",
         "ea3c1d20310e7fbaacfdede839be0118ecea015e"
+      ],
+      "fs-a1fm_firmware.rom": [
+        "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5",
+        "716952eab41077f18e6835d11caad6761b17d400"
       ],
       "fs-a1st_firmware.rom": [
         "4b84465c2faa802bfd5f772118c4d31f993f29d0",
@@ -294093,15 +295174,48 @@
         "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
         "adb90803ba6fd25df35d10ac0d90da23f1b9c164"
       ],
+      "2+FM cks-B414h.ROM": [
+        "c5bfa85f7315fb11928b27a721a908c93b7d3fbf"
+      ],
       "NMS8245SystemROM1.05.bin": [
         "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
         "816ceb21088b116ec34be0ff869d02222b525e58"
       ],
+      "CPC-400S.U38": [
+        "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347"
+      ],
+      "CPC-400S.U44": [
+        "6b640c1d8cbeda6ca7d6facd16a206b62e059eee"
+      ],
+      "CPC64122.ROM": [
+        "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2"
+      ],
+      "DA1024D0365R.rom": [
+        "9a62d7a5ccda974261f7c0600476d85e10deb99b"
+      ],
       "ESPUNAPI_IO.rom": [
         "8ef4c1777db8a913fa4694204228c4af44077ffe"
       ],
+      "ExpertTurbo_basic-bios2p.rom": [
+        "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9"
+      ],
+      "ExpertTurbo_fmbasic.rom": [
+        "befebc916bfdb5e8057040f0ae82b5517a7750db"
+      ],
+      "ExpertTurbo_msx2psub-fmbasic.rom": [
+        "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825"
+      ],
+      "ExpertTurbo_msx2psub.rom": [
+        "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f"
+      ],
       "FD-051.BIN": [
         "4b08a057e5863ade179dcf8bc9377e90940e6d61"
+      ],
+      "IC125.BIN": [
+        "0340707c5de2310dcf5e569b7db4c6a6a5590cb7"
+      ],
+      "IC127.BIN": [
+        "620a209bdfdb65a22380031fce654bd1df61def2"
       ],
       "Japanese MSX-Write (1986) (Ascii) (J).rom": [
         "4180544158a57c99162269e33e4f2c77c9fce84e"
@@ -294121,8 +295235,14 @@
       "NMS8245SystemROM1.06.bin": [
         "b746192dc333eaf2a725a44777303808a3649d63"
       ],
+      "Panasonic_FS-A1_firmware.rom": [
+        "7bbe3f355d3129592268ae87f40ea7e3ced88f98"
+      ],
       "ROM_Hunter_Mk2.rom": [
         "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
+      "Sanyo_PHC-70FD2_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
       ],
       "Sony_HB-F1XV.rom": [
         "f2a1d326d72d4c70ea214d7883838de8847a82b7"
@@ -294139,8 +295259,35 @@
       "avt_dpf-550_disk.rom": [
         "633ad62599361bbb8ba6803cdcfaa14c54521c43"
       ],
+      "ax370_msx2sub.rom": [
+        "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c"
+      ],
+      "ax370_painter.rom": [
+        "1c9a5867d39f6f02a0a4ef291904623e2521c2c5"
+      ],
+      "ax370_rom01.rom": [
+        "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc"
+      ],
+      "ax370_sb.rom": [
+        "8167117a003824220c36775682acbb36b3733c5e"
+      ],
+      "bruc100_1_basic-bios1.rom": [
+        "3abca440cba16ac5e162b602557d30169f77adab"
+      ],
+      "bruc100_1_firmware.rom": [
+        "e4ffe02abbda17986cb161c332e9e54d24fd053c"
+      ],
+      "bruc100_2_basic-bios1.rom": [
+        "88611b54cdbb79aa5380570f3dfef8b3a1cc2057"
+      ],
       "cdx-2.rom": [
         "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89"
+      ],
+      "cf-2700_basic-bios1_gb.rom": [
+        "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3"
+      ],
+      "cf-2700_basic-bios1_german.rom": [
+        "69bf27b610e11437dad1f7a1c37a63179a293d12"
       ],
       "cf-3300_basic-bios1.rom": [
         "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
@@ -294151,14 +295298,95 @@
       "chakkari.rom": [
         "aa98b0822d768acb73ab729d736c8fb682685492"
       ],
+      "cpc-300_hangul.rom": [
+        "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef"
+      ],
+      "cpc-300_msx2sub.rom": [
+        "fb51c505adfbc174df94289fa894ef969f5357bc"
+      ],
+      "cpc-300e_msx2sub.rom": [
+        "09f7d788698a23aa7eec140237e907d4c37cbfe0"
+      ],
+      "cpc-400s_hangulfont.rom": [
+        "22d5f4e522250dc5eb17e15b68f4a51bb752cba1"
+      ],
+      "cpc-51_basic-bios.rom": [
+        "a08a940aa87313509e00bc5ac7494d53d8e03492"
+      ],
       "ct-80e.rom": [
         "e89eb87f295a2c93688265c4f6f25a9ccb4e3697"
+      ],
+      "dpc-100_hangul.rom": [
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
       ],
       "dpf-550_disk.rom": [
         "d9c82e091b5fa1b5ee9b7f012f0084611762eb93"
       ],
+      "expert_1.0_basic-bios1.rom": [
+        "ef3e010eb57e4476700a3bbff9d2119ab3acdf62"
+      ],
+      "expert_plus_demo.rom": [
+        "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b"
+      ],
+      "fc-80u_hangul.rom": [
+        "58dbe73ae80c2c409e766c3ace730ecd7bec89d0"
+      ],
       "fmpak.rom": [
         "19bf90b8d2e695ffad61fff6f47f7fcda2f24a1d"
+      ],
+      "fs-4000_kanjibasic.rom": [
+        "77bd67d5d10d459d343e79eafcd8e17eb0f209dd"
+      ],
+      "fs-4000_msxword.rom": [
+        "931d6318774bd495a32ec3dabf8d0edfc9913324"
+      ],
+      "fs-4500_kanjibasic1.rom": [
+        "df07e89fa0b1c7874f9cdf184c136f964fea4ff4"
+      ],
+      "fs-4500_kanjibasic2.rom": [
+        "c63db26660da96af56f8a7d3ea18544b9ae5a37c"
+      ],
+      "fs-4500_msxbudic.rom": [
+        "1ebb06062428fcdc66808a03761818db2bba3c73"
+      ],
+      "fs-4500_msxbunse.rom": [
+        "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91"
+      ],
+      "fs-4500_msxjusho.rom": [
+        "6442c1c5cece64c6dae90cc6ae3675f070d93e06"
+      ],
+      "fs-4500_msxword1.rom": [
+        "3f047469b62d93904005a0ea29092e892724ce0b"
+      ],
+      "fs-4500_msxword2.rom": [
+        "4c8ea05c09b40c41888fa18db065575a317fda16"
+      ],
+      "fs-4500_wordfont.rom": [
+        "3ce8e35790eb4689b21e14c7ecdd4b63943ee158"
+      ],
+      "fs-4600f_disk.rom": [
+        "073feb8bb645d935e099afaf61e6f04f52adee42"
+      ],
+      "fs-4600f_kanjifont12.rom": [
+        "a7a23dc01314e88381eee88b4878b39931ab4818"
+      ],
+      "fs-4600f_msxword.rom": [
+        "005794c10a4237de3907ba4a44d436078d3c06c2"
+      ],
+      "fs-4600f_wordfont1.rom": [
+        "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e"
+      ],
+      "fs-4600f_wordfont2.rom": [
+        "02155fc25c9bd23e1654fe81c74486351e1ecc28"
+      ],
+      "fs-4700f_msxword1.rom": [
+        "f5af1d2a8bcf247f78847e1a9d995e581df87e8e"
+      ],
+      "fs-5000f2_basic-bios2.rom": [
+        "59967765d6e9328909dee4dac1cbe4cf9d47d315"
+      ],
+      "fs-5000f2_setuprtc.rom": [
+        "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86"
       ],
       "fs-5500_basic-bios2.rom": [
         "44e0dd215b2a9f0770dd76fb49187c05b083eed9"
@@ -294177,6 +295405,27 @@
       ],
       "fs-5500_superimp.rom": [
         "b677a861b67e8763a11d5dcf52416b42493ade57"
+      ],
+      "fs-a1_deskpac1.rom": [
+        "63098f27beac9eca6b39d837d2a552395df33fe1"
+      ],
+      "fs-a1_deskpac2.rom": [
+        "7f5b76605e3d898cc4b5aacf1d7682b82fe84353"
+      ],
+      "fs-a1fm_disk.rom": [
+        "141e61cc8e0e51382e508fbd77a34b778a4f8444"
+      ],
+      "fs-a1fm_msx2sub.rom": [
+        "d552319a19814494e3016de4b8f010e8f7b97e02"
+      ],
+      "fs-a1fx_IC16.rom": [
+        "623cbca109b6410df08ee7062150a6bda4b5d5d4"
+      ],
+      "fs-a1fx_disk.rom": [
+        "bb59c849898d46a23fdbd0cc04ab35088e74a18d"
+      ],
+      "fs-a1fx_kanjifont.rom": [
+        "e0e99cd91e88ce2676445663f832c835d74d6fd4"
       ],
       "fs-fd1a.rom": [
         "a2f70f911ccaa6831008bd473e92a3f0eb1e8b0f"
@@ -294229,6 +295478,15 @@
       "hx-mu900.rom": [
         "0d246b0e3edc63803fcce861ea07eadf29dc488c"
       ],
+      "mb-h1_firmware.rom": [
+        "3e005832138ffde8b1c36025754f81c2112b236d"
+      ],
+      "mb-h2_firmware.rom": [
+        "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b"
+      ],
+      "mb-h3_firmware.rom": [
+        "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c"
+      ],
       "megaflashrom_scc+_sd.rom": [
         "1621f623b834dc57cb2983f30b36bcc3ac56cafd"
       ],
@@ -294237,6 +295495,39 @@
       ],
       "ml-30dc.rom": [
         "658bc7cd4b19bd5face14f09e4e2904157a5c298"
+      ],
+      "ml-f120_firmware.rom": [
+        "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560"
+      ],
+      "ml-fx1_basic-bios1.rom": [
+        "0cbe0df4af45e8f531e9c761403ac9e71808f20c"
+      ],
+      "ml-g10_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "ml-g10_firmware.rom": [
+        "789bb6cdb2d1ed0348f36336da11b149d74e4d9f"
+      ],
+      "ml-g1_es_basic-bios2.rom": [
+        "e4fdf518a8b9c8ab4290c21b83be2c347965fc24"
+      ],
+      "ml-g1_paint.rom": [
+        "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6"
+      ],
+      "ml-g30m1_disk.rom": [
+        "f7c3ac138918a493eb91628ed88cf37999059579"
+      ],
+      "ml-g30m2_disk.rom": [
+        "6069d63c68b03fa56de040fb5f52eeadbffe2a2c"
+      ],
+      "ml-g30m2_rs232.rom": [
+        "782e54cf88eb4a974631eaa707aad97d3eb1ea14"
+      ],
+      "ml-g3_es_disk.rom": [
+        "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6"
+      ],
+      "ml-g3_es_rs232.rom": [
+        "b1ac74c2550d553579c1176f5dfde814218ec311"
       ],
       "mr512.rom": [
         "f0abc38f345c05e2112079239d09f25fb08a7c56"
@@ -294259,6 +295550,15 @@
       "mu-pack.rom": [
         "e88ca790ab58e7709cd99cbbb23ff7d33631b71f"
       ],
+      "mx-15_basic-bios1.rom": [
+        "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972"
+      ],
+      "nia-2001_firmware.rom": [
+        "d51eb5bdce84c23d3279b99e282ba1605f2bb80b"
+      ],
+      "nia-2001_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
       "nms1205.rom": [
         "c7463e1fd0433c5d41b70670d6c10fd781b66426"
       ],
@@ -294267,6 +295567,12 @@
       ],
       "nms8245_msx2sub.rom": [
         "e7905d16d2ccd57a013c122dc432106cd59ef52c"
+      ],
+      "nms8250_1.08_disk.rom": [
+        "dab3e6f36843392665b71b04178aadd8762c6589"
+      ],
+      "perfect_msx1_arabic.rom": [
+        "29a9169b605b5881e4a15fcfd65209a4e8679285"
       ],
       "sensor-kid.rom": [
         "794aca3c2136933f1fe6405e56e0ce7fdbb10385"
@@ -294288,6 +295594,24 @@
       ],
       "svi-738_disk.rom": [
         "99a40266bc296cef1d432cb0caa8df1a7e570be4"
+      ],
+      "uk1msx048.ic37": [
+        "7f8c94cb8913db32a696dec80ffc78e46693f1b7"
+      ],
+      "uk2msx058.ic6": [
+        "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62"
+      ],
+      "v-20fr_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "v-25_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "v-30f_disk.rom": [
+        "33117c47543a4eb00392cb9ff4e503004999a97a"
+      ],
+      "v-8_basic-bios1.rom": [
+        "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c"
       ],
       "vg8020_basic-bios1.rom": [
         "829c00c3114f25b3dae5157c0a238b52a3ac37db"
@@ -324811,6 +326135,15 @@
       "phc-70fd_basic-bios2p.rom": [
         "e90f80a61d94c617850c415e12ad70ac41e66bb7"
       ],
+      "phc-70fd2_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
+      ],
+      "ax370_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
+      ],
+      "phc-70fd_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
+      ],
       "msxaudio13.NMS-1205.rom": [
         "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a"
       ],
@@ -324837,6 +326170,36 @@
       ],
       "ax370_swp.rom": [
         "4b4508131dca6d811694ae6379f41364c477de58"
+      ],
+      "ml-g30m1_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "ml-g30m2_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "uc-v102_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "phc-77_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "hx-32_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "hx-34_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "hc90a_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "hc-95a_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "mb-h70_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "yis805-256_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
       ],
       "avt_dpc-200_basic-bios1.rom": [
         "829c00c3114f25b3dae5157c0a238b52a3ac37db"
@@ -324980,11 +326343,68 @@
       "hb-t600_basic-bios2.rom": [
         "0081ea0d25bc5cd8d70b60ad8cfdc7307812c0fd"
       ],
+      "v-30f_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "mb-h3_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "ml-g10_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "ml-g30m1_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "ml-g30m2_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "fs-4500_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "fs-4700f_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "mpc-25fd_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "mpc-25fs_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "hb-f1_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "hb-f5_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "hb-f500_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "hb-f500-2_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "hc-80_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "MSX2BASICEXT TMM23128P.BIN": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "hc-95a_normal_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "cx7-128_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "yis604-128_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
       "cpc-300_basic-bios2.rom": [
         "affa3c5cd8db79a1450ad8a7f405a425b251653d"
       ],
       "cpc-300e_basic-bios2.rom": [
         "affa3c5cd8db79a1450ad8a7f405a425b251653d"
+      ],
+      "cpc-300e_hangul.rom": [
+        "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef"
       ],
       "dpc-100_basic-bios1.rom": [
         "171b587bd5a947a13f3114120b6e7baca3b57d78"
@@ -324998,6 +326418,24 @@
       "fc-80u_basic-bios1.rom": [
         "171b587bd5a947a13f3114120b6e7baca3b57d78"
       ],
+      "dpc-180_hangul.rom": [
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
+      ],
+      "dpc-200_hangul.rom": [
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
+      ],
+      "daewoo_dpc-200fr_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "olympia_phc-2_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "phc-28l_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "yeno_dpc-64_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
       "expert_ddplus_basic-bios1.rom": [
         "d6720845928ee848cfa88a86accb067397685f02"
       ],
@@ -325010,6 +326448,18 @@
       "expert_ddplus_disk.rom": [
         "f1525de4e0b60a6687156c2a96f8a8b2044b6c56"
       ],
+      "ml-g30m1_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "ml-g30m2_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "uc-v102_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "ml-g3_es_basic-bios2.rom": [
+        "e4fdf518a8b9c8ab4290c21b83be2c347965fc24"
+      ],
       "ml-g1_es_msx2sub.rom": [
         "1e9a955943aeea9b1807ddf1250ba6436d8dd276"
       ],
@@ -325018,6 +326468,9 @@
       ],
       "hb-f700s_msx2sub.rom": [
         "1e9a955943aeea9b1807ddf1250ba6436d8dd276"
+      ],
+      "uc-v102_disk.rom": [
+        "f7c3ac138918a493eb91628ed88cf37999059579"
       ],
       "cf-1200_basic-bios1.rom": [
         "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
@@ -325040,6 +326493,27 @@
       "fs-4700f_kanjifont.rom": [
         "9ed3ab6d893632b9246e91b412cd5db519e7586b"
       ],
+      "fs-4700f_msxbunse.rom": [
+        "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91"
+      ],
+      "fs-4700f_msxbudic.rom": [
+        "1ebb06062428fcdc66808a03761818db2bba3c73"
+      ],
+      "fs-4700f_wordfont.rom": [
+        "3ce8e35790eb4689b21e14c7ecdd4b63943ee158"
+      ],
+      "fs-4700f_msxjusho.rom": [
+        "6442c1c5cece64c6dae90cc6ae3675f070d93e06"
+      ],
+      "fs-4700f_kanjibasic1.rom": [
+        "df07e89fa0b1c7874f9cdf184c136f964fea4ff4"
+      ],
+      "fs-4700f_msxword2.rom": [
+        "4c8ea05c09b40c41888fa18db065575a317fda16"
+      ],
+      "fs-4700f_kanjibasic2.rom": [
+        "c63db26660da96af56f8a7d3ea18544b9ae5a37c"
+      ],
       "fs-4600f_kanjifont.rom": [
         "5e872d5853698731a0ed22fb72dbcdfd59cd19c3"
       ],
@@ -325051,6 +326525,9 @@
       ],
       "fs-a1fm_kanjifont.rom": [
         "5e872d5853698731a0ed22fb72dbcdfd59cd19c3"
+      ],
+      "fs-a1fm_kanjifont12.rom": [
+        "a7a23dc01314e88381eee88b4878b39931ab4818"
       ],
       "hb-f1xd_msx2sub.rom": [
         "0fbd45ef3dd7bb82d4c31f1947884f411f1ca344"
@@ -325097,6 +326574,9 @@
       "fs-5000f2_kanjibasic.rom": [
         "3a9a942ed888dd641cddf8deada1879c454df3c6"
       ],
+      "fs-5000f2_disk.rom": [
+        "073feb8bb645d935e099afaf61e6f04f52adee42"
+      ],
       "hbi-j1_kanjibasic.rom": [
         "1ef3956f7f918873fb9b031339bba45d1e5e5878"
       ],
@@ -325114,6 +326594,9 @@
       ],
       "hb-f1xdj_kanjibasic.rom": [
         "1ef3956f7f918873fb9b031339bba45d1e5e5878"
+      ],
+      "fs-a1wx_disk.rom": [
+        "bb59c849898d46a23fdbd0cc04ab35088e74a18d"
       ],
       "vg8230_basic-bios2.rom": [
         "0de3c802057560560a03d7965fcc4cff69f8575c"
@@ -339307,10 +340790,12 @@
       "2a9d8d43": "32760893ce06dbe3930627755ba065cc3d8ec6ca",
       "0c02c4d4": "bad9ae862957b6fe7752647e0799537448a8568e",
       "b5506b0c": "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
+      "54d60863": "b4c9a06054cda5fd31311a79cc06e6f018cf828f",
       "2034309a": "28b617abe15bfa07c0e33ef7382c62eca862830f",
       "f21f5d3c": "3e46f003b5eeb514a40b1c02884f2b653e34b937",
       "2a623a9a": "a363015286341ffabcdc38ef0d890897ed51e322",
       "ec1aca6e": "5a5cc35ffb7f78ef440df9548c7360ab56719c5a",
+      "8ce0ece7": "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5",
       "f8d14eea": "4b84465c2faa802bfd5f772118c4d31f993f29d0",
       "90e893ba": "930eae7057af1652abae794072b296a59decd61b",
       "3e60c1e6": "36d47cf70618fdb460f97a8ceb75013ec4529063",
@@ -339327,9 +340812,20 @@
       "3d00bf53": "6acd4261795b6ce5f6a5ea432610d1d1d1d8b091",
       "13b60725": "58ba1887e8fd21c912b6859cae6514bd874ffcca",
       "164f5a6d": "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
+      "dcb23dba": "c5bfa85f7315fb11928b27a721a908c93b7d3fbf",
       "5c49db82": "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
+      "dbb0f26d": "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347",
+      "5fdb493c": "6b640c1d8cbeda6ca7d6facd16a206b62e059eee",
+      "914dcad9": "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2",
+      "64a53ec8": "9a62d7a5ccda974261f7c0600476d85e10deb99b",
       "a33aaee5": "8ef4c1777db8a913fa4694204228c4af44077ffe",
+      "a10bb1ce": "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9",
+      "9881b3fd": "befebc916bfdb5e8057040f0ae82b5517a7750db",
+      "1537752b": "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825",
+      "6bcf4100": "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f",
       "ab94a273": "4b08a057e5863ade179dcf8bc9377e90940e6d61",
+      "f1a3e650": "0340707c5de2310dcf5e569b7db4c6a6a5590cb7",
+      "103c11c4": "620a209bdfdb65a22380031fce654bd1df61def2",
       "ef02e4f3": "4180544158a57c99162269e33e4f2c77c9fce84e",
       "459478cb": "9afdee40e7b243f99cc50dd1ad710ab0928dd820",
       "b3582eb0": "661c7261dc261e9ef2106755946f95d8b9b699b4",
@@ -339339,28 +340835,76 @@
       "cef8895d": "816ceb21088b116ec34be0ff869d02222b525e58",
       "be4ae17e": "b746192dc333eaf2a725a44777303808a3649d63",
       "cc1cde04": "61cba1680ac6cb448dc3e8c710a43f4e7ab49457",
+      "4d6dae42": "7bbe3f355d3129592268ae87f40ea7e3ced88f98",
       "ee80a832": "77b886b3ed4048a099099d6b9b0d4cca3a05dce1",
+      "db7f1125": "9efa744be8355675e7bfdd3976bbbfaf85d62e1d",
       "d89bab74": "f2a1d326d72d4c70ea214d7883838de8847a82b7",
       "da69c5db": "29cacf13e45447a9e6d336483935ccb44b3b2d5d",
       "6a793baf": "2ba40f6520e3045326a985956f7d32ff6d7cd99a",
       "47eea028": "42f4e3360eb134857b0efa82c1abedf342680124",
       "938f51b0": "633ad62599361bbb8ba6803cdcfaa14c54521c43",
+      "3c011d12": "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c",
+      "0394cb41": "1c9a5867d39f6f02a0a4ef291904623e2521c2c5",
+      "66c2c71e": "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc",
+      "71a356ce": "8167117a003824220c36775682acbb36b3733c5e",
+      "c7bc4298": "3abca440cba16ac5e162b602557d30169f77adab",
+      "707a62b6": "e4ffe02abbda17986cb161c332e9e54d24fd053c",
+      "24464a7b": "88611b54cdbb79aa5380570f3dfef8b3a1cc2057",
+      "286fd001": "85ab6946950d4e329d5703b5defcce46cd96a50e",
       "ca60f089": "1b315d4168ee3a6452589aaa50463193e438760a",
       "7d55811a": "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89",
+      "15e503de": "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3",
+      "4aa194f4": "69bf27b610e11437dad1f7a1c37a63179a293d12",
       "5ad03407": "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c",
       "549f1d90": "f1525de4e0b60a6687156c2a96f8a8b2044b6c56",
       "3a8f200d": "aa98b0822d768acb73ab729d736c8fb682685492",
+      "e78cd87f": "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef",
+      "d64da39c": "fb51c505adfbc174df94289fa894ef969f5357bc",
+      "c52bddda": "09f7d788698a23aa7eec140237e907d4c37cbfe0",
+      "9a3cf67c": "22d5f4e522250dc5eb17e15b68f4a51bb752cba1",
+      "c3a868ef": "a08a940aa87313509e00bc5ac7494d53d8e03492",
       "0a0006e7": "e89eb87f295a2c93688265c4f6f25a9ccb4e3697",
       "337b11b7": "124126cee840e43c7668c11c2bec2f34b3d00c68",
+      "97478efb": "4421fa2504cbce18f7c84b5ea97f04e017007f07",
       "bed64b97": "d9c82e091b5fa1b5ee9b7f012f0084611762eb93",
+      "07610d77": "ef3e010eb57e4476700a3bbff9d2119ab3acdf62",
+      "a9bbef64": "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b",
+      "0cdb8501": "58dbe73ae80c2c409e766c3ace730ecd7bec89d0",
       "f691d69b": "ea3c1d20310e7fbaacfdede839be0118ecea015e",
       "e57d6580": "19bf90b8d2e695ffad61fff6f47f7fcda2f24a1d",
+      "ebaa5a1e": "77bd67d5d10d459d343e79eafcd8e17eb0f209dd",
+      "950b6c87": "931d6318774bd495a32ec3dabf8d0edfc9913324",
+      "f8c7f0db": "df07e89fa0b1c7874f9cdf184c136f964fea4ff4",
+      "69e87c31": "c63db26660da96af56f8a7d3ea18544b9ae5a37c",
+      "f94590f8": "1ebb06062428fcdc66808a03761818db2bba3c73",
+      "c9398e11": "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91",
+      "4debfd2d": "6442c1c5cece64c6dae90cc6ae3675f070d93e06",
+      "0c8b5cfb": "3f047469b62d93904005a0ea29092e892724ce0b",
+      "d9909451": "4c8ea05c09b40c41888fa18db065575a317fda16",
+      "4bd54f95": "3ce8e35790eb4689b21e14c7ecdd4b63943ee158",
+      "ae4e65b7": "073feb8bb645d935e099afaf61e6f04f52adee42",
+      "340d1ef7": "a7a23dc01314e88381eee88b4878b39931ab4818",
+      "1df57472": "005794c10a4237de3907ba4a44d436078d3c06c2",
+      "7391389b": "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e",
+      "c3a6b445": "02155fc25c9bd23e1654fe81c74486351e1ecc28",
+      "5f39a727": "f5af1d2a8bcf247f78847e1a9d995e581df87e8e",
+      "a44ea707": "59967765d6e9328909dee4dac1cbe4cf9d47d315",
+      "03351598": "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86",
       "5bf38e13": "44e0dd215b2a9f0770dd76fb49187c05b083eed9",
       "1e7d6512": "78cd7f847e77fd8cd51a647efb2725ba93f4c471",
       "b2db6bf5": "3a9a942ed888dd641cddf8deada1879c454df3c6",
       "956dc96d": "9ed3ab6d893632b9246e91b412cd5db519e7586b",
       "3c42c367": "4be8371f3b03e70ddaca495958345f3c4f8e2d36",
       "6173a88c": "b677a861b67e8763a11d5dcf52416b42493ade57",
+      "99c48147": "63098f27beac9eca6b39d837d2a552395df33fe1",
+      "7f6f4aa1": "7f5b76605e3d898cc4b5aacf1d7682b82fe84353",
+      "d24cd452": "141e61cc8e0e51382e508fbd77a34b778a4f8444",
+      "c93a68b9": "716952eab41077f18e6835d11caad6761b17d400",
+      "ad295b5d": "d552319a19814494e3016de4b8f010e8f7b97e02",
+      "c0b2d882": "623cbca109b6410df08ee7062150a6bda4b5d5d4",
+      "905daa1b": "bb59c849898d46a23fdbd0cc04ab35088e74a18d",
+      "b244f6cf": "e0e99cd91e88ce2676445663f832c835d74d6fd4",
+      "2fa19a5a": "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea",
       "139ac99c": "c212b11fda13f83dafed688c54d098e7e47ab225",
       "78584d2e": "a45692849acf29ddb653707a62747985439f6d4f",
       "0261124a": "a2f70f911ccaa6831008bd473e92a3f0eb1e8b0f",
@@ -339383,9 +340927,23 @@
       "5486b711": "4dad9de7c28b452351cc12910849b51bd9a37ab3",
       "8c3b1271": "b88c507720a0617a27141c329755de1a48b89deb",
       "dc405f8c": "0d246b0e3edc63803fcce861ea07eadf29dc488c",
+      "83f5662b": "3e005832138ffde8b1c36025754f81c2112b236d",
+      "4f03c947": "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b",
+      "8c844173": "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c",
       "facbbca2": "1621f623b834dc57cb2983f30b36bcc3ac56cafd",
       "7055c36f": "bb72819da1160bc375fa3623f2d0a5424d08c89b",
       "0ed4d468": "658bc7cd4b19bd5face14f09e4e2904157a5c298",
+      "4b5f3173": "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560",
+      "62867dce": "0cbe0df4af45e8f531e9c761403ac9e71808f20c",
+      "a27c563d": "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f",
+      "dd4007f9": "789bb6cdb2d1ed0348f36336da11b149d74e4d9f",
+      "0cc7f817": "e4fdf518a8b9c8ab4290c21b83be2c347965fc24",
+      "64df1750": "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6",
+      "a90be8d5": "f7c3ac138918a493eb91628ed88cf37999059579",
+      "995e6bf6": "6069d63c68b03fa56de040fb5f52eeadbffe2a2c",
+      "15d6ba9e": "782e54cf88eb4a974631eaa707aad97d3eb1ea14",
+      "b94ebc7a": "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6",
+      "849b325e": "b1ac74c2550d553579c1176f5dfde814218ec311",
       "5d50943c": "f0abc38f345c05e2112079239d09f25fb08a7c56",
       "abb107a0": "41c4810ec56ed0f61e0fc8b355d2aae91de12d99",
       "17e58926": "f4dba5ba267b5dd1a35eb74a6ec4fd4d5ca9a1b4",
@@ -339395,11 +340953,16 @@
       "95b932a1": "9c924cc79b17cfe468fc7c969868be86ccbe9d46",
       "fae19904": "3cfffa59afef160439085a8a496953edcaeb0662",
       "faa97d0a": "e88ca790ab58e7709cd99cbbb23ff7d33631b71f",
+      "6481230f": "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972",
+      "388622cd": "d51eb5bdce84c23d3279b99e282ba1605f2bb80b",
+      "d23d4d2d": "db03211b7db46899df41db2b1dfbec972109a967",
       "6df59842": "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d",
       "5ecaeef0": "c7463e1fd0433c5d41b70670d6c10fd781b66426",
       "0cb81074": "c3f3ca454d66a0bc791f1d4b60e6857b44eb8755",
       "c443c426": "b484c8fa4549b79cff976001ac4beb19abf7cfb5",
       "95db2959": "e7905d16d2ccd57a013c122dc432106cd59ef52c",
+      "61f6fcd3": "dab3e6f36843392665b71b04178aadd8762c6589",
+      "d6373270": "29a9169b605b5881e4a15fcfd65209a4e8679285",
       "acdfc7ac": "794aca3c2136933f1fe6405e56e0ce7fdbb10385",
       "84f4b692": "49a1750c10e407293af6bce27a02e99307ceba12",
       "38bf684f": "6680d7118d85418813f1db9449bf3e20942b16da",
@@ -339407,6 +340970,12 @@
       "53ec9f04": "a337c9aede83cf684339f61a80468e73af31ebeb",
       "ad007d62": "c53b3f2c00f31683914f7452f3f4d94ae2929c0d",
       "acd27a36": "99a40266bc296cef1d432cb0caa8df1a7e570be4",
+      "24c198be": "7f8c94cb8913db32a696dec80ffc78e46693f1b7",
+      "e516e7e5": "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62",
+      "d2110d66": "d3af963e2529662eae63f04a2530454685a1989f",
+      "4a48779c": "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33",
+      "b499277c": "33117c47543a4eb00392cb9ff4e503004999a97a",
+      "e941b08e": "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c",
       "8205795e": "829c00c3114f25b3dae5157c0a238b52a3ac37db",
       "8cbb32a1": "adb90803ba6fd25df35d10ac0d90da23f1b9c164",
       "32edb1d4": "b15c6a834b7029e2dfed22127cf905b06857e6f5",
@@ -362427,10 +363996,12 @@
       "0481e861f639fa3d6a64a75b735035a54b0875d57aaae33fdbe400146c80423f": "32760893ce06dbe3930627755ba065cc3d8ec6ca",
       "07ecab9de65d17ab2f55313cdab795863743807fc5552e11dc608e498959cfe6": "bad9ae862957b6fe7752647e0799537448a8568e",
       "26975633723185ed2656bfbf1f37739ff5104869b68ed9b2325f333b36717844": "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
+      "5196de67f193210f505582a5b16d4d9e8014ad4dfa8a31441723cb0c8b702aa2": "b4c9a06054cda5fd31311a79cc06e6f018cf828f",
       "d0d78d91e5e23b60d4e17482900f31ba65267194ddde247bac1591d8450b498d": "28b617abe15bfa07c0e33ef7382c62eca862830f",
       "f7dfb4cd75879b1a99e91d51f6dfd4a8cda4801f6df5be9351d3a7b2adb543c6": "3e46f003b5eeb514a40b1c02884f2b653e34b937",
       "99664345d75eefcad347c9d6a9c00a84864c2d85d5aea7388745887c2b1a95e9": "a363015286341ffabcdc38ef0d890897ed51e322",
       "0db133c5318df955b726b419afcae62af3ab1987d218eeea25705f966e41eb6c": "5a5cc35ffb7f78ef440df9548c7360ab56719c5a",
+      "5a56c518a68e72c2dc97c1f647c5a10433343aa61886be919ab4e94d1eda700e": "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5",
       "5546766d6224a3a698348bc697dad2da5914fd5785a2e360b0e9ce9c07c921fd": "4b84465c2faa802bfd5f772118c4d31f993f29d0",
       "42c5f473e077dc4c4493dfe7ee55ff60d7207ff714cdac53f4d5f9200539ca49": "930eae7057af1652abae794072b296a59decd61b",
       "3a5671111276287dd66feaedd038854bc9f376bbb115eb7b4c0ab1b6de4b552a": "36d47cf70618fdb460f97a8ceb75013ec4529063",
@@ -362447,9 +364018,20 @@
       "83d5e564550a2518fbe9a3e5d1ad378506e9d5dac6cd865ab51c21460ae8144f": "6acd4261795b6ce5f6a5ea432610d1d1d1d8b091",
       "e7bd920b362a205c368324756e2fc0c5b896e09b134dd596026119137d9ca03a": "58ba1887e8fd21c912b6859cae6514bd874ffcca",
       "ab4faf88b51b5a15aa667a0e9124a8c20ce6dec042bb66d43d6f51d0f86f60ef": "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
+      "4d9e150beaea0f53cbc623589ee2b3767a04731ba7414909bd871c1886617adf": "c5bfa85f7315fb11928b27a721a908c93b7d3fbf",
       "c1999293e69a4988356826662a4e3934085782255d65dba226605efa4b09f200": "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
+      "54c4527ac48552a29aa14685a0ba172312670b7cf36efbe846e2f5976377b5f5": "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347",
+      "85e545c9c382bbc91641b340bdaf12a54fb47013eec85f2e29b46c21ec2c1ea5": "6b640c1d8cbeda6ca7d6facd16a206b62e059eee",
+      "15d07f98a9161d045aa92af2b97586aa4889a17e9d8059c59da945933c65951f": "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2",
+      "6a878a86b7b5e7e4eaae82e1df175d1eafb20f813fc7157ab6aff9506736b420": "9a62d7a5ccda974261f7c0600476d85e10deb99b",
       "233ef8d636ae8e34038fc281972cd15b194c6affdca453d82339c2e125b73332": "8ef4c1777db8a913fa4694204228c4af44077ffe",
+      "d2d86e02f44c70fc95ee0c469e959d52660740f1ddfceaa9419a728115123846": "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9",
+      "e21dc824fc052b4b7bce17f2253cdca4e4131ff21a13c44f9a0cc4023491ca54": "befebc916bfdb5e8057040f0ae82b5517a7750db",
+      "e734e9919f72713b71205f3031797c8320b4b48d511b60794d37797d7285921b": "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825",
+      "2115345678778dd2ec29c58acb0e3ab67f9defd9dd39016e50c1a638ea4285a9": "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f",
       "ebde8e704c79eb4febd3046094bcf5e0a15c102a8d5a0930212efa008416f759": "4b08a057e5863ade179dcf8bc9377e90940e6d61",
+      "fa8fa321451b4373297e4c5164904f5d41dca9860d4d77fff37f2ab195c363f5": "0340707c5de2310dcf5e569b7db4c6a6a5590cb7",
+      "12407f5dff723f15808099d3c8f95452eb044d60f8329d0389491cbc5a5243a4": "620a209bdfdb65a22380031fce654bd1df61def2",
       "92819471ae1b87d383b3d1815c69f3c59db5e66ead2b7b012f60ef11fce12737": "4180544158a57c99162269e33e4f2c77c9fce84e",
       "8db375f31bcbd0951f9fae02199a1702ffa49be8770945d351c31a215549b357": "9afdee40e7b243f99cc50dd1ad710ab0928dd820",
       "e263bc040273ca735073c23a930151b1e2bacfa8f47459bcc738f16ea79f3d74": "661c7261dc261e9ef2106755946f95d8b9b699b4",
@@ -362459,28 +364041,76 @@
       "ad304970db9851954c4127f31044b5b36e800b5921603a012b56a2b7f232dcc7": "816ceb21088b116ec34be0ff869d02222b525e58",
       "17732f61bddbb7b644409d42c9da3812589ec8d67aa2cf22aed28d8b42c01b87": "b746192dc333eaf2a725a44777303808a3649d63",
       "ec932c060d2b69e80c8911530e69d2ca7cd91ae6c36a3f1c313a573050eec6ea": "61cba1680ac6cb448dc3e8c710a43f4e7ab49457",
+      "ebba4b1135f15fc38af925853366f301d9ccc42f6cb7464442cfeb8046b0be4d": "7bbe3f355d3129592268ae87f40ea7e3ced88f98",
       "014a2854d97a1ca889edd85c19a2b151b2bfeaf400a7ccb129f3b01273b2456a": "77b886b3ed4048a099099d6b9b0d4cca3a05dce1",
+      "dfa348bd1e71ba72b81b5651484c0cc1c9d5cfaa3776bf9c82620425067973a1": "9efa744be8355675e7bfdd3976bbbfaf85d62e1d",
       "2a7c24251a2401b8967484058c725b7ef4c712059e356d44cf5e3ceea99f9dcf": "f2a1d326d72d4c70ea214d7883838de8847a82b7",
       "2e856bf4b5c1b880f761f4f8a9c22787aea99784b8c1810eaa2f3f1265e3aa90": "29cacf13e45447a9e6d336483935ccb44b3b2d5d",
       "7b0a1f7a3b5f68c41f7658a23392ae0f7b66529627c8e9de4cc62346a0f09cd6": "2ba40f6520e3045326a985956f7d32ff6d7cd99a",
       "f2614cbfc2d73f88ffa1a41a378d081af1ad217c6b1562715acc9683f36fe453": "42f4e3360eb134857b0efa82c1abedf342680124",
       "c97a06eceec4631c5554099557cec648caec602aa5cd46566e2a230b078bdcf9": "633ad62599361bbb8ba6803cdcfaa14c54521c43",
+      "e7eaa49f5289e123295294204e68df7bcbb423b36be379fb3717c2ab8d1f1347": "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c",
+      "4487c14faebef918ce515ad4c6114b8757d4b000828ea3221227656f8acbae7b": "1c9a5867d39f6f02a0a4ef291904623e2521c2c5",
+      "91bd8c8b5515e03a1093d1002711cca3ea2c23a14167a531ef298d41d6fa3446": "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc",
+      "79cf5e6400b0f43a4c900831adbedfd890f6756459ef0dec72a3391b870835f6": "8167117a003824220c36775682acbb36b3733c5e",
+      "7aa055cce41de75bc5d1fa0b85bb31cca49c04c05c7886a28e861ece944116be": "3abca440cba16ac5e162b602557d30169f77adab",
+      "56ab640466b70d46a643330b7ed06778253510c867403722569db35335aee87b": "e4ffe02abbda17986cb161c332e9e54d24fd053c",
+      "8c7247232e00120bd9a5640ac79d1b5eef7936e740192ddb533b47425d107c62": "88611b54cdbb79aa5380570f3dfef8b3a1cc2057",
+      "39f771b7b73777b67a13009be75aae726942509f1805c4ab3e51da28066ae0b4": "85ab6946950d4e329d5703b5defcce46cd96a50e",
       "25c5afcad0a8cd8cf2fe24bccbe9627357f55d59ac64ce3dcf8eeaa5a3af5c94": "1b315d4168ee3a6452589aaa50463193e438760a",
       "619a616053d094f098faa9c72a04d14095c5ef6cd2fa21da54c1b4f28356953a": "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89",
+      "0aeb57308b577e1cdf509d54b802326d06d239db70b0c6e4074b407b5fdfcf60": "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3",
+      "f22c3d42eb1d76cf8f60070c6e7946f1dd124f81ab17971fcb266c07ebd7823e": "69bf27b610e11437dad1f7a1c37a63179a293d12",
       "ba8ae935046ad59741778967c4b234bd977d796848f2ddf67846831a7e5aee8f": "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c",
       "966ad1e47ba8140ca0f330140e43cc22914857e43345a39685878abc8e55b582": "f1525de4e0b60a6687156c2a96f8a8b2044b6c56",
       "5068a0ae71a309d945ace5d17d8a7b9ff0bd98eeaca69059ba7dddcc99ad959f": "aa98b0822d768acb73ab729d736c8fb682685492",
+      "91924d42a3fa0c85faefc838010215a178a6eb73a4a808ec7f4ae46c644e4f57": "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef",
+      "62bc6648f5ce88eb269587a46c3dd667bcb36985510dbf9a7188325ff1e8b4c0": "fb51c505adfbc174df94289fa894ef969f5357bc",
+      "5754b70edfae4e8a14ae6170fe9efd16a72369ff1d26a4d84dc4767af8fd2e65": "09f7d788698a23aa7eec140237e907d4c37cbfe0",
+      "3da12e6580fdfd9316285404f5913d5dab30b0df34f0e4a376c68fa22573913d": "22d5f4e522250dc5eb17e15b68f4a51bb752cba1",
+      "9a4a81d127b9bde7b671fe3790581b444f992b0b34d7fab011e8c72723d2cfba": "a08a940aa87313509e00bc5ac7494d53d8e03492",
       "795f0aece47423ef46e79977ab3b282df0e3d3c4b5dc38ab4d75a280633eeb69": "e89eb87f295a2c93688265c4f6f25a9ccb4e3697",
       "a063d5306380e1a3d83c3e3f33af0146bf18e6f18519001b004bf52404e69dcc": "124126cee840e43c7668c11c2bec2f34b3d00c68",
+      "0e1b3ffb8a8cabd6abf74bbbaa369c787a3d934f013f53c799c736a0f815e5a6": "4421fa2504cbce18f7c84b5ea97f04e017007f07",
       "73dea5e4b5534b9829fc89e1bc88af46c89bb9bd84a8a1712df3723bec270647": "d9c82e091b5fa1b5ee9b7f012f0084611762eb93",
+      "21c2ce3a35b9de0e711a5ad29aedc7b1545fc037c18fd379ca752bd0386e2e09": "ef3e010eb57e4476700a3bbff9d2119ab3acdf62",
+      "e2481f153d6ba91e5376234e3c10c09968025d67a80d551abe4bb4162bac5121": "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b",
+      "988b70c9bc7ab705b3c7faf572dd472c7e63fb367f5f9e0707b13510466a95ad": "58dbe73ae80c2c409e766c3ace730ecd7bec89d0",
       "806d9319c880d0ae5536f109998bb403a9f6947beb734cf228702793a3c59d41": "ea3c1d20310e7fbaacfdede839be0118ecea015e",
       "300f871a076132f894a2cb9c22aeabcb3125629264b3267d74300ab902b69036": "19bf90b8d2e695ffad61fff6f47f7fcda2f24a1d",
+      "285abcacba1c7c5f96c7be5258049c930da6873825d6264b8d737227a0fcf492": "77bd67d5d10d459d343e79eafcd8e17eb0f209dd",
+      "27c2290f8f12fb24aaec9314eb6c2622b4b693c87a2495d92f0cb95831f5fafb": "931d6318774bd495a32ec3dabf8d0edfc9913324",
+      "e7d13cc14b81bb867b96c96ad67e3f0714be4a62be5301edb73e1e878c93bf1b": "df07e89fa0b1c7874f9cdf184c136f964fea4ff4",
+      "a90d466c5c49e7ae60ecea56d520757aa3c6299ec0cc3e14760df804c70a24e4": "c63db26660da96af56f8a7d3ea18544b9ae5a37c",
+      "effe55739e99b3ecb904c9de8c14ef112b41f19f7a5d3f8f1add5d06bfc49398": "1ebb06062428fcdc66808a03761818db2bba3c73",
+      "1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d": "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91",
+      "9cb6ff1accf31eb1b73c4f585ee73ae0a5828631c411842c45c414591eb2f746": "6442c1c5cece64c6dae90cc6ae3675f070d93e06",
+      "100e210f849ae439b992a3969134170d4278b112ef96d90cb8ef99e4c31e8856": "3f047469b62d93904005a0ea29092e892724ce0b",
+      "6c5380e7977ce8a0cea229d7cb132636f58c5d555b2176d2275594d95d4781ba": "4c8ea05c09b40c41888fa18db065575a317fda16",
+      "44e8506e513eb5afa3f1098aa5b68d7fce643ef6b42b439ffd61efefdaef7ec1": "3ce8e35790eb4689b21e14c7ecdd4b63943ee158",
+      "bf139b62b2b1a1b08aa4a141d472c5b8fd5fcf0a8f422c2f5bdf531b523c3412": "073feb8bb645d935e099afaf61e6f04f52adee42",
+      "657e725633f69a3ae78341dcad2722ce4ce06c31875ca92d828fc6a84febcbcc": "a7a23dc01314e88381eee88b4878b39931ab4818",
+      "d47e969fde55f697ee5a3cd4d94afee8620c6909dedb9febcbea62a91b063de5": "005794c10a4237de3907ba4a44d436078d3c06c2",
+      "ad156ccb040036af280717ccb6ac580eb767cda7b9580235db3fe01b32ad9267": "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e",
+      "bec3db6bacf75a21307bc869f400842af1bfc73d0e607fed77f06d6eef8bac30": "02155fc25c9bd23e1654fe81c74486351e1ecc28",
+      "4696b00f61fc2e4b082101916721ddd0cb8fe8400d968f45747668610d2204af": "f5af1d2a8bcf247f78847e1a9d995e581df87e8e",
+      "2e8571086f5dd5e6146e14ead5b27128fd7013f45cb79abfd7f6d8dc93e142c7": "59967765d6e9328909dee4dac1cbe4cf9d47d315",
+      "231c3b076e450364e8456fdfc1cef7e972bbed4a554069a831183aefda2efb59": "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86",
       "997b8e9d88a27ccb48dfecce0ef76073216695e358c0df78e99786e6d9efa72c": "44e0dd215b2a9f0770dd76fb49187c05b083eed9",
       "954e13823e232e745bf527fc5b2d80d6dd55df28593f3d71fc2f4ba6a569ab21": "78cd7f847e77fd8cd51a647efb2725ba93f4c471",
       "4ef55af79fd4e34812edd936be9a5d08ad4f60715ced12f005f6b4f3a6a3eacb": "3a9a942ed888dd641cddf8deada1879c454df3c6",
       "17b694b14fa9593535e89e9b8cc6f6373217105971fa473badc66dbde5abc539": "9ed3ab6d893632b9246e91b412cd5db519e7586b",
       "585a7bddbd4fa4eb8fa877913bbe21540eae1fe92274b838323f3374a6854f83": "4be8371f3b03e70ddaca495958345f3c4f8e2d36",
       "6f74869ae36d7dc7e9e23bf1f3c7456f0f4b693e004e84b06b65dd961e97a0d5": "b677a861b67e8763a11d5dcf52416b42493ade57",
+      "40cbb56f8538efa1b8a734ca81fbfc65242c363d61826ec6f88a47b1fbb75ade": "63098f27beac9eca6b39d837d2a552395df33fe1",
+      "37ba7bc2b3827bf5cb4cb72e6bcb1e06defb4ef7b9245a4abb1f0842c3f43c3d": "7f5b76605e3d898cc4b5aacf1d7682b82fe84353",
+      "bbb6cb6ad34e009878a6c153939bc8b0c77d7a0010d9a07a6841bb268ee2b2d4": "141e61cc8e0e51382e508fbd77a34b778a4f8444",
+      "158fa33fe754ae1a627e48c7a3c6cfbc317f1b2f236b4e0cd9fbd9060e1cd26e": "716952eab41077f18e6835d11caad6761b17d400",
+      "9bead07bf75a10794344eb91e17217031d2bb5efcd2e908b703271485e3fa15b": "d552319a19814494e3016de4b8f010e8f7b97e02",
+      "61d42e32586c316627170cb78797ddad6ffdc7f13c1b6a33b49a60fe7fde57de": "623cbca109b6410df08ee7062150a6bda4b5d5d4",
+      "445e39b2d8644885d9b8ce79566ad3678b60c35e00fb1d6a1c65495aa15a8f73": "bb59c849898d46a23fdbd0cc04ab35088e74a18d",
+      "5b72a604bb8a1dfdd13b042c5ef3aa41333f032ea1b79d1aab984eb0c312bd94": "e0e99cd91e88ce2676445663f832c835d74d6fd4",
+      "75f102801e877f4a6250e88f6713a17ee5fbeab4e83072a7c9256265fce8ec4a": "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea",
       "9356be1f78e33383a7f9f8e788293f3fbe788d2ee228d00eaad8825b9e005691": "c212b11fda13f83dafed688c54d098e7e47ab225",
       "2a35f43b078dd916c284159d33615516efedde1b523d377711384231c6204807": "a45692849acf29ddb653707a62747985439f6d4f",
       "d22373524bebdc37deee96de9e49e25796b02ac4211b68adaa96bea311f0154a": "a2f70f911ccaa6831008bd473e92a3f0eb1e8b0f",
@@ -362503,9 +364133,23 @@
       "bbc474afbf3a0a9f8f3ed7ed59a86fa526c3a21487ffa211636c4082a9e61bd5": "4dad9de7c28b452351cc12910849b51bd9a37ab3",
       "479e9d0e3111c2e48bb06809384434bdbdece6293cb29ee872801860f1796360": "b88c507720a0617a27141c329755de1a48b89deb",
       "9532b23b70820ca08aa7c927763bccd91a993916c94202a441ba5f9131b1d55c": "0d246b0e3edc63803fcce861ea07eadf29dc488c",
+      "4bd0c1784a3fac487de6d0043c18b556d33576603ea6132ccfc6efa2156baa1e": "3e005832138ffde8b1c36025754f81c2112b236d",
+      "e10056f2b3073c2ed1cdb28b63405f75f01b2ccf87d4d633cc4696c82b2c7eb9": "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b",
+      "635720a9a42d7bf0fe4831d45ecd7c834cd7e0daec8cc9754d6faec83302e278": "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c",
       "54d92573bf88b699b6f15d82f497d268a61a9d491b71aa84fd78d862a4561065": "1621f623b834dc57cb2983f30b36bcc3ac56cafd",
       "d9382f7790764803c482586e6b7e512ab7fd547951281739c5a2b9535a93ae34": "bb72819da1160bc375fa3623f2d0a5424d08c89b",
       "b84703bf5c6d51227bc2f17c68ef7b8be3367f84265105e5307adcb2ab669812": "658bc7cd4b19bd5face14f09e4e2904157a5c298",
+      "cb34d855c4a8588f320d2c85ba356c5e582c6740b251a1193d65dd2f52fd30ce": "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560",
+      "c4cf782659d47d5567421d5cba2972812d7a008cc58d8564b9c1dc5e56e8330a": "0cbe0df4af45e8f531e9c761403ac9e71808f20c",
+      "713331518c09951f5f9e979b0b341e8af49c715c6e565b39af722d82c4499306": "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f",
+      "92706cb94360b9f176056c619f4cd3af061b70b5c3494a87a636f5c6df0f758a": "789bb6cdb2d1ed0348f36336da11b149d74e4d9f",
+      "d71ac291d61ca55fae10d3ddf0037b7d43c42e6f49c2724314a806795b694a3b": "e4fdf518a8b9c8ab4290c21b83be2c347965fc24",
+      "df78c8bb721124657c1f81020acd42e6791e133d0dafd3c90558283facd3a9e7": "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6",
+      "d0bb2ba8dfa9b6764cf9755a1d0b6db1f4e95813f456b579db3dac3e0e07ded2": "f7c3ac138918a493eb91628ed88cf37999059579",
+      "d78a324e66e803e10323c944d677343bdbbd0e800ac64bd00d6d07625d5b7c55": "6069d63c68b03fa56de040fb5f52eeadbffe2a2c",
+      "67920f687e6ce5ca14bbf68c2a0cce45cd3cd2e4dc8f03dd82dcd3317061b9ec": "782e54cf88eb4a974631eaa707aad97d3eb1ea14",
+      "716515a120418f56edcf6e1bc767af8ebae121e8a21143b74ce7c68acd7d9ad1": "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6",
+      "04bd768ab0d4613739b137ddea7be6f591058a70eede141d2d2d028165364ddc": "b1ac74c2550d553579c1176f5dfde814218ec311",
       "c041c3a3fc29e1841fcaf36391fd96c5bf54bbbfde7b4b76599a9f8b50af3a57": "f0abc38f345c05e2112079239d09f25fb08a7c56",
       "8bc41c39412b521dbb29394c342026bd115d9f6c35d93de4d592f3e64d41604d": "41c4810ec56ed0f61e0fc8b355d2aae91de12d99",
       "7b4d4cddcb20f8043b95d3171b59430e92378ce0ea216aaf4e7a9110420dcabf": "f4dba5ba267b5dd1a35eb74a6ec4fd4d5ca9a1b4",
@@ -362515,11 +364159,16 @@
       "30fdef68c851d79b8e5ff7c8123d76e0f2fbbb8ac4dd230aaae4c754001b7089": "9c924cc79b17cfe468fc7c969868be86ccbe9d46",
       "ddb39781633353fbc265f52f059f30b08d93620888933342be3c1d331be5c8ef": "3cfffa59afef160439085a8a496953edcaeb0662",
       "04a4176e4d6d05bd2067f9305f6e155824e55cbcedb30117bd19c685afc6fa36": "e88ca790ab58e7709cd99cbbb23ff7d33631b71f",
+      "863613ef4bbaa11992c24858433cad9224355f4f7f29ea8661915f85d62ff311": "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972",
+      "a0326beb0b17d0f3d43147d9d34ce11e786cfa07a739c42b030d52cec895ddb1": "d51eb5bdce84c23d3279b99e282ba1605f2bb80b",
+      "adfa25530afd6b729fee82ae6f590e68130dabe3c6c014a0436de60d03176515": "db03211b7db46899df41db2b1dfbec972109a967",
       "63a8a27341af745802cdd60e9186a4ef1f4fbb0d4bea7cae1a751906e49e2b75": "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d",
       "3e914ea47784c2389c6cdecb6d2488506398fc25eff24af8b98802e9bc71eeae": "c7463e1fd0433c5d41b70670d6c10fd781b66426",
       "c71aa69cac617854b30a4f22b8338c4f4827286a6968703917c65fb8ba51f492": "c3f3ca454d66a0bc791f1d4b60e6857b44eb8755",
       "d3d513d2d6b1c6103964cb7c543f1d965f53f240a2b9db71712edc191a077f8f": "b484c8fa4549b79cff976001ac4beb19abf7cfb5",
       "a615f14eacd492e0eeba8614730b2275e64cdbcd01e0a1ad8e2d7006b1623dd1": "e7905d16d2ccd57a013c122dc432106cd59ef52c",
+      "b47b7744552641e39f0292f5a0880ff86ed5b82ecab7d0ad5ad86adf3b679c51": "dab3e6f36843392665b71b04178aadd8762c6589",
+      "19d3e71a43f68bc36ed79417626fa9e25beb45cfda7ee615df6455d8178c145b": "29a9169b605b5881e4a15fcfd65209a4e8679285",
       "968599c215b6307b6db0c3d0f4e73d9a6accdca94f56053c22fc8cdfd8151e00": "794aca3c2136933f1fe6405e56e0ce7fdbb10385",
       "deb1e9d4f1a8288d8e4ac1f6a23e285ff1d317017b2f914b89977770cd2145c2": "49a1750c10e407293af6bce27a02e99307ceba12",
       "e200733119be57298cf37687b05ca448039cc54554253d46ce49c9ecf9d1e4ad": "6680d7118d85418813f1db9449bf3e20942b16da",
@@ -362527,6 +364176,12 @@
       "82b3914528791db5c9ddbbf56879f4ac79a8135a7d0b9110b8b7cd0bee98aa7f": "a337c9aede83cf684339f61a80468e73af31ebeb",
       "f071a09376a0771b84a1f735af71f4ca93d85622c68f4acf65fdba0854a943ac": "c53b3f2c00f31683914f7452f3f4d94ae2929c0d",
       "8a3a68bc5d47c9e2f0d22a4ba934e6b942565cd4241b1e0a3e7463745a12ef97": "99a40266bc296cef1d432cb0caa8df1a7e570be4",
+      "cf88f9ecc086f532c099a152573af5faa66af042daff3b6a705d419e54df6a42": "7f8c94cb8913db32a696dec80ffc78e46693f1b7",
+      "b06ae008b9a3e52de4744f3f6ae54ce4a637d82faae8c634b32292e21b768fad": "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62",
+      "5923f76a3f8d3aa239b0c303b3bb5ac18eab4d1785acfc7145166fad526f1436": "d3af963e2529662eae63f04a2530454685a1989f",
+      "e0fa9dc73ea196028b6137dd4a0faf0aea994ee650dd71a7c61c9618ba760b38": "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33",
+      "ef62a3258f2ef220518cb5ee027437f9523ad2beeee912e5df626192f9c4d299": "33117c47543a4eb00392cb9ff4e503004999a97a",
+      "6216e76e081978d26c9b908a3ef313e08ddfdea4c0ba803ddf259a75685d8aa1": "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c",
       "04fd77f02f652770cbb3cc6b4a594cc736d56486a106c1068965f1fe090746a5": "829c00c3114f25b3dae5157c0a238b52a3ac37db",
       "9d68298e6b7322f68c3adde35ffb9b8da587bb1868d5515738136ca1aa0c8886": "adb90803ba6fd25df35d10ac0d90da23f1b9c164",
       "63c781b9e50bfd55f10700eb70b5c571a9bedfd8d35af29f6a22a77550df5e7b": "b15c6a834b7029e2dfed22127cf905b06857e6f5",
@@ -535141,6 +536796,21 @@
       ".variants/Nextor-2.1.1.SunriseIDE.ROM.c9e6cc75": [
         "d3a4375ff5f58cf59cc609dd41c90af285f033c2"
       ],
+      "Microsoft/MSX/share/systemroms/.variants/bruc100_2_firmware.rom.fea379d8": [
+        "b4c9a06054cda5fd31311a79cc06e6f018cf828f"
+      ],
+      "MSX/share/systemroms/.variants/bruc100_2_firmware.rom.fea379d8": [
+        "b4c9a06054cda5fd31311a79cc06e6f018cf828f"
+      ],
+      "share/systemroms/.variants/bruc100_2_firmware.rom.fea379d8": [
+        "b4c9a06054cda5fd31311a79cc06e6f018cf828f"
+      ],
+      "systemroms/.variants/bruc100_2_firmware.rom.fea379d8": [
+        "b4c9a06054cda5fd31311a79cc06e6f018cf828f"
+      ],
+      ".variants/bruc100_2_firmware.rom.fea379d8": [
+        "b4c9a06054cda5fd31311a79cc06e6f018cf828f"
+      ],
       "Microsoft/MSX/share/systemroms/.variants/carnivore2.rom.62baec3f": [
         "28b617abe15bfa07c0e33ef7382c62eca862830f"
       ],
@@ -535200,6 +536870,21 @@
       ],
       ".variants/fd-03.rom.06f24f6f": [
         "5a5cc35ffb7f78ef440df9548c7360ab56719c5a"
+      ],
+      "Microsoft/MSX/share/systemroms/.variants/fs-a1fm_firmware.rom.079f06e6": [
+        "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5"
+      ],
+      "MSX/share/systemroms/.variants/fs-a1fm_firmware.rom.079f06e6": [
+        "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5"
+      ],
+      "share/systemroms/.variants/fs-a1fm_firmware.rom.079f06e6": [
+        "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5"
+      ],
+      "systemroms/.variants/fs-a1fm_firmware.rom.079f06e6": [
+        "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5"
+      ],
+      ".variants/fs-a1fm_firmware.rom.079f06e6": [
+        "f89e3d8f3b6855c29d71d3149cc762e0f6918ad5"
       ],
       "Microsoft/MSX/share/systemroms/.variants/fs-a1st_firmware.rom.2da883fa": [
         "4b84465c2faa802bfd5f772118c4d31f993f29d0"
@@ -535441,6 +537126,18 @@
       ".variants/vy0010.rom.41cb37b7": [
         "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473"
       ],
+      "Microsoft/MSX/share/systemroms/2+FM cks-B414h.ROM": [
+        "c5bfa85f7315fb11928b27a721a908c93b7d3fbf"
+      ],
+      "MSX/share/systemroms/2+FM cks-B414h.ROM": [
+        "c5bfa85f7315fb11928b27a721a908c93b7d3fbf"
+      ],
+      "share/systemroms/2+FM cks-B414h.ROM": [
+        "c5bfa85f7315fb11928b27a721a908c93b7d3fbf"
+      ],
+      "systemroms/2+FM cks-B414h.ROM": [
+        "c5bfa85f7315fb11928b27a721a908c93b7d3fbf"
+      ],
       "Microsoft/MSX/share/systemroms/7e6a267e/NMS8245SystemROM1.05.bin": [
         "7e6a267e1a3e075dcdad3669b651b1050f6375ac"
       ],
@@ -535456,6 +537153,54 @@
       "7e6a267e/NMS8245SystemROM1.05.bin": [
         "7e6a267e1a3e075dcdad3669b651b1050f6375ac"
       ],
+      "Microsoft/MSX/share/systemroms/CPC-400S.U38": [
+        "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347"
+      ],
+      "MSX/share/systemroms/CPC-400S.U38": [
+        "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347"
+      ],
+      "share/systemroms/CPC-400S.U38": [
+        "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347"
+      ],
+      "systemroms/CPC-400S.U38": [
+        "75f5f0a5a2e8f0935f33bb3cf07b83dd3e5f3347"
+      ],
+      "Microsoft/MSX/share/systemroms/CPC-400S.U44": [
+        "6b640c1d8cbeda6ca7d6facd16a206b62e059eee"
+      ],
+      "MSX/share/systemroms/CPC-400S.U44": [
+        "6b640c1d8cbeda6ca7d6facd16a206b62e059eee"
+      ],
+      "share/systemroms/CPC-400S.U44": [
+        "6b640c1d8cbeda6ca7d6facd16a206b62e059eee"
+      ],
+      "systemroms/CPC-400S.U44": [
+        "6b640c1d8cbeda6ca7d6facd16a206b62e059eee"
+      ],
+      "Microsoft/MSX/share/systemroms/CPC64122.ROM": [
+        "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2"
+      ],
+      "MSX/share/systemroms/CPC64122.ROM": [
+        "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2"
+      ],
+      "share/systemroms/CPC64122.ROM": [
+        "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2"
+      ],
+      "systemroms/CPC64122.ROM": [
+        "dd3c39c8cfa06ec69f54c95c3b2291e3da7bd4f2"
+      ],
+      "Microsoft/MSX/share/systemroms/DA1024D0365R.rom": [
+        "9a62d7a5ccda974261f7c0600476d85e10deb99b"
+      ],
+      "MSX/share/systemroms/DA1024D0365R.rom": [
+        "9a62d7a5ccda974261f7c0600476d85e10deb99b"
+      ],
+      "share/systemroms/DA1024D0365R.rom": [
+        "9a62d7a5ccda974261f7c0600476d85e10deb99b"
+      ],
+      "systemroms/DA1024D0365R.rom": [
+        "9a62d7a5ccda974261f7c0600476d85e10deb99b"
+      ],
       "Microsoft/MSX/share/systemroms/ESPUNAPI_IO.rom": [
         "8ef4c1777db8a913fa4694204228c4af44077ffe"
       ],
@@ -535468,6 +537213,54 @@
       "systemroms/ESPUNAPI_IO.rom": [
         "8ef4c1777db8a913fa4694204228c4af44077ffe"
       ],
+      "Microsoft/MSX/share/systemroms/ExpertTurbo_basic-bios2p.rom": [
+        "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9"
+      ],
+      "MSX/share/systemroms/ExpertTurbo_basic-bios2p.rom": [
+        "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9"
+      ],
+      "share/systemroms/ExpertTurbo_basic-bios2p.rom": [
+        "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9"
+      ],
+      "systemroms/ExpertTurbo_basic-bios2p.rom": [
+        "5029cf47031b22bd5d1f68ebfd3be6d6da56dfe9"
+      ],
+      "Microsoft/MSX/share/systemroms/ExpertTurbo_fmbasic.rom": [
+        "befebc916bfdb5e8057040f0ae82b5517a7750db"
+      ],
+      "MSX/share/systemroms/ExpertTurbo_fmbasic.rom": [
+        "befebc916bfdb5e8057040f0ae82b5517a7750db"
+      ],
+      "share/systemroms/ExpertTurbo_fmbasic.rom": [
+        "befebc916bfdb5e8057040f0ae82b5517a7750db"
+      ],
+      "systemroms/ExpertTurbo_fmbasic.rom": [
+        "befebc916bfdb5e8057040f0ae82b5517a7750db"
+      ],
+      "Microsoft/MSX/share/systemroms/ExpertTurbo_msx2psub-fmbasic.rom": [
+        "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825"
+      ],
+      "MSX/share/systemroms/ExpertTurbo_msx2psub-fmbasic.rom": [
+        "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825"
+      ],
+      "share/systemroms/ExpertTurbo_msx2psub-fmbasic.rom": [
+        "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825"
+      ],
+      "systemroms/ExpertTurbo_msx2psub-fmbasic.rom": [
+        "ca79a8cc7714a5d48d2e567a2d4d7ba3fe587825"
+      ],
+      "Microsoft/MSX/share/systemroms/ExpertTurbo_msx2psub.rom": [
+        "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f"
+      ],
+      "MSX/share/systemroms/ExpertTurbo_msx2psub.rom": [
+        "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f"
+      ],
+      "share/systemroms/ExpertTurbo_msx2psub.rom": [
+        "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f"
+      ],
+      "systemroms/ExpertTurbo_msx2psub.rom": [
+        "cc1744c6c513d6409a142b4fb42fbe70a95d9b7f"
+      ],
       "Microsoft/MSX/share/systemroms/FD-051.BIN": [
         "4b08a057e5863ade179dcf8bc9377e90940e6d61"
       ],
@@ -535479,6 +537272,30 @@
       ],
       "systemroms/FD-051.BIN": [
         "4b08a057e5863ade179dcf8bc9377e90940e6d61"
+      ],
+      "Microsoft/MSX/share/systemroms/IC125.BIN": [
+        "0340707c5de2310dcf5e569b7db4c6a6a5590cb7"
+      ],
+      "MSX/share/systemroms/IC125.BIN": [
+        "0340707c5de2310dcf5e569b7db4c6a6a5590cb7"
+      ],
+      "share/systemroms/IC125.BIN": [
+        "0340707c5de2310dcf5e569b7db4c6a6a5590cb7"
+      ],
+      "systemroms/IC125.BIN": [
+        "0340707c5de2310dcf5e569b7db4c6a6a5590cb7"
+      ],
+      "Microsoft/MSX/share/systemroms/IC127.BIN": [
+        "620a209bdfdb65a22380031fce654bd1df61def2"
+      ],
+      "MSX/share/systemroms/IC127.BIN": [
+        "620a209bdfdb65a22380031fce654bd1df61def2"
+      ],
+      "share/systemroms/IC127.BIN": [
+        "620a209bdfdb65a22380031fce654bd1df61def2"
+      ],
+      "systemroms/IC127.BIN": [
+        "620a209bdfdb65a22380031fce654bd1df61def2"
       ],
       "Microsoft/MSX/share/systemroms/Japanese MSX-Write (1986) (Ascii) (J).rom": [
         "4180544158a57c99162269e33e4f2c77c9fce84e"
@@ -535588,6 +537405,18 @@
       "systemroms/Nextor-2.1.1.SunriseIDE.ROM": [
         "61cba1680ac6cb448dc3e8c710a43f4e7ab49457"
       ],
+      "Microsoft/MSX/share/systemroms/Panasonic_FS-A1_firmware.rom": [
+        "7bbe3f355d3129592268ae87f40ea7e3ced88f98"
+      ],
+      "MSX/share/systemroms/Panasonic_FS-A1_firmware.rom": [
+        "7bbe3f355d3129592268ae87f40ea7e3ced88f98"
+      ],
+      "share/systemroms/Panasonic_FS-A1_firmware.rom": [
+        "7bbe3f355d3129592268ae87f40ea7e3ced88f98"
+      ],
+      "systemroms/Panasonic_FS-A1_firmware.rom": [
+        "7bbe3f355d3129592268ae87f40ea7e3ced88f98"
+      ],
       "Microsoft/MSX/share/systemroms/ROM_Hunter_Mk2.rom": [
         "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
       ],
@@ -535599,6 +537428,18 @@
       ],
       "systemroms/ROM_Hunter_Mk2.rom": [
         "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
+      "Microsoft/MSX/share/systemroms/Sanyo_PHC-70FD2_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
+      ],
+      "MSX/share/systemroms/Sanyo_PHC-70FD2_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
+      ],
+      "share/systemroms/Sanyo_PHC-70FD2_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
+      ],
+      "systemroms/Sanyo_PHC-70FD2_disk.rom": [
+        "9efa744be8355675e7bfdd3976bbbfaf85d62e1d"
       ],
       "Microsoft/MSX/share/systemroms/Sony_HB-F1XV.rom": [
         "f2a1d326d72d4c70ea214d7883838de8847a82b7"
@@ -535660,6 +537501,102 @@
       "systemroms/avt_dpf-550_disk.rom": [
         "633ad62599361bbb8ba6803cdcfaa14c54521c43"
       ],
+      "Microsoft/MSX/share/systemroms/ax370_msx2sub.rom": [
+        "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c"
+      ],
+      "MSX/share/systemroms/ax370_msx2sub.rom": [
+        "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c"
+      ],
+      "share/systemroms/ax370_msx2sub.rom": [
+        "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c"
+      ],
+      "systemroms/ax370_msx2sub.rom": [
+        "ee9c6a073766bef2220a57372f5c0dbfc6e55c8c"
+      ],
+      "Microsoft/MSX/share/systemroms/ax370_painter.rom": [
+        "1c9a5867d39f6f02a0a4ef291904623e2521c2c5"
+      ],
+      "MSX/share/systemroms/ax370_painter.rom": [
+        "1c9a5867d39f6f02a0a4ef291904623e2521c2c5"
+      ],
+      "share/systemroms/ax370_painter.rom": [
+        "1c9a5867d39f6f02a0a4ef291904623e2521c2c5"
+      ],
+      "systemroms/ax370_painter.rom": [
+        "1c9a5867d39f6f02a0a4ef291904623e2521c2c5"
+      ],
+      "Microsoft/MSX/share/systemroms/ax370_rom01.rom": [
+        "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc"
+      ],
+      "MSX/share/systemroms/ax370_rom01.rom": [
+        "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc"
+      ],
+      "share/systemroms/ax370_rom01.rom": [
+        "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc"
+      ],
+      "systemroms/ax370_rom01.rom": [
+        "0c08e799a7cf130ae2b9bc93f28bd4959cee6fdc"
+      ],
+      "Microsoft/MSX/share/systemroms/ax370_sb.rom": [
+        "8167117a003824220c36775682acbb36b3733c5e"
+      ],
+      "MSX/share/systemroms/ax370_sb.rom": [
+        "8167117a003824220c36775682acbb36b3733c5e"
+      ],
+      "share/systemroms/ax370_sb.rom": [
+        "8167117a003824220c36775682acbb36b3733c5e"
+      ],
+      "systemroms/ax370_sb.rom": [
+        "8167117a003824220c36775682acbb36b3733c5e"
+      ],
+      "Microsoft/MSX/share/systemroms/bruc100_1_basic-bios1.rom": [
+        "3abca440cba16ac5e162b602557d30169f77adab"
+      ],
+      "MSX/share/systemroms/bruc100_1_basic-bios1.rom": [
+        "3abca440cba16ac5e162b602557d30169f77adab"
+      ],
+      "share/systemroms/bruc100_1_basic-bios1.rom": [
+        "3abca440cba16ac5e162b602557d30169f77adab"
+      ],
+      "systemroms/bruc100_1_basic-bios1.rom": [
+        "3abca440cba16ac5e162b602557d30169f77adab"
+      ],
+      "Microsoft/MSX/share/systemroms/bruc100_1_firmware.rom": [
+        "e4ffe02abbda17986cb161c332e9e54d24fd053c"
+      ],
+      "MSX/share/systemroms/bruc100_1_firmware.rom": [
+        "e4ffe02abbda17986cb161c332e9e54d24fd053c"
+      ],
+      "share/systemroms/bruc100_1_firmware.rom": [
+        "e4ffe02abbda17986cb161c332e9e54d24fd053c"
+      ],
+      "systemroms/bruc100_1_firmware.rom": [
+        "e4ffe02abbda17986cb161c332e9e54d24fd053c"
+      ],
+      "Microsoft/MSX/share/systemroms/bruc100_2_basic-bios1.rom": [
+        "88611b54cdbb79aa5380570f3dfef8b3a1cc2057"
+      ],
+      "MSX/share/systemroms/bruc100_2_basic-bios1.rom": [
+        "88611b54cdbb79aa5380570f3dfef8b3a1cc2057"
+      ],
+      "share/systemroms/bruc100_2_basic-bios1.rom": [
+        "88611b54cdbb79aa5380570f3dfef8b3a1cc2057"
+      ],
+      "systemroms/bruc100_2_basic-bios1.rom": [
+        "88611b54cdbb79aa5380570f3dfef8b3a1cc2057"
+      ],
+      "Microsoft/MSX/share/systemroms/bruc100_2_firmware.rom": [
+        "85ab6946950d4e329d5703b5defcce46cd96a50e"
+      ],
+      "MSX/share/systemroms/bruc100_2_firmware.rom": [
+        "85ab6946950d4e329d5703b5defcce46cd96a50e"
+      ],
+      "share/systemroms/bruc100_2_firmware.rom": [
+        "85ab6946950d4e329d5703b5defcce46cd96a50e"
+      ],
+      "systemroms/bruc100_2_firmware.rom": [
+        "85ab6946950d4e329d5703b5defcce46cd96a50e"
+      ],
       "Microsoft/MSX/share/systemroms/carnivore2.rom": [
         "1b315d4168ee3a6452589aaa50463193e438760a"
       ],
@@ -535683,6 +537620,30 @@
       ],
       "systemroms/cdx-2.rom": [
         "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89"
+      ],
+      "Microsoft/MSX/share/systemroms/cf-2700_basic-bios1_gb.rom": [
+        "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3"
+      ],
+      "MSX/share/systemroms/cf-2700_basic-bios1_gb.rom": [
+        "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3"
+      ],
+      "share/systemroms/cf-2700_basic-bios1_gb.rom": [
+        "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3"
+      ],
+      "systemroms/cf-2700_basic-bios1_gb.rom": [
+        "5e6b1306a30bbb46af61487d1a3cc1b0a69004c3"
+      ],
+      "Microsoft/MSX/share/systemroms/cf-2700_basic-bios1_german.rom": [
+        "69bf27b610e11437dad1f7a1c37a63179a293d12"
+      ],
+      "MSX/share/systemroms/cf-2700_basic-bios1_german.rom": [
+        "69bf27b610e11437dad1f7a1c37a63179a293d12"
+      ],
+      "share/systemroms/cf-2700_basic-bios1_german.rom": [
+        "69bf27b610e11437dad1f7a1c37a63179a293d12"
+      ],
+      "systemroms/cf-2700_basic-bios1_german.rom": [
+        "69bf27b610e11437dad1f7a1c37a63179a293d12"
       ],
       "Microsoft/MSX/share/systemroms/cf-3300_basic-bios1.rom": [
         "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c"
@@ -535720,6 +537681,66 @@
       "systemroms/chakkari.rom": [
         "aa98b0822d768acb73ab729d736c8fb682685492"
       ],
+      "Microsoft/MSX/share/systemroms/cpc-300_hangul.rom": [
+        "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef"
+      ],
+      "MSX/share/systemroms/cpc-300_hangul.rom": [
+        "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef"
+      ],
+      "share/systemroms/cpc-300_hangul.rom": [
+        "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef"
+      ],
+      "systemroms/cpc-300_hangul.rom": [
+        "47a9d9a24e4fc6f9467c6e7d61a02d45f5a753ef"
+      ],
+      "Microsoft/MSX/share/systemroms/cpc-300_msx2sub.rom": [
+        "fb51c505adfbc174df94289fa894ef969f5357bc"
+      ],
+      "MSX/share/systemroms/cpc-300_msx2sub.rom": [
+        "fb51c505adfbc174df94289fa894ef969f5357bc"
+      ],
+      "share/systemroms/cpc-300_msx2sub.rom": [
+        "fb51c505adfbc174df94289fa894ef969f5357bc"
+      ],
+      "systemroms/cpc-300_msx2sub.rom": [
+        "fb51c505adfbc174df94289fa894ef969f5357bc"
+      ],
+      "Microsoft/MSX/share/systemroms/cpc-300e_msx2sub.rom": [
+        "09f7d788698a23aa7eec140237e907d4c37cbfe0"
+      ],
+      "MSX/share/systemroms/cpc-300e_msx2sub.rom": [
+        "09f7d788698a23aa7eec140237e907d4c37cbfe0"
+      ],
+      "share/systemroms/cpc-300e_msx2sub.rom": [
+        "09f7d788698a23aa7eec140237e907d4c37cbfe0"
+      ],
+      "systemroms/cpc-300e_msx2sub.rom": [
+        "09f7d788698a23aa7eec140237e907d4c37cbfe0"
+      ],
+      "Microsoft/MSX/share/systemroms/cpc-400s_hangulfont.rom": [
+        "22d5f4e522250dc5eb17e15b68f4a51bb752cba1"
+      ],
+      "MSX/share/systemroms/cpc-400s_hangulfont.rom": [
+        "22d5f4e522250dc5eb17e15b68f4a51bb752cba1"
+      ],
+      "share/systemroms/cpc-400s_hangulfont.rom": [
+        "22d5f4e522250dc5eb17e15b68f4a51bb752cba1"
+      ],
+      "systemroms/cpc-400s_hangulfont.rom": [
+        "22d5f4e522250dc5eb17e15b68f4a51bb752cba1"
+      ],
+      "Microsoft/MSX/share/systemroms/cpc-51_basic-bios.rom": [
+        "a08a940aa87313509e00bc5ac7494d53d8e03492"
+      ],
+      "MSX/share/systemroms/cpc-51_basic-bios.rom": [
+        "a08a940aa87313509e00bc5ac7494d53d8e03492"
+      ],
+      "share/systemroms/cpc-51_basic-bios.rom": [
+        "a08a940aa87313509e00bc5ac7494d53d8e03492"
+      ],
+      "systemroms/cpc-51_basic-bios.rom": [
+        "a08a940aa87313509e00bc5ac7494d53d8e03492"
+      ],
       "Microsoft/MSX/share/systemroms/ct-80e.rom": [
         "e89eb87f295a2c93688265c4f6f25a9ccb4e3697"
       ],
@@ -535744,6 +537765,18 @@
       "systemroms/ddx_3.0.rom": [
         "124126cee840e43c7668c11c2bec2f34b3d00c68"
       ],
+      "Microsoft/MSX/share/systemroms/dpc-100_hangul.rom": [
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
+      ],
+      "MSX/share/systemroms/dpc-100_hangul.rom": [
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
+      ],
+      "share/systemroms/dpc-100_hangul.rom": [
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
+      ],
+      "systemroms/dpc-100_hangul.rom": [
+        "4421fa2504cbce18f7c84b5ea97f04e017007f07"
+      ],
       "Microsoft/MSX/share/systemroms/dpf-550_disk.rom": [
         "d9c82e091b5fa1b5ee9b7f012f0084611762eb93"
       ],
@@ -535755,6 +537788,42 @@
       ],
       "systemroms/dpf-550_disk.rom": [
         "d9c82e091b5fa1b5ee9b7f012f0084611762eb93"
+      ],
+      "Microsoft/MSX/share/systemroms/expert_1.0_basic-bios1.rom": [
+        "ef3e010eb57e4476700a3bbff9d2119ab3acdf62"
+      ],
+      "MSX/share/systemroms/expert_1.0_basic-bios1.rom": [
+        "ef3e010eb57e4476700a3bbff9d2119ab3acdf62"
+      ],
+      "share/systemroms/expert_1.0_basic-bios1.rom": [
+        "ef3e010eb57e4476700a3bbff9d2119ab3acdf62"
+      ],
+      "systemroms/expert_1.0_basic-bios1.rom": [
+        "ef3e010eb57e4476700a3bbff9d2119ab3acdf62"
+      ],
+      "Microsoft/MSX/share/systemroms/expert_plus_demo.rom": [
+        "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b"
+      ],
+      "MSX/share/systemroms/expert_plus_demo.rom": [
+        "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b"
+      ],
+      "share/systemroms/expert_plus_demo.rom": [
+        "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b"
+      ],
+      "systemroms/expert_plus_demo.rom": [
+        "d4cea8c815f3eeabe0c6a1c845f902ec4318bf6b"
+      ],
+      "Microsoft/MSX/share/systemroms/fc-80u_hangul.rom": [
+        "58dbe73ae80c2c409e766c3ace730ecd7bec89d0"
+      ],
+      "MSX/share/systemroms/fc-80u_hangul.rom": [
+        "58dbe73ae80c2c409e766c3ace730ecd7bec89d0"
+      ],
+      "share/systemroms/fc-80u_hangul.rom": [
+        "58dbe73ae80c2c409e766c3ace730ecd7bec89d0"
+      ],
+      "systemroms/fc-80u_hangul.rom": [
+        "58dbe73ae80c2c409e766c3ace730ecd7bec89d0"
       ],
       "Microsoft/MSX/share/systemroms/fd-03.rom": [
         "ea3c1d20310e7fbaacfdede839be0118ecea015e"
@@ -535779,6 +537848,222 @@
       ],
       "systemroms/fmpak.rom": [
         "19bf90b8d2e695ffad61fff6f47f7fcda2f24a1d"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4000_kanjibasic.rom": [
+        "77bd67d5d10d459d343e79eafcd8e17eb0f209dd"
+      ],
+      "MSX/share/systemroms/fs-4000_kanjibasic.rom": [
+        "77bd67d5d10d459d343e79eafcd8e17eb0f209dd"
+      ],
+      "share/systemroms/fs-4000_kanjibasic.rom": [
+        "77bd67d5d10d459d343e79eafcd8e17eb0f209dd"
+      ],
+      "systemroms/fs-4000_kanjibasic.rom": [
+        "77bd67d5d10d459d343e79eafcd8e17eb0f209dd"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4000_msxword.rom": [
+        "931d6318774bd495a32ec3dabf8d0edfc9913324"
+      ],
+      "MSX/share/systemroms/fs-4000_msxword.rom": [
+        "931d6318774bd495a32ec3dabf8d0edfc9913324"
+      ],
+      "share/systemroms/fs-4000_msxword.rom": [
+        "931d6318774bd495a32ec3dabf8d0edfc9913324"
+      ],
+      "systemroms/fs-4000_msxword.rom": [
+        "931d6318774bd495a32ec3dabf8d0edfc9913324"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_kanjibasic1.rom": [
+        "df07e89fa0b1c7874f9cdf184c136f964fea4ff4"
+      ],
+      "MSX/share/systemroms/fs-4500_kanjibasic1.rom": [
+        "df07e89fa0b1c7874f9cdf184c136f964fea4ff4"
+      ],
+      "share/systemroms/fs-4500_kanjibasic1.rom": [
+        "df07e89fa0b1c7874f9cdf184c136f964fea4ff4"
+      ],
+      "systemroms/fs-4500_kanjibasic1.rom": [
+        "df07e89fa0b1c7874f9cdf184c136f964fea4ff4"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_kanjibasic2.rom": [
+        "c63db26660da96af56f8a7d3ea18544b9ae5a37c"
+      ],
+      "MSX/share/systemroms/fs-4500_kanjibasic2.rom": [
+        "c63db26660da96af56f8a7d3ea18544b9ae5a37c"
+      ],
+      "share/systemroms/fs-4500_kanjibasic2.rom": [
+        "c63db26660da96af56f8a7d3ea18544b9ae5a37c"
+      ],
+      "systemroms/fs-4500_kanjibasic2.rom": [
+        "c63db26660da96af56f8a7d3ea18544b9ae5a37c"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_msxbudic.rom": [
+        "1ebb06062428fcdc66808a03761818db2bba3c73"
+      ],
+      "MSX/share/systemroms/fs-4500_msxbudic.rom": [
+        "1ebb06062428fcdc66808a03761818db2bba3c73"
+      ],
+      "share/systemroms/fs-4500_msxbudic.rom": [
+        "1ebb06062428fcdc66808a03761818db2bba3c73"
+      ],
+      "systemroms/fs-4500_msxbudic.rom": [
+        "1ebb06062428fcdc66808a03761818db2bba3c73"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_msxbunse.rom": [
+        "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91"
+      ],
+      "MSX/share/systemroms/fs-4500_msxbunse.rom": [
+        "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91"
+      ],
+      "share/systemroms/fs-4500_msxbunse.rom": [
+        "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91"
+      ],
+      "systemroms/fs-4500_msxbunse.rom": [
+        "e89ea1e8e583392e2dd9debb8a4b6a162f58ba91"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_msxjusho.rom": [
+        "6442c1c5cece64c6dae90cc6ae3675f070d93e06"
+      ],
+      "MSX/share/systemroms/fs-4500_msxjusho.rom": [
+        "6442c1c5cece64c6dae90cc6ae3675f070d93e06"
+      ],
+      "share/systemroms/fs-4500_msxjusho.rom": [
+        "6442c1c5cece64c6dae90cc6ae3675f070d93e06"
+      ],
+      "systemroms/fs-4500_msxjusho.rom": [
+        "6442c1c5cece64c6dae90cc6ae3675f070d93e06"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_msxword1.rom": [
+        "3f047469b62d93904005a0ea29092e892724ce0b"
+      ],
+      "MSX/share/systemroms/fs-4500_msxword1.rom": [
+        "3f047469b62d93904005a0ea29092e892724ce0b"
+      ],
+      "share/systemroms/fs-4500_msxword1.rom": [
+        "3f047469b62d93904005a0ea29092e892724ce0b"
+      ],
+      "systemroms/fs-4500_msxword1.rom": [
+        "3f047469b62d93904005a0ea29092e892724ce0b"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_msxword2.rom": [
+        "4c8ea05c09b40c41888fa18db065575a317fda16"
+      ],
+      "MSX/share/systemroms/fs-4500_msxword2.rom": [
+        "4c8ea05c09b40c41888fa18db065575a317fda16"
+      ],
+      "share/systemroms/fs-4500_msxword2.rom": [
+        "4c8ea05c09b40c41888fa18db065575a317fda16"
+      ],
+      "systemroms/fs-4500_msxword2.rom": [
+        "4c8ea05c09b40c41888fa18db065575a317fda16"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4500_wordfont.rom": [
+        "3ce8e35790eb4689b21e14c7ecdd4b63943ee158"
+      ],
+      "MSX/share/systemroms/fs-4500_wordfont.rom": [
+        "3ce8e35790eb4689b21e14c7ecdd4b63943ee158"
+      ],
+      "share/systemroms/fs-4500_wordfont.rom": [
+        "3ce8e35790eb4689b21e14c7ecdd4b63943ee158"
+      ],
+      "systemroms/fs-4500_wordfont.rom": [
+        "3ce8e35790eb4689b21e14c7ecdd4b63943ee158"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4600f_disk.rom": [
+        "073feb8bb645d935e099afaf61e6f04f52adee42"
+      ],
+      "MSX/share/systemroms/fs-4600f_disk.rom": [
+        "073feb8bb645d935e099afaf61e6f04f52adee42"
+      ],
+      "share/systemroms/fs-4600f_disk.rom": [
+        "073feb8bb645d935e099afaf61e6f04f52adee42"
+      ],
+      "systemroms/fs-4600f_disk.rom": [
+        "073feb8bb645d935e099afaf61e6f04f52adee42"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4600f_kanjifont12.rom": [
+        "a7a23dc01314e88381eee88b4878b39931ab4818"
+      ],
+      "MSX/share/systemroms/fs-4600f_kanjifont12.rom": [
+        "a7a23dc01314e88381eee88b4878b39931ab4818"
+      ],
+      "share/systemroms/fs-4600f_kanjifont12.rom": [
+        "a7a23dc01314e88381eee88b4878b39931ab4818"
+      ],
+      "systemroms/fs-4600f_kanjifont12.rom": [
+        "a7a23dc01314e88381eee88b4878b39931ab4818"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4600f_msxword.rom": [
+        "005794c10a4237de3907ba4a44d436078d3c06c2"
+      ],
+      "MSX/share/systemroms/fs-4600f_msxword.rom": [
+        "005794c10a4237de3907ba4a44d436078d3c06c2"
+      ],
+      "share/systemroms/fs-4600f_msxword.rom": [
+        "005794c10a4237de3907ba4a44d436078d3c06c2"
+      ],
+      "systemroms/fs-4600f_msxword.rom": [
+        "005794c10a4237de3907ba4a44d436078d3c06c2"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4600f_wordfont1.rom": [
+        "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e"
+      ],
+      "MSX/share/systemroms/fs-4600f_wordfont1.rom": [
+        "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e"
+      ],
+      "share/systemroms/fs-4600f_wordfont1.rom": [
+        "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e"
+      ],
+      "systemroms/fs-4600f_wordfont1.rom": [
+        "31292b9ca9fe7d1d8833530f44c0a5671bfefe4e"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4600f_wordfont2.rom": [
+        "02155fc25c9bd23e1654fe81c74486351e1ecc28"
+      ],
+      "MSX/share/systemroms/fs-4600f_wordfont2.rom": [
+        "02155fc25c9bd23e1654fe81c74486351e1ecc28"
+      ],
+      "share/systemroms/fs-4600f_wordfont2.rom": [
+        "02155fc25c9bd23e1654fe81c74486351e1ecc28"
+      ],
+      "systemroms/fs-4600f_wordfont2.rom": [
+        "02155fc25c9bd23e1654fe81c74486351e1ecc28"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-4700f_msxword1.rom": [
+        "f5af1d2a8bcf247f78847e1a9d995e581df87e8e"
+      ],
+      "MSX/share/systemroms/fs-4700f_msxword1.rom": [
+        "f5af1d2a8bcf247f78847e1a9d995e581df87e8e"
+      ],
+      "share/systemroms/fs-4700f_msxword1.rom": [
+        "f5af1d2a8bcf247f78847e1a9d995e581df87e8e"
+      ],
+      "systemroms/fs-4700f_msxword1.rom": [
+        "f5af1d2a8bcf247f78847e1a9d995e581df87e8e"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-5000f2_basic-bios2.rom": [
+        "59967765d6e9328909dee4dac1cbe4cf9d47d315"
+      ],
+      "MSX/share/systemroms/fs-5000f2_basic-bios2.rom": [
+        "59967765d6e9328909dee4dac1cbe4cf9d47d315"
+      ],
+      "share/systemroms/fs-5000f2_basic-bios2.rom": [
+        "59967765d6e9328909dee4dac1cbe4cf9d47d315"
+      ],
+      "systemroms/fs-5000f2_basic-bios2.rom": [
+        "59967765d6e9328909dee4dac1cbe4cf9d47d315"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-5000f2_setuprtc.rom": [
+        "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86"
+      ],
+      "MSX/share/systemroms/fs-5000f2_setuprtc.rom": [
+        "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86"
+      ],
+      "share/systemroms/fs-5000f2_setuprtc.rom": [
+        "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86"
+      ],
+      "systemroms/fs-5000f2_setuprtc.rom": [
+        "98bbfa3ab07b7a5cad55d7ddf7cbd9440caa2a86"
       ],
       "Microsoft/MSX/share/systemroms/fs-5500_basic-bios2.rom": [
         "44e0dd215b2a9f0770dd76fb49187c05b083eed9"
@@ -535851,6 +538136,114 @@
       ],
       "systemroms/fs-5500_superimp.rom": [
         "b677a861b67e8763a11d5dcf52416b42493ade57"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1_deskpac1.rom": [
+        "63098f27beac9eca6b39d837d2a552395df33fe1"
+      ],
+      "MSX/share/systemroms/fs-a1_deskpac1.rom": [
+        "63098f27beac9eca6b39d837d2a552395df33fe1"
+      ],
+      "share/systemroms/fs-a1_deskpac1.rom": [
+        "63098f27beac9eca6b39d837d2a552395df33fe1"
+      ],
+      "systemroms/fs-a1_deskpac1.rom": [
+        "63098f27beac9eca6b39d837d2a552395df33fe1"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1_deskpac2.rom": [
+        "7f5b76605e3d898cc4b5aacf1d7682b82fe84353"
+      ],
+      "MSX/share/systemroms/fs-a1_deskpac2.rom": [
+        "7f5b76605e3d898cc4b5aacf1d7682b82fe84353"
+      ],
+      "share/systemroms/fs-a1_deskpac2.rom": [
+        "7f5b76605e3d898cc4b5aacf1d7682b82fe84353"
+      ],
+      "systemroms/fs-a1_deskpac2.rom": [
+        "7f5b76605e3d898cc4b5aacf1d7682b82fe84353"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1fm_disk.rom": [
+        "141e61cc8e0e51382e508fbd77a34b778a4f8444"
+      ],
+      "MSX/share/systemroms/fs-a1fm_disk.rom": [
+        "141e61cc8e0e51382e508fbd77a34b778a4f8444"
+      ],
+      "share/systemroms/fs-a1fm_disk.rom": [
+        "141e61cc8e0e51382e508fbd77a34b778a4f8444"
+      ],
+      "systemroms/fs-a1fm_disk.rom": [
+        "141e61cc8e0e51382e508fbd77a34b778a4f8444"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1fm_firmware.rom": [
+        "716952eab41077f18e6835d11caad6761b17d400"
+      ],
+      "MSX/share/systemroms/fs-a1fm_firmware.rom": [
+        "716952eab41077f18e6835d11caad6761b17d400"
+      ],
+      "share/systemroms/fs-a1fm_firmware.rom": [
+        "716952eab41077f18e6835d11caad6761b17d400"
+      ],
+      "systemroms/fs-a1fm_firmware.rom": [
+        "716952eab41077f18e6835d11caad6761b17d400"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1fm_msx2sub.rom": [
+        "d552319a19814494e3016de4b8f010e8f7b97e02"
+      ],
+      "MSX/share/systemroms/fs-a1fm_msx2sub.rom": [
+        "d552319a19814494e3016de4b8f010e8f7b97e02"
+      ],
+      "share/systemroms/fs-a1fm_msx2sub.rom": [
+        "d552319a19814494e3016de4b8f010e8f7b97e02"
+      ],
+      "systemroms/fs-a1fm_msx2sub.rom": [
+        "d552319a19814494e3016de4b8f010e8f7b97e02"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1fx_IC16.rom": [
+        "623cbca109b6410df08ee7062150a6bda4b5d5d4"
+      ],
+      "MSX/share/systemroms/fs-a1fx_IC16.rom": [
+        "623cbca109b6410df08ee7062150a6bda4b5d5d4"
+      ],
+      "share/systemroms/fs-a1fx_IC16.rom": [
+        "623cbca109b6410df08ee7062150a6bda4b5d5d4"
+      ],
+      "systemroms/fs-a1fx_IC16.rom": [
+        "623cbca109b6410df08ee7062150a6bda4b5d5d4"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1fx_disk.rom": [
+        "bb59c849898d46a23fdbd0cc04ab35088e74a18d"
+      ],
+      "MSX/share/systemroms/fs-a1fx_disk.rom": [
+        "bb59c849898d46a23fdbd0cc04ab35088e74a18d"
+      ],
+      "share/systemroms/fs-a1fx_disk.rom": [
+        "bb59c849898d46a23fdbd0cc04ab35088e74a18d"
+      ],
+      "systemroms/fs-a1fx_disk.rom": [
+        "bb59c849898d46a23fdbd0cc04ab35088e74a18d"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1fx_kanjifont.rom": [
+        "e0e99cd91e88ce2676445663f832c835d74d6fd4"
+      ],
+      "MSX/share/systemroms/fs-a1fx_kanjifont.rom": [
+        "e0e99cd91e88ce2676445663f832c835d74d6fd4"
+      ],
+      "share/systemroms/fs-a1fx_kanjifont.rom": [
+        "e0e99cd91e88ce2676445663f832c835d74d6fd4"
+      ],
+      "systemroms/fs-a1fx_kanjifont.rom": [
+        "e0e99cd91e88ce2676445663f832c835d74d6fd4"
+      ],
+      "Microsoft/MSX/share/systemroms/fs-a1gt_firmware.rom": [
+        "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea"
+      ],
+      "MSX/share/systemroms/fs-a1gt_firmware.rom": [
+        "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea"
+      ],
+      "share/systemroms/fs-a1gt_firmware.rom": [
+        "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea"
+      ],
+      "systemroms/fs-a1gt_firmware.rom": [
+        "5fa3aa79aeba2c0441f349e78e9a16d9d64422ea"
       ],
       "Microsoft/MSX/share/systemroms/fs-a1st_firmware.rom": [
         "c212b11fda13f83dafed688c54d098e7e47ab225"
@@ -536116,6 +538509,42 @@
       "systemroms/hx-mu900.rom": [
         "0d246b0e3edc63803fcce861ea07eadf29dc488c"
       ],
+      "Microsoft/MSX/share/systemroms/mb-h1_firmware.rom": [
+        "3e005832138ffde8b1c36025754f81c2112b236d"
+      ],
+      "MSX/share/systemroms/mb-h1_firmware.rom": [
+        "3e005832138ffde8b1c36025754f81c2112b236d"
+      ],
+      "share/systemroms/mb-h1_firmware.rom": [
+        "3e005832138ffde8b1c36025754f81c2112b236d"
+      ],
+      "systemroms/mb-h1_firmware.rom": [
+        "3e005832138ffde8b1c36025754f81c2112b236d"
+      ],
+      "Microsoft/MSX/share/systemroms/mb-h2_firmware.rom": [
+        "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b"
+      ],
+      "MSX/share/systemroms/mb-h2_firmware.rom": [
+        "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b"
+      ],
+      "share/systemroms/mb-h2_firmware.rom": [
+        "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b"
+      ],
+      "systemroms/mb-h2_firmware.rom": [
+        "e2140fa2e8e59090ecccf55b62323ea9dcc66d0b"
+      ],
+      "Microsoft/MSX/share/systemroms/mb-h3_firmware.rom": [
+        "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c"
+      ],
+      "MSX/share/systemroms/mb-h3_firmware.rom": [
+        "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c"
+      ],
+      "share/systemroms/mb-h3_firmware.rom": [
+        "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c"
+      ],
+      "systemroms/mb-h3_firmware.rom": [
+        "74ee82cc09ffcf78f6e9a3f0d993f8f80d81444c"
+      ],
       "Microsoft/MSX/share/systemroms/megaflashrom_scc+_sd.rom": [
         "1621f623b834dc57cb2983f30b36bcc3ac56cafd"
       ],
@@ -536151,6 +538580,138 @@
       ],
       "systemroms/ml-30dc.rom": [
         "658bc7cd4b19bd5face14f09e4e2904157a5c298"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-f120_firmware.rom": [
+        "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560"
+      ],
+      "MSX/share/systemroms/ml-f120_firmware.rom": [
+        "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560"
+      ],
+      "share/systemroms/ml-f120_firmware.rom": [
+        "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560"
+      ],
+      "systemroms/ml-f120_firmware.rom": [
+        "21a9f60cb6370d0617ce54c42bb7d8e40a4ab560"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-fx1_basic-bios1.rom": [
+        "0cbe0df4af45e8f531e9c761403ac9e71808f20c"
+      ],
+      "MSX/share/systemroms/ml-fx1_basic-bios1.rom": [
+        "0cbe0df4af45e8f531e9c761403ac9e71808f20c"
+      ],
+      "share/systemroms/ml-fx1_basic-bios1.rom": [
+        "0cbe0df4af45e8f531e9c761403ac9e71808f20c"
+      ],
+      "systemroms/ml-fx1_basic-bios1.rom": [
+        "0cbe0df4af45e8f531e9c761403ac9e71808f20c"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g10_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "MSX/share/systemroms/ml-g10_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "share/systemroms/ml-g10_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "systemroms/ml-g10_basic-bios2.rom": [
+        "c1e46c00f1e38fc9e0ab487bf0513bd93ce61f3f"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g10_firmware.rom": [
+        "789bb6cdb2d1ed0348f36336da11b149d74e4d9f"
+      ],
+      "MSX/share/systemroms/ml-g10_firmware.rom": [
+        "789bb6cdb2d1ed0348f36336da11b149d74e4d9f"
+      ],
+      "share/systemroms/ml-g10_firmware.rom": [
+        "789bb6cdb2d1ed0348f36336da11b149d74e4d9f"
+      ],
+      "systemroms/ml-g10_firmware.rom": [
+        "789bb6cdb2d1ed0348f36336da11b149d74e4d9f"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g1_es_basic-bios2.rom": [
+        "e4fdf518a8b9c8ab4290c21b83be2c347965fc24"
+      ],
+      "MSX/share/systemroms/ml-g1_es_basic-bios2.rom": [
+        "e4fdf518a8b9c8ab4290c21b83be2c347965fc24"
+      ],
+      "share/systemroms/ml-g1_es_basic-bios2.rom": [
+        "e4fdf518a8b9c8ab4290c21b83be2c347965fc24"
+      ],
+      "systemroms/ml-g1_es_basic-bios2.rom": [
+        "e4fdf518a8b9c8ab4290c21b83be2c347965fc24"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g1_paint.rom": [
+        "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6"
+      ],
+      "MSX/share/systemroms/ml-g1_paint.rom": [
+        "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6"
+      ],
+      "share/systemroms/ml-g1_paint.rom": [
+        "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6"
+      ],
+      "systemroms/ml-g1_paint.rom": [
+        "5cf0abca6dbcf940bc33c433ecb4e4ada02fbfe6"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g30m1_disk.rom": [
+        "f7c3ac138918a493eb91628ed88cf37999059579"
+      ],
+      "MSX/share/systemroms/ml-g30m1_disk.rom": [
+        "f7c3ac138918a493eb91628ed88cf37999059579"
+      ],
+      "share/systemroms/ml-g30m1_disk.rom": [
+        "f7c3ac138918a493eb91628ed88cf37999059579"
+      ],
+      "systemroms/ml-g30m1_disk.rom": [
+        "f7c3ac138918a493eb91628ed88cf37999059579"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g30m2_disk.rom": [
+        "6069d63c68b03fa56de040fb5f52eeadbffe2a2c"
+      ],
+      "MSX/share/systemroms/ml-g30m2_disk.rom": [
+        "6069d63c68b03fa56de040fb5f52eeadbffe2a2c"
+      ],
+      "share/systemroms/ml-g30m2_disk.rom": [
+        "6069d63c68b03fa56de040fb5f52eeadbffe2a2c"
+      ],
+      "systemroms/ml-g30m2_disk.rom": [
+        "6069d63c68b03fa56de040fb5f52eeadbffe2a2c"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g30m2_rs232.rom": [
+        "782e54cf88eb4a974631eaa707aad97d3eb1ea14"
+      ],
+      "MSX/share/systemroms/ml-g30m2_rs232.rom": [
+        "782e54cf88eb4a974631eaa707aad97d3eb1ea14"
+      ],
+      "share/systemroms/ml-g30m2_rs232.rom": [
+        "782e54cf88eb4a974631eaa707aad97d3eb1ea14"
+      ],
+      "systemroms/ml-g30m2_rs232.rom": [
+        "782e54cf88eb4a974631eaa707aad97d3eb1ea14"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g3_es_disk.rom": [
+        "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6"
+      ],
+      "MSX/share/systemroms/ml-g3_es_disk.rom": [
+        "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6"
+      ],
+      "share/systemroms/ml-g3_es_disk.rom": [
+        "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6"
+      ],
+      "systemroms/ml-g3_es_disk.rom": [
+        "30ba1144c872a0bb1c91768e75a2c28ab1f4e3c6"
+      ],
+      "Microsoft/MSX/share/systemroms/ml-g3_es_rs232.rom": [
+        "b1ac74c2550d553579c1176f5dfde814218ec311"
+      ],
+      "MSX/share/systemroms/ml-g3_es_rs232.rom": [
+        "b1ac74c2550d553579c1176f5dfde814218ec311"
+      ],
+      "share/systemroms/ml-g3_es_rs232.rom": [
+        "b1ac74c2550d553579c1176f5dfde814218ec311"
+      ],
+      "systemroms/ml-g3_es_rs232.rom": [
+        "b1ac74c2550d553579c1176f5dfde814218ec311"
       ],
       "Microsoft/MSX/share/systemroms/mr512.rom": [
         "f0abc38f345c05e2112079239d09f25fb08a7c56"
@@ -536260,6 +538821,42 @@
       "systemroms/mu-pack.rom": [
         "e88ca790ab58e7709cd99cbbb23ff7d33631b71f"
       ],
+      "Microsoft/MSX/share/systemroms/mx-15_basic-bios1.rom": [
+        "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972"
+      ],
+      "MSX/share/systemroms/mx-15_basic-bios1.rom": [
+        "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972"
+      ],
+      "share/systemroms/mx-15_basic-bios1.rom": [
+        "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972"
+      ],
+      "systemroms/mx-15_basic-bios1.rom": [
+        "a7ed5fd940f4e3a33e676840c0a83ac7ee54d972"
+      ],
+      "Microsoft/MSX/share/systemroms/nia-2001_firmware.rom": [
+        "d51eb5bdce84c23d3279b99e282ba1605f2bb80b"
+      ],
+      "MSX/share/systemroms/nia-2001_firmware.rom": [
+        "d51eb5bdce84c23d3279b99e282ba1605f2bb80b"
+      ],
+      "share/systemroms/nia-2001_firmware.rom": [
+        "d51eb5bdce84c23d3279b99e282ba1605f2bb80b"
+      ],
+      "systemroms/nia-2001_firmware.rom": [
+        "d51eb5bdce84c23d3279b99e282ba1605f2bb80b"
+      ],
+      "Microsoft/MSX/share/systemroms/nia-2001_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "MSX/share/systemroms/nia-2001_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "share/systemroms/nia-2001_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
+      "systemroms/nia-2001_kanjifont.rom": [
+        "db03211b7db46899df41db2b1dfbec972109a967"
+      ],
       "Microsoft/MSX/share/systemroms/nms1200_6.rom": [
         "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d"
       ],
@@ -536319,6 +538916,30 @@
       ],
       "systemroms/nms8245_msx2sub.rom": [
         "e7905d16d2ccd57a013c122dc432106cd59ef52c"
+      ],
+      "Microsoft/MSX/share/systemroms/nms8250_1.08_disk.rom": [
+        "dab3e6f36843392665b71b04178aadd8762c6589"
+      ],
+      "MSX/share/systemroms/nms8250_1.08_disk.rom": [
+        "dab3e6f36843392665b71b04178aadd8762c6589"
+      ],
+      "share/systemroms/nms8250_1.08_disk.rom": [
+        "dab3e6f36843392665b71b04178aadd8762c6589"
+      ],
+      "systemroms/nms8250_1.08_disk.rom": [
+        "dab3e6f36843392665b71b04178aadd8762c6589"
+      ],
+      "Microsoft/MSX/share/systemroms/perfect_msx1_arabic.rom": [
+        "29a9169b605b5881e4a15fcfd65209a4e8679285"
+      ],
+      "MSX/share/systemroms/perfect_msx1_arabic.rom": [
+        "29a9169b605b5881e4a15fcfd65209a4e8679285"
+      ],
+      "share/systemroms/perfect_msx1_arabic.rom": [
+        "29a9169b605b5881e4a15fcfd65209a4e8679285"
+      ],
+      "systemroms/perfect_msx1_arabic.rom": [
+        "29a9169b605b5881e4a15fcfd65209a4e8679285"
       ],
       "Microsoft/MSX/share/systemroms/sensor-kid.rom": [
         "794aca3c2136933f1fe6405e56e0ce7fdbb10385"
@@ -536403,6 +539024,78 @@
       ],
       "systemroms/svi-738_disk.rom": [
         "99a40266bc296cef1d432cb0caa8df1a7e570be4"
+      ],
+      "Microsoft/MSX/share/systemroms/uk1msx048.ic37": [
+        "7f8c94cb8913db32a696dec80ffc78e46693f1b7"
+      ],
+      "MSX/share/systemroms/uk1msx048.ic37": [
+        "7f8c94cb8913db32a696dec80ffc78e46693f1b7"
+      ],
+      "share/systemroms/uk1msx048.ic37": [
+        "7f8c94cb8913db32a696dec80ffc78e46693f1b7"
+      ],
+      "systemroms/uk1msx048.ic37": [
+        "7f8c94cb8913db32a696dec80ffc78e46693f1b7"
+      ],
+      "Microsoft/MSX/share/systemroms/uk2msx058.ic6": [
+        "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62"
+      ],
+      "MSX/share/systemroms/uk2msx058.ic6": [
+        "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62"
+      ],
+      "share/systemroms/uk2msx058.ic6": [
+        "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62"
+      ],
+      "systemroms/uk2msx058.ic6": [
+        "05fedd4b9bfcf4949020c79d32c4c3f03a54fb62"
+      ],
+      "Microsoft/MSX/share/systemroms/v-20fr_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "MSX/share/systemroms/v-20fr_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "share/systemroms/v-20fr_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "systemroms/v-20fr_basic-bios1.rom": [
+        "d3af963e2529662eae63f04a2530454685a1989f"
+      ],
+      "Microsoft/MSX/share/systemroms/v-25_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "MSX/share/systemroms/v-25_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "share/systemroms/v-25_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "systemroms/v-25_msx2sub.rom": [
+        "b8e30d604d319d511cbfbc61e5d8c38fbb9c5a33"
+      ],
+      "Microsoft/MSX/share/systemroms/v-30f_disk.rom": [
+        "33117c47543a4eb00392cb9ff4e503004999a97a"
+      ],
+      "MSX/share/systemroms/v-30f_disk.rom": [
+        "33117c47543a4eb00392cb9ff4e503004999a97a"
+      ],
+      "share/systemroms/v-30f_disk.rom": [
+        "33117c47543a4eb00392cb9ff4e503004999a97a"
+      ],
+      "systemroms/v-30f_disk.rom": [
+        "33117c47543a4eb00392cb9ff4e503004999a97a"
+      ],
+      "Microsoft/MSX/share/systemroms/v-8_basic-bios1.rom": [
+        "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c"
+      ],
+      "MSX/share/systemroms/v-8_basic-bios1.rom": [
+        "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c"
+      ],
+      "share/systemroms/v-8_basic-bios1.rom": [
+        "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c"
+      ],
+      "systemroms/v-8_basic-bios1.rom": [
+        "97f9a0b45ee4b34d87ca3f163df32e1f48b0f09c"
       ],
       "Microsoft/MSX/share/systemroms/vg8020_basic-bios1.rom": [
         "829c00c3114f25b3dae5157c0a238b52a3ac37db"

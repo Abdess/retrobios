@@ -209,6 +209,16 @@ KNOWN_UNSATISFIED: list[str] = [
     "amiberry-8.3.0/D8039HLC.rom",
     "amiberry/D8039HLC.rom",
     "fsuae/D8039HLC.rom",
+    # Yamaha_CX5MU.xml and Yamaha_AX200.xml name dumps no search returned.
+    # The held files of those names are other dumps: the CX5MII's SFG-05 and
+    # a CLK European MSX BIOS. openMSX 19.1 has no CX5MU.
+    "openmsx-19.1/sfg-05.rom",
+    "openmsx-20.0/cx5m_basic-bios1.rom",
+    "openmsx-20.0/sfg-05.rom",
+    "openmsx-21.0/cx5m_basic-bios1.rom",
+    "openmsx-21.0/sfg-05.rom",
+    "openmsx/cx5m_basic-bios1.rom",
+    "openmsx/sfg-05.rom",
 ]
 
 
