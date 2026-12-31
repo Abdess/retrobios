@@ -120,6 +120,14 @@ class FixtureChecks(unittest.TestCase):
         headers = load_yaml(FIXTURES / "headers.yml")
         return check(self.regions, extras, self.profiles, headers)
 
+    def test_a_header_citation_at_an_older_pin(self) -> None:
+        """Ten profiles moved and headers.yml went on citing their old pins."""
+        ref = {"source_ref": "example/fdscore@33333333 fds.c:1-2"}
+        headers = {"systems": {"nintendo-fds": {"cores": {"fdscore": ref}}}}
+        errors = check({}, {}, self.profiles, headers)
+        self.assertEqual(errors, ["headers nintendo-fds/fdscore: example/fdscore@33333333 "
+                                  "is not a pin of the profile"])
+
     def test_header_trigger_takes_a_label_the_reader_returns(self) -> None:
         self.assertEqual(self.header_errors({"reader": "fds-image", "values": ["fds"]}), [])
 

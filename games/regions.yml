@@ -65,7 +65,7 @@ systems:
       default_region: north-america
       region_free: [psxonpsp660.bin, ps1_rom.bin, openbios.bin]
       fallback_across_regions: false
-      source_ref: "libretro/beetle-psx-libretro@7fea57a5 libretro.c:2426-2446, libretro.c:2497-2540, libretro.c:768-821, libretro.c:3425-3458, mednafen/settings.c:42"
+      source_ref: "libretro/beetle-psx-libretro@b4ec581b libretro.c:3508-3528, libretro.c:3576-3619, libretro.c:860-913, libretro.c:4580-4613, mednafen/settings.c:42"
       keep_all_regions:
         - case: psx-override-bios
           condition: option
@@ -73,54 +73,54 @@ systems:
           default: disabled
           keeps: region-free-files
           files: [psxonpsp660.bin, ps1_rom.bin, openbios.bin]
-          source_ref: "libretro/beetle-psx-libretro@7fea57a5 libretro.c:694-765, libretro_core_options.h:259-274"
+          source_ref: "libretro/beetle-psx-libretro@b4ec581b libretro.c:786-857, libretro_core_options.h:300-315"
         - case: first-disc-region
           condition: disc
           when: multi-disc game (.m3u)
           keeps: first-disc
-          source_ref: "libretro/beetle-psx-libretro@7fea57a5 libretro.c:2426-2446"
+          source_ref: "libretro/beetle-psx-libretro@b4ec581b libretro.c:3508-3528"
     swanstation:
       default_region: north-america
       region_free: [psxonpsp660.bin, ps1_rom.bin]
       fallback_across_regions: true
-      source_ref: "libretro/swanstation@631f0fb3 src/core/system.cpp:400-456, src/core/system.cpp:621-640, src/core/host_interface.cpp:100-196, src/core/bios.cpp:28-71"
+      source_ref: "libretro/swanstation@b3ba8349 src/core/system.c:299-353, src/core/system.c:593-597, src/core/bios.c:157-201, src/core/bios.c:27-107"
       keep_all_regions:
         - case: user-region-option
           condition: option
           option: swanstation_Console_Region
           default: Auto
           keeps: all-regions
-          source_ref: "libretro/swanstation@631f0fb3 src/libretro/libretro_core_options.h:82-136"
+          source_ref: "libretro/swanstation@b3ba8349 src/libretro/libretro_core_options.h:82-136"
         - case: cross-region-fallback
           condition: always
           keeps: precise
-          source_ref: "libretro/swanstation@631f0fb3 src/core/host_interface.cpp:100-196"
+          source_ref: "libretro/swanstation@b3ba8349 src/core/bios.c:157-201"
     duckstation:
       default_region: north-america
       region_free: [openbios.bin]
       fallback_across_regions: true
-      source_ref: "stenzek/duckstation@c9dc2254 src/core/system.cpp:1002-1072, src/core/system.cpp:706-722, src/core/bios.cpp:34-139, src/core/bios.cpp:397-460"
+      source_ref: "stenzek/duckstation@c3d9e030 src/core/system.cpp:1087-1157, src/core/system.cpp:791-807, src/core/bios.cpp:34-139, src/core/bios.cpp:397-460"
       keep_all_regions:
         - case: user-region-option
           condition: option
           option: Console/Region
           default: Auto
           keeps: all-regions
-          source_ref: "stenzek/duckstation@c9dc2254 src/core/system.cpp:1803-1835, src/core/settings.h:622"
+          source_ref: "stenzek/duckstation@c3d9e030 src/core/system.cpp:2005-2043, src/core/settings.h:757"
         - case: duckstation-custom-region
           condition: user-state
           when: the user set a custom region for the game in the game list
           keeps: all-regions
-          source_ref: "stenzek/duckstation@c9dc2254 src/core/bios.cpp:397-460"
+          source_ref: "stenzek/duckstation@c3d9e030 src/core/bios.cpp:397-460"
     pcsx_rearmed:
       default_region: north-america
       fallback_across_regions: true
-      source_ref: "libretro/pcsx_rearmed@c8816799 libpcsxcore/misc.c:415-455, frontend/libretro.c:3604-3680, frontend/libretro.c:3864-3885, libpcsxcore/psxmem.c:291-327"
+      source_ref: "libretro/pcsx_rearmed@e18c5746 libpcsxcore/misc.c:415-455, frontend/libretro.c:3634-3692, frontend/libretro.c:4095-4114, libpcsxcore/psxmem.c:290-327"
       keep_all_regions:
         - case: cross-region-fallback
           condition: always
           keeps: precise
-          source_ref: "libretro/pcsx_rearmed@c8816799 libpcsxcore/psxmem.c:291-327"
+          source_ref: "libretro/pcsx_rearmed@e18c5746 libpcsxcore/psxmem.c:290-327"
 
   sega-megacd:
     genesis_plus_gx:
@@ -192,18 +192,18 @@ systems:
   sega-saturn:
     beetle_saturn:
       preference: [north-america, japan, south-korea, europe, brazil, asia-ntsc, asia-pal, latin-america]
-      source_ref: "libretro/beetle-saturn-libretro@30f4c120 disc.c:155-172, disc.c:686-734, mednafen/ss/ss.c:1846-1849"
+      source_ref: "libretro/beetle-saturn-libretro@863e8760 disc.c:155-172, disc.c:686-734, mednafen/ss/ss.c:2272-2275"
       keep_all_regions:
         - case: saturn-disc-database
           condition: always
           keeps: all-regions
-          source_ref: "libretro/beetle-saturn-libretro@30f4c120 mednafen/ss/db.c:36-55, mednafen/ss/db.c:1731-1745"
+          source_ref: "libretro/beetle-saturn-libretro@863e8760 mednafen/ss/db.c:36-55, mednafen/ss/db.c:1743-1757"
         - case: user-region-option
           condition: option
           option: beetle_saturn_region
           default: Auto Detect
           keeps: all-regions
-          source_ref: "libretro/beetle-saturn-libretro@30f4c120 libretro_core_options.h:79-97, libretro.c:454-475"
+          source_ref: "libretro/beetle-saturn-libretro@863e8760 libretro_core_options.h:79-97, libretro.c:476-497"
     mednafen_stv:
       source_ref: "beudbeud/libretro-stv@e6571347 mednafen/ss/ss.cpp:1532-1537, mednafen/ss/ss.cpp:2599-2600, mednafen/ss/ss.cpp:1596-1630, mednafen/ss/db.cpp:48"
       keep_all_regions:
@@ -215,30 +215,30 @@ systems:
           source_ref: "beudbeud/libretro-stv@e6571347 libretro/libretro.cpp:428-437, libretro/libretro_core_options.h:36-37"
     ymir:
       fallback_across_regions: true
-      source_ref: "ymir-emu/Ymir@ff935379 libs/ymir-core/src/ymir/media/saturn_header.cpp:29-40, libs/ymir-core/src/ymir/sys/saturn.cpp:308-350, apps/ymir-sdl3/src/app/services/rom_service.cpp:127-200"
+      source_ref: "ymir-emu/Ymir@1cb86a16 libs/ymir-core/src/ymir/media/saturn_header.cpp:29-40, libs/ymir-core/src/ymir/sys/saturn.cpp:313-355, apps/ymir-sdl3/src/app/services/rom_service.cpp:127-200"
       keep_all_regions:
         - case: multi-area-disc
           condition: disc
           when: the disc lists more than one area, picked by a user-configurable order
           keeps: listed-areas
-          source_ref: "ymir-emu/Ymir@ff935379 apps/ymir-sdl3/src/app/settings.cpp:1052-1055, libs/ymir-core/src/ymir/sys/saturn.cpp:308-350"
+          source_ref: "ymir-emu/Ymir@1cb86a16 apps/ymir-sdl3/src/app/settings.cpp:1036-1039, libs/ymir-core/src/ymir/sys/saturn.cpp:313-355"
         - case: saturn-kr-ipl
           condition: disc
           when: area T (Asia NTSC) or K (Korea)
           keeps: all-regions
-          source_ref: "ymir-emu/Ymir@ff935379 apps/ymir-sdl3/src/app/services/rom_service.cpp:127-200"
+          source_ref: "ymir-emu/Ymir@1cb86a16 apps/ymir-sdl3/src/app/services/rom_service.cpp:127-200"
     kronos:
       region_free: [saturn_bios.bin, sega_101.bin, mpr-17933.bin]
       source_ref: "libretro/yabause@3791ffb2 yabause/src/libretro/libretro.c:1618-1636"
 
   sega-stv:
     beetle_saturn:
-      source_ref: "libretro/beetle-saturn-libretro@30f4c120 libretro.c:1175-1195, libretro.c:1230-1255, mednafen/ss/ss.c:1830-1845"
+      source_ref: "libretro/beetle-saturn-libretro@863e8760 libretro.c:1064-1094, libretro.c:1127-1159, mednafen/ss/ss.c:2256-2271"
       keep_all_regions:
         - case: saturn-disc-database
           condition: always
           keeps: all-regions
-          source_ref: "libretro/beetle-saturn-libretro@30f4c120 mednafen/ss/db.c:382-1640, libretro.c:1175-1195"
+          source_ref: "libretro/beetle-saturn-libretro@863e8760 mednafen/ss/db.c:382-1640, libretro.c:1064-1094"
     mednafen_stv:
       source_ref: "beudbeud/libretro-stv@e6571347 mednafen/ss/ss.cpp:1800-1820, mednafen/ss/ss.cpp:1521-1531, mednafen/ss/ss.cpp:2602-2605"
       keep_all_regions:
@@ -287,7 +287,7 @@ systems:
       default_region: north-america
       source_ref: "ares-emulator/ares@dd737665 mia/medium/nintendo-64dd.cpp:57-77, desktop-ui/emulator/nintendo-64dd.cpp:17-19, desktop-ui/emulator/nintendo-64dd.cpp:64-80"
     project64:
-      source_ref: "project64/project64@24376e86 Source/Project64-core/N64System/N64Disk.cpp:828-840, Source/Project64-core/N64System/N64System.cpp:641-662"
+      source_ref: "project64/project64@2df34341 Source/Project64-core/N64System/N64Disk.cpp:810-822, Source/Project64-core/N64System/N64System.cpp:585-606"
     rosalies-mupen-gui:
       source_ref: "Rosalie241/RMG@4777ed3f Source/3rdParty/mupen64plus-core/src/device/dd/disk.c:405-480, Source/RMG-Core/MediaLoader.cpp:47-63"
     mupen64plus_next:

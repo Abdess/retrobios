@@ -1,4 +1,4 @@
-"""The checks of games/regions.yml and games/extras.yml against the profiles and the header readers."""
+"""The checks of games/regions.yml, extras.yml and headers.yml against the profiles."""
 
 from __future__ import annotations
 
@@ -96,6 +96,17 @@ class Checker:
             if header and self.readers is not None:
                 self._header(where, header, self.readers)
 
+    def headers(self, doc: dict) -> None:
+        """Each core's citation names a revision its profile describes."""
+        for system, spec in (doc.get("systems") or {}).items():
+            for name, core in (spec.get("cores") or {}).items():
+                where = f"headers {system}/{name}"
+                profile = self.profiles.get(name)
+                if profile is None:
+                    self.errors.append(f"{where}: no profile {name}")
+                else:
+                    self._ref(where, profile, core.get("source_ref"))
+
     def _header(self, where: str, header: dict, readers: dict[str, dict]) -> None:
         reader = readers.get(header["reader"])
         if reader is None:
@@ -118,8 +129,10 @@ class Checker:
 def check(
     regions: dict, extras: dict, profiles: dict[str, dict], headers: dict | None = None
 ) -> list[str]:
-    """Errors over both files. Without headers, header triggers go unchecked."""
+    """Errors over the rule files. Without headers, header triggers go unchecked."""
     checker = Checker(profiles, header_readers(headers) if headers is not None else None)
     checker.regions(regions)
     checker.extras(extras)
+    if headers is not None:
+        checker.headers(headers)
     return checker.errors

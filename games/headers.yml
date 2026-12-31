@@ -24,7 +24,7 @@ containers:
       Mode 2 an 8-byte subheader).
     sector_size: {iso: 2048, raw: 2352}
     user_data_offset: {mode1: 16, mode2: 24}
-    source_ref: stenzek/duckstation@c9dc2254 src/util/iso_reader.cpp:157-171, src/util/cd_image.h:28-34
+    source_ref: stenzek/duckstation@c3d9e030 src/util/iso_reader.cpp:157-171, src/util/cd_image.h:28-34
     re_read: true
   iso9660:
     description: >-
@@ -33,7 +33,7 @@ containers:
       the root directory, with the ';1' version suffix.
     pvd_sector: 16
     root_record_offset: 156
-    source_ref: stenzek/duckstation@c9dc2254 src/util/iso_reader.cpp:68-90, src/util/iso_reader.h:60-99
+    source_ref: stenzek/duckstation@c3d9e030 src/util/iso_reader.cpp:68-90, src/util/iso_reader.h:60-99
     re_read: true
   chd-v5:
     description: >-
@@ -120,7 +120,7 @@ systems:
             - {value: "          Licensed  by          Sony Computer Entertainment Inc.", regions: [japan]}
             - {value: "          Licensed  by          Sony Computer Entertainment Euro pe", regions: [europe]}
           otherwise: unknown
-        source_ref: stenzek/duckstation@c9dc2254 src/core/system.cpp:1024-1049
+        source_ref: stenzek/duckstation@c3d9e030 src/core/system.cpp:1109-1134
         re_read: true
       psx-licence-text:
         description: >-
@@ -139,7 +139,7 @@ systems:
             - {value: japan, regions: [japan]}
             - {value: sonycomputerentertainmentinc., regions: [japan]}
           otherwise: unknown
-        source_ref: libretro/beetle-psx-libretro@7fea57a5 libretro.c:2497-2540
+        source_ref: libretro/beetle-psx-libretro@b4ec581b libretro.c:3576-3619
         re_read: true
       psx-licence-offset60:
         description: Sector 4 at user-data offset 60, the word after 'Entertainment '.
@@ -153,7 +153,7 @@ systems:
             - {value: "of America", regions: [north-america]}
             - {value: "Euro pe", regions: [europe]}
           otherwise: unknown
-        source_ref: libretro/pcsx_rearmed@c8816799 libpcsxcore/misc.c:421-454
+        source_ref: libretro/pcsx_rearmed@e18c5746 libpcsxcore/misc.c:421-454
         re_read: true
       psx-serial-prefix:
         description: >-
@@ -177,7 +177,7 @@ systems:
             - {value: scus, regions: [north-america]}
             - {value: slus, regions: [north-america]}
           otherwise: unknown
-        source_ref: stenzek/duckstation@c9dc2254 src/core/system.cpp:1003-1022, src/core/system.cpp:1051-1072, src/core/system.cpp:755-776
+        source_ref: stenzek/duckstation@c3d9e030 src/core/system.cpp:1088-1107, src/core/system.cpp:1136-1157, src/core/system.cpp:840-861
         re_read: true
       psx-serial-letter:
         description: >-
@@ -196,7 +196,7 @@ systems:
             - {value: B, regions: [japan]}
             - {value: K, regions: [japan]}
           otherwise: unknown
-        source_ref: libretro/beetle-psx-libretro@7fea57a5 libretro.c:2400-2446
+        source_ref: libretro/beetle-psx-libretro@b4ec581b libretro.c:3483-3528
         re_read: true
     cores:
       beetle_psx:
@@ -206,24 +206,24 @@ systems:
         note: >-
           The fallback is psx.region_default, north-america unless the core
           option says otherwise. Only the first disc of a playlist sets the region.
-        source_ref: libretro/beetle-psx-libretro@7fea57a5 libretro.c:2459-2571, libretro.c:3290-3295, libretro.c:2426-2446, mednafen/settings.c:42, mednafen/settings.c:109-110
+        source_ref: libretro/beetle-psx-libretro@b4ec581b libretro.c:3541-3650, libretro.c:4451-4456, libretro.c:3508-3528, mednafen/settings.c:42, mednafen/settings.c:109-110
         re_read: true
       swanstation:
         order: [psx-licence-exact, psx-serial-prefix]
         otherwise: [north-america]
-        source_ref: libretro/swanstation@631f0fb3 src/core/system.cpp:400-456, src/core/system.cpp:621-640
+        source_ref: libretro/swanstation@b3ba8349 src/core/system.c:299-353, src/core/system.c:593-597
         re_read: true
       duckstation:
         order: [psx-licence-exact, psx-serial-prefix]
         otherwise: [north-america]
         note: A per-game custom region set by the user in the game list wins over both readers.
-        source_ref: stenzek/duckstation@c9dc2254 src/core/system.cpp:1051-1072, src/core/system.cpp:706-722
+        source_ref: stenzek/duckstation@c3d9e030 src/core/system.cpp:1136-1157, src/core/system.cpp:791-807
         re_read: true
       pcsx_rearmed:
         order: [psx-licence-offset60]
         otherwise: [north-america]
         note: The serial sets only the NTSC or PAL timing, never the region.
-        source_ref: libretro/pcsx_rearmed@c8816799 libpcsxcore/misc.c:413-454, libpcsxcore/misc.c:525-534
+        source_ref: libretro/pcsx_rearmed@e18c5746 libpcsxcore/misc.c:413-454, libpcsxcore/misc.c:525-534
         re_read: true
 
   sony-playstation-2:
@@ -249,7 +249,7 @@ systems:
         order: []
         selects_bios: false
         note: The pcsx2_bios option lists the files found and defaults to the first.
-        source_ref: libretro/parallel-ps2@87bcc96b libretro/main.cpp:525-535, libretro/main.cpp:2381-2403
+        source_ref: libretro/parallel-ps2@a28c11ea libretro/main.c:792-806, libretro/main.c:2838-2865
         re_read: true
 
   sega-saturn:
@@ -274,7 +274,7 @@ systems:
             - {value: A, regions: [asia-pal]}
             - {value: L, regions: [latin-america]}
           otherwise: unknown
-        source_ref: libretro/beetle-saturn-libretro@30f4c120 disc.c:155-172, disc.c:686-734
+        source_ref: libretro/beetle-saturn-libretro@863e8760 disc.c:155-172, disc.c:686-734
         re_read: true
     cores:
       beetle_saturn:
@@ -287,7 +287,7 @@ systems:
         note: >-
           B is the SMPC area Central/South America NTSC ('Brazil' in the
           table), L Central/South America PAL.
-        source_ref: libretro/beetle-saturn-libretro@30f4c120 disc.c:686-734, mednafen/ss/db.c:36-55, libretro.c:1113-1121
+        source_ref: libretro/beetle-saturn-libretro@863e8760 disc.c:686-734, mednafen/ss/db.c:36-55, libretro.c:1003-1011
         re_read: true
       mednafen_stv:
         order: [saturn-area]
@@ -302,8 +302,8 @@ systems:
         default_preference: [U, J, E, T]
         otherwise: unknown
         source_ref: >-
-          ymir-emu/Ymir@ff935379 libs/ymir-core/src/ymir/media/saturn_header.cpp:29-40,
-          libs/ymir-core/src/ymir/sys/saturn.cpp:308-350, apps/ymir-sdl3/src/app/settings.cpp:1052-1055
+          ymir-emu/Ymir@1cb86a16 libs/ymir-core/src/ymir/media/saturn_header.cpp:29-40,
+          libs/ymir-core/src/ymir/sys/saturn.cpp:313-355, apps/ymir-sdl3/src/app/settings.cpp:1036-1039
         re_read: true
       kronos:
         order: []
@@ -751,7 +751,7 @@ systems:
           GetDiskCountryCode reads a u32 of the disk system area (JPN, USA, DEV).
           Its byte position was not transcribed here, so the installer has no
           reader for this core.
-        source_ref: project64/project64@24376e86 Source/Project64-core/N64System/N64Disk.cpp:828-840
+        source_ref: project64/project64@2df34341 Source/Project64-core/N64System/N64Disk.cpp:810-822
         re_read: true
       mupen64plus_next:
         order: []
@@ -924,7 +924,7 @@ systems:
           values:
             - {value: "HACKER CD ROM SYSTEM", label: games-express}
           otherwise: {label: system-card}
-        source_ref: libretro/beetle-pce-libretro@b96c11e0 mednafen/pce/pce.cpp:374-410
+        source_ref: libretro/beetle-pce-libretro@9d29fc8b mednafen/pce/pce.c:319-356
         re_read: true
     cores:
       beetle_pce:
@@ -932,7 +932,7 @@ systems:
         note: >-
           The System Card is the pce_cdbios option (default System Card 3), never
           the disc's region. The core reports NTSC always.
-        source_ref: libretro/beetle-pce-libretro@b96c11e0 libretro.cpp:1047-1063, libretro.cpp:1873-1875
+        source_ref: libretro/beetle-pce-libretro@9d29fc8b libretro.c:664-687, libretro.c:1545-1548
         re_read: true
       geargrafx:
         order: []

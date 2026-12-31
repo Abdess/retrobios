@@ -115,7 +115,7 @@ extras:
       extensions: [.ndd]
     region_files: true
     required: true
-    source_ref: "project64/project64@24376e86 Source/Project64-core/N64System/N64Disk.cpp:828-840, Source/Project64-core/N64System/N64System.cpp:641-662"
+    source_ref: "project64/project64@2df34341 Source/Project64-core/N64System/N64Disk.cpp:810-822, Source/Project64-core/N64System/N64System.cpp:585-606"
   - system: nintendo-64dd
     profile: rosalies-mupen-gui
     trigger:
@@ -130,7 +130,7 @@ extras:
       extensions: [.dsk, .fdi]
     files: [DISK.ROM]
     required: true
-    source_ref: "libretro/fmsx-libretro@4de11755 libretro.c:1220-1225, libretro.c:1303-1304, fMSX/MSX.c:514, fMSX/MSX.c:778-791"
+    source_ref: "libretro/fmsx-libretro@5c468ef2 libretro.c:1368-1373, libretro.c:1458-1459, fMSX/MSX.c:520, fMSX/MSX.c:778-791"
   - system: msx2plus
     profile: bluemsx
     trigger:
@@ -182,9 +182,9 @@ extras:
     trigger:
       extensions: [.cue, .ccd, .chd, .toc, .m3u]
     files: [syscard3.pce]
-    required: true
-    note: syscard3.pce is the default of the pce_cdbios option. HuCards need no file.
-    source_ref: "libretro/beetle-pce-libretro@b96c11e0 libretro.cpp:1047-1063, libretro_core_options.h:659-674"
+    required: false
+    note: syscard3.pce is the default of the pce_cdbios option. Without it the core runs its built-in System Card 3. HuCards need no file.
+    source_ref: "libretro/beetle-pce-libretro@9d29fc8b libretro.c:664-687, libretro_core_options.h:905-921"
   - system: nec-pc-engine
     profile: beetle_pce
     trigger:
@@ -193,7 +193,7 @@ extras:
         values: [games-express]
     files: [gexpress.pce]
     required: true
-    source_ref: "libretro/beetle-pce-libretro@b96c11e0 mednafen/pce/pce.cpp:374-410, mednafen/pce/pce.cpp:447-455"
+    source_ref: "libretro/beetle-pce-libretro@9d29fc8b mednafen/pce/pce.c:319-356, mednafen/pce/pce.c:390-417"
   - system: nec-pc-engine-cd
     profile: geargrafx
     trigger:
