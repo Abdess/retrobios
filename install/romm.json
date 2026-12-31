@@ -7,7 +7,7 @@
   "platform": "romm",
   "display_name": "RomM",
   "version": "5.5.2",
-  "generated": "2026-12-31T03:39:19Z",
+  "generated": "2026-12-31T04:15:02Z",
   "base_destination": "bios",
   "detect": [
     {
@@ -8366,6 +8366,9 @@
       "armsx2-sa",
       "armsx2_libretro"
     ],
+    "armsx2-2.7.2": [
+      "armsx2"
+    ],
     "atari800": [],
     "azahar": [
       "azahar - standalone",
@@ -9624,6 +9627,7 @@
     "sony-playstation-2": [
       "aethersx2",
       "armsx2",
+      "armsx2-2.7.2",
       "emucorex",
       "lrps2",
       "lrps2-9485a53",

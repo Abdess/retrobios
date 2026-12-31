@@ -6999,6 +6999,9 @@
       "armsx2-sa",
       "armsx2_libretro"
     ],
+    "armsx2-2.7.2": [
+      "armsx2"
+    ],
     "atari800": [],
     "azahar": [
       "azahar - standalone",
@@ -8673,6 +8676,7 @@
     "sony-playstation-2": [
       "aethersx2",
       "armsx2",
+      "armsx2-2.7.2",
       "emucorex",
       "lrps2",
       "lrps2-9485a53",

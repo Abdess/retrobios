@@ -543,10 +543,10 @@ an emulator needs that is not available is said too.
 <!-- generated: run-default -->
 
 ```
-Installing 17757 files (11.4 GB) for Batocera.
+Installing 17754 files (11.4 GB) for Batocera.
 BIOS folder: /userdata/bios
 
-Done. 17757 files installed.
+Done. 17754 files installed.
 327 files an emulator needs are not available here (--verbose names them).
 Next: start Batocera and play.
 ```
@@ -592,13 +592,13 @@ few minutes on a memory card, because every file is hashed:
 ```
 Fetching file index for batocera...
   30 files read from Batocera's save directory go to a folder per system under /userdata/saves
-  17757 files (11.4 GB)
-    5780 BIOS files (6.7 GB), 11564 game data files (4.7 GB) and 413 data files (79.4 MB).
+  17754 files (11.4 GB)
+    5777 BIOS files (6.7 GB), 11564 game data files (4.7 GB) and 413 data files (79.4 MB).
     Game data: files a game or a game engine reads, of no use to the other cores. Data files: the files an emulator reads from a data folder of its own, such as Dolphin's Sys and PPSSPP's assets.
   Not installable: 766 files, 327 of them required. Why: no system runs the core (76), not found (491), read outside the BIOS folder (199).
 
 Checking existing files...
-  0 in place, 17757 missing, 0 wrong copies
+  0 in place, 17754 missing, 0 wrong copies
 ```
 <!-- /generated: run-index -->
 
@@ -613,10 +613,10 @@ line per file, as the log of the run below:
 <!-- generated: run-download -->
 
 ```
-Downloading 17344 files (11.3 GB)...
+Downloading 17341 files (11.3 GB)...
   Press Ctrl+C to stop. Running the same command again carries on from here.
-  [1/17344] panafz1.bin ok
-  [2/17344] panafz10.bin ok
+  [1/17341] panafz1.bin ok
+  [2/17341] panafz10.bin ok
 ```
 <!-- /generated: run-download -->
 
@@ -628,8 +628,8 @@ command again picks up where it stopped.
 <!-- generated: run-end -->
 
 ```
-Done. 17757 files installed.
-  Installed: 5780 BIOS files, 11564 game data files and 413 data files.
+Done. 17754 files installed.
+  Installed: 5777 BIOS files, 11564 game data files and 413 data files.
 BIOS folder: /userdata/bios
 766 files were not installed: the collection does not hold them, or its copy fails their check.
   Needed to start an emulator (103 files):
@@ -703,7 +703,7 @@ The same command with `--check` reads the folder and writes nothing:
 
 ```
 Checking existing files...
-  17757 in place, 0 missing, 0 wrong copies
+  17754 in place, 0 missing, 0 wrong copies
 
   Every file on the list is in place.
 ```

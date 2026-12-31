@@ -351,6 +351,12 @@
     ],
     "transform": "even words, byte-swapped"
   },
+  "a7f06facc6f0a3713215f4befc307914836706a4": {
+    "from": [
+      "bios/MGT/SAM Coupe/samcoupe.zip/rom31.z5"
+    ],
+    "transform": "second half"
+  },
   "ad676ac04c6e7861924093654bd67ff4807ebc53": {
     "from": [
       "bios/Other/citron/switch/key_retail.bin"
@@ -411,6 +417,12 @@
     ],
     "transform": "second half"
   },
+  "d92e3fd2a65dbf439d7050d9cea732a63640d567": {
+    "from": [
+      "bios/MGT/SAM Coupe/samcoupe.zip/rom31.z5"
+    ],
+    "transform": "first half"
+  },
   "dcd18397dd2a691118aaacf2b087d08e3782f81a": {
     "from": [
       "bios/Arcade/Arcade/.variants/pet_superpet.zip.069fea8d/901898-01.u17",
@@ -456,7 +468,7 @@
   },
   "f71be031a5dfa837de225081b2ddc8dcb74a0552": {
     "from": [
-      "bios/Philips/CD-i/cdi490a.zip/cdi490a.rom"
+      "bios/Philips/CD-i/cdi490a.rom"
     ],
     "transform": "byte-swapped"
   },
