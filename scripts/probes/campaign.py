@@ -566,7 +566,8 @@ def reference_candidates(record: dict, min_samples: int = 3) -> list[dict]:
         uniform = set(observables.get("uniform_frames") or ())
         runs: dict[str, tuple[int, int]] = {}
         previous, start, length = None, 0, 0
-        for frame, digest in [*(observables.get("frame_hashes") or ()), (None, None)]:
+        # The closing pair has no digest: it ends the last run.
+        for frame, digest in [*(observables.get("frame_hashes") or ()), (0, None)]:
             if digest == previous:
                 length += 1
                 continue

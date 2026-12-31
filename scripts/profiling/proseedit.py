@@ -140,13 +140,14 @@ def _prose_replacements(
     citation: Citation, moves: dict[int, tuple[int, int, str | None]]
 ) -> list[Span]:
     """The tokens of one run a recale rewrites, measured on its line."""
-    replacements: list[Span] = [
-        (*citation.spans[index], f"{start}" if end == start else f"{start}-{end}")
-        for index, (start, end, _) in moves.items()
-    ]
+    replacements: list[Span] = []
+    for index, (start, end, _) in moves.items():
+        begin, stop = citation.spans[index]
+        replacements.append((begin, stop, f"{start}" if end == start else f"{start}-{end}"))
     new_path = next((m[2] for m in moves.values() if m[2]), None)
     if new_path:
-        replacements.append((*citation.path_span, new_path))
+        begin, stop = citation.path_span
+        replacements.append((begin, stop, new_path))
     return replacements
 
 

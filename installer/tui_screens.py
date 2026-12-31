@@ -159,6 +159,7 @@ def _view_systems(state: TuiState, width: int, height: int) -> tuple:
     if focused.value == OTHER_SYSTEMS:
         footer.insert(0, OTHER_HELP)
     elif "shared" in focused.right:
+        assert isinstance(focused.value, str)
         count = _shared_needed(state)[focused.value][0]
         # "+19" read as 19 more on top of a system whose 19 are all shared.
         footer.insert(0, f"+{count} shared: counted once" if "all shared" not in focused.right

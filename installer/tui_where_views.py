@@ -52,6 +52,7 @@ def _view_setup(state: TuiState, width: int, height: int) -> tuple:
     focus = rows[min(state.focus.get("setup", 0), len(rows) - 1)]
     after = []
     if focus.action == "setup":
+        assert isinstance(focus.value, int)
         plat, path, _label = state.setups[focus.value]
         after.append(f"BIOS folder: {shown_path(state.setup_folders[plat, path])}")
     before = ["Found on this machine:" if state.setups

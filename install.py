@@ -10834,9 +10834,11 @@ def valid_choice(choice: list[str], folder: Path) -> bool:
             value = words.pop(0)
             if any(ord(char) < 32 or ord(char) == 127 for char in value):
                 return False
-        elif flag == "--for-games" and words and not words[0].startswith("--"):
-            if not games_folder_kept(words.pop(0), folder):
-                return False
+        elif (
+            flag == "--for-games" and words and not words[0].startswith("--")
+            and not games_folder_kept(words.pop(0), folder)
+        ):
+            return False
     return True
 
 
@@ -29917,6 +29919,7 @@ def _view_setup(state: TuiState, width: int, height: int) -> tuple:
     focus = rows[min(state.focus.get("setup", 0), len(rows) - 1)]
     after = []
     if focus.action == "setup":
+        assert isinstance(focus.value, int)
         plat, path, _label = state.setups[focus.value]
         after.append(f"BIOS folder: {shown_path(state.setup_folders[plat, path])}")
     before = ["Found on this machine:" if state.setups
@@ -30182,6 +30185,7 @@ def _view_systems(state: TuiState, width: int, height: int) -> tuple:
     if focused.value == OTHER_SYSTEMS:
         footer.insert(0, OTHER_HELP)
     elif "shared" in focused.right:
+        assert isinstance(focused.value, str)
         count = _shared_needed(state)[focused.value][0]
         # "+19" read as 19 more on top of a system whose 19 are all shared.
         footer.insert(0, f"+{count} shared: counted once" if "all shared" not in focused.right

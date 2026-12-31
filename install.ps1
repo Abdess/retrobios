@@ -16,7 +16,7 @@
     # and Invoke-WebRequest throws on a cut transfer before the hash is read:
     # the site's build rewrites this line there (scripts/sitegen/bootstrap.py).
     $mismatchAdvice = "The download was most likely cut short: try again. Within minutes of an update of this project the two files can come from caches of different ages. Waiting five minutes settles that."
-    $defaultInstallSha256 = "4307fc63db9377dfe241598bf044c1635fade08a3bde5d10b034ee25abf23878"
+    $defaultInstallSha256 = "e809807282331cc3324774f38a8c0e413d5ec6c0fe6b2f849364d2088c097912"
     # The pin above refuses any changed byte: this cap only stops a body that
     # cannot be the installer (a sign-in portal's page) before it is hashed.
     $maximumInstallerBytes = 8MB

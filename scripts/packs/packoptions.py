@@ -66,7 +66,7 @@ def _argument_conflicts(args: argparse.Namespace) -> list[tuple[bool, str]]:
          "--manifest requires --platform or --all"),
         (args.manifest and has_emulator, "--manifest is incompatible with --emulator"),
         (args.manifest and args.split, "--manifest is incompatible with --split"),
-        (getattr(args, "region", None) and has_from_md5,
+        (bool(getattr(args, "region", None)) and has_from_md5,
          "--region and --from-md5 are mutually exclusive"),
         (source_given and (has_emulator or (has_system and not has_platform)),
          "--source requires --platform or --all"),

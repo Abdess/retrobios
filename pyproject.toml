@@ -42,11 +42,11 @@ dev = [
     # bundles: without it the guard skipped on every CI run.
     "setuptools>=61",
     # scripts/build_pypi.py runs `uv build` for the PyPI package and its test.
-    "uv==0.13.4",
+    "uv==0.14.0",
     # The type check CI runs, pinned: another mypy reports other errors.
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     # The lint CI runs, pinned for the same reason.
-    "ruff==0.17.3",
+    "ruff==0.17.8",
 ]
 # The site is built by Astro Starlight from website/package.json and its
 # lockfile (npm ci --prefix website): no Python package builds it.

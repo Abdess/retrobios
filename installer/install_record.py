@@ -95,9 +95,11 @@ def valid_choice(choice: list[str], folder: Path) -> bool:
             value = words.pop(0)
             if any(ord(char) < 32 or ord(char) == 127 for char in value):
                 return False
-        elif flag == "--for-games" and words and not words[0].startswith("--"):
-            if not games_folder_kept(words.pop(0), folder):
-                return False
+        elif (
+            flag == "--for-games" and words and not words[0].startswith("--")
+            and not games_folder_kept(words.pop(0), folder)
+        ):
+            return False
     return True
 
 
