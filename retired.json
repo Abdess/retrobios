@@ -9428,15 +9428,6 @@
    "sha256": "5ad814e9775a1a742734c7e98419f55e776f397fc59691f590fcf1e27f14f53b",
    "size": 17950
   },
-  "723b0c61428321b0aca4c43fcd91406807d4f815": {
-   "crc32": "0a6dccec",
-   "left": "2026-10-20",
-   "md5": "4e10a27e6b3ceac0b3e2df4fadc48bb4",
-   "name": "wqy_11pt.bdf",
-   "path": "bios/Other/dosbox-x/wqy_11pt.bdf",
-   "sha256": "af64766bf3df3336c76b04f2d07749812373790b9f20ed59c0faf7cc8a5241ad",
-   "size": 3559172
-  },
   "724aedb4c325eb967a754043246b1efa1e5eab62": {
    "crc32": "91ffeda8",
    "left": "2026-10-20",
@@ -18698,15 +18689,6 @@
    "sha256": "cb0681e1e0eac1e6649887bc627e55441a3885877435c59d15f87a1638ebfa65",
    "size": 83700
   },
-  "e00b77cabd5960646abc5dbce5568f121d37ae48": {
-   "crc32": "4dcb89dd",
-   "left": "2026-10-20",
-   "md5": "268affbc64edb845b5e4f3c8200629d6",
-   "name": "FREECG98.BMP",
-   "path": "bios/Other/dosbox-x/FREECG98.BMP",
-   "sha256": "91d75314ac4f940ab13b3c33fb260ef1713865d025a94f09f6814a72e47dfa87",
-   "size": 524350
-  },
   "e038aca28cb4a50460b49e6ff99d0a44b96f0c32": {
    "crc32": "109055d9",
    "left": "2026-10-20",
@@ -21052,15 +21034,6 @@
    "path": "bios/Game Engines/ZQuest Classic/zquestclassic/assets/190_tiles.qst",
    "sha256": "d34518db9d9dfbdcabbb17d91d17f410db501a30110f79c7e675cf99f7f7fdfc",
    "size": 162657
-  },
-  "fefcb49cb13ea191d2c87b406c141a957020432c": {
-   "crc32": "35ee85c3",
-   "left": "2026-10-20",
-   "md5": "77b5b2d0c1c3a4200a9cda047f74f957",
-   "name": "wqy_12pt.bdf",
-   "path": "bios/Other/dosbox-x/wqy_12pt.bdf",
-   "sha256": "ead9acd03c8d749ddde899afed49ba4b50e6ca14585a3091bc23a7074902cfe0",
-   "size": 5456587
   },
   "ff16096ad28f31deee4fce408035c30b52cc9f6d": {
    "crc32": "009cc6b4",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:26:40Z",
-  "total_files": 23074,
-  "total_size": 17984854136,
+  "generated_at": "2026-12-31T11:31:16Z",
+  "total_files": 23091,
+  "total_size": 18010671220,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -31871,6 +31871,16 @@
       "sha256": "637f7cbe7cc2ec95752821e744889c096897edc29ed7ef78ff50133bf670e22a",
       "crc32": "c4c96c52",
       "adler32": "01a73180"
+    },
+    "b39b09e2c12b90c35c2f392b6a54256475203bcc": {
+      "path": "bios/Arcade/PinMAME/pinmame/roms/pinheck.zip",
+      "name": "pinheck.zip",
+      "size": 20476,
+      "sha1": "b39b09e2c12b90c35c2f392b6a54256475203bcc",
+      "md5": "3b84d4b7edb7a86fa76f7de6cd47cf34",
+      "sha256": "7d77ba8e6829eb4e1a08d8faae5de825255b3b58fd7248209c64233a7738bcdb",
+      "crc32": "5dd39c67",
+      "adler32": "36282a43"
     },
     "764ec667084bc237c1de6bd1db7541ad8cb59975": {
       "path": "bios/Arcade/fba2012/samples/dkong.zip",
@@ -132690,6 +132700,16 @@
       "crc32": "2a9d8d43",
       "adler32": "abadcbef"
     },
+    "bad9ae862957b6fe7752647e0799537448a8568e": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/Konami EC-701 program.rom.f653256d",
+      "name": "Konami EC-701 program.rom",
+      "size": 32768,
+      "sha1": "bad9ae862957b6fe7752647e0799537448a8568e",
+      "md5": "f653256d69fff8d0b127abc4dc7d1edc",
+      "sha256": "07ecab9de65d17ab2f55313cdab795863743807fc5552e11dc608e498959cfe6",
+      "crc32": "0c02c4d4",
+      "adler32": "aa9fbb84"
+    },
     "d3a4375ff5f58cf59cc609dd41c90af285f033c2": {
       "path": "bios/Microsoft/MSX/share/systemroms/.variants/Nextor-2.1.1.SunriseIDE.ROM.c9e6cc75",
       "name": "Nextor-2.1.1.SunriseIDE.ROM",
@@ -132699,6 +132719,26 @@
       "sha256": "26975633723185ed2656bfbf1f37739ff5104869b68ed9b2325f333b36717844",
       "crc32": "b5506b0c",
       "adler32": "43928a95"
+    },
+    "28b617abe15bfa07c0e33ef7382c62eca862830f": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/carnivore2.rom.62baec3f",
+      "name": "carnivore2.rom",
+      "size": 8388608,
+      "sha1": "28b617abe15bfa07c0e33ef7382c62eca862830f",
+      "md5": "62baec3f3aac7790de7ee6ce1b4f4986",
+      "sha256": "d0d78d91e5e23b60d4e17482900f31ba65267194ddde247bac1591d8450b498d",
+      "crc32": "2034309a",
+      "adler32": "6c99592b"
+    },
+    "3e46f003b5eeb514a40b1c02884f2b653e34b937": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/carnivore2.rom.f7bf332d",
+      "name": "carnivore2.rom",
+      "size": 8388608,
+      "sha1": "3e46f003b5eeb514a40b1c02884f2b653e34b937",
+      "md5": "f7bf332da9acadafdf04c3bbe4802aca",
+      "sha256": "f7dfb4cd75879b1a99e91d51f6dfd4a8cda4801f6df5be9351d3a7b2adb543c6",
+      "crc32": "f21f5d3c",
+      "adler32": "43d76f26"
     },
     "a363015286341ffabcdc38ef0d890897ed51e322": {
       "path": "bios/Microsoft/MSX/share/systemroms/.variants/ddx_3.0.rom.abdbc70a",
@@ -132821,6 +132861,46 @@
       "crc32": "451605ff",
       "adler32": "102e0e5d"
     },
+    "a0c2775e25b6214e9df3673092caf3534be7314a": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.8de5e9b8",
+      "name": "msxpibios.rom",
+      "size": 16384,
+      "sha1": "a0c2775e25b6214e9df3673092caf3534be7314a",
+      "md5": "8de5e9b892ae0fb8bf0cb3071f461fcd",
+      "sha256": "bbd2e605f8a4f04d58f889f8971de747c88066f3dbf771919c6b791e69e448aa",
+      "crc32": "e28917fb",
+      "adler32": "63b754c3"
+    },
+    "45b204426039c909ddc142c12c2aa5738cbbbb50": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.9f0c2fed",
+      "name": "msxpibios.rom",
+      "size": 16384,
+      "sha1": "45b204426039c909ddc142c12c2aa5738cbbbb50",
+      "md5": "9f0c2fedae8e7cafeed9065b2a625841",
+      "sha256": "c0a5901429f96893baa86ba2f545b339c9cfda120c757b249a9113a88589a5eb",
+      "crc32": "75e01367",
+      "adler32": "3a96d667"
+    },
+    "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.e9e5ab1d",
+      "name": "msxpibios.rom",
+      "size": 32768,
+      "sha1": "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a",
+      "md5": "e9e5ab1d4c817d1aa1b29e9a050b50cf",
+      "sha256": "27d700967d5f422028803ac17afe411e4d9ddea1f0ce11c6c85a68917f35fbce",
+      "crc32": "e27fc79e",
+      "adler32": "1735a3f8"
+    },
+    "c429077a5f58b006125247a67783ea4ea6fb7389": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.fe9c6a32",
+      "name": "msxpibios.rom",
+      "size": 16384,
+      "sha1": "c429077a5f58b006125247a67783ea4ea6fb7389",
+      "md5": "fe9c6a32209e8763690f2bd0530c4300",
+      "sha256": "d12f044efcbc1b8d79d778215df400e2050ce31acc28089ab93d7305c13cdb55",
+      "crc32": "4b4890ee",
+      "adler32": "88946fdb"
+    },
     "f0e0447a0872a2f09d7b28d9599fdd183acb5cb2": {
       "path": "bios/Microsoft/MSX/share/systemroms/.variants/nms1200_6.rom.8bf667b5",
       "name": "nms1200_6.rom",
@@ -132851,6 +132931,23 @@
       "crc32": "13b60725",
       "adler32": "a8919aaf"
     },
+    "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473": {
+      "path": "bios/Microsoft/MSX/share/systemroms/.variants/vy0010.rom.41cb37b7",
+      "name": "vy0010.rom",
+      "size": 16384,
+      "sha1": "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
+      "md5": "41cb37b71775919827e42db57bf2176b",
+      "sha256": "ab4faf88b51b5a15aa667a0e9124a8c20ce6dec042bb66d43d6f51d0f86f60ef",
+      "crc32": "164f5a6d",
+      "adler32": "02715b8c",
+      "provenance": {
+        "tosec": {
+          "dat": "MSX MSX - Firmware",
+          "name": "Philips VY-0010 DiskDrive (19xx)(Philips).rom",
+          "description": "Philips VY-0010 DiskDrive (19xx)(Philips)"
+        }
+      }
+    },
     "7e6a267e1a3e075dcdad3669b651b1050f6375ac": {
       "path": "bios/Microsoft/MSX/share/systemroms/7e6a267e/NMS8245SystemROM1.05.bin",
       "name": "NMS8245SystemROM1.05.bin",
@@ -132860,6 +132957,16 @@
       "sha256": "c1999293e69a4988356826662a4e3934085782255d65dba226605efa4b09f200",
       "crc32": "5c49db82",
       "adler32": "acdac5fd"
+    },
+    "8ef4c1777db8a913fa4694204228c4af44077ffe": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ESPUNAPI_IO.rom",
+      "name": "ESPUNAPI_IO.rom",
+      "size": 16384,
+      "sha1": "8ef4c1777db8a913fa4694204228c4af44077ffe",
+      "md5": "9e4b0fb685ae47a50187f05b34dc4a3a",
+      "sha256": "233ef8d636ae8e34038fc281972cd15b194c6affdca453d82339c2e125b73332",
+      "crc32": "a33aaee5",
+      "adler32": "15aeb3c6"
     },
     "4b08a057e5863ade179dcf8bc9377e90940e6d61": {
       "path": "bios/Microsoft/MSX/share/systemroms/FD-051.BIN",
@@ -132904,6 +133011,26 @@
           "description": "MSX-Write II (1988)(ASCII)(JP)"
         }
       }
+    },
+    "661c7261dc261e9ef2106755946f95d8b9b699b4": {
+      "path": "bios/Microsoft/MSX/share/systemroms/Konami EC-701 dictionary.rom",
+      "name": "Konami EC-701 dictionary.rom",
+      "size": 393216,
+      "sha1": "661c7261dc261e9ef2106755946f95d8b9b699b4",
+      "md5": "94dcefb962e82e7046e3781a3d30acae",
+      "sha256": "e263bc040273ca735073c23a930151b1e2bacfa8f47459bcc738f16ea79f3d74",
+      "crc32": "b3582eb0",
+      "adler32": "da4572af"
+    },
+    "4cc5be7536c11a89b5ec736a62a2b832361cd23d": {
+      "path": "bios/Microsoft/MSX/share/systemroms/Konami EC-701 program.rom",
+      "name": "Konami EC-701 program.rom",
+      "size": 32768,
+      "sha1": "4cc5be7536c11a89b5ec736a62a2b832361cd23d",
+      "md5": "2fb598ea3dcd9532b4be58defb9b66c9",
+      "sha256": "b60f8e5e58bc15f979eb67729a6b75e22728627782da20629c2ad83c1ab961df",
+      "crc32": "1caec27b",
+      "adler32": "2b35bb12"
     },
     "2a3d953a423fa513f0d26a8bf0bd50664688868c": {
       "path": "bios/Microsoft/MSX/share/systemroms/NEOSC.ROM",
@@ -132955,6 +133082,16 @@
       "crc32": "cc1cde04",
       "adler32": "5d8297e9"
     },
+    "77b886b3ed4048a099099d6b9b0d4cca3a05dce1": {
+      "path": "bios/Microsoft/MSX/share/systemroms/ROM_Hunter_Mk2.rom",
+      "name": "ROM_Hunter_Mk2.rom",
+      "size": 8192,
+      "sha1": "77b886b3ed4048a099099d6b9b0d4cca3a05dce1",
+      "md5": "e53955e11e0bbf7c20e5f7428a4c190a",
+      "sha256": "014a2854d97a1ca889edd85c19a2b151b2bfeaf400a7ccb129f3b01273b2456a",
+      "crc32": "ee80a832",
+      "adler32": "6d6673f8"
+    },
     "f2a1d326d72d4c70ea214d7883838de8847a82b7": {
       "path": "bios/Microsoft/MSX/share/systemroms/Sony_HB-F1XV.rom",
       "name": "Sony_HB-F1XV.rom",
@@ -132964,6 +133101,16 @@
       "sha256": "2a7c24251a2401b8967484058c725b7ef4c712059e356d44cf5e3ceea99f9dcf",
       "crc32": "d89bab74",
       "adler32": "a8da3e54"
+    },
+    "29cacf13e45447a9e6d336483935ccb44b3b2d5d": {
+      "path": "bios/Microsoft/MSX/share/systemroms/TDC600.rom",
+      "name": "TDC600.rom",
+      "size": 16384,
+      "sha1": "29cacf13e45447a9e6d336483935ccb44b3b2d5d",
+      "md5": "6aea7568e18da5d450eb728ec1c6efce",
+      "sha256": "2e856bf4b5c1b880f761f4f8a9c22787aea99784b8c1810eaa2f3f1265e3aa90",
+      "crc32": "da69c5db",
+      "adler32": "210c7e97"
     },
     "2ba40f6520e3045326a985956f7d32ff6d7cd99a": {
       "path": "bios/Microsoft/MSX/share/systemroms/Tecall_MSX_RAMFILE_TM220.rom",
@@ -132994,6 +133141,16 @@
       "sha256": "c97a06eceec4631c5554099557cec648caec602aa5cd46566e2a230b078bdcf9",
       "crc32": "938f51b0",
       "adler32": "4f607991"
+    },
+    "1b315d4168ee3a6452589aaa50463193e438760a": {
+      "path": "bios/Microsoft/MSX/share/systemroms/carnivore2.rom",
+      "name": "carnivore2.rom",
+      "size": 8388608,
+      "sha1": "1b315d4168ee3a6452589aaa50463193e438760a",
+      "md5": "494aa4a30a3464bb341d66d4cd73bcef",
+      "sha256": "25c5afcad0a8cd8cf2fe24bccbe9627357f55d59ac64ce3dcf8eeaa5a3af5c94",
+      "crc32": "ca60f089",
+      "adler32": "2c78a587"
     },
     "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89": {
       "path": "bios/Microsoft/MSX/share/systemroms/cdx-2.rom",
@@ -133573,6 +133730,16 @@
       "crc32": "95b932a1",
       "adler32": "c97152a2"
     },
+    "3cfffa59afef160439085a8a496953edcaeb0662": {
+      "path": "bios/Microsoft/MSX/share/systemroms/msxpibios.rom",
+      "name": "msxpibios.rom",
+      "size": 16384,
+      "sha1": "3cfffa59afef160439085a8a496953edcaeb0662",
+      "md5": "fa9535cfb0f60e59c02b5df57efff0c2",
+      "sha256": "ddb39781633353fbc265f52f059f30b08d93620888933342be3c1d331be5c8ef",
+      "crc32": "fae19904",
+      "adler32": "f2668196"
+    },
     "e88ca790ab58e7709cd99cbbb23ff7d33631b71f": {
       "path": "bios/Microsoft/MSX/share/systemroms/mu-pack.rom",
       "name": "mu-pack.rom",
@@ -133754,6 +133921,16 @@
           "description": "Goldstar FC-200 MSX Disk BASIC (19xx)(Goldstar)"
         }
       }
+    },
+    "adb90803ba6fd25df35d10ac0d90da23f1b9c164": {
+      "path": "bios/Microsoft/MSX/share/systemroms/vy0010.rom",
+      "name": "vy0010.rom",
+      "size": 16384,
+      "sha1": "adb90803ba6fd25df35d10ac0d90da23f1b9c164",
+      "md5": "16b90b3e334779f2e922a9bce98984d6",
+      "sha256": "9d68298e6b7322f68c3adde35ffb9b8da587bb1868d5515738136ca1aa0c8886",
+      "crc32": "8cbb32a1",
+      "adler32": "f100c389"
     },
     "b15c6a834b7029e2dfed22127cf905b06857e6f5": {
       "path": "bios/Microsoft/Windows/wsh57/scripten.exe",
@@ -239536,6 +239713,7 @@
       "468e876b23be2c9c102aa68dcd12feb5": "d4b0c8277c187a92279e2d2b71fc91b72d581257",
       "19a3df57a902f49f8b022fc3d26de048": "a7d7a0538e2d1d9f3c623488af44b0d8b5e564e2",
       "d744304609ce1bd8509cea018fe7c648": "d1e956230118b8198c526693cd24d70ec2050e7b",
+      "3b84d4b7edb7a86fa76f7de6cd47cf34": "b39b09e2c12b90c35c2f392b6a54256475203bcc",
       "a93ed3e9468576c03528bceec8a6236a": "764ec667084bc237c1de6bd1db7541ad8cb59975",
       "c2428525597a69fc71621e0cdf114619": "2725373cc8e6e3c04bca4bf7bd0b027be6bec058",
       "1ea651a4211f738077eb29cfb6c26ca1": "cdb09d3ffaa867ff9e7387cf1934e9011565d546",
@@ -249431,7 +249609,10 @@
       "281809cafe63437fc4bffb3033fbd0db": "665d805f96616e1037f1823050657b7849899283",
       "352f054ab09605070bdff49d73f335cc": "10349ce675f6d6d47f0976e39cb7188eba858d89",
       "42af93619160ef2116416f74a6cb12f2": "32760893ce06dbe3930627755ba065cc3d8ec6ca",
+      "f653256d69fff8d0b127abc4dc7d1edc": "bad9ae862957b6fe7752647e0799537448a8568e",
       "c9e6cc75d5a557711564b6cc74b6293c": "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
+      "62baec3f3aac7790de7ee6ce1b4f4986": "28b617abe15bfa07c0e33ef7382c62eca862830f",
+      "f7bf332da9acadafdf04c3bbe4802aca": "3e46f003b5eeb514a40b1c02884f2b653e34b937",
       "abdbc70a4393c3272a7718ae99f8cc54": "a363015286341ffabcdc38ef0d890897ed51e322",
       "06f24f6f8ef5786ba8f2a10be85c625e": "5a5cc35ffb7f78ef440df9548c7360ab56719c5a",
       "2da883fac7e483956e52001009df3e0c": "4b84465c2faa802bfd5f772118c4d31f993f29d0",
@@ -249442,22 +249623,33 @@
       "8f5dc7f7a343ad4265c69ad7f88284b1": "5a14ac0a1cce3ceebdcd66c42b2d5c975d45b755",
       "a3a6d0cefe89df1d73a2fb49b4c35887": "11bd12a95142185d18659ccf74748fc1bb20c60d",
       "ace988988013ad1df9f9010febe0645e": "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a",
+      "8de5e9b892ae0fb8bf0cb3071f461fcd": "a0c2775e25b6214e9df3673092caf3534be7314a",
+      "9f0c2fedae8e7cafeed9065b2a625841": "45b204426039c909ddc142c12c2aa5738cbbbb50",
+      "e9e5ab1d4c817d1aa1b29e9a050b50cf": "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a",
+      "fe9c6a32209e8763690f2bd0530c4300": "c429077a5f58b006125247a67783ea4ea6fb7389",
       "8bf667b58dc0e0ecb62da7739ec51892": "f0e0447a0872a2f09d7b28d9599fdd183acb5cb2",
       "3a15f5f1de879be93dd433f8ae230407": "6acd4261795b6ce5f6a5ea432610d1d1d1d8b091",
       "f71a1e662850337d47d454dc044c4d9c": "58ba1887e8fd21c912b6859cae6514bd874ffcca",
+      "41cb37b71775919827e42db57bf2176b": "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
       "b9b69446c8a3b21b4ed05439fde54bd0": "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
+      "9e4b0fb685ae47a50187f05b34dc4a3a": "8ef4c1777db8a913fa4694204228c4af44077ffe",
       "44bb9d23d7ae7971f155132b87b35819": "4b08a057e5863ade179dcf8bc9377e90940e6d61",
       "151f3659d993f68b1694fd1bfde022d5": "4180544158a57c99162269e33e4f2c77c9fce84e",
       "1e4ef11e18575f052ea5de49872d4f4b": "9afdee40e7b243f99cc50dd1ad710ab0928dd820",
+      "94dcefb962e82e7046e3781a3d30acae": "661c7261dc261e9ef2106755946f95d8b9b699b4",
+      "2fb598ea3dcd9532b4be58defb9b66c9": "4cc5be7536c11a89b5ec736a62a2b832361cd23d",
       "8452829bccb0c6dbb66dd0e4ded0886c": "2a3d953a423fa513f0d26a8bf0bd50664688868c",
       "b317cf287f4de9240f73b9fdd40e1476": "20100697cc10c3a1e49d371bf647fed9c47c4d04",
       "a851d1013e4d5dbf1b5bf2e28995b2dc": "816ceb21088b116ec34be0ff869d02222b525e58",
       "8c6fe27ab789741b14b31015df0ec5bf": "b746192dc333eaf2a725a44777303808a3649d63",
       "0a0958e60d39c196b7db4eebf082db24": "61cba1680ac6cb448dc3e8c710a43f4e7ab49457",
+      "e53955e11e0bbf7c20e5f7428a4c190a": "77b886b3ed4048a099099d6b9b0d4cca3a05dce1",
       "e4dee6157589e1bb36591ee6eb4b1288": "f2a1d326d72d4c70ea214d7883838de8847a82b7",
+      "6aea7568e18da5d450eb728ec1c6efce": "29cacf13e45447a9e6d336483935ccb44b3b2d5d",
       "c60a5040634b088e8f36c867270b7d74": "2ba40f6520e3045326a985956f7d32ff6d7cd99a",
       "9b7d6c55eb37d287fa9edb1c7e63f777": "42f4e3360eb134857b0efa82c1abedf342680124",
       "00c388a67a25a26824cc5f35857c8f4f": "633ad62599361bbb8ba6803cdcfaa14c54521c43",
+      "494aa4a30a3464bb341d66d4cd73bcef": "1b315d4168ee3a6452589aaa50463193e438760a",
       "6b29d76005d573cf7bf7cf04500cff9b": "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89",
       "f873f1260b14f1468fa118778ae1c3d2": "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c",
       "318b6aa76da71c54ccad7734356e1902": "f1525de4e0b60a6687156c2a96f8a8b2044b6c56",
@@ -249505,6 +249697,7 @@
       "0cbeb218d5624c24f966f4797e8129a3": "7f115ff923a1cc0d1944cf280168add946fde854",
       "4a59c37c6ecc11a65535b2d775bd6f4c": "b344b5b7988f459354a2db49d7d339ceeee7d864",
       "00d7758773ee20fe9d3ecb87b9818480": "9c924cc79b17cfe468fc7c969868be86ccbe9d46",
+      "fa9535cfb0f60e59c02b5df57efff0c2": "3cfffa59afef160439085a8a496953edcaeb0662",
       "f78eb4dc81bab537d385e93d011f6f7b": "e88ca790ab58e7709cd99cbbb23ff7d33631b71f",
       "a26585a3214ac8ea5830e9f9abb825ff": "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d",
       "b4415a26072ed955d83cc88d0dc16405": "c7463e1fd0433c5d41b70670d6c10fd781b66426",
@@ -249519,6 +249712,7 @@
       "bb53012ac162bd9a9644d163c0b924e0": "c53b3f2c00f31683914f7452f3f4d94ae2929c0d",
       "a063a2acbcf12b5f1d2919b119a6fe19": "99a40266bc296cef1d432cb0caa8df1a7e570be4",
       "a0452dbf5ace7d2e49d0a8029efed09a": "829c00c3114f25b3dae5157c0a238b52a3ac37db",
+      "16b90b3e334779f2e922a9bce98984d6": "adb90803ba6fd25df35d10ac0d90da23f1b9c164",
       "65a8ebf870420316a939ac44fd4c731d": "b15c6a834b7029e2dfed22127cf905b06857e6f5",
       "ec00e31e746de2473acfe7903c5a4cb7": "6639b6693784574d204c42703a74fd8b088a3a5e",
       "8cd18e1748114b3b019aed171cac2ee0": "c54a8e4f2fe01be6e85c9d210f432e4c82e0418c",
@@ -269021,6 +269215,9 @@
       ],
       "gts80a.zip": [
         "d1e956230118b8198c526693cd24d70ec2050e7b"
+      ],
+      "pinheck.zip": [
+        "b39b09e2c12b90c35c2f392b6a54256475203bcc"
       ],
       "dkong.zip": [
         "764ec667084bc237c1de6bd1db7541ad8cb59975"
@@ -293487,9 +293684,18 @@
       "yrw801.rom": [
         "32760893ce06dbe3930627755ba065cc3d8ec6ca"
       ],
+      "Konami EC-701 program.rom": [
+        "bad9ae862957b6fe7752647e0799537448a8568e",
+        "4cc5be7536c11a89b5ec736a62a2b832361cd23d"
+      ],
       "Nextor-2.1.1.SunriseIDE.ROM": [
         "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
         "61cba1680ac6cb448dc3e8c710a43f4e7ab49457"
+      ],
+      "carnivore2.rom": [
+        "28b617abe15bfa07c0e33ef7382c62eca862830f",
+        "3e46f003b5eeb514a40b1c02884f2b653e34b937",
+        "1b315d4168ee3a6452589aaa50463193e438760a"
       ],
       "ddx_3.0.rom": [
         "a363015286341ffabcdc38ef0d890897ed51e322",
@@ -293525,6 +293731,13 @@
         "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a",
         "7f115ff923a1cc0d1944cf280168add946fde854"
       ],
+      "msxpibios.rom": [
+        "a0c2775e25b6214e9df3673092caf3534be7314a",
+        "45b204426039c909ddc142c12c2aa5738cbbbb50",
+        "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a",
+        "c429077a5f58b006125247a67783ea4ea6fb7389",
+        "3cfffa59afef160439085a8a496953edcaeb0662"
+      ],
       "nms1200_6.rom": [
         "f0e0447a0872a2f09d7b28d9599fdd183acb5cb2",
         "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d"
@@ -293534,9 +293747,16 @@
         "58ba1887e8fd21c912b6859cae6514bd874ffcca",
         "c3f3ca454d66a0bc791f1d4b60e6857b44eb8755"
       ],
+      "vy0010.rom": [
+        "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
+        "adb90803ba6fd25df35d10ac0d90da23f1b9c164"
+      ],
       "NMS8245SystemROM1.05.bin": [
         "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
         "816ceb21088b116ec34be0ff869d02222b525e58"
+      ],
+      "ESPUNAPI_IO.rom": [
+        "8ef4c1777db8a913fa4694204228c4af44077ffe"
       ],
       "FD-051.BIN": [
         "4b08a057e5863ade179dcf8bc9377e90940e6d61"
@@ -293547,6 +293767,9 @@
       "Japanese MSX-Write II (1988) (Ascii) (J).rom": [
         "9afdee40e7b243f99cc50dd1ad710ab0928dd820"
       ],
+      "Konami EC-701 dictionary.rom": [
+        "661c7261dc261e9ef2106755946f95d8b9b699b4"
+      ],
       "NEOSC.ROM": [
         "2a3d953a423fa513f0d26a8bf0bd50664688868c"
       ],
@@ -293556,8 +293779,14 @@
       "NMS8245SystemROM1.06.bin": [
         "b746192dc333eaf2a725a44777303808a3649d63"
       ],
+      "ROM_Hunter_Mk2.rom": [
+        "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
       "Sony_HB-F1XV.rom": [
         "f2a1d326d72d4c70ea214d7883838de8847a82b7"
+      ],
+      "TDC600.rom": [
+        "29cacf13e45447a9e6d336483935ccb44b3b2d5d"
       ],
       "Tecall_MSX_RAMFILE_TM220.rom": [
         "2ba40f6520e3045326a985956f7d32ff6d7cd99a"
@@ -328183,6 +328412,7 @@
       "45dde813": "d4b0c8277c187a92279e2d2b71fc91b72d581257",
       "d0f35b64": "a7d7a0538e2d1d9f3c623488af44b0d8b5e564e2",
       "c4c96c52": "d1e956230118b8198c526693cd24d70ec2050e7b",
+      "5dd39c67": "b39b09e2c12b90c35c2f392b6a54256475203bcc",
       "ff2dc92e": "764ec667084bc237c1de6bd1db7541ad8cb59975",
       "8e243fa9": "2725373cc8e6e3c04bca4bf7bd0b027be6bec058",
       "37c6b3d0": "cdb09d3ffaa867ff9e7387cf1934e9011565d546",
@@ -338078,7 +338308,10 @@
       "a5d0c0b9": "665d805f96616e1037f1823050657b7849899283",
       "bc433df6": "10349ce675f6d6d47f0976e39cb7188eba858d89",
       "2a9d8d43": "32760893ce06dbe3930627755ba065cc3d8ec6ca",
+      "0c02c4d4": "bad9ae862957b6fe7752647e0799537448a8568e",
       "b5506b0c": "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
+      "2034309a": "28b617abe15bfa07c0e33ef7382c62eca862830f",
+      "f21f5d3c": "3e46f003b5eeb514a40b1c02884f2b653e34b937",
       "2a623a9a": "a363015286341ffabcdc38ef0d890897ed51e322",
       "ec1aca6e": "5a5cc35ffb7f78ef440df9548c7360ab56719c5a",
       "f8d14eea": "4b84465c2faa802bfd5f772118c4d31f993f29d0",
@@ -338089,22 +338322,33 @@
       "36f22d53": "5a14ac0a1cce3ceebdcd66c42b2d5c975d45b755",
       "fa250bf0": "11bd12a95142185d18659ccf74748fc1bb20c60d",
       "451605ff": "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a",
+      "e28917fb": "a0c2775e25b6214e9df3673092caf3534be7314a",
+      "75e01367": "45b204426039c909ddc142c12c2aa5738cbbbb50",
+      "e27fc79e": "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a",
+      "4b4890ee": "c429077a5f58b006125247a67783ea4ea6fb7389",
       "7c0b1439": "f0e0447a0872a2f09d7b28d9599fdd183acb5cb2",
       "3d00bf53": "6acd4261795b6ce5f6a5ea432610d1d1d1d8b091",
       "13b60725": "58ba1887e8fd21c912b6859cae6514bd874ffcca",
+      "164f5a6d": "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
       "5c49db82": "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
+      "a33aaee5": "8ef4c1777db8a913fa4694204228c4af44077ffe",
       "ab94a273": "4b08a057e5863ade179dcf8bc9377e90940e6d61",
       "ef02e4f3": "4180544158a57c99162269e33e4f2c77c9fce84e",
       "459478cb": "9afdee40e7b243f99cc50dd1ad710ab0928dd820",
+      "b3582eb0": "661c7261dc261e9ef2106755946f95d8b9b699b4",
+      "1caec27b": "4cc5be7536c11a89b5ec736a62a2b832361cd23d",
       "2924e879": "2a3d953a423fa513f0d26a8bf0bd50664688868c",
       "21dde18b": "20100697cc10c3a1e49d371bf647fed9c47c4d04",
       "cef8895d": "816ceb21088b116ec34be0ff869d02222b525e58",
       "be4ae17e": "b746192dc333eaf2a725a44777303808a3649d63",
       "cc1cde04": "61cba1680ac6cb448dc3e8c710a43f4e7ab49457",
+      "ee80a832": "77b886b3ed4048a099099d6b9b0d4cca3a05dce1",
       "d89bab74": "f2a1d326d72d4c70ea214d7883838de8847a82b7",
+      "da69c5db": "29cacf13e45447a9e6d336483935ccb44b3b2d5d",
       "6a793baf": "2ba40f6520e3045326a985956f7d32ff6d7cd99a",
       "47eea028": "42f4e3360eb134857b0efa82c1abedf342680124",
       "938f51b0": "633ad62599361bbb8ba6803cdcfaa14c54521c43",
+      "ca60f089": "1b315d4168ee3a6452589aaa50463193e438760a",
       "7d55811a": "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89",
       "5ad03407": "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c",
       "549f1d90": "f1525de4e0b60a6687156c2a96f8a8b2044b6c56",
@@ -338152,6 +338396,7 @@
       "d3c56cca": "7f115ff923a1cc0d1944cf280168add946fde854",
       "6a3bfeda": "b344b5b7988f459354a2db49d7d339ceeee7d864",
       "95b932a1": "9c924cc79b17cfe468fc7c969868be86ccbe9d46",
+      "fae19904": "3cfffa59afef160439085a8a496953edcaeb0662",
       "faa97d0a": "e88ca790ab58e7709cd99cbbb23ff7d33631b71f",
       "6df59842": "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d",
       "5ecaeef0": "c7463e1fd0433c5d41b70670d6c10fd781b66426",
@@ -338166,6 +338411,7 @@
       "ad007d62": "c53b3f2c00f31683914f7452f3f4d94ae2929c0d",
       "acd27a36": "99a40266bc296cef1d432cb0caa8df1a7e570be4",
       "8205795e": "829c00c3114f25b3dae5157c0a238b52a3ac37db",
+      "8cbb32a1": "adb90803ba6fd25df35d10ac0d90da23f1b9c164",
       "32edb1d4": "b15c6a834b7029e2dfed22127cf905b06857e6f5",
       "ccb97a84": "6639b6693784574d204c42703a74fd8b088a3a5e",
       "bb4b1c70": "c54a8e4f2fe01be6e85c9d210f432e4c82e0418c",
@@ -351258,6 +351504,7 @@
       "bc9de75976d523320ebb05b8a31e4c082c442bc564475db540b36c68026b6e15": "d4b0c8277c187a92279e2d2b71fc91b72d581257",
       "4cb64ed2a761883a674a338e2f41cb83648867046c69a3c866964bccf3b676cf": "a7d7a0538e2d1d9f3c623488af44b0d8b5e564e2",
       "637f7cbe7cc2ec95752821e744889c096897edc29ed7ef78ff50133bf670e22a": "d1e956230118b8198c526693cd24d70ec2050e7b",
+      "7d77ba8e6829eb4e1a08d8faae5de825255b3b58fd7248209c64233a7738bcdb": "b39b09e2c12b90c35c2f392b6a54256475203bcc",
       "a66bc2ea040ec792308259ee96ba57b4c88de48fbce244714800b6b6340c730d": "764ec667084bc237c1de6bd1db7541ad8cb59975",
       "73b9e51295fe7412712ccf73c7010d92181aa12d420c40c1c6bc4f8b948e5a11": "2725373cc8e6e3c04bca4bf7bd0b027be6bec058",
       "6588d252edde50d4e997227995a85f377d773536aafe33eba1be294ecc013789": "cdb09d3ffaa867ff9e7387cf1934e9011565d546",
@@ -361153,7 +361400,10 @@
       "6f3a760be58bace2bce20496ffc7d43e0dbe7d229ac14453f2194fcc7059d3ab": "665d805f96616e1037f1823050657b7849899283",
       "407b47ff8c1ed31d8050600233ef8b70c495f5176d86f98511c4a0cee438f559": "10349ce675f6d6d47f0976e39cb7188eba858d89",
       "0481e861f639fa3d6a64a75b735035a54b0875d57aaae33fdbe400146c80423f": "32760893ce06dbe3930627755ba065cc3d8ec6ca",
+      "07ecab9de65d17ab2f55313cdab795863743807fc5552e11dc608e498959cfe6": "bad9ae862957b6fe7752647e0799537448a8568e",
       "26975633723185ed2656bfbf1f37739ff5104869b68ed9b2325f333b36717844": "d3a4375ff5f58cf59cc609dd41c90af285f033c2",
+      "d0d78d91e5e23b60d4e17482900f31ba65267194ddde247bac1591d8450b498d": "28b617abe15bfa07c0e33ef7382c62eca862830f",
+      "f7dfb4cd75879b1a99e91d51f6dfd4a8cda4801f6df5be9351d3a7b2adb543c6": "3e46f003b5eeb514a40b1c02884f2b653e34b937",
       "99664345d75eefcad347c9d6a9c00a84864c2d85d5aea7388745887c2b1a95e9": "a363015286341ffabcdc38ef0d890897ed51e322",
       "0db133c5318df955b726b419afcae62af3ab1987d218eeea25705f966e41eb6c": "5a5cc35ffb7f78ef440df9548c7360ab56719c5a",
       "5546766d6224a3a698348bc697dad2da5914fd5785a2e360b0e9ce9c07c921fd": "4b84465c2faa802bfd5f772118c4d31f993f29d0",
@@ -361164,22 +361414,33 @@
       "baf73396f2daff9653ad46cc75f6bd493bc99b0c624c29fa81c1b71887eaa547": "5a14ac0a1cce3ceebdcd66c42b2d5c975d45b755",
       "31cfcfb99892fb186b617d0b98f5ed5620bdb6c345b954eb5e2052f84d6a5ad0": "11bd12a95142185d18659ccf74748fc1bb20c60d",
       "464a9c6d449ce1cfc833412a967d25832a0b0f3f8a0e2780811c56f4ff8537e9": "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a",
+      "bbd2e605f8a4f04d58f889f8971de747c88066f3dbf771919c6b791e69e448aa": "a0c2775e25b6214e9df3673092caf3534be7314a",
+      "c0a5901429f96893baa86ba2f545b339c9cfda120c757b249a9113a88589a5eb": "45b204426039c909ddc142c12c2aa5738cbbbb50",
+      "27d700967d5f422028803ac17afe411e4d9ddea1f0ce11c6c85a68917f35fbce": "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a",
+      "d12f044efcbc1b8d79d778215df400e2050ce31acc28089ab93d7305c13cdb55": "c429077a5f58b006125247a67783ea4ea6fb7389",
       "8bde00cb8224d6025ca734d02c317c60d8d1394ae690ad6c67df088f9fb84530": "f0e0447a0872a2f09d7b28d9599fdd183acb5cb2",
       "83d5e564550a2518fbe9a3e5d1ad378506e9d5dac6cd865ab51c21460ae8144f": "6acd4261795b6ce5f6a5ea432610d1d1d1d8b091",
       "e7bd920b362a205c368324756e2fc0c5b896e09b134dd596026119137d9ca03a": "58ba1887e8fd21c912b6859cae6514bd874ffcca",
+      "ab4faf88b51b5a15aa667a0e9124a8c20ce6dec042bb66d43d6f51d0f86f60ef": "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473",
       "c1999293e69a4988356826662a4e3934085782255d65dba226605efa4b09f200": "7e6a267e1a3e075dcdad3669b651b1050f6375ac",
+      "233ef8d636ae8e34038fc281972cd15b194c6affdca453d82339c2e125b73332": "8ef4c1777db8a913fa4694204228c4af44077ffe",
       "ebde8e704c79eb4febd3046094bcf5e0a15c102a8d5a0930212efa008416f759": "4b08a057e5863ade179dcf8bc9377e90940e6d61",
       "92819471ae1b87d383b3d1815c69f3c59db5e66ead2b7b012f60ef11fce12737": "4180544158a57c99162269e33e4f2c77c9fce84e",
       "8db375f31bcbd0951f9fae02199a1702ffa49be8770945d351c31a215549b357": "9afdee40e7b243f99cc50dd1ad710ab0928dd820",
+      "e263bc040273ca735073c23a930151b1e2bacfa8f47459bcc738f16ea79f3d74": "661c7261dc261e9ef2106755946f95d8b9b699b4",
+      "b60f8e5e58bc15f979eb67729a6b75e22728627782da20629c2ad83c1ab961df": "4cc5be7536c11a89b5ec736a62a2b832361cd23d",
       "017718c5f2c5ff1fd0e1953db06fc999c09727c1875a69ddbd0d3014d19c8ed5": "2a3d953a423fa513f0d26a8bf0bd50664688868c",
       "1157e8d0ffc8c62598924d50f67ad1170764382f84421f588ec9723fa096b506": "20100697cc10c3a1e49d371bf647fed9c47c4d04",
       "ad304970db9851954c4127f31044b5b36e800b5921603a012b56a2b7f232dcc7": "816ceb21088b116ec34be0ff869d02222b525e58",
       "17732f61bddbb7b644409d42c9da3812589ec8d67aa2cf22aed28d8b42c01b87": "b746192dc333eaf2a725a44777303808a3649d63",
       "ec932c060d2b69e80c8911530e69d2ca7cd91ae6c36a3f1c313a573050eec6ea": "61cba1680ac6cb448dc3e8c710a43f4e7ab49457",
+      "014a2854d97a1ca889edd85c19a2b151b2bfeaf400a7ccb129f3b01273b2456a": "77b886b3ed4048a099099d6b9b0d4cca3a05dce1",
       "2a7c24251a2401b8967484058c725b7ef4c712059e356d44cf5e3ceea99f9dcf": "f2a1d326d72d4c70ea214d7883838de8847a82b7",
+      "2e856bf4b5c1b880f761f4f8a9c22787aea99784b8c1810eaa2f3f1265e3aa90": "29cacf13e45447a9e6d336483935ccb44b3b2d5d",
       "7b0a1f7a3b5f68c41f7658a23392ae0f7b66529627c8e9de4cc62346a0f09cd6": "2ba40f6520e3045326a985956f7d32ff6d7cd99a",
       "f2614cbfc2d73f88ffa1a41a378d081af1ad217c6b1562715acc9683f36fe453": "42f4e3360eb134857b0efa82c1abedf342680124",
       "c97a06eceec4631c5554099557cec648caec602aa5cd46566e2a230b078bdcf9": "633ad62599361bbb8ba6803cdcfaa14c54521c43",
+      "25c5afcad0a8cd8cf2fe24bccbe9627357f55d59ac64ce3dcf8eeaa5a3af5c94": "1b315d4168ee3a6452589aaa50463193e438760a",
       "619a616053d094f098faa9c72a04d14095c5ef6cd2fa21da54c1b4f28356953a": "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89",
       "ba8ae935046ad59741778967c4b234bd977d796848f2ddf67846831a7e5aee8f": "c7a2c5baee6a9f0e1c6ee7d76944c0ab1886796c",
       "966ad1e47ba8140ca0f330140e43cc22914857e43345a39685878abc8e55b582": "f1525de4e0b60a6687156c2a96f8a8b2044b6c56",
@@ -361227,6 +361488,7 @@
       "e217d3d82dbd00050a65f2c33e702c7e500cae752d4465a07bf116c8ed7f826e": "7f115ff923a1cc0d1944cf280168add946fde854",
       "582001da1f41ffe3098caa7ec8419b2efceca6a991c3b59bb8142aea6dff3306": "b344b5b7988f459354a2db49d7d339ceeee7d864",
       "30fdef68c851d79b8e5ff7c8123d76e0f2fbbb8ac4dd230aaae4c754001b7089": "9c924cc79b17cfe468fc7c969868be86ccbe9d46",
+      "ddb39781633353fbc265f52f059f30b08d93620888933342be3c1d331be5c8ef": "3cfffa59afef160439085a8a496953edcaeb0662",
       "04a4176e4d6d05bd2067f9305f6e155824e55cbcedb30117bd19c685afc6fa36": "e88ca790ab58e7709cd99cbbb23ff7d33631b71f",
       "63a8a27341af745802cdd60e9186a4ef1f4fbb0d4bea7cae1a751906e49e2b75": "0b63e9cf99bc2a3d7f21cabf1cb668a6ca71ad2d",
       "3e914ea47784c2389c6cdecb6d2488506398fc25eff24af8b98802e9bc71eeae": "c7463e1fd0433c5d41b70670d6c10fd781b66426",
@@ -361241,6 +361503,7 @@
       "f071a09376a0771b84a1f735af71f4ca93d85622c68f4acf65fdba0854a943ac": "c53b3f2c00f31683914f7452f3f4d94ae2929c0d",
       "8a3a68bc5d47c9e2f0d22a4ba934e6b942565cd4241b1e0a3e7463745a12ef97": "99a40266bc296cef1d432cb0caa8df1a7e570be4",
       "04fd77f02f652770cbb3cc6b4a594cc736d56486a106c1068965f1fe090746a5": "829c00c3114f25b3dae5157c0a238b52a3ac37db",
+      "9d68298e6b7322f68c3adde35ffb9b8da587bb1868d5515738136ca1aa0c8886": "adb90803ba6fd25df35d10ac0d90da23f1b9c164",
       "63c781b9e50bfd55f10700eb70b5c571a9bedfd8d35af29f6a22a77550df5e7b": "b15c6a834b7029e2dfed22127cf905b06857e6f5",
       "34f1c8ded59116436065783f8ad2ef0939df3cbfc76277ec9e5c41bf9ccb93cd": "6639b6693784574d204c42703a74fd8b088a3a5e",
       "eb35d069715dfc0d37cfac086a0b73a89a02e8f12519cd8eda82ad479d1a4eed": "c54a8e4f2fe01be6e85c9d210f432e4c82e0418c",
@@ -395228,6 +395491,18 @@
       ],
       "roms/gts80a.zip": [
         "d1e956230118b8198c526693cd24d70ec2050e7b"
+      ],
+      "Arcade/PinMAME/pinmame/roms/pinheck.zip": [
+        "b39b09e2c12b90c35c2f392b6a54256475203bcc"
+      ],
+      "PinMAME/pinmame/roms/pinheck.zip": [
+        "b39b09e2c12b90c35c2f392b6a54256475203bcc"
+      ],
+      "pinmame/roms/pinheck.zip": [
+        "b39b09e2c12b90c35c2f392b6a54256475203bcc"
+      ],
+      "roms/pinheck.zip": [
+        "b39b09e2c12b90c35c2f392b6a54256475203bcc"
       ],
       "Arcade/fba2012/samples/dkong.zip": [
         "764ec667084bc237c1de6bd1db7541ad8cb59975"
@@ -533667,6 +533942,21 @@
       "openmsx/yrw801.rom": [
         "32760893ce06dbe3930627755ba065cc3d8ec6ca"
       ],
+      "Microsoft/MSX/share/systemroms/.variants/Konami EC-701 program.rom.f653256d": [
+        "bad9ae862957b6fe7752647e0799537448a8568e"
+      ],
+      "MSX/share/systemroms/.variants/Konami EC-701 program.rom.f653256d": [
+        "bad9ae862957b6fe7752647e0799537448a8568e"
+      ],
+      "share/systemroms/.variants/Konami EC-701 program.rom.f653256d": [
+        "bad9ae862957b6fe7752647e0799537448a8568e"
+      ],
+      "systemroms/.variants/Konami EC-701 program.rom.f653256d": [
+        "bad9ae862957b6fe7752647e0799537448a8568e"
+      ],
+      ".variants/Konami EC-701 program.rom.f653256d": [
+        "bad9ae862957b6fe7752647e0799537448a8568e"
+      ],
       "Microsoft/MSX/share/systemroms/.variants/Nextor-2.1.1.SunriseIDE.ROM.c9e6cc75": [
         "d3a4375ff5f58cf59cc609dd41c90af285f033c2"
       ],
@@ -533681,6 +533971,36 @@
       ],
       ".variants/Nextor-2.1.1.SunriseIDE.ROM.c9e6cc75": [
         "d3a4375ff5f58cf59cc609dd41c90af285f033c2"
+      ],
+      "Microsoft/MSX/share/systemroms/.variants/carnivore2.rom.62baec3f": [
+        "28b617abe15bfa07c0e33ef7382c62eca862830f"
+      ],
+      "MSX/share/systemroms/.variants/carnivore2.rom.62baec3f": [
+        "28b617abe15bfa07c0e33ef7382c62eca862830f"
+      ],
+      "share/systemroms/.variants/carnivore2.rom.62baec3f": [
+        "28b617abe15bfa07c0e33ef7382c62eca862830f"
+      ],
+      "systemroms/.variants/carnivore2.rom.62baec3f": [
+        "28b617abe15bfa07c0e33ef7382c62eca862830f"
+      ],
+      ".variants/carnivore2.rom.62baec3f": [
+        "28b617abe15bfa07c0e33ef7382c62eca862830f"
+      ],
+      "Microsoft/MSX/share/systemroms/.variants/carnivore2.rom.f7bf332d": [
+        "3e46f003b5eeb514a40b1c02884f2b653e34b937"
+      ],
+      "MSX/share/systemroms/.variants/carnivore2.rom.f7bf332d": [
+        "3e46f003b5eeb514a40b1c02884f2b653e34b937"
+      ],
+      "share/systemroms/.variants/carnivore2.rom.f7bf332d": [
+        "3e46f003b5eeb514a40b1c02884f2b653e34b937"
+      ],
+      "systemroms/.variants/carnivore2.rom.f7bf332d": [
+        "3e46f003b5eeb514a40b1c02884f2b653e34b937"
+      ],
+      ".variants/carnivore2.rom.f7bf332d": [
+        "3e46f003b5eeb514a40b1c02884f2b653e34b937"
       ],
       "Microsoft/MSX/share/systemroms/.variants/ddx_3.0.rom.abdbc70a": [
         "a363015286341ffabcdc38ef0d890897ed51e322"
@@ -533832,6 +534152,66 @@
       ".variants/msxaudio12pre4a.rom.ace98898": [
         "3b02e5f45603df2c180f9c07d59b2ccc5a87bd0a"
       ],
+      "Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.8de5e9b8": [
+        "a0c2775e25b6214e9df3673092caf3534be7314a"
+      ],
+      "MSX/share/systemroms/.variants/msxpibios.rom.8de5e9b8": [
+        "a0c2775e25b6214e9df3673092caf3534be7314a"
+      ],
+      "share/systemroms/.variants/msxpibios.rom.8de5e9b8": [
+        "a0c2775e25b6214e9df3673092caf3534be7314a"
+      ],
+      "systemroms/.variants/msxpibios.rom.8de5e9b8": [
+        "a0c2775e25b6214e9df3673092caf3534be7314a"
+      ],
+      ".variants/msxpibios.rom.8de5e9b8": [
+        "a0c2775e25b6214e9df3673092caf3534be7314a"
+      ],
+      "Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.9f0c2fed": [
+        "45b204426039c909ddc142c12c2aa5738cbbbb50"
+      ],
+      "MSX/share/systemroms/.variants/msxpibios.rom.9f0c2fed": [
+        "45b204426039c909ddc142c12c2aa5738cbbbb50"
+      ],
+      "share/systemroms/.variants/msxpibios.rom.9f0c2fed": [
+        "45b204426039c909ddc142c12c2aa5738cbbbb50"
+      ],
+      "systemroms/.variants/msxpibios.rom.9f0c2fed": [
+        "45b204426039c909ddc142c12c2aa5738cbbbb50"
+      ],
+      ".variants/msxpibios.rom.9f0c2fed": [
+        "45b204426039c909ddc142c12c2aa5738cbbbb50"
+      ],
+      "Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.e9e5ab1d": [
+        "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a"
+      ],
+      "MSX/share/systemroms/.variants/msxpibios.rom.e9e5ab1d": [
+        "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a"
+      ],
+      "share/systemroms/.variants/msxpibios.rom.e9e5ab1d": [
+        "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a"
+      ],
+      "systemroms/.variants/msxpibios.rom.e9e5ab1d": [
+        "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a"
+      ],
+      ".variants/msxpibios.rom.e9e5ab1d": [
+        "6be08eeba5412502c5aeb7e4ac78a4d02c9cce0a"
+      ],
+      "Microsoft/MSX/share/systemroms/.variants/msxpibios.rom.fe9c6a32": [
+        "c429077a5f58b006125247a67783ea4ea6fb7389"
+      ],
+      "MSX/share/systemroms/.variants/msxpibios.rom.fe9c6a32": [
+        "c429077a5f58b006125247a67783ea4ea6fb7389"
+      ],
+      "share/systemroms/.variants/msxpibios.rom.fe9c6a32": [
+        "c429077a5f58b006125247a67783ea4ea6fb7389"
+      ],
+      "systemroms/.variants/msxpibios.rom.fe9c6a32": [
+        "c429077a5f58b006125247a67783ea4ea6fb7389"
+      ],
+      ".variants/msxpibios.rom.fe9c6a32": [
+        "c429077a5f58b006125247a67783ea4ea6fb7389"
+      ],
       "Microsoft/MSX/share/systemroms/.variants/nms1200_6.rom.8bf667b5": [
         "f0e0447a0872a2f09d7b28d9599fdd183acb5cb2"
       ],
@@ -533877,6 +534257,21 @@
       ".variants/nms8245_disk.rom.f71a1e66": [
         "58ba1887e8fd21c912b6859cae6514bd874ffcca"
       ],
+      "Microsoft/MSX/share/systemroms/.variants/vy0010.rom.41cb37b7": [
+        "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473"
+      ],
+      "MSX/share/systemroms/.variants/vy0010.rom.41cb37b7": [
+        "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473"
+      ],
+      "share/systemroms/.variants/vy0010.rom.41cb37b7": [
+        "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473"
+      ],
+      "systemroms/.variants/vy0010.rom.41cb37b7": [
+        "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473"
+      ],
+      ".variants/vy0010.rom.41cb37b7": [
+        "8924e3e11eb1c8c1edcb7efa63c26d2bdc142473"
+      ],
       "Microsoft/MSX/share/systemroms/7e6a267e/NMS8245SystemROM1.05.bin": [
         "7e6a267e1a3e075dcdad3669b651b1050f6375ac"
       ],
@@ -533891,6 +534286,18 @@
       ],
       "7e6a267e/NMS8245SystemROM1.05.bin": [
         "7e6a267e1a3e075dcdad3669b651b1050f6375ac"
+      ],
+      "Microsoft/MSX/share/systemroms/ESPUNAPI_IO.rom": [
+        "8ef4c1777db8a913fa4694204228c4af44077ffe"
+      ],
+      "MSX/share/systemroms/ESPUNAPI_IO.rom": [
+        "8ef4c1777db8a913fa4694204228c4af44077ffe"
+      ],
+      "share/systemroms/ESPUNAPI_IO.rom": [
+        "8ef4c1777db8a913fa4694204228c4af44077ffe"
+      ],
+      "systemroms/ESPUNAPI_IO.rom": [
+        "8ef4c1777db8a913fa4694204228c4af44077ffe"
       ],
       "Microsoft/MSX/share/systemroms/FD-051.BIN": [
         "4b08a057e5863ade179dcf8bc9377e90940e6d61"
@@ -533927,6 +534334,30 @@
       ],
       "systemroms/Japanese MSX-Write II (1988) (Ascii) (J).rom": [
         "9afdee40e7b243f99cc50dd1ad710ab0928dd820"
+      ],
+      "Microsoft/MSX/share/systemroms/Konami EC-701 dictionary.rom": [
+        "661c7261dc261e9ef2106755946f95d8b9b699b4"
+      ],
+      "MSX/share/systemroms/Konami EC-701 dictionary.rom": [
+        "661c7261dc261e9ef2106755946f95d8b9b699b4"
+      ],
+      "share/systemroms/Konami EC-701 dictionary.rom": [
+        "661c7261dc261e9ef2106755946f95d8b9b699b4"
+      ],
+      "systemroms/Konami EC-701 dictionary.rom": [
+        "661c7261dc261e9ef2106755946f95d8b9b699b4"
+      ],
+      "Microsoft/MSX/share/systemroms/Konami EC-701 program.rom": [
+        "4cc5be7536c11a89b5ec736a62a2b832361cd23d"
+      ],
+      "MSX/share/systemroms/Konami EC-701 program.rom": [
+        "4cc5be7536c11a89b5ec736a62a2b832361cd23d"
+      ],
+      "share/systemroms/Konami EC-701 program.rom": [
+        "4cc5be7536c11a89b5ec736a62a2b832361cd23d"
+      ],
+      "systemroms/Konami EC-701 program.rom": [
+        "4cc5be7536c11a89b5ec736a62a2b832361cd23d"
       ],
       "Microsoft/MSX/share/systemroms/NEOSC.ROM": [
         "2a3d953a423fa513f0d26a8bf0bd50664688868c"
@@ -533988,6 +534419,18 @@
       "systemroms/Nextor-2.1.1.SunriseIDE.ROM": [
         "61cba1680ac6cb448dc3e8c710a43f4e7ab49457"
       ],
+      "Microsoft/MSX/share/systemroms/ROM_Hunter_Mk2.rom": [
+        "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
+      "MSX/share/systemroms/ROM_Hunter_Mk2.rom": [
+        "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
+      "share/systemroms/ROM_Hunter_Mk2.rom": [
+        "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
+      "systemroms/ROM_Hunter_Mk2.rom": [
+        "77b886b3ed4048a099099d6b9b0d4cca3a05dce1"
+      ],
       "Microsoft/MSX/share/systemroms/Sony_HB-F1XV.rom": [
         "f2a1d326d72d4c70ea214d7883838de8847a82b7"
       ],
@@ -533999,6 +534442,18 @@
       ],
       "systemroms/Sony_HB-F1XV.rom": [
         "f2a1d326d72d4c70ea214d7883838de8847a82b7"
+      ],
+      "Microsoft/MSX/share/systemroms/TDC600.rom": [
+        "29cacf13e45447a9e6d336483935ccb44b3b2d5d"
+      ],
+      "MSX/share/systemroms/TDC600.rom": [
+        "29cacf13e45447a9e6d336483935ccb44b3b2d5d"
+      ],
+      "share/systemroms/TDC600.rom": [
+        "29cacf13e45447a9e6d336483935ccb44b3b2d5d"
+      ],
+      "systemroms/TDC600.rom": [
+        "29cacf13e45447a9e6d336483935ccb44b3b2d5d"
       ],
       "Microsoft/MSX/share/systemroms/Tecall_MSX_RAMFILE_TM220.rom": [
         "2ba40f6520e3045326a985956f7d32ff6d7cd99a"
@@ -534035,6 +534490,18 @@
       ],
       "systemroms/avt_dpf-550_disk.rom": [
         "633ad62599361bbb8ba6803cdcfaa14c54521c43"
+      ],
+      "Microsoft/MSX/share/systemroms/carnivore2.rom": [
+        "1b315d4168ee3a6452589aaa50463193e438760a"
+      ],
+      "MSX/share/systemroms/carnivore2.rom": [
+        "1b315d4168ee3a6452589aaa50463193e438760a"
+      ],
+      "share/systemroms/carnivore2.rom": [
+        "1b315d4168ee3a6452589aaa50463193e438760a"
+      ],
+      "systemroms/carnivore2.rom": [
+        "1b315d4168ee3a6452589aaa50463193e438760a"
       ],
       "Microsoft/MSX/share/systemroms/cdx-2.rom": [
         "ffc1bafca38d20ed6e9a27c90c6ab089a8482d89"
@@ -534600,6 +535067,18 @@
       "systemroms/msxaudio13.OPL3_stereo.rom": [
         "9c924cc79b17cfe468fc7c969868be86ccbe9d46"
       ],
+      "Microsoft/MSX/share/systemroms/msxpibios.rom": [
+        "3cfffa59afef160439085a8a496953edcaeb0662"
+      ],
+      "MSX/share/systemroms/msxpibios.rom": [
+        "3cfffa59afef160439085a8a496953edcaeb0662"
+      ],
+      "share/systemroms/msxpibios.rom": [
+        "3cfffa59afef160439085a8a496953edcaeb0662"
+      ],
+      "systemroms/msxpibios.rom": [
+        "3cfffa59afef160439085a8a496953edcaeb0662"
+      ],
       "Microsoft/MSX/share/systemroms/mu-pack.rom": [
         "e88ca790ab58e7709cd99cbbb23ff7d33631b71f"
       ],
@@ -534767,6 +535246,18 @@
       ],
       "systemroms/vg8020_basic-bios1.rom": [
         "829c00c3114f25b3dae5157c0a238b52a3ac37db"
+      ],
+      "Microsoft/MSX/share/systemroms/vy0010.rom": [
+        "adb90803ba6fd25df35d10ac0d90da23f1b9c164"
+      ],
+      "MSX/share/systemroms/vy0010.rom": [
+        "adb90803ba6fd25df35d10ac0d90da23f1b9c164"
+      ],
+      "share/systemroms/vy0010.rom": [
+        "adb90803ba6fd25df35d10ac0d90da23f1b9c164"
+      ],
+      "systemroms/vy0010.rom": [
+        "adb90803ba6fd25df35d10ac0d90da23f1b9c164"
       ],
       "Microsoft/Windows/wsh57/scripten.exe": [
         "b15c6a834b7029e2dfed22127cf905b06857e6f5"
