@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:20:57Z",
-  "total_files": 23071,
-  "total_size": 17975314027,
+  "generated_at": "2026-12-31T11:26:40Z",
+  "total_files": 23074,
+  "total_size": 17984854136,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -41639,6 +41639,16 @@
       "crc32": "4a3bb4ef",
       "adler32": "2d83a165"
     },
+    "e00b77cabd5960646abc5dbce5568f121d37ae48": {
+      "path": "bios/DOS/DOSBox/FREECG98.BMP",
+      "name": "FREECG98.BMP",
+      "size": 524350,
+      "sha1": "e00b77cabd5960646abc5dbce5568f121d37ae48",
+      "md5": "268affbc64edb845b5e4f3c8200629d6",
+      "sha256": "91d75314ac4f940ab13b3c33fb260ef1713865d025a94f09f6814a72e47dfa87",
+      "crc32": "4dcb89dd",
+      "adler32": "387fc577"
+    },
     "75c9fa407e0a027713ed563f135747fffec0590d": {
       "path": "bios/DOS/DOSBox/bass.dll",
       "name": "bass.dll",
@@ -41698,6 +41708,26 @@
       "sha256": "746202fca1891dc7db1ae844154f9b2ad1c010b1e050ed5acc4b3777afabaa8e",
       "crc32": "0a8e277a",
       "adler32": "8970e368"
+    },
+    "723b0c61428321b0aca4c43fcd91406807d4f815": {
+      "path": "bios/DOS/DOSBox/wqy_11pt.bdf",
+      "name": "wqy_11pt.bdf",
+      "size": 3559172,
+      "sha1": "723b0c61428321b0aca4c43fcd91406807d4f815",
+      "md5": "4e10a27e6b3ceac0b3e2df4fadc48bb4",
+      "sha256": "af64766bf3df3336c76b04f2d07749812373790b9f20ed59c0faf7cc8a5241ad",
+      "crc32": "0a6dccec",
+      "adler32": "2f484afe"
+    },
+    "fefcb49cb13ea191d2c87b406c141a957020432c": {
+      "path": "bios/DOS/DOSBox/wqy_12pt.bdf",
+      "name": "wqy_12pt.bdf",
+      "size": 5456587,
+      "sha1": "fefcb49cb13ea191d2c87b406c141a957020432c",
+      "md5": "77b5b2d0c1c3a4200a9cda047f74f957",
+      "sha256": "ead9acd03c8d749ddde899afed49ba4b50e6ca14585a3091bc23a7074902cfe0",
+      "crc32": "35ee85c3",
+      "adler32": "fa9adec5"
     },
     "eadb966430454b40a17387acc7302ff1683cc9f2": {
       "path": "bios/Dinothawr/Dinothawr/Dinothawr.zip",
@@ -240365,12 +240395,15 @@
       "22170c354d2385b6f0e53075fb782b5f": "ea0fd101ee8e6820869797e285d68ed95fd2465c",
       "cdff634414bf19588a93918ce648ceae": "35a39115299db38e8c490bd9f1bd195d906af00b",
       "88f459121acf32923b1d85742c67e9c9": "dc1c5b1b90a4646d00f7daf3679733c7badc7077",
+      "268affbc64edb845b5e4f3c8200629d6": "e00b77cabd5960646abc5dbce5568f121d37ae48",
       "7253a9fabc089044b3b8e9156b07d6f9": "75c9fa407e0a027713ed563f135747fffec0590d",
       "0b00a4ab6b68960efa49272d416b040d": "2ea6df7253ce0a14094d20cd04c098505cc14c23",
       "19addeb0da536c753797ed59b44d5ba3": "8833196b70002f7f2068d8f6c5eb96862777b018",
       "255fb8ab523b179320f08f44db36a9fa": "415365e930b4c7d33e9af3225bea230e15bdebe7",
       "ea143b23779d01152633442abb1e0c67": "efa4fdedfac60c98c53f3aec10fb44b324a35835",
       "3a48c08c224c32f2f4829b960e95f73b": "77d07d7518104896e0acfee24073356f1a6bd51b",
+      "4e10a27e6b3ceac0b3e2df4fadc48bb4": "723b0c61428321b0aca4c43fcd91406807d4f815",
+      "77b5b2d0c1c3a4200a9cda047f74f957": "fefcb49cb13ea191d2c87b406c141a957020432c",
       "b8e3f8e88dc8164f8b4b60aa2add9107": "eadb966430454b40a17387acc7302ff1683cc9f2",
       "34d78b76a6793190cefbe84b202d5397": "566fd769c8026151e27f3956849b7840532797fd",
       "d35177f73cf303c5565aa13ef8ca5251": "e004e25a8bb7bcd76a1aee7c2ec87b8fceda4332",
@@ -271343,11 +271376,20 @@
       "CM32LN_CONTROL.ROM": [
         "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
       ],
+      "FREECG98.BMP": [
+        "e00b77cabd5960646abc5dbce5568f121d37ae48"
+      ],
       "libbassmidi.dylib": [
         "efa4fdedfac60c98c53f3aec10fb44b324a35835"
       ],
       "libbassmidi.so": [
         "77d07d7518104896e0acfee24073356f1a6bd51b"
+      ],
+      "wqy_11pt.bdf": [
+        "723b0c61428321b0aca4c43fcd91406807d4f815"
+      ],
+      "wqy_12pt.bdf": [
+        "fefcb49cb13ea191d2c87b406c141a957020432c"
       ],
       "Dinothawr.zip": [
         "eadb966430454b40a17387acc7302ff1683cc9f2"
@@ -323215,6 +323257,9 @@
       "iplromcdc_flash.bino.dat": [
         "77511fc58798404701f66b6bbc9cbde06596eba7"
       ],
+      "IPLROMCO.DAT": [
+        "77511fc58798404701f66b6bbc9cbde06596eba7"
+      ],
       "zxs:if1-2.rom": [
         "5cfb6bca4177c45fefd571734576b55e3a127c08"
       ],
@@ -323646,6 +323691,12 @@
       ],
       "IBMROMBASIC-F6000h-1982-10-27.ROM": [
         "07449ebca18f979b9ab748582b736e402f2bf940"
+      ],
+      "wqy_12pt.pcf": [
+        "fefcb49cb13ea191d2c87b406c141a957020432c"
+      ],
+      "wqy_11pt.pcf": [
+        "723b0c61428321b0aca4c43fcd91406807d4f815"
       ],
       "TRIO64 (Ver. 1.5-07) [VGA] (S3 Incorporated).bin": [
         "a308b15f93da34961c0141ec95b98c211557e2d5"
@@ -324375,6 +324426,21 @@
       "sc55-roms/cm300-v1.30/rom2.bin": [
         "8f744c7b9eadd4056f4611c9f703f7d6bdcbbd62"
       ],
+      "IPLROM.DAT": [
+        "0ed038ed2133b9f78c6e37256807424e0d927560"
+      ],
+      "IPLROMXV.DAT": [
+        "e33cdcdb69cd257b0b211ef46e7a8b144637db57"
+      ],
+      "IPLROM30.DAT": [
+        "239e9124568c862c31d9ec0605e32373ea74b86a"
+      ],
+      "CGROM30.DAT": [
+        "8a2979601632867388e0f208712b7886c0015018"
+      ],
+      "CGROM.DAT": [
+        "8d72c5b4d63bb14c5dbdac495244d659aa1498b6"
+      ],
       "SeaBIOS (128 KB)": [
         "f402170ee4f374c304a7ce0b139d6cecb1732aff"
       ],
@@ -324860,12 +324926,6 @@
       ],
       "[BIOS] Atari Jaguar Developer CD (World).bin": [
         "d61b7b5912118f114ef00cf44966a5ef62e455a5"
-      ],
-      "IPLROM.DAT": [
-        "0ed038ed2133b9f78c6e37256807424e0d927560"
-      ],
-      "CGROM.DAT": [
-        "8d72c5b4d63bb14c5dbdac495244d659aa1498b6"
       ],
       "SCSIEXROM.DAT": [
         "49616c09a8986ffe6a12ad600febe512f7ba8ae4"
@@ -328982,12 +329042,15 @@
       "0484b9c5": "ea0fd101ee8e6820869797e285d68ed95fd2465c",
       "5cb9620b": "35a39115299db38e8c490bd9f1bd195d906af00b",
       "4a3bb4ef": "dc1c5b1b90a4646d00f7daf3679733c7badc7077",
+      "4dcb89dd": "e00b77cabd5960646abc5dbce5568f121d37ae48",
       "03e3f03c": "75c9fa407e0a027713ed563f135747fffec0590d",
       "fd70a398": "2ea6df7253ce0a14094d20cd04c098505cc14c23",
       "9ba00bc0": "8833196b70002f7f2068d8f6c5eb96862777b018",
       "61f3237e": "415365e930b4c7d33e9af3225bea230e15bdebe7",
       "e5d1e180": "efa4fdedfac60c98c53f3aec10fb44b324a35835",
       "0a8e277a": "77d07d7518104896e0acfee24073356f1a6bd51b",
+      "0a6dccec": "723b0c61428321b0aca4c43fcd91406807d4f815",
+      "35ee85c3": "fefcb49cb13ea191d2c87b406c141a957020432c",
       "ae2635ef": "eadb966430454b40a17387acc7302ff1683cc9f2",
       "315a9ffb": "566fd769c8026151e27f3956849b7840532797fd",
       "ff7bf41e": "e004e25a8bb7bcd76a1aee7c2ec87b8fceda4332",
@@ -352054,12 +352117,15 @@
       "d91c82a5c05a297282fb6606b16044591efc33b2ccea3abad0b66f91446d3cc9": "ea0fd101ee8e6820869797e285d68ed95fd2465c",
       "7a0f4500cc3c022bf2e3874f8b197899a41208af3160c69f165526a750ac5412": "35a39115299db38e8c490bd9f1bd195d906af00b",
       "9f32c5a670421961c3d46a9cdcff0a1d333b886a72c0c260c9607645a3abf773": "dc1c5b1b90a4646d00f7daf3679733c7badc7077",
+      "91d75314ac4f940ab13b3c33fb260ef1713865d025a94f09f6814a72e47dfa87": "e00b77cabd5960646abc5dbce5568f121d37ae48",
       "ce5e97630cf4e1ef12a9afad785683414b7504efc443766333360ad2ed142eba": "75c9fa407e0a027713ed563f135747fffec0590d",
       "37a6be37d83e684ad70b5708a1a1f9c3e8fcf988c18bc2847f630b00a37cce75": "2ea6df7253ce0a14094d20cd04c098505cc14c23",
       "e81fb7b4d0009ba6343fbfcd840620704dcb840686d405b9734cd37150d31974": "8833196b70002f7f2068d8f6c5eb96862777b018",
       "bd0841d0c14f25065a16192be07c20b045e384199a86a00892cc3864474dbc51": "415365e930b4c7d33e9af3225bea230e15bdebe7",
       "a588a5e4ad58738156b0f9a90f4f47838eeef78da475eb0fd2b061e047b008f6": "efa4fdedfac60c98c53f3aec10fb44b324a35835",
       "746202fca1891dc7db1ae844154f9b2ad1c010b1e050ed5acc4b3777afabaa8e": "77d07d7518104896e0acfee24073356f1a6bd51b",
+      "af64766bf3df3336c76b04f2d07749812373790b9f20ed59c0faf7cc8a5241ad": "723b0c61428321b0aca4c43fcd91406807d4f815",
+      "ead9acd03c8d749ddde899afed49ba4b50e6ca14585a3091bc23a7074902cfe0": "fefcb49cb13ea191d2c87b406c141a957020432c",
       "3672baf7aaaab8eb266887792ef7d84d3bcb9d9abe836653e3c232012d3ec43a": "eadb966430454b40a17387acc7302ff1683cc9f2",
       "da6ade3c5a9bc1cf78dbf3c13d3cbdc7b650c63ec9a256c6c6927fcc103563ae": "566fd769c8026151e27f3956849b7840532797fd",
       "26f693acc25468e84b549e72336a711c38c57d032b5ec333c7a36e7ea58e1907": "e004e25a8bb7bcd76a1aee7c2ec87b8fceda4332",
@@ -403791,6 +403857,12 @@
       "DOSBox/CM32LN_CONTROL.ROM": [
         "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
       ],
+      "DOS/DOSBox/FREECG98.BMP": [
+        "e00b77cabd5960646abc5dbce5568f121d37ae48"
+      ],
+      "DOSBox/FREECG98.BMP": [
+        "e00b77cabd5960646abc5dbce5568f121d37ae48"
+      ],
       "DOS/DOSBox/bass.dll": [
         "75c9fa407e0a027713ed563f135747fffec0590d"
       ],
@@ -403826,6 +403898,18 @@
       ],
       "DOSBox/libbassmidi.so": [
         "77d07d7518104896e0acfee24073356f1a6bd51b"
+      ],
+      "DOS/DOSBox/wqy_11pt.bdf": [
+        "723b0c61428321b0aca4c43fcd91406807d4f815"
+      ],
+      "DOSBox/wqy_11pt.bdf": [
+        "723b0c61428321b0aca4c43fcd91406807d4f815"
+      ],
+      "DOS/DOSBox/wqy_12pt.bdf": [
+        "fefcb49cb13ea191d2c87b406c141a957020432c"
+      ],
+      "DOSBox/wqy_12pt.bdf": [
+        "fefcb49cb13ea191d2c87b406c141a957020432c"
       ],
       "Dinothawr/Dinothawr/Dinothawr.zip": [
         "eadb966430454b40a17387acc7302ff1683cc9f2"
