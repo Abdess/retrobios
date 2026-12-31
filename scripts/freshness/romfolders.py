@@ -60,7 +60,9 @@ def check_romfolders(platforms_dir: Path, cache_dir: str, offline: bool) -> list
     platform file was scraped at: the games-on-card mode otherwise installs
     the BIOS of one release for the folders of another. Any other setup is
     compared with its project's newest release, or with its branch head
-    when the project publishes none. A pin is moved by hand, then
+    when the project publishes none. A pin is that release by its tag or
+    by its commit, and a pin the head holds nothing over is not behind it.
+    A pin is moved by hand, then
     `python -m scripts.scraper.romfolders --setup NAME` reads it again.
     Each watched source is one row, the second and later named `setup:key`.
     """
@@ -111,15 +113,46 @@ def _romfolder_upstream(
     pinned_at = (upstream.commit_date(repo, commit, cache_dir) or "")[:10]
     release = upstream.latest_release(repo, cache_dir)
     if release is not None and release.date:
-        newer = release.tag != tag and release.date > pinned_at
-        return Finding("romfolders", subject, STALE if newer else OK, local=f"{pin} ({pinned_at})",
-                       remote=f"{release.tag} ({release.date})",
-                       detail="a release is newer than the pin" if newer else "newest release")
+        status, detail = _against_release(repo, commit, tag, pinned_at, release, cache_dir)
+        return Finding("romfolders", subject, status, local=f"{pin} ({pinned_at})",
+                       remote=f"{release.tag} ({release.date})", detail=detail)
     head = upstream.resolve_head(repo, cache_dir)
     if head is None:
         return Finding("romfolders", subject, UNKNOWN, local=pin, detail="branch head unavailable")
     if head == commit:
         return Finding("romfolders", subject, OK, local=pin, detail="branch head")
-    counts = upstreamtree.ancestry(repo, commit, head, cache_dir)
-    behind = f"{counts[0]} commits behind the branch head" if counts else "the branch head moved"
-    return Finding("romfolders", subject, STALE, local=pin, remote=head[:12], detail=behind)
+    status, detail = _against_head(upstreamtree.ancestry(repo, commit, head, cache_dir))
+    return Finding("romfolders", subject, status, local=pin, remote=head[:12], detail=detail)
+
+
+def _against_release(
+    repo: upstream.Repo, commit: str, tag: object, pinned_at: str, release: upstream.Release,
+    cache_dir: str,
+) -> tuple[str, str]:
+    """Status and detail of a pin beside its project's newest release."""
+    if release.tag == tag or release.date <= pinned_at:
+        return OK, "newest release"
+    # A release is published after its commit, days after at times: a pin
+    # written without its tag is that release when the tag names its commit.
+    if upstream.tag_commit(repo, release.tag, cache_dir) == commit:
+        return OK, "commit of the newest release"
+    return STALE, "a release is newer than the pin"
+
+
+def _against_head(counts: tuple[int, int] | None) -> tuple[str, str]:
+    """Status and detail of a pin beside a branch head that is another
+    commit, `counts` being the commits the head, then the pin, holds alone."""
+    if counts is None:
+        return STALE, "the branch head moved"
+    head_only, pin_only = counts
+    if head_only:
+        return STALE, f"{_commits(head_only)} behind the branch head"
+    if not pin_only:
+        return OK, "branch head"
+    # The head read can be older than the pin: a branch tip is kept for
+    # hours, and a pin moved since then is past it.
+    return OK, f"{_commits(pin_only)} ahead of the branch head"
+
+
+def _commits(count: int) -> str:
+    return f"{count} commit" if count == 1 else f"{count} commits"

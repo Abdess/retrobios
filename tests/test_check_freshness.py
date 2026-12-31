@@ -527,6 +527,67 @@ class RomFolderPins(unittest.TestCase):
                 rows = {f.subject: f for f in check_romfolders(root, "", False)}
         self.assertEqual((rows["other"].status, rows["other"].remote), (STALE, "v9 (2026-11-01)"))
 
+    def _other_against_release(self, published: str, tagged: str | None) -> tuple[Finding, mock.Mock]:
+        """The `other` row, pinned by commit alone on 2026-11-01, against a
+        release v9 whose tag names the commit `tagged`."""
+        release = upstream.Release("v9", published, False)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._tree(tmp, "https://github.com/o/r/tree/" + "a" * 40,
+                              "    commit: " + "a" * 40 + "\n")
+            with mock.patch.object(upstream, "commit_date", return_value="2026-11-01T00:00:00"), \
+                    mock.patch.object(upstream, "latest_release", return_value=release), \
+                    mock.patch.object(upstream, "tag_commit", return_value=tagged) as asked:
+                rows = {f.subject: f for f in check_romfolders(root, "", False)}
+        return rows["other"], asked
+
+    def test_the_commit_of_the_newest_release_needs_no_tag_line(self):
+        """dArkOS v11172026 was published four days after its commit:
+        pinned by that commit alone, the pin read older than its own release."""
+        row, asked = self._other_against_release("2026-11-05", "c" * 40)
+        self.assertEqual((row.status, row.local, row.remote, row.detail),
+                         (OK, "cccccccccccc (2026-11-01)", "v9 (2026-11-05)", "commit of the newest release"))
+        self.assertEqual(asked.call_args.args[:2], (upstream.parse_repo("https://github.com/x/y"), "v9"))
+
+    def test_a_later_release_of_another_commit_is_stale(self):
+        for tagged in ("d" * 40, None):
+            with self.subTest(tagged=tagged):
+                row, _ = self._other_against_release("2026-11-05", tagged)
+                self.assertEqual((row.status, row.detail), (STALE, "a release is newer than the pin"))
+
+    def test_a_release_older_than_the_pin_is_not_looked_up(self):
+        row, asked = self._other_against_release("2026-10-20", "d" * 40)
+        self.assertEqual((row.status, row.detail), (OK, "newest release"))
+        asked.assert_not_called()
+
+    def _other_against_head(self, counts: tuple[int, int] | None) -> Finding:
+        """The `other` row of a project with no release, whose branch head
+        is another commit standing `counts` (ahead, behind) from the pin."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._tree(tmp, "https://github.com/o/r/tree/" + "a" * 40,
+                              "    commit: " + "a" * 40 + "\n")
+            with mock.patch.object(upstream, "commit_date", return_value="2026-10-01T00:00:00"), \
+                    mock.patch.object(upstream, "latest_release", return_value=None), \
+                    mock.patch.object(upstream, "resolve_head", return_value="f" * 40), \
+                    mock.patch.object(upstreamtree, "ancestry", return_value=counts):
+                rows = {f.subject: f for f in check_romfolders(root, "", False)}
+        return rows["other"]
+
+    def test_a_pin_ahead_of_the_head_read_is_not_stale(self):
+        """Main_MiSTer was pinned one commit past the branch tip the cache
+        still held, and the row read STALE, 0 commits behind."""
+        row = self._other_against_head((0, 1))
+        self.assertEqual((row.status, row.remote, row.detail),
+                         (OK, "ffffffffffff", "1 commit ahead of the branch head"))
+        self.assertEqual(self._other_against_head((0, 4)).detail, "4 commits ahead of the branch head")
+
+    def test_a_pin_behind_the_head_is_stale_whatever_it_holds_ahead(self):
+        for counts, detail in (((1, 0), "1 commit behind the branch head"),
+                               ((3, 2), "3 commits behind the branch head"),
+                               (None, "the branch head moved")):
+            with self.subTest(counts=counts):
+                row = self._other_against_head(counts)
+                self.assertEqual((row.status, row.detail), (STALE, detail))
+
     def test_the_committed_setups_agree_with_their_platform_files(self):
         platforms = REPO_ROOT / "platforms"
         drift = [d for setup, doc in load_sources(sources_dir(platforms)).items()
