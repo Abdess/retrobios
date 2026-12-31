@@ -276,6 +276,51 @@ class TheArchiveHoldingTheCoreMembers(unittest.TestCase):
                 self.assertNotIn('{"name": archive', source)
 
 
+class AnArchiveHeldUnderItsAlias(unittest.TestCase):
+    """Odin opens tms320c31.zip, then tms32031.zip, the name the collection
+    holds the set under. The entry of the archive resolved, and the entry
+    counting its members was looked up by the first name alone: a set the
+    pack ships was reported missing and required. The names here are in no
+    MAME clone map, which answers for Odin's set on its own."""
+
+    def _undeclared(self, aliases: list[str]) -> list[dict]:
+        from packs.gaps import find_undeclared_files
+
+        directory = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, directory, True)
+        path = Path(directory) / "bios/heldset.zip"
+        path.parent.mkdir()
+        with zipfile.ZipFile(path, "w") as zf:
+            zf.writestr("c31boot.bin", b"boot" * 8)
+        sha1 = hashlib.sha1(path.read_bytes()).hexdigest()
+        db = {"files": {sha1: {"path": str(path), "name": path.name, "sha1": sha1}},
+              "indexes": {"by_name": {path.name: [sha1]}, "by_md5": {},
+                          "by_path_suffix": {}, "by_crc32": {}}}
+        profile = {
+            "emulator": "Odin", "type": "libretro", "cores": ["odin"], "systems": ["arcade"],
+            "files": [
+                {"name": "readset.zip", "aliases": aliases, "required": True,
+                 "category": "bios_zip"},
+                {"name": "c31boot.bin", "archive": "readset.zip", "required": True,
+                 "crc32": format(zlib.crc32(b"boot" * 8), "08x")},
+            ],
+        }
+        config = {"platform": "Test", "cores": ["odin"], "verification_mode": "existence",
+                  "systems": {}}
+        found = find_undeclared_files(config, directory, db, {"odin": profile})
+        return [u for u in found if u["name"] == "readset.zip"]
+
+    def test_the_member_count_reads_the_declared_alias(self):
+        entries = self._undeclared(["heldset.zip"])
+        self.assertTrue(any(u.get("archive") for u in entries))
+        self.assertTrue(all(u["in_repo"] for u in entries), entries)
+
+    def test_without_the_alias_the_set_is_missing(self):
+        entries = self._undeclared([])
+        self.assertTrue(entries)
+        self.assertFalse(any(u["in_repo"] for u in entries), entries)
+
+
 class EveryDeclaredLayoutIsHeld(unittest.TestCase):
     """mame4droid reads awbios.zip as MAME 0.139 laid it out, bios.ic23_l
     alone, and every copy held the later bios0/bios1.ic23 split: the core

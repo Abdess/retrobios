@@ -306,10 +306,14 @@ class _GapScan:
             is_standalone,
         )
         if archive_key not in self.archive_entries:
+            own = archive_entry(archive, layout.get("files", []))
+            # Held under the name the profile gives it, else as its own
+            # declaration resolves: Odin's tms320c31.zip is held as
+            # tms32031.zip, the alias its entry names.
             in_repo = _name_in_index(
                 archive, self.by_name, self.by_path_suffix, self.data_names,
                 self.by_name_lower,
-            )
+            ) or self._held(emu_name, layout, own, archive, system_dir_path(f, archive))
             self.archive_entries[archive_key] = {
                 "profile": emu_name,
                 "emulator": layout.get("emulator", emu_name),
@@ -336,7 +340,6 @@ class _GapScan:
                 self.archive_entries[archive_key]["system_dir"] = f["system_dir"]
             # The archive's own declaration names its sets: an
             # archive is a member like a loose file.
-            own = archive_entry(archive, layout.get("files", []))
             self.archive_entries[archive_key].update(set_fields(own, layout))
             self.set_records.append((
                 set_keys((emu_name, is_standalone), own), own, in_repo,
