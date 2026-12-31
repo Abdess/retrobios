@@ -28,6 +28,10 @@ RATE_LIMIT_WAIT_CAP = 120.0
 # download there redirects to asset storage, and urllib carries the header
 # across the redirect.
 TOKEN_HOSTS = frozenset({"api.github.com", "raw.githubusercontent.com"})
+# Hosts whose 403 refuses the client, never one file: Software Heritage
+# answers it, with its users' charter, to a client that asked too much.
+# Nothing more is asked of them in the same run.
+CLIENT_REFUSAL_HOSTS = frozenset({"archive.softwareheritage.org"})
 
 
 _T = TypeVar("_T")
@@ -255,6 +259,8 @@ def open_retrying(
                 waited += 1
                 _sleep(delay)
                 continue
+            if exc.code == 403 and host in CLIENT_REFUSAL_HOSTS:
+                _exhausted_hosts.add(host)
             if exc.code < 500:
                 raise
             failure: BaseException = exc

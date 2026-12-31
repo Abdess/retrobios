@@ -174,6 +174,22 @@ class AStalledOrLimitedSourceIsNoAnswer(unittest.TestCase):
             found = fetch.search({"name": "x", "sha1": SHA1}, fetch.SHA1_SOURCES)
         self.assertEqual(found, fetch.SearchResult(PAYLOAD, "software_heritage", ()))
 
+    def test_a_client_software_heritage_refuses_stops_asking(self):
+        """197 lookups went on after its first 403, each one refused."""
+        asked: list[str] = []
+
+        def urlopen(request, timeout=None):
+            asked.append(request.full_url)
+            code = 403 if "softwareheritage" in request.full_url else 404
+            raise urllib.error.HTTPError(request.full_url, code, "Forbidden", {}, None)
+
+        with mock.patch.object(fetch.forgehttp.urllib.request, "urlopen", urlopen):
+            first = fetch.search({"name": "x", "sha1": SHA1}, fetch.SHA1_SOURCES)
+            second = fetch.search({"name": "y", "sha1": "0" * 40}, fetch.SHA1_SOURCES)
+        self.assertEqual(len([url for url in asked if "softwareheritage" in url]), 1)
+        self.assertEqual(len(first.unanswered), 1)
+        self.assertEqual(len(second.unanswered), 1)
+
     def test_the_destination_is_tried_when_the_name_is_too_large(self):
         asked: list[str] = []
 
