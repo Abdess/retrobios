@@ -79,6 +79,7 @@ on:
       - "scripts/model/sources.py"
       - "scripts/model/systemnames.py"
       - "scripts/model/systems.py"
+      - "scripts/model/systemtables.py"
       - "scripts/model/targets.py"
       - "scripts/orchestrate/labels.py"
       - "scripts/packs/__init__.py"

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 from model import siteinputs
 from model.manufacturers import manufacturer_slug
-from model.systemnames import SYSTEM_PARENTS
+from model.systemtables import SYSTEM_PARENTS
 from sitegen import runsections
 from sitegen.runsections import section_without_boards, system_name
 from sitegen import markup

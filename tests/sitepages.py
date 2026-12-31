@@ -80,7 +80,8 @@ def generator_sources() -> list[Path]:
     scripts = REPO_ROOT / "scripts"
     return sorted({*scripts.glob("site*.py"), scripts / "generate_site.py",
                    *(scripts / "sitegen").glob("*.py"), scripts / "model" / "guides.py",
-                   scripts / "model" / "systemnames.py", scripts / "packs" / "readme.py"})
+                   scripts / "model" / "systemnames.py",
+                   scripts / "model" / "systemtables.py", scripts / "packs" / "readme.py"})
 
 
 def _nav() -> list:
