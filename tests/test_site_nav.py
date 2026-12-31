@@ -318,7 +318,6 @@ class PlatformShareCards(unittest.TestCase):
         shared = {tag["attrs"].get("property") or tag["attrs"].get("name"): tag["attrs"]["content"]
                   for tag in head if tag.get("attrs", {}).get("content") and tag["tag"] == "meta"}
         self.assertEqual(shared["og:title"], "mGBA BIOS files")
-        self.assertEqual(shared["twitter:title"], "mGBA BIOS files")
         plain = sitestarlight.page_head("wiki/faq.md", "start", "FAQ", "FAQ", {})
         self.assertFalse(any(tag.get("attrs", {}).get("property") == "og:title" for tag in plain))
 

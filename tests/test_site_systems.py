@@ -910,7 +910,10 @@ class PartPagesKnowWhereTheyAre(unittest.TestCase):
         self.assertIn("parent:\n  label: \"Sony\"\n  link: \"/systems/sony/\"", first)
         self.assertIn(f"next:\n  label: \"PlayStation 2 files rom05.bin to rom09.bin\"\n"
                       f"  link: \"/systems/{parts[1]}/\"", first)
-        self.assertIn("# PlayStation 2 files rom00.bin to rom04.bin", first)
+        # The first keeps the console's name: named by its files, the page
+        # most searches for the PlayStation 2 land on lost it.
+        self.assertIn("# Sony: PlayStation 2\n", first)
+        self.assertIn("# PlayStation 2 files rom05.bin to rom09.bin", pages[parts[1]][0])
         self.assertIn(f"searchWeight: {systempages._part_weight()}", first)
 
 

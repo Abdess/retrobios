@@ -31,9 +31,9 @@ def page_browser_title(relative: Path, title: str, pages: PageRegistry | None = 
         # Material appends " - RetroBIOS": the home title says what the site
         # is, instead of "RetroBIOS - RetroBIOS".
         "index.md": "BIOS and firmware packs for RetroArch, Batocera and more",
-        "platforms/index.md": "Setups",
-        "systems/index.md": "Systems",
-        "emulators/index.md": "Emulators",
+        "platforms/index.md": "BIOS folder and files of each setup",
+        "systems/index.md": "BIOS files by console",
+        "emulators/index.md": "BIOS files by emulator",
         "wiki/index.md": "Reference",
         "explore.md": "Explore",
     }
@@ -55,13 +55,54 @@ def page_browser_title(relative: Path, title: str, pages: PageRegistry | None = 
         return (f"{title}{own} {pages.title_nouns.get(key, BIOS_FILES)}" if has_files
                 else f"{title} emulator")
     if key.startswith("systems/"):
-        noun = pages.title_nouns.get(key, BIOS_FILES)
-        maker, _, console = title.partition(": ")
-        return f"{console} {noun} ({maker})" if console else f"{title} {noun}"
+        return _system_title(key, title, pages)
+    # A setup's own name is what a search for its project types: the page
+    # says what it holds. Its pack has a page of its own (get/).
+    if key.startswith("platforms/"):
+        return f"{title} BIOS files and folder"
     return title
 
 
 BIOS_FILES = "BIOS files"
+# The name people search a console by, where it is not the name its page
+# has. Google searches that showed the site in December 2026, by impressions:
+# "ps2" 457,333 against 8,008 for "playstation 2", "gba" 14,602 against
+# 1,653 for the full name, "sega cd" 6,864 against 491 for "mega cd".
+SEARCHED_AS = {
+    "Game Boy Advance": "GBA",
+    "Mega CD": "Sega CD",
+    "PlayStation": "PS1",
+    "PlayStation 2": "PS2",
+    "PlayStation 3": "PS3",
+    "PlayStation 4": "PS4",
+    "PlayStation Portable": "PSP",
+    "PlayStation Vita": "PS Vita",
+}
+# A search result shows about this much of a title before cutting it.
+TITLE_WIDTH = 60
+
+
+def _system_title(key: str, title: str, pages: PageRegistry) -> str:
+    """The title of a system page: a console by the name it is searched by,
+    a manufacturer with the consoles its page holds ("pc engine bios" found
+    a page titled "NEC BIOS files"), as many as a result shows, three at most."""
+    noun = pages.title_nouns.get(key, BIOS_FILES)
+    maker, _, console = title.partition(": ")
+    if console:
+        short = SEARCHED_AS.get(console)
+        if short:
+            return f"{short} {noun} ({maker} {console})"
+        return f"{console} {noun}" + ("" if console.startswith(maker) else f" ({maker})")
+    named = f"{title} {noun}"
+    consoles = pages.title_consoles.get(key, [])
+    if len(consoles) == 1 and pages.ranked_consoles.get(key) == consoles:
+        # A maker of one machine: "Vectrex BIOS files (GCE)".
+        return named if consoles[0] == title else f"{consoles[0]} {noun} ({title})"
+    for count in range(min(len(consoles), 3), 0, -1):
+        full = f"{named}: {', '.join(consoles[:count])}"
+        if len(full) <= TITLE_WIDTH:
+            return full
+    return named
 
 
 def file_kind(name: str) -> str:
@@ -128,6 +169,7 @@ def page_description(markdown: str, relative: Path, title: str,
     key = relative.as_posix()
     specific = {
         "index.md": "The BIOS files emulators need, for RetroArch, Batocera, EmuDeck and more: the folder they go in, one command that installs and checks them, and packs to download.",
+        "platforms/index.md": "The BIOS folder of RetroArch, Batocera, EmuDeck and every other setup, with the command that installs the files there.",
         "data.md": "Versioned RetroBIOS JSON API, CSV exports, SQLite snapshot, schemas, checksums and data interpretation guidance.",
         "cross-reference.md": "Every emulator core each retrogaming platform runs, the systems it emulates and the upstream project it comes from.",
         "gaps.md": "Current RetroBIOS verification gaps, platform-to-emulator divergences, missing files and documented source limitations.",
@@ -145,7 +187,9 @@ def page_description(markdown: str, relative: Path, title: str,
     # shared five templates of level 3 words ("source-pinned", "provenance").
     browser = page_browser_title(relative, title, pages)
     held = re.search(r"\bThis part holds (.+?)\.(?: |$)", markdown, re.M)
-    if key in pages.part_pages and held:
+    # The first part of a console is the console's page, described as one.
+    console_page = key.startswith("systems/") and ": " in title
+    if key in pages.part_pages and held and not console_page:
         return _shorten(f"{browser}. This part holds {_plain_markdown(held[1])}.", 155)
     lead = _lead(markdown)
     if key in pages.part_pages and re.search(r"\bpart \d+ of \d+", title):
@@ -174,7 +218,7 @@ def _section_description(markdown: str, relative: Path, title: str, browser: str
     a page of another section. A download page writes its own (getpages)."""
     key = relative.as_posix()
     if key.startswith("systems/") and relative.stem != "index":
-        return _system_description(markdown, browser)
+        return _system_description(markdown, browser, pages.ranked_consoles.get(key, []))
     if key.startswith("emulators/") and relative.stem != "index":
         return _emulator_description(markdown, key, title, _first_paragraph(lead), pages)
     if key.startswith("platforms/") and relative.stem != "index":
@@ -291,20 +335,26 @@ def _first_paragraph(markdown: str, minimum: int = 1) -> str:
     return ""
 
 
+CARD_CONTENT = "Each file with its download, hashes and the emulators that read it."
 # Section headings of a system page that are not a console.
 _NOT_A_CONSOLE = {"Next steps", "Files", "Other files"}
 _CARD_TITLE = re.compile(r'class="rb-file-title"[^>]*><code>([^<]+)</code>')
 
 
-def _system_description(markdown: str, browser: str) -> str:
+def _system_description(markdown: str, browser: str, ranked: list[str]) -> str:
     """A system page by what it holds: a manufacturer page by its consoles,
-    a console page by its "Start with" line, else by its first files."""
+    those of ``ranked`` first and in that order, a console page by its
+    "Start with" line, else by its first files."""
     consoles = [
         _plain_markdown(re.sub(r"\s*\{[^}]*\}\s*$", "", heading))
         for heading in re.findall(r"^## (.+?)[ \t]*$", markdown, re.M)
     ]
     consoles = [name for name in consoles if name and name not in _NOT_A_CONSOLE]
     if len(consoles) > 1:
+        place = {name: index for index, name in enumerate(ranked)}
+        consoles.sort(key=lambda name: place.get(name, len(place)))
+        # The title may name consoles after a colon: the sentence names them.
+        browser = browser.partition(": ")[0]
         shown = consoles if len(consoles) <= 4 else consoles[:3] + [f"{len(consoles) - 3} more"]
         return _shorten(f"{browser} for {series(shown)}, one card per file with its "
                         "hashes and the emulators that read it.", 155)
@@ -313,12 +363,17 @@ def _system_description(markdown: str, browser: str) -> str:
         # "Start with the files of your machine:" introduces one line per machine.
         machines = [_plain_markdown(item) for item in re.findall(r"^- (.+)$", start["list"], re.M)]
         text = _plain_markdown(start["line"]).lstrip(": ")
-        said = "; ".join(machines) if machines and text.endswith(":") else text
-        return _shorten(f"{browser}. Start with {said}", 155)
+        said = "; ".join(line.rstrip(".") for line in machines) if machines and text.endswith(":") else text
+        text = f"{browser}. Start with {said}"
+        # "PlayStation 2 BIOS files (Sony). Start with X." left more than
+        # half of the snippet empty and never said the files are there.
+        whole = f"{text} {CARD_CONTENT}"
+        return whole if len(whole) <= 155 else _shorten(text, 155)
     names = list(dict.fromkeys(html.unescape(name) for name in _CARD_TITLE.findall(markdown)))
     if names:
         shown = names if len(names) <= 3 else names[:3] + [f"{len(names) - 3} more"]
-        return _shorten(f"{browser}: {series(shown)}, with their hashes and the "
-                        "emulators that read them.", 155)
+        read = ("its hashes and the emulators that read it" if len(names) == 1
+                else "their hashes and the emulators that read them")
+        return _shorten(f"{browser}: {series(shown)}, with {read}.", 155)
     return _shorten(f"{browser}, one card per file with its hashes and the emulators "
                     "that read it.", 155)

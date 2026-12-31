@@ -21,6 +21,11 @@ class PageRegistry:
     # The noun of the title of an emulator or system page (title_noun):
     # "BIOS files" when absent.
     title_nouns: dict[str, str] = field(default_factory=dict)
+    # The consoles of a manufacturer page, those the most emulators read first:
+    # the ones it holds the cards of, for its title, then every one of its
+    # sections, for its description.
+    title_consoles: dict[str, list[str]] = field(default_factory=dict)
+    ranked_consoles: dict[str, list[str]] = field(default_factory=dict)
     # Pages that hold part of a page too long for one (a console of a split
     # manufacturer, a run of an emulator's cards): their H1 already says
     # what they are.

@@ -773,7 +773,7 @@ class EverySonyConsoleHasItsPage(unittest.TestCase):
         if not page.is_file():
             self.skipTest("site not generated")
         text = page.read_text(encoding="utf-8")
-        self.assertIn("content: Game Boy Advance BIOS files (Nintendo) - RetroBIOS", text)
+        self.assertIn("content: GBA BIOS files (Nintendo Game Boy Advance) - RetroBIOS", text)
         self.assertIn("/retrobios/emulators/mgba/", text)
         # The section keeps its anchor on the Nintendo page and leads here.
         summary = (docs / "systems" / "nintendo.md").read_text(encoding="utf-8")

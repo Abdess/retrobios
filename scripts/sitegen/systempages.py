@@ -455,6 +455,11 @@ class _MakerPages:
             "{} files {} to {}".format(named or _part_name(manufacturer, console),
                                        *_part_ends(part, lead))
             for part in parts])
+        if len(stems) > 1 and console in self.machines:
+            # The first part keeps the console's name and address: named by
+            # its files, the page most searches for the PlayStation 2 land on
+            # became "PlayStation 2 files cheats_ni.zip to ...".
+            titles[0] = f"{manufacturer}: {label}"
         count = count_text(len(self.consoles[console]), "file")
         summary = list(self.start_of(console, False))
         if len(stems) == 1:
@@ -537,6 +542,25 @@ def system_pages(
     summary.extend(["", date_line()])
     kept = {console: files for console, files in consoles.items() if console not in moved}
     return {slug: ("\n".join(summary) + "\n", kept), **pages}
+
+
+def consoles_by_readers(manufacturer: str, consoles: dict[str, list],
+                        consumers: FileConsumers, for_title: bool = False) -> list[str]:
+    """The labels of a manufacturer's consoles, those the most emulators read
+    a file of first, by name between equals. None for Arcade, Other and the
+    publishers of game data, whose sections are no consoles. ``for_title``
+    leaves out a folder no emulator reads and a label of figures alone."""
+    if manufacturer in ("Arcade", "Other", *GAME_DATA_TOPS):
+        return []
+    readers = {
+        console: len({emulator for entry in entries
+                      for emulator in consumers.emulators.get(str(entry.get("sha1", "")), ())})
+        for console, entries in consoles.items()
+    }
+    ordered = sorted(readers, key=lambda console: (-readers[console], console.casefold()))
+    labels = {console: section_label(manufacturer, console) for console in ordered}
+    return [label for console, label in labels.items()
+            if not for_title or (readers[console] and re.search(r"[A-Za-z]", label))]
 
 
 def _part_ends(part: list[Card], lead: set[str] | frozenset[str] = frozenset()) -> tuple[str, str]:

@@ -115,7 +115,7 @@ from sitegen.structured import (
     record_emulator_page,
     system_structured_data,
 )
-from sitegen.systempages import arcade_board_sections, system_pages
+from sitegen.systempages import arcade_board_sections, consoles_by_readers, system_pages
 from sitegen.systemsindex import generate_systems_index
 from sitegen.versions import compute_stats
 from sitegen.whichpack import build_emulator_file_index, build_file_consumers, generate_which_pack
@@ -287,6 +287,11 @@ def _write_system_pages(run: _SiteRun) -> None:
                 str(entry.get("name", "")) for entries in held.values() for entry in entries)
             if stem != slug:
                 run.pages.part_pages.add(f"systems/{stem}.md")
+            else:
+                key = f"systems/{stem}.md"
+                run.pages.ranked_consoles[key] = consoles_by_readers(mfr, consoles, run.consumers)
+                run.pages.title_consoles[key] = consoles_by_readers(mfr, held, run.consumers,
+                                                                    for_title=True)
             write_if_changed(str(docs / "systems" / f"{stem}.md"), page)
         write_single_item(
             public / "api" / "v1" / "systems" / f"{slug}.json", "systems",

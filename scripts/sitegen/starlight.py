@@ -352,15 +352,14 @@ def page_head(rel: str, level: str, title: str, browser_title: str, structured: 
     image = og_image(rel, level)
     if browser_title != title:
         # Starlight writes og:title from the H1 ("mGBA"): a shared link
-        # reads as the search result does ("mGBA BIOS files").
-        head += [{"tag": "meta", "attrs": {"property": "og:title", "content": browser_title}},
-                 {"tag": "meta", "attrs": {"name": "twitter:title", "content": browser_title}}]
+        # reads as the search result does ("mGBA BIOS files"). X reads the
+        # og: title and image where a page has none of its own for it.
+        head.append({"tag": "meta", "attrs": {"property": "og:title", "content": browser_title}})
     head += [
         {"tag": "meta", "attrs": {"property": "og:image", "content": image}},
         {"tag": "meta", "attrs": {"property": "og:image:width", "content": "1200"}},
         {"tag": "meta", "attrs": {"property": "og:image:height", "content": "630"}},
         {"tag": "meta", "attrs": {"property": "og:image:alt", "content": f"RetroBIOS: {browser_title}"}},
-        {"tag": "meta", "attrs": {"name": "twitter:image", "content": image}},
         {"tag": "script", "attrs": {"type": "application/ld+json"},
          "content": json.dumps(structured, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")},
     ]

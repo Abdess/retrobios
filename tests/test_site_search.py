@@ -317,7 +317,55 @@ class Descriptions(unittest.TestCase):
         pages.title_nouns["systems/sony-playstation-vita.md"] = "firmware"
         self.assertEqual(descriptions.page_browser_title(
             Path("systems/sony-playstation-vita.md"), "Sony: PlayStation Vita", pages),
-            "PlayStation Vita firmware (Sony)")
+            "PS Vita firmware (Sony PlayStation Vita)")
+
+    def test_a_console_is_titled_by_the_name_it_is_searched_by(self) -> None:
+        """"ps2" was in 57 times the searches of "playstation 2", and no
+        title or description of the site said it."""
+        for stem, title, browser in (
+            ("sony-playstation-2", "Sony: PlayStation 2", "PS2 BIOS files (Sony PlayStation 2)"),
+            ("sega-mega-cd", "Sega: Mega CD", "Sega CD BIOS files (Sega Mega CD)"),
+            ("nintendo-nintendo-64", "Nintendo: Nintendo 64", "Nintendo 64 BIOS files"),
+        ):
+            with self.subTest(page=stem):
+                self.assertEqual(descriptions.page_browser_title(Path(f"systems/{stem}.md"), title), browser)
+
+    def test_a_manufacturer_is_titled_with_its_consoles(self) -> None:
+        """"pc engine bios" found a page titled "NEC BIOS files"."""
+        key = "systems/nec.md"
+        names = ["PC Engine", "PC-98", "PC-88", "PC-FX"]
+        pages = PageRegistry(title_consoles={key: names}, ranked_consoles={key: names})
+        browser = descriptions.page_browser_title(Path(key), "NEC", pages)
+        self.assertEqual(browser, "NEC BIOS files: PC Engine, PC-98, PC-88")
+        body = "# NEC\n\n## PC-88\n\n## PC-FX\n\n## PC Engine\n\n## PC-98\n\n## PC-6001\n"
+        self.assertTrue(descriptions.page_description(body, Path(key), "NEC", pages).startswith(
+            "NEC BIOS files for PC Engine, PC-98, PC-88 and 2 more, "))
+        # As many as a result shows.
+        pages.title_consoles[key] = ["Super Cassette Vision", "Game Pocket Computer", "PC Engine"]
+        self.assertLessEqual(len(descriptions.page_browser_title(Path(key), "NEC", pages)),
+                             descriptions.TITLE_WIDTH)
+
+    def test_a_maker_of_one_machine_is_titled_by_it(self) -> None:
+        key = "systems/gce.md"
+        pages = PageRegistry(title_consoles={key: ["Vectrex"]}, ranked_consoles={key: ["Vectrex"]})
+        self.assertEqual(descriptions.page_browser_title(Path(key), "GCE", pages), "Vectrex BIOS files (GCE)")
+        # One read section beside another is not a maker of one machine.
+        pages.ranked_consoles[key] = ["Vectrex", "Other"]
+        self.assertEqual(descriptions.page_browser_title(Path(key), "GCE", pages), "GCE BIOS files: Vectrex")
+
+    def test_the_first_part_of_a_console_is_described_as_the_console(self) -> None:
+        key = "systems/sony-playstation-2.md"
+        pages = PageRegistry(part_pages={key})
+        body = ("# Sony: PlayStation 2\n\nThis part holds 62 files, `a.bin` to `b.bin`. The others: "
+                "[part 2](sony-playstation-2-2.md).\n\n**Start with**: `ps2.bin`.\n")
+        self.assertEqual(
+            descriptions.page_description(body, Path(key), "Sony: PlayStation 2", pages),
+            "PS2 BIOS files (Sony PlayStation 2). Start with ps2.bin. Each file with its download, "
+            "hashes and the emulators that read it.")
+
+    def test_a_setup_page_is_titled_by_what_it_gives(self) -> None:
+        self.assertEqual(descriptions.page_browser_title(Path("platforms/batocera.md"), "Batocera"),
+                         "Batocera BIOS files and folder")
 
     def test_an_any_name_snippet_says_what_to_do(self) -> None:
         pages = PageRegistry(page_data={"emulators/aethersx2.md": {"hasPart": [{"name": "ps2.bin"}]}})
@@ -352,7 +400,8 @@ class Descriptions(unittest.TestCase):
     def test_a_console_page_is_described_by_its_start_line(self) -> None:
         body = "# Sega: Dreamcast\n\nPart of Sega.\n\n**Start with**: `dc_boot.bin`, `dc_flash.bin`.\n"
         text = descriptions.page_description(body, Path("systems/sega-dreamcast.md"), "Sega: Dreamcast")
-        self.assertEqual(text, "Dreamcast BIOS files (Sega). Start with dc_boot.bin, dc_flash.bin.")
+        self.assertEqual(text, "Dreamcast BIOS files (Sega). Start with dc_boot.bin, dc_flash.bin. "
+                               "Each file with its download, hashes and the emulators that read it.")
 
     def test_the_faq_is_described_by_its_questions(self) -> None:
         body = ("# Common questions\n\n## Are BIOS files needed?\n\nYes.\n\n## Which one?\n\n"

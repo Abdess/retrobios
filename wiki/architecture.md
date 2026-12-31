@@ -127,6 +127,12 @@ not the top of the page. On pages of cards (systems, emulators, platforms) the
 table of contents stops at level 2, and a page of cards under one or two
 headings has none (`scripts/sitegen/starlight.py`).
 
+The window title is the line a search engine shows, and says what people type:
+"PS2 BIOS files (Sony PlayStation 2)", and a manufacturer with the consoles the
+most emulators read files of (`scripts/sitegen/descriptions.py`). The heading
+keeps the full name. When a console is cut into parts, the first part keeps its
+name and address.
+
 The search is Pagefind, which loads its index in pieces: the words typed pick
 the chunks it fetches. The index holds names and prose only. Hashes, lists of
 other pages, install commands, member tables and long reference tables carry
