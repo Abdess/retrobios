@@ -208,6 +208,7 @@ files:
   # -- Wii NAND Backup (BootMii) --
   - name: "nand.bin"
     path: null
+    system: nintendo-wii
     required: false
     size: [553648128, 553649152]
     validation: [size]

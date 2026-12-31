@@ -138,6 +138,62 @@ class ShadowedAliasIndex(_Collection):
         )
 
 
+class AProfileEntryPrefersItsSystemsMaker(_Collection):
+    """Neko Project II reads the PC-88 KANJI1.ROM, XM7 the FM-7 one."""
+
+    def _resolve(self, **entry) -> str | None:
+        return resolve_local_file({"name": "DISK.ROM", "source_profile": "x", **entry}, self.db)[0]
+
+    def test_the_makers_copy_answers(self):
+        self.assertEqual(self._resolve(system="nec-pc-88"), "bios/NEC/PC-88/n88sub.rom")
+        self.assertEqual(self._resolve(system="microsoft-msx"), "bios/Microsoft/MSX/DISK.ROM")
+
+    def test_a_pack_extra_keeps_it_as_source_system(self):
+        self.assertEqual(self._resolve(source_system="nec-pc-88"), "bios/NEC/PC-88/n88sub.rom")
+
+    def test_a_maker_holding_none_leaves_the_name(self):
+        Path("bios/NEC/PC-88/n88sub.rom").unlink()
+        self.assertEqual(self._resolve(system="nec-pc-88"), "bios/Microsoft/MSX/DISK.ROM")
+
+    def test_a_system_naming_no_maker_leaves_the_name(self):
+        self.assertEqual(self._resolve(system="fm7"), "bios/Microsoft/MSX/DISK.ROM")
+
+
+class HomonymsOfTheCollection(unittest.TestCase):
+    """Entries whose name another machine's file also carries."""
+
+    EXPECTED = {
+        ("np2kai", "KANJI1.ROM"): "bios/NEC/PC-88/",
+        ("np2kai", "KANJI2.ROM"): "bios/NEC/PC-88/",
+        ("np2pi", "KANJI1.ROM"): "bios/NEC/PC-88/",
+        ("np2pi", "KANJI2.ROM"): "bios/NEC/PC-88/",
+        ("xm7", "KANJI1.ROM"): "bios/Fujitsu/FM-7/",
+        ("xm7", "KANJI2.ROM"): "bios/Fujitsu/FM-7/",
+        ("xm7", "KANJI.ROM"): "bios/Fujitsu/FM-7/",
+        ("dolphin", "nand.bin"): "bios/Nintendo/Wii/",
+        ("dolphin-mmjr2", "nand.bin"): "bios/Nintendo/Wii/",
+        ("ishiiruka", "nand.bin"): "bios/Nintendo/Wii/",
+        ("primehack", "nand.bin"): "bios/Nintendo/Wii/",
+        ("triforce", "nand.bin"): "bios/Nintendo/Wii/",
+    }
+
+    def test_each_goes_to_its_own_machine(self):
+        previous = os.getcwd()
+        os.chdir(REPO_ROOT)
+        self.addCleanup(os.chdir, previous)
+        db = load_database("database.json")
+        for (profile, name), folder in self.EXPECTED.items():
+            entries = yaml.safe_load(Path(f"emulators/{profile}.yml").read_text(encoding="utf-8"))["files"]
+            entry = next(e for e in entries if e["name"] == name)
+            path, status = resolve_local_file(
+                {**entry, "source_profile": profile}, db, dest_hint=entry.get("path") or ""
+            )
+            with self.subTest(profile=profile, name=name):
+                if path is None and not os.path.exists("bios/Nintendo/Wii/nand.bin"):
+                    self.skipTest("release asset not restored")
+                self.assertTrue(str(path).startswith(folder), (path, status))
+
+
 class DiskRomGoesToThePc88File(_Collection):
     def test_the_entry_knows_its_system(self):
         self.assertEqual(self._entry("nec-pc-88")["platform_system"], "nec-pc-88")

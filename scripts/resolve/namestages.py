@@ -182,6 +182,26 @@ def _same_maker(q: Lookup, candidates: list[str], makers: frozenset[str]) -> lis
     return candidates
 
 
+def _profile_system(q: Lookup) -> str:
+    """The system a profile entry names: a pack's extra keeps it as source_system."""
+    return str(q.file_entry.get("system") or q.file_entry.get("source_system") or "")
+
+
+def _own_maker_first(q: Lookup, candidates: list[str]) -> list[str]:
+    """The candidates filed under the maker of a profile entry's own system.
+
+    The FM-7 and the PC-88 both name their kanji ROMs KANJI1.ROM. Neko
+    Project II reads the PC-88 ones and its entries name nec-pc-98, so the
+    NEC copy answers. Every candidate stays when that maker holds none.
+    """
+    makers = makers_named_by(_profile_system(q), q.db)
+    if not makers or not any(other_maker(p, makers, q.db) for p in candidates):
+        return candidates
+    bios_dir = str(q.db.get("bios_dir") or "bios")
+    own = [p for p in candidates if maker_folder(p, bios_dir) in makers]
+    return own or _same_maker(q, [], makers) or candidates
+
+
 def _choose_by_name(
     q: Lookup,
     candidates: list[str],
@@ -283,6 +303,8 @@ def name_or_alias_match(
         return None, True
     if makers and candidates:
         candidates = _same_maker(q, candidates, makers)
+    elif candidates:
+        candidates = _own_maker_first(q, candidates)
     if not candidates:
         return None, False
     return _choose_by_name(q, candidates, owners, exact_foreign, data_dir_registry), False
@@ -331,7 +353,7 @@ def _homonym(q: Lookup, path: str) -> bool:
     """
     if foreign_tree(path, owner_tokens(q.file_entry)):
         return True
-    sys_id = str(q.file_entry.get("system") or "")
+    sys_id = _profile_system(q)
     return bool(sys_id) and other_maker(path, makers_named_by(sys_id, q.db), q.db)
 
 
