@@ -28,7 +28,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 UNIDENTIFIED = {
     "abuse": 3,
-    "armsx2": 28,
     "cdogs": 16,
     "citra-mmj": 3,
     "drastic": 5,
@@ -36,7 +35,6 @@ UNIDENTIFIED = {
     # releases carry 13fe8057, cc10cb70, d312ebbe and 8f4f0387, the buildbot
     # 653f7b37, the core embeds 1a3fd445. The .info md5 c011b428 was none.
     "ecwolf": 1,
-    "emucorex": 5,
     "hcl": 3,
     "hurrican": 1,
     "idtech4a++": 1,
@@ -53,7 +51,6 @@ UNIDENTIFIED = {
     "project64": 3,
     "ssf": 1,
     "supermodel-dojo": 3,
-    "x1-box": 1,
     "xendroid": 1,
 }
 

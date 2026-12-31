@@ -1,10 +1,10 @@
 emulator: "ParaLLEl PS4"
 type: libretro
 core_classification: enhanced_fork
-source: "https://github.com/libretro-fork/parallel-ps4"
+source: "https://github.com/libretro/parallel-ps4"
 upstream: "https://github.com/shadps4-emu/shadPS4"
 profiled_date: "2026-12-30"
-source_commit: "1d1645e5fefa33f715649fe77030e3650367805e"
+source_commit: "54ed5d850b391866b2c3b125313704bc9f2e17e0"
 upstream_commit: "8a48cd014406986c7bbf49e83e96c4ec8fa8938a"
 core_version: "0.20.1 WIP"
 version_basis:

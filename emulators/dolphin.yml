@@ -5,13 +5,13 @@ source: "https://github.com/libretro/dolphin"
 upstream: "https://github.com/dolphin-emu/dolphin"
 logo: "https://raw.githubusercontent.com/dolphin-emu/dolphin/master/Data/dolphin-emu.svg"
 profiled_date: "2026-03-23"
-source_commit: "3aac3f052f733f8df2f1616843a4d2e14002ed11"
-upstream_commit: "0d93fc035539f25790deca638d06ee3b3b45ee64"
-core_version: "2609-437-g3aac3f0"
+source_commit: "fb4a2cb10ef9c7044611aeb4bbcd0f0a2eeae82f"
+upstream_commit: "66e461847b41a53e2d8804d6672d61c356ea96af"
+core_version: "2612-507-gfb4a2cb"
 version_basis:
   kind: tag
-  tag: "2609"
-  distance: 437
+  tag: "2612"
+  distance: 507
 display_name: "Nintendo - GameCube / Wii (Dolphin)"
 library_name: "dolphin-emu"
 cores:
@@ -29,7 +29,7 @@ standalone_directories:
 data_root:
   android:
     path: "Android/data/org.dolphinemu.dolphinemu/files"
-    source_ref: "upstream Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/DirectoryInitialization.kt:88-119, 320-324, upstream Source/Android/app/build.gradle.kts:39, upstream Source/Android/jni/MainAndroid.cpp:354-358"
+    source_ref: "upstream Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/DirectoryInitialization.kt:88-119, 320-324, upstream Source/Android/app/build.gradle.kts:39, upstream Source/Android/jni/MainAndroid.cpp:361-365"
     note: "/sdcard/dolphin-emu when that folder exists, storage access is legacy and the files folder is empty"
   windows:
     path: "%APPDATA%/Dolphin Emulator"
@@ -47,9 +47,9 @@ data_root:
 # path: is where the libretro core reads a file, standalone_path: where the
 # standalone app reads it under its User directory.
 # Libretro: User is <save>/User, Sys is <system>/dolphin-emu/Sys
-#   (Source/Core/DolphinLibretro/Boot.cpp:250-256). The GC ROMs and
-#   segaboot.gcm fall back to Sys (Source/Core/Core/Config/MainSettings.cpp:761-768,
-#   Source/Core/Core/HW/DVD/AMMediaboard.cpp:500-513). The Wii and GBA files
+#   (Source/Core/DolphinLibretro/Boot.cpp:280-286). The GC ROMs and
+#   segaboot.gcm fall back to Sys (Source/Core/Core/Config/MainSettings.cpp:787-794,
+#   Source/Core/Core/HW/DVD/AMMediaboard.cpp:484-497). The Wii and GBA files
 #   are read under User only.
 
 pack_structure:
@@ -62,7 +62,7 @@ data_directories:
     unread_on: [recalbox, romm]
     mode: libretro
     destination: "Sys"
-    source_ref: "source Source/Core/Common/CommonPaths.h:128-141"
+    source_ref: "source Source/Core/Common/CommonPaths.h:129-142"
 
 files:
   # -- GameCube IPL (Boot ROM) --
@@ -78,7 +78,7 @@ files:
     required: false
     hle_fallback: true
     note: "GameCube NTSC-U boot ROM. HLE available but real IPL needed for GC menu boot and accurate fonts. Discs with the Brazilian country code B and SYSCONF countries of the Americas map to NTSC-U, so Latin America reads this directory too (Source/Core/DiscIO/Enums.cpp:198-199, 249-251)."
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:139, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:108"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:140, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:108"
 
   - name: "IPL.bin"
     path: "dolphin-emu/Sys/GC/EUR/IPL.bin"
@@ -89,7 +89,7 @@ files:
     required: false
     hle_fallback: true
     note: "GameCube PAL boot ROM"
-    source_ref: "source Source/Core/Core/Config/MainSettings.cpp:776-782"
+    source_ref: "source Source/Core/Core/Config/MainSettings.cpp:802-808"
 
   - name: "IPL.bin"
     path: "dolphin-emu/Sys/GC/JAP/IPL.bin"
@@ -118,7 +118,7 @@ files:
     adler32_pairs_with: "dsp_coef.bin"
     adler32_pairs: [["0x66f334fe", "0xf3b93527"], ["0xe789b5a5", "0xa4a575f5"]]
     note: "DSP instruction ROM for LLE audio. Free replacement (v0.4) included"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:136, source Source/Core/Core/HW/DSPLLE/DSPLLE.cpp:84-117, source Source/Core/Core/DSP/DSPCore.cpp:28-102"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:137, source Source/Core/Core/HW/DSPLLE/DSPLLE.cpp:84-117, source Source/Core/Core/DSP/DSPCore.cpp:28-102"
 
   - name: "dsp_coef.bin"
     path: "dolphin-emu/Sys/GC/dsp_coef.bin"
@@ -132,7 +132,7 @@ files:
     adler32_pairs_with: "dsp_rom.bin"
     adler32_pairs: [["0xf3b93527", "0x66f334fe"], ["0xa4a575f5", "0xe789b5a5"]]
     note: "DSP coefficient ROM for LLE audio and HLE polyphase resampling. Free replacement included"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:137, source Source/Core/Core/DSP/DSPCore.cpp:32-33, source Source/Core/Core/HW/DSPHLE/UCodes/AX.cpp:55-62, source Source/Core/Core/DSP/DSPCore.cpp:28-102"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:138, source Source/Core/Core/DSP/DSPCore.cpp:32-33, source Source/Core/Core/HW/DSPHLE/UCodes/AX.cpp:55-62, source Source/Core/Core/DSP/DSPCore.cpp:28-102"
 
   # -- GameCube Fonts --
   # Bundled free alternatives exist but have padding differences causing misplaced text.
@@ -145,7 +145,7 @@ files:
     required: false
     hle_fallback: true
     note: "Windows-1252 font for GC/Wii text rendering. Free alternative bundled, real one from IPL dump preferred"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:133, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:130, 202-239"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:134, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:130, 202-239"
 
   - name: "font_japanese.bin"
     path: "dolphin-emu/Sys/GC/font_japanese.bin"
@@ -154,7 +154,7 @@ files:
     required: false
     hle_fallback: true
     note: "Shift-JIS font for Japanese text. Free alternative bundled, real one from IPL dump preferred"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:134, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:129, 234"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:135, source Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:129, 234"
 
   # -- Triforce firmware --
   # Libretro reads Sys/Triforce/ first, then User/Triforce/. The standalone
@@ -165,7 +165,7 @@ files:
     system: sega-triforce
     required: true
     note: "SegaBoot, the Triforce system disc image. Read on every Triforce boot, min(size, 2 MiB) copied into the firmware buffer, nothing validated"
-    source_ref: "source Source/Core/Core/HW/DVD/AMMediaboard.cpp:163, 481, 500-514, 534-535, source Source/Core/Core/HW/DVD/DVDInterface.cpp:292-294, source Source/Core/Core/System.h:149"
+    source_ref: "source Source/Core/Core/HW/DVD/AMMediaboard.cpp:163, 465, 484-498, 518-519, source Source/Core/Core/HW/DVD/DVDInterface.cpp:292-294, source Source/Core/Core/System.h:149"
 
   # -- GBA BIOS (for GC-GBA link) --
   # Used by integrated mGBA core for GameCube-GBA connectivity.
@@ -178,7 +178,7 @@ files:
     required: false
     hle_fallback: true
     note: "GBA BIOS for GC-GBA link feature (uses integrated mGBA). Path configurable in settings"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:145, source Source/Core/Core/HW/GBACore.cpp:346-363"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:146, source Source/Core/Core/HW/GBACore.cpp:346-363"
 
   # -- Wii System Files --
   # Generated/managed by Dolphin's Wii NAND emulation.
@@ -192,7 +192,7 @@ files:
     required: false
     hle_fallback: true
     note: "Wii system configuration. Auto-generated by Dolphin, can be imported from NAND backup"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:118, source Source/Core/Common/FileUtil.cpp:905"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:119, source Source/Core/Common/FileUtil.cpp:914"
 
   - name: "setting.txt"
     path: "User/Wii/title/00000001/00000002/data/setting.txt"
@@ -203,7 +203,7 @@ files:
     required: false
     hle_fallback: true
     note: "Wii region/language settings. Auto-generated by Dolphin during Wii boot emulation"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:153, source Source/Core/Core/Boot/Boot_BS2Emu.cpp:384-460"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:154, source Source/Core/Core/Boot/Boot_BS2Emu.cpp:384-460"
 
   # -- Wii NAND Backup (BootMii) --
   - name: "nand.bin"
@@ -232,7 +232,7 @@ files:
     required: false
     hle_fallback: true
     note: "Virtual SD card image for Wii homebrew. Auto-created by Dolphin, supports SD/SDHC up to 4GB"
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:150"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:151"
 
   # -- Gecko Code Handler --
   - name: "codehandler.bin"
@@ -245,7 +245,7 @@ files:
     md5: "1f118b8735fcf40c20b38c3184eebfd9"
     hle_fallback: true
     note: "Gecko/Ocarina cheat code handler, read from the Sys root. Cheats are refused when it is missing or larger than the installer window. Hashes of Data/Sys/codehandler.bin in the tree, which the releases ship in Sys/."
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:155, source Source/Core/Core/GeckoCode.cpp:118-130"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:156, source Source/Core/Core/GeckoCode.cpp:118-130"
 
   - name: "codehandler.bin"
     path: null
@@ -254,7 +254,60 @@ files:
     installed_on: [batocera, lakka, retrobat, retrodeck]
     hle_fallback: true
     note: "Gecko/Ocarina cheat code handler, read from the Sys data directory the core zip does not contain. Cheats are refused when it is missing or larger than the installer window. The Batocera and Lakka packages copy Data/Sys beside the core, and RetroBat installs it as bios/dolphin-emu/Sys."
-    source_ref: "upstream Source/Core/Common/CommonPaths.h:155, source Source/Core/Core/GeckoCode.cpp:118-130"
+    source_ref: "upstream Source/Core/Common/CommonPaths.h:156, source Source/Core/Core/GeckoCode.cpp:118-130"
+
+  # -- RetroAchievements sounds --
+  # Read from User/Load/Sounds/ first, then Sys/Sounds/. The libretro build
+  # turns achievements off (CMakeLists.txt:511).
+  - name: "info.wav"
+    path: null
+    mode: standalone
+    required: false
+    bundled: true
+    size: 66900
+    sha1: "724be4e804b9b7cc0620342e6470c8a742e48719"
+    note: "RetroAchievements message sound, silent when missing. A file of this name in Load/Sounds/ replaces it. Hash of Data/Sys/Sounds/info.wav in the tree, which the releases ship in Sys/."
+    source_ref: "source Source/Core/Core/AchievementManager.cpp:109-140"
+
+  - name: "unlock.wav"
+    path: null
+    mode: standalone
+    required: false
+    bundled: true
+    size: 27526
+    sha1: "6538ca741ef1151afa3e2396c5b6847bf4131f50"
+    note: "RetroAchievements unlocked achievement sound, silent when missing. A file of this name in Load/Sounds/ replaces it. Hash of Data/Sys/Sounds/unlock.wav in the tree, which the releases ship in Sys/."
+    source_ref: "source Source/Core/Core/AchievementManager.cpp:109-140"
+
+  - name: "lb.wav"
+    path: null
+    mode: standalone
+    required: false
+    bundled: true
+    size: 52900
+    sha1: "4231040d7074d3d381d0dd2970c8c5026a8d560e"
+    note: "RetroAchievements leaderboard start sound, silent when missing. A file of this name in Load/Sounds/ replaces it. Hash of Data/Sys/Sounds/lb.wav in the tree, which the releases ship in Sys/."
+    source_ref: "source Source/Core/Core/AchievementManager.cpp:109-140"
+
+  - name: "lbcancel.wav"
+    path: null
+    mode: standalone
+    required: false
+    bundled: true
+    size: 61990
+    sha1: "aafa45163c5b49482f0d4f94dd360679ef5227e8"
+    note: "RetroAchievements leaderboard cancel sound, silent when missing. A file of this name in Load/Sounds/ replaces it. Hash of Data/Sys/Sounds/lbcancel.wav in the tree, which the releases ship in Sys/."
+    source_ref: "source Source/Core/Core/AchievementManager.cpp:109-140"
+
+  - name: "lbsubmit.wav"
+    path: null
+    mode: standalone
+    required: false
+    bundled: true
+    size: 46614
+    sha1: "35ef01ad73a40a4cd42e95238b2f516627cf5f87"
+    note: "RetroAchievements leaderboard submit sound, silent when missing. A file of this name in Load/Sounds/ replaces it. Hash of Data/Sys/Sounds/lbsubmit.wav in the tree, which the releases ship in Sys/."
+    source_ref: "source Source/Core/Core/AchievementManager.cpp:109-140"
 
   # -- Wii System Menu (WAD) --
   - name: "Wii System Menu"
@@ -263,7 +316,7 @@ files:
     hle_fallback: true
     mode: standalone
     note: "Wii System Menu WAD. Installed to NAND via Tools > Install WAD, needed for Wii Menu boot"
-    source_ref: "source Source/Core/DolphinQt/MainWindow.cpp:1629-1631, source Source/Core/DolphinQt/MenuBar.cpp:1218-1232"
+    source_ref: "source Source/Core/DolphinQt/MainWindow.cpp:1617-1619, source Source/Core/DolphinQt/MenuBar.cpp:1216-1230"
 
   # -- NAND Certificates (auto-extracted) --
   - name: "clientca.pem"
@@ -434,7 +487,7 @@ notes:
     none is loaded, and a game reading them raises "Games may not show fonts correctly, or
     crash". The per-game settings in Sys/GameSettings/ and the WiiConnect24
     files some Wii games expect are skipped too.
-    ref: Source/Core/DolphinLibretro/Boot.cpp:318-345,
+    ref: Source/Core/DolphinLibretro/Boot.cpp:355-382,
     Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:128-130, 160-167, 328-340,
     Source/Core/Core/ConfigManager.cpp:570, 586,
     Source/Core/Core/WiiRoot.cpp:325-330

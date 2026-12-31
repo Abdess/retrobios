@@ -1,11 +1,11 @@
 emulator: "ParaLLEl Xbox"
 type: libretro
 core_classification: enhanced_fork
-source: "https://github.com/libretro-fork/parallel-xbox"
+source: "https://github.com/libretro/parallel-xbox"
 source_branch: libretro
 upstream: "https://github.com/xemu-project/xemu"
 profiled_date: "2026-12-30"
-source_commit: "8d3e737b05f63d8d4064197342273fb3bae0eb6d"
+source_commit: "8518734e1512a313df32cfe688babadeb1b55603"
 upstream_commit: "478b4f496102379c7eaa7f3ec10e714a703c4300"
 core_version: "0.8.136-53"
 version_basis:

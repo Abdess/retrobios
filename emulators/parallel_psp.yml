@@ -1,10 +1,10 @@
 emulator: "ParaLLEl PSP"
 type: libretro
 core_classification: enhanced_fork
-source: "https://github.com/libretro-fork/parallel-psp"
+source: "https://github.com/libretro/parallel-psp"
 upstream: "https://github.com/hrydgard/ppsspp"
 profiled_date: "2026-12-30"
-source_commit: "cb182bd428e45d4da8ad7027e798d5d1d7947140"
+source_commit: "262a4dae6629acefe8b6fec85750c24b4b24ad3f"
 upstream_commit: "13c1773bc24e97a2ca7bd4362b12b8859a6f71a3"
 core_version: "v1.20.4-2460-g13c1773"
 version_basis:

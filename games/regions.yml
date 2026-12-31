@@ -258,13 +258,13 @@ systems:
 
   nintendo-gamecube:
     dolphin:
-      source_ref: "libretro/dolphin@3aac3f05 Source/Core/DiscIO/VolumeGC.cpp:91-109, Source/Core/DiscIO/Enums.h:45-53, Source/Core/Core/Config/MainSettings.cpp:721-768"
+      source_ref: "libretro/dolphin@fb4a2cb1 Source/Core/DiscIO/VolumeGC.cpp:91-109, Source/Core/DiscIO/Enums.h:45-53, Source/Core/Core/Config/MainSettings.cpp:747-794"
       keep_all_regions:
         - case: gamecube-unknown-region
           condition: disc
           when: the u32 at disc offset 0x458 is not 0, 1, 2 or 4
           keeps: all-regions
-          source_ref: "libretro/dolphin@3aac3f05 Source/Core/Core/ConfigManager.cpp:489-490, Source/Core/Core/Config/DefaultLocale.cpp:148-191, Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:100-131"
+          source_ref: "libretro/dolphin@fb4a2cb1 Source/Core/Core/ConfigManager.cpp:489-490, Source/Core/Core/Config/DefaultLocale.cpp:148-191, Source/Core/Core/HW/EXI/EXI_DeviceIPL.cpp:100-131"
     primehack:
       source_ref: "shiiion/dolphin@53f53e0f Source/Core/DiscIO/VolumeGC.cpp:108, Source/Core/Core/ConfigManager.cpp:458"
     dolphin-mmjr2:

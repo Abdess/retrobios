@@ -10,6 +10,7 @@ source_commit:
   standalone: "62e9a3a1abcb0369de1fa8ac7eb7a0427d1c5a4d"
   libretro: "71c0747a467fe7d3e77ee20cc7da97a560bd161f"
 upstream_commit: "62e9a3a1abcb0369de1fa8ac7eb7a0427d1c5a4d"
+prose_written_at: "62e9a3a1abcb0369de1fa8ac7eb7a0427d1c5a4d"
 core_version:
   standalone: "v0.4-20261230-git-62e9a3a"
   libretro: "0.3a-WIP"
