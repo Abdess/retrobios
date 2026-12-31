@@ -7,7 +7,7 @@
   "platform": "misterfpga",
   "display_name": "MiSTer FPGA",
   "version": "2026-12-30",
-  "generated": "2026-12-31T03:39:19Z",
+  "generated": "2026-12-31T21:34:20Z",
   "base_destination": "games",
   "detect": [
     {
@@ -996,7 +996,7 @@
       "sha1": "bf52d22b119d54410dad4949b0687bb0edf3e143",
       "sha256": "0e29081101ae17f78e02914d08a1ab5e0f03324cf4f7e0924d4059d1c7e8476e",
       "size": 131072,
-      "repo_path": "bios/Fujitsu/FM-7/boot.rom",
+      "repo_path": "bios/Fujitsu/FM-7/KANJI1.ROM",
       "cores": null,
       "systems": [
         "fm-7"

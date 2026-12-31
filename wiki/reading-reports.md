@@ -109,13 +109,9 @@ RetroDECK: 2026/2027 OK, 1 untested [md5]
   UNTESTED (required): nintendo-ds/dsifirmware.bin: declared hash contradicted by the local file
   DISCREPANCY: nintendo-snes/sgb2.boot.rom: RetroDECK says OK but supersnes9x says size mismatch: got 524288, accepted [256]
     supersnes9x [signature+size]
-  Core files: 5668 in pack, 3 required missing, 94 optional missing (--verbose lists them)
+  Core files: 5699 in pack, 1 required missing, 77 optional missing (--verbose lists them)
     MISSING (required): BBKEmu needs ram.bin
       validates size
-    MISSING (required): BBKEmu needs bbkemu/T800/sec0_kernel.bin
-      validates crc32+size
-    MISSING (required): BBKEmu needs bbkemu/T900/sec0_kernel.bin
-      validates crc32+size
   Bundled with their emulator, not collected: 72 (cg.dll, cg2.dll, cgGL.dll, libCg.so, libCgGL.so, libstdc++.so.5, libstdc++.so.6, 65 more, --verbose lists them)
   Core files held but not packed: 465 (245 read in a folder the platform keeps outside the BIOS tree, 134 installed with its emulator, 82 read below a save folder per system and no system runs the core there, 4 a packed file occupies its directory)
   Game data: 5177 in pack, 72 missing (--verbose lists them)

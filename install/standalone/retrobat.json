@@ -3608,6 +3608,10 @@
     ],
     "blastem": [
       [
+        "cdbios.bin",
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
+      [
         "32X_G_BIOS.bin",
         "dbebd76a448447cb6e524ac3cb0fd19fc065d944"
       ],
@@ -3618,6 +3622,10 @@
       [
         "32X_S_BIOS.bin",
         "4103668c1bbd66c5e24558e73d4f3f92061a109a"
+      ],
+      [
+        "colecovision_bios.col",
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
       ],
       [
         "laseractive_dyw_1322a.bin",

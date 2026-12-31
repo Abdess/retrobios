@@ -7,7 +7,7 @@
   "platform": "romm",
   "display_name": "RomM",
   "version": "5.5.2",
-  "generated": "2026-12-31T19:23:58Z",
+  "generated": "2026-12-31T21:44:16Z",
   "base_destination": "bios",
   "detect": [
     {
@@ -27,7 +27,7 @@
   "total_size": 899214912,
   "pack_files": 498,
   "pack_size": 899214912,
-  "total_omitted": 824,
+  "total_omitted": 841,
   "omitted_files": [
     {
       "dest": "32X_G_BIOS.BIN",
@@ -4212,7 +4212,7 @@
     {
       "dest": "np2kai/KANJI1.ROM",
       "name": "KANJI1.ROM",
-      "system": "",
+      "system": "nec-pc-98",
       "required": false,
       "reason": "below_platform_folder",
       "cores": [
@@ -4222,7 +4222,7 @@
     {
       "dest": "np2kai/KANJI2.ROM",
       "name": "KANJI2.ROM",
-      "system": "",
+      "system": "nec-pc-98",
       "required": false,
       "reason": "below_platform_folder",
       "cores": [
@@ -4342,6 +4342,16 @@
     {
       "dest": "prboom/sc55/cm300_waverom2.bin",
       "name": "cm300_waverom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rlp3237_waverom1.bin",
+      "name": "rlp3237_waverom1.bin",
       "system": "doom",
       "required": false,
       "reason": "below_platform_folder",
@@ -4580,6 +4590,16 @@
       ]
     },
     {
+      "dest": "prboom/sc55/scb55_rom1.bin",
+      "name": "scb55_rom1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
       "dest": "prboom/sc55/scb55_rom2.bin",
       "name": "scb55_rom2.bin",
       "system": "doom",
@@ -4602,6 +4622,156 @@
     {
       "dest": "prboom/sc55/waverom2.bin",
       "name": "waverom2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_control.bin",
+      "name": "sc88_control.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic325.bin",
+      "name": "sc88_ic325.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic326.bin",
+      "name": "sc88_ic326.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic327.bin",
+      "name": "sc88_ic327.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic328.bin",
+      "name": "sc88_ic328.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_control.bin",
+      "name": "sc88pro_control.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01233667.bin",
+      "name": "sc88pro_r01233667.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167.bin",
+      "name": "sc88pro_r01567167.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_1.bin",
+      "name": "sc88pro_r01567167_1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_2.bin",
+      "name": "sc88pro_r01567167_2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178.bin",
+      "name": "sc88pro_r01567178.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_1.bin",
+      "name": "sc88pro_r01567178_1.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_2.bin",
+      "name": "sc88pro_r01567178_2.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88vl_control.bin",
+      "name": "sc88vl_control.bin",
+      "system": "doom",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/vegspro_control.bin",
+      "name": "vegspro_control.bin",
       "system": "doom",
       "required": false,
       "reason": "below_platform_folder",

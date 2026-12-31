@@ -7,7 +7,7 @@
   "platform": "rocknix",
   "display_name": "ROCKNIX",
   "version": "20261202",
-  "generated": "2026-12-31T20:31:48Z",
+  "generated": "2026-12-31T21:49:32Z",
   "base_destination": "bios",
   "detect": [
     {
@@ -22,11 +22,11 @@
     }
   ],
   "standalone_copies": [],
-  "total_files": 4763,
-  "total_size": 7371572481,
-  "pack_files": 6935,
-  "pack_size": 6917850438,
-  "total_omitted": 131,
+  "total_files": 4790,
+  "total_size": 7434884133,
+  "pack_files": 6962,
+  "pack_size": 6981162090,
+  "total_omitted": 104,
   "omitted_files": [
     {
       "dest": "Casablanca 74095 - 00 717 - 02.rom",
@@ -879,36 +879,6 @@
       ]
     },
     {
-      "dest": "prboom/sc55/rlp3237_waverom1.bin",
-      "name": "rlp3237_waverom1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc55/scb55_rom1.bin",
-      "name": "scb55_rom1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_control.bin",
-      "name": "sc88_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
       "dest": "prboom/sc88/sc88_control_v1.02.bin",
       "name": "sc88_control_v1.02.bin",
       "system": "doom",
@@ -919,148 +889,8 @@
       ]
     },
     {
-      "dest": "prboom/sc88/sc88_ic325.bin",
-      "name": "sc88_ic325.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_ic326.bin",
-      "name": "sc88_ic326.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_ic327.bin",
-      "name": "sc88_ic327.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_ic328.bin",
-      "name": "sc88_ic328.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_control.bin",
-      "name": "sc88pro_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
       "dest": "prboom/sc88/sc88pro_control_scgs.bin",
       "name": "sc88pro_control_scgs.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01233667.bin",
-      "name": "sc88pro_r01233667.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567167.bin",
-      "name": "sc88pro_r01567167.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567167_1.bin",
-      "name": "sc88pro_r01567167_1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567167_2.bin",
-      "name": "sc88pro_r01567167_2.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567178.bin",
-      "name": "sc88pro_r01567178.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567178_1.bin",
-      "name": "sc88pro_r01567178_1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567178_2.bin",
-      "name": "sc88pro_r01567178_2.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88vl_control.bin",
-      "name": "sc88vl_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/vegspro_control.bin",
-      "name": "vegspro_control.bin",
       "system": "doom",
       "required": false,
       "reason": "not_found",
@@ -1231,106 +1061,6 @@
         "gzdoom"
       ],
       "category": "game_data"
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationMono-Bold.ttf",
-      "name": "LiberationMono-Bold.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationMono-BoldItalic.ttf",
-      "name": "LiberationMono-BoldItalic.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationMono-Italic.ttf",
-      "name": "LiberationMono-Italic.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationMono-Regular.ttf",
-      "name": "LiberationMono-Regular.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationSerif-Bold.ttf",
-      "name": "LiberationSerif-Bold.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationSerif-BoldItalic.ttf",
-      "name": "LiberationSerif-BoldItalic.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationSerif-Italic.ttf",
-      "name": "LiberationSerif-Italic.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/LiberationSerif-Regular.ttf",
-      "name": "LiberationSerif-Regular.ttf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/NotoSansJP-Bold.otf",
-      "name": "NotoSansJP-Bold.otf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
-    },
-    {
-      "dest": "touchHLE_fonts/NotoSansJP-Regular.otf",
-      "name": "NotoSansJP-Regular.otf",
-      "system": "apple-ios",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "touchhle"
-      ]
     },
     {
       "dest": "uae4arm/kickstarts/KS ROM v23.93 (Velvet).rom",
@@ -24427,11 +24157,181 @@
       ]
     },
     {
+      "dest": "prboom/sc55/scb55_rom1.bin",
+      "sha1": "0121321618792c9854753bcc4d0809431e56d1ae",
+      "sha256": "00df835d3f97fc8b0059db63f36d608eec2bfd1f51ad54eb5af52c868c1111b1",
+      "size": 32768,
+      "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
       "dest": "prboom/sc55/scb55_rom2.bin",
       "sha1": "84d063df8afd13b88498eafb96c7346049d379bc",
       "sha256": "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213",
       "size": 262144,
       "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rlp3237_waverom1.bin",
+      "sha1": "2531afe724f37f92f935dd37108ae072cdc9babf",
+      "sha256": "dae2a8bc0fd3bcaf3f5e3ab6c4c6fd30e2663bf26ca17afe52924874c0afc4e2",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/RLP-3237-v2.01/rlp3237_waverom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_control.bin",
+      "sha1": "6d06f00a1f8195a76b3af600ca708003f9a3abdc",
+      "sha256": "efcdbe43f5810d34cb774edfdd4e785a7ce77f5646e94addcf2ee5a217e53234",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/vegspro_control.bin",
+      "sha1": "c13c49eee69987fa8516cd6f25242427d7d29883",
+      "sha256": "ce02abff103b7226d748a5a12e3d81bfc7723cf9819b650dadca7c3583e3e3b7",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/VE-GSPro/vegspro_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167.bin",
+      "sha1": "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9",
+      "sha256": "3c6a96298e0de126c885f7111c62c8cce6afe8e446d86f5d57624c9540506212",
+      "size": 8388608,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178.bin",
+      "sha1": "78b37ce0e735ad2c3e51338e74219a103d7fadba",
+      "sha256": "42bcbba9506a667c26bed3ed02afb1f0c1d2c1a132af3f11ab439fd28aa16ae6",
+      "size": 8388608,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01233667.bin",
+      "sha1": "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b",
+      "sha256": "db40d8624fceec5af4883dd2ff93c9a47acfdb3b7aed677a2eddb046db3a2a03",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01233667.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_1.bin",
+      "sha1": "1af429154193dfcda17d609fd73719750c133220",
+      "sha256": "9bcb62c0c403ec3450d8484efa7e7652b8ecb8e9cf3823bbe3d194024f7c3e74",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_2.bin",
+      "sha1": "5a453a1bd93d1ddee7cc809430768d4a08739d2b",
+      "sha256": "e682f1060031be78f99fbc9d8a691468d3a3b4e308e3c8387da9ed95b90bb3e9",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_1.bin",
+      "sha1": "78b17450d969c23fba5e9e3f8e4cbc4178096674",
+      "sha256": "13363196b36aeb6c09116ad773b5088956940f1a070dea6cd2410d4dc6effafe",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_2.bin",
+      "sha1": "a6b29144b165248162bef8ba4cded49efa4f5b90",
+      "sha256": "b4988f077d2f1a1a560b73e120d7e1f879a949906443ea385a80bba1cca5921f",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88vl_control.bin",
+      "sha1": "60fd46e2f54b91bf08fb5773775e1ff0da293f99",
+      "sha256": "35b10ac47580cf377ce86e785de945b6f17de456e975a66575b087ce9ae6f750",
+      "size": 524288,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88VL/sc88vl_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_control.bin",
+      "sha1": "3bc9a68703bd09459283b6b45d01d08feaffb744",
+      "sha256": "875f561d009fba79296c745b02a83df91105346e292f575d16cf484a17b85be8",
+      "size": 524288,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic325.bin",
+      "sha1": "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65",
+      "sha256": "4d8fbb7f089e500a5cdefcc45caaeeca3434eb2c67a3754b7a22d4b097e771e7",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic325.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic326.bin",
+      "sha1": "ac95c26c46c40aacb944f5d45634c93bee9e6d90",
+      "sha256": "c36f96c4a17a17eba668958efa95382c90f375b32fad28b7519a2f66c965debd",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic326.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic327.bin",
+      "sha1": "d88bf13c3d74097991b783295d95ccfae2c9282d",
+      "sha256": "be62816e655cf71244f7b06cbc06279ae424ba079a582b883c8840720e356d1e",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic327.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic328.bin",
+      "sha1": "03e70ae2efd190f41af24be01b1abaa84bfa93d9",
+      "sha256": "cd2ba0643fe22fcd5bb8121f27220f29966f146217fcda3bf206b9d80a26d86d",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic328.bin",
       "cores": [
         "prboom"
       ]
@@ -25094,6 +24994,106 @@
       "repo_path": "bios/Nintendo/SNES/SNES_dsp4.rom",
       "cores": [
         "supersnes9x"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationMono-Regular.ttf",
+      "sha1": "6d137827a5b3b5b4ca2378642cdee0f65497ad0b",
+      "sha256": "f2b83c763e8afd21709333370bed4774337fae82267937e2b5aea7e2fbd922c1",
+      "size": 319508,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-Regular.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationMono-Bold.ttf",
+      "sha1": "621736fa22ae2661eff1a0a199f882733440a33c",
+      "sha256": "bd62a0672d0b9b6710b01df434c80ad54fa5f0835207eb7b17b7a761463067bb",
+      "size": 307996,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-Bold.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationMono-BoldItalic.ttf",
+      "sha1": "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba",
+      "sha256": "79451f3c09fe25116098853b7a2ca6e2436220ccc11af022979adbcf195be130",
+      "size": 284068,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-BoldItalic.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationMono-Italic.ttf",
+      "sha1": "67ec8aefea86e24e6a875e9f5b78437e75edf9e8",
+      "sha256": "605c01c711b44480a7508d349dfbf3264e81fa43d69e61cfa7d10b86e764c4d1",
+      "size": 281536,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-Italic.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationSerif-Regular.ttf",
+      "sha1": "e617879345422a0e204de4b1dff4a41103992d64",
+      "sha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+      "size": 393576,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-Regular.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationSerif-Bold.ttf",
+      "sha1": "d38816f0b2205dc619c061a60ef5f250b9bdf231",
+      "sha256": "d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce",
+      "size": 370096,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-Bold.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationSerif-BoldItalic.ttf",
+      "sha1": "7e9704cabad534e2a56b32bbbec89a8d7e4e138f",
+      "sha256": "f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7",
+      "size": 376772,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-BoldItalic.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/LiberationSerif-Italic.ttf",
+      "sha1": "c5f801425d1f93be54e31267813f4367755f096c",
+      "sha256": "0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e",
+      "size": 375632,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-Italic.ttf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/NotoSansJP-Regular.otf",
+      "sha1": "2a167a116b54ecd4f939e47d0ad78cb3402d938c",
+      "sha256": "dff723ba59d57d136764a04b9b2d03205544f7cd785a711442d6d2d085ac5073",
+      "size": 4533028,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/NotoSansJP-Regular.otf",
+      "cores": [
+        "touchhle"
+      ]
+    },
+    {
+      "dest": "touchHLE_fonts/NotoSansJP-Bold.otf",
+      "sha1": "a7a997c4c894d2cc691332e7232d909d4f08a552",
+      "sha256": "1b0edfb500b73a4fa8a4fcaae1bbbd403994e08e73e3e0da37e70d3853f42c5f",
+      "size": 4656448,
+      "repo_path": "bios/Other/touchhle/touchHLE_fonts/NotoSansJP-Bold.otf",
+      "cores": [
+        "touchhle"
       ]
     },
     {

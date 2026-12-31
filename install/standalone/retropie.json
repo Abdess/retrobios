@@ -7019,15 +7019,67 @@
         "b98f29eb47dafd86171fa109b521049feea50b27"
       ],
       [
+        "system/bbkemu/9288/nand.bin",
+        "d2df6a599b4607a619806c28a5afd597a269045d"
+      ],
+      [
+        "system/bbkemu/9288S/nand.bin",
+        "4f08cdf4f110b740fd60d07535770dc4e84af85f"
+      ],
+      [
         "system/bbkemu/9288T/nand.bin",
         "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
       ],
       [
         "system/bbkemu/7980/nor.bin",
         "d2d35142195b341903227c56735748df861029c8"
+      ],
+      [
+        "system/bbkemu/7980/nand.bin",
+        "fbec8cd4ef8ac7d4526b17758b3da05520e6190e"
+      ],
+      [
+        "system/bbkemu/9588/nand.bin",
+        "16f5a3db4f4404a78dfd75a3e4d880d194577d09"
+      ],
+      [
+        "system/bbkemu/9688/kernel.bin",
+        "cd37c4624c40047ece906c17b68b4d8910c0699d"
+      ],
+      [
+        "system/bbkemu/9688/nand.bin",
+        "f16ab182e4848cc2b7e51e767a586e1330141d64"
+      ],
+      [
+        "system/bbkemu/T800/sec0_kernel.bin",
+        "620a84a8285d091e6ecb5705bc75962626c06c16"
+      ],
+      [
+        "system/bbkemu/T800/sec1_mplayer.bin",
+        "6ea9c22bb97702555dcefa6897ef1d6375ffe246"
+      ],
+      [
+        "system/bbkemu/T800/sec2_engine.bin",
+        "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92"
+      ],
+      [
+        "system/bbkemu/T900/sec0_kernel.bin",
+        "b49e9ac93c6aecb2f02825b874341f48c88354ff"
+      ],
+      [
+        "system/bbkemu/T900/sec1_mplayer.bin",
+        "b8cd913533560a8f01c4fbfba8e0bd35f9a65258"
+      ],
+      [
+        "system/bbkemu/T900/sec2_engine.bin",
+        "7dbad746e6164cc244d74adb46f613a84d95944f"
       ]
     ],
     "blastem": [
+      [
+        "cdbios.bin",
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
       [
         "32X_G_BIOS.bin",
         "dbebd76a448447cb6e524ac3cb0fd19fc065d944"
@@ -7039,6 +7091,10 @@
       [
         "32X_S_BIOS.bin",
         "4103668c1bbd66c5e24558e73d4f3f92061a109a"
+      ],
+      [
+        "colecovision_bios.col",
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
       ],
       [
         "laseractive_dyw_1322a.bin",
@@ -24366,8 +24422,16 @@
         "b288cef2aa2df60cbaa2c084a77a68b298de9567"
       ],
       [
+        "sc55-roms/scb55-v2.00/rom1.bin",
+        "0121321618792c9854753bcc4d0809431e56d1ae"
+      ],
+      [
         "sc55-roms/scb55-v2.00/rom2.bin",
         "84d063df8afd13b88498eafb96c7346049d379bc"
+      ],
+      [
+        "sc55-roms/rlp3237-v2.01/wave1.bin",
+        "2531afe724f37f92f935dd37108ae072cdc9babf"
       ],
       [
         "mt32-roms/ctrl_mt32_1_04.rom",
@@ -48620,6 +48684,18 @@
       [
         "SUBSYSCG.ROM",
         "8ab466b1546d023ba54987790a79e9815d2b7bb2"
+      ],
+      [
+        "KANJI1.ROM",
+        "bf52d22b119d54410dad4949b0687bb0edf3e143"
+      ],
+      [
+        "KANJI2.ROM",
+        "ebfdc43c38e1380709ed08575c346b2467ad1592"
+      ],
+      [
+        "KANJI.ROM",
+        "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c"
       ],
       [
         "DICROM.ROM",

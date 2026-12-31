@@ -7,7 +7,7 @@
   "platform": "amberelec",
   "display_name": "AmberELEC",
   "version": "prerelease-20261019_1835",
-  "generated": "2026-12-31T12:42:32Z",
+  "generated": "2026-12-31T21:49:32Z",
   "base_destination": "",
   "detect": [
     {
@@ -30,11 +30,11 @@
     }
   ],
   "standalone_copies": [],
-  "total_files": 5478,
-  "total_size": 5795291308,
-  "pack_files": 5826,
-  "pack_size": 5893110272,
-  "total_omitted": 143,
+  "total_files": 5495,
+  "total_size": 5846704300,
+  "pack_files": 5843,
+  "pack_size": 5944523264,
+  "total_omitted": 126,
   "omitted_files": [
     {
       "dest": "FB Alpha 2012/hiscore.dat",
@@ -1236,36 +1236,6 @@
       ]
     },
     {
-      "dest": "bios/prboom/sc55/rlp3237_waverom1.bin",
-      "name": "rlp3237_waverom1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc55/scb55_rom1.bin",
-      "name": "scb55_rom1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88_control.bin",
-      "name": "sc88_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
       "dest": "bios/prboom/sc88/sc88_control_v1.02.bin",
       "name": "sc88_control_v1.02.bin",
       "system": "doom",
@@ -1276,148 +1246,8 @@
       ]
     },
     {
-      "dest": "bios/prboom/sc88/sc88_ic325.bin",
-      "name": "sc88_ic325.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88_ic326.bin",
-      "name": "sc88_ic326.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88_ic327.bin",
-      "name": "sc88_ic327.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88_ic328.bin",
-      "name": "sc88_ic328.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_control.bin",
-      "name": "sc88pro_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
       "dest": "bios/prboom/sc88/sc88pro_control_scgs.bin",
       "name": "sc88pro_control_scgs.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_r01233667.bin",
-      "name": "sc88pro_r01233667.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_r01567167.bin",
-      "name": "sc88pro_r01567167.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_r01567167_1.bin",
-      "name": "sc88pro_r01567167_1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_r01567167_2.bin",
-      "name": "sc88pro_r01567167_2.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_r01567178.bin",
-      "name": "sc88pro_r01567178.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_r01567178_1.bin",
-      "name": "sc88pro_r01567178_1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88pro_r01567178_2.bin",
-      "name": "sc88pro_r01567178_2.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/sc88vl_control.bin",
-      "name": "sc88vl_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "bios/prboom/sc88/vegspro_control.bin",
-      "name": "vegspro_control.bin",
       "system": "doom",
       "required": false,
       "reason": "not_found",
@@ -46452,11 +46282,181 @@
       ]
     },
     {
+      "dest": "bios/prboom/sc55/scb55_rom1.bin",
+      "sha1": "0121321618792c9854753bcc4d0809431e56d1ae",
+      "sha256": "00df835d3f97fc8b0059db63f36d608eec2bfd1f51ad54eb5af52c868c1111b1",
+      "size": 32768,
+      "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
       "dest": "bios/prboom/sc55/scb55_rom2.bin",
       "sha1": "84d063df8afd13b88498eafb96c7346049d379bc",
       "sha256": "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213",
       "size": 262144,
       "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc55/rlp3237_waverom1.bin",
+      "sha1": "2531afe724f37f92f935dd37108ae072cdc9babf",
+      "sha256": "dae2a8bc0fd3bcaf3f5e3ab6c4c6fd30e2663bf26ca17afe52924874c0afc4e2",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/RLP-3237-v2.01/rlp3237_waverom1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_control.bin",
+      "sha1": "6d06f00a1f8195a76b3af600ca708003f9a3abdc",
+      "sha256": "efcdbe43f5810d34cb774edfdd4e785a7ce77f5646e94addcf2ee5a217e53234",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/vegspro_control.bin",
+      "sha1": "c13c49eee69987fa8516cd6f25242427d7d29883",
+      "sha256": "ce02abff103b7226d748a5a12e3d81bfc7723cf9819b650dadca7c3583e3e3b7",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/VE-GSPro/vegspro_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_r01567167.bin",
+      "sha1": "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9",
+      "sha256": "3c6a96298e0de126c885f7111c62c8cce6afe8e446d86f5d57624c9540506212",
+      "size": 8388608,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_r01567178.bin",
+      "sha1": "78b37ce0e735ad2c3e51338e74219a103d7fadba",
+      "sha256": "42bcbba9506a667c26bed3ed02afb1f0c1d2c1a132af3f11ab439fd28aa16ae6",
+      "size": 8388608,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_r01233667.bin",
+      "sha1": "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b",
+      "sha256": "db40d8624fceec5af4883dd2ff93c9a47acfdb3b7aed677a2eddb046db3a2a03",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01233667.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_r01567167_1.bin",
+      "sha1": "1af429154193dfcda17d609fd73719750c133220",
+      "sha256": "9bcb62c0c403ec3450d8484efa7e7652b8ecb8e9cf3823bbe3d194024f7c3e74",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_r01567167_2.bin",
+      "sha1": "5a453a1bd93d1ddee7cc809430768d4a08739d2b",
+      "sha256": "e682f1060031be78f99fbc9d8a691468d3a3b4e308e3c8387da9ed95b90bb3e9",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_r01567178_1.bin",
+      "sha1": "78b17450d969c23fba5e9e3f8e4cbc4178096674",
+      "sha256": "13363196b36aeb6c09116ad773b5088956940f1a070dea6cd2410d4dc6effafe",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_1.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88pro_r01567178_2.bin",
+      "sha1": "a6b29144b165248162bef8ba4cded49efa4f5b90",
+      "sha256": "b4988f077d2f1a1a560b73e120d7e1f879a949906443ea385a80bba1cca5921f",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_2.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88vl_control.bin",
+      "sha1": "60fd46e2f54b91bf08fb5773775e1ff0da293f99",
+      "sha256": "35b10ac47580cf377ce86e785de945b6f17de456e975a66575b087ce9ae6f750",
+      "size": 524288,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88VL/sc88vl_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88_control.bin",
+      "sha1": "3bc9a68703bd09459283b6b45d01d08feaffb744",
+      "sha256": "875f561d009fba79296c745b02a83df91105346e292f575d16cf484a17b85be8",
+      "size": 524288,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_control.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88_ic325.bin",
+      "sha1": "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65",
+      "sha256": "4d8fbb7f089e500a5cdefcc45caaeeca3434eb2c67a3754b7a22d4b097e771e7",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic325.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88_ic326.bin",
+      "sha1": "ac95c26c46c40aacb944f5d45634c93bee9e6d90",
+      "sha256": "c36f96c4a17a17eba668958efa95382c90f375b32fad28b7519a2f66c965debd",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic326.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88_ic327.bin",
+      "sha1": "d88bf13c3d74097991b783295d95ccfae2c9282d",
+      "sha256": "be62816e655cf71244f7b06cbc06279ae424ba079a582b883c8840720e356d1e",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic327.bin",
+      "cores": [
+        "prboom"
+      ]
+    },
+    {
+      "dest": "bios/prboom/sc88/sc88_ic328.bin",
+      "sha1": "03e70ae2efd190f41af24be01b1abaa84bfa93d9",
+      "sha256": "cd2ba0643fe22fcd5bb8121f27220f29966f146217fcda3bf206b9d80a26d86d",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic328.bin",
       "cores": [
         "prboom"
       ]

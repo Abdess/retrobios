@@ -19799,16 +19799,6 @@
    "sha256": "cadfb653e20289d260b3c0c8a2db3f83ce24cee95ba9db1dcc5ef43911eac478",
    "size": 350615
   },
-  "eaa7b491d412c735a03952405a1112c079948950": {
-   "crc32": "d3078160",
-   "left": "2026-10-20",
-   "md5": "c3b8d740e5d0260ebc35ff9f28d81cd0",
-   "name": "rom.bin",
-   "path": "bios/Commander X16/rom.bin",
-   "sha256": "b81654cc8c87ed96e3ffc7c8e7c312c9f3b7b870c7bb34de61e61eac931b819a",
-   "size": 262144,
-   "successor": "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
-  },
   "eab2eab803d8ec717b55a915de3bcb931b410a2f": {
    "crc32": "24c3b2f0",
    "left": "2026-10-20",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T20:31:48Z",
-  "total_files": 23170,
-  "total_size": 18349245890,
+  "generated_at": "2026-12-31T22:30:06Z",
+  "total_files": 23220,
+  "total_size": 20190537587,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -33010,6 +33010,16 @@
       "crc32": "8bcf073d",
       "adler32": "eb96caab"
     },
+    "fbec8cd4ef8ac7d4526b17758b3da05520e6190e": {
+      "path": "bios/BBK/7980/bbkemu/7980/nand.bin",
+      "name": "nand.bin",
+      "size": 69206016,
+      "sha1": "fbec8cd4ef8ac7d4526b17758b3da05520e6190e",
+      "md5": "489e40c2ff551cb2f533bcc04188d252",
+      "sha256": "fbdc68f9d620ff0f23de57e204764a28a89184918a76a5ac05dc22f335182674",
+      "crc32": "5368b45a",
+      "adler32": "8bdd6d3c"
+    },
     "d2d35142195b341903227c56735748df861029c8": {
       "path": "bios/BBK/7980/bbkemu/7980/nor.bin",
       "name": "nor.bin",
@@ -33020,6 +33030,26 @@
       "crc32": "b1939581",
       "adler32": "9c347379"
     },
+    "d2df6a599b4607a619806c28a5afd597a269045d": {
+      "path": "bios/BBK/9288/bbkemu/9288/nand.bin",
+      "name": "nand.bin",
+      "size": 276824064,
+      "sha1": "d2df6a599b4607a619806c28a5afd597a269045d",
+      "md5": "47b7f8936ae161c9f4a89c5791043199",
+      "sha256": "a5ca863ed3f0291b94ee680574630be1e45a8be46d83b4ca9638e3ca17d1c173",
+      "crc32": "62c8abed",
+      "adler32": "591a0a48"
+    },
+    "4f08cdf4f110b740fd60d07535770dc4e84af85f": {
+      "path": "bios/BBK/9288S/bbkemu/9288S/nand.bin",
+      "name": "nand.bin",
+      "size": 276824064,
+      "sha1": "4f08cdf4f110b740fd60d07535770dc4e84af85f",
+      "md5": "f5ad5731a64a44f6ff79d32bf954cd1f",
+      "sha256": "3c22a6a016edd341b7337419981a17a6f350fe7d40697d8429483d0a56cad796",
+      "crc32": "73776720",
+      "adler32": "3bf5f3cf"
+    },
     "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77": {
       "path": "bios/BBK/9288T/bbkemu/9288T/nand.bin",
       "name": "nand.bin",
@@ -33029,6 +33059,36 @@
       "sha256": "e1c8fb5632744d911091f1fd21e77e9484310c792a4d5a08c6d3c2f2b75c76e1",
       "crc32": "e7cd373a",
       "adler32": "b43dd434"
+    },
+    "16f5a3db4f4404a78dfd75a3e4d880d194577d09": {
+      "path": "bios/BBK/9588/bbkemu/9588/nand.bin",
+      "name": "nand.bin",
+      "size": 553648128,
+      "sha1": "16f5a3db4f4404a78dfd75a3e4d880d194577d09",
+      "md5": "7ccd797ae35f22d748f6a951b8b89e6d",
+      "sha256": "f5fe5ab93c3f6198faa0b4e64bbb230a1616009a7508772d73313979c132d4c0",
+      "crc32": "c631959e",
+      "adler32": "950f1874"
+    },
+    "cd37c4624c40047ece906c17b68b4d8910c0699d": {
+      "path": "bios/BBK/9688/bbkemu/9688/kernel.bin",
+      "name": "kernel.bin",
+      "size": 4872632,
+      "sha1": "cd37c4624c40047ece906c17b68b4d8910c0699d",
+      "md5": "b10fecfff630cd07c7676840a2e12172",
+      "sha256": "7ec707b69a1f4fa7016856b2eba6900412d02d7daefc8b4d11654c63731abca0",
+      "crc32": "77bb2341",
+      "adler32": "6976bbf7"
+    },
+    "f16ab182e4848cc2b7e51e767a586e1330141d64": {
+      "path": "bios/BBK/9688/bbkemu/9688/nand.bin",
+      "name": "nand.bin",
+      "size": 553648128,
+      "sha1": "f16ab182e4848cc2b7e51e767a586e1330141d64",
+      "md5": "29d7fb68b2bd094e8c7e10701c47cc94",
+      "sha256": "104765079e97c3ffb115b73d8891c5ef33d95e83ccf461ee94cd2c5b43544eec",
+      "crc32": "0e79b3a9",
+      "adler32": "df673752"
     },
     "062067e6d661c3d3e10d910435be4a59db1bee9f": {
       "path": "bios/BBK/A4980/bbkemu/4980/8.BIN",
@@ -33109,6 +33169,66 @@
       "sha256": "7663735609c416025b2738c80cedaf11528ff8cb5a7c74c7c31c1f46e43e9caf",
       "crc32": "95ec0f62",
       "adler32": "41afe7ea"
+    },
+    "620a84a8285d091e6ecb5705bc75962626c06c16": {
+      "path": "bios/BBK/T800/bbkemu/T800/sec0_kernel.bin",
+      "name": "sec0_kernel.bin",
+      "size": 6446592,
+      "sha1": "620a84a8285d091e6ecb5705bc75962626c06c16",
+      "md5": "70c40c7b9bb1e267591ff5c339189295",
+      "sha256": "fe2fa5b2d8f88aaed1b6ca570ea4bcc7870f39eb0aea1c5743bffe4373a74590",
+      "crc32": "04383748",
+      "adler32": "b05c25ec"
+    },
+    "6ea9c22bb97702555dcefa6897ef1d6375ffe246": {
+      "path": "bios/BBK/T800/bbkemu/T800/sec1_mplayer.bin",
+      "name": "sec1_mplayer.bin",
+      "size": 3153920,
+      "sha1": "6ea9c22bb97702555dcefa6897ef1d6375ffe246",
+      "md5": "6b5a6c42a91d264150ab1e69939ee98d",
+      "sha256": "084f972f14a52d396d28581e5ecbaeeb592d161a3b37eb34641714992b7bf481",
+      "crc32": "fb2c59af",
+      "adler32": "b0973605"
+    },
+    "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92": {
+      "path": "bios/BBK/T800/bbkemu/T800/sec2_engine.bin",
+      "name": "sec2_engine.bin",
+      "size": 1884160,
+      "sha1": "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92",
+      "md5": "4a53f28010372afa8dfddc3630799382",
+      "sha256": "293c63e0d71a459786b41c11cb924042b61f37961bbd6481931a86a470aa9f52",
+      "crc32": "56333e7b",
+      "adler32": "06fee559"
+    },
+    "b49e9ac93c6aecb2f02825b874341f48c88354ff": {
+      "path": "bios/BBK/T900/bbkemu/T900/sec0_kernel.bin",
+      "name": "sec0_kernel.bin",
+      "size": 6757888,
+      "sha1": "b49e9ac93c6aecb2f02825b874341f48c88354ff",
+      "md5": "6dc22095dd9fc5a4d7bc83b1672ccef8",
+      "sha256": "4d6fe7a3b1ed48dc94218284be879acdaa15ed657f5a895929b837517c25fae7",
+      "crc32": "bc4dacbf",
+      "adler32": "28233d25"
+    },
+    "b8cd913533560a8f01c4fbfba8e0bd35f9a65258": {
+      "path": "bios/BBK/T900/bbkemu/T900/sec1_mplayer.bin",
+      "name": "sec1_mplayer.bin",
+      "size": 3170304,
+      "sha1": "b8cd913533560a8f01c4fbfba8e0bd35f9a65258",
+      "md5": "f9b03e13092ddae6739382cdd29b9100",
+      "sha256": "3660fe8151a81305e9e5f342ece9127641bb3ccf5b8f185aba29b93f8889baae",
+      "crc32": "e86a3608",
+      "adler32": "9e58b32f"
+    },
+    "7dbad746e6164cc244d74adb46f613a84d95944f": {
+      "path": "bios/BBK/T900/bbkemu/T900/sec2_engine.bin",
+      "name": "sec2_engine.bin",
+      "size": 1884160,
+      "sha1": "7dbad746e6164cc244d74adb46f613a84d95944f",
+      "md5": "d153526f613d5b2ac06af5097a98211b",
+      "sha256": "73069d955840213bca15b2c065a4167f9c091afec487a859df27e2d3e7bc779d",
+      "crc32": "56dec77c",
+      "adler32": "858ad718"
     },
     "b902c941997c9d150a560435bf517c6a28137ecc": {
       "path": "bios/Bally/Astrocade/astro.bin",
@@ -47790,6 +47910,57 @@
         }
       }
     },
+    "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c": {
+      "path": "bios/Fujitsu/FM-7/KANJI.ROM",
+      "name": "KANJI.ROM",
+      "size": 131072,
+      "sha1": "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c",
+      "md5": "3b1bba7279ea756b10968a12616c8008",
+      "sha256": "2afe7696bf7c3c7f5eae08706d8e41c025422869d20695c4a6fc46e38728a888",
+      "crc32": "fe8f63b0",
+      "adler32": "d27e77a6",
+      "provenance": {
+        "no-intro": {
+          "dat": "Fujitsu - FM-7 (Bitstream)",
+          "name": "KANJI.rom",
+          "description": "[BIOS] FM77AV (Japan)"
+        }
+      }
+    },
+    "bf52d22b119d54410dad4949b0687bb0edf3e143": {
+      "path": "bios/Fujitsu/FM-7/KANJI1.ROM",
+      "name": "KANJI1.ROM",
+      "size": 131072,
+      "sha1": "bf52d22b119d54410dad4949b0687bb0edf3e143",
+      "md5": "a330817f8f7ced752a7bcc8dfba8fd2e",
+      "sha256": "0e29081101ae17f78e02914d08a1ab5e0f03324cf4f7e0924d4059d1c7e8476e",
+      "crc32": "62402ac9",
+      "adler32": "ab4aff40",
+      "provenance": {
+        "no-intro": {
+          "dat": "Fujitsu - FM-7 (Bitstream)",
+          "name": "KANJI1.rom",
+          "description": "[BIOS] FM77AV40EX (Japan)"
+        }
+      }
+    },
+    "ebfdc43c38e1380709ed08575c346b2467ad1592": {
+      "path": "bios/Fujitsu/FM-7/KANJI2.ROM",
+      "name": "KANJI2.ROM",
+      "size": 131072,
+      "sha1": "ebfdc43c38e1380709ed08575c346b2467ad1592",
+      "md5": "e6d19021a8df5e4d63dfd89533d29b9c",
+      "sha256": "bad7101cb545ad12e56b1b612603d99b4b43bc79d11537edfd6b6729ff2acf61",
+      "crc32": "38644251",
+      "adler32": "e86ec1c0",
+      "provenance": {
+        "no-intro": {
+          "dat": "Fujitsu - FM-7 (Bitstream)",
+          "name": "KANJI2.rom",
+          "description": "[BIOS] FM77AV40SX (Japan)"
+        }
+      }
+    },
     "8ab466b1546d023ba54987790a79e9815d2b7bb2": {
       "path": "bios/Fujitsu/FM-7/SUBSYSCG.ROM",
       "name": "SUBSYSCG.ROM",
@@ -47858,23 +48029,6 @@
         }
       }
     },
-    "bf52d22b119d54410dad4949b0687bb0edf3e143": {
-      "path": "bios/Fujitsu/FM-7/boot.rom",
-      "name": "boot.rom",
-      "size": 131072,
-      "sha1": "bf52d22b119d54410dad4949b0687bb0edf3e143",
-      "md5": "a330817f8f7ced752a7bcc8dfba8fd2e",
-      "sha256": "0e29081101ae17f78e02914d08a1ab5e0f03324cf4f7e0924d4059d1c7e8476e",
-      "crc32": "62402ac9",
-      "adler32": "ab4aff40",
-      "provenance": {
-        "no-intro": {
-          "dat": "Fujitsu - FM-7 (Bitstream)",
-          "name": "KANJI1.rom",
-          "description": "[BIOS] FM77AV40EX (Japan)"
-        }
-      }
-    },
     "4b83eee68a785290eaa9f6ba05a9c403d01a4479": {
       "path": "bios/Fujitsu/FM-7/boot1.rom",
       "name": "boot1.rom",
@@ -47934,6 +48088,74 @@
       "sha256": "2dfc6636c84da5eeed5e65de99c8fa025b43ce3571edd9731f5f7c1b75919cb1",
       "crc32": "3bfa43cf",
       "adler32": "4bea499b"
+    },
+    "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d": {
+      "path": "bios/Fujitsu/FM-8/bootbas8.rom",
+      "name": "bootbas8.rom",
+      "size": 512,
+      "sha1": "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d",
+      "md5": "c5268e78213ee7de54bb9794e42cbcc3",
+      "sha256": "937b158b3e615595bc8ed268ab3af5b8e39335070fb4ce3ca83d7a6e8b505717",
+      "crc32": "8260267a",
+      "adler32": "3ccbe097",
+      "provenance": {
+        "no-intro": {
+          "dat": "Fujitsu - FM-7 (Bitstream)",
+          "name": "bootbas8.rom",
+          "description": "[BIOS] FM-8 (Japan)"
+        }
+      }
+    },
+    "966538fa92c32fc15034576dc480cfa4a339384d": {
+      "path": "bios/Fujitsu/FM-8/bootdos8.rom",
+      "name": "bootdos8.rom",
+      "size": 512,
+      "sha1": "966538fa92c32fc15034576dc480cfa4a339384d",
+      "md5": "45822d870bcef58aeef0576dd57f6fec",
+      "sha256": "f9fdcab0e643f43b862a9269303be128ef7a0510d7c0cf83ca691cd4906df3f5",
+      "crc32": "1ed5a506",
+      "adler32": "8d00db9b",
+      "provenance": {
+        "no-intro": {
+          "dat": "Fujitsu - FM-7 (Bitstream)",
+          "name": "bootdos8.rom",
+          "description": "[BIOS] FM-8 (Japan)"
+        }
+      }
+    },
+    "f3fa8a6adb07224ad2a1def77d5dae9662de0867": {
+      "path": "bios/Fujitsu/FM-8/fbasic10.rom",
+      "name": "fbasic10.rom",
+      "size": 31744,
+      "sha1": "f3fa8a6adb07224ad2a1def77d5dae9662de0867",
+      "md5": "458b652ebe0861b36c977ff19b668fbc",
+      "sha256": "5f2e6dc2c17262f05aaae5d2569fee366f5a41a866535306a7830caacc52329a",
+      "crc32": "e80ed96c",
+      "adler32": "bab14c2b",
+      "provenance": {
+        "no-intro": {
+          "dat": "Fujitsu - FM-7 (Bitstream)",
+          "name": "fbasic10.rom",
+          "description": "[BIOS] FM-8 (Japan)"
+        }
+      }
+    },
+    "9c52052087bf3a41b83d437a51d89b9fcfec2515": {
+      "path": "bios/Fujitsu/FM-8/subsys_8.rom",
+      "name": "subsys_8.rom",
+      "size": 10240,
+      "sha1": "9c52052087bf3a41b83d437a51d89b9fcfec2515",
+      "md5": "b612bc76e7ff2ba70d8517c6373c58bd",
+      "sha256": "828536b5ffa6cb0fa6cdfe7a568770aa7d772ef59bc42d3294752615b7ec5c99",
+      "crc32": "979f9046",
+      "adler32": "952cca8e",
+      "provenance": {
+        "no-intro": {
+          "dat": "Fujitsu - FM-7 (Bitstream)",
+          "name": "subsys_8.rom",
+          "description": "[BIOS] FM-8 (Japan)"
+        }
+      }
     },
     "e6fb1ead1fc6c051876f3a6ec0f68a1af6688e7d": {
       "path": "bios/Funtech/Super A'Can/.variants/supracan.zip.8f63cc8c",
@@ -143432,6 +143654,16 @@
       "crc32": "1eed61f5",
       "adler32": "aa1a13a9"
     },
+    "8967589220e49be664e6512c3d0f0de493a9ac96": {
+      "path": "bios/Nokia/N-Gage/.variants/SYM.ROM.27bddb55",
+      "name": "SYM.ROM",
+      "size": 19070976,
+      "sha1": "8967589220e49be664e6512c3d0f0de493a9ac96",
+      "md5": "27bddb5583e8905f54f679564bf45b00",
+      "sha256": "582a049f9e573c0245441ddb01bb5b3db76ede7677ec05cafc16f314a02ef6ef",
+      "crc32": "c801fd72",
+      "adler32": "5bddde43"
+    },
     "78879c4f6c83a6fbd9c5bc30d8de6ae50db8d898": {
       "path": "bios/Nokia/N-Gage/MiSTer/ngage/boot0.rom",
       "name": "boot0.rom",
@@ -197337,8 +197569,108 @@
       "crc32": "9489e5a8",
       "adler32": "0c2b972a"
     },
+    "621736fa22ae2661eff1a0a199f882733440a33c": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-Bold.ttf",
+      "name": "LiberationMono-Bold.ttf",
+      "size": 307996,
+      "sha1": "621736fa22ae2661eff1a0a199f882733440a33c",
+      "md5": "e52e17953632fd6f1da5e51c84a6dea7",
+      "sha256": "bd62a0672d0b9b6710b01df434c80ad54fa5f0835207eb7b17b7a761463067bb",
+      "crc32": "da53a43a",
+      "adler32": "24a3a0f7"
+    },
+    "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-BoldItalic.ttf",
+      "name": "LiberationMono-BoldItalic.ttf",
+      "size": 284068,
+      "sha1": "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba",
+      "md5": "00bed708fb7614c12c92cfd16f1fb7b8",
+      "sha256": "79451f3c09fe25116098853b7a2ca6e2436220ccc11af022979adbcf195be130",
+      "crc32": "cabc0a5e",
+      "adler32": "18c7d503"
+    },
+    "67ec8aefea86e24e6a875e9f5b78437e75edf9e8": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-Italic.ttf",
+      "name": "LiberationMono-Italic.ttf",
+      "size": 281536,
+      "sha1": "67ec8aefea86e24e6a875e9f5b78437e75edf9e8",
+      "md5": "fe762a65e22e23c935aff8eda38eaaf3",
+      "sha256": "605c01c711b44480a7508d349dfbf3264e81fa43d69e61cfa7d10b86e764c4d1",
+      "crc32": "490fc3f7",
+      "adler32": "3ffde940"
+    },
+    "6d137827a5b3b5b4ca2378642cdee0f65497ad0b": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationMono-Regular.ttf",
+      "name": "LiberationMono-Regular.ttf",
+      "size": 319508,
+      "sha1": "6d137827a5b3b5b4ca2378642cdee0f65497ad0b",
+      "md5": "e59b87dce1497a1ba08d472667722916",
+      "sha256": "f2b83c763e8afd21709333370bed4774337fae82267937e2b5aea7e2fbd922c1",
+      "crc32": "a17a14e8",
+      "adler32": "d1458458"
+    },
+    "d38816f0b2205dc619c061a60ef5f250b9bdf231": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-Bold.ttf",
+      "name": "LiberationSerif-Bold.ttf",
+      "size": 370096,
+      "sha1": "d38816f0b2205dc619c061a60ef5f250b9bdf231",
+      "md5": "184a866d565bae797baa39458fde7ac4",
+      "sha256": "d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce",
+      "crc32": "a5d5ea71",
+      "adler32": "ad9ccc82"
+    },
+    "7e9704cabad534e2a56b32bbbec89a8d7e4e138f": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-BoldItalic.ttf",
+      "name": "LiberationSerif-BoldItalic.ttf",
+      "size": 376772,
+      "sha1": "7e9704cabad534e2a56b32bbbec89a8d7e4e138f",
+      "md5": "23e615c7010f0ad9f1d2817009733cb9",
+      "sha256": "f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7",
+      "crc32": "0f23ec0d",
+      "adler32": "e7806008"
+    },
+    "c5f801425d1f93be54e31267813f4367755f096c": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-Italic.ttf",
+      "name": "LiberationSerif-Italic.ttf",
+      "size": 375632,
+      "sha1": "c5f801425d1f93be54e31267813f4367755f096c",
+      "md5": "31defdf69fc00c20b9caabe3e76d53e1",
+      "sha256": "0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e",
+      "crc32": "d2ca6cdf",
+      "adler32": "2cc945fb"
+    },
+    "e617879345422a0e204de4b1dff4a41103992d64": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/LiberationSerif-Regular.ttf",
+      "name": "LiberationSerif-Regular.ttf",
+      "size": 393576,
+      "sha1": "e617879345422a0e204de4b1dff4a41103992d64",
+      "md5": "732ab01395f607bf178d0f32d841cc71",
+      "sha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+      "crc32": "a872fada",
+      "adler32": "f2394089"
+    },
+    "a7a997c4c894d2cc691332e7232d909d4f08a552": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/NotoSansJP-Bold.otf",
+      "name": "NotoSansJP-Bold.otf",
+      "size": 4656448,
+      "sha1": "a7a997c4c894d2cc691332e7232d909d4f08a552",
+      "md5": "77921099a1d3fce6fb64a7b3b678b7dc",
+      "sha256": "1b0edfb500b73a4fa8a4fcaae1bbbd403994e08e73e3e0da37e70d3853f42c5f",
+      "crc32": "5b21101e",
+      "adler32": "1e8d8dc3"
+    },
+    "2a167a116b54ecd4f939e47d0ad78cb3402d938c": {
+      "path": "bios/Other/touchhle/touchHLE_fonts/NotoSansJP-Regular.otf",
+      "name": "NotoSansJP-Regular.otf",
+      "size": 4533028,
+      "sha1": "2a167a116b54ecd4f939e47d0ad78cb3402d938c",
+      "md5": "f82ef23cfbf8b46a234465b0151ee71f",
+      "sha256": "dff723ba59d57d136764a04b9b2d03205544f7cd785a711442d6d2d085ac5073",
+      "crc32": "c2e8c4bd",
+      "adler32": "64d76646"
+    },
     "5fcf5b992b1c67ebac71254a6b579adde9dae09f": {
-      "path": "bios/Other/x16emu/commanderx16/rom.bin",
+      "path": "bios/Other/x16emu/commanderx16/.variants/rom.bin.dba4bfb5",
       "name": "rom.bin",
       "size": 262144,
       "sha1": "5fcf5b992b1c67ebac71254a6b579adde9dae09f",
@@ -197346,6 +197678,16 @@
       "sha256": "c7c753adcdfbbfd4b2b58e0539ebccbb247a4bf44de924f63a410e383204cc51",
       "crc32": "ee25b0c7",
       "adler32": "03912888"
+    },
+    "eaa7b491d412c735a03952405a1112c079948950": {
+      "path": "bios/Other/x16emu/commanderx16/rom.bin",
+      "name": "rom.bin",
+      "size": 262144,
+      "sha1": "eaa7b491d412c735a03952405a1112c079948950",
+      "md5": "c3b8d740e5d0260ebc35ff9f28d81cd0",
+      "sha256": "b81654cc8c87ed96e3ffc7c8e7c312c9f3b7b870c7bb34de61e61eac931b819a",
+      "crc32": "d3078160",
+      "adler32": "fe1da357"
     },
     "a5e152373fa6cc91fa6953dee562ebce6868eb94": {
       "path": "bios/Other/xenia-edge/D3D12/D3D12Core.dll",
@@ -199425,6 +199767,16 @@
       "crc32": "3f9dc879",
       "adler32": "5fa46d00"
     },
+    "b805c73f41b1e787d9901ba68d422f449a1996eb": {
+      "path": "bios/RCA/Studio II/apollo80.zip",
+      "name": "apollo80.zip",
+      "size": 3261,
+      "sha1": "b805c73f41b1e787d9901ba68d422f449a1996eb",
+      "md5": "a1458d9b109e28a97d89c18dc6591933",
+      "sha256": "52a402032d67953e2dcf0ace6fff04322fbec312ea488e8981ee3b2aefa3f084",
+      "crc32": "6add1745",
+      "adler32": "5cf1f510"
+    },
     "f2650dacc9daab06b9fdf0e7748e977b2907010c": {
       "path": "bios/RCA/Studio II/boot0.rom",
       "name": "boot0.rom",
@@ -199518,6 +199870,16 @@
       "sha256": "6e0851cd82acea1d85f98fe39bcf393e6eb0a6de82819e951d8d535ddf3da85f",
       "crc32": "9389ea35",
       "adler32": "fa2e58f3"
+    },
+    "73d390bf7fc96220ea107f3e749af24728136064": {
+      "path": "bios/RCA/Studio II/visicom.zip",
+      "name": "visicom.zip",
+      "size": 2072,
+      "sha1": "73d390bf7fc96220ea107f3e749af24728136064",
+      "md5": "193dc54f927be876e53fbe7bb60cecc7",
+      "sha256": "e1356d0b19626f4c3f600acb4bc888002e23f3420359e002695ed0a15aa9c811",
+      "crc32": "159c2e96",
+      "adler32": "9ce4d0a0"
     },
     "4fd467afcb45c8b4cfd1eadac9372a819e35d46d": {
       "path": "bios/RPG Maker/easyrpg/easyrpg.soundfont",
@@ -225269,6 +225631,16 @@
       "crc32": "359edfb2",
       "adler32": "444166fa"
     },
+    "2531afe724f37f92f935dd37108ae072cdc9babf": {
+      "path": "bios/Roland/soundcanvas-roms/RLP-3237-v2.01/rlp3237_waverom1.bin",
+      "name": "rlp3237_waverom1.bin",
+      "size": 2097152,
+      "sha1": "2531afe724f37f92f935dd37108ae072cdc9babf",
+      "md5": "16c605f5c3e7c6870706b8b23dcca269",
+      "sha256": "dae2a8bc0fd3bcaf3f5e3ab6c4c6fd30e2663bf26ca17afe52924874c0afc4e2",
+      "crc32": "ece9c8b0",
+      "adler32": "a77d69e3"
+    },
     "e9e1bb1bc2691145ffe17f01a48d6614c9f22225": {
       "path": "bios/Roland/soundcanvas-roms/SC-155-v1.00-rev1/sc155_rom2.bin",
       "name": "sc155_rom2.bin",
@@ -225319,6 +225691,156 @@
       "crc32": "8f51dd3c",
       "adler32": "6e3ab23f"
     },
+    "3bc9a68703bd09459283b6b45d01d08feaffb744": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88/sc88_control.bin",
+      "name": "sc88_control.bin",
+      "size": 524288,
+      "sha1": "3bc9a68703bd09459283b6b45d01d08feaffb744",
+      "md5": "0ac771782ea58a53af590ebdf140d517",
+      "sha256": "875f561d009fba79296c745b02a83df91105346e292f575d16cf484a17b85be8",
+      "crc32": "979b6c09",
+      "adler32": "35ff4b4f"
+    },
+    "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic325.bin",
+      "name": "sc88_ic325.bin",
+      "size": 2097152,
+      "sha1": "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65",
+      "md5": "6a92b7de3ac7b8205d29ec4497644beb",
+      "sha256": "4d8fbb7f089e500a5cdefcc45caaeeca3434eb2c67a3754b7a22d4b097e771e7",
+      "crc32": "f9dd9e49",
+      "adler32": "f88b3e13"
+    },
+    "ac95c26c46c40aacb944f5d45634c93bee9e6d90": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic326.bin",
+      "name": "sc88_ic326.bin",
+      "size": 2097152,
+      "sha1": "ac95c26c46c40aacb944f5d45634c93bee9e6d90",
+      "md5": "d98f4b255d3a7dc830d92c71c25ce2eb",
+      "sha256": "c36f96c4a17a17eba668958efa95382c90f375b32fad28b7519a2f66c965debd",
+      "crc32": "05f939f2",
+      "adler32": "591bb965"
+    },
+    "d88bf13c3d74097991b783295d95ccfae2c9282d": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic327.bin",
+      "name": "sc88_ic327.bin",
+      "size": 2097152,
+      "sha1": "d88bf13c3d74097991b783295d95ccfae2c9282d",
+      "md5": "c05b103d4db110b3962431173cc72967",
+      "sha256": "be62816e655cf71244f7b06cbc06279ae424ba079a582b883c8840720e356d1e",
+      "crc32": "a6fc7393",
+      "adler32": "487e9fcd"
+    },
+    "03e70ae2efd190f41af24be01b1abaa84bfa93d9": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic328.bin",
+      "name": "sc88_ic328.bin",
+      "size": 2097152,
+      "sha1": "03e70ae2efd190f41af24be01b1abaa84bfa93d9",
+      "md5": "bccc26c34cac0d5509e8efb645043b5b",
+      "sha256": "cd2ba0643fe22fcd5bb8121f27220f29966f146217fcda3bf206b9d80a26d86d",
+      "crc32": "7bc514aa",
+      "adler32": "474c1028"
+    },
+    "6d06f00a1f8195a76b3af600ca708003f9a3abdc": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_control.bin",
+      "name": "sc88pro_control.bin",
+      "size": 1048576,
+      "sha1": "6d06f00a1f8195a76b3af600ca708003f9a3abdc",
+      "md5": "9d4c2f123b4451d8ee75c3b982760f28",
+      "sha256": "efcdbe43f5810d34cb774edfdd4e785a7ce77f5646e94addcf2ee5a217e53234",
+      "crc32": "820824d2",
+      "adler32": "091dafe6"
+    },
+    "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01233667.bin",
+      "name": "sc88pro_r01233667.bin",
+      "size": 4194304,
+      "sha1": "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b",
+      "md5": "48c3887c9a2a574b907242640fa0a320",
+      "sha256": "db40d8624fceec5af4883dd2ff93c9a47acfdb3b7aed677a2eddb046db3a2a03",
+      "crc32": "93541e95",
+      "adler32": "d754b0b7"
+    },
+    "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167.bin",
+      "name": "sc88pro_r01567167.bin",
+      "size": 8388608,
+      "sha1": "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9",
+      "md5": "bd33b20bb5e8f51e436e141f81a75c14",
+      "sha256": "3c6a96298e0de126c885f7111c62c8cce6afe8e446d86f5d57624c9540506212",
+      "crc32": "5754ee2e",
+      "adler32": "d249810b"
+    },
+    "1af429154193dfcda17d609fd73719750c133220": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_1.bin",
+      "name": "sc88pro_r01567167_1.bin",
+      "size": 4194304,
+      "sha1": "1af429154193dfcda17d609fd73719750c133220",
+      "md5": "decc8a499b69e68ee8b121d73410c36b",
+      "sha256": "9bcb62c0c403ec3450d8484efa7e7652b8ecb8e9cf3823bbe3d194024f7c3e74",
+      "crc32": "84dfea65",
+      "adler32": "88df3a97"
+    },
+    "5a453a1bd93d1ddee7cc809430768d4a08739d2b": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_2.bin",
+      "name": "sc88pro_r01567167_2.bin",
+      "size": 4194304,
+      "sha1": "5a453a1bd93d1ddee7cc809430768d4a08739d2b",
+      "md5": "69933f0a2a3f6f4ab53932f40ba63f74",
+      "sha256": "e682f1060031be78f99fbc9d8a691468d3a3b4e308e3c8387da9ed95b90bb3e9",
+      "crc32": "60210227",
+      "adler32": "8a064675"
+    },
+    "78b37ce0e735ad2c3e51338e74219a103d7fadba": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178.bin",
+      "name": "sc88pro_r01567178.bin",
+      "size": 8388608,
+      "sha1": "78b37ce0e735ad2c3e51338e74219a103d7fadba",
+      "md5": "125ea2056dc208f04a141b3dcdffdb1b",
+      "sha256": "42bcbba9506a667c26bed3ed02afb1f0c1d2c1a132af3f11ab439fd28aa16ae6",
+      "crc32": "e2b57861",
+      "adler32": "8037c2ad"
+    },
+    "78b17450d969c23fba5e9e3f8e4cbc4178096674": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_1.bin",
+      "name": "sc88pro_r01567178_1.bin",
+      "size": 4194304,
+      "sha1": "78b17450d969c23fba5e9e3f8e4cbc4178096674",
+      "md5": "bda725bd1cf8c3911f906314ca162bed",
+      "sha256": "13363196b36aeb6c09116ad773b5088956940f1a070dea6cd2410d4dc6effafe",
+      "crc32": "5f883ddd",
+      "adler32": "89c44caf"
+    },
+    "a6b29144b165248162bef8ba4cded49efa4f5b90": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_2.bin",
+      "name": "sc88pro_r01567178_2.bin",
+      "size": 4194304,
+      "sha1": "a6b29144b165248162bef8ba4cded49efa4f5b90",
+      "md5": "94e94038993600555b738e8ccc24d8b8",
+      "sha256": "b4988f077d2f1a1a560b73e120d7e1f879a949906443ea385a80bba1cca5921f",
+      "crc32": "ecb4dd39",
+      "adler32": "591375ff"
+    },
+    "60fd46e2f54b91bf08fb5773775e1ff0da293f99": {
+      "path": "bios/Roland/soundcanvas-roms/SC-88VL/sc88vl_control.bin",
+      "name": "sc88vl_control.bin",
+      "size": 524288,
+      "sha1": "60fd46e2f54b91bf08fb5773775e1ff0da293f99",
+      "md5": "25e016e93c8a44ba3c35584462b56d72",
+      "sha256": "35b10ac47580cf377ce86e785de945b6f17de456e975a66575b087ce9ae6f750",
+      "crc32": "7bed4fc5",
+      "adler32": "86575fda"
+    },
+    "0121321618792c9854753bcc4d0809431e56d1ae": {
+      "path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom1.bin",
+      "name": "scb55_rom1.bin",
+      "size": 32768,
+      "sha1": "0121321618792c9854753bcc4d0809431e56d1ae",
+      "md5": "31883de733ad34858bfd262b8fcf2fb6",
+      "sha256": "00df835d3f97fc8b0059db63f36d608eec2bfd1f51ad54eb5af52c868c1111b1",
+      "crc32": "d38da69c",
+      "adler32": "4cd30b3e"
+    },
     "84d063df8afd13b88498eafb96c7346049d379bc": {
       "path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom2.bin",
       "name": "scb55_rom2.bin",
@@ -225328,6 +225850,16 @@
       "sha256": "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213",
       "crc32": "a61270ca",
       "adler32": "214ef6d6"
+    },
+    "c13c49eee69987fa8516cd6f25242427d7d29883": {
+      "path": "bios/Roland/soundcanvas-roms/VE-GSPro/vegspro_control.bin",
+      "name": "vegspro_control.bin",
+      "size": 1048576,
+      "sha1": "c13c49eee69987fa8516cd6f25242427d7d29883",
+      "md5": "f836d9491075c28c1c0587d4876cec65",
+      "sha256": "ce02abff103b7226d748a5a12e3d81bfc7723cf9819b650dadca7c3583e3e3b7",
+      "crc32": "14514710",
+      "adler32": "7b21047b"
     },
     "675ea03634429c49fdeebf14849953bc1dd844aa": {
       "path": "bios/Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.00/sc55_rom1.bin",
@@ -236595,6 +237127,23 @@
         }
       }
     },
+    "42e7909e0198701102ec19b1bf66c240dd3fa8b3": {
+      "path": "bios/VTech/CreatiVision/saloram.rom",
+      "name": "saloram.rom",
+      "size": 16384,
+      "sha1": "42e7909e0198701102ec19b1bf66c240dd3fa8b3",
+      "md5": "e65f96e9ffef24b5215a2cd86d5c94b8",
+      "sha256": "7eca1ff6b1c87a91973b328ab209c98966a7e842cb6de3469bd64e90ddfb454e",
+      "crc32": "3662eb12",
+      "adler32": "60fbce20",
+      "provenance": {
+        "no-intro": {
+          "dat": "VTech - CreatiVision",
+          "name": "[BIOS] Salora Manager (Finland).rom",
+          "description": "[BIOS] Salora Manager (Finland)"
+        }
+      }
+    },
     "e43c9c1ac25aba224fac7cce0d5269346ad02a25": {
       "path": "bios/VTech/Laser 310/laser310.zip",
       "name": "laser310.zip",
@@ -240733,8 +241282,14 @@
       "e5ea0f216fb446f1c4a4f476bc5f03d4": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "ac6ca0f0ed42a1603dfd409c4bf8eb89": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "c4551d5effaed8f5658fc27e7b643441": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "489e40c2ff551cb2f533bcc04188d252": "fbec8cd4ef8ac7d4526b17758b3da05520e6190e",
       "0e0fe3b2d636696b975f52d8958d4df6": "d2d35142195b341903227c56735748df861029c8",
+      "47b7f8936ae161c9f4a89c5791043199": "d2df6a599b4607a619806c28a5afd597a269045d",
+      "f5ad5731a64a44f6ff79d32bf954cd1f": "4f08cdf4f110b740fd60d07535770dc4e84af85f",
       "f5e765fce7fa4d3f1f610e5c3cbdecc6": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
+      "7ccd797ae35f22d748f6a951b8b89e6d": "16f5a3db4f4404a78dfd75a3e4d880d194577d09",
+      "b10fecfff630cd07c7676840a2e12172": "cd37c4624c40047ece906c17b68b4d8910c0699d",
+      "29d7fb68b2bd094e8c7e10701c47cc94": "f16ab182e4848cc2b7e51e767a586e1330141d64",
       "ddfc001a6859d63ed46368ea7fe9f20c": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "72a16fd0d2453108321edc65cd347c77": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
       "77c0a8d135bd1abd68c04e0bfc7212b9": "60de772e8404daff0fa8f671b57d59a4bc321c59",
@@ -240743,6 +241298,12 @@
       "b6eafe59b04d9f46959695bd98f48828": "b98f29eb47dafd86171fa109b521049feea50b27",
       "f812738e5ae75de0f4faae78a3829866": "159b7e65f3f3dd67f435085be1e154316ba139e0",
       "ea26b08e67511a34460c103b8b669154": "dddb2d3b42e8d99911c6bfd523f0020a08f44f9d",
+      "70c40c7b9bb1e267591ff5c339189295": "620a84a8285d091e6ecb5705bc75962626c06c16",
+      "6b5a6c42a91d264150ab1e69939ee98d": "6ea9c22bb97702555dcefa6897ef1d6375ffe246",
+      "4a53f28010372afa8dfddc3630799382": "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92",
+      "6dc22095dd9fc5a4d7bc83b1672ccef8": "b49e9ac93c6aecb2f02825b874341f48c88354ff",
+      "f9b03e13092ddae6739382cdd29b9100": "b8cd913533560a8f01c4fbfba8e0bd35f9a65258",
+      "d153526f613d5b2ac06af5097a98211b": "7dbad746e6164cc244d74adb46f613a84d95944f",
       "7d25a26e5c4841b364cfe6b1735eaf03": "b902c941997c9d150a560435bf517c6a28137ecc",
       "f58a3823ab308ef0a02b498d126e5d96": "8641b09be090c0dc45f4ee5459fec3cc6fb9d78e",
       "f313610ff87d27a8859950a497c5dc33": "b3a26e21574395a279a37922238802b349c303b7",
@@ -242083,17 +242644,23 @@
       "7c4fe9a0564bc636c0393deb1d19e10d": "a1304457eeb400b4edd3c20af948d66a04df255e",
       "71c96a45b78e88a39cb94c1aabd23d8a": "8d5f0cfe7e0d39bf2ab7e4c798a13004769c28b2",
       "e0f4c0ebee60aee83e863826e59ae1de": "b65987e98a9564a82c85eadb86f0204eee5a5c93",
+      "3b1bba7279ea756b10968a12616c8008": "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c",
+      "a330817f8f7ced752a7bcc8dfba8fd2e": "bf52d22b119d54410dad4949b0687bb0edf3e143",
+      "e6d19021a8df5e4d63dfd89533d29b9c": "ebfdc43c38e1380709ed08575c346b2467ad1592",
       "7db27dede3e358017d518101850bccfa": "8ab466b1546d023ba54987790a79e9815d2b7bb2",
       "ae945a6dfb642b0a5d0529737e8ee5cd": "038cb0b42aee9e933b20fccd6f19942e2f476c83",
       "fb83a1a9725c8432acef0c3ce89492e3": "0305bdd44e7d9b7b6a17675aff0a3330a08d21a8",
       "d19ed5923aaae2ec43dffe7a0daa80cb": "50b7283db6fe1342c6063fc94046283f4feddc1c",
-      "a330817f8f7ced752a7bcc8dfba8fd2e": "bf52d22b119d54410dad4949b0687bb0edf3e143",
       "ca6ec60febc9003eb079923bea694d02": "4b83eee68a785290eaa9f6ba05a9c403d01a4479",
       "b56fa2df7681a97190804f67f3e6900b": "bb36a2980975f6c469a861d64dbfdaacbf8c7f00",
       "ae1d7fe1584e95e80b0c1d848cbc30cd": "1c29ba16151255cd916f49ea25570956f1353b71",
       "e55ddfd7108ef3ef24a00d7cf3dc443d": "2f3cafff685153a7222fc7619202637fed56e2eb",
       "6233f2d067d775cd7a5951e7f56044c7": "85c43404f3f701e87f5c3b30bb2624465feb537c",
       "58f696bffef634819e0769a5c6e7c95f": "ab06b4ce5ab88da51a6d0223dfcf7402e83cf965",
+      "c5268e78213ee7de54bb9794e42cbcc3": "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d",
+      "45822d870bcef58aeef0576dd57f6fec": "966538fa92c32fc15034576dc480cfa4a339384d",
+      "458b652ebe0861b36c977ff19b668fbc": "f3fa8a6adb07224ad2a1def77d5dae9662de0867",
+      "b612bc76e7ff2ba70d8517c6373c58bd": "9c52052087bf3a41b83d437a51d89b9fcfec2515",
       "8f63cc8c8b03f3dc4e773c22b191742f": "e6fb1ead1fc6c051876f3a6ec0f68a1af6688e7d",
       "53c4343e062bb3b337370bbb58e64d16": "a8e75633662978d0a885f16a4ed0f898f278a10a",
       "c5bab9c8148578cda8a7bc6098e7fb52": "8bf17bf311afeb9974bee058ba63eef5e8b6f5c1",
@@ -251501,6 +252068,7 @@
       "bf8fbf9a200affc4428bf4fc2bb22b67": "8ec796192ebc710f23ab6bd55453cae523b70444",
       "3b6cd137d963bfc996d0b3dd38a5a130": "d08ffcf19945b63c7baf35d9965a9cd6bf61332b",
       "6924e3c6a145f16d4383253048ea0f9c": "cd34a0ee9b7a8cbb9c9eae34739704a9dd4dd413",
+      "27bddb5583e8905f54f679564bf45b00": "8967589220e49be664e6512c3d0f0de493a9ac96",
       "c625bd182f195baf81e7edc84c20b78e": "78879c4f6c83a6fbd9c5bc30d8de6ae50db8d898",
       "b33e47f0c12c9dd27a0db888221bba62": "3884df98c9f85e4aea8e4f1d459f8987c156fc79",
       "88ef50f2ab5a08727303a716f2f170f8": "9fd6364bff02167db339e1d89ec0cade5de4e48e",
@@ -256888,7 +257456,18 @@
       "a10001250bba63ee09abc0b9e545f2bf": "09de0c832fdf8ad2db9a62c0c2c4bb5b2a746fda",
       "ef00c2f8b623b2cc9189afefca3615fd": "aa56e03c13ff0bd4f6404106c9f1488b33bf4cd9",
       "2cc415ce59f0b08586cb366df3224b11": "b623379d6059cd877c6734fb289f59493b99fbea",
+      "e52e17953632fd6f1da5e51c84a6dea7": "621736fa22ae2661eff1a0a199f882733440a33c",
+      "00bed708fb7614c12c92cfd16f1fb7b8": "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba",
+      "fe762a65e22e23c935aff8eda38eaaf3": "67ec8aefea86e24e6a875e9f5b78437e75edf9e8",
+      "e59b87dce1497a1ba08d472667722916": "6d137827a5b3b5b4ca2378642cdee0f65497ad0b",
+      "184a866d565bae797baa39458fde7ac4": "d38816f0b2205dc619c061a60ef5f250b9bdf231",
+      "23e615c7010f0ad9f1d2817009733cb9": "7e9704cabad534e2a56b32bbbec89a8d7e4e138f",
+      "31defdf69fc00c20b9caabe3e76d53e1": "c5f801425d1f93be54e31267813f4367755f096c",
+      "732ab01395f607bf178d0f32d841cc71": "e617879345422a0e204de4b1dff4a41103992d64",
+      "77921099a1d3fce6fb64a7b3b678b7dc": "a7a997c4c894d2cc691332e7232d909d4f08a552",
+      "f82ef23cfbf8b46a234465b0151ee71f": "2a167a116b54ecd4f939e47d0ad78cb3402d938c",
       "dba4bfb52a65901682a505f56bf5f921": "5fcf5b992b1c67ebac71254a6b579adde9dae09f",
+      "c3b8d740e5d0260ebc35ff9f28d81cd0": "eaa7b491d412c735a03952405a1112c079948950",
       "de8cf43e4ed5c8c7f9111414f508b268": "a5e152373fa6cc91fa6953dee562ebce6868eb94",
       "d3d5beb92a7b1c711dbdc83a92639099": "c6efd59349c430969f68fbeb86fa5328e96dc08b",
       "46075cd0c8c4a477081d2b302d42a257": "284743af8343e7b512b2c442c3d32b23e5112ee0",
@@ -257087,6 +257666,7 @@
       "0590cecd0fe4fb3ba50e20762b70baa6": "8aa634c239004ff041c9adbf9144bd315ab5fc77",
       "1700849a3e2c06d5fc816ebd011ce579": "91f126c0bedea2aa5760b15f4dc67f3eeb384f89",
       "48072e406c9a40057f220ebc00a72c46": "443f8706adbda72082dd756b330798491dd38152",
+      "a1458d9b109e28a97d89c18dc6591933": "b805c73f41b1e787d9901ba68d422f449a1996eb",
       "b37205bf19b197682f00619d05da194b": "f2650dacc9daab06b9fdf0e7748e977b2907010c",
       "a6b94e449bc9ec58a30e1f75d590c558": "18b3849dacef6f6fb498d5d6d1f4329bdb08b833",
       "849a484aa4b2784ece5c35c39d9d51a8": "4d5552345dc5d0c51769b36d20895c3bfcebeed5",
@@ -257094,6 +257674,7 @@
       "9f037435b6721be9ee91dc93293e52ce": "64e51bd50d7016665feb97866d66dee0af1613b5",
       "000d3330df9fcf05a009fd428efecdce": "1491a958d184d3090d109b0f03f9f84f301e440b",
       "5301b1532951dce41acb6c516e2bb959": "e65ffcff94b6bb484639de463c3dfc350dca0cc5",
+      "193dc54f927be876e53fbe7bb60cecc7": "73d390bf7fc96220ea107f3e749af24728136064",
       "af289497caf8c76d97fdc67ec8409f05": "4fd467afcb45c8b4cfd1eadac9372a819e35d46d",
       "9493d6b56ea221849ffa79ddc29a3263": "7b84a9fd52eefc0ea44d8a087ea3d20141868bcb",
       "e70fea6362c18f0dfd4e968a3d254cd9": "d0904f704e9a0c79045d3e655e4d2f39feb12bba",
@@ -259669,12 +260250,29 @@
       "cfbd838e3fe6bcfb92f2587fafee048e": "8f744c7b9eadd4056f4611c9f703f7d6bdcbbd62",
       "1e8c539412480c3c261d82e049a8bb10": "891cf2ac5ca64f453b370b9076f9fb2b4ebc5dcf",
       "fb28743cef3fa73542554f68a8e2297f": "49f38f181b444fc39ad86c4ddab3b25bf839d0b4",
+      "16c605f5c3e7c6870706b8b23dcca269": "2531afe724f37f92f935dd37108ae072cdc9babf",
       "5c7c6ab34ef6da079b05a36fd23c9c91": "e9e1bb1bc2691145ffe17f01a48d6614c9f22225",
       "b301bfdaac9650ac97322f533396fdfb": "1af0102664883ce17ea3a978e5a9a7113c040542",
       "c0f0c8c2ffcfaf9a56c7e0d2dd440857": "6bc23a354ecd2e61c705b6191b49196db35f3d2d",
       "4ca058f7db05f51e97bb30a162e9610a": "b91bb1d9dccffe831b7cfde7800a3fe32b2fbda6",
       "fe2ba2027fa06dca43f2379f18b24a4d": "950f2ae1c2f44e8d92f4f267bac09565a17e540c",
+      "0ac771782ea58a53af590ebdf140d517": "3bc9a68703bd09459283b6b45d01d08feaffb744",
+      "6a92b7de3ac7b8205d29ec4497644beb": "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65",
+      "d98f4b255d3a7dc830d92c71c25ce2eb": "ac95c26c46c40aacb944f5d45634c93bee9e6d90",
+      "c05b103d4db110b3962431173cc72967": "d88bf13c3d74097991b783295d95ccfae2c9282d",
+      "bccc26c34cac0d5509e8efb645043b5b": "03e70ae2efd190f41af24be01b1abaa84bfa93d9",
+      "9d4c2f123b4451d8ee75c3b982760f28": "6d06f00a1f8195a76b3af600ca708003f9a3abdc",
+      "48c3887c9a2a574b907242640fa0a320": "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b",
+      "bd33b20bb5e8f51e436e141f81a75c14": "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9",
+      "decc8a499b69e68ee8b121d73410c36b": "1af429154193dfcda17d609fd73719750c133220",
+      "69933f0a2a3f6f4ab53932f40ba63f74": "5a453a1bd93d1ddee7cc809430768d4a08739d2b",
+      "125ea2056dc208f04a141b3dcdffdb1b": "78b37ce0e735ad2c3e51338e74219a103d7fadba",
+      "bda725bd1cf8c3911f906314ca162bed": "78b17450d969c23fba5e9e3f8e4cbc4178096674",
+      "94e94038993600555b738e8ccc24d8b8": "a6b29144b165248162bef8ba4cded49efa4f5b90",
+      "25e016e93c8a44ba3c35584462b56d72": "60fd46e2f54b91bf08fb5773775e1ff0da293f99",
+      "31883de733ad34858bfd262b8fcf2fb6": "0121321618792c9854753bcc4d0809431e56d1ae",
       "89d8263a413326249c042da8bcd0fda1": "84d063df8afd13b88498eafb96c7346049d379bc",
+      "f836d9491075c28c1c0587d4876cec65": "c13c49eee69987fa8516cd6f25242427d7d29883",
       "c4e923344906aa630ab1b950720db386": "675ea03634429c49fdeebf14849953bc1dd844aa",
       "7e90b34c777e2c5e1277ae559d959c26": "f7f8ac018d24be8de6cc37ed4a3b3bfc0953510a",
       "5f40d5297f47358ddea43b8d225874cc": "8cc3c0d7ec0993df81d4ca1970e01a4b0d8d3775",
@@ -260545,6 +261143,7 @@
       "3b1ef759d8e3fb4071582efd33dd05f9": "5ac620c529e4965efb5560fe824854a44c983757",
       "a06555f83b247e342d74bf5ce27c133c": "887bde265f0567db6b210721f568ec9ebf42a8a2",
       "4dfadfb1158f84e2df2b85b13f303986": "c12e098c14ac0724869053df2b63277a3e413802",
+      "e65f96e9ffef24b5215a2cd86d5c94b8": "42e7909e0198701102ec19b1bf66c240dd3fa8b3",
       "8064c37c0cc89045377af45148e09cd0": "e43c9c1ac25aba224fac7cce0d5269346ad02a25",
       "9d5ee22527ff1a845214761d31a3b89a": "3210fddfab2f4c7855fa902fb8e2fc18d10d48f1",
       "cec18738c1e68d08eeceb7b263fbc1f8": "251a46aa62690480315b3c0b990d23cf2487f0d5",
@@ -261325,7 +261924,6 @@
         "872e3710bba8692ebdb03d3b7894d488c053a6ca",
         "e5808cb1f96b39a0d52d67de79a626072f80ef12",
         "44f6b248eabea2e13a940ac798e0dc82ec6033c0",
-        "bf52d22b119d54410dad4949b0687bb0edf3e143",
         "bb2407584be1893ca81aa3ec46819b29cf59ce4a",
         "cf1a78240402730ccf681415ed6ca69d6d75443f",
         "3804503a58f0bcdea96bb6488833782ebd03976d",
@@ -261347,7 +261945,8 @@
         "b1e021374d61628bc4e24e5c672871778a722ac1",
         "00731db5cb662a21d0e8b7d6e61ab96e2bd4c2bb",
         "3210fddfab2f4c7855fa902fb8e2fc18d10d48f1",
-        "0364007319dee6106715f4462adee531bfba3d34"
+        "0364007319dee6106715f4462adee531bfba3d34",
+        "bf52d22b119d54410dad4949b0687bb0edf3e143"
       ],
       "Mac OS ROM": [
         "5f1519bea6fc4122604363149e9f9c7214886d99"
@@ -270508,12 +271107,20 @@
       "tt.img": [
         "4f0b344231719e80c2a4d4ade3769d7f0d0629b6"
       ],
+      "nand.bin": [
+        "fbec8cd4ef8ac7d4526b17758b3da05520e6190e",
+        "d2df6a599b4607a619806c28a5afd597a269045d",
+        "4f08cdf4f110b740fd60d07535770dc4e84af85f",
+        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
+        "16f5a3db4f4404a78dfd75a3e4d880d194577d09",
+        "f16ab182e4848cc2b7e51e767a586e1330141d64",
+        "98737d0dbdb6fa31ac5d9b87dcfb4a929a79ce45"
+      ],
       "nor.bin": [
         "d2d35142195b341903227c56735748df861029c8"
       ],
-      "nand.bin": [
-        "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
-        "98737d0dbdb6fa31ac5d9b87dcfb4a929a79ce45"
+      "kernel.bin": [
+        "cd37c4624c40047ece906c17b68b4d8910c0699d"
       ],
       "8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f",
@@ -270532,6 +271139,18 @@
       ],
       "C.BIN": [
         "b98f29eb47dafd86171fa109b521049feea50b27"
+      ],
+      "sec0_kernel.bin": [
+        "620a84a8285d091e6ecb5705bc75962626c06c16",
+        "b49e9ac93c6aecb2f02825b874341f48c88354ff"
+      ],
+      "sec1_mplayer.bin": [
+        "6ea9c22bb97702555dcefa6897ef1d6375ffe246",
+        "b8cd913533560a8f01c4fbfba8e0bd35f9a65258"
+      ],
+      "sec2_engine.bin": [
+        "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92",
+        "7dbad746e6164cc244d74adb46f613a84d95944f"
       ],
       "astro.bin": [
         "b902c941997c9d150a560435bf517c6a28137ecc"
@@ -274215,6 +274834,18 @@
       "INITIATE.ROM": [
         "b65987e98a9564a82c85eadb86f0204eee5a5c93"
       ],
+      "KANJI.ROM": [
+        "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c",
+        "1ef3956f7f918873fb9b031339bba45d1e5e5878",
+        "84a645becec0a25d3ab7a909cde1b242699a8662"
+      ],
+      "KANJI1.ROM": [
+        "bf52d22b119d54410dad4949b0687bb0edf3e143",
+        "82e11a177af6a5091dd67f50a2f4bafda84d6556"
+      ],
+      "KANJI2.ROM": [
+        "ebfdc43c38e1380709ed08575c346b2467ad1592"
+      ],
       "SUBSYSCG.ROM": [
         "8ab466b1546d023ba54987790a79e9815d2b7bb2"
       ],
@@ -274238,6 +274869,18 @@
       ],
       "relayoff.wav": [
         "ab06b4ce5ab88da51a6d0223dfcf7402e83cf965"
+      ],
+      "bootbas8.rom": [
+        "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d"
+      ],
+      "bootdos8.rom": [
+        "966538fa92c32fc15034576dc480cfa4a339384d"
+      ],
+      "fbasic10.rom": [
+        "f3fa8a6adb07224ad2a1def77d5dae9662de0867"
+      ],
+      "subsys_8.rom": [
+        "9c52052087bf3a41b83d437a51d89b9fcfec2515"
       ],
       "umc6650.bin": [
         "f94805457976d60b91e8df18f9f49cccec77be78"
@@ -294373,10 +295016,6 @@
         "b7068e2aab02072852ca249596b7550ac632c4c2",
         "032cb1c1c75b9a191fa1230978971698d9d2a17f"
       ],
-      "KANJI.ROM": [
-        "1ef3956f7f918873fb9b031339bba45d1e5e5878",
-        "84a645becec0a25d3ab7a909cde1b242699a8662"
-      ],
       "msx-american.rom": [
         "3656bb3bbc17d280d2016fe4f6ff3cded3082a41"
       ],
@@ -295406,9 +296045,6 @@
       ],
       "n88n.ROM": [
         "06dae1db384aa29d81c5b6ed587877e7128fcb35"
-      ],
-      "KANJI1.ROM": [
-        "82e11a177af6a5091dd67f50a2f4bafda84d6556"
       ],
       "N88EXT0.ROM": [
         "d239c26ad7ac5efac6e947b0e9549b1534aa970d"
@@ -297272,15 +297908,16 @@
       "shareddata.bin": [
         "cd34a0ee9b7a8cbb9c9eae34739704a9dd4dd413"
       ],
+      "SYM.ROM": [
+        "8967589220e49be664e6512c3d0f0de493a9ac96",
+        "34e5be43effe08435b4535b68b45bb9e61d384e9",
+        "b184f1c1febf66c8168fcae0b8aa37a5754f79db"
+      ],
       "boot0.vhd": [
         "3884df98c9f85e4aea8e4f1d459f8987c156fc79"
       ],
       "boot1.vhd": [
         "7b078eec0b8889a6aaae60b82944f6c870ca822f"
-      ],
-      "SYM.ROM": [
-        "34e5be43effe08435b4535b68b45bb9e61d384e9",
-        "b184f1c1febf66c8168fcae0b8aa37a5754f79db"
       ],
       "ADT-1.40.rom": [
         "227ec84ea3dcb9b3d3db15a543ac19e5923732d8"
@@ -308296,8 +308933,39 @@
       "tekifire.ogg": [
         "b623379d6059cd877c6734fb289f59493b99fbea"
       ],
+      "LiberationMono-Bold.ttf": [
+        "621736fa22ae2661eff1a0a199f882733440a33c"
+      ],
+      "LiberationMono-BoldItalic.ttf": [
+        "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba"
+      ],
+      "LiberationMono-Italic.ttf": [
+        "67ec8aefea86e24e6a875e9f5b78437e75edf9e8"
+      ],
+      "LiberationMono-Regular.ttf": [
+        "6d137827a5b3b5b4ca2378642cdee0f65497ad0b"
+      ],
+      "LiberationSerif-Bold.ttf": [
+        "d38816f0b2205dc619c061a60ef5f250b9bdf231"
+      ],
+      "LiberationSerif-BoldItalic.ttf": [
+        "7e9704cabad534e2a56b32bbbec89a8d7e4e138f"
+      ],
+      "LiberationSerif-Italic.ttf": [
+        "c5f801425d1f93be54e31267813f4367755f096c"
+      ],
+      "LiberationSerif-Regular.ttf": [
+        "e617879345422a0e204de4b1dff4a41103992d64"
+      ],
+      "NotoSansJP-Bold.otf": [
+        "a7a997c4c894d2cc691332e7232d909d4f08a552"
+      ],
+      "NotoSansJP-Regular.otf": [
+        "2a167a116b54ecd4f939e47d0ad78cb3402d938c"
+      ],
       "rom.bin": [
-        "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
+        "5fcf5b992b1c67ebac71254a6b579adde9dae09f",
+        "eaa7b491d412c735a03952405a1112c079948950"
       ],
       "D3D12Core.dll": [
         "a5e152373fa6cc91fa6953dee562ebce6868eb94"
@@ -308764,6 +309432,9 @@
       "vof.bin": [
         "fc737b34a390f5752cb7e35b33d71f4f438ab607"
       ],
+      "apollo80.zip": [
+        "b805c73f41b1e787d9901ba68d422f449a1996eb"
+      ],
       "boot4.rom": [
         "64e51bd50d7016665feb97866d66dee0af1613b5"
       ],
@@ -308772,6 +309443,9 @@
       ],
       "studio2.zip": [
         "e65ffcff94b6bb484639de463c3dfc350dca0cc5"
+      ],
+      "visicom.zip": [
+        "73d390bf7fc96220ea107f3e749af24728136064"
       ],
       "easyrpg.soundfont": [
         "4fd467afcb45c8b4cfd1eadac9372a819e35d46d"
@@ -315791,6 +316465,9 @@
       "cm300_waverom2.bin": [
         "49f38f181b444fc39ad86c4ddab3b25bf839d0b4"
       ],
+      "rlp3237_waverom1.bin": [
+        "2531afe724f37f92f935dd37108ae072cdc9babf"
+      ],
       "sc155_rom2.bin": [
         "e9e1bb1bc2691145ffe17f01a48d6614c9f22225"
       ],
@@ -315814,8 +316491,56 @@
       "rom2_st.bin": [
         "950f2ae1c2f44e8d92f4f267bac09565a17e540c"
       ],
+      "sc88_control.bin": [
+        "3bc9a68703bd09459283b6b45d01d08feaffb744"
+      ],
+      "sc88_ic325.bin": [
+        "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65"
+      ],
+      "sc88_ic326.bin": [
+        "ac95c26c46c40aacb944f5d45634c93bee9e6d90"
+      ],
+      "sc88_ic327.bin": [
+        "d88bf13c3d74097991b783295d95ccfae2c9282d"
+      ],
+      "sc88_ic328.bin": [
+        "03e70ae2efd190f41af24be01b1abaa84bfa93d9"
+      ],
+      "sc88pro_control.bin": [
+        "6d06f00a1f8195a76b3af600ca708003f9a3abdc"
+      ],
+      "sc88pro_r01233667.bin": [
+        "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b"
+      ],
+      "sc88pro_r01567167.bin": [
+        "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9"
+      ],
+      "sc88pro_r01567167_1.bin": [
+        "1af429154193dfcda17d609fd73719750c133220"
+      ],
+      "sc88pro_r01567167_2.bin": [
+        "5a453a1bd93d1ddee7cc809430768d4a08739d2b"
+      ],
+      "sc88pro_r01567178.bin": [
+        "78b37ce0e735ad2c3e51338e74219a103d7fadba"
+      ],
+      "sc88pro_r01567178_1.bin": [
+        "78b17450d969c23fba5e9e3f8e4cbc4178096674"
+      ],
+      "sc88pro_r01567178_2.bin": [
+        "a6b29144b165248162bef8ba4cded49efa4f5b90"
+      ],
+      "sc88vl_control.bin": [
+        "60fd46e2f54b91bf08fb5773775e1ff0da293f99"
+      ],
+      "scb55_rom1.bin": [
+        "0121321618792c9854753bcc4d0809431e56d1ae"
+      ],
       "scb55_rom2.bin": [
         "84d063df8afd13b88498eafb96c7346049d379bc"
+      ],
+      "vegspro_control.bin": [
+        "c13c49eee69987fa8516cd6f25242427d7d29883"
       ],
       "sc55_waverom1.bin": [
         "8cc3c0d7ec0993df81d4ca1970e01a4b0d8d3775"
@@ -318075,6 +318800,9 @@
       "laser2001.rom": [
         "c12e098c14ac0724869053df2b63277a3e413802"
       ],
+      "saloram.rom": [
+        "42e7909e0198701102ec19b1bf66c240dd3fa8b3"
+      ],
       "laser310.zip": [
         "e43c9c1ac25aba224fac7cce0d5269346ad02a25"
       ],
@@ -318342,6 +319070,26 @@
       "thumb_tc.bmp": [
         "0a28720fe2f4be983708a100548715fbb0cb69e9",
         "492b118314564937558b1e64067d212c53272504"
+      ],
+      "colecovision_bios.col": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "COLECO.ROM": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "coleco.rom": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92",
+        "99ba9be24ada3e86e5c17aeecb7a2d68c5edfe59"
+      ],
+      "colecovision.rom": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "Coleco_Bios.bin": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "bios.col": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92",
+        "160077afb139943725c634d6539898db59f33657"
       ],
       "kick.rom": [
         "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
@@ -320200,23 +320948,6 @@
       "E482.WAV": [
         "377332bc70c90a406174898e28460f860e96e5d7"
       ],
-      "COLECO.ROM": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "coleco.rom": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92",
-        "99ba9be24ada3e86e5c17aeecb7a2d68c5edfe59"
-      ],
-      "colecovision.rom": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "Coleco_Bios.bin": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "bios.col": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92",
-        "160077afb139943725c634d6539898db59f33657"
-      ],
       "Complex_4627v1.03.bin": [
         "3944392c954cfb176d4210544e88353b3c5d36b1",
         "358a20e61ec1a2387127b1fa92113034fb279f9b"
@@ -321866,6 +322597,18 @@
       "sms.rom": [
         "c315672807d8ddb8d91443729405c766dd95cae7"
       ],
+      "cdbios.bin": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
+      "us_scd1_9210.bin": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
+      "SCD_m1_us_110.bin": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
+      "sega-mega-cd:2efd74e3232ff260e371b99f84024f7f": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
       "eu_mcd1_9210.bin": [
         "f891e0ea651e2232af0c5c4cb46a0cae2ee8f356"
       ],
@@ -321883,15 +322626,6 @@
       ],
       "sega-mega-cd:278a9397d192149e84e820ac621a8edd": [
         "4846f448160059a7da0215a5df12ca160f26dd69"
-      ],
-      "us_scd1_9210.bin": [
-        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
-      ],
-      "SCD_m1_us_110.bin": [
-        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
-      ],
-      "sega-mega-cd:2efd74e3232ff260e371b99f84024f7f": [
-        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
       ],
       "tmss.md": [
         "3f50b76b0529db7f79c396b5e808cc0786ffc311"
@@ -321919,6 +322653,27 @@
       ],
       "sega-saturn:85ec9ca47d8f6807718151cbcca8b964": [
         "df94c5b4d47eb3cc404d88b33a8fda237eaf4720"
+      ],
+      "ZXS16.ROM": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
+      ],
+      "48.rom": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
+      ],
+      "zx48.rom": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
+      ],
+      "zxs:48.rom": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
+      ],
+      "spectrum48.rom": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
+      ],
+      "fuse/48.rom": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
+      ],
+      "ZXS48.ROM": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
       ],
       "SHP1.APC": [
         "b64369d86ec9f7bf601b9b6da7ed3dfa13e2d88f"
@@ -323500,24 +324255,6 @@
       "fuse/128-0.rom": [
         "4f4b11ec22326280bdb96e3baf9db4b4cb1d02c5"
       ],
-      "48.rom": [
-        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
-      ],
-      "zx48.rom": [
-        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
-      ],
-      "zxs:48.rom": [
-        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
-      ],
-      "spectrum48.rom": [
-        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
-      ],
-      "fuse/48.rom": [
-        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
-      ],
-      "ZXS48.ROM": [
-        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
-      ],
       "plus3e-3.rom": [
         "65f031caa8148a5493afe42c41f4929deab26b4e",
         "0a747cc0b827a94b4fd74cfd818ca792437a38f7"
@@ -324823,10 +325560,6 @@
       "n88ext3.rom": [
         "efce0b51cab9f0da6cf68507757f1245a2867a72",
         "af452aed79b072c4d17985830b7c5dca64d4b412"
-      ],
-      "KANJI2.ROM": [
-        "7e6591cd465cbb35d6d3446c5a83b46d30fafe95",
-        "b86b932cb4ce34472e0fe0f01a4a4350e15dcb53"
       ],
       "kanji2.rom": [
         "7e6591cd465cbb35d6d3446c5a83b46d30fafe95",
@@ -326820,8 +327553,14 @@
       "sc55-roms/st-v1.01/rom2.bin": [
         "950f2ae1c2f44e8d92f4f267bac09565a17e540c"
       ],
+      "sc55-roms/scb55-v2.00/rom1.bin": [
+        "0121321618792c9854753bcc4d0809431e56d1ae"
+      ],
       "sc55-roms/scb55-v2.00/rom2.bin": [
         "84d063df8afd13b88498eafb96c7346049d379bc"
+      ],
+      "sc55-roms/rlp3237-v2.01/wave1.bin": [
+        "2531afe724f37f92f935dd37108ae072cdc9babf"
       ],
       "pif.ntsc.rom": [
         "b7a0070cbe4b9bcaa08ec0b76b8c4955b2ae535a"
@@ -330459,8 +331198,14 @@
       "028b561d": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "1fb32c3c": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "8bcf073d": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "5368b45a": "fbec8cd4ef8ac7d4526b17758b3da05520e6190e",
       "b1939581": "d2d35142195b341903227c56735748df861029c8",
+      "62c8abed": "d2df6a599b4607a619806c28a5afd597a269045d",
+      "73776720": "4f08cdf4f110b740fd60d07535770dc4e84af85f",
       "e7cd373a": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
+      "c631959e": "16f5a3db4f4404a78dfd75a3e4d880d194577d09",
+      "77bb2341": "cd37c4624c40047ece906c17b68b4d8910c0699d",
+      "0e79b3a9": "f16ab182e4848cc2b7e51e767a586e1330141d64",
       "64cfe419": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "f12a8d35": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
       "6b78b0f3": "60de772e8404daff0fa8f671b57d59a4bc321c59",
@@ -330469,6 +331214,12 @@
       "52670a5c": "b98f29eb47dafd86171fa109b521049feea50b27",
       "7a9039f4": "159b7e65f3f3dd67f435085be1e154316ba139e0",
       "95ec0f62": "dddb2d3b42e8d99911c6bfd523f0020a08f44f9d",
+      "04383748": "620a84a8285d091e6ecb5705bc75962626c06c16",
+      "fb2c59af": "6ea9c22bb97702555dcefa6897ef1d6375ffe246",
+      "56333e7b": "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92",
+      "bc4dacbf": "b49e9ac93c6aecb2f02825b874341f48c88354ff",
+      "e86a3608": "b8cd913533560a8f01c4fbfba8e0bd35f9a65258",
+      "56dec77c": "7dbad746e6164cc244d74adb46f613a84d95944f",
       "ebc77f3a": "b902c941997c9d150a560435bf517c6a28137ecc",
       "6cad8a0b": "8641b09be090c0dc45f4ee5459fec3cc6fb9d78e",
       "1b43f22d": "b3a26e21574395a279a37922238802b349c303b7",
@@ -331809,17 +332560,23 @@
       "0f7fcce3": "a1304457eeb400b4edd3c20af948d66a04df255e",
       "a96d19b6": "8d5f0cfe7e0d39bf2ab7e4c798a13004769c28b2",
       "785cb06c": "b65987e98a9564a82c85eadb86f0204eee5a5c93",
+      "fe8f63b0": "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c",
+      "62402ac9": "bf52d22b119d54410dad4949b0687bb0edf3e143",
+      "38644251": "ebfdc43c38e1380709ed08575c346b2467ad1592",
       "e9f16c42": "8ab466b1546d023ba54987790a79e9815d2b7bb2",
       "e8014fbb": "038cb0b42aee9e933b20fccd6f19942e2f476c83",
       "9be69fac": "0305bdd44e7d9b7b6a17675aff0a3330a08d21a8",
       "24cec93f": "50b7283db6fe1342c6063fc94046283f4feddc1c",
-      "62402ac9": "bf52d22b119d54410dad4949b0687bb0edf3e143",
       "73e9ed48": "4b83eee68a785290eaa9f6ba05a9c403d01a4479",
       "842c3648": "bb36a2980975f6c469a861d64dbfdaacbf8c7f00",
       "e6d0fa84": "1c29ba16151255cd916f49ea25570956f1353b71",
       "fd127a80": "2f3cafff685153a7222fc7619202637fed56e2eb",
       "8a6257d9": "85c43404f3f701e87f5c3b30bb2624465feb537c",
       "3bfa43cf": "ab06b4ce5ab88da51a6d0223dfcf7402e83cf965",
+      "8260267a": "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d",
+      "1ed5a506": "966538fa92c32fc15034576dc480cfa4a339384d",
+      "e80ed96c": "f3fa8a6adb07224ad2a1def77d5dae9662de0867",
+      "979f9046": "9c52052087bf3a41b83d437a51d89b9fcfec2515",
       "b8909cc0": "e6fb1ead1fc6c051876f3a6ec0f68a1af6688e7d",
       "8d575662": "a8e75633662978d0a885f16a4ed0f898f278a10a",
       "fc9fb05f": "8bf17bf311afeb9974bee058ba63eef5e8b6f5c1",
@@ -341227,6 +341984,7 @@
       "aaf8df7b": "8ec796192ebc710f23ab6bd55453cae523b70444",
       "3843dcf5": "d08ffcf19945b63c7baf35d9965a9cd6bf61332b",
       "1eed61f5": "cd34a0ee9b7a8cbb9c9eae34739704a9dd4dd413",
+      "c801fd72": "8967589220e49be664e6512c3d0f0de493a9ac96",
       "ec170b2c": "78879c4f6c83a6fbd9c5bc30d8de6ae50db8d898",
       "4b263576": "3884df98c9f85e4aea8e4f1d459f8987c156fc79",
       "a276df3a": "9fd6364bff02167db339e1d89ec0cade5de4e48e",
@@ -346614,7 +347372,18 @@
       "f3941d3a": "09de0c832fdf8ad2db9a62c0c2c4bb5b2a746fda",
       "ddf31a86": "aa56e03c13ff0bd4f6404106c9f1488b33bf4cd9",
       "9489e5a8": "b623379d6059cd877c6734fb289f59493b99fbea",
+      "da53a43a": "621736fa22ae2661eff1a0a199f882733440a33c",
+      "cabc0a5e": "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba",
+      "490fc3f7": "67ec8aefea86e24e6a875e9f5b78437e75edf9e8",
+      "a17a14e8": "6d137827a5b3b5b4ca2378642cdee0f65497ad0b",
+      "a5d5ea71": "d38816f0b2205dc619c061a60ef5f250b9bdf231",
+      "0f23ec0d": "7e9704cabad534e2a56b32bbbec89a8d7e4e138f",
+      "d2ca6cdf": "c5f801425d1f93be54e31267813f4367755f096c",
+      "a872fada": "e617879345422a0e204de4b1dff4a41103992d64",
+      "5b21101e": "a7a997c4c894d2cc691332e7232d909d4f08a552",
+      "c2e8c4bd": "2a167a116b54ecd4f939e47d0ad78cb3402d938c",
       "ee25b0c7": "5fcf5b992b1c67ebac71254a6b579adde9dae09f",
+      "d3078160": "eaa7b491d412c735a03952405a1112c079948950",
       "8fbfe50d": "a5e152373fa6cc91fa6953dee562ebce6868eb94",
       "d456be19": "c6efd59349c430969f68fbeb86fa5328e96dc08b",
       "56729550": "284743af8343e7b512b2c442c3d32b23e5112ee0",
@@ -346813,6 +347582,7 @@
       "438ec5d5": "8aa634c239004ff041c9adbf9144bd315ab5fc77",
       "913b7961": "91f126c0bedea2aa5760b15f4dc67f3eeb384f89",
       "3f9dc879": "443f8706adbda72082dd756b330798491dd38152",
+      "6add1745": "b805c73f41b1e787d9901ba68d422f449a1996eb",
       "a494b339": "f2650dacc9daab06b9fdf0e7748e977b2907010c",
       "1b93a4c8": "18b3849dacef6f6fb498d5d6d1f4329bdb08b833",
       "5669093c": "4d5552345dc5d0c51769b36d20895c3bfcebeed5",
@@ -346820,6 +347590,7 @@
       "4056d631": "64e51bd50d7016665feb97866d66dee0af1613b5",
       "4a4b9aea": "1491a958d184d3090d109b0f03f9f84f301e440b",
       "9389ea35": "e65ffcff94b6bb484639de463c3dfc350dca0cc5",
+      "159c2e96": "73d390bf7fc96220ea107f3e749af24728136064",
       "7886b4e9": "4fd467afcb45c8b4cfd1eadac9372a819e35d46d",
       "58be2eea": "7b84a9fd52eefc0ea44d8a087ea3d20141868bcb",
       "332b3370": "d0904f704e9a0c79045d3e655e4d2f39feb12bba",
@@ -349395,12 +350166,29 @@
       "baaab31a": "8f744c7b9eadd4056f4611c9f703f7d6bdcbbd62",
       "b1b31a41": "891cf2ac5ca64f453b370b9076f9fb2b4ebc5dcf",
       "359edfb2": "49f38f181b444fc39ad86c4ddab3b25bf839d0b4",
+      "ece9c8b0": "2531afe724f37f92f935dd37108ae072cdc9babf",
       "e19d4a52": "e9e1bb1bc2691145ffe17f01a48d6614c9f22225",
       "c450da76": "1af0102664883ce17ea3a978e5a9a7113c040542",
       "15f0aedb": "6bc23a354ecd2e61c705b6191b49196db35f3d2d",
       "9b66631f": "b91bb1d9dccffe831b7cfde7800a3fe32b2fbda6",
       "8f51dd3c": "950f2ae1c2f44e8d92f4f267bac09565a17e540c",
+      "979b6c09": "3bc9a68703bd09459283b6b45d01d08feaffb744",
+      "f9dd9e49": "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65",
+      "05f939f2": "ac95c26c46c40aacb944f5d45634c93bee9e6d90",
+      "a6fc7393": "d88bf13c3d74097991b783295d95ccfae2c9282d",
+      "7bc514aa": "03e70ae2efd190f41af24be01b1abaa84bfa93d9",
+      "820824d2": "6d06f00a1f8195a76b3af600ca708003f9a3abdc",
+      "93541e95": "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b",
+      "5754ee2e": "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9",
+      "84dfea65": "1af429154193dfcda17d609fd73719750c133220",
+      "60210227": "5a453a1bd93d1ddee7cc809430768d4a08739d2b",
+      "e2b57861": "78b37ce0e735ad2c3e51338e74219a103d7fadba",
+      "5f883ddd": "78b17450d969c23fba5e9e3f8e4cbc4178096674",
+      "ecb4dd39": "a6b29144b165248162bef8ba4cded49efa4f5b90",
+      "7bed4fc5": "60fd46e2f54b91bf08fb5773775e1ff0da293f99",
+      "d38da69c": "0121321618792c9854753bcc4d0809431e56d1ae",
       "a61270ca": "84d063df8afd13b88498eafb96c7346049d379bc",
+      "14514710": "c13c49eee69987fa8516cd6f25242427d7d29883",
       "d072c251": "675ea03634429c49fdeebf14849953bc1dd844aa",
       "dbaaae8f": "f7f8ac018d24be8de6cc37ed4a3b3bfc0953510a",
       "1ac774d3": "8cc3c0d7ec0993df81d4ca1970e01a4b0d8d3775",
@@ -350270,6 +351058,7 @@
       "c3c590c6": "5ac620c529e4965efb5560fe824854a44c983757",
       "0a9002b9": "887bde265f0567db6b210721f568ec9ebf42a8a2",
       "4dc35c39": "c12e098c14ac0724869053df2b63277a3e413802",
+      "3662eb12": "42e7909e0198701102ec19b1bf66c240dd3fa8b3",
       "12f88ec3": "e43c9c1ac25aba224fac7cce0d5269346ad02a25",
       "9bed01f7": "3210fddfab2f4c7855fa902fb8e2fc18d10d48f1",
       "c5cf80b8": "251a46aa62690480315b3c0b990d23cf2487f0d5",
@@ -353630,8 +354419,14 @@
       "9e076c46e60c6b2c44d3b5f2307efa4edb5dc53f4e9257ab5b468dcd030be57a": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "52b73bcb9ea99e82a3e491f1923ea464cbb298d18bf3bf7d4500c0eccf3df8d4": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "f5e2f7499cf57ae6ccecda961763ad8a9e9c913dae8061323c03811679c0bf4d": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "fbdc68f9d620ff0f23de57e204764a28a89184918a76a5ac05dc22f335182674": "fbec8cd4ef8ac7d4526b17758b3da05520e6190e",
       "1f020acdb26a3081839e89f89f325649c231b89e7541505f9fa01edc4d4533a1": "d2d35142195b341903227c56735748df861029c8",
+      "a5ca863ed3f0291b94ee680574630be1e45a8be46d83b4ca9638e3ca17d1c173": "d2df6a599b4607a619806c28a5afd597a269045d",
+      "3c22a6a016edd341b7337419981a17a6f350fe7d40697d8429483d0a56cad796": "4f08cdf4f110b740fd60d07535770dc4e84af85f",
       "e1c8fb5632744d911091f1fd21e77e9484310c792a4d5a08c6d3c2f2b75c76e1": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
+      "f5fe5ab93c3f6198faa0b4e64bbb230a1616009a7508772d73313979c132d4c0": "16f5a3db4f4404a78dfd75a3e4d880d194577d09",
+      "7ec707b69a1f4fa7016856b2eba6900412d02d7daefc8b4d11654c63731abca0": "cd37c4624c40047ece906c17b68b4d8910c0699d",
+      "104765079e97c3ffb115b73d8891c5ef33d95e83ccf461ee94cd2c5b43544eec": "f16ab182e4848cc2b7e51e767a586e1330141d64",
       "1c8f0b75f478cc42b1cc4292ff6c3b022b11384f0b6fc1b9601873a9da656d6f": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "9d13aa4593d97b790afc37d73da8be985e7a3aa7f3dcfe6b91c798671067aa5e": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
       "3e69c10da360609d006f8d0fb6dc7abd74040a50afe7915847a3f031675084f9": "60de772e8404daff0fa8f671b57d59a4bc321c59",
@@ -353640,6 +354435,12 @@
       "c5c92c6aa8574bd5fabd6a3e8499fb8364a4f17d2ed728749981e22a5ec56466": "b98f29eb47dafd86171fa109b521049feea50b27",
       "3e12d40948fd50710cef8c6d14acea26ad69f47312125a61bd1003912893fcad": "159b7e65f3f3dd67f435085be1e154316ba139e0",
       "7663735609c416025b2738c80cedaf11528ff8cb5a7c74c7c31c1f46e43e9caf": "dddb2d3b42e8d99911c6bfd523f0020a08f44f9d",
+      "fe2fa5b2d8f88aaed1b6ca570ea4bcc7870f39eb0aea1c5743bffe4373a74590": "620a84a8285d091e6ecb5705bc75962626c06c16",
+      "084f972f14a52d396d28581e5ecbaeeb592d161a3b37eb34641714992b7bf481": "6ea9c22bb97702555dcefa6897ef1d6375ffe246",
+      "293c63e0d71a459786b41c11cb924042b61f37961bbd6481931a86a470aa9f52": "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92",
+      "4d6fe7a3b1ed48dc94218284be879acdaa15ed657f5a895929b837517c25fae7": "b49e9ac93c6aecb2f02825b874341f48c88354ff",
+      "3660fe8151a81305e9e5f342ece9127641bb3ccf5b8f185aba29b93f8889baae": "b8cd913533560a8f01c4fbfba8e0bd35f9a65258",
+      "73069d955840213bca15b2c065a4167f9c091afec487a859df27e2d3e7bc779d": "7dbad746e6164cc244d74adb46f613a84d95944f",
       "f01220d94b82145a6d18f114ff59be9c178f69de24f8ad0f4d19eee8b86b17c7": "b902c941997c9d150a560435bf517c6a28137ecc",
       "520606125ae26a0a6f6b35d2573a4719882da6f6213cc030c487f2303c07360e": "8641b09be090c0dc45f4ee5459fec3cc6fb9d78e",
       "876bb47792a0644b5332cebad3322d8ed8141f4f212a3d0f6bbf8e34e2364b4f": "b3a26e21574395a279a37922238802b349c303b7",
@@ -354980,17 +355781,23 @@
       "873ec93ddd9c48e3537231b6cba506b07cb02c8310ac4a02f11c5a457730925d": "a1304457eeb400b4edd3c20af948d66a04df255e",
       "4c9dca53674549aaae0b81fa4d26e416194abaeef054016a9d694360b15cbbe7": "8d5f0cfe7e0d39bf2ab7e4c798a13004769c28b2",
       "b86dd1cee89a84667ee0db3e69e8762e6bc4199782f751fe0ee6e932d6e59398": "b65987e98a9564a82c85eadb86f0204eee5a5c93",
+      "2afe7696bf7c3c7f5eae08706d8e41c025422869d20695c4a6fc46e38728a888": "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c",
+      "0e29081101ae17f78e02914d08a1ab5e0f03324cf4f7e0924d4059d1c7e8476e": "bf52d22b119d54410dad4949b0687bb0edf3e143",
+      "bad7101cb545ad12e56b1b612603d99b4b43bc79d11537edfd6b6729ff2acf61": "ebfdc43c38e1380709ed08575c346b2467ad1592",
       "fa63b3df916b44a68c634b45cef929b15a7dab3aedbdbd50203dd4eed994d2aa": "8ab466b1546d023ba54987790a79e9815d2b7bb2",
       "cf67f5622bc0ea8b1699440b8b114220b2d474b634b7d5aa4b7ed7f0b59592e8": "038cb0b42aee9e933b20fccd6f19942e2f476c83",
       "c4505bf873a30ab7a24493fac89927e99d6537483a82a73f3dc9507d6c76c91f": "0305bdd44e7d9b7b6a17675aff0a3330a08d21a8",
       "d3435057fbe25c3641147d0ea10256d490b1549e203d4fd4c1b220602d0de156": "50b7283db6fe1342c6063fc94046283f4feddc1c",
-      "0e29081101ae17f78e02914d08a1ab5e0f03324cf4f7e0924d4059d1c7e8476e": "bf52d22b119d54410dad4949b0687bb0edf3e143",
       "a351611afb14c22207a0eafc633252a9e89d4f15d33e21c251fc95bebbadd80c": "4b83eee68a785290eaa9f6ba05a9c403d01a4479",
       "10441219649d5064a6a47ff667f0c6f25db3a7d7bb014fcad91e0b467cb47a07": "bb36a2980975f6c469a861d64dbfdaacbf8c7f00",
       "0be316f68398755419157d7ef79dc1a1426adfedc507e1a6212342d37e8e16de": "1c29ba16151255cd916f49ea25570956f1353b71",
       "aebef32266b99241872b460dd6b3b419ff94b59e5c7245672b6a5f54c3a60e7e": "2f3cafff685153a7222fc7619202637fed56e2eb",
       "3e3aee9373b47e58a8c626795ecc8883250ce01635be403b805674c135b34ede": "85c43404f3f701e87f5c3b30bb2624465feb537c",
       "2dfc6636c84da5eeed5e65de99c8fa025b43ce3571edd9731f5f7c1b75919cb1": "ab06b4ce5ab88da51a6d0223dfcf7402e83cf965",
+      "937b158b3e615595bc8ed268ab3af5b8e39335070fb4ce3ca83d7a6e8b505717": "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d",
+      "f9fdcab0e643f43b862a9269303be128ef7a0510d7c0cf83ca691cd4906df3f5": "966538fa92c32fc15034576dc480cfa4a339384d",
+      "5f2e6dc2c17262f05aaae5d2569fee366f5a41a866535306a7830caacc52329a": "f3fa8a6adb07224ad2a1def77d5dae9662de0867",
+      "828536b5ffa6cb0fa6cdfe7a568770aa7d772ef59bc42d3294752615b7ec5c99": "9c52052087bf3a41b83d437a51d89b9fcfec2515",
       "fd79fd61b2e39a89d62ba91e1c9847d867e4d946edb808e9161f38df1d95461c": "e6fb1ead1fc6c051876f3a6ec0f68a1af6688e7d",
       "2e4d88bec69b5e7e4803368c233ce0d20f6dd107c5af0cfcc0089d310c695d7c": "a8e75633662978d0a885f16a4ed0f898f278a10a",
       "219f51bcb8544fe733bf784e087544f97aa5457945260c7fa07a8639f30f3a68": "8bf17bf311afeb9974bee058ba63eef5e8b6f5c1",
@@ -364398,6 +365205,7 @@
       "c8f9e16345dbc3b6e165fe12435486a748e730ebe6002b5d713efe73d171d51c": "8ec796192ebc710f23ab6bd55453cae523b70444",
       "eab425e6e65430232ec87a776d352f8fe1be4905df3a6bdaa0941c03e20069bc": "d08ffcf19945b63c7baf35d9965a9cd6bf61332b",
       "662bc6c693c88040531fbe51186ce203e188d1c67ad788b2013b3c91ce595420": "cd34a0ee9b7a8cbb9c9eae34739704a9dd4dd413",
+      "582a049f9e573c0245441ddb01bb5b3db76ede7677ec05cafc16f314a02ef6ef": "8967589220e49be664e6512c3d0f0de493a9ac96",
       "8ae1f84ae5893a6e5d04649e684ae600b093efb432cd052458294d1db5c2ef2e": "78879c4f6c83a6fbd9c5bc30d8de6ae50db8d898",
       "044c4366e62ca0e83e65e2eae3426a0ee3fab5d7f9ea3423d6a7c2510563c63f": "3884df98c9f85e4aea8e4f1d459f8987c156fc79",
       "1058c15e99e363e42362282c4264db8e68776def8fdcc6e4e72ad9b0fcf4a8d1": "9fd6364bff02167db339e1d89ec0cade5de4e48e",
@@ -369785,7 +370593,18 @@
       "166c50315fce00360976be3b4963ae5db9d232ba18ab660b4fed9eca15d60bec": "09de0c832fdf8ad2db9a62c0c2c4bb5b2a746fda",
       "7c3a60277701decff36f4e88bc0ecc9dbe06cf8bf0c4408e56d43a1beb81bb55": "aa56e03c13ff0bd4f6404106c9f1488b33bf4cd9",
       "ce50cb5d5624244d1c4c3e2b8c696bc42dd21772979f7d284608a308f1e2b8a4": "b623379d6059cd877c6734fb289f59493b99fbea",
+      "bd62a0672d0b9b6710b01df434c80ad54fa5f0835207eb7b17b7a761463067bb": "621736fa22ae2661eff1a0a199f882733440a33c",
+      "79451f3c09fe25116098853b7a2ca6e2436220ccc11af022979adbcf195be130": "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba",
+      "605c01c711b44480a7508d349dfbf3264e81fa43d69e61cfa7d10b86e764c4d1": "67ec8aefea86e24e6a875e9f5b78437e75edf9e8",
+      "f2b83c763e8afd21709333370bed4774337fae82267937e2b5aea7e2fbd922c1": "6d137827a5b3b5b4ca2378642cdee0f65497ad0b",
+      "d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce": "d38816f0b2205dc619c061a60ef5f250b9bdf231",
+      "f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7": "7e9704cabad534e2a56b32bbbec89a8d7e4e138f",
+      "0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e": "c5f801425d1f93be54e31267813f4367755f096c",
+      "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74": "e617879345422a0e204de4b1dff4a41103992d64",
+      "1b0edfb500b73a4fa8a4fcaae1bbbd403994e08e73e3e0da37e70d3853f42c5f": "a7a997c4c894d2cc691332e7232d909d4f08a552",
+      "dff723ba59d57d136764a04b9b2d03205544f7cd785a711442d6d2d085ac5073": "2a167a116b54ecd4f939e47d0ad78cb3402d938c",
       "c7c753adcdfbbfd4b2b58e0539ebccbb247a4bf44de924f63a410e383204cc51": "5fcf5b992b1c67ebac71254a6b579adde9dae09f",
+      "b81654cc8c87ed96e3ffc7c8e7c312c9f3b7b870c7bb34de61e61eac931b819a": "eaa7b491d412c735a03952405a1112c079948950",
       "9e47f236fd3244ad88443a61f7d549eced052b42cb9bd78bbeb35a5918c25bb9": "a5e152373fa6cc91fa6953dee562ebce6868eb94",
       "0840ff2fbb677fc0019200d85eaf4bfe401b37b151e38311090f8dda47ea9173": "c6efd59349c430969f68fbeb86fa5328e96dc08b",
       "9a5100511e127c6a2fc78edf984f95074a76d35b90c90c4d342430a5ae160e9b": "284743af8343e7b512b2c442c3d32b23e5112ee0",
@@ -369984,6 +370803,7 @@
       "699ad707fd9756c10a31c7abbd03b95e28ae04112bd097ab72a62493d358271b": "8aa634c239004ff041c9adbf9144bd315ab5fc77",
       "a4849f62f45d604fc8b9ceac9a050358d5ca80eec1c0b2c3c55ff9d0b9013357": "91f126c0bedea2aa5760b15f4dc67f3eeb384f89",
       "349cbd234d15df92101f05627d6d03f72c4039b089998c7c6c10c6644afa88c6": "443f8706adbda72082dd756b330798491dd38152",
+      "52a402032d67953e2dcf0ace6fff04322fbec312ea488e8981ee3b2aefa3f084": "b805c73f41b1e787d9901ba68d422f449a1996eb",
       "1e7ae3cd972eb39681e6c6df5f1ac6f7d86c9e59788e40d6b4c948375e9ca5f7": "f2650dacc9daab06b9fdf0e7748e977b2907010c",
       "e90cb0c5be993689a2d4fa03e664f5943967160153520d435391aaefff06da35": "18b3849dacef6f6fb498d5d6d1f4329bdb08b833",
       "a0d6c1852fb407f86d25c802441ff15ec7fd041683c6a9ae0d23db0ca0df8c0b": "4d5552345dc5d0c51769b36d20895c3bfcebeed5",
@@ -369991,6 +370811,7 @@
       "8764ba7e02fe00489997b45ac1f15f188f726cbcd5311e252225e62eb58d6d04": "64e51bd50d7016665feb97866d66dee0af1613b5",
       "36ddd9ffa17a194bd8103efb807e104a529134685502839a4f14ea4d5de648ad": "1491a958d184d3090d109b0f03f9f84f301e440b",
       "6e0851cd82acea1d85f98fe39bcf393e6eb0a6de82819e951d8d535ddf3da85f": "e65ffcff94b6bb484639de463c3dfc350dca0cc5",
+      "e1356d0b19626f4c3f600acb4bc888002e23f3420359e002695ed0a15aa9c811": "73d390bf7fc96220ea107f3e749af24728136064",
       "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0": "4fd467afcb45c8b4cfd1eadac9372a819e35d46d",
       "8686b7502edb0559c96233e1e3b01971ef51fbf44e056c58d2b4d0c70ff210d4": "7b84a9fd52eefc0ea44d8a087ea3d20141868bcb",
       "0ae7a85803f6fdcf7bd3084b2d51ac6a1c8c31e2ab221b636f4bce95076ee790": "d0904f704e9a0c79045d3e655e4d2f39feb12bba",
@@ -372566,12 +373387,29 @@
       "f89442734fdebacae87c7707c01b2d7fdbf5940abae738987aee912d34b5882e": "8f744c7b9eadd4056f4611c9f703f7d6bdcbbd62",
       "40c093cbfb4441a5c884e623f882a80b96b2527f9fd431e074398d206c0f073d": "891cf2ac5ca64f453b370b9076f9fb2b4ebc5dcf",
       "9bbbcac747bd6f7a2693f4ef10633db8ab626f17d3d9c47c83c3839d4dd2f613": "49f38f181b444fc39ad86c4ddab3b25bf839d0b4",
+      "dae2a8bc0fd3bcaf3f5e3ab6c4c6fd30e2663bf26ca17afe52924874c0afc4e2": "2531afe724f37f92f935dd37108ae072cdc9babf",
       "ceb7b9d3d9d264efe5dc3ba992b94f3be35eb6d0451abc574b6f6b5dc3db237b": "e9e1bb1bc2691145ffe17f01a48d6614c9f22225",
       "2fe88ec39f3ef4b1de8cdf74527419467975c47f7aacfcd07605e01d54bd89b5": "1af0102664883ce17ea3a978e5a9a7113c040542",
       "ec064d6c4fc70ec990911089d966043cb819fba0e26e6f6afdd0a05e5301b91b": "6bc23a354ecd2e61c705b6191b49196db35f3d2d",
       "8a1eb33c7599b746c0c50283e4349a1bb1773b5c0ec0e9661219bf6c067d2042": "b91bb1d9dccffe831b7cfde7800a3fe32b2fbda6",
       "03517ac0a3b1ad8b69a1a4ee045e0c21da0170027bd1ba1bd3cf72cd017bbe6a": "950f2ae1c2f44e8d92f4f267bac09565a17e540c",
+      "875f561d009fba79296c745b02a83df91105346e292f575d16cf484a17b85be8": "3bc9a68703bd09459283b6b45d01d08feaffb744",
+      "4d8fbb7f089e500a5cdefcc45caaeeca3434eb2c67a3754b7a22d4b097e771e7": "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65",
+      "c36f96c4a17a17eba668958efa95382c90f375b32fad28b7519a2f66c965debd": "ac95c26c46c40aacb944f5d45634c93bee9e6d90",
+      "be62816e655cf71244f7b06cbc06279ae424ba079a582b883c8840720e356d1e": "d88bf13c3d74097991b783295d95ccfae2c9282d",
+      "cd2ba0643fe22fcd5bb8121f27220f29966f146217fcda3bf206b9d80a26d86d": "03e70ae2efd190f41af24be01b1abaa84bfa93d9",
+      "efcdbe43f5810d34cb774edfdd4e785a7ce77f5646e94addcf2ee5a217e53234": "6d06f00a1f8195a76b3af600ca708003f9a3abdc",
+      "db40d8624fceec5af4883dd2ff93c9a47acfdb3b7aed677a2eddb046db3a2a03": "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b",
+      "3c6a96298e0de126c885f7111c62c8cce6afe8e446d86f5d57624c9540506212": "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9",
+      "9bcb62c0c403ec3450d8484efa7e7652b8ecb8e9cf3823bbe3d194024f7c3e74": "1af429154193dfcda17d609fd73719750c133220",
+      "e682f1060031be78f99fbc9d8a691468d3a3b4e308e3c8387da9ed95b90bb3e9": "5a453a1bd93d1ddee7cc809430768d4a08739d2b",
+      "42bcbba9506a667c26bed3ed02afb1f0c1d2c1a132af3f11ab439fd28aa16ae6": "78b37ce0e735ad2c3e51338e74219a103d7fadba",
+      "13363196b36aeb6c09116ad773b5088956940f1a070dea6cd2410d4dc6effafe": "78b17450d969c23fba5e9e3f8e4cbc4178096674",
+      "b4988f077d2f1a1a560b73e120d7e1f879a949906443ea385a80bba1cca5921f": "a6b29144b165248162bef8ba4cded49efa4f5b90",
+      "35b10ac47580cf377ce86e785de945b6f17de456e975a66575b087ce9ae6f750": "60fd46e2f54b91bf08fb5773775e1ff0da293f99",
+      "00df835d3f97fc8b0059db63f36d608eec2bfd1f51ad54eb5af52c868c1111b1": "0121321618792c9854753bcc4d0809431e56d1ae",
       "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213": "84d063df8afd13b88498eafb96c7346049d379bc",
+      "ce02abff103b7226d748a5a12e3d81bfc7723cf9819b650dadca7c3583e3e3b7": "c13c49eee69987fa8516cd6f25242427d7d29883",
       "b4ecf44bc0520322b0d114d397951d3bf92ca6fa51d0d27b2407df58a6be2efe": "675ea03634429c49fdeebf14849953bc1dd844aa",
       "014e2e21ea30de7a1e4f1cdea14dd9a719960535e257a9e40e98dbb1a5870226": "f7f8ac018d24be8de6cc37ed4a3b3bfc0953510a",
       "5655509a531804f97ea2d7ef05b8fec20ebf46216b389a84c44169257a4d2007": "8cc3c0d7ec0993df81d4ca1970e01a4b0d8d3775",
@@ -373442,6 +374280,7 @@
       "5e3c95e10217007c5159a2ba3a60672888f5f8c87ba375a81ca9013e268b7bc8": "5ac620c529e4965efb5560fe824854a44c983757",
       "8db7ea44632bd13216829acd12918600a489682f4524c115fc9581580bf53402": "887bde265f0567db6b210721f568ec9ebf42a8a2",
       "48a7fda99c1b9c0d90b70de0b4a9431a5a781f94d1874ee6d91830a638c9e5c3": "c12e098c14ac0724869053df2b63277a3e413802",
+      "7eca1ff6b1c87a91973b328ab209c98966a7e842cb6de3469bd64e90ddfb454e": "42e7909e0198701102ec19b1bf66c240dd3fa8b3",
       "1a096918031f96be817461756331d641e12fac4cb43413947dc4b445efdc23de": "e43c9c1ac25aba224fac7cce0d5269346ad02a25",
       "5783863820ac22fb1bd99c71f3de75bb14131cedf7a0b27dcc71805db79b5a0a": "3210fddfab2f4c7855fa902fb8e2fc18d10d48f1",
       "e4a2fb9d2ac1b116ae65e59cf5cc4e7a5dd067d477493331b3f3888a1ef0a6f0": "251a46aa62690480315b3c0b990d23cf2487f0d5",
@@ -398268,6 +399107,18 @@
       "XEGS/xegs.zip": [
         "54a12c7aa78696ed310aca04faef642bc332c72d"
       ],
+      "BBK/7980/bbkemu/7980/nand.bin": [
+        "fbec8cd4ef8ac7d4526b17758b3da05520e6190e"
+      ],
+      "7980/bbkemu/7980/nand.bin": [
+        "fbec8cd4ef8ac7d4526b17758b3da05520e6190e"
+      ],
+      "bbkemu/7980/nand.bin": [
+        "fbec8cd4ef8ac7d4526b17758b3da05520e6190e"
+      ],
+      "7980/nand.bin": [
+        "fbec8cd4ef8ac7d4526b17758b3da05520e6190e"
+      ],
       "BBK/7980/bbkemu/7980/nor.bin": [
         "d2d35142195b341903227c56735748df861029c8"
       ],
@@ -398280,6 +399131,30 @@
       "7980/nor.bin": [
         "d2d35142195b341903227c56735748df861029c8"
       ],
+      "BBK/9288/bbkemu/9288/nand.bin": [
+        "d2df6a599b4607a619806c28a5afd597a269045d"
+      ],
+      "9288/bbkemu/9288/nand.bin": [
+        "d2df6a599b4607a619806c28a5afd597a269045d"
+      ],
+      "bbkemu/9288/nand.bin": [
+        "d2df6a599b4607a619806c28a5afd597a269045d"
+      ],
+      "9288/nand.bin": [
+        "d2df6a599b4607a619806c28a5afd597a269045d"
+      ],
+      "BBK/9288S/bbkemu/9288S/nand.bin": [
+        "4f08cdf4f110b740fd60d07535770dc4e84af85f"
+      ],
+      "9288S/bbkemu/9288S/nand.bin": [
+        "4f08cdf4f110b740fd60d07535770dc4e84af85f"
+      ],
+      "bbkemu/9288S/nand.bin": [
+        "4f08cdf4f110b740fd60d07535770dc4e84af85f"
+      ],
+      "9288S/nand.bin": [
+        "4f08cdf4f110b740fd60d07535770dc4e84af85f"
+      ],
       "BBK/9288T/bbkemu/9288T/nand.bin": [
         "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
       ],
@@ -398291,6 +399166,42 @@
       ],
       "9288T/nand.bin": [
         "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
+      ],
+      "BBK/9588/bbkemu/9588/nand.bin": [
+        "16f5a3db4f4404a78dfd75a3e4d880d194577d09"
+      ],
+      "9588/bbkemu/9588/nand.bin": [
+        "16f5a3db4f4404a78dfd75a3e4d880d194577d09"
+      ],
+      "bbkemu/9588/nand.bin": [
+        "16f5a3db4f4404a78dfd75a3e4d880d194577d09"
+      ],
+      "9588/nand.bin": [
+        "16f5a3db4f4404a78dfd75a3e4d880d194577d09"
+      ],
+      "BBK/9688/bbkemu/9688/kernel.bin": [
+        "cd37c4624c40047ece906c17b68b4d8910c0699d"
+      ],
+      "9688/bbkemu/9688/kernel.bin": [
+        "cd37c4624c40047ece906c17b68b4d8910c0699d"
+      ],
+      "bbkemu/9688/kernel.bin": [
+        "cd37c4624c40047ece906c17b68b4d8910c0699d"
+      ],
+      "9688/kernel.bin": [
+        "cd37c4624c40047ece906c17b68b4d8910c0699d"
+      ],
+      "BBK/9688/bbkemu/9688/nand.bin": [
+        "f16ab182e4848cc2b7e51e767a586e1330141d64"
+      ],
+      "9688/bbkemu/9688/nand.bin": [
+        "f16ab182e4848cc2b7e51e767a586e1330141d64"
+      ],
+      "bbkemu/9688/nand.bin": [
+        "f16ab182e4848cc2b7e51e767a586e1330141d64"
+      ],
+      "9688/nand.bin": [
+        "f16ab182e4848cc2b7e51e767a586e1330141d64"
       ],
       "BBK/A4980/bbkemu/4980/8.BIN": [
         "062067e6d661c3d3e10d910435be4a59db1bee9f"
@@ -398384,6 +399295,78 @@
       ],
       "gam4980/8.BIN": [
         "dddb2d3b42e8d99911c6bfd523f0020a08f44f9d"
+      ],
+      "BBK/T800/bbkemu/T800/sec0_kernel.bin": [
+        "620a84a8285d091e6ecb5705bc75962626c06c16"
+      ],
+      "T800/bbkemu/T800/sec0_kernel.bin": [
+        "620a84a8285d091e6ecb5705bc75962626c06c16"
+      ],
+      "bbkemu/T800/sec0_kernel.bin": [
+        "620a84a8285d091e6ecb5705bc75962626c06c16"
+      ],
+      "T800/sec0_kernel.bin": [
+        "620a84a8285d091e6ecb5705bc75962626c06c16"
+      ],
+      "BBK/T800/bbkemu/T800/sec1_mplayer.bin": [
+        "6ea9c22bb97702555dcefa6897ef1d6375ffe246"
+      ],
+      "T800/bbkemu/T800/sec1_mplayer.bin": [
+        "6ea9c22bb97702555dcefa6897ef1d6375ffe246"
+      ],
+      "bbkemu/T800/sec1_mplayer.bin": [
+        "6ea9c22bb97702555dcefa6897ef1d6375ffe246"
+      ],
+      "T800/sec1_mplayer.bin": [
+        "6ea9c22bb97702555dcefa6897ef1d6375ffe246"
+      ],
+      "BBK/T800/bbkemu/T800/sec2_engine.bin": [
+        "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92"
+      ],
+      "T800/bbkemu/T800/sec2_engine.bin": [
+        "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92"
+      ],
+      "bbkemu/T800/sec2_engine.bin": [
+        "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92"
+      ],
+      "T800/sec2_engine.bin": [
+        "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92"
+      ],
+      "BBK/T900/bbkemu/T900/sec0_kernel.bin": [
+        "b49e9ac93c6aecb2f02825b874341f48c88354ff"
+      ],
+      "T900/bbkemu/T900/sec0_kernel.bin": [
+        "b49e9ac93c6aecb2f02825b874341f48c88354ff"
+      ],
+      "bbkemu/T900/sec0_kernel.bin": [
+        "b49e9ac93c6aecb2f02825b874341f48c88354ff"
+      ],
+      "T900/sec0_kernel.bin": [
+        "b49e9ac93c6aecb2f02825b874341f48c88354ff"
+      ],
+      "BBK/T900/bbkemu/T900/sec1_mplayer.bin": [
+        "b8cd913533560a8f01c4fbfba8e0bd35f9a65258"
+      ],
+      "T900/bbkemu/T900/sec1_mplayer.bin": [
+        "b8cd913533560a8f01c4fbfba8e0bd35f9a65258"
+      ],
+      "bbkemu/T900/sec1_mplayer.bin": [
+        "b8cd913533560a8f01c4fbfba8e0bd35f9a65258"
+      ],
+      "T900/sec1_mplayer.bin": [
+        "b8cd913533560a8f01c4fbfba8e0bd35f9a65258"
+      ],
+      "BBK/T900/bbkemu/T900/sec2_engine.bin": [
+        "7dbad746e6164cc244d74adb46f613a84d95944f"
+      ],
+      "T900/bbkemu/T900/sec2_engine.bin": [
+        "7dbad746e6164cc244d74adb46f613a84d95944f"
+      ],
+      "bbkemu/T900/sec2_engine.bin": [
+        "7dbad746e6164cc244d74adb46f613a84d95944f"
+      ],
+      "T900/sec2_engine.bin": [
+        "7dbad746e6164cc244d74adb46f613a84d95944f"
       ],
       "Bally/Astrocade/astro.bin": [
         "b902c941997c9d150a560435bf517c6a28137ecc"
@@ -414837,6 +415820,24 @@
       "FM-7/INITIATE.ROM": [
         "b65987e98a9564a82c85eadb86f0204eee5a5c93"
       ],
+      "Fujitsu/FM-7/KANJI.ROM": [
+        "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c"
+      ],
+      "FM-7/KANJI.ROM": [
+        "bc40bef9d81b7dd6e0b156ce87fd5c7680dfb63c"
+      ],
+      "Fujitsu/FM-7/KANJI1.ROM": [
+        "bf52d22b119d54410dad4949b0687bb0edf3e143"
+      ],
+      "FM-7/KANJI1.ROM": [
+        "bf52d22b119d54410dad4949b0687bb0edf3e143"
+      ],
+      "Fujitsu/FM-7/KANJI2.ROM": [
+        "ebfdc43c38e1380709ed08575c346b2467ad1592"
+      ],
+      "FM-7/KANJI2.ROM": [
+        "ebfdc43c38e1380709ed08575c346b2467ad1592"
+      ],
       "Fujitsu/FM-7/SUBSYSCG.ROM": [
         "8ab466b1546d023ba54987790a79e9815d2b7bb2"
       ],
@@ -414860,12 +415861,6 @@
       ],
       "FM-7/SUBSYS_C.ROM": [
         "50b7283db6fe1342c6063fc94046283f4feddc1c"
-      ],
-      "Fujitsu/FM-7/boot.rom": [
-        "bf52d22b119d54410dad4949b0687bb0edf3e143"
-      ],
-      "FM-7/boot.rom": [
-        "bf52d22b119d54410dad4949b0687bb0edf3e143"
       ],
       "Fujitsu/FM-7/boot1.rom": [
         "4b83eee68a785290eaa9f6ba05a9c403d01a4479"
@@ -414902,6 +415897,30 @@
       ],
       "FM-7/relayoff.wav": [
         "ab06b4ce5ab88da51a6d0223dfcf7402e83cf965"
+      ],
+      "Fujitsu/FM-8/bootbas8.rom": [
+        "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d"
+      ],
+      "FM-8/bootbas8.rom": [
+        "fee6fb9c52d22dd7108c68d08c74e2f3ebcb9e4d"
+      ],
+      "Fujitsu/FM-8/bootdos8.rom": [
+        "966538fa92c32fc15034576dc480cfa4a339384d"
+      ],
+      "FM-8/bootdos8.rom": [
+        "966538fa92c32fc15034576dc480cfa4a339384d"
+      ],
+      "Fujitsu/FM-8/fbasic10.rom": [
+        "f3fa8a6adb07224ad2a1def77d5dae9662de0867"
+      ],
+      "FM-8/fbasic10.rom": [
+        "f3fa8a6adb07224ad2a1def77d5dae9662de0867"
+      ],
+      "Fujitsu/FM-8/subsys_8.rom": [
+        "9c52052087bf3a41b83d437a51d89b9fcfec2515"
+      ],
+      "FM-8/subsys_8.rom": [
+        "9c52052087bf3a41b83d437a51d89b9fcfec2515"
       ],
       "Funtech/Super A'Can/.variants/supracan.zip.8f63cc8c": [
         "e6fb1ead1fc6c051876f3a6ec0f68a1af6688e7d"
@@ -549045,6 +550064,15 @@
       "Wii U/shareddata.bin": [
         "cd34a0ee9b7a8cbb9c9eae34739704a9dd4dd413"
       ],
+      "Nokia/N-Gage/.variants/SYM.ROM.27bddb55": [
+        "8967589220e49be664e6512c3d0f0de493a9ac96"
+      ],
+      "N-Gage/.variants/SYM.ROM.27bddb55": [
+        "8967589220e49be664e6512c3d0f0de493a9ac96"
+      ],
+      ".variants/SYM.ROM.27bddb55": [
+        "8967589220e49be664e6512c3d0f0de493a9ac96"
+      ],
       "Nokia/N-Gage/MiSTer/ngage/boot0.rom": [
         "78879c4f6c83a6fbd9c5bc30d8de6ae50db8d898"
       ],
@@ -611566,14 +612594,116 @@
       "syobonaction/tekifire.ogg": [
         "b623379d6059cd877c6734fb289f59493b99fbea"
       ],
-      "Other/x16emu/commanderx16/rom.bin": [
+      "Other/touchhle/touchHLE_fonts/LiberationMono-Bold.ttf": [
+        "621736fa22ae2661eff1a0a199f882733440a33c"
+      ],
+      "touchhle/touchHLE_fonts/LiberationMono-Bold.ttf": [
+        "621736fa22ae2661eff1a0a199f882733440a33c"
+      ],
+      "touchHLE_fonts/LiberationMono-Bold.ttf": [
+        "621736fa22ae2661eff1a0a199f882733440a33c"
+      ],
+      "Other/touchhle/touchHLE_fonts/LiberationMono-BoldItalic.ttf": [
+        "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba"
+      ],
+      "touchhle/touchHLE_fonts/LiberationMono-BoldItalic.ttf": [
+        "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba"
+      ],
+      "touchHLE_fonts/LiberationMono-BoldItalic.ttf": [
+        "6dbf7cd701cb1048dd7a2a01f84b5473842bf3ba"
+      ],
+      "Other/touchhle/touchHLE_fonts/LiberationMono-Italic.ttf": [
+        "67ec8aefea86e24e6a875e9f5b78437e75edf9e8"
+      ],
+      "touchhle/touchHLE_fonts/LiberationMono-Italic.ttf": [
+        "67ec8aefea86e24e6a875e9f5b78437e75edf9e8"
+      ],
+      "touchHLE_fonts/LiberationMono-Italic.ttf": [
+        "67ec8aefea86e24e6a875e9f5b78437e75edf9e8"
+      ],
+      "Other/touchhle/touchHLE_fonts/LiberationMono-Regular.ttf": [
+        "6d137827a5b3b5b4ca2378642cdee0f65497ad0b"
+      ],
+      "touchhle/touchHLE_fonts/LiberationMono-Regular.ttf": [
+        "6d137827a5b3b5b4ca2378642cdee0f65497ad0b"
+      ],
+      "touchHLE_fonts/LiberationMono-Regular.ttf": [
+        "6d137827a5b3b5b4ca2378642cdee0f65497ad0b"
+      ],
+      "Other/touchhle/touchHLE_fonts/LiberationSerif-Bold.ttf": [
+        "d38816f0b2205dc619c061a60ef5f250b9bdf231"
+      ],
+      "touchhle/touchHLE_fonts/LiberationSerif-Bold.ttf": [
+        "d38816f0b2205dc619c061a60ef5f250b9bdf231"
+      ],
+      "touchHLE_fonts/LiberationSerif-Bold.ttf": [
+        "d38816f0b2205dc619c061a60ef5f250b9bdf231"
+      ],
+      "Other/touchhle/touchHLE_fonts/LiberationSerif-BoldItalic.ttf": [
+        "7e9704cabad534e2a56b32bbbec89a8d7e4e138f"
+      ],
+      "touchhle/touchHLE_fonts/LiberationSerif-BoldItalic.ttf": [
+        "7e9704cabad534e2a56b32bbbec89a8d7e4e138f"
+      ],
+      "touchHLE_fonts/LiberationSerif-BoldItalic.ttf": [
+        "7e9704cabad534e2a56b32bbbec89a8d7e4e138f"
+      ],
+      "Other/touchhle/touchHLE_fonts/LiberationSerif-Italic.ttf": [
+        "c5f801425d1f93be54e31267813f4367755f096c"
+      ],
+      "touchhle/touchHLE_fonts/LiberationSerif-Italic.ttf": [
+        "c5f801425d1f93be54e31267813f4367755f096c"
+      ],
+      "touchHLE_fonts/LiberationSerif-Italic.ttf": [
+        "c5f801425d1f93be54e31267813f4367755f096c"
+      ],
+      "Other/touchhle/touchHLE_fonts/LiberationSerif-Regular.ttf": [
+        "e617879345422a0e204de4b1dff4a41103992d64"
+      ],
+      "touchhle/touchHLE_fonts/LiberationSerif-Regular.ttf": [
+        "e617879345422a0e204de4b1dff4a41103992d64"
+      ],
+      "touchHLE_fonts/LiberationSerif-Regular.ttf": [
+        "e617879345422a0e204de4b1dff4a41103992d64"
+      ],
+      "Other/touchhle/touchHLE_fonts/NotoSansJP-Bold.otf": [
+        "a7a997c4c894d2cc691332e7232d909d4f08a552"
+      ],
+      "touchhle/touchHLE_fonts/NotoSansJP-Bold.otf": [
+        "a7a997c4c894d2cc691332e7232d909d4f08a552"
+      ],
+      "touchHLE_fonts/NotoSansJP-Bold.otf": [
+        "a7a997c4c894d2cc691332e7232d909d4f08a552"
+      ],
+      "Other/touchhle/touchHLE_fonts/NotoSansJP-Regular.otf": [
+        "2a167a116b54ecd4f939e47d0ad78cb3402d938c"
+      ],
+      "touchhle/touchHLE_fonts/NotoSansJP-Regular.otf": [
+        "2a167a116b54ecd4f939e47d0ad78cb3402d938c"
+      ],
+      "touchHLE_fonts/NotoSansJP-Regular.otf": [
+        "2a167a116b54ecd4f939e47d0ad78cb3402d938c"
+      ],
+      "Other/x16emu/commanderx16/.variants/rom.bin.dba4bfb5": [
         "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
+      ],
+      "x16emu/commanderx16/.variants/rom.bin.dba4bfb5": [
+        "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
+      ],
+      "commanderx16/.variants/rom.bin.dba4bfb5": [
+        "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
+      ],
+      ".variants/rom.bin.dba4bfb5": [
+        "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
+      ],
+      "Other/x16emu/commanderx16/rom.bin": [
+        "eaa7b491d412c735a03952405a1112c079948950"
       ],
       "x16emu/commanderx16/rom.bin": [
-        "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
+        "eaa7b491d412c735a03952405a1112c079948950"
       ],
       "commanderx16/rom.bin": [
-        "5fcf5b992b1c67ebac71254a6b579adde9dae09f"
+        "eaa7b491d412c735a03952405a1112c079948950"
       ],
       "Other/xenia-edge/D3D12/D3D12Core.dll": [
         "a5e152373fa6cc91fa6953dee562ebce6868eb94"
@@ -612931,6 +614061,12 @@
       "COSMAC VIP/boot3.rom": [
         "443f8706adbda72082dd756b330798491dd38152"
       ],
+      "RCA/Studio II/apollo80.zip": [
+        "b805c73f41b1e787d9901ba68d422f449a1996eb"
+      ],
+      "Studio II/apollo80.zip": [
+        "b805c73f41b1e787d9901ba68d422f449a1996eb"
+      ],
       "RCA/Studio II/boot0.rom": [
         "f2650dacc9daab06b9fdf0e7748e977b2907010c"
       ],
@@ -612972,6 +614108,12 @@
       ],
       "Studio II/studio2.zip": [
         "e65ffcff94b6bb484639de463c3dfc350dca0cc5"
+      ],
+      "RCA/Studio II/visicom.zip": [
+        "73d390bf7fc96220ea107f3e749af24728136064"
+      ],
+      "Studio II/visicom.zip": [
+        "73d390bf7fc96220ea107f3e749af24728136064"
       ],
       "RPG Maker/easyrpg/easyrpg.soundfont": [
         "4fd467afcb45c8b4cfd1eadac9372a819e35d46d"
@@ -656194,6 +657336,15 @@
       "CM-300-v1.30/cm300_waverom2.bin": [
         "49f38f181b444fc39ad86c4ddab3b25bf839d0b4"
       ],
+      "Roland/soundcanvas-roms/RLP-3237-v2.01/rlp3237_waverom1.bin": [
+        "2531afe724f37f92f935dd37108ae072cdc9babf"
+      ],
+      "soundcanvas-roms/RLP-3237-v2.01/rlp3237_waverom1.bin": [
+        "2531afe724f37f92f935dd37108ae072cdc9babf"
+      ],
+      "RLP-3237-v2.01/rlp3237_waverom1.bin": [
+        "2531afe724f37f92f935dd37108ae072cdc9babf"
+      ],
       "Roland/soundcanvas-roms/SC-155-v1.00-rev1/sc155_rom2.bin": [
         "e9e1bb1bc2691145ffe17f01a48d6614c9f22225"
       ],
@@ -656239,6 +657390,141 @@
       "SC-55st-v1.01/rom2_st.bin": [
         "950f2ae1c2f44e8d92f4f267bac09565a17e540c"
       ],
+      "Roland/soundcanvas-roms/SC-88/sc88_control.bin": [
+        "3bc9a68703bd09459283b6b45d01d08feaffb744"
+      ],
+      "soundcanvas-roms/SC-88/sc88_control.bin": [
+        "3bc9a68703bd09459283b6b45d01d08feaffb744"
+      ],
+      "SC-88/sc88_control.bin": [
+        "3bc9a68703bd09459283b6b45d01d08feaffb744"
+      ],
+      "Roland/soundcanvas-roms/SC-88/sc88_ic325.bin": [
+        "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65"
+      ],
+      "soundcanvas-roms/SC-88/sc88_ic325.bin": [
+        "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65"
+      ],
+      "SC-88/sc88_ic325.bin": [
+        "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65"
+      ],
+      "Roland/soundcanvas-roms/SC-88/sc88_ic326.bin": [
+        "ac95c26c46c40aacb944f5d45634c93bee9e6d90"
+      ],
+      "soundcanvas-roms/SC-88/sc88_ic326.bin": [
+        "ac95c26c46c40aacb944f5d45634c93bee9e6d90"
+      ],
+      "SC-88/sc88_ic326.bin": [
+        "ac95c26c46c40aacb944f5d45634c93bee9e6d90"
+      ],
+      "Roland/soundcanvas-roms/SC-88/sc88_ic327.bin": [
+        "d88bf13c3d74097991b783295d95ccfae2c9282d"
+      ],
+      "soundcanvas-roms/SC-88/sc88_ic327.bin": [
+        "d88bf13c3d74097991b783295d95ccfae2c9282d"
+      ],
+      "SC-88/sc88_ic327.bin": [
+        "d88bf13c3d74097991b783295d95ccfae2c9282d"
+      ],
+      "Roland/soundcanvas-roms/SC-88/sc88_ic328.bin": [
+        "03e70ae2efd190f41af24be01b1abaa84bfa93d9"
+      ],
+      "soundcanvas-roms/SC-88/sc88_ic328.bin": [
+        "03e70ae2efd190f41af24be01b1abaa84bfa93d9"
+      ],
+      "SC-88/sc88_ic328.bin": [
+        "03e70ae2efd190f41af24be01b1abaa84bfa93d9"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_control.bin": [
+        "6d06f00a1f8195a76b3af600ca708003f9a3abdc"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_control.bin": [
+        "6d06f00a1f8195a76b3af600ca708003f9a3abdc"
+      ],
+      "SC-88Pro/sc88pro_control.bin": [
+        "6d06f00a1f8195a76b3af600ca708003f9a3abdc"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01233667.bin": [
+        "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_r01233667.bin": [
+        "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b"
+      ],
+      "SC-88Pro/sc88pro_r01233667.bin": [
+        "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167.bin": [
+        "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_r01567167.bin": [
+        "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9"
+      ],
+      "SC-88Pro/sc88pro_r01567167.bin": [
+        "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_1.bin": [
+        "1af429154193dfcda17d609fd73719750c133220"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_r01567167_1.bin": [
+        "1af429154193dfcda17d609fd73719750c133220"
+      ],
+      "SC-88Pro/sc88pro_r01567167_1.bin": [
+        "1af429154193dfcda17d609fd73719750c133220"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_2.bin": [
+        "5a453a1bd93d1ddee7cc809430768d4a08739d2b"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_r01567167_2.bin": [
+        "5a453a1bd93d1ddee7cc809430768d4a08739d2b"
+      ],
+      "SC-88Pro/sc88pro_r01567167_2.bin": [
+        "5a453a1bd93d1ddee7cc809430768d4a08739d2b"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178.bin": [
+        "78b37ce0e735ad2c3e51338e74219a103d7fadba"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_r01567178.bin": [
+        "78b37ce0e735ad2c3e51338e74219a103d7fadba"
+      ],
+      "SC-88Pro/sc88pro_r01567178.bin": [
+        "78b37ce0e735ad2c3e51338e74219a103d7fadba"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_1.bin": [
+        "78b17450d969c23fba5e9e3f8e4cbc4178096674"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_r01567178_1.bin": [
+        "78b17450d969c23fba5e9e3f8e4cbc4178096674"
+      ],
+      "SC-88Pro/sc88pro_r01567178_1.bin": [
+        "78b17450d969c23fba5e9e3f8e4cbc4178096674"
+      ],
+      "Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_2.bin": [
+        "a6b29144b165248162bef8ba4cded49efa4f5b90"
+      ],
+      "soundcanvas-roms/SC-88Pro/sc88pro_r01567178_2.bin": [
+        "a6b29144b165248162bef8ba4cded49efa4f5b90"
+      ],
+      "SC-88Pro/sc88pro_r01567178_2.bin": [
+        "a6b29144b165248162bef8ba4cded49efa4f5b90"
+      ],
+      "Roland/soundcanvas-roms/SC-88VL/sc88vl_control.bin": [
+        "60fd46e2f54b91bf08fb5773775e1ff0da293f99"
+      ],
+      "soundcanvas-roms/SC-88VL/sc88vl_control.bin": [
+        "60fd46e2f54b91bf08fb5773775e1ff0da293f99"
+      ],
+      "SC-88VL/sc88vl_control.bin": [
+        "60fd46e2f54b91bf08fb5773775e1ff0da293f99"
+      ],
+      "Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom1.bin": [
+        "0121321618792c9854753bcc4d0809431e56d1ae"
+      ],
+      "soundcanvas-roms/SCB-55-v2.00/scb55_rom1.bin": [
+        "0121321618792c9854753bcc4d0809431e56d1ae"
+      ],
+      "SCB-55-v2.00/scb55_rom1.bin": [
+        "0121321618792c9854753bcc4d0809431e56d1ae"
+      ],
       "Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom2.bin": [
         "84d063df8afd13b88498eafb96c7346049d379bc"
       ],
@@ -656247,6 +657533,15 @@
       ],
       "SCB-55-v2.00/scb55_rom2.bin": [
         "84d063df8afd13b88498eafb96c7346049d379bc"
+      ],
+      "Roland/soundcanvas-roms/VE-GSPro/vegspro_control.bin": [
+        "c13c49eee69987fa8516cd6f25242427d7d29883"
+      ],
+      "soundcanvas-roms/VE-GSPro/vegspro_control.bin": [
+        "c13c49eee69987fa8516cd6f25242427d7d29883"
+      ],
+      "VE-GSPro/vegspro_control.bin": [
+        "c13c49eee69987fa8516cd6f25242427d7d29883"
       ],
       "Roland/sounddata/Nuked-SC55-Resources/ROMs/SC-55-v1.00/sc55_rom1.bin": [
         "675ea03634429c49fdeebf14849953bc1dd844aa"
@@ -662731,6 +664026,12 @@
       "CreatiVision/laser2001.rom": [
         "c12e098c14ac0724869053df2b63277a3e413802"
       ],
+      "VTech/CreatiVision/saloram.rom": [
+        "42e7909e0198701102ec19b1bf66c240dd3fa8b3"
+      ],
+      "CreatiVision/saloram.rom": [
+        "42e7909e0198701102ec19b1bf66c240dd3fa8b3"
+      ],
       "VTech/Laser 310/laser310.zip": [
         "e43c9c1ac25aba224fac7cce0d5269346ad02a25"
       ],
@@ -664817,6 +666118,33 @@
       "Marathon Infinity/Plugins/Transparent Liquids/Transparent_Liquids.mml": [
         "90e5cf91a590482dd2c0d34f10ab8c1b0036f317"
       ],
+      "Coleco/ColecoVision/colecovision_bios.col": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "ColecoVision/colecovision_bios.col": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "Microsoft/MSX/openmsx/COLECO.ROM": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "MSX/openmsx/COLECO.ROM": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "openmsx/COLECO.ROM": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "Other/msx-emu/Machines/COL - ColecoVision/coleco.rom": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "msx-emu/Machines/COL - ColecoVision/coleco.rom": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "Machines/COL - ColecoVision/coleco.rom": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
+      "COL - ColecoVision/coleco.rom": [
+        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
+      ],
       "Commodore/Amiga/kick.rom": [
         "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
       ],
@@ -664972,6 +666300,12 @@
       ],
       "Channel F/sl90025.bin": [
         "759e2ed31fbde4a2d8daf8b9f3e0dffebc90dae2"
+      ],
+      "Fujitsu/FM-7/boot.rom": [
+        "bf52d22b119d54410dad4949b0687bb0edf3e143"
+      ],
+      "FM-7/boot.rom": [
+        "bf52d22b119d54410dad4949b0687bb0edf3e143"
       ],
       "GCE/Vectrex/Vectrex_Bios.bin": [
         "b9bbf5bb0eac52d039a4a993a2d8064b862c9e28"
@@ -681155,27 +682489,6 @@
       ],
       "voice/E482.WAV": [
         "377332bc70c90a406174898e28460f860e96e5d7"
-      ],
-      "Microsoft/MSX/openmsx/COLECO.ROM": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "MSX/openmsx/COLECO.ROM": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "openmsx/COLECO.ROM": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "Other/msx-emu/Machines/COL - ColecoVision/coleco.rom": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "msx-emu/Machines/COL - ColecoVision/coleco.rom": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "Machines/COL - ColecoVision/coleco.rom": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
-      ],
-      "COL - ColecoVision/coleco.rom": [
-        "45bedc4cbdeac66c7df59e9e599195c778d86a92"
       ],
       "Microsoft/Xbox/Complex_4627v1.03.bin": [
         "3944392c954cfb176d4210544e88353b3c5d36b1"
@@ -700248,6 +701561,18 @@
       "Master System/[BIOS] Sega Master System (USA, Europe) (v1.3).sms": [
         "c315672807d8ddb8d91443729405c766dd95cae7"
       ],
+      "Sega/Mega CD/cdbios.bin": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
+      "Mega CD/cdbios.bin": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
+      "Sega/Mega CD/us_scd1_9210.bin": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
+      "Mega CD/us_scd1_9210.bin": [
+        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
+      ],
       "Sega/Mega CD/eu_mcd1_9210.bin": [
         "f891e0ea651e2232af0c5c4cb46a0cae2ee8f356"
       ],
@@ -700259,12 +701584,6 @@
       ],
       "Mega CD/jp_mcd1_9111.bin": [
         "4846f448160059a7da0215a5df12ca160f26dd69"
-      ],
-      "Sega/Mega CD/us_scd1_9210.bin": [
-        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
-      ],
-      "Mega CD/us_scd1_9210.bin": [
-        "f4f315adcef9b8feb0364c21ab7f0eaf5457f3ed"
       ],
       "Sega/Mega Drive/tmss.md": [
         "3f50b76b0529db7f79c396b5e808cc0786ffc311"
@@ -700298,6 +701617,12 @@
       ],
       "Saturn/saturn_bios_J.bin": [
         "df94c5b4d47eb3cc404d88b33a8fda237eaf4720"
+      ],
+      "Sinclair/ZX Spectrum/ZXS16.ROM": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
+      ],
+      "ZX Spectrum/ZXS16.ROM": [
+        "5ea7c2b824672e914525d1d5c419d71b84a426a2"
       ],
       "Softdisk/Catacomb Apocalypse/SHP1.APC": [
         "b64369d86ec9f7bf601b9b6da7ed3dfa13e2d88f"
@@ -700427,6 +701752,9 @@
       "DISK.ROM": [
         "bb7103a0818850a039c67ff666a31ce49a8d516f",
         "d4181c9f046aafc3fb326b381baac809d9e38d16"
+      ],
+      "KANJI2.ROM": [
+        "b86b932cb4ce34472e0fe0f01a4a4350e15dcb53"
       ],
       "Mac OS ROM": [
         "e4fc7560b69d062cb2da5b1ffbe11cd1ca03cc37"

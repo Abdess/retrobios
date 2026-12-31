@@ -7,7 +7,7 @@
   "platform": "retroarch",
   "display_name": "RetroArch",
   "version": "v1.22.2",
-  "generated": "2026-12-31T20:31:48Z",
+  "generated": "2026-12-31T22:30:06Z",
   "base_destination": "system",
   "detect": [
     {
@@ -2687,11 +2687,11 @@
       }
     }
   ],
-  "total_files": 9261,
-  "total_size": 9309059210,
-  "pack_files": 14649,
-  "pack_size": 9446907132,
-  "total_omitted": 426,
+  "total_files": 9292,
+  "total_size": 11120922178,
+  "pack_files": 14680,
+  "pack_size": 11258770100,
+  "total_omitted": 407,
   "omitted_files": [
     {
       "dest": "3dobios.zip",
@@ -3517,26 +3517,6 @@
       "dest": "bbkemu/A100/ram.bin",
       "name": "ram.bin",
       "system": "bbk-a100",
-      "required": true,
-      "reason": "not_found",
-      "cores": [
-        "bbkemu"
-      ]
-    },
-    {
-      "dest": "bbkemu/T800/sec0_kernel.bin",
-      "name": "sec0_kernel.bin",
-      "system": "bbk-t800",
-      "required": true,
-      "reason": "not_found",
-      "cores": [
-        "bbkemu"
-      ]
-    },
-    {
-      "dest": "bbkemu/T900/sec0_kernel.bin",
-      "name": "sec0_kernel.bin",
-      "system": "bbk-t900",
       "required": true,
       "reason": "not_found",
       "cores": [
@@ -6067,36 +6047,6 @@
       ]
     },
     {
-      "dest": "prboom/sc55/rlp3237_waverom1.bin",
-      "name": "rlp3237_waverom1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc55/scb55_rom1.bin",
-      "name": "scb55_rom1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_control.bin",
-      "name": "sc88_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
       "dest": "prboom/sc88/sc88_control_v1.02.bin",
       "name": "sc88_control_v1.02.bin",
       "system": "doom",
@@ -6107,148 +6057,8 @@
       ]
     },
     {
-      "dest": "prboom/sc88/sc88_ic325.bin",
-      "name": "sc88_ic325.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_ic326.bin",
-      "name": "sc88_ic326.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_ic327.bin",
-      "name": "sc88_ic327.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88_ic328.bin",
-      "name": "sc88_ic328.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_control.bin",
-      "name": "sc88pro_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
       "dest": "prboom/sc88/sc88pro_control_scgs.bin",
       "name": "sc88pro_control_scgs.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01233667.bin",
-      "name": "sc88pro_r01233667.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567167.bin",
-      "name": "sc88pro_r01567167.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567167_1.bin",
-      "name": "sc88pro_r01567167_1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567167_2.bin",
-      "name": "sc88pro_r01567167_2.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567178.bin",
-      "name": "sc88pro_r01567178.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567178_1.bin",
-      "name": "sc88pro_r01567178_1.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88pro_r01567178_2.bin",
-      "name": "sc88pro_r01567178_2.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/sc88vl_control.bin",
-      "name": "sc88vl_control.bin",
-      "system": "doom",
-      "required": false,
-      "reason": "not_found",
-      "cores": [
-        "prboom"
-      ]
-    },
-    {
-      "dest": "prboom/sc88/vegspro_control.bin",
-      "name": "vegspro_control.bin",
       "system": "doom",
       "required": false,
       "reason": "not_found",
@@ -11002,22 +10812,23 @@
       "sha1": "5fcf5b992b1c67ebac71254a6b579adde9dae09f",
       "sha256": "c7c753adcdfbbfd4b2b58e0539ebccbb247a4bf44de924f63a410e383204cc51",
       "size": 262144,
-      "repo_path": "bios/Other/x16emu/commanderx16/rom.bin",
+      "repo_path": "bios/Other/x16emu/commanderx16/.variants/rom.bin.dba4bfb5",
       "cores": null,
       "systems": [
         "commanderx16"
       ],
       "alternatives": [
         {
-          "sha1": "5fcf5b992b1c67ebac71254a6b579adde9dae09f",
-          "sha256": "c7c753adcdfbbfd4b2b58e0539ebccbb247a4bf44de924f63a410e383204cc51",
+          "sha1": "eaa7b491d412c735a03952405a1112c079948950",
+          "sha256": "b81654cc8c87ed96e3ffc7c8e7c312c9f3b7b870c7bb34de61e61eac931b819a",
           "size": 262144,
           "repo_path": "bios/Other/x16emu/commanderx16/rom.bin",
           "cores": [
             "x16emu-libretro"
           ]
         }
-      ]
+      ],
+      "truth": false
     },
     {
       "dest": "kick33180.A500",
@@ -27803,6 +27614,26 @@
       ],
       "root": "save",
       "core_folder": "Azahar"
+    },
+    {
+      "dest": "bbkemu/T800/sec0_kernel.bin",
+      "sha1": "620a84a8285d091e6ecb5705bc75962626c06c16",
+      "sha256": "fe2fa5b2d8f88aaed1b6ca570ea4bcc7870f39eb0aea1c5743bffe4373a74590",
+      "size": 6446592,
+      "repo_path": "bios/BBK/T800/bbkemu/T800/sec0_kernel.bin",
+      "cores": [
+        "bbkemu"
+      ]
+    },
+    {
+      "dest": "bbkemu/T900/sec0_kernel.bin",
+      "sha1": "b49e9ac93c6aecb2f02825b874341f48c88354ff",
+      "sha256": "4d6fe7a3b1ed48dc94218284be879acdaa15ed657f5a895929b837517c25fae7",
+      "size": 6757888,
+      "repo_path": "bios/BBK/T900/bbkemu/T900/sec0_kernel.bin",
+      "cores": [
+        "bbkemu"
+      ]
     },
     {
       "dest": "scph5903.bin",
@@ -105728,11 +105559,232 @@
       ]
     },
     {
+      "dest": "prboom/sc55/scb55_rom1.bin",
+      "sha1": "0121321618792c9854753bcc4d0809431e56d1ae",
+      "sha256": "00df835d3f97fc8b0059db63f36d608eec2bfd1f51ad54eb5af52c868c1111b1",
+      "size": 32768,
+      "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom1.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
       "dest": "prboom/sc55/scb55_rom2.bin",
       "sha1": "84d063df8afd13b88498eafb96c7346049d379bc",
       "sha256": "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213",
       "size": 262144,
       "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom2.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc55/rlp3237_waverom1.bin",
+      "sha1": "2531afe724f37f92f935dd37108ae072cdc9babf",
+      "sha256": "dae2a8bc0fd3bcaf3f5e3ab6c4c6fd30e2663bf26ca17afe52924874c0afc4e2",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/RLP-3237-v2.01/rlp3237_waverom1.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_control.bin",
+      "sha1": "6d06f00a1f8195a76b3af600ca708003f9a3abdc",
+      "sha256": "efcdbe43f5810d34cb774edfdd4e785a7ce77f5646e94addcf2ee5a217e53234",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_control.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/vegspro_control.bin",
+      "sha1": "c13c49eee69987fa8516cd6f25242427d7d29883",
+      "sha256": "ce02abff103b7226d748a5a12e3d81bfc7723cf9819b650dadca7c3583e3e3b7",
+      "size": 1048576,
+      "repo_path": "bios/Roland/soundcanvas-roms/VE-GSPro/vegspro_control.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167.bin",
+      "sha1": "5cc1700b3f41921ed81fe3b92ba9ec28bd6649c9",
+      "sha256": "3c6a96298e0de126c885f7111c62c8cce6afe8e446d86f5d57624c9540506212",
+      "size": 8388608,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178.bin",
+      "sha1": "78b37ce0e735ad2c3e51338e74219a103d7fadba",
+      "sha256": "42bcbba9506a667c26bed3ed02afb1f0c1d2c1a132af3f11ab439fd28aa16ae6",
+      "size": 8388608,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01233667.bin",
+      "sha1": "e2ad5f0b2e5bdad84e42d080fc2e2fad523cb84b",
+      "sha256": "db40d8624fceec5af4883dd2ff93c9a47acfdb3b7aed677a2eddb046db3a2a03",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01233667.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_1.bin",
+      "sha1": "1af429154193dfcda17d609fd73719750c133220",
+      "sha256": "9bcb62c0c403ec3450d8484efa7e7652b8ecb8e9cf3823bbe3d194024f7c3e74",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_1.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567167_2.bin",
+      "sha1": "5a453a1bd93d1ddee7cc809430768d4a08739d2b",
+      "sha256": "e682f1060031be78f99fbc9d8a691468d3a3b4e308e3c8387da9ed95b90bb3e9",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567167_2.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_1.bin",
+      "sha1": "78b17450d969c23fba5e9e3f8e4cbc4178096674",
+      "sha256": "13363196b36aeb6c09116ad773b5088956940f1a070dea6cd2410d4dc6effafe",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_1.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88pro_r01567178_2.bin",
+      "sha1": "a6b29144b165248162bef8ba4cded49efa4f5b90",
+      "sha256": "b4988f077d2f1a1a560b73e120d7e1f879a949906443ea385a80bba1cca5921f",
+      "size": 4194304,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88Pro/sc88pro_r01567178_2.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88vl_control.bin",
+      "sha1": "60fd46e2f54b91bf08fb5773775e1ff0da293f99",
+      "sha256": "35b10ac47580cf377ce86e785de945b6f17de456e975a66575b087ce9ae6f750",
+      "size": 524288,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88VL/sc88vl_control.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_control.bin",
+      "sha1": "3bc9a68703bd09459283b6b45d01d08feaffb744",
+      "sha256": "875f561d009fba79296c745b02a83df91105346e292f575d16cf484a17b85be8",
+      "size": 524288,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_control.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic325.bin",
+      "sha1": "860dcd9804ded4cd46aab38bfc3764a1ad7a6b65",
+      "sha256": "4d8fbb7f089e500a5cdefcc45caaeeca3434eb2c67a3754b7a22d4b097e771e7",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic325.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic326.bin",
+      "sha1": "ac95c26c46c40aacb944f5d45634c93bee9e6d90",
+      "sha256": "c36f96c4a17a17eba668958efa95382c90f375b32fad28b7519a2f66c965debd",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic326.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic327.bin",
+      "sha1": "d88bf13c3d74097991b783295d95ccfae2c9282d",
+      "sha256": "be62816e655cf71244f7b06cbc06279ae424ba079a582b883c8840720e356d1e",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic327.bin",
+      "cores": [
+        "prboom"
+      ],
+      "systems": [
+        "doom"
+      ]
+    },
+    {
+      "dest": "prboom/sc88/sc88_ic328.bin",
+      "sha1": "03e70ae2efd190f41af24be01b1abaa84bfa93d9",
+      "sha256": "cd2ba0643fe22fcd5bb8121f27220f29966f146217fcda3bf206b9d80a26d86d",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/SC-88/sc88_ic328.bin",
       "cores": [
         "prboom"
       ],
@@ -106783,11 +106835,37 @@
       ]
     },
     {
+      "dest": "sc55-roms/scb55-v2.00/rom1.bin",
+      "sha1": "0121321618792c9854753bcc4d0809431e56d1ae",
+      "sha256": "00df835d3f97fc8b0059db63f36d608eec2bfd1f51ad54eb5af52c868c1111b1",
+      "size": 32768,
+      "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom1.bin",
+      "cores": [
+        "rust_dos"
+      ],
+      "systems": [
+        "dos"
+      ]
+    },
+    {
       "dest": "sc55-roms/scb55-v2.00/rom2.bin",
       "sha1": "84d063df8afd13b88498eafb96c7346049d379bc",
       "sha256": "541be4d0b1ef0d07bb042ba67ffd099c8a5d746aac4cd24ce8842c034379f213",
       "size": 262144,
       "repo_path": "bios/Roland/soundcanvas-roms/SCB-55-v2.00/scb55_rom2.bin",
+      "cores": [
+        "rust_dos"
+      ],
+      "systems": [
+        "dos"
+      ]
+    },
+    {
+      "dest": "sc55-roms/rlp3237-v2.01/wave1.bin",
+      "sha1": "2531afe724f37f92f935dd37108ae072cdc9babf",
+      "sha256": "dae2a8bc0fd3bcaf3f5e3ab6c4c6fd30e2663bf26ca17afe52924874c0afc4e2",
+      "size": 2097152,
+      "repo_path": "bios/Roland/soundcanvas-roms/RLP-3237-v2.01/rlp3237_waverom1.bin",
       "cores": [
         "rust_dos"
       ],
@@ -109466,6 +109544,30 @@
       ]
     },
     {
+      "dest": "bbkemu/9288/nand.bin",
+      "sha1": "d2df6a599b4607a619806c28a5afd597a269045d",
+      "sha256": "a5ca863ed3f0291b94ee680574630be1e45a8be46d83b4ca9638e3ca17d1c173",
+      "size": 276824064,
+      "repo_path": "bios/BBK/9288/bbkemu/9288/nand.bin",
+      "cores": [
+        "bbkemu"
+      ],
+      "storage": "release",
+      "release_asset": "BBK--9288--bbkemu--9288--nand.bin"
+    },
+    {
+      "dest": "bbkemu/9288S/nand.bin",
+      "sha1": "4f08cdf4f110b740fd60d07535770dc4e84af85f",
+      "sha256": "3c22a6a016edd341b7337419981a17a6f350fe7d40697d8429483d0a56cad796",
+      "size": 276824064,
+      "repo_path": "bios/BBK/9288S/bbkemu/9288S/nand.bin",
+      "cores": [
+        "bbkemu"
+      ],
+      "storage": "release",
+      "release_asset": "BBK--9288S--bbkemu--9288S--nand.bin"
+    },
+    {
       "dest": "bbkemu/9288T/nand.bin",
       "sha1": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
       "sha256": "e1c8fb5632744d911091f1fd21e77e9484310c792a4d5a08c6d3c2f2b75c76e1",
@@ -109483,6 +109585,92 @@
       "sha256": "1f020acdb26a3081839e89f89f325649c231b89e7541505f9fa01edc4d4533a1",
       "size": 524288,
       "repo_path": "bios/BBK/7980/bbkemu/7980/nor.bin",
+      "cores": [
+        "bbkemu"
+      ]
+    },
+    {
+      "dest": "bbkemu/7980/nand.bin",
+      "sha1": "fbec8cd4ef8ac7d4526b17758b3da05520e6190e",
+      "sha256": "fbdc68f9d620ff0f23de57e204764a28a89184918a76a5ac05dc22f335182674",
+      "size": 69206016,
+      "repo_path": "bios/BBK/7980/bbkemu/7980/nand.bin",
+      "cores": [
+        "bbkemu"
+      ],
+      "storage": "release",
+      "release_asset": "BBK--7980--bbkemu--7980--nand.bin"
+    },
+    {
+      "dest": "bbkemu/9588/nand.bin",
+      "sha1": "16f5a3db4f4404a78dfd75a3e4d880d194577d09",
+      "sha256": "f5fe5ab93c3f6198faa0b4e64bbb230a1616009a7508772d73313979c132d4c0",
+      "size": 553648128,
+      "repo_path": "bios/BBK/9588/bbkemu/9588/nand.bin",
+      "cores": [
+        "bbkemu"
+      ],
+      "storage": "release",
+      "release_asset": "BBK--9588--bbkemu--9588--nand.bin"
+    },
+    {
+      "dest": "bbkemu/9688/kernel.bin",
+      "sha1": "cd37c4624c40047ece906c17b68b4d8910c0699d",
+      "sha256": "7ec707b69a1f4fa7016856b2eba6900412d02d7daefc8b4d11654c63731abca0",
+      "size": 4872632,
+      "repo_path": "bios/BBK/9688/bbkemu/9688/kernel.bin",
+      "cores": [
+        "bbkemu"
+      ]
+    },
+    {
+      "dest": "bbkemu/9688/nand.bin",
+      "sha1": "f16ab182e4848cc2b7e51e767a586e1330141d64",
+      "sha256": "104765079e97c3ffb115b73d8891c5ef33d95e83ccf461ee94cd2c5b43544eec",
+      "size": 553648128,
+      "repo_path": "bios/BBK/9688/bbkemu/9688/nand.bin",
+      "cores": [
+        "bbkemu"
+      ],
+      "storage": "release",
+      "release_asset": "BBK--9688--bbkemu--9688--nand.bin"
+    },
+    {
+      "dest": "bbkemu/T800/sec1_mplayer.bin",
+      "sha1": "6ea9c22bb97702555dcefa6897ef1d6375ffe246",
+      "sha256": "084f972f14a52d396d28581e5ecbaeeb592d161a3b37eb34641714992b7bf481",
+      "size": 3153920,
+      "repo_path": "bios/BBK/T800/bbkemu/T800/sec1_mplayer.bin",
+      "cores": [
+        "bbkemu"
+      ]
+    },
+    {
+      "dest": "bbkemu/T800/sec2_engine.bin",
+      "sha1": "bb4066bc7f03e5e696b8eb7acf79aa66a8a2fb92",
+      "sha256": "293c63e0d71a459786b41c11cb924042b61f37961bbd6481931a86a470aa9f52",
+      "size": 1884160,
+      "repo_path": "bios/BBK/T800/bbkemu/T800/sec2_engine.bin",
+      "cores": [
+        "bbkemu"
+      ]
+    },
+    {
+      "dest": "bbkemu/T900/sec1_mplayer.bin",
+      "sha1": "b8cd913533560a8f01c4fbfba8e0bd35f9a65258",
+      "sha256": "3660fe8151a81305e9e5f342ece9127641bb3ccf5b8f185aba29b93f8889baae",
+      "size": 3170304,
+      "repo_path": "bios/BBK/T900/bbkemu/T900/sec1_mplayer.bin",
+      "cores": [
+        "bbkemu"
+      ]
+    },
+    {
+      "dest": "bbkemu/T900/sec2_engine.bin",
+      "sha1": "7dbad746e6164cc244d74adb46f613a84d95944f",
+      "sha256": "73069d955840213bca15b2c065a4167f9c091afec487a859df27e2d3e7bc779d",
+      "size": 1884160,
+      "repo_path": "bios/BBK/T900/bbkemu/T900/sec2_engine.bin",
       "cores": [
         "bbkemu"
       ]
@@ -167349,6 +167537,19 @@
       "repo_path": "bios/Wenquxing/NC3000/WQXEmu/nc3000/nc3000.nand0",
       "cores": [
         "wqxemu"
+      ]
+    },
+    {
+      "dest": "x16/rom.bin",
+      "sha1": "eaa7b491d412c735a03952405a1112c079948950",
+      "sha256": "b81654cc8c87ed96e3ffc7c8e7c312c9f3b7b870c7bb34de61e61eac931b819a",
+      "size": 262144,
+      "repo_path": "bios/Other/x16emu/commanderx16/rom.bin",
+      "cores": [
+        "x16emu-libretro"
+      ],
+      "systems": [
+        "commanderx16"
       ]
     },
     {
