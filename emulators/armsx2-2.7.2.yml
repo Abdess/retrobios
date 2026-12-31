@@ -1,0 +1,964 @@
+emulator: "ARMSX2 2.7.2"
+type: standalone
+core_classification: community_fork
+bios_mode: agnostic
+source: "https://github.com/ARMSX2/ARMSX2"
+upstream: "https://github.com/PCSX2/pcsx2"
+profiled_date: "2026-12-31"
+source_commit: "ae93e16a0cc4bad8d4679312e921b158b70a8131"
+upstream_commit: "36907f4b70d149b05c2700acae687bedb720a7af"
+pin_frozen: "Batocera, the only platform that ships it, builds the tag 2.7.2 with six patches (Batocera package/batocera/emulators/armsx2/armsx2.mk:7 at batocera-44). Later commits are not part of that build."
+pin_build:
+  - platform: batocera
+    repo: "https://github.com/batocera-linux/batocera.linux"
+    revision: "batocera-44"
+    path: "package/batocera/emulators/armsx2/armsx2.mk"
+    variable: ARMSX2_VERSION
+    value: "2.7.2"
+core_version: "2.7.2"
+version_basis:
+  kind: tag
+  match: "[0-9]*"
+  tag: "2.7.2"
+  distance: 0
+display_name: "Sony - PlayStation 2 (ARMSX2 2.7.2)"
+cores: [armsx2]
+built_by: [batocera]
+systems: [sony-playstation-2]
+
+bios_directory: "bios/"
+resources_directory: "resources/"
+standalone_directories:
+  - "[Folders] Bios = bios"
+
+data_root:
+  linux:
+    path: "$XDG_CONFIG_HOME/ARMSX2, else ~/.config/ARMSX2"
+    source_ref: "source pcsx2/Pcsx2Config.cpp:2409-2428, source pcsx2/Pcsx2Config.cpp:2430-2505"
+    note: "portable.ini or portable.txt beside the binary makes its folder the root, or the folder portable.txt names. A custom data path gets ARMSX2 under it"
+
+outside_data_root:
+  - files: ["resources/"]
+    note: "the resources folder is read beside the binary, /usr/armsx2/bin on Batocera"
+    source_ref: "source pcsx2/Pcsx2Config.cpp:2380-2407, Batocera package/batocera/emulators/armsx2/armsx2.mk:66-73"
+  - files: ["translations/"]
+    note: "the translations are read beside the binary"
+    source_ref: "source pcsx2-qt/Translations.cpp:131-138"
+
+config_reads:
+  - file: "PCSX2.ini"
+    platforms: [batocera]
+    source_ref: "pcsx2-qt/QtHost.cpp:1307, 1324-1331, pcsx2/Pcsx2Config.cpp:2498-2499, pcsx2/VMManager.cpp:639-650"
+    keys:
+      - key: "[Folders] Bios"
+        source_ref: "pcsx2/Pcsx2Config.cpp:2524-2534"
+        condition: "[UI] SettingsVersion 1, else the ini is reset (pcsx2-qt/QtHost.cpp:1331-1342)"
+      - key: "[Filenames] BIOS"
+        source_ref: "pcsx2/Pcsx2Config.cpp:1887-1892, 2268-2274, pcsx2/ps2/BiosTools.cpp:258-282, 332-352, pcsx2/VMManager.cpp:1655"
+        condition: "empty: the first PS2 BIOS of 4 to 8 MB found in [Folders] Bios"
+
+notes: |
+  PlayStation 2 emulator, a GPL-3.0 fork of PCSX2 with native AArch64
+  recompilers for the EE, IOP, VU0, VU1 and the vtlb fast memory. Batocera
+  builds the Qt application for aarch64 Linux and starts it as armsx2-qt.
+  ref: README.md:14-16, Batocera package/batocera/emulators/armsx2/armsx2.mk:66-73
+
+  A BIOS image is required. LoadBIOS finding none fails the boot with a
+  message, and only a GS dump replay skips the load.
+  ref: pcsx2/VMManager.cpp:1651-1666
+
+  Detection is by content. The scan lists the BIOS folder, keeps files between 4
+  and 8 MB, and takes the first whose romdir carries a RESET entry followed by a
+  readable ROMVER. The fifth ROMVER character gives the zone, and every zone is
+  accepted, COH-H and T10K included. An image named in [Filenames] BIOS is opened
+  at its own path without the size filter, and its romdir is read for the version
+  alone. No name and no hash is matched anywhere. The image is read into the 4 MB
+  ROM region and truncated to it, and one shorter than 2465792 bytes turns off
+  the OSDSys parameter HLE.
+  ref: pcsx2/ps2/BiosTools.cpp:16-18, pcsx2/ps2/BiosTools.cpp:80-197,
+       pcsx2/ps2/BiosTools.cpp:258-294, pcsx2/ps2/BiosTools.cpp:332-384
+
+  Companions derive from the selected image. rom1 and rom2 are appended to the
+  full name first, then substituted for its extension. The nvm and the mec are
+  read at the substituted extension only.
+  ref: pcsx2/ps2/BiosTools.cpp:214-241, pcsx2/CDVD/CDVD.cpp:171-216
+
+  The settings are inis/PCSX2.ini below the data root. The BIOS folder is
+  [Folders] Bios, relative to the data root, bios by default. The memory cards,
+  save states, cheats, patches, textures, input profiles and covers have their
+  own keys in the same section and hold what the user or the emulator writes.
+  Files the settings name at any path are read as given: a custom OSD font, custom
+  achievement sounds, the hard disk image. The Custom theme reads custom.qss in
+  the data root, written by the user.
+  ref: pcsx2-qt/QtHost.cpp:1324-1331, pcsx2/Pcsx2Config.cpp:2507-2548,
+       pcsx2/ImGui/ImGuiManager.cpp:542-560, pcsx2/Achievements.cpp:1278-1287,
+       pcsx2/DEV9/DEV9.cpp:106-137, pcsx2-qt/Themes.cpp:610-622
+
+  The DEV9 device opens eeprom.dat and flash.dat from the working directory at
+  every start.
+  The hard disk is off unless enabled, and its image is DEV9hdd.raw in the inis
+  folder by default, an empty image the settings page writes.
+  ref: pcsx2/DEV9/DEV9.cpp:202-264, pcsx2/DEV9/DEV9.cpp:287-297,
+       pcsx2/DEV9/flash.cpp:62-86, pcsx2/Pcsx2Config.cpp:1488-1491
+
+  The program stops at startup without its resources folder. Inside it, a shader
+  source that cannot be read fails the device of the renderer that reads it,
+  Vulkan or OpenGL. The automatic renderer is Vulkan when the first GPU is
+  neither a software one nor Intel, else OpenGL. The failures caught are the
+  Vulkan sharpening, FSR1 and SGSR pipelines and the OpenGL sharpening program.
+  The fonts, databases, sounds and artwork are skipped when absent.
+  ref: pcsx2/Pcsx2Config.cpp:2380-2407, pcsx2-qt/QtHost.cpp:1300-1305,
+       pcsx2/GS/GS.cpp:135-205, pcsx2/GS/GSUtil.cpp:403-418,
+       pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:2962-2992,
+       pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3030-3098,
+       pcsx2/ImGui/ImGuiManager.cpp:506-522
+
+  Batocera reads patches.zip from the BIOS folder, renames the controller mapping
+  database, and sets the version the program reports to 2.7.
+  ref: Batocera package/batocera/emulators/armsx2/006-patches-in-bios-folder.patch:7-8,
+       Batocera package/batocera/emulators/armsx2/004-controller-db.patch:9-10,
+       Batocera package/batocera/emulators/armsx2/016-version-fix-for-retroachievements.patch:13-19
+
+files:
+  - name: ps2-0230a-20080220.bin
+    found_by: content
+    path: bios/ps2-0230a-20080220.bin
+    aliases: [ps2-0250j-20100415.bin]
+    agnostic: true
+    required: true
+    min_size: 4194304
+    max_size: 8388608
+    validation: [size, romdir]
+    romdir:
+      reset_compare: 10
+      missing_reset: ends_walk
+      terminated_names: true
+      extinfo: true
+      unreadable_romver: ends_walk
+      truncated_walk: ends_walk
+    description: "PS2 BIOS image"
+    note: >-
+      Any image whose romdir holds RESET and ROMVER is accepted, whatever its
+      name and zone. The 4 to 8 MB range gates the folder scan, and an image named
+      in the configuration skips the scan and its tests. Read into the 4 MB ROM
+      region and truncated to it.
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:16-18, source pcsx2/ps2/BiosTools.cpp:80-197, source pcsx2/ps2/BiosTools.cpp:258-294, source pcsx2/ps2/BiosTools.cpp:332-384"
+
+  - name: ps2-0230a-20080220.rom1
+    path: bios/ps2-0230a-20080220.rom1
+    required: false
+    max_size: 4194304
+    description: "DVD player ROM"
+    note: >-
+      Tried as {bios}.rom1 then {biosbase}.rom1. Copied to the ROM1 region and
+      truncated to 4 MB. Logged and skipped when absent.
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:214-241, source pcsx2/ps2/BiosTools.cpp:381, source pcsx2/MemoryTypes.h:13"
+
+  - name: ps2-0230a-20080220.rom2
+    path: bios/ps2-0230a-20080220.rom2
+    aliases: ["SCPH-90006_BIOS_VX_HK _230.ROM2"]
+    required: false
+    max_size: 4194304
+    description: "Chinese ROM extension"
+    note: "Same two-step naming as rom1. Copied to the 4 MB ROM2 region."
+    source_ref: "source pcsx2/ps2/BiosTools.cpp:214-241, source pcsx2/ps2/BiosTools.cpp:382, source pcsx2/MemoryTypes.h:14"
+
+  - name: ps2-0230a-20080220.nvm
+    path: bios/ps2-0230a-20080220.nvm
+    required: false
+    hle_fallback: true
+    size: 1024
+    description: "Console NVRAM"
+    note: >-
+      Read at the BIOS path with the extension replaced by nvm. Built in memory,
+      with a fixed iLink id and the language and region defaults of the BIOS
+      region, when the file is absent, short, or has a blank language or region
+      block.
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:46-47, source pcsx2/CDVD/CDVD.cpp:147-199"
+
+  - name: ps2-0230a-20080220.mec
+    path: bios/ps2-0230a-20080220.mec
+    required: false
+    hle_fallback: true
+    size: 4
+    description: "Mechacon version"
+    note: >-
+      Read at the BIOS path with the extension replaced by mec. Defaults to
+      0x00020603, written back at that path, when it cannot be read.
+    source_ref: "source pcsx2/CDVD/CDVD.cpp:60-61, source pcsx2/CDVD/CDVD.cpp:201-214"
+
+  - name: eeprom.dat
+    load_from: working_directory
+    required: false
+    hle_fallback: true
+    size: 64
+    description: "DEV9 EEPROM"
+    note: >-
+      Opened when the virtual machine starts and mapped over 64 bytes. A
+      compiled-in image stands in when the file cannot be opened.
+    source_ref: "source pcsx2/DEV9/DEV9.cpp:67-77, source pcsx2/DEV9/DEV9.cpp:249-264, source pcsx2/VMManager.cpp:1817"
+
+  - name: flash.dat
+    load_from: working_directory
+    required: false
+    hle_fallback: true
+    max_size: 8650752
+    description: "DEV9 SmartMedia flash image"
+    note: >-
+      Read as 1024 blocks of 16 pages of 512 bytes plus 16 ECC bytes. The card is
+      filled with 0xFF when the file is absent, and a short read is logged.
+    source_ref: "source pcsx2/DEV9/flash.cpp:9-16, source pcsx2/DEV9/flash.cpp:62-86"
+
+  - name: DEV9hdd.hddid
+    path: inis/DEV9hdd.hddid
+    required: false
+    hle_fallback: true
+    max_size: 512
+    validation: [size]
+    unsourceable: "the identity block of the user's own PS2 hard disk, with no canonical file"
+    description: "PS2 hard disk identity block"
+    note: >-
+      Read beside the hard disk image when the hard disk is enabled, at the image
+      path with the extension replaced by hddid. A longer or missing file gives
+      way to a compiled-in SCPH-20401 identity.
+    source_ref: "source pcsx2/DEV9/ATA/ATA_State.cpp:57-94, source pcsx2/DEV9/ATA/ATA.h:158, source pcsx2/DEV9/DEV9.cpp:106-137, source pcsx2/DEV9/DEV9.cpp:287-297"
+
+  - name: GameIndex.yaml
+    path: resources/GameIndex.yaml
+    required: false
+    bundled: true
+    size: 2690355
+    sha1: "72bfdf91fa11a86e2810a7c167cdcf11e20418a8"
+    description: "Game database"
+    note: >-
+      Read from the resources folder on the first lookup and keyed by serial.
+      Carries the per-game fixes, patches and settings overrides. A missing file is
+      logged and every game runs without them.
+    source_ref: "source pcsx2/GameDatabase.cpp:46, source pcsx2/GameDatabase.cpp:1305-1323, source pcsx2/GameDatabase.cpp:1364-1369"
+
+  - name: armsx2_overrides.yaml
+    path: resources/armsx2_overrides.yaml
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 19062
+    sha1: "002474c83daae96ff03a1104bb49be4ac08ef661"
+    description: "Tiler GPU game database overlay"
+    note: >-
+      Second pass merged onto the entries GameIndex.yaml declares, with GS and JIT
+      tuning for tiler GPUs. The arm64 Linux build copies it from
+      bin/resources-overlay into the resources folder of the build tree. The
+      Batocera package installs bin/resources of the source tree, which does not
+      hold it. The loader skips it in silence when it is absent.
+    source_ref: "source pcsx2/GameDatabase.cpp:53, source pcsx2/GameDatabase.cpp:1305-1323, source pcsx2/GameDatabase.cpp:1370-1373, source cmake/BuildParameters.cmake:227-240, source pcsx2/CMakeLists.txt:1803-1812, Batocera package/batocera/emulators/armsx2/armsx2.mk:66-73"
+
+  - name: RedumpDatabase.yaml
+    path: resources/RedumpDatabase.yaml
+    required: false
+    bundled: true
+    size: 1917242
+    sha1: "bf2c73d668cd671df8adfe2ec3c7074e8ba9176a"
+    description: "Disc track hash database"
+    note: >-
+      Loaded on the first hash lookup, when the game summary page verifies a dump
+      against the known good ones.
+    source_ref: "source pcsx2/GameDatabase.cpp:1437, source pcsx2/GameDatabase.cpp:1487-1502, source pcsx2-qt/Settings/GameSummaryWidget.cpp:324-325"
+
+  - name: patches.zip
+    path: bios/patches.zip
+    required: false
+    installed_on: [batocera]
+    description: "Game patch archive"
+    note: >-
+      Per-game pnach entries matched on serial and disc CRC. The Batocera patch
+      opens the archive in the BIOS folder, where the source reads the resources
+      folder. The package downloads the latest pcsx2_patches release when the
+      image is built, and the launcher copies it into the BIOS folder when none
+      is there. No revision of the archive is fixed. A message is shown and the
+      built-in patches are unavailable when it cannot be opened.
+    source_ref: "source pcsx2/Patch.cpp:121, source pcsx2/Patch.cpp:293-344, Batocera package/batocera/emulators/armsx2/006-patches-in-bios-folder.patch:7-8, Batocera package/batocera/emulators/armsx2/armsx2.mk:76-83"
+
+  - name: game_controller_db.txt
+    path: userdata/system/configs/PCSX2/game_controller_db.txt
+    required: false
+    description: "SDL controller mapping database"
+    note: >-
+      The Batocera patch names the file /userdata/system/configs/PCSX2/game_controller_db.txt,
+      and Path::Combine appends that name to the data root, then to the user
+      resources and resources folders, so it is looked for below each of them. The
+      package deletes the copy of bin/resources. No size and no hash is checked.
+      When none is found the hint is not set, an error is logged and SDL keeps its
+      other mappings.
+    source_ref: "source pcsx2/Input/SDLInputSource.cpp:24, source pcsx2/Input/SDLInputSource.cpp:699-714, source common/FileSystem.cpp:849-864, Batocera package/batocera/emulators/armsx2/004-controller-db.patch:9-10, Batocera package/batocera/emulators/armsx2/armsx2.mk:71-72"
+
+  - name: Roboto-Regular.ttf
+    path: resources/fonts/Roboto-Regular.ttf
+    required: false
+    bundled: true
+    size: 305608
+    sha1: "00d62fbdc8d5dec4c659005e116d0ba2ee63b547"
+    description: "Interface font"
+    note: >-
+      The Latin entry of the font script table, looked for in fonts/ of the user
+      resources folder then of the resources folder. The overlay seeds its standard
+      font from it when the interface supplied none. A missing file is logged and
+      skipped.
+    source_ref: "source pcsx2-qt/Translations.cpp:367-370, source pcsx2-qt/Translations.cpp:414-425, source pcsx2/ImGui/ImGuiManager.cpp:506-522, source pcsx2/ImGui/ImGuiManager.cpp:530-540"
+
+  - name: RobotoMono-Medium.ttf
+    path: resources/fonts/RobotoMono-Medium.ttf
+    required: false
+    bundled: true
+    size: 86820
+    sha1: "9056e59b69c6f1160fdfb92a0773f17f6307f3ad"
+    description: "Fixed-width interface font"
+    note: >-
+      Read for the fixed-width font of the overlay and offered as the default of the
+      OSD font pickers. A missing file is logged and skipped.
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:506-522, source pcsx2/ImGui/ImGuiManager.cpp:562, source pcsx2/ImGui/FullscreenUI_Settings.cpp:3533, source pcsx2-qt/Settings/OsdFontPickerDialog.cpp:29"
+
+  - name: fa-solid-900.ttf
+    path: resources/fonts/fa-solid-900.ttf
+    required: false
+    bundled: true
+    size: 414664
+    sha1: "7f0f721265c228f2484e4924bace5a80b7826fbe"
+    description: "Font Awesome icon font"
+    note: "A missing file is logged and skipped."
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:506-522, source pcsx2/ImGui/ImGuiManager.cpp:563"
+
+  - name: promptfont.otf
+    path: resources/fonts/promptfont.otf
+    required: false
+    bundled: true
+    size: 263548
+    sha1: "374ee91aeabee48013d2f090571752ec5081356f"
+    description: "Controller prompt font"
+    note: "A missing file is logged and skipped."
+    source_ref: "source pcsx2/ImGui/ImGuiManager.cpp:506-522, source pcsx2/ImGui/ImGuiManager.cpp:564"
+
+  - name: Twemoji.Mozilla.ttf
+    path: resources/fonts/Twemoji.Mozilla.ttf
+    required: false
+    bundled: true
+    size: 1574620
+    sha1: "660c7fe74de23ee604bea47673f84710bd34f075"
+    description: "Emoji font"
+    note: >-
+      The emoji entry of the font script table. Seguiemj.ttf is tried after it in
+      the same folders, then the installed Twemoji Mozilla and Noto Emoji families.
+      Offered for download into fonts/ of the user resources folder when none is
+      found.
+    source_ref: "source pcsx2-qt/Translations.cpp:340-347, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:560"
+
+  - name: NotoSansJP-Regular.ttf
+    path: resources/fonts/NotoSansJP-Regular.ttf
+    required: false
+    description: "Japanese interface font"
+    note: >-
+      First entry of the Japanese script table, looked for in fonts/ of the user
+      resources folder then of the resources folder. YuGothR.ttc and Meiryo.ttc are
+      tried after it, then the installed Hiragino Sans and Noto Sans CJK JP
+      families. Offered for download into the user resources folder when the
+      interface language needs it and none is found.
+    source_ref: "source pcsx2-qt/Translations.cpp:354-360, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:450-472, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:551-560"
+
+  - name: NotoSansKR-Regular.ttf
+    path: resources/fonts/NotoSansKR-Regular.ttf
+    required: false
+    description: "Korean interface font"
+    note: >-
+      First entry of the Korean script table, looked for in fonts/ of the user
+      resources folder then of the resources folder. Malgun.ttf is tried after it,
+      then the installed Apple SD Gothic Neo and Noto Sans CJK KR families. Offered
+      for download into the user resources folder when the interface language needs
+      it and none is found.
+    source_ref: "source pcsx2-qt/Translations.cpp:361-366, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:450-472, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:551-560"
+
+  - name: NotoSansSC-Regular.ttf
+    path: resources/fonts/NotoSansSC-Regular.ttf
+    required: false
+    description: "Simplified Chinese interface font"
+    note: >-
+      First entry of the Simplified Chinese script table, looked for in fonts/ of
+      the user resources folder then of the resources folder. Msyh.ttc is tried
+      after it, then the installed Heiti SC and Noto Sans CJK SC families. Offered
+      for download into the user resources folder when the interface language needs
+      it and none is found.
+    source_ref: "source pcsx2-qt/Translations.cpp:320-326, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:450-472, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:551-560"
+
+  - name: NotoSansTC-Regular.ttf
+    path: resources/fonts/NotoSansTC-Regular.ttf
+    required: false
+    description: "Traditional Chinese interface font"
+    note: >-
+      First entry of the Traditional Chinese script table, looked for in fonts/ of
+      the user resources folder then of the resources folder. Msjh.ttc is tried
+      after it, then the installed Heiti TC and Noto Sans CJK TC families. Offered
+      for download into the user resources folder when the interface language needs
+      it and none is found.
+    source_ref: "source pcsx2-qt/Translations.cpp:327-333, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:450-472, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:551-560"
+
+  - name: NotoSansArabic-Regular.ttf
+    path: resources/fonts/NotoSansArabic-Regular.ttf
+    required: false
+    description: "Arabic interface font"
+    note: >-
+      First entry of the Arabic script table, looked for in fonts/ of the user
+      resources folder then of the resources folder. Segoeui.ttf is tried after it,
+      then the installed Geeza Pro and Noto Sans Arabic families. Offered for
+      download into the user resources folder when the interface language needs it
+      and none is found.
+    source_ref: "source pcsx2-qt/Translations.cpp:314-319, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:450-472, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:551-560"
+
+  - name: NotoSansHebrew-Regular.ttf
+    path: resources/fonts/NotoSansHebrew-Regular.ttf
+    required: false
+    description: "Hebrew interface font"
+    note: >-
+      First entry of the Hebrew script table, looked for in fonts/ of the user
+      resources folder then of the resources folder. Segoeui.ttf is tried after it,
+      then the installed Arial Hebrew and Noto Sans Hebrew families. Offered for
+      download into the user resources folder when the interface language needs it
+      and none is found.
+    source_ref: "source pcsx2-qt/Translations.cpp:348-353, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:450-472, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:551-560"
+
+  - name: NotoSansDevanagari-Regular.ttf
+    path: resources/fonts/NotoSansDevanagari-Regular.ttf
+    required: false
+    description: "Devanagari interface font"
+    note: >-
+      First entry of the Devanagari script table, looked for in fonts/ of the user
+      resources folder then of the resources folder. Nirmala.ttf is tried after it,
+      then the installed Kohinoor Devanagari and Noto Sans Devanagari families.
+      Offered for download into the user resources folder when the interface
+      language needs it and none is found.
+    source_ref: "source pcsx2-qt/Translations.cpp:334-339, source pcsx2-qt/Translations.cpp:414-425, source pcsx2-qt/Translations.cpp:450-472, source pcsx2-qt/Translations.cpp:541-549, source pcsx2-qt/Translations.cpp:551-560"
+
+  - name: tfx.glsl
+    path: resources/shaders/vulkan/tfx.glsl
+    required: true
+    bundled: true
+    size: 58970
+    sha1: "fcdab55c0dc0a8455ef223d7d3844d850c4e6301"
+    description: "Vulkan texture function shader"
+    note: "Read at device creation. The Vulkan device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3030-3039, source pcsx2/GS/Renderers/Common/GSDevice.cpp:528-531"
+
+  - name: convert.glsl
+    path: resources/shaders/vulkan/convert.glsl
+    required: true
+    bundled: true
+    size: 14288
+    sha1: "2b890bb3dfa12339762b0263ca4059a92aabcf43"
+    description: "Vulkan conversion shader"
+    note: >-
+      Read by the conversion pipelines and again as the FXAA vertex shader. The
+      Vulkan device fails without it.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3056-3061, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6171-6178, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6536-6541"
+
+  - name: present.glsl
+    path: resources/shaders/vulkan/present.glsl
+    required: true
+    bundled: true
+    size: 10336
+    sha1: "0e22e330e10f31d7e7d7db00966cd48d1c5c6dce"
+    description: "Vulkan presentation shader"
+    note: "The Vulkan device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3056-3061, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6365-6370"
+
+  - name: interlace.glsl
+    path: resources/shaders/vulkan/interlace.glsl
+    required: true
+    bundled: true
+    size: 8547
+    sha1: "677694c542edad52fe0a90f0e53d444745dac5f1"
+    description: "Vulkan interlace shader"
+    note: "The Vulkan device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3056-3061, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6413-6420"
+
+  - name: merge.glsl
+    path: resources/shaders/vulkan/merge.glsl
+    required: true
+    bundled: true
+    size: 759
+    sha1: "e84aa516874350f414e95d3891ce480fe2958aae"
+    description: "Vulkan merge shader"
+    note: "The Vulkan device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3056-3061, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6464-6471"
+
+  - name: shadeboost.glsl
+    path: resources/shaders/vulkan/shadeboost.glsl
+    required: true
+    bundled: true
+    size: 1914
+    sha1: "bef69d202c6e21f2ec0d6930e439a9498642ba6b"
+    description: "Vulkan shade boost shader"
+    note: >-
+      Compiled at device creation whether or not the effect is on. The Vulkan device
+      fails without it.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3056-3061, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6571-6576"
+
+  - name: imgui.glsl
+    path: resources/shaders/vulkan/imgui.glsl
+    required: true
+    bundled: true
+    size: 791
+    sha1: "b8d20aa6884878ba72c080d3f2107e09606963d3"
+    description: "Vulkan interface shader"
+    note: "The Vulkan device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3093-3094, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6744-6751"
+
+  - name: cas.glsl
+    path: resources/shaders/vulkan/cas.glsl
+    required: false
+    bundled: true
+    size: 2637
+    sha1: "005cecf1a5e20b05407d55d0aad22cf81ad66c31"
+    description: "Vulkan contrast adaptive sharpening shader"
+    note: >-
+      Includes ffx_a.h and ffx_cas.h. A failure turns sharpening off and device
+      creation carries on.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3069-3076, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6622-6624"
+
+  - name: fsr1.glsl
+    path: resources/shaders/vulkan/fsr1.glsl
+    required: false
+    bundled: true
+    size: 3645
+    sha1: "63e882974ed8050c42720ed7c1ba1641c22f55c1"
+    description: "Vulkan FSR1 upscaling shader"
+    note: >-
+      Read once per pass, with ffx_a_fsr1.h and ffx_fsr1.h substituted for its
+      include lines. A failure turns FSR1 upscaling off and device creation carries
+      on.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3087-3091, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6671-6675"
+
+  - name: sgsr.glsl
+    path: resources/shaders/vulkan/sgsr.glsl
+    required: false
+    bundled: true
+    size: 10378
+    sha1: "8b3448c63f1076845f6b0d734f641abb7b7b388f"
+    description: "Vulkan SGSR upscaling shader"
+    note: >-
+      Read once per edge-direction variant. A failure turns SGSR upscaling off and
+      device creation carries on.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:3081-3085, source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6719-6723"
+
+  - name: fxaa.fx
+    path: resources/shaders/common/fxaa.fx
+    required: true
+    bundled: true
+    size: 17432
+    sha1: "9d7012f8bb7bb4599ed2518f12ed540655cdd8d8"
+    description: "FXAA shader"
+    note: >-
+      Compiled at device creation by the Vulkan and OpenGL backends whether or not
+      the effect is on. Either device fails without it.
+    source_ref: "source pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp:6543-6548, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:686-687, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3156-3164"
+
+  - name: ffx_a.h
+    path: resources/shaders/common/ffx_a.h
+    required: false
+    bundled: true
+    size: 161483
+    sha1: "c67940c9dbb28ebf6263ea5b9165c681f9e0129c"
+    description: "FidelityFX helper header"
+    note: "Read as a source file and substituted for the include line of cas.glsl."
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1630-1641"
+
+  - name: ffx_cas.h
+    path: resources/shaders/common/ffx_cas.h
+    required: false
+    bundled: true
+    size: 63512
+    sha1: "a1d1a687577f7a607fda35bc88950f57c2129ca5"
+    description: "FidelityFX CAS header"
+    note: "Substituted the same way as ffx_a.h."
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1630-1641"
+
+  - name: ffx_a_fsr1.h
+    path: resources/shaders/common/ffx_a_fsr1.h
+    required: false
+    bundled: true
+    size: 181915
+    sha1: "8618516b26a0bc319ed174b66fd2d990eb5b74a3"
+    description: "FidelityFX helper header for FSR1"
+    note: "Read as a source file and substituted for the include line of fsr1.glsl."
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1643-1660"
+
+  - name: ffx_fsr1.h
+    path: resources/shaders/common/ffx_fsr1.h
+    required: false
+    bundled: true
+    size: 60310
+    sha1: "fb33e36d016aedea36478eb4bb15b35ca1b7bb0c"
+    description: "FidelityFX FSR1 header"
+    note: "Substituted the same way as ffx_a_fsr1.h."
+    source_ref: "source pcsx2/GS/Renderers/Common/GSDevice.cpp:1643-1660"
+
+  - name: tfx_vgs.glsl
+    path: resources/shaders/opengl/tfx_vgs.glsl
+    required: false
+    bundled: true
+    size: 14858
+    sha1: "4cbe1208a865af9b37e775f7cbea7aec6320dd64"
+    description: "OpenGL texture function vertex and geometry shader"
+    note: >-
+      Read when the renderer is OpenGL, whose device fails without it. A Vulkan
+      session does not read it.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:770-771, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:887-897, source pcsx2/GS/GS.cpp:97-133"
+
+  - name: tfx_fs.glsl
+    path: resources/shaders/opengl/tfx_fs.glsl
+    required: false
+    bundled: true
+    size: 43679
+    sha1: "622f0520c92735e19d0f872d48b42b8298205d8d"
+    description: "OpenGL texture function fragment shader"
+    note: "Read with tfx_vgs.glsl. The OpenGL device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:770-771, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:887-897"
+
+  - name: convert.glsl
+    path: resources/shaders/opengl/convert.glsl
+    required: false
+    bundled: true
+    size: 15352
+    sha1: "6524dfc02c793effbe4f520d0f827e1853a079b1"
+    description: "OpenGL conversion shader"
+    note: "The OpenGL device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:516-522"
+
+  - name: present.glsl
+    path: resources/shaders/opengl/present.glsl
+    required: false
+    bundled: true
+    size: 11730
+    sha1: "ca7a974714111895bbf03360078ea1008694c52e"
+    description: "OpenGL presentation shader"
+    note: "The OpenGL device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:604-610"
+
+  - name: merge.glsl
+    path: resources/shaders/opengl/merge.glsl
+    required: false
+    bundled: true
+    size: 579
+    sha1: "7f476bffdc19d7ba2806eef40c2e8e40bdf0896c"
+    description: "OpenGL merge shader"
+    note: "The OpenGL device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:641-646"
+
+  - name: interlace.glsl
+    path: resources/shaders/opengl/interlace.glsl
+    required: false
+    bundled: true
+    size: 8190
+    sha1: "514e75bf9dd9aede80fb0b79fb49445145fa2c26"
+    description: "OpenGL interlace shader"
+    note: "The OpenGL device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:664-669"
+
+  - name: shadeboost.glsl
+    path: resources/shaders/opengl/shadeboost.glsl
+    required: false
+    bundled: true
+    size: 1623
+    sha1: "511dc6bb2f81d0ad61fe46c6e91dce8b344fd934"
+    description: "OpenGL shade boost shader"
+    note: "The OpenGL device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:686-687, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3411-3418"
+
+  - name: imgui.glsl
+    path: resources/shaders/opengl/imgui.glsl
+    required: false
+    bundled: true
+    size: 637
+    sha1: "04bfcabf518320593dcda8198475c7f39295ef1f"
+    description: "OpenGL interface shader"
+    note: "The OpenGL device fails without it."
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:792, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3660-3667"
+
+  - name: cas.glsl
+    path: resources/shaders/opengl/cas.glsl
+    required: false
+    bundled: true
+    size: 2413
+    sha1: "b478ce9d1343b8dd201c045f010bd1b64ba158ae"
+    description: "OpenGL contrast adaptive sharpening shader"
+    note: >-
+      Read on a desktop GL 4.2 context with compute shaders only. A failure turns
+      sharpening off.
+    source_ref: "source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:698, source pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp:3600-3607"
+
+  - name: message.wav
+    path: resources/sounds/achievements/message.wav
+    required: false
+    bundled: true
+    size: 15696
+    sha1: "c54f04b63ac6f04e0a0944ef260b5497e4494dbd"
+    description: "Achievement notification sound"
+    note: "Played unless the settings name another existing file."
+    source_ref: "source pcsx2/Achievements.cpp:68, source pcsx2/Achievements.cpp:1278-1287, source pcsx2/Achievements.cpp:1528"
+
+  - name: unlock.wav
+    path: resources/sounds/achievements/unlock.wav
+    required: false
+    bundled: true
+    size: 202702
+    sha1: "da328a0a3074ec86fee2d6741bfc2e5a1f68d063"
+    description: "Achievement unlock sound"
+    source_ref: "source pcsx2/Achievements.cpp:69, source pcsx2/Achievements.cpp:1278-1287, source pcsx2/Achievements.cpp:1581"
+
+  - name: lbsubmit.wav
+    path: resources/sounds/achievements/lbsubmit.wav
+    required: false
+    bundled: true
+    size: 82096
+    sha1: "5ad1e110dcf0ffd26405981398892a82e4f3bad1"
+    description: "Leaderboard submission sound"
+    source_ref: "source pcsx2/Achievements.cpp:70, source pcsx2/Achievements.cpp:1278-1287, source pcsx2/Achievements.cpp:1675"
+
+  - name: placeholder.png
+    path: resources/fullscreenui/placeholder.png
+    required: false
+    bundled: true
+    size: 2668
+    sha1: "25e41433147face77af96fecac4519ed11ae8072"
+    description: "Fullscreen interface placeholder texture"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:330, source pcsx2/ImGui/ImGuiFullscreen.cpp:301-309"
+
+  - name: no-save.png
+    path: resources/fullscreenui/no-save.png
+    required: false
+    bundled: true
+    size: 9655
+    sha1: "7b0bb79d38c573648de218645c6fb16449e156e0"
+    description: "Empty save slot texture"
+    source_ref: "source pcsx2/ImGui/ImGuiOverlays.cpp:1686, source pcsx2/ImGui/ImGuiFullscreen.cpp:301-309"
+
+  - name: media-cdrom.svg
+    path: resources/fullscreenui/media-cdrom.svg
+    required: false
+    bundled: true
+    size: 3318
+    sha1: "36cc8f46014a321b7602e52c062ab23d7c256ccc"
+    description: "Game list menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1392, source pcsx2/ImGui/FullscreenUI.cpp:3514, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: start-game.svg
+    path: resources/fullscreenui/start-game.svg
+    required: false
+    bundled: true
+    size: 2839
+    sha1: "dd8e7a8bebe509a38b803105abaf37b275f4cbb3"
+    description: "Start game menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1398, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: applications-system.svg
+    path: resources/fullscreenui/applications-system.svg
+    required: false
+    bundled: true
+    size: 3797
+    sha1: "280834f689b9ab157d29026caed47fcc5da9fe40"
+    description: "Settings menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1405, source pcsx2/ImGui/FullscreenUI.cpp:3509, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: exit.svg
+    path: resources/fullscreenui/exit.svg
+    required: false
+    bundled: true
+    size: 4042
+    sha1: "8452aac0ea8adf96f52c6fc87b7bc9c038249c97"
+    description: "Exit menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1411, source pcsx2/ImGui/FullscreenUI.cpp:1544, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: start-file.svg
+    path: resources/fullscreenui/start-file.svg
+    required: false
+    bundled: true
+    size: 1120
+    sha1: "47bd0895af12344dd80d7dc1133c26d2b5081110"
+    description: "Start file menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1468, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: drive-cdrom.svg
+    path: resources/fullscreenui/drive-cdrom.svg
+    required: false
+    bundled: true
+    size: 1037
+    sha1: "6ff7f132ca2483d7e24a52eead4d3b807eb9addf"
+    description: "Start disc menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1474, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: start-bios.svg
+    path: resources/fullscreenui/start-bios.svg
+    required: false
+    bundled: true
+    size: 1295
+    sha1: "061f35078713d8bb386d595964da7366781f98ef"
+    description: "Start BIOS menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1480, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: back-icon.svg
+    path: resources/fullscreenui/back-icon.svg
+    required: false
+    bundled: true
+    size: 1364
+    sha1: "9b754fe9c868225a922dd3e6fc2f9d447ff5442c"
+    description: "Back menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1486, source pcsx2/ImGui/FullscreenUI.cpp:1536, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: desktop-mode.svg
+    path: resources/fullscreenui/desktop-mode.svg
+    required: false
+    bundled: true
+    size: 1269
+    sha1: "513d784434cd934048e16b2a333b4d65da099e8b"
+    description: "Desktop mode menu icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1552, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: AppBanner.svg
+    path: resources/icons/AppBanner.svg
+    required: false
+    bundled: true
+    size: 2649
+    sha1: "cf42e9d792747ccb06ff243672ed37b30db23def"
+    description: "Application banner"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:780, source pcsx2/ImGui/ImGuiFullscreen.cpp:398-405"
+
+  - name: AppIconLarge.png
+    path: resources/icons/AppIconLarge.png
+    required: false
+    bundled: true
+    size: 211499
+    sha1: "bd9262879f8a72ec610a9554b503d747194a0f49"
+    description: "Application icon"
+    note: >-
+      Drawn by the fullscreen interface and the setup wizard, and copied out when a
+      desktop entry is written.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:1309, source pcsx2-qt/SetupWizardDialog.cpp:165, source pcsx2-qt/QtUtils.cpp:838-843"
+
+  - name: ra-icon.svg
+    path: resources/icons/ra-icon.svg
+    required: false
+    bundled: true
+    size: 2092
+    sha1: "7d21ec2d411d63137e5352544aa74e0b8bb04199"
+    description: "RetroAchievements icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI_Settings.cpp:4503, source pcsx2-qt/SetupWizardDialog.cpp:428, source pcsx2-qt/Settings/AchievementLoginDialog.cpp:21"
+
+  - name: star-0.svg
+    path: resources/icons/star-0.svg
+    required: false
+    bundled: true
+    size: 5315
+    sha1: "431b06f0504fa004e4d3b46808c56432b5965d9f"
+    description: "Compatibility rating 0 icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:782-786, source pcsx2-qt/GameList/GameListModel.cpp:529"
+
+  - name: star-1.svg
+    path: resources/icons/star-1.svg
+    required: false
+    bundled: true
+    size: 5300
+    sha1: "34a1b02a508ad17cf6e6f356ae779c60d32df46d"
+    description: "Compatibility rating 1 icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:782-786, source pcsx2-qt/GameList/GameListModel.cpp:529"
+
+  - name: star-2.svg
+    path: resources/icons/star-2.svg
+    required: false
+    bundled: true
+    size: 5285
+    sha1: "5d14c6a473c67e4c4105182830645f1d7ec14a70"
+    description: "Compatibility rating 2 icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:782-786, source pcsx2-qt/GameList/GameListModel.cpp:529"
+
+  - name: star-3.svg
+    path: resources/icons/star-3.svg
+    required: false
+    bundled: true
+    size: 5270
+    sha1: "6a662a918addfb384c56ab3194ec64c96f7e7ab5"
+    description: "Compatibility rating 3 icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:782-786, source pcsx2-qt/GameList/GameListModel.cpp:529"
+
+  - name: star-4.svg
+    path: resources/icons/star-4.svg
+    required: false
+    bundled: true
+    size: 5255
+    sha1: "58d8acd1fab6a4ac1647b5798f727c28b390ae1b"
+    description: "Compatibility rating 4 icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:782-786, source pcsx2-qt/GameList/GameListModel.cpp:529"
+
+  - name: star-5.svg
+    path: resources/icons/star-5.svg
+    required: false
+    bundled: true
+    size: 5240
+    sha1: "b7bbd4dd268bbda347fec8b1749e355f55581251"
+    description: "Compatibility rating 5 icon"
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:782-786, source pcsx2-qt/GameList/GameListModel.cpp:529"
+
+  - name: flags
+    path: resources/icons/flags/
+    type: directory
+    required: false
+    bundled: true
+    description: "Region and language flag icons"
+    note: >-
+      Forty-six svg files, named from the region of a game or a BIOS and from the
+      country code of an interface language.
+    source_ref: "source pcsx2/ImGui/FullscreenUI.cpp:2873, source pcsx2-qt/GameList/GameListModel.cpp:511, source pcsx2-qt/Settings/GameSummaryWidget.cpp:36, source pcsx2-qt/Settings/BIOSSettingsWidget.cpp:87-122, source pcsx2-qt/QtUtils.cpp:566-567"
+
+  - name: cover-placeholder.png
+    path: resources/cover-placeholder.png
+    required: false
+    bundled: true
+    size: 56075
+    sha1: "620b40ff921876175550bb976f0428274853fe27"
+    description: "Game list cover placeholder"
+    source_ref: "source pcsx2-qt/GameList/GameListModel.cpp:531"
+
+  - name: GPL.html
+    path: resources/docs/GPL.html
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 37279
+    sha1: "498df8297faa5e38444ae3b452450bf99518031b"
+    description: "License text"
+    note: >-
+      Opened by the License link of the about window. The build copies bin/docs into
+      its resources folder and the Batocera package does not install it, so the
+      window reports the file as not found.
+    source_ref: "source pcsx2-qt/AboutDialog.cpp:23-35, source pcsx2-qt/AboutDialog.cpp:76-79, source pcsx2-qt/AboutDialog.cpp:125-134, source pcsx2/CMakeLists.txt:1814-1823, Batocera package/batocera/emulators/armsx2/armsx2.mk:66-73"
+
+  - name: ThirdPartyLicenses.html
+    path: resources/docs/ThirdPartyLicenses.html
+    required: false
+    bundled: true
+    not_bundled_on: [batocera]
+    size: 304692
+    sha1: "2b4cec94cb61967c9e12dfc56e6988cc3f5b7054"
+    description: "Third-party license texts"
+    note: >-
+      Opened by the Third-Party Licenses link of the about window. Not installed by
+      the Batocera package either.
+    source_ref: "source pcsx2-qt/AboutDialog.cpp:23-35, source pcsx2-qt/AboutDialog.cpp:81-84, source pcsx2-qt/AboutDialog.cpp:125-134, source pcsx2/CMakeLists.txt:1814-1823, Batocera package/batocera/emulators/armsx2/armsx2.mk:66-73"
+
+  - name: translations
+    path: translations/
+    type: directory
+    required: false
+    bundled: true
+    description: "Interface translations"
+    note: >-
+      Read from translations beside the program: qt_<language>.qm for the Qt base
+      strings, then pcsx2-qt_<language>.qm. The pcsx2-qt files are compiled at build
+      time from the ts files. All are installed by the Batocera package. The interface stays in English
+      when they are absent.
+    source_ref: "source pcsx2-qt/Translations.cpp:109-202, source pcsx2-qt/CMakeLists.txt:353-361, Batocera package/batocera/emulators/armsx2/armsx2.mk:70"
