@@ -3,13 +3,13 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/ruffle-rs/ruffle"
 upstream: "https://github.com/ruffle-rs/ruffle"
-profiled_date: "2026-09-17"
-source_commit: "5701ce3223704e29a98cc636ada73b9d416197d1"
-core_version: "0.7.1"
+profiled_date: "2026-12-31"
+source_commit: "3ee29b0b06ba979d72a4cc9b33ac4975a6a67bc2"
+core_version: "0.8.0"
 version_basis:
   kind: file
   path: "Cargo.toml"
-  pattern: 'version\s+=\s+"([^"]+)'
+  pattern: '^version\s+=\s+"([^"]+)'
 display_name: "Adobe Flash (Ruffle)"
 cores:
   - ruffle
@@ -20,67 +20,69 @@ mode: standalone
 notes: |
   Flash Player and Adobe AIR runtime written in Rust, playing SWF files of any
   ActionScript version, as a desktop binary or as a WebAssembly browser build.
-  Versioned releases sit next to the nightlies: Batocera 43.1 compiles the
-  nightly-2026-01-31 tag and installs ruffle_desktop as ruffle, RetroDECK pulls
+  Versioned releases sit next to the nightlies: Batocera 44 compiles the
+  nightly-2026-09-17 tag and installs ruffle_desktop as ruffle, RetroDECK pulls
   the rs.ruffle.Ruffle Flathub build. ES-DE runs it as `ruffle --fullscreen
-  <rom>`, Batocera as `ruffle <rom>`, RetroBat as `ruffle.exe --graphics
-  <renderer> --force-align -q <quality> <rom>`, RetroDECK as `ruffle --graphics
-  vulkan --config /var/data/ruffle --save-directory <saves>/ruffle <rom>`. The
+  <rom>`, Batocera as `ruffle <rom>`. RetroBat passes --config and
+  --cache-directory for the config and cache folders beside ruffle.exe, and
+  --save-directory for saves/flash/ruffle. RetroDECK passes --config
+  /var/data/ruffle and --save-directory <saves>/ruffle, with --graphics vulkan
+  in desktop mode and --graphics gl --no-gui in gaming mode. The
   ActionScript class library is compiled by build_playerglobal into
   playerglobal_avm1.swf and playerglobal_avm2.swf and linked into the binary
-  from OUT_DIR (core/src/avm1/globals.rs:82, core/src/avm2/globals.rs:548), so
+  from OUT_DIR (core/src/avm1/globals.rs:82, core/src/avm2/globals.rs:554), so
   startup reads nothing. Locale texts, wgsl shaders, the window icon and the
   OpenH264 license are embedded the same way (desktop/src/gui/locale.rs:7-12,
-  desktop/src/app.rs:490, render/wgpu/src/shaders.rs:30-95,
+  desktop/src/app.rs:492, render/wgpu/src/shaders.rs:30-95,
   desktop/src/gui/movie.rs:44,
   desktop/src/gui/dialogs/preferences_dialog.rs:517).
 
   H.264 video is the one external dependency. external_video is a default
   feature and pulls ruffle_video_external with openh264
-  (desktop/Cargo.toml:27,84,92), and enable_openh264 defaults to true
+  (desktop/Cargo.toml:52,85,93), and enable_openh264 defaults to true
   (desktop/src/preferences.rs:291,316). OpenH264Codec::load first dlopens the
   system sonames libopenh264.so.8, libopenh264.so.2.7.0 and libopenh264.so on
   Linux, then falls back to <cache>/ruffle/video/ and fetches the Cisco binary
   from ciscobinary.openh264.org bz2-compressed into it
-  (video/external/src/decoder/openh264.rs:53-56,113-137,177-195,
-  desktop/src/player.rs:237-244). Whether the library was already there or was
+  (video/external/src/decoder/openh264.rs:55-58,115-144,182-200,
+  desktop/src/player.rs:246-253). Whether the library was already there or was
   just downloaded, its SHA-256 is checked before loading and the size is read
   only to format the mismatch message
-  (video/external/src/decoder/openh264.rs:139-150), and WelsGetCodecVersion must
-  answer 2.7.0 exactly (video/external/src/decoder/openh264.rs:46,157-170). The
+  (video/external/src/decoder/openh264.rs:146-156), and WelsGetCodecVersion must
+  answer 2.7.0 exactly (video/external/src/decoder/openh264.rs:48,162-175). The
   cache root comes from dirs::cache_dir(), ~/.cache/ruffle by default, and
   --cache-directory moves it (desktop/src/cli.rs:31-35,148). Without the library
   the player still starts: ExternalVideoBackend wraps SoftwareVideoBackend, so
   H.263, Screen Video and VP6 keep decoding and only H.264 streams fail
-  (video/external/src/backend.rs:41,51-70,73-82,117-126).
+  (video/external/src/backend.rs:41,50-70,73-82,117-126).
 
   Text uses system fonts. fontdb::Database::load_system_fonts() fills the
-  database at startup (desktop/src/app.rs:459-460), and both the Flash device
+  database at startup (desktop/src/app.rs:461-462), and both the Flash device
   fonts and the egui menu bar resolve family names against it and take whatever
-  face the host answers with (desktop/src/backends/ui.rs:321-380,
-  desktop/src/gui/controller.rs:758-804), device font names case-insensitively.
+  face the host answers with (desktop/src/backends/ui.rs:324-383,
+  desktop/src/gui/controller.rs:760-806), device font names case-insensitively.
   The face is memory-mapped and parsed
   by Ruffle's own rasterizer unless preferences.toml sets device_font_renderer
   to freetype, which routes Linux builds through FreetypeFontRenderer instead;
   the freetype default feature only compiles that branch, the preference
-  selects it (desktop/src/backends/ui.rs:190-192,463-507,509-539,
-  desktop/src/preferences/read.rs:74-75, desktop/Cargo.toml:84). The families
+  selects it (desktop/src/backends/ui.rs:193-195,466-510,512-542,
+  desktop/src/preferences/read.rs:74-75, desktop/Cargo.toml:85). The families
   asked for are Times New Roman, Arial, Courier New and their metric-compatible
   substitutes, plus the CJK, Hebrew, Arabic and Thai faces
-  (desktop/src/player.rs:365-418, desktop/src/gui/controller.rs:637-711), and
+  (desktop/src/player.rs:374-427, desktop/src/gui/controller.rs:639-713), and
   on Unix fontconfig sorts the fallback chain
-  (desktop/src/backends/ui.rs:383-396,556-648). No name, path, size or hash is
+  (desktop/src/backends/ui.rs:386-399,559-651). No name, path, size or hash is
   fixed anywhere. The compiled-in Noto Sans subset sits behind the default_font
   feature, which the web and exporter crates enable and the desktop build does
-  not (core/src/player.rs:86-87, core/Cargo.toml:81,94, web/Cargo.toml:63-65,
-  exporter/Cargo.toml:16, desktop/Cargo.toml:23), so on the desktop an
+  not (core/src/player.rs:87-88, core/Cargo.toml:84,97, web/Cargo.toml:53-55,
+  exporter/Cargo.toml:21, desktop/Cargo.toml:48), so on the desktop an
   unmatched family leaves the run without that face rather than falling back
   to a bundled one.
 
   Files the player writes rather than expects: preferences.toml, bookmarks.toml
   and recents.toml under --config, each defaulted when absent
   (desktop/src/preferences.rs:54-96), .sol SharedObjects under --save-directory
-  (frontend-utils/src/backends/storage.rs:31-60, desktop/src/cli.rs:137-138),
+  (frontend-utils/src/backends/storage.rs:31-82, desktop/src/cli.rs:137-138),
   and the log file under <cache>/ruffle/log (desktop/src/main.rs:165-176).
   ruffle-bundle.toml is the manifest inside a .ruf bundle, which is content
   alongside the .swf rather than a runtime input
@@ -101,7 +103,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, Linux x86_64"
     sha256: "1522f873a482923c5ec018a4415e1866898197528828c50f90fd300c94620df3"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:65-68, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:67-70, 110-156, 182-200"
 
   - name: libopenh264-2.7.0-linux-arm64.8.so
     path: "video/libopenh264-2.7.0-linux-arm64.8.so"
@@ -111,7 +113,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, Linux aarch64"
     sha256: "9ac664b0154fd0868491c2a904397b8a05779874c0603b8b1f16ad15de1ffd82"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:73-76, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:75-78, 110-156, 182-200"
 
   - name: libopenh264-2.7.0-linux-arm.8.so
     path: "video/libopenh264-2.7.0-linux-arm.8.so"
@@ -121,7 +123,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, Linux arm"
     sha256: "c9702982cad7ae0da05ca1e62834666f56b0290484af463f0887c8c48043e82b"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:69-72, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:71-74, 110-156, 182-200"
 
   - name: libopenh264-2.7.0-linux32.8.so
     path: "video/libopenh264-2.7.0-linux32.8.so"
@@ -131,7 +133,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, Linux x86"
     sha256: "7d095448e75ea49799e48cc11f079091f4c61b127dd71ece27b3496359102ecf"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:61-64, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:63-66, 110-156, 182-200"
 
   - name: libopenh264-2.7.0-mac-arm64.dylib
     path: "video/libopenh264-2.7.0-mac-arm64.dylib"
@@ -141,7 +143,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, macOS aarch64"
     sha256: "2e1ae3cd10c08328ca03a1f304fd2a1a2a7e5658c6d5a8582101a963f7995ef0"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:81-84, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:83-86, 110-156, 182-200"
 
   - name: libopenh264-2.7.0-mac-x64.dylib
     path: "video/libopenh264-2.7.0-mac-x64.dylib"
@@ -151,7 +153,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, macOS x86_64"
     sha256: "31d38bcbe9348e9b44ca38dd08fa1e2af79ffce6521276449ef05e3cd39136f4"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:77-80, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:79-82, 110-156, 182-200"
 
   - name: openh264-2.7.0-win64.dll
     path: "video/openh264-2.7.0-win64.dll"
@@ -161,7 +163,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, Windows x86_64"
     sha256: "0ef5e7f3b38753b15c13afa0418d4d7805fa228e6adfd3e425bbf758cff1c288"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:89-92, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:91-94, 110-156, 182-200"
 
   - name: openh264-2.7.0-win32.dll
     path: "video/openh264-2.7.0-win32.dll"
@@ -171,7 +173,7 @@ files:
     description: "OpenH264 2.7.0 decoder library, Windows x86"
     sha256: "ee34d9606c5cc96cdea694a6bc95ed1b6230b9854689f56c7fa30d211daf48b0"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:85-88, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:87-90, 110-156, 182-200"
 
   - name: openh264-2.7.0-win-arm64.dll
     path: "video/openh264-2.7.0-win-arm64.dll"
@@ -181,4 +183,4 @@ files:
     description: "OpenH264 2.7.0 decoder library, Windows aarch64"
     sha256: "2f8f11a40d1450fd5c7afc1c5e38b9f6ba6c95c47582845b16c0bfe154ed75a4"
     validation: [sha256]
-    source_ref: "video/external/src/decoder/openh264.rs:93-96, 108-150, 177-195"
+    source_ref: "video/external/src/decoder/openh264.rs:95-98, 110-156, 182-200"

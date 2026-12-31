@@ -3,8 +3,8 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/lightspark/lightspark"
 upstream: "https://github.com/lightspark/lightspark"
-profiled_date: "2026-08-08"
-source_commit: "c24accae28d677406bc5047ad7e0778a39bfd27b"
+profiled_date: "2026-12-31"
+source_commit: "a3dd5752e8df9fdf50f304ddbe2f985e04e8f803"
 prose_written_at: "c24accae28d677406bc5047ad7e0778a39bfd27b"
 core_version: "0.10.0"
 version_basis:
@@ -24,16 +24,17 @@ notes: |
   ActionScript version, as a standalone application or as a browser plugin. The
   ActionScript built-in classes are implemented in C++ under src/scripting/flash,
   so no external class library is read. ES-DE runs the binary as
-  `lightspark --fullscreen <rom>`, Batocera as
-  `lightspark -fs -s local-with-networking <rom>` off a 0.8.7 pin.
+  `lightspark --fullscreen <rom>`. Batocera 44 compiles commit a5cc7ce and runs
+  `lightspark -fs -s local-with-networking <rom>`, KNULLI 20260511 compiles
+  0.8.7 and runs `lightspark -s local-with-networking <rom>`.
 
   Startup reads nothing. The two GLSL shaders sit in the tree as
   src/lightspark.frag and src/lightspark.vert but the preprocessor pulls them
   into string literals, "directly include shader source to avoid filesystem
-  access" (src/backends/rendering.cpp:1059-1062,1079-1082), which is also how
+  access" (src/backends/rendering.cpp:1118-1121,1138-1141), which is also how
   0.8.7 builds them. The face given to nanoVG for text is Roboto Medium, decoded
   at runtime from a base85 array in the binary (src/launcher.cpp:1567,
-  src/platforms/engineutils.cpp:500-502), and the launcher icon face is embedded
+  src/platforms/engineutils.cpp:502-504), and the launcher icon face is embedded
   the same way (src/launcher.cpp:1094-1096,1333).
   resources/openfonticons/OpenFontIcons.ttf and resources/ErrorConstants.xml are
   build inputs, the second feeding the errorconstants.{h,cpp} generator
@@ -44,22 +45,23 @@ notes: |
   a path straight to nvgCreateFont (src/backends/cachedsurface.cpp:147-168). No
   name, path, size or hash is fixed anywhere, README.md:81-84 marks fontconfig
   itself optional, and an unmatched family leaves nanoVGFontID at -1 and falls
-  back to the embedded face.
+  back to the embedded face. A CFF font embedded in the movie is handed to
+  nanoVG from memory (src/backends/cachedsurface.cpp:170-176).
 
   dataFileRead is the only reader of LS_DATADIR and has no callers, at this
   commit and at 0.8.7 (src/parsing/textfile.cpp:74-106). fontPath holds
-  "TimesNewRoman.ttf" on Windows (src/backends/rendering.cpp:102) but reaches
+  "TimesNewRoman.ttf" on Windows (src/backends/rendering.cpp:103) but reaches
   only cairo_select_font_face, which takes a family name rather than a path, and
-  only under ENABLE_CAIRO (src/backends/rendering.cpp:1294), left FALSE by
+  only under ENABLE_CAIRO (src/backends/rendering.cpp:1353), left FALSE by
   CMakeLists.txt.
 
   Files the player writes rather than expects: lightspark.conf, an INI carrying
   the cache directory and prefix whose absence leaves the hardcoded defaults
   (src/backends/config.cpp:82-115), launcher.xml holding the recent entries
   (src/launcher.cpp:1299-1310), and .sol SharedObjects under the data directory
-  (src/platforms/engineutils.cpp:849-914). application.xml, extension.xml and the
+  (src/platforms/engineutils.cpp:881-946). application.xml, extension.xml and the
   library.swf files under META-INF/AIR/extensions belong to the AIR package being
-  run (src/main.cpp:149, src/platforms/engineutils.cpp:785-800), and
+  run (src/main.cpp:145-161, src/platforms/engineutils.cpp:817-832), and
   crossdomain.xml is fetched from remote hosts
   (src/backends/security.cpp:353,1025).
 
