@@ -57,7 +57,6 @@ SYSTEM_NAMES: dict[str, str] = {
     "bbc-micro-bplus": "Acorn BBC Micro Model B+",
     "bbk-5980": "BBK 5980",
     "bbk-6988": "BBK 6988",
-    "bbk-7980": "BBK 7980",
     "bbk-9188": "BBK 9188",
     "bbk-9288": "BBK 9288",
     "bbk-9288s": "BBK 9288S",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T12:18:37Z",
-  "total_files": 23118,
-  "total_size": 18336270906,
+  "generated_at": "2026-12-31T12:26:29Z",
+  "total_files": 23119,
+  "total_size": 18336795194,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -32999,6 +32999,16 @@
       "sha256": "f5e2f7499cf57ae6ccecda961763ad8a9e9c913dae8061323c03811679c0bf4d",
       "crc32": "8bcf073d",
       "adler32": "eb96caab"
+    },
+    "d2d35142195b341903227c56735748df861029c8": {
+      "path": "bios/BBK/7980/bbkemu/7980/nor.bin",
+      "name": "nor.bin",
+      "size": 524288,
+      "sha1": "d2d35142195b341903227c56735748df861029c8",
+      "md5": "0e0fe3b2d636696b975f52d8958d4df6",
+      "sha256": "1f020acdb26a3081839e89f89f325649c231b89e7541505f9fa01edc4d4533a1",
+      "crc32": "b1939581",
+      "adler32": "9c347379"
     },
     "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77": {
       "path": "bios/BBK/9288T/bbkemu/9288T/nand.bin",
@@ -240086,6 +240096,7 @@
       "e5ea0f216fb446f1c4a4f476bc5f03d4": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "ac6ca0f0ed42a1603dfd409c4bf8eb89": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "c4551d5effaed8f5658fc27e7b643441": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "0e0fe3b2d636696b975f52d8958d4df6": "d2d35142195b341903227c56735748df861029c8",
       "f5e765fce7fa4d3f1f610e5c3cbdecc6": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
       "ddfc001a6859d63ed46368ea7fe9f20c": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "72a16fd0d2453108321edc65cd347c77": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
@@ -269806,6 +269817,9 @@
       ],
       "tt.img": [
         "4f0b344231719e80c2a4d4ade3769d7f0d0629b6"
+      ],
+      "nor.bin": [
+        "d2d35142195b341903227c56735748df861029c8"
       ],
       "nand.bin": [
         "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
@@ -329485,6 +329499,7 @@
       "028b561d": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "1fb32c3c": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "8bcf073d": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "b1939581": "d2d35142195b341903227c56735748df861029c8",
       "e7cd373a": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
       "64cfe419": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "f12a8d35": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
@@ -352604,6 +352619,7 @@
       "9e076c46e60c6b2c44d3b5f2307efa4edb5dc53f4e9257ab5b468dcd030be57a": "27dcdb31b0951af99023b2fb8c370d8447ba6ebc",
       "52b73bcb9ea99e82a3e491f1923ea464cbb298d18bf3bf7d4500c0eccf3df8d4": "4f0b344231719e80c2a4d4ade3769d7f0d0629b6",
       "f5e2f7499cf57ae6ccecda961763ad8a9e9c913dae8061323c03811679c0bf4d": "54a12c7aa78696ed310aca04faef642bc332c72d",
+      "1f020acdb26a3081839e89f89f325649c231b89e7541505f9fa01edc4d4533a1": "d2d35142195b341903227c56735748df861029c8",
       "e1c8fb5632744d911091f1fd21e77e9484310c792a4d5a08c6d3c2f2b75c76e1": "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77",
       "1c8f0b75f478cc42b1cc4292ff6c3b022b11384f0b6fc1b9601873a9da656d6f": "062067e6d661c3d3e10d910435be4a59db1bee9f",
       "9d13aa4593d97b790afc37d73da8be985e7a3aa7f3dcfe6b91c798671067aa5e": "b486b6eda5cd7e79bb5605d1fbe36eb88bfc6724",
@@ -397184,6 +397200,18 @@
       ],
       "XEGS/xegs.zip": [
         "54a12c7aa78696ed310aca04faef642bc332c72d"
+      ],
+      "BBK/7980/bbkemu/7980/nor.bin": [
+        "d2d35142195b341903227c56735748df861029c8"
+      ],
+      "7980/bbkemu/7980/nor.bin": [
+        "d2d35142195b341903227c56735748df861029c8"
+      ],
+      "bbkemu/7980/nor.bin": [
+        "d2d35142195b341903227c56735748df861029c8"
+      ],
+      "7980/nor.bin": [
+        "d2d35142195b341903227c56735748df861029c8"
       ],
       "BBK/9288T/bbkemu/9288T/nand.bin": [
         "d31a2cb7d06f1687afbc75596b2e91f5e4f0be77"
