@@ -1,4 +1,4 @@
-{"source":"no-intro","system":"intellivision","dat":"Mattel - Intellivision","version":"20260304-102057","fetched_from":"https://github.com/hugo19941994/auto-datfile-generator/releases/download/Daily_Rebuild/no-intro.zip","fetched":"2026-11-03","archive":{"member":"Mattel - Intellivision (20260304-102057).dat","asset_updated_at":"2026-07-08T13:31:47Z"},"licence":{"terms_url":"https://datomatic.no-intro.org/terms.html","terms_title":"Data Usage License","terms_updated":"2026-09-11","read":"2026-11-03","quote":"Unless otherwise stated on the website, the data made available through this website (\"Data\") may be freely used, copied, reproduced, modified, adapted, combined, published, distributed, and otherwise reused by anyone for any lawful purpose, to the extent that the website operator owns or controls the applicable rights or is authorized to grant such permission. No permission, attribution, citation, backlink, or acknowledgment of the website or its operators is required for such use.","mirror":{"repo":"https://github.com/hugo19941994/auto-datfile-generator","licence":"MIT","scope":"the mirror's scripts only, the DATs it republishes stay under the terms above"}},"fields":["crc32","size","sha1","region","title"],"regions":[["europe"],["north-america"],["world"],["europe","north-america"]],"games":[
+{"source":"no-intro","system":"intellivision","dat":"Mattel - Intellivision","version":"20261118-173655","fetched_from":"https://github.com/dantob/auto-datfile-generator/releases/download/Daily_Rebuild/no-intro.zip","fetched":"2026-12-30","archive":{"member":"Mattel - Intellivision (20261118-173655).dat","asset_updated_at":"2026-12-29T19:43:27Z"},"licence":{"terms_url":"https://datomatic.no-intro.org/terms.html","terms_title":"Data Usage License","terms_updated":"2026-09-11","read":"2026-11-03","quote":"Unless otherwise stated on the website, the data made available through this website (\"Data\") may be freely used, copied, reproduced, modified, adapted, combined, published, distributed, and otherwise reused by anyone for any lawful purpose, to the extent that the website operator owns or controls the applicable rights or is authorized to grant such permission. No permission, attribution, citation, backlink, or acknowledgment of the website or its operators is required for such use.","mirror":{"repo":"https://github.com/dantob/auto-datfile-generator","licence":"MIT","scope":"the mirror's scripts only, the DATs it republishes stay under the terms above"}},"fields":["crc32","size","sha1","region","title"],"regions":[["europe"],["north-america"],["world"],["europe","north-america"]],"games":[
 ["00be8bba",8192,"7da15a0b713cfc79e577650bd372b37cb3f6d7a4",3,"Meteor (USA, Europe) (Beta)"],
 ["01efa214",16384,"1a70d73512da0f78957bbd74b14077303e4fb905",0,"Zzzz! Spina the Bee (Europe) (Proto)"],
 ["03e9e62e",8192,"e500b803cba6e73228a919fdedc109f0022cee3a",2,"Tennis (World)"],
@@ -19,7 +19,6 @@
 ["15c65dc5",16384,"e46a7e8d118b33a0a17130cf27bc8a4b1d2f93e2",3,"Zaxxon (USA, Europe)"],
 ["15d9d27a",32768,"91ed4563246fbbf7cdc02d52b96f2e053fa2b3be",3,"World Cup Soccer (USA, Europe)"],
 ["15e88fce",16384,"6beb8682f75e2616009faeabc08e88871fc172bd",3,"Swords & Serpents (USA, Europe)"],
-["1603e3f8",16441,"4c324d88a03255dd1816214462151fd16ca8625c",3,"Lock 'N' Chase (USA, Europe) (v1.1)"],
 ["169e3584",8192,"71a2bf83f18fdbf4db3af66681fcfa506bf0d31c",2,"PBA Bowling (World)"],
 ["16bfb8eb",32768,"51dfca097cf63623d52ad1e49baa703a61b8da11",1,"Super Pro Decathlon (USA)"],
 ["16c3b62f",16384,"deffe81ac52caa93401ca2aaed734a1fb69c498d",3,"Advanced Dungeons & Dragons - Treasure of Tarmin (USA, Europe)"],
@@ -75,7 +74,6 @@
 ["573b9b6d",32768,"f1d505b51d9516f4bcd9c4f7231553fa9d4c13c7",3,"Masters of the Universe - The Power of He-Man (USA, Europe)"],
 ["598662f2",8192,"fd942dde74c6006a70dbc6902a2e0ed416edaa55",3,"Mouse Trap (USA, Europe)"],
 ["5a144835",16384,"c2125776338cbce61aabce80fbdb911a9814e564",1,"TRON (USA) (Proto)"],
-["5c7e9848",16384,"ac889a1d76b40be1a7e7562c8cb8b3f9d00f3728",3,"Lock 'N' Chase (USA, Europe) (v1.1)"],
 ["5e6a8cd8",16384,"d6054e8ead16f3e076c26880fe641543e8519e18",3,"Demon Attack (USA, Europe)"],
 ["5ee2cc2a",16384,"ca18f2938168ec681ee34cb25a08c87b752a5024",3,"Nova Blast (USA, Europe)"],
 ["5f58f005",16384,"8f5747e0845685f43db80e2b65fc775cf05e4b4a",1,"MTE 201 Test Cartridge V1.0 (USA)"],

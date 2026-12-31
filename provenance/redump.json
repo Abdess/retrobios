@@ -1,11 +1,11 @@
 {
   "source": "redump",
-  "imported_at": "2026-11-03",
+  "imported_at": "2026-12-30",
   "dats": {
     "Microsoft - Xbox - BIOS Images": "2026-06-16",
     "Nintendo - GameCube - BIOS Images": "2026-06-16",
     "Sony - PlayStation - BIOS Images": "2026-06-16",
-    "Sony - PlayStation 2 - BIOS Images": "2026-10-10"
+    "Sony - PlayStation 2 - BIOS Images": "2026-11-27"
   },
   "entries": [
     {
@@ -727,6 +727,15 @@
       "crc32": "3355623e",
       "md5": "315a4003535dfda689752cb25f24785c",
       "sha1": "e3a74125c426bcacabca00b513fab928665c8846"
+    },
+    {
+      "dat": "Sony - PlayStation 2 - BIOS Images",
+      "name": "ps2-0160h-20020702-135108.bin",
+      "description": "SCPH-30006R (Version 5.0 02/07/02 J)",
+      "size": 4194304,
+      "crc32": "37933b9b",
+      "md5": "0d0e324dfd0929f89598f34923726281",
+      "sha1": "668cc7f87acb03500b64a06847d573c3a7ca4d8f"
     },
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
@@ -1613,7 +1622,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-102j.bin",
-      "description": "SCPH-10000 (Version 1.02)",
+      "description": "SCPH-10000 (Version 1.02_0)",
       "size": 262144,
       "crc32": "d8f2e109",
       "md5": "de2460c124508e4bf3c88d4f0ec5227c",
@@ -1622,7 +1631,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-103jd.bin",
-      "description": "DTL-T10000/DTL-H10000 (Version 1.03)",
+      "description": "DTL-T10000/DTL-H10000v1/v3 (Version 1.03_0)",
       "size": 262144,
       "crc32": "d2409e35",
       "md5": "484bfc310a583db74ee91d0437175dee",
@@ -1630,8 +1639,26 @@
     },
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
+      "name": "ps2-mechacon-107jd.bin",
+      "description": "DTL-H10000v2 (Version 1.07_0)",
+      "size": 262144,
+      "crc32": "15dbe3a2",
+      "md5": "315e90ed1fda61d7d5b3a0dc24301d45",
+      "sha1": "7b7eec801c7ad74d4cbed478c3da3d3d4bfe4477"
+    },
+    {
+      "dat": "Sony - PlayStation 2 - BIOS Images",
+      "name": "ps2-mechacon-107jd_80.bin",
+      "description": "DTL-H10100 (Version 1.07_80)",
+      "size": 262144,
+      "crc32": "d61b0fcd",
+      "md5": "3fe2701c6ab0e3e98c4ee71d4646960d",
+      "sha1": "f77d6db9154782c4cf87522329bf2fd30f4f65cc"
+    },
+    {
+      "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-108j.bin",
-      "description": "SCPH-10000/SCPH-15000 (Version 1.08)",
+      "description": "SCPH-10000/SCPH-15000 (Version 1.08_0)",
       "size": 262144,
       "crc32": "afcf52d5",
       "md5": "5b1770360139c2607137701408a745fe",
@@ -1640,7 +1667,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-109jd.bin",
-      "description": "DTL-T10000H/DTL-T15000 (Version 1.09)",
+      "description": "DTL-T10000H/DTL-T15000 (Version 1.09_0)",
       "size": 262144,
       "crc32": "5ec122ea",
       "md5": "9f32a7e7eb57bbbe594e8e951666cbaf",
@@ -1649,7 +1676,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-200j.bin",
-      "description": "SCPH-15000/18000 (Version 2.00)",
+      "description": "SCPH-15000/18000 (Version 2.00_0)",
       "size": 262144,
       "crc32": "47d9ec76",
       "md5": "b81c1ec87f2f9841c0c13bb45a818471",
@@ -1658,7 +1685,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-202j.bin",
-      "description": "SCPH-15000/18000 (Version 2.02)",
+      "description": "SCPH-15000/18000 (Version 2.02_0)",
       "size": 262144,
       "crc32": "03bba932",
       "md5": "68d725ba0988abf804d8ff5589b3d30c",
@@ -1667,7 +1694,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-204a.bin",
-      "description": "SCPH-30002 (Version 2.04)",
+      "description": "SCPH-30002 (Version 2.04_3)",
       "size": 262144,
       "crc32": "71b11545",
       "md5": "dc6afc62cf67831097b9ff9a401af724",
@@ -1676,7 +1703,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-204e.bin",
-      "description": "SCPH-30004 (Version 2.04)",
+      "description": "SCPH-30004 (Version 2.04_2)",
       "size": 262144,
       "crc32": "17f78c61",
       "md5": "95b9d305de825681404e413855ac13a3",
@@ -1685,7 +1712,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-204tz.bin",
-      "description": "COH-H30000/COH-H31000/COH-H31100/Namco System 246/Namco System 256/Konami Python (Version 2.04)",
+      "description": "COH-H30000/COH-H31000/COH-H31100/Namco System 246/Namco System 256/Konami Python (Version 2.04_A)",
       "size": 262144,
       "crc32": "671fc46a",
       "md5": "1a2297cfb50742aabc10ac4c97de1a6c",
@@ -1694,7 +1721,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-204u.bin",
-      "description": "SCPH-30001 (Version 2.04)",
+      "description": "SCPH-30001 (Version 2.04_1)",
       "size": 262144,
       "crc32": "f67f305c",
       "md5": "8cb8d51fbd7219614213ff03edf90dcf",
@@ -1703,7 +1730,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-206e.bin",
-      "description": "SCPH-30004 (Version 2.06)",
+      "description": "SCPH-30004 (Version 2.06_2)",
       "size": 262144,
       "crc32": "45ae6140",
       "md5": "a2f28f84cce2567fe1fea3ae88c7a616",
@@ -1712,7 +1739,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-206u.bin",
-      "description": "SCPH-30001 (Version 2.06)",
+      "description": "SCPH-30001 (Version 2.06_1)",
       "size": 262144,
       "crc32": "3783f473",
       "md5": "c6b665d76878ee81a0754eba2c176ff9",
@@ -1720,8 +1747,17 @@
     },
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
+      "name": "ps2-mechacon-207_81.bin",
+      "description": "DTL-H30102 (Version 2.07_81)",
+      "size": 262144,
+      "crc32": "1651d2c7",
+      "md5": "d64931632f24d0826d1c9a2c1df556d3",
+      "sha1": "d014b26257685f075d5ae10e14cc12bcf1fc34c3"
+    },
+    {
+      "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-212e.bin",
-      "description": "SCPH-30004 (Version 2.12)",
+      "description": "SCPH-30004 (Version 2.12_2)",
       "size": 262144,
       "crc32": "fa17c652",
       "md5": "7d493a81109b5b60710c28bf5191e98a",
@@ -1730,7 +1766,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-212j.bin",
-      "description": "SCPH-30000 (Version 2.12)",
+      "description": "SCPH-30000 (Version 2.12_0)",
       "size": 262144,
       "crc32": "c88a01c3",
       "md5": "7705dffadc905f4104d1f1a1490275b1",
@@ -1739,7 +1775,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-212u.bin",
-      "description": "SCPH-30001 (Version 2.12)",
+      "description": "SCPH-30001 (Version 2.12_1)",
       "size": 262144,
       "crc32": "86149b00",
       "md5": "d33c36a66d46842844f5bbfa428c9b28",
@@ -1747,8 +1783,8 @@
     },
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
-      "name": "ps2-mechacon-213.bin",
-      "description": "DTL-H30100/DTL-H30101/DTL-H30102 (Version 2.13)",
+      "name": "ps2-mechacon-213_81.bin",
+      "description": "DTL-H30100/DTL-H30101/DTL-H30102 (Version 2.13_81)",
       "size": 262144,
       "crc32": "12dce159",
       "md5": "2358bccb68c31a6ae5f87e80747f11c0",
@@ -1756,8 +1792,17 @@
     },
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
+      "name": "ps2-mechacon-213jd.bin",
+      "description": "DTL-H30000 (Version 2.13_0)",
+      "size": 262144,
+      "crc32": "43131916",
+      "md5": "105c3184d6796a33684096167307343b",
+      "sha1": "550bd7b4e37d2e22b53625936131612b04473f7d"
+    },
+    {
+      "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-214j.bin",
-      "description": "SCPH-30000 (Version 2.14)",
+      "description": "SCPH-30000 (Version 2.14_0)",
       "size": 262144,
       "crc32": "d5c091d4",
       "md5": "052de655fe1dfec935ecbdfe00fdeaa1",
@@ -1766,7 +1811,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-214u.bin",
-      "description": "SCPH-30001 (Version 2.14)",
+      "description": "SCPH-30001 (Version 2.14_1)",
       "size": 262144,
       "crc32": "305c7aeb",
       "md5": "5cbe03515bddef594cea69339842c645",
@@ -1775,7 +1820,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-300a.bin",
-      "description": "SCPH-30002R (Version 3.00)",
+      "description": "SCPH-30002R (Version 3.00_3)",
       "size": 196608,
       "crc32": "cf817959",
       "md5": "1d00ce7a7cb33bca3a2328a9926bdb14",
@@ -1784,7 +1829,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-300e.bin",
-      "description": "SCPH-30002R (Version 3.00)",
+      "description": "SCPH-30002R (Version 3.00_2)",
       "size": 196608,
       "crc32": "1db6824f",
       "md5": "241288cbcfc98ae2535d163cefcc973f",
@@ -1793,7 +1838,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-300u.bin",
-      "description": "SCPH-30001R (Version 3.00)",
+      "description": "SCPH-30001R (Version 3.00_1)",
       "size": 196608,
       "crc32": "8f50598e",
       "md5": "72166da44d3d46d725c2733a43847eb7",
@@ -1802,7 +1847,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-302e.bin",
-      "description": "SCPH-30002R (Version 3.02)",
+      "description": "SCPH-30002R (Version 3.02_2)",
       "size": 196608,
       "crc32": "47640752",
       "md5": "90027eb550609cbae43b68b2db0e7657",
@@ -1811,7 +1856,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-302j.bin",
-      "description": "SCPH-30000 (Version 3.02)",
+      "description": "SCPH-30000 (Version 3.02_0)",
       "size": 196608,
       "crc32": "a188df40",
       "md5": "fc8f3ac91689a5265a839c8a513ac4d4",
@@ -1820,7 +1865,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-302u.bin",
-      "description": "SCPH-30001R (Version 3.02)",
+      "description": "SCPH-30001R (Version 3.02_1)",
       "size": 196608,
       "crc32": "22baaf07",
       "md5": "440dd9e6cc179ccc5fdae31b8df79541",
@@ -1829,7 +1874,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-304h.bin",
-      "description": "SCPH-30005R/SCPH-30006R/SCPH-30007R (Version 3.04)",
+      "description": "SCPH-30005R/SCPH-30006R/SCPH-30007R (Version 3.04_4)",
       "size": 196608,
       "crc32": "005b64e8",
       "md5": "b007212aaf85cd14c6a2bb50bfacf1f5",
@@ -1838,7 +1883,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-306a.bin",
-      "description": "SCPH-39002 (Version 3.06)",
+      "description": "SCPH-39002 (Version 3.06_3)",
       "size": 196608,
       "crc32": "b3431eb3",
       "md5": "f6f733aa90718ad419f7988c96054044",
@@ -1847,7 +1892,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-306e.bin",
-      "description": "SCPH-39004 (Version 3.06)",
+      "description": "SCPH-39004 (Version 3.06_2)",
       "size": 196608,
       "crc32": "33570b91",
       "md5": "07bc44c5af2bd4ce84ddc21493da6bfe",
@@ -1856,7 +1901,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-306j.bin",
-      "description": "SCPH-37000/SCPH-39000 (Version 3.06)",
+      "description": "SCPH-37000/SCPH-39000 (Version 3.06_0)",
       "size": 196608,
       "crc32": "101b858a",
       "md5": "40f6ff03a905f73152d83793b941fc60",
@@ -1865,7 +1910,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-306r.bin",
-      "description": "SCPH-39008 (Version 3.06)",
+      "description": "SCPH-39008 (Version 3.06_5)",
       "size": 196608,
       "crc32": "b47b0ff1",
       "md5": "34ab767ae8e9cfc4c88113f61bf66c69",
@@ -1874,7 +1919,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-306u.bin",
-      "description": "SCPH-39001 (Version 3.06)",
+      "description": "SCPH-39001 (Version 3.06_1)",
       "size": 196608,
       "crc32": "bf69bd93",
       "md5": "b19cac445fe789f3aeb2035259fe7ecb",
@@ -1883,7 +1928,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-308h.bin",
-      "description": "SCPH-39005/SCPH-39006/SCPH-39007 (Version 3.08)",
+      "description": "SCPH-39005/SCPH-39006/SCPH-39007 (Version 3.08_4)",
       "size": 196608,
       "crc32": "60e3a237",
       "md5": "afefff3630595e9e02f005edb5edce17",
@@ -1892,7 +1937,7 @@
     {
       "dat": "Sony - PlayStation 2 - BIOS Images",
       "name": "ps2-mechacon-308j.bin",
-      "description": "SCPH-39000 (Version 3.08)",
+      "description": "SCPH-39000 (Version 3.08_0)",
       "size": 196608,
       "crc32": "256d7c20",
       "md5": "88d166499b275e6ff301244043a6c835",
