@@ -1,297 +1,512 @@
-emulator: DOSBox
+emulator: DOSBox-X (libretro)
 type: libretro
 core_classification: community_fork
 source: "https://github.com/libretro/dosbox-libretro"
-upstream: "https://sourceforge.net/projects/dosbox/"
-profiled_date: "2026-10-04"
-source_commit: "a563bb5e9753f207d74e9d8c417d793b784fa4be"
-core_version: "r4494"
+upstream: "https://github.com/joncampbell123/dosbox-x"
+profiled_date: "2026-12-31"
+source_commit: "db95393f0e98d3dfa49f2d23eba55eec80c57e99"
+upstream_commit: "05b0cfa68f9a95aacc0d462e96e3911cd597c98d"
+upstream_frozen: "The core embeds DOSBox-X 2026.12.01 with the later NE2000 fix cherry-picked, and this commit is the merge of that fix, pull request 6952."
+core_version: "2026.12.01"
 version_basis:
   kind: file
-  path: "libretro/svn"
-  pattern: '^(r\d+)'
-display_name: "DOS (DOSBox)"
+  path: "libretro/config.h"
+  pattern: '#define VERSION "([0-9.]+)"'
+display_name: "DOS (DOSBox-X)"
 cores: [dosbox]
-systems: [dos]
+systems:
+  - dos
+  - ibm-pc
+  - ibm-pcjr
+  - tandy-1000
+  - pc-98
 notes: |
-  Rebuilt on the dosbox-core tree (DOSBox SVN r4494) with ZIP content and the
-  Nuked-SC55 driver. No BIOS. Every file below belongs to a MIDI driver picked
-  by the core option, and the default driver is "none".
-  ref: libretro/src/libretro_core_options.cpp:1684-1702
-  A driver that fails to open is replaced by the first handler that opens.
-  ref: src/gui/midi.cpp:241-243
-  mt32: mt32.romdir is the system directory. The type option (default cm32l)
-  picks CM32L_CONTROL.ROM + CM32L_PCM.ROM or MT32_CONTROL.ROM + MT32_PCM.ROM.
-  ref: libretro/src/libretro.cpp:720, src/gui/midi_mt32.cpp:51-68
-  MUNT identifies each file by size and SHA1 against its full-ROM list, so
-  any full control ROM is accepted under either control name and split
-  half-ROMs are refused. The PCM ROM must be the size the control ROM expects.
-  ref: libretro/deps/munt/mt32emu/src/ROMInfo.cpp:171-179
-  ref: libretro/deps/munt/mt32emu/src/c_interface/c_interface.cpp:425
-  ref: libretro/deps/munt/mt32emu/src/Synth.cpp:599
-  sc55: the driver is given SC-55.zip from the system directory when that
-  file exists, the system directory otherwise.
-  ref: libretro/src/libretro.cpp:903-913
-  In a directory it looks for SC-55/ROM1.BIN, SC-55/rom1.bin, ROM1.BIN then
-  rom1.bin, and opens ROM2, ROM2_ST, ROM_SM and WAVEROM1-3 next to it with the
-  same capitalization and extension. In a ZIP the members are assigned by
-  size, wave ROMs by the last 1, 2 or 3 in their name. No hash is checked.
-  ref: src/gui/midi_sc55.h:43-52, src/gui/midi_sc55.h:98-133
-  Byte 67 of ROM1 selects the model and the sizes the other ROMs must have:
-  SC-55mkII/SC-55st need ROM_SM, a 2 MiB WAVEROM1 and a 1 MiB WAVEROM2.
-  SC-55/SC-155 and CM-300/SCC-1 need a 256 KiB ROM2 and three 1 MiB wave
-  ROMs. JV-880 needs a 256 KiB ROM2 and two 2 MiB wave ROMs. SCB-55 needs a
-  2 MiB WAVEROM1.
-  ref: src/gui/midi_sc55.h:151-175
-  fluidsynth and bassmidi: the soundfont option lists the files found in
-  soundfonts/ under the system directory (.sf2 for both, .sfz for BASSMIDI,
-  .sf3/.dls/.gig for FluidSynth). No file name is fixed.
-  ref: libretro/src/libretro.cpp:1673-1689
-  bassmidi also loads the BASS and BASSMIDI libraries from the system
-  directory.
-  ref: libretro/src/midi_bassmidi.cpp:230-258
-  Keyboard layouts and codepages are compiled in.
-  ref: src/dos/dos_keyboard_layout_data.h, src/dos/dos_codepages.h
-  DOSBox.conf in the save directory is read as the configuration when the
-  content is not a .conf file.
-  ref: libretro/src/libretro.cpp:1777-1782
+  DOSBox-X with a libretro layer. The core option machine offers svga_s3,
+  vgaonly, svga_et4000, svga_paradise, ega, cga, tandy, pcjr, hercules and pc98.
+  A configuration file reaches every other DOSBox-X setting.
+  ref: libretro/libretro.cpp:200-216, src/dosbox.cpp:1599-1623
+
+  No file is required. The PC BIOS, VGA BIOS, video fonts, keyboard layouts,
+  codepage tables and the Z: drive utilities are compiled in.
+  ref: src/ints/int10_memory.cpp, src/dos/dos_keyboard_layout_data.h, src/dos/dos_codepages.h, src/builtin/glide2x.cpp
+
+  Configuration: dosbox-x.conf in the system directory is read for every game.
+  The game's own file is read after it: the content name with .conf, else
+  dosbox.conf, else dosbox-x.conf in the content's folder. The core options are
+  not applied when the game has its own file or when the content is a .conf.
+  ref: libretro/libretro.cpp:503-520, 554-571, 613-617
+
+  Working directory: the folder of the game's own configuration, or of the
+  .conf content. Without one the core keeps the directory the frontend runs in.
+  ref: libretro/libretro.cpp:627-634
+
+  Search directories: the configuration directory of DOSBox-X is the system
+  directory. The program directory is the one of the frontend's executable. The
+  resource directory is $APPDIR/usr/share/dosbox-x, $XDG_DATA_HOME/dosbox-x,
+  /usr/local/share/dosbox-x or /usr/share/dosbox-x on Linux, and C:\DOSBox-X on
+  Windows. The core installs nothing there.
+  ref: src/misc/cross.cpp:130-194, 204-215, src/gui/sdlmain.cpp:517-552
+
+  MIDI: the device option is default, soundfont, mt32, retroarch or none.
+  default, and any device that fails to open, takes the first device that opens.
+  ref: libretro/libretro.cpp:213-214, src/gui/midi.cpp:648-666
+  soundfont renders with TinySoundFont. midiconfig names the file, tried as
+  given then in the system directory. When it is empty the first file ending in
+  .sf2, in name order, at the root of the system directory is used.
+  ref: src/gui/midi_retro.h:145-170
+  retroarch sends the messages to the frontend's MIDI output.
+  ref: src/gui/midi_retro.h:19-41
+  mt32 is MUNT, built from src/libs/mt32. Each candidate is identified by exact
+  file size then SHA1 against the full image list, which rejects the interleaved
+  chip dumps. mt32.model = auto opens CM32L_CONTROL.ROM then MT32_CONTROL.ROM,
+  and CM32L_PCM.ROM then MT32_PCM.ROM. cm32l keeps only the CM32L names, mt32
+  only the MT32 names. The directory is mt32.romdir, or the working directory
+  when it is empty, then the resource directory, then the system directory.
+  ref: src/gui/midi_mt32.h:74-109, 247-279, src/libs/mt32/c_interface/c_interface.cpp:442-462, src/libs/mt32/ROMInfo.cpp:206-215
+
+  PC-98 character generator, tried in order: FONT.ROM as generated by T98Tools,
+  then the FONTX2 files named by pc-98 fontx sbcs and pc-98 fontx dbcs, then the
+  file named by pc-98 anex86 font or ANEX86.BMP followed by FREECG98.BMP, then
+  the built-in FREECG single-byte font and the built-in Japanese double-byte
+  font. Each stage fills only what the previous one left empty.
+  ref: src/ints/int10.cpp:1882-1893, 1555-1580, 1680-1700
+
+  DOS/V and CJK text: fontxsbcs, fontxsbcs16, fontxsbcs24, fontxdbcs,
+  fontxdbcs14 and fontxdbcs24 name font files in FONTX2, BDF, PCF or raw bitmap
+  form. Unset settings use the built-in font data.
+  ref: src/ints/int_dosv.cpp:654-749, 1631-1710, src/dosbox.cpp:2616-2650
+
+  BOOT -bios loads a BIOS image at the top of the first megabyte, truncated to
+  128 KB, or 96 KB on PC-98. call binary on reset and call binary on boot load
+  blobs of up to 128 KB into the ROM BIOS area.
+  ref: src/dos/dos_programs.cpp:2309-2359, src/ints/bios.cpp:13311-13387
+
+  Files the user writes, read when present: the mapper file
+  mapper-dosbox-x.map, a .lng translation, the customcodepage table, the modem
+  phone book phonebook-dosbox-x.txt, .kl layouts and KEYBOARD.SYS to KEYBRD4.SYS
+  libraries, a boot logo PNG, and a drivez directory whose files are added to
+  the Z: drive.
+  ref: src/gui/sdlmain.cpp:7090, src/gui/sdl_mapper.cpp:5737-5793, src/misc/messages.cpp:301-324,
+       src/dos/dos.cpp:4517-4552, src/dosbox.cpp:4615, src/dos/dos_keyboard_layout.cpp:308-332,
+       src/ints/bios.cpp:11479-11488, src/dos/dos_programs.cpp:10264-10269
+
+  Glide passthrough, off by default, loads the host's glide2x.dll,
+  libglide2x.so or libglide2x.dylib.
+  ref: src/hardware/glide.cpp:353-360, src/dosbox.cpp:3572
+
+  Not in this build: FluidSynth, the TrueType text output, the virtual printer,
+  the OpenGL shaders and the debugger, whose switches libretro/config.h leaves
+  undefined.
+  ref: src/gui/midi.cpp:102-104, include/render.h:43-45, include/parport.h:50, src/gui/render.cpp:1531, src/dos/dos_programs.cpp:3712
 
 files:
-  # -- MT-32 control ROMs (mt32.type = mt32) --
+  # -- MT-32 and CM-32L control ROMs --
+  # Read through addROMFile from mt32.romdir, the working directory, the
+  # resource directory or the system directory. Both control file names
+  # are opened in mt32.model = auto, so either name carries any of these images.
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control v1.04"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "5a5cb5a77d7d55ee69657c2f870416daed52dea7"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:58"
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:59, src/libs/mt32/ROMInfo.cpp:89"
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control v1.05"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "e17a3a6d265bf1fa150312061134293d2b58288c"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:61"
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:62, src/libs/mt32/ROMInfo.cpp:92"
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control v1.06"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "a553481f4e2794c10cfe597fef154eef0d8257de"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:64"
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:65, src/libs/mt32/ROMInfo.cpp:95"
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control v1.07"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "b083518fffb7f66b03c23b7eb4f868e62dc5a987"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:67"
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:68, src/libs/mt32/ROMInfo.cpp:98"
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control BlueRidge"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "7b8c2a5ddb42fd0732e2f22b3340dcf5360edf92"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:70"
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:71, src/libs/mt32/ROMInfo.cpp:101"
+
+  - name: "MT32_CONTROL.ROM"
+    description: "MT-32 Control v2.03"
+    required: false
+    system: dos
+    size: 131072
+    sha1: "5837064c9df4741a55f7c4d8787ac158dff2d3ce"
+    validation: [sha1, size]
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:73, src/libs/mt32/ROMInfo.cpp:103"
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control v2.04"
     required: false
-    hle_fallback: true
+    system: dos
     size: 131072
     sha1: "2c16432b6c73dd2a3947cba950a0f4c19d6180eb"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:72"
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:74, src/libs/mt32/ROMInfo.cpp:104"
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control v2.06"
     required: false
-    hle_fallback: true
+    system: dos
     size: 131072
     sha1: "2869cf4c235d671668cfcb62415e2ce8323ad4ed"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:73"
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:75, src/libs/mt32/ROMInfo.cpp:105"
 
   - name: "MT32_CONTROL.ROM"
     description: "MT-32 Control v2.07"
     required: false
-    hle_fallback: true
+    system: dos
     size: 131072
     sha1: "47b52adefedaec475c925e54340e37673c11707c"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:55, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:74"
-
-  # -- CM-32L control ROMs (mt32.type = cm32l, the default) --
+    aliases: ["CM32L_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:76, src/libs/mt32/ROMInfo.cpp:106"
 
   - name: "CM32L_CONTROL.ROM"
     description: "CM-32L/LAPC-I Control v1.00"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "73683d585cd6948cc19547942ca0e14a0319456d"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:53, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:75"
+    aliases: ["MT32_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:77, src/libs/mt32/ROMInfo.cpp:107"
 
   - name: "CM32L_CONTROL.ROM"
     description: "CM-32L/LAPC-I Control v1.02"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "a439fbb390da38cada95a7cbb1d6ca199cd66ef8"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:53, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:76"
+    aliases: ["MT32_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:78, src/libs/mt32/ROMInfo.cpp:108"
 
   - name: "CM32L_CONTROL.ROM"
     description: "CM-32LN/CM-500/LAPC-N Control v1.00"
     required: false
-    hle_fallback: true
+    system: dos
     size: 65536
     sha1: "dc1c5b1b90a4646d00f7daf3679733c7badc7077"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:53, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:77"
+    aliases: ["MT32_CONTROL.ROM"]
+    source_ref: "src/gui/midi_mt32.h:82-90, src/libs/mt32/ROMInfo.cpp:79, src/libs/mt32/ROMInfo.cpp:109"
 
-  # -- PCM ROMs --
+  # -- MT-32 and CM-32L PCM ROMs --
+  # Every MT-32 control ROM pairs with the MT-32 PCM ROM, every CM-32L family
+  # control ROM with the 1 MB image.
 
   - name: "MT32_PCM.ROM"
     description: "MT-32 PCM ROM"
     required: false
-    hle_fallback: true
+    system: dos
     size: 524288
     sha1: "f6b1eebc4b2d200ec6d3d21d51325d5b48c60252"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:66, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:81"
+    aliases: ["CM32L_PCM.ROM"]
+    source_ref: "src/gui/midi_mt32.h:94-106, src/libs/mt32/ROMInfo.cpp:83, src/libs/mt32/ROMInfo.cpp:113"
 
   - name: "CM32L_PCM.ROM"
     description: "CM-32L/CM-64/LAPC-I PCM ROM"
     required: false
-    hle_fallback: true
+    system: dos
     size: 1048576
     sha1: "289cc298ad532b702461bfc738009d9ebe8025ea"
     validation: [sha1, size]
-    mode: libretro
-    source_ref: "src/gui/midi_mt32.cpp:64, libretro/deps/munt/mt32emu/src/ROMInfo.cpp:85"
+    aliases: ["MT32_PCM.ROM"]
+    source_ref: "src/gui/midi_mt32.h:94-106, src/libs/mt32/ROMInfo.cpp:85, src/libs/mt32/ROMInfo.cpp:117"
 
-  # -- Roland SC-55 family ROMs (Nuked-SC55 driver) --
+  # -- SoundFont --
 
-  - name: "ROM1.BIN"
-    path: "SC-55/ROM1.BIN"
-    aliases: ["rom1.bin"]
-    description: "SC-55 family program ROM 1"
+  - name: "<soundfont>.sf2"
+    description: "General MIDI SoundFont for the soundfont device"
     required: false
-    size: 32768
+    system: dos
+    unsourceable: "user supplied, no canonical file"
+    note: >
+      first name ending in .sf2 at the root of the system directory, or the file
+      midiconfig names. tsf_load_filename is the only check
+    source_ref: "src/gui/midi_retro.h:50-61, src/gui/midi_retro.h:141-170"
+
+  # -- PC-98 character generator --
+
+  - name: "FONT.ROM"
+    description: "PC-98 character generator ROM, T98Tools layout"
+    required: false
+    system: pc-98
+    hle_fallback: true
+    size: 288768
     validation: [size]
-    mode: libretro
-    source_ref: "src/gui/midi_sc55.h:98, src/gui/midi_sc55.h:113-115"
-    note: "Byte 67 selects the emulated model."
+    note: >
+      256 8x8 cells at 0x0, 256 8x16 cells at 0x800, 96 by 92 16x16 cells at
+      0x1800. A file of any other length is rejected. Enabled by
+      pc-98 try font rom, on by default
+    source_ref: "src/ints/int10.cpp:1487-1549, src/ints/int10.cpp:1442-1475, src/dosbox.cpp:2560-2561"
 
-  - name: "ROM2.BIN"
-    path: "SC-55/ROM2.BIN"
-    aliases: ["rom2.bin", "ROM2_ST.BIN", "rom2_st.bin"]
-    description: "SC-55 family program ROM 2"
+  - name: "ANEX86.BMP"
+    description: "PC-98 character generator, Anex86 bitmap"
     required: false
-    size: [262144, 524288]
+    system: pc-98
+    hle_fallback: true
+    note: >
+      2048 by 2048 monochrome Windows bitmap, biSize 40, one plane, one bit per
+      pixel, no compression, inverse colour scheme. The first row is the 8x16
+      single-width set and the rest is 16x16 full-width. Also reachable through
+      the pc-98 anex86 font setting, which is tried before FONT.ROM
+    source_ref: "src/ints/int10.cpp:1555-1647, src/ints/int10.cpp:1442-1475, src/dosbox.cpp:2564-2567"
+
+  - name: "FREECG98.BMP"
+    description: "PC-98 character generator, free generated bitmap"
+    required: false
+    system: pc-98
+    size: 524350
+    sha1: "e00b77cabd5960646abc5dbce5568f121d37ae48"
+    md5: "268affbc64edb845b5e4f3c8200629d6"
+    hle_fallback: true
+    note: >
+      same bitmap layout as ANEX86.BMP and tried after it. DOSBox-X keeps the
+      file under contrib/fonts and the core does not install it
+    source_ref: "source src/ints/int10.cpp:1577-1580, source src/ints/int10.cpp:1442-1475, upstream contrib/fonts/FREECG98.BMP"
+
+  # -- CJK bitmap fonts --
+  # Read when the guest code page is 936, 949, 950 or 951 and a character has no
+  # equivalent in the built-in Japanese font. The .pcf form of each name is
+  # tried after the .bdf form.
+
+  - name: "wqy_12pt.bdf"
+    description: "WenQuanYi 16-pixel bitmap font"
+    required: false
+    system: dos
+    size: 5456587
+    sha1: "fefcb49cb13ea191d2c87b406c141a957020432c"
+    md5: "77b5b2d0c1c3a4200a9cda047f74f957"
+    aliases: ["wqy_12pt.pcf"]
+    note: "Read as BDF then PCF with no hash check. DOSBox-X keeps the file under contrib/fonts and the core does not install it."
+    source_ref: "source src/ints/int_dosv.cpp:1197-1218, upstream contrib/fonts/wqy_12pt.bdf"
+
+  - name: "wqy_11pt.bdf"
+    description: "WenQuanYi 14-pixel bitmap font"
+    required: false
+    system: dos
+    size: 3559172
+    sha1: "723b0c61428321b0aca4c43fcd91406807d4f815"
+    md5: "4e10a27e6b3ceac0b3e2df4fadc48bb4"
+    aliases: ["wqy_11pt.pcf"]
+    note: "Read as BDF then PCF with no hash check. DOSBox-X keeps the file under contrib/fonts and the core does not install it."
+    source_ref: "source src/ints/int_dosv.cpp:1296-1316, upstream contrib/fonts/wqy_11pt.bdf"
+
+  # -- PC-98 sound board BIOS --
+
+  - name: "SOUND.ROM"
+    description: "PC-9801-26K/86 FM board BIOS"
+    aliases: ["sound.rom", "sound26.rom"]
+    required: false
+    system: pc-98
+    hle_fallback: true
+    load_from: working_directory
+    min_size: 16384
     validation: [size]
-    mode: libretro
-    source_ref: "src/gui/midi_sc55.h:46, src/gui/midi_sc55.h:120, src/gui/midi_sc55.h:135"
-    note: "The driver does not open without ROM1 and ROM2. ROM2_ST fills the same slot when ROM2 did not."
+    note: >
+      16 KB read into CC000h from the working directory only, when
+      pc-98 sound bios and pc-98 load sound bios rom file are both set. With
+      pc-98 fm board = board26k, sound26.rom then sound.rom is also read into
+      C8000h from the same directory
+    source_ref: "src/hardware/pc98_fm.cpp:367-385, src/dosbox.cpp:2461-2468, src/hardware/snd_pc98/sound/soundrom.c:63-85, src/hardware/snd_pc98/cbus/board26k.c:84-90"
 
-  - name: "ROM_SM.BIN"
-    path: "SC-55/ROM_SM.BIN"
-    aliases: ["rom_sm.bin"]
-    description: "SC-55mkII/SC-55st sub-MCU ROM"
+  # -- PC-98 rhythm samples --
+  # Opened by bare name when the PC-9801-86 board starts, the default PC-98
+  # sound board. The names are lowercase in the source.
+
+  - name: "2608_bd.wav"
+    description: "YM2608 rhythm sample, bass drum"
     required: false
-    size: 4096
+    system: pc-98
+    load_from: working_directory
+    note: "Without it this rhythm voice is silent."
+    source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:9, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
+
+  - name: "2608_sd.wav"
+    description: "YM2608 rhythm sample, snare drum"
+    required: false
+    system: pc-98
+    load_from: working_directory
+    note: "Without it this rhythm voice is silent."
+    source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:10, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
+
+  - name: "2608_top.wav"
+    description: "YM2608 rhythm sample, top cymbal"
+    required: false
+    system: pc-98
+    load_from: working_directory
+    note: "Without it this rhythm voice is silent."
+    source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:11, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
+
+  - name: "2608_hh.wav"
+    description: "YM2608 rhythm sample, hi-hat"
+    required: false
+    system: pc-98
+    load_from: working_directory
+    note: "Without it this rhythm voice is silent."
+    source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:12, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
+
+  - name: "2608_tom.wav"
+    description: "YM2608 rhythm sample, tom"
+    required: false
+    system: pc-98
+    load_from: working_directory
+    note: "Without it this rhythm voice is silent."
+    source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:13, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
+
+  - name: "2608_rim.wav"
+    description: "YM2608 rhythm sample, rim shot"
+    required: false
+    system: pc-98
+    load_from: working_directory
+    note: "Without it this rhythm voice is silent."
+    source_ref: "src/hardware/snd_pc98/sound/rhythmc.c:14, src/hardware/snd_pc98/sound/rhythmc.c:57-68, src/hardware/pc98_fm.cpp:71-74"
+
+  # -- Sound Blaster AWE32 --
+
+  - name: "awe32.raw"
+    description: "Sound Blaster AWE32 sample ROM for the EMU8000"
+    required: false
+    system: dos
+    load_from: working_directory
+    min_size: 1048576
     validation: [size]
-    mode: libretro
-    source_ref: "src/gui/midi_sc55.h:47, src/gui/midi_sc55.h:120, src/gui/midi_sc55.h:155"
+    note: >
+      read when sbtype is awe32, from the path the rompath setting of the emu8k
+      section gives, awe32.raw by default. A file shorter than 1 MB is refused
+      and the EMU8000 stays inactive
+    source_ref: "src/hardware/emu8k.cpp:2397-2428, src/hardware/sblaster.cpp:4396-4403, src/dosbox.cpp:4158-4160"
 
-  - name: "WAVEROM1.BIN"
-    path: "SC-55/WAVEROM1.BIN"
-    aliases: ["waverom1.bin"]
-    description: "SC-55 family wave ROM 1"
+  # -- Video BIOS ROM images --
+  # Loaded in place of the built-in INT 10h when vga bios use rom image is set.
+  # The name comes from vga bios rom image, or from the machine type when that
+  # setting is empty.
+
+  - name: "et4000.bin"
+    description: "Tseng ET4000 video BIOS"
     required: false
-    size: [1048576, 2097152]
+    system: ibm-pc
+    min_size: 1024
+    max_size: 65536
     validation: [size]
-    mode: libretro
-    source_ref: "src/gui/midi_sc55.h:48-50, src/gui/midi_sc55.h:120"
+    note: "default file name for machine = svga_et4000, searched in the working, program, resource and system directories when vga bios use rom image is set"
+    source_ref: "src/dosbox.cpp:1002-1053, src/dosbox.cpp:2828-2839"
 
-  - name: "WAVEROM2.BIN"
-    path: "SC-55/WAVEROM2.BIN"
-    aliases: ["waverom2.bin"]
-    description: "SC-55 family wave ROM 2"
+  - name: "TRIO64 (Ver. 1.5-07) [VGA] (S3 Incorporated).bin"
+    description: "S3 Trio64 video BIOS"
+    sha1: "a308b15f93da34961c0141ec95b98c211557e2d5"
     required: false
-    size: [1048576, 2097152]
+    system: ibm-pc
+    aliases: ["86c764x1.bin"]
+    min_size: 1024
+    max_size: 65536
     validation: [size]
-    mode: libretro
-    source_ref: "src/gui/midi_sc55.h:48-50, src/gui/midi_sc55.h:120"
+    note: "default file name for the S3 machines, searched like et4000.bin"
+    source_ref: "src/dosbox.cpp:1010-1012, src/dosbox.cpp:1016-1053, src/dosbox.cpp:2828-2839"
 
-  - name: "WAVEROM3.BIN"
-    path: "SC-55/WAVEROM3.BIN"
-    aliases: ["waverom3.bin", "sc55_waverom3.bin"]
-    description: "SC-55/SC-155/CM-300 wave ROM 3"
+  - name: "ibm-vga.bin"
+    description: "IBM VGA option ROM of 10/27/86, laid out as mapped at C000:0"
+    sha1: "dce6491424f1726203776dfae9a967a98a4ba7b5"
     required: false
-    size: 1048576
+    system: ibm-pc
+    min_size: 16384
+    max_size: 32768
     validation: [size]
-    mode: libretro
-    source_ref: "src/gui/midi_sc55.h:48-50, src/gui/midi_sc55.h:120, src/gui/midi_sc55.h:155, src/gui/midi_sc55.h:160"
-    note: "Next to ROM1.BIN the name is fixed. In SC-55.zip any 1 MiB or 2 MiB member fills the wave slot of the last 1, 2 or 3 in its name, so sc55_waverom3.bin is taken as wave ROM 3. The size test of an SC-55mkII ROM1 does not cover it."
+    note: >
+      read by LOADROM.COM from a mounted local drive, accepted when the file
+      starts with 55 AA, byte 3 masked with 0xFC equals 0xE8 and the string IBM
+      appears at offset 0x1E, and the machine is EGA or better
+    source_ref: "src/dos/dos_programs.cpp:3654-3680, src/dos/dos_programs.cpp:3691-3697"
 
-  # -- BASS libraries (BASSMIDI driver) --
+  # -- IBM ROM BASIC --
 
-  - name: "libbass.so"
-    description: "BASS library (Linux)"
+  - name: "IBMROMBASIC-F6000h-1982-10-27.ROM"
+    description: "IBM 5150 Cassette BASIC ROM"
+    aliases: ["ibm-basic-1.10.rom"]
+    sha1: "07449ebca18f979b9ab748582b736e402f2bf940"
     required: false
-    mode: libretro
-    source_ref: "libretro/src/midi_bassmidi.cpp:238, libretro/src/midi_bassmidi.cpp:246"
+    system: ibm-pc
+    min_size: 32768
+    max_size: 65536
+    validation: [size]
+    note: >
+      the ibm rom basic setting maps it just below the ROM BIOS and accepts
+      32 KB to 64 KB in 4 KB steps. LOADROM.COM maps the same image at F600:0
+      when it is exactly 32768 bytes, starts with E9 8F 7E and carries the
+      string IBM at offset 0x4CD4
+    source_ref: "src/ints/bios.cpp:13243-13263, src/dos/dos_programs.cpp:3681-3685, src/dosbox.cpp:2010-2012"
 
-  - name: "libbassmidi.so"
-    description: "BASSMIDI library (Linux)"
-    required: false
-    mode: libretro
-    source_ref: "libretro/src/midi_bassmidi.cpp:239, libretro/src/midi_bassmidi.cpp:254"
+  # -- PCjr --
 
-  - name: "bass.dll"
-    description: "BASS library (Windows)"
+  - name: "system.rom"
+    description: "IBM PCjr system ROM"
+    sha1: "1f5f7013f18c08ff50d7942e76c4fbd782412414"
     required: false
-    mode: libretro
-    source_ref: "libretro/src/midi_bassmidi.cpp:232, libretro/src/midi_bassmidi.cpp:246"
+    system: ibm-pcjr
+    min_size: 57344
+    validation: [size]
+    note: >
+      read during PCjr cartridge boot, which runs when machine is pcjr, and bytes
+      0x3000 to 0xDFFF are copied to physical F3000. A short read leaves the
+      region untouched and the cartridge still boots
+    source_ref: "src/dos/dos_programs.cpp:3043-3044, src/dos/dos_programs.cpp:3127-3136, src/dos/dos_programs.cpp:2160-2193"
 
-  - name: "bassmidi.dll"
-    description: "BASSMIDI library (Windows)"
-    required: false
-    mode: libretro
-    source_ref: "libretro/src/midi_bassmidi.cpp:233, libretro/src/midi_bassmidi.cpp:254"
+  # -- Whole system BIOS images --
 
-  - name: "libbass.dylib"
-    description: "BASS library (macOS)"
+  - name: "System BIOS image"
+    description: "PC/AT or PC-98 BIOS ROM image booted by BOOT -bios"
     required: false
-    mode: libretro
-    source_ref: "libretro/src/midi_bassmidi.cpp:235, libretro/src/midi_bassmidi.cpp:246"
+    unsourceable: "any BIOS image the user names with BOOT -bios, no canonical file"
+    note: >
+      loaded at the top of the first megabyte, rounded up to a paragraph and
+      truncated to 128 KB, or to 96 KB on PC-98, and a larger image is clamped
+      rather than rejected
+    source_ref: "src/dos/dos_programs.cpp:2309-2359"
 
-  - name: "libbassmidi.dylib"
-    description: "BASSMIDI library (macOS)"
+  - name: "ITF.ROM"
+    description: "PC-98 Initial Firmware Test BIOS"
     required: false
-    mode: libretro
-    source_ref: "libretro/src/midi_bassmidi.cpp:236, libretro/src/midi_bassmidi.cpp:254"
+    system: pc-98
+    max_size: 32768
+    validation: [size]
+    note: >
+      served through the port 43Dh bank switch alongside a BOOT -bios image.
+      <image>.itf.rom is tried before the bare name so one directory can hold
+      several
+    source_ref: "src/dos/dos_programs.cpp:2361-2392"
