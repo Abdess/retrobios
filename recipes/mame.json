@@ -301441,6 +301441,59 @@
     },
     {
       "dat": "MAME mame0289",
+      "name": "apollo80.zip",
+      "set": "apollo80",
+      "description": "parent studio2",
+      "members": [
+        {
+          "name": "84932.ic11",
+          "size": 512,
+          "crc32": "283b7e65",
+          "sha1": "4b6d21cde59712ecb5941ff63d8eb161420b0aac"
+        },
+        {
+          "name": "84933.ic12",
+          "size": 512,
+          "crc32": "a396b77c",
+          "sha1": "023517f67af61790e6916b6c4dbe2d9dc07ae3ff"
+        },
+        {
+          "name": "85456.ic13",
+          "size": 512,
+          "crc32": "d25cf97f",
+          "sha1": "d489f41f1125c76cc8ed9defa82a877ae014ef21"
+        },
+        {
+          "name": "85457.ic14",
+          "size": 512,
+          "crc32": "74aa724f",
+          "sha1": "085832f29e0d2a387c75463d66c54fb6c1e9e72c"
+        },
+        {
+          "name": "86676.ic13",
+          "size": 1024,
+          "crc32": "a7d0dd3b",
+          "sha1": "e1881ab4d67a5d735dd2c8d7e924e41df6f2aeec"
+        },
+        {
+          "name": "86677b.ic14",
+          "size": 1024,
+          "crc32": "82a2d29e",
+          "sha1": "37e02089d611db10bad070d89c8801de41521189"
+        },
+        {
+          "name": "87201.ic12",
+          "size": 1024,
+          "crc32": "8006a1e3",
+          "sha1": "b67612d98231485fce55d604915abd19b6d64eac"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
       "name": "c64_ar4x.zip",
       "set": "c64_ar4x",
       "description": "c64_ar4x",
@@ -303032,6 +303085,47 @@
           "size": 1024,
           "crc32": "8016a315",
           "sha1": "b2e1955d957a475de2411770452eff4ea19f4cee"
+        }
+      ],
+      "dats": [
+        "MAME mame0289"
+      ]
+    },
+    {
+      "dat": "MAME mame0289",
+      "name": "visicom.zip",
+      "set": "visicom",
+      "description": "parent studio2",
+      "members": [
+        {
+          "name": "84932.ic11",
+          "size": 512,
+          "crc32": "283b7e65",
+          "sha1": "4b6d21cde59712ecb5941ff63d8eb161420b0aac"
+        },
+        {
+          "name": "84933.ic12",
+          "size": 512,
+          "crc32": "a396b77c",
+          "sha1": "023517f67af61790e6916b6c4dbe2d9dc07ae3ff"
+        },
+        {
+          "name": "85456.ic13",
+          "size": 512,
+          "crc32": "d25cf97f",
+          "sha1": "d489f41f1125c76cc8ed9defa82a877ae014ef21"
+        },
+        {
+          "name": "85457.ic14",
+          "size": 512,
+          "crc32": "74aa724f",
+          "sha1": "085832f29e0d2a387c75463d66c54fb6c1e9e72c"
+        },
+        {
+          "name": "visicom.q003",
+          "size": 2048,
+          "crc32": "23d22074",
+          "sha1": "a0a8be23f70621a2bd8010b1134e8a0019075bf1"
         }
       ],
       "dats": [
