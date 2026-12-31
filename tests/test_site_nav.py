@@ -298,6 +298,10 @@ class PlatformShareCards(unittest.TestCase):
         # without a rendered card keeps its section's.
         self.assertEqual(sitestarlight.og_image("systems/sony.md", "explore"),
                          f"{sitestarlight.SITE_URL}assets/og/systems/sony.png")
+        # A console's page takes its maker's: the PlayStation 2 page, the
+        # most visited of the site, shared the generic Explore card.
+        self.assertEqual(sitestarlight.og_image("systems/sony-playstation-2.md", "explore"),
+                         f"{sitestarlight.SITE_URL}assets/og/systems/sony.png")
         self.assertEqual(sitestarlight.og_image("systems/no-such-maker.md", "explore"),
                          f"{sitestarlight.SITE_URL}assets/og/explore.png")
 

@@ -331,6 +331,13 @@ def og_image(rel: str, level: str) -> str:
     own = re.fullmatch(r"(platforms|systems)/([a-z0-9_-]+)\.mdx?", rel)
     if own and own[2] != "index" and (OG_DIR / own[1] / f"{own[2]}.png").is_file():
         return f"{SITE_URL}assets/og/{own[1]}/{own[2]}.png"
+    if own and own[1] == "systems" and own[2] != "index":
+        # A console's page, systems/sony-playstation-2, takes its maker's.
+        words = own[2].split("-")
+        for count in range(len(words) - 1, 0, -1):
+            name = "-".join(words[:count])
+            if (OG_DIR / "systems" / f"{name}.png").is_file():
+                return f"{SITE_URL}assets/og/systems/{name}.png"
     maker = EMULATOR_CARDS.get(re.sub(r"\.mdx?$", "", rel))
     if maker and (OG_DIR / "systems" / f"{maker}.png").is_file():
         return f"{SITE_URL}assets/og/systems/{maker}.png"
