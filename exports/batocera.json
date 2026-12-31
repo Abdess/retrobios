@@ -1,24 +1,24 @@
 {
   "platform": "batocera",
   "originals": {
-    "batocera-systems": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/batocera-43.1/package/batocera/core/batocera-scripts/scripts/batocera-systems"
+    "batocera-systems": "https://raw.githubusercontent.com/batocera-linux/batocera.linux/batocera-44/package/batocera/core/batocera-scripts/scripts/batocera-systems"
   },
   "files": [
     "batocera-systems"
   ],
-  "summary": "692 kept, 172 files added, 4 hashes updated to the emulator source",
+  "summary": "714 kept, 169 files added, 5 hashes updated to the emulator source, 1 md5 list written, any listed value passes",
   "counts": {
-    "kept": 692,
-    "added": 172,
-    "not_added": 2554,
+    "kept": 714,
+    "added": 169,
+    "not_added": 2647,
     "not_kept": 0,
-    "hash_updated": 4,
+    "hash_updated": 5,
     "required_aligned": 0,
     "hash_filled": 0,
     "size_updated": 0,
     "size_removed": 0,
     "hash_cleared": 0,
-    "md5_lists": 0
+    "md5_lists": 1
   },
   "changes": [
     {
@@ -193,6 +193,22 @@
       "old": null,
       "new": {
         "md5": "428577250f43edc902ea239c50d2240d"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "dreamcast",
+      "name": "boot.bin",
+      "destination": "dc/boot.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": [
+          "e10c53c2f8b90bab96ead2d368858623",
+          "f2cd29d09f3e29984bcea22ab2e006fe",
+          "37c921eb47532cae8fb70e5d987ce91c",
+          "a5c6a00818f97c5e3e91569ee22416dc"
+        ]
       }
     },
     {
@@ -626,7 +642,7 @@
       "field": null,
       "old": null,
       "new": {
-        "md5": "5d06f5972b95f55549dfbfa8e45ae090"
+        "md5": "6670a9571f235ec31b8bbd48fc18f428"
       }
     },
     {
@@ -1037,15 +1053,13 @@
       }
     },
     {
-      "kind": "added",
+      "kind": "hash_updated",
       "system": "dragon64",
       "name": "d64_1.rom",
-      "destination": "d64_1.rom",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "be9bc86ee5eb401d0a40d0377f65fefa"
-      }
+      "destination": "xroar/d64_1.rom",
+      "field": "md5",
+      "old": "5f0bee59710e55f5880e74890912ed78",
+      "new": "be9bc86ee5eb401d0a40d0377f65fefa"
     },
     {
       "kind": "added",
@@ -1127,17 +1141,6 @@
     {
       "kind": "added",
       "system": "dragon64",
-      "name": "ddos10.rom",
-      "destination": "ddos10.rom",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "1c965da49b6c5459b8353630aa1482e7"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "dragon64",
       "name": "dplus49b.rom",
       "destination": "dplus49b.rom",
       "field": null,
@@ -1188,17 +1191,6 @@
       "old": null,
       "new": {
         "md5": "01df3140909f09aa9aac4f88890f676c"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "colecovision",
-      "name": "coleco.rom",
-      "destination": "Machines/COL - ColecoVision/coleco.rom",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "2c66f5911e5b42b8ebe113403548eee7"
       }
     },
     {
@@ -1830,17 +1822,6 @@
     },
     {
       "kind": "added",
-      "system": "chihiro",
-      "name": "chihiro_xbox_bios.bin",
-      "destination": "xemu/Chihiro/chihiro_xbox_bios.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "4bbbda157dcf922619da1046df10e216"
-      }
-    },
-    {
-      "kind": "added",
       "system": "enterprise",
       "name": "exos10.bin",
       "destination": "Enterprise/exos10.bin",
@@ -1954,7 +1935,8 @@
     "neogeo/neogeo.zip md5",
     "nds/dsi_bios7.bin md5",
     "nds/dsi_bios9.bin md5",
-    "msx/MSX.ROM md5"
+    "msx/MSX.ROM md5",
+    "dragon64/d64_1.rom md5"
   ],
   "hashes_filled": [],
   "sizes_updated": [],
@@ -1962,7 +1944,7 @@
   "hashes_cleared": [],
   "required_aligned": 0,
   "withheld": [],
-  "found_by_content": 481,
+  "found_by_content": 541,
   "unattributed": [],
   "removal_candidates": [
     {
@@ -2193,6 +2175,42 @@
       "system": "coco",
       "name": "coco2.zip",
       "destination": "coco2.zip",
+      "verdict": "undetermined",
+      "reason": "a ROM set, and these cores open sets their profiles do not list: mame",
+      "cores_examined": [
+        "mame",
+        "xroar"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "coco",
+      "name": "coco2.zip",
+      "destination": "coco2.zip",
+      "verdict": "undetermined",
+      "reason": "a ROM set, and these cores open sets their profiles do not list: mame",
+      "cores_examined": [
+        "mame",
+        "xroar"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "coco",
+      "name": "coco2.zip",
+      "destination": "coco2.zip",
+      "verdict": "undetermined",
+      "reason": "a ROM set, and these cores open sets their profiles do not list: mame",
+      "cores_examined": [
+        "mame",
+        "xroar"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "coco",
+      "name": "coco_fdc_v11.zip",
+      "destination": "coco_fdc_v11.zip",
       "verdict": "undetermined",
       "reason": "a ROM set, and these cores open sets their profiles do not list: mame",
       "cores_examined": [
@@ -2700,18 +2718,9 @@
       "unresolved_cores": []
     },
     {
-      "system": "supracan",
-      "name": "supracan.zip",
-      "destination": "supracan.zip",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [],
-      "unresolved_cores": []
-    },
-    {
-      "system": "supracan",
-      "name": "supracan.zip",
-      "destination": "supracan.zip",
+      "system": "oricatmos",
+      "name": "oric1.zip",
+      "destination": "oric1.zip",
       "verdict": "candidate",
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [],

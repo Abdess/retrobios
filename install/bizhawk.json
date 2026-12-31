@@ -7,7 +7,7 @@
   "platform": "bizhawk",
   "display_name": "BizHawk",
   "version": "2.11.1",
-  "generated": "2026-11-24T09:06:59Z",
+  "generated": "2026-12-31T03:39:19Z",
   "base_destination": "Firmware",
   "detect": [
     {
@@ -35,10 +35,10 @@
     }
   ],
   "standalone_copies": [],
-  "total_files": 118,
-  "total_size": 1584280441,
-  "pack_files": 120,
-  "pack_size": 1584280441,
+  "total_files": 116,
+  "total_size": 1584214905,
+  "pack_files": 118,
+  "pack_size": 1584214905,
   "total_omitted": 0,
   "omitted_files": [],
   "core_names": {},
@@ -653,30 +653,6 @@
       "sha256": "921d35edf143f1fde8e53570f92f85e05854610d6a5ea76cce881f2f9040cd9c",
       "size": 32768,
       "repo_path": "bios/Microsoft/MSX/MSX_cbios_main_msx1.rom",
-      "cores": null,
-      "systems": [
-        "microsoft-msx"
-      ],
-      "truth": false
-    },
-    {
-      "dest": "MSX_8020-20bios.rom",
-      "sha1": "e998f0c441f4f1800ef44e42cd1659150206cf79",
-      "sha256": "1c85dac5536fa3ba6f2cb70deba02ff680b34ac6cc787d2977258bd663a99555",
-      "size": 32768,
-      "repo_path": "bios/Microsoft/MSX/MSX_8020-20bios.rom",
-      "cores": null,
-      "systems": [
-        "microsoft-msx"
-      ],
-      "truth": false
-    },
-    {
-      "dest": "MSX_4000bios.rom",
-      "sha1": "df48902f5f12af8867ae1a87f255145f0e5e0774",
-      "sha256": "f6e9614bd14e048615bcd1518626a331ab65fa7bd14b239fe7f52d9885b8e6c3",
-      "size": 32768,
-      "repo_path": "bios/Microsoft/MSX/MSX_4000bios.rom",
       "cores": null,
       "systems": [
         "microsoft-msx"

@@ -36,7 +36,7 @@
         "filename": "xbox_eeprom.bin",
         "system": "xbox",
         "description": "Xbox EEPROM image",
-        "paths": "$bios_path/xemu"
+        "paths": "$bios_path/parallel-xbox"
       }
     ]
   }

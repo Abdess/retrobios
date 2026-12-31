@@ -1,8 +1,8 @@
 {
   "platform": "recalbox",
   "originals": {
-    "es_bios.xml": "https://gitlab.com/recalbox/recalbox/-/raw/10.1.1/board/recalbox/fsoverlay/recalbox/share_init/system/.emulationstation/es_bios.xml",
-    "es_bios.xsd": "https://gitlab.com/recalbox/recalbox/-/raw/10.1.1/board/recalbox/fsoverlay/recalbox/share_init/system/.emulationstation/es_bios.xsd"
+    "es_bios.xml": "https://gitlab.com/recalbox/recalbox/-/raw/10.1.2/board/recalbox/fsoverlay/recalbox/share_init/system/.emulationstation/es_bios.xml",
+    "es_bios.xsd": "https://gitlab.com/recalbox/recalbox/-/raw/10.1.2/board/recalbox/fsoverlay/recalbox/share_init/system/.emulationstation/es_bios.xsd"
   },
   "files": [
     "es_bios.xml"
@@ -11,7 +11,7 @@
   "counts": {
     "kept": 357,
     "added": 90,
-    "not_added": 522,
+    "not_added": 543,
     "not_kept": 0,
     "hash_updated": 2,
     "required_aligned": 131,
@@ -2367,100 +2367,6 @@
         "bluemsx",
         "fbneo",
         "fmsx"
-      ],
-      "unresolved_cores": [
-        "glide64mk2",
-        "gliden64",
-        "gliden64_20",
-        "n64_gles2",
-        "rice",
-        "rice_gles2"
-      ]
-    },
-    {
-      "system": "spectravideo",
-      "name": "svi806.rom",
-      "destination": "Machines/SVI - Spectravideo SVI-328 80 Column/svi806.rom",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "bluemsx"
-      ],
-      "unresolved_cores": [
-        "glide64mk2",
-        "gliden64",
-        "gliden64_20",
-        "n64_gles2",
-        "rice",
-        "rice_gles2"
-      ]
-    },
-    {
-      "system": "spectravideo",
-      "name": "svi806se.rom",
-      "destination": "Machines/SVI - Spectravideo SVI-328 80 Swedish/svi806se.rom",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "bluemsx"
-      ],
-      "unresolved_cores": [
-        "glide64mk2",
-        "gliden64",
-        "gliden64_20",
-        "n64_gles2",
-        "rice",
-        "rice_gles2"
-      ]
-    },
-    {
-      "system": "spectravideo",
-      "name": "svi806.rom",
-      "destination": "Machines/SVI - Spectravideo SVI-328 MK2/svi806.rom",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "bluemsx"
-      ],
-      "unresolved_cores": [
-        "glide64mk2",
-        "gliden64",
-        "gliden64_20",
-        "n64_gles2",
-        "rice",
-        "rice_gles2"
-      ]
-    },
-    {
-      "system": "colecovision",
-      "name": "czz50-1.rom",
-      "destination": "Machines/COL - Bit Corporation Dina/czz50-1.rom",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "bluemsx",
-        "fbneo",
-        "gearcoleco"
-      ],
-      "unresolved_cores": [
-        "glide64mk2",
-        "gliden64",
-        "gliden64_20",
-        "n64_gles2",
-        "rice",
-        "rice_gles2"
-      ]
-    },
-    {
-      "system": "colecovision",
-      "name": "czz50-2.rom",
-      "destination": "Machines/COL - Bit Corporation Dina/czz50-2.rom",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "bluemsx",
-        "fbneo",
-        "gearcoleco"
       ],
       "unresolved_cores": [
         "glide64mk2",

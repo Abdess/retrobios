@@ -146,14 +146,14 @@ systems = {
 
     # ---------- Sega ---------- #
     # https://docs.libretro.com/library/flycast/#bios
-    "dreamcast":    { "name": "Dreamcast", "biosFiles":   [ { "md5": "e10c53c2f8b90bab96ead2d368858623", "file": "bios/dc/dc_boot.bin" } ] },
+    "dreamcast":    { "name": "Dreamcast", "biosFiles":   [ { "md5": "e10c53c2f8b90bab96ead2d368858623", "file": "bios/dc/dc_boot.bin" }, { "md5": [ "e10c53c2f8b90bab96ead2d368858623", "f2cd29d09f3e29984bcea22ab2e006fe", "37c921eb47532cae8fb70e5d987ce91c", "a5c6a00818f97c5e3e91569ee22416dc" ], "file": "bios/dc/boot.bin", "emulator": "libretro", "core": "redream" } ] },
 
     # https://github.com/libretro/libretro-super/blob/master/dist/info/flycast_libretro.info
     "naomi":        { "name": "Naomi", "biosFiles":       [ { "md5": "eb4099aeb42ef089cfe94f8fe95e51f6", "file": "bios/dc/naomi.zip"   } ] },
 
     "atomiswave":   { "name": "Atomiswave", "biosFiles":  [ { "md5": "85254fbe320ca82a768ec2c26bb08def", "file": "bios/dc/awbios.zip"  } ] },
 
-    "segacd":       { "name": "Sega CD", "biosFiles":     [ { "md5": "e66fa1dc5820d254611fdcdba0662372", "file": "bios/bios_CD_E.bin"   },
+    "megacd":       { "name": "Sega CD", "biosFiles":     [ { "md5": "e66fa1dc5820d254611fdcdba0662372", "file": "bios/bios_CD_E.bin"   },
                                                             { "md5": "854b9150240a198070150e4566ae1290", "file": "bios/bios_CD_U.bin"   },
                                                             { "md5": "278a9397d192149e84e820ac621a8edd", "file": "bios/bios_CD_J.bin"   } ] },
 
@@ -174,7 +174,7 @@ systems = {
     # https://docs.libretro.com/library/pcsx_rearmed/#bios
     "psx": { "name": "PSX", "biosFiles": [  { "md5": "c53ca5908936d412331790f4426c6c33", "file": "bios/psxonpsp660.bin" },
                                             { "md5": "6e3735ff4c7dc899ee98981385f6f3d0", "file": "bios/scph101.bin"     },
-                                            { "md5": "dc2b9bf8da62ec93e868cfd29f0d067d", "file": "bios/scph1001.bin"    },
+                                            { "md5": [ "dc2b9bf8da62ec93e868cfd29f0d067d", "924e392ed05558ffdb115408c263dccf" ], "file": "bios/scph1001.bin"    },
                                             { "md5": "8dd7d5296a650fac7319bce665a6a53c", "file": "bios/scph5500.bin"    },
                                             { "md5": "490f666e1afb15b7362b406ed1cea246", "file": "bios/scph5501.bin"    },
                                             { "md5": "32736f17079d0b2b7024407c39bd3050", "file": "bios/scph5502.bin"    },
@@ -187,9 +187,6 @@ systems = {
     # https://pcsx2.net/config-guide/official-english-pcsx2-configuration-guide.html#Bios
     # use the last USA bios which can run NTSC and PAL games
     "ps2": { "name": "PS2", "biosFiles": [  { "md5": "21038400dc633070a78ad53090c53017", "file": "bios/ps2/ps2-0230a-20080220.bin" } ] },
-
-    # https://www.playstation.com/en-us/support/system-updates/ps3/
-    "ps3": { "name": "PS3", "biosFiles": [  { "md5": "05fe32f5dc8c78acbcd84d36ee7fdc5b", "file": "bios/PS3UPDAT.PUP" } ] },
 
     # ---------- Nintendo ---------- #
     # https://docs.libretro.com/library/fceumm/#bios
@@ -270,7 +267,7 @@ systems = {
                                                            { "md5": "0545456a27a23c3ee10686ab525ade94", "file": "bios/whdboot/Libs/Compressors/xpkSQSH.library", "emulator": "libretro", "core": "amiberry" },
                                                            { "md5": "a3a6c7fa59ef63b0b432d32f98efa09e", "file": "bios/whdboot/Libs/explode.library", "emulator": "libretro", "core": "amiberry" },
                                                            { "md5": "57c19c020dafc309ff6f238ae6934cb9", "file": "bios/whdboot/Libs/medplayer.library", "emulator": "libretro", "core": "amiberry" },
-                                                           { "md5": "5d06f5972b95f55549dfbfa8e45ae090", "file": "bios/whdboot/WHDLoad", "emulator": "libretro", "core": "amiberry" },
+                                                           { "md5": "6670a9571f235ec31b8bbd48fc18f428", "file": "bios/whdboot/WHDLoad", "emulator": "libretro", "core": "amiberry" },
                                                            { "md5": "2a3a61bbd7c351751506e22a4354b76a", "file": "bios/whdboot/JST", "emulator": "libretro", "core": "amiberry" },
                                                            { "md5": "9a42e69421e3148c69be679b18b9444e", "file": "bios/whdboot/host-quit", "emulator": "libretro", "core": "amiberry" },
                                                            { "md5": "3f04bc22c0ac3e2aa1611c3ced93ae74", "file": "bios/whdboot/boot-data.zip", "emulator": "libretro", "core": "amiberry" },
@@ -285,25 +282,15 @@ systems = {
                                                            { "md5": "f89f19b858ea6b1a04327c6f71ee1600", "file": "bios/whdboot/save-data/Kickstarts/kick40068.A4000.RTB", "emulator": "libretro", "core": "amiberry" },
                                                            { "md5": "c5ba6165df42fc69b32942b248fca725", "file": "bios/whdboot/save-data/Kickstarts/kick31034.A1000.RTB", "emulator": "libretro", "core": "amiberry" },
                                                            { "md5": "6c5b44c1a2bcee664129f850bfe4ed8a", "file": "bios/uae_data/drive_click_A500.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "6c5b44c1a2bcee664129f850bfe4ed8a", "file": "bios/uae_data/drive_click_A500.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "7401f854a75f9ede18769168ab896a2a", "file": "bios/uae_data/drive_spin_A500.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "7401f854a75f9ede18769168ab896a2a", "file": "bios/uae_data/drive_spin_A500.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "f9d954879fee8e96baa93d6139077cdb", "file": "bios/uae_data/drive_spinnd_A500.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "f9d954879fee8e96baa93d6139077cdb", "file": "bios/uae_data/drive_spinnd_A500.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "aebeacc7e7bc52ef890785c835bec3d0", "file": "bios/uae_data/drive_startup_A500.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "aebeacc7e7bc52ef890785c835bec3d0", "file": "bios/uae_data/drive_startup_A500.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "1a4b2d6254918ff769f26beeede75655", "file": "bios/uae_data/drive_snatch_A500.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "1a4b2d6254918ff769f26beeede75655", "file": "bios/uae_data/drive_snatch_A500.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "b64bee23f356635f67fb08b543df9797", "file": "bios/uae_data/drive_click_LOUD.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "b64bee23f356635f67fb08b543df9797", "file": "bios/uae_data/drive_click_LOUD.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "56d8e36a2f04b5e8c5a1f1530cfc886c", "file": "bios/uae_data/drive_spin_LOUD.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "56d8e36a2f04b5e8c5a1f1530cfc886c", "file": "bios/uae_data/drive_spin_LOUD.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "43ab05c6d969cb40805970a5b2352875", "file": "bios/uae_data/drive_spinnd_LOUD.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "43ab05c6d969cb40805970a5b2352875", "file": "bios/uae_data/drive_spinnd_LOUD.wav", "emulator": "libretro", "core": "puae2021" },
                                                            { "md5": "743b4b9f0ca645c4c2a34953b5e01e45", "file": "bios/uae_data/drive_startup_LOUD.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "743b4b9f0ca645c4c2a34953b5e01e45", "file": "bios/uae_data/drive_startup_LOUD.wav", "emulator": "libretro", "core": "puae2021" },
-                                                           { "md5": "40cdf89f35b68cfefd4df5fb0256e02f", "file": "bios/uae_data/drive_snatch_LOUD.wav", "emulator": "libretro", "core": "puae" },
-                                                           { "md5": "40cdf89f35b68cfefd4df5fb0256e02f", "file": "bios/uae_data/drive_snatch_LOUD.wav", "emulator": "libretro", "core": "puae2021" }] },
+                                                           { "md5": "40cdf89f35b68cfefd4df5fb0256e02f", "file": "bios/uae_data/drive_snatch_LOUD.wav", "emulator": "libretro", "core": "puae" }] },
 
     "amigacdtv": { "name": "Amiga CDTV",   "biosFiles": [  { "md5": "82a21c1890cae844b3df741f2762d48d", "file": "bios/amiga/kick34005.A500"          },
                                                            { "md5": "89da1838a24460e4b93f4f0c5d92d48d", "file": "bios/amiga/kick34005.CDTV"          },
@@ -409,7 +396,8 @@ systems = {
                                   { "md5": "19021cc891119c0872d46e87fc0ffe35", "zippedFile": "gp32157e.bin", "file": "bios/gp32.zip"},
                                   { "md5": "1e4d3216719acea231b81dfcf6069aef", "zippedFile": "gp32156k.bin", "file": "bios/gp32.zip"},
                                   { "md5": "cac4b56c0db80922cae75403faef40af", "zippedFile": "gp32100k.bin", "file": "bios/gp32.zip"},
-                                  { "md5": "d4af2bc352bdaf4972ea40902feda114", "zippedFile": "gp32mfv2.bin", "file": "bios/gp32.zip"} ] },
+                                  { "md5": "d4af2bc352bdaf4972ea40902feda114", "zippedFile": "gp32mfv2.bin", "file": "bios/gp32.zip"},
+                                  { "md5": "f78092f15f6ffe15975901ee4e92c680", "file": "bios/gp32166m.bin"} ] },
 
     # ---------- VTech Laser 310 ---------- #
     "laser310":  { "name": "VTech Laser 310", "biosFiles": [  { "md5": "", "file": "bios/laser310.zip" },
@@ -418,6 +406,7 @@ systems = {
 
     # ---------- Super Cassette Vision ---------- #
     "scv":   { "name": "Super Cassette Vision", "biosFiles":  [ { "md5": "635a978fd40db9a18ee44eff449fc126", "file": "bios/upd7801g.s01"  } ] },
+    "samcoupe": { "name": "MGT SAM Coupe", "biosFiles": [ { "md5": "ad08ed47b07b0d7047fd3d0b5e7d90b3", "zippedFile": "rom31.z5", "file": "bios/samcoupe.zip" } ] },
 
     # ---------- Apple 2 GS ---------- #
     "gsplus":   { "name": "Apple 2 GS", "biosFiles":  [ { "md5": "20a0334c447cb069a040ae5be1d938df", "file": "bios/ROM1"  }, { "md5": "20a0334c447cb069a040ae5be1d938df", "file": "bios/AppleIIgs/apple2gs.rom", "emulator": "clk" }, { "md5": "ba89edf2729a28a17cd9e0f7a0ac9a39", "file": "bios/AppleIIgs/apple2gs.rom2", "emulator": "clk" } ] },
@@ -512,6 +501,14 @@ systems = {
                                                 { "md5": "4ae57e5a8e7494e5485446fefedb580b", "zippedFile": "coco3p.rom", "file": "bios/coco3p.zip"},
                                                 { "md5": "", "file": "bios/coco_fdc_v11.zip"  },
                                                 { "md5": "8cab28f4b7311b8df63c07bb3b59bfd5", "zippedFile": "disk11.rom", "file": "bios/coco_fdc_v11.zip"},
+                                                # XRoar uses extracted ROMs (https://colorcomputerarchive.com/repo/ROMs/XRoar)
+                                                { "md5": "a74f3d95b395dad7cdca19d560eeea74", "file": "bios/xroar/bas10.rom"},
+                                                { "md5": "c933316c7d939532a13648850c1c2aa6", "file": "bios/xroar/bas12.rom"},
+                                                { "md5": "c2fc43556eb6b7b25bdf5955bd9df825", "file": "bios/xroar/bas13.rom"},
+                                                { "md5": "21070aa0496142b886c562bf76d7c113", "file": "bios/xroar/extbas11.rom"},
+                                                { "md5": "7233c6c429f3ce1c7392f28a933e0b6f", "file": "bios/xroar/coco3.rom"},
+                                                { "md5": "4ae57e5a8e7494e5485446fefedb580b", "file": "bios/xroar/coco3p.rom"},
+                                                { "md5": "8cab28f4b7311b8df63c07bb3b59bfd5", "file": "bios/xroar/disk11.rom"},
                                                 { "md5": "c73fb4bff9621c5ab17f6220b20db82f", "file": "bios/bas11.rom", "emulator": "xroar"},
                                                 { "md5": "fda72f415afe99b36f953bb9bc1253da", "file": "bios/extbas10.rom", "emulator": "xroar"},
                                                 { "md5": "e27c02fd766e8710240c59ef5424a6ef", "file": "bios/deluxe.rom", "emulator": "xroar"},
@@ -531,7 +528,11 @@ systems = {
                                                 { "md5": "fd91edce7be5e7c2d88e46b76956a8aa", "zippedFile": "d64_2.rom", "file": "bios/dragon64.zip"},
                                                 { "md5": "", "file": "bios/dragon32.zip"  },
                                                 { "md5": "", "zippedFile": "d32.rom", "file": "bios/dragon32.zip"},
-                                                { "md5": "be9bc86ee5eb401d0a40d0377f65fefa", "file": "bios/d64_1.rom", "emulator": "xroar"},
+                                                # XRoar uses extracted ROMs (https://colorcomputerarchive.com/repo/ROMs/XRoar)
+                                                { "md5": "3420b96031078a4ef408cad7bf21a33f", "file": "bios/xroar/d32.rom"},
+                                                { "md5": "be9bc86ee5eb401d0a40d0377f65fefa", "file": "bios/xroar/d64_1.rom"},
+                                                { "md5": "fd91edce7be5e7c2d88e46b76956a8aa", "file": "bios/xroar/d64_2.rom"},
+                                                { "md5": "1c965da49b6c5459b8353630aa1482e7", "file": "bios/xroar/ddos10.rom"},
                                                 { "md5": "03f25edd487df4c98a79b2d504469653", "file": "bios/d200e_1.rom", "emulator": "xroar"},
                                                 { "md5": "b5f63a88710fbe6e22579fbc8d72393a", "file": "bios/d200e_2.rom", "emulator": "xroar"},
                                                 { "md5": "eef971f21318759f15cc9f0328557140", "file": "bios/d200e_26.rom", "emulator": "xroar"},
@@ -539,7 +540,6 @@ systems = {
                                                 { "md5": "01e5577ef5dd9eac00bba3698e046afb", "file": "bios/alpha-boot-v0.4.rom", "emulator": "xroar"},
                                                 { "md5": "be9bc86ee5eb401d0a40d0377f65fefa", "file": "bios/alpha-basic.rom", "emulator": "xroar"},
                                                 { "md5": "9ddc388632cd3c376b164ba5cfc64329", "file": "bios/ddos40.rom", "emulator": "xroar"},
-                                                { "md5": "1c965da49b6c5459b8353630aa1482e7", "file": "bios/ddos10.rom", "emulator": "xroar"},
                                                 { "md5": "56f1b97314e4ca82491c465bb887059e", "file": "bios/dplus49b.rom", "emulator": "xroar"},
                                                 { "md5": "ee6f24d893a52b8efea9f787855456b5", "file": "bios/dplus48.rom", "emulator": "xroar"},
                                                 { "md5": "9d85e6b7133f915c021156f4b9cdb512", "file": "bios/sdose6.rom", "emulator": "xroar"},
@@ -549,7 +549,10 @@ systems = {
     "mc10":   { "name": "Tandy MC-10", "biosFiles":  [ { "md5": "", "file": "bios/mc10.zip"  },
                                                 { "md5": "f29e94ff36577ffb6a787959e45bfe85", "zippedFile": "mc10.rom", "file": "bios/mc10.zip"},
                                                 { "md5": "", "file": "bios/alice.zip"  },
-                                                { "md5": "78af465c2f31cf4e05dec1efda77da01", "zippedFile": "alice.rom", "file": "bios/alice.zip"} ] },
+                                                { "md5": "78af465c2f31cf4e05dec1efda77da01", "zippedFile": "alice.rom", "file": "bios/alice.zip"},
+                                                # XRoar uses extracted ROMs (https://colorcomputerarchive.com/repo/ROMs/XRoar)
+                                                { "md5": "f29e94ff36577ffb6a787959e45bfe85", "file": "bios/xroar/mc10.rom"},
+                                                { "md5": "78af465c2f31cf4e05dec1efda77da01", "file": "bios/xroar/alice.rom"} ] },
 
     # ---------- TRS-80 ---------- #
     "trs80":   { "name": "TRS-80", "biosFiles":  [ { "md5": "", "file": "bios/trs80.zip"  },
@@ -610,7 +613,7 @@ systems = {
                                                 { "md5": "01df3140909f09aa9aac4f88890f676c", "file": "bios/eos.rom", "emulator": "libretro", "core": "gearcoleco"}, ] },
 
     # ---------- ColecoVision ---------- #
-    "colecovision": { "name": "ColecoVision", "biosFiles": [ { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/colecovision.rom" }, { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/Machines/COL - ColecoVision/coleco.rom", "emulator": "clk" } ] },
+    "colecovision": { "name": "ColecoVision", "biosFiles": [ { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/Machines/COL - ColecoVision/coleco.rom" } ] },
 
      # ---------- BBC Micro ---------- #
     "bbc":   { "name": "BBC Micro", "biosFiles":  [ { "md5": "", "file": "bios/bbcb.zip"  },
@@ -794,7 +797,8 @@ systems = {
                                                 { "md5": "b9f94f5d1be27dafcb8fe619ca3f4d15", "zippedFile": "341-0728", "file": "bios/apple2gs.zip"},
                                                 { "md5": "e8e632aa592a61ef373b38af10ed54e1", "zippedFile": "341-0748", "file": "bios/apple2gs.zip"},
                                                 { "md5": "c9e0e059faec0393fc429131a3af4ee9", "zippedFile": "341s0632-2.bin", "file": "bios/apple2gs.zip"},
-                                                { "md5": "68ff96a624237d233e8d4c701f660dd1", "zippedFile": "apple2gs.chr", "file": "bios/apple2gs.zip"} ] },
+                                                { "md5": "68ff96a624237d233e8d4c701f660dd1", "zippedFile": "apple2gs.chr", "file": "bios/apple2gs.zip"},
+                                                { "md5": "21fd5e524b0cf65907b4c4a3af30d639", "zippedFile": "344s0047.bin", "file": "bios/apple2gs.zip"} ] },
 
     # ---------- Camputers Lynx ---------- #
     "camplynx":   { "name": "Camputers Lynx", "biosFiles":  [ { "md5": "", "file": "bios/lynx48k.zip"  },
@@ -948,10 +952,13 @@ systems = {
                                                 { "md5": "7eecfb8e8f82b47ffab92a0c5528100e", "zippedFile": "sp5002-a.bin", "file": "bios/dc/naomi2.zip"},
                                                 { "md5": "960ece0dc22a7c5ff81c812a2993e7cc", "zippedFile": "x76f100_eeprom.bin", "file": "bios/dc/naomi2.zip"} ] },
 
+    # ---------- Namco System 22 ---------- #
+    "namco22":   { "name": "Namco System 22", "biosFiles":  [ { "md5": "", "file": "bios/namcoc74.zip" },
+                                                    { "md5": "c78a2c4d6071a227e6d49bc009ef7600", "zippedFile": "c74.bin", "file": "bios/namcoc74.zip" } ] },
+
     # ---------- Hikaru ---------- #
     "hikaru":   { "name": "Hikaru", "biosFiles":  [ { "md5": "040f9b37a1f802d450379aaec106ec69", "file": "bios/hikaru.zip" },
-                                                    { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip" },
-                                                    { "md5": "ee643e8c7369fe7feca610d4daa4a57c", "file": "bios/jvs13551.zip" } ] },
+                                                    { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip" } ] },
 
     # ---------- Playstation Vita ---------- #
     # https://www.playstation.com/en-us/support/hardware/psvita/system-software/
@@ -1051,8 +1058,10 @@ systems = {
                                                           { "md5": "42af93619160ef2116416f74a6cb12f2", "file": "bios/openmsx/yrw801.rom" } ] },
 
     # ---------- Supr'A'can  ---------- #
-    "supracan":   { "name": "Supr'A'can", "biosFiles":  [ { "md5": "", "file": "bios/supracan.zip"  },
-                                    { "md5": "53c4343e062bb3b337370bbb58e64d16", "zippedFile": "internal_68k.bin", "file": "bios/supracan.zip" } ] },
+    "supracan":   { "name": "Supr'A'can", "biosFiles":  [
+                                    { "md5": "53c4343e062bb3b337370bbb58e64d16", "zippedFile": "internal_68k.bin", "file": "bios/supracan.zip" },
+                                    { "md5": "da6cebe6b22a91a34a67074adbbec3a3", "file": "bios/umc6650.zip" }
+                                                         ] },
 
     # ---------- Tandy VIS ---------- #
     "vis":  { "name": "Tandy Video Information System", "biosFiles": [  { "md5": "", "file": "bios/vis.zip" },
@@ -1068,13 +1077,16 @@ systems = {
                                                                  { "md5": "b17148254a5799684c7d783206504926", "file": "bios/GC/USA/IPL.bin" } ] },
 
     # ---------- Sega Chihiro ---------- #
-    "chihiro": { "name": "Sega Chihiro", "biosFiles": [{ "md5": "d49c52a4102f6df7bcf8d0617ac475ed", "file": "bios/mcpx_1.0.bin" },
-                                                       { "md5": "f23d7e00ae8fbf88908ed1f9165f35eb", "file": "bios/cerbios.bin" },
-                                                       { "md5": "4bbbda157dcf922619da1046df10e216", "file": "bios/xemu/Chihiro/chihiro_xbox_bios.bin", "emulator": "libretro", "core": "xemu" }] },
+    "chihiro": { "name": "Sega Chihiro", "biosFiles": [{ "md5": "4bbbda157dcf922619da1046df10e216", "file": "bios/chihiro/chihiro_xbox_bios.bin" },
+                                                       { "md5": "afacfb61877401f1611998d2b590dffd", "file": "bios/chihiro/fpr21042_m29w160et.bin" },
+                                                       { "md5": "0d6ba29a5005639ac7f4d77b7e58b918", "file": "bios/chihiro/ic10_g24lc64.bin" },
+                                                       { "md5": "2b51c63d9caec283a61a4b90a2ac7c0c", "file": "bios/chihiro/ic11_24lc024.bin" },
+                                                       { "md5": "bf1cf24f8549137c0b1ad0fa61473c7e", "file": "bios/chihiro/pc20_g24lc64.bin" }] },
 
     # ---------- Oric Atmos ---------- #
     "oricatmos": { "name": "Oric Atmos", "biosFiles": [{ "md5": "a330779c42ad7d0c4ac6ef9e92788ec6", "file": "bios/Oric/basic11.rom" },
-                                                       { "md5": "c888b36bf0fc222c3585c3fabe556d21", "file": "bios/Oric/colour.rom" }] },
+                                                       { "md5": "c888b36bf0fc222c3585c3fabe556d21", "file": "bios/Oric/colour.rom" },
+                                                       { "md5": "a330779c42ad7d0c4ac6ef9e92788ec6", "zippedFile": "orica/basic11b.rom", "file": "bios/oric1.zip" }] },
     # ---------- Enterprise ---------- #
     "enterprise": { "name": "Enterprise", "biosFiles": [# ep128emu-core
                                                         { "md5": "f36f24cbb87745fbd2714e4df881db09", "file": "bios/ep128emu/roms/exos21.rom" },
@@ -1146,6 +1158,13 @@ systems = {
                     { "md5": "1e6637f32aa7d1de03510030cac40bcf", "zippedFile": "bk11m_327_basic1.rom", "file": "bios/bk0010.zip", "emulator": "libretro", "core": "mame" },
                     { "md5": "dc52f365d56fa1951f5d35b1101b9e3f", "zippedFile": "bk11m_325_ext.rom",    "file": "bios/bk0010.zip", "emulator": "libretro", "core": "mame" },
                     { "md5": "fe4627d1e3a1535874085050733263e7", "zippedFile": "bk11m_324_bos.rom",    "file": "bios/bk0010.zip", "emulator": "libretro", "core": "mame" }] },
+
+    # ---------- Namco2x6 ---------- #
+    "namco2x6": { "name": "Namco2x6", "biosFiles":  [
+        # Namco System 246
+        { "md5": "52cca0058626569c7a9699838baab2d8", "file": "bios/namco2x6/r27v1602f.7d" },
+        # Namco System 256
+        { "md5": "a58676c6bd79229bda967d07b4ec2e16", "file": "bios/namco2x6/r27v1602f.8g" }] },
 }
 
 class BiosStatus:
@@ -1159,8 +1178,18 @@ def md5sum(filename, blocksize=65536):
             hash.update(block)
     return hash.hexdigest()
 
-def checkInsideZip(container, fileName, md5sum):
-    # Check inside Zip files
+def md5Matches(computed, expected):
+    # expected may be a single md5 string or a list of them (or empty = no check)
+    if isinstance(expected, list):
+        expectedList = expected
+    else:
+        expectedList = [expected]
+    return computed in expectedList
+
+def checkInsideZip(container, fileName, md5sums):
+    # Check inside Zip files. md5sums may be a single md5 string or a list of them.
+    if not isinstance(md5sums, list):
+        md5sums = [md5sums]
     try:
         archive = zipfile.ZipFile(container)
     except Exception as e:
@@ -1170,7 +1199,7 @@ def checkInsideZip(container, fileName, md5sum):
     for fname in archive.namelist():
         # Only check if the file matches
         if fname.casefold() == fileName.casefold():
-            if md5sum == "":
+            if md5sums == [""] or md5sums == []:
                 return True
             archive = zipfile.ZipFile(container)
             blocksize = 1024**2  #1M chunks
@@ -1183,10 +1212,10 @@ def checkInsideZip(container, fileName, md5sum):
                         if not block:
                             break
                         zippedHash.update(block)
-                    if zippedHash.hexdigest() == md5sum:
+                    if zippedHash.hexdigest() in md5sums:
                         return True
                     else:
-                        print('Mismatch inside .zip: File {} in {} has MD5 {} (expected {})'.format(fileName, container, zippedHash.hexdigest(), md5sum))
+                        print('Mismatch inside .zip: File {} in {} has MD5 {} (expected one of {})'.format(fileName, container, zippedHash.hexdigest(), ', '.join(md5sums)))
                         return False
     # File was not found in zip.
     print('Missing file inside .zip: File {} not found in {}'.format(fileName, container))
@@ -1253,13 +1282,13 @@ def checkBios(systems, prefix, filterROMs):
                         if isfile(filepath):
                             if not "zippedFile" in file:
                                 md5 = md5sum(filepath)
-                                if md5 != file["md5"] and file["md5"] != "":
+                                if not md5Matches(md5, file["md5"]) and file["md5"] != "" and file["md5"] != []:
                                     if system not in missingBios:
                                         missingBios[system] = {}
                                     missingBios[system][file["file"]] = { "status": BiosStatus.UNTESTED, "md5": file["md5"], "file": file["file"] }
                             else:
                                 if 'altmd5' in file:
-                                    if not checkInsideZip(filepath, file["zippedFile"], file["md5"], file["altmd5"]):
+                                    if not checkInsideZip(filepath, file["zippedFile"], [file["md5"], file["altmd5"]]):
                                         if system not in missingBios:
                                             missingBios[system] = {}
                                         missingBios[system][file["file"]] = { "status": BiosStatus.UNTESTED, "md5": file["md5"], "file": file["file"] }
@@ -1271,7 +1300,9 @@ def checkBios(systems, prefix, filterROMs):
                         else:
                             if system not in missingBios:
                                 missingBios[system] = {}
-                            missingBios[system][file["file"]] = { "status": BiosStatus.MISSING, "md5": file["md5"], "file": file["file"] }
+                            # a missing zip has no md5 of its own; the zipped entries share its key
+                            md5 = "" if "zippedFile" in file else file["md5"]
+                            missingBios[system][file["file"]] = { "status": BiosStatus.MISSING, "md5": md5, "file": file["file"] }
     return missingBios
 
 def displayMissingBios(systems, missingBios):
@@ -1281,8 +1312,11 @@ def displayMissingBios(systems, missingBios):
             print("> {}".format(system))
             for file in sortedMissingBios[system].keys():
                 md5str = "-"
-                if sortedMissingBios[system][file]["md5"] != "":
-                    md5str = sortedMissingBios[system][file]["md5"]
+                expected = sortedMissingBios[system][file]["md5"]
+                if isinstance(expected, list):
+                    expected = " or ".join(expected)
+                if expected != "":
+                    md5str = expected
                 print("{} {} {}".format(sortedMissingBios[system][file]["status"], md5str, sortedMissingBios[system][file]["file"]))
     else:
         print("No missing bios")
@@ -1291,7 +1325,10 @@ def createReadme(systems):
     for system in sorted(systems):
         print("{}:".format(systems[system]["name"]))
         for bios in systems[system]["biosFiles"]:
-            print("{} {}".format(bios["md5"], bios["file"]))
+            md5 = bios["md5"]
+            if isinstance(md5, list):
+                md5 = " or ".join(md5)
+            print("{} {}".format(md5, bios["file"]))
         print("")
 
 if __name__ == '__main__':

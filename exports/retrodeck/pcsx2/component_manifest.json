@@ -420,30 +420,6 @@
           "system": "ps2",
           "description": "PlayStation 2 BIOS - RUSSIA",
           "required": "At least one BIOS file required"
-        },
-        {
-          "filename": "ps2-0230a-20080220.rom1",
-          "system": "ps2",
-          "description": "DVD player ROM",
-          "paths": "$bios_path/pcsx2/bios"
-        },
-        {
-          "filename": "ps2-0230a-20080220.rom2",
-          "system": "ps2",
-          "description": "Chinese ROM extension",
-          "paths": "$bios_path/pcsx2/bios"
-        },
-        {
-          "filename": "ps2-0230a-20080220.nvm",
-          "system": "ps2",
-          "description": "Console NVRAM",
-          "paths": "$bios_path/pcsx2/bios"
-        },
-        {
-          "filename": "ps2-0230a-20080220.mec",
-          "system": "ps2",
-          "description": "Mechacon version",
-          "paths": "$bios_path/pcsx2/bios"
         }
       ]
     }

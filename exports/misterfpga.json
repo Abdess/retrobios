@@ -1,15 +1,15 @@
 {
   "platform": "misterfpga",
   "originals": {
-    "bios_db.json.zip": "https://raw.githubusercontent.com/ajgowans/BiosDB_MiSTer/06aad7b223950c974dcccc48498ab57f6477cfd7/bios_db.json.zip"
+    "bios_db.json.zip": "https://raw.githubusercontent.com/ajgowans/BiosDB_MiSTer/379a183f6d785802c8a4008bd2b2dcdcb08afcc3/bios_db.json.zip"
   },
   "files": [
     "bios_db.json",
     "bios_db.json.zip"
   ],
-  "summary": "88 kept",
+  "summary": "207 kept",
   "counts": {
-    "kept": 88,
+    "kept": 207,
     "added": 0,
     "not_added": 0,
     "not_kept": 0,

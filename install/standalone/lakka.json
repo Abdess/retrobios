@@ -2031,156 +2031,66 @@
         "Wii/rootca.pem",
         "b5229455dd26c1f53c73060e9089b391389e1f75"
       ],
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8723a_fw.bin",
-        "sha1": "2937529b25c46e29429811829988f56f28142a41",
-        "sha256": "756951ee36e417c0714b00547a6175d5d5decbe1e4cf7585f211019150c7cd10",
-        "size": 24548,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8723a_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8723b_fw.bin",
-        "sha1": "5c43fb17ef04a2ee13f9e697f685f68f0d0d1096",
-        "sha256": "c9c8a9f6ebd90b7449a7e4d38ee39952dc7cc47d6c1d054e42cfbb5e4d818853",
-        "size": 45048,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8723b_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8723d_fw.bin",
-        "sha1": "a9182178ae400dd68b3e82f5f4c650001e9d1b85",
-        "sha256": "6b70723b2db9b658cd9535fe36f1494b4494699e1ad07920c9356f8bd90d9263",
-        "size": 52080,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8723d_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8761a_fw.bin",
-        "sha1": "7eca505aad586772d66c3d6336d450c591e10670",
-        "sha256": "581e5e81f5b51a29f475f8a276be95ad3210b3e3065987541c508e7f7a83a462",
-        "size": 74488,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8761a_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8761bu_fw.bin",
-        "sha1": "f5bf3a7fc9605ee31b3904d64b89ce0fa3d9eaf5",
-        "sha256": "1d7a9597349ad89344fa16c1913d3e39e9a12e966e417ca16871bc79bbe59edb",
-        "size": 44484,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8761bu_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8821a_fw.bin",
-        "sha1": "0183b48cda05bd4aed70b9f0b762eea5d2fc3b1d",
-        "sha256": "3ed5077f8f02ff2b06be257691dc72061efac976cd2dc174057833624c820b9d",
-        "size": 37420,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8821a_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8821c_fw.bin",
-        "sha1": "9a192c6a003390a5eab017fe79d42514ec6712e7",
-        "sha256": "dfe7ef772d078ec09490c02190a32fcd40b3eaf3b040049d8930eb80e6d5743c",
-        "size": 54636,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8821c_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8822b_fw.bin",
-        "sha1": "d5ec968f1609b1c436ad25db7d34f5e393373396",
-        "sha256": "eecef2c3b2ff03c3a41292a93a25eca6f4ec38eb4a7491a3651b530be89a04fc",
-        "size": 51176,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8822b_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8822cu_fw.bin",
-        "sha1": "08751f476d0d0aa165af020ed19d2ed1fbaeeef6",
-        "sha256": "09d81457457a7760b867c715517d12dd3919f9ecec7b080f2985e75f1563209f",
-        "size": 38207,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8822cu_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8851bu_fw.bin",
-        "sha1": "0e877d65077a42db4971c7f930dddc7b63047617",
-        "sha256": "7fcf88c00b2548a5ff157102a35722db5e4be655dab1ce8d9bddb6df85f88f24",
-        "size": 49760,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8851bu_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8852au_fw.bin",
-        "sha1": "24118f0e3b1ac5be44abacd4fa0bc07e2364e223",
-        "sha256": "56be2eb99d36109bb5e01eee171573b6f3dd041238c01cd97ce4f01df8dbf09e",
-        "size": 67188,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8852au_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8852bu_fw.bin",
-        "sha1": "22cacf5d1b9da25801cd5d6e8b7f06dff0965439",
-        "sha256": "c2b0d34a4ff8a8ea136993f0dc4ba657522d84231b4094c2a53cda39afc91c57",
-        "size": 129733,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8852bu_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8852cu_fw.bin",
-        "sha1": "acd067bdc7933d1d9b8f2d72a750de5d125a5529",
-        "sha256": "9b8b27741a914c1cecc1ab9837194236890522101a57ba1898eb55f8d538dae0",
-        "size": 113336,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8852cu_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8852btu_fw.bin",
-        "sha1": "eb1139c1b27429eef639b6002b16212d702ad378",
-        "sha256": "bd162fd3b70e805cf7a8098f22f4ddf5d89da58fafff97d87da1a1e2e0cbeb80",
-        "size": 128140,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8852btu_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      },
-      {
-        "dest": "Load/Firmware/rtl_bt/rtl8922au_fw.bin",
-        "sha1": "088a3cf44d2372cdb557241bbbf519bcbbac156f",
-        "sha256": "112290ca9dc3985034f572594812f0deb8530dd031686461b55cac43a1c35a79",
-        "size": 71360,
-        "repo_path": "bios/Nintendo/GameCube/Load/Firmware/rtl_bt/rtl8922au_fw.bin",
-        "cores": [
-          "dolphin"
-        ]
-      }
+      [
+        "Load/Firmware/rtl_bt/rtl8723a_fw.bin",
+        "2937529b25c46e29429811829988f56f28142a41"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8723b_fw.bin",
+        "5c43fb17ef04a2ee13f9e697f685f68f0d0d1096"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8723d_fw.bin",
+        "a9182178ae400dd68b3e82f5f4c650001e9d1b85"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8761a_fw.bin",
+        "7eca505aad586772d66c3d6336d450c591e10670"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8761bu_fw.bin",
+        "f5bf3a7fc9605ee31b3904d64b89ce0fa3d9eaf5"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8821a_fw.bin",
+        "0183b48cda05bd4aed70b9f0b762eea5d2fc3b1d"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8821c_fw.bin",
+        "9a192c6a003390a5eab017fe79d42514ec6712e7"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8822b_fw.bin",
+        "d5ec968f1609b1c436ad25db7d34f5e393373396"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8822cu_fw.bin",
+        "08751f476d0d0aa165af020ed19d2ed1fbaeeef6"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8851bu_fw.bin",
+        "0e877d65077a42db4971c7f930dddc7b63047617"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8852au_fw.bin",
+        "24118f0e3b1ac5be44abacd4fa0bc07e2364e223"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8852bu_fw.bin",
+        "22cacf5d1b9da25801cd5d6e8b7f06dff0965439"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8852cu_fw.bin",
+        "acd067bdc7933d1d9b8f2d72a750de5d125a5529"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8852btu_fw.bin",
+        "eb1139c1b27429eef639b6002b16212d702ad378"
+      ],
+      [
+        "Load/Firmware/rtl_bt/rtl8922au_fw.bin",
+        "088a3cf44d2372cdb557241bbbf519bcbbac156f"
+      ]
     ],
     "dosbox_pure": [
       [
@@ -7648,7 +7558,7 @@
       ],
       [
         "bios.sms",
-        "c315672807d8ddb8d91443729405c766dd95cae7"
+        "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2"
       ],
       [
         "bios.gg",
@@ -7667,6 +7577,7 @@
         "37027d92e1015b82a7dc5c43e9f1649a961577ab"
       ]
     ],
+    "lavaxemu": [],
     "mame": [
       [
         "neogeo.zip",
@@ -13655,6 +13566,7 @@
         ]
       }
     ],
+    "mrpemu": [],
     "native32emu": [],
     "nicaiemu": [],
     "panda3ds": [
@@ -13666,6 +13578,560 @@
         "Emulator Files/sysdata/seeddb.bin",
         "9e2c006997761082be87cf316e57c4da5cddbc62"
       ]
+    ],
+    "pom2": [
+      [
+        "roms/apple2o.rom",
+        "78008be557f643e956a106121bcc182c0fb9ea6d"
+      ],
+      [
+        "roms/apple2.rom",
+        "33a24f5489ba9195b44be77d9afb2252594cb5c7"
+      ],
+      [
+        "roms/apple2p.rom",
+        "57892a4a92982928d24077c1c400fbee94d06dda"
+      ],
+      [
+        "roms/apple2e.rom",
+        "d756eba578a6c5a4807510dfee30ee585c63755e"
+      ],
+      [
+        "roms/apple2e_unenh.rom",
+        "61fa9254628e5bb7236fb474006116d67684d747"
+      ],
+      [
+        "roms/apple2c-32Kv0.rom",
+        "fb0d644aafaff1352d0816bc8494f6c9913809d5"
+      ],
+      [
+        "roms/apple2c-16K.rom",
+        "1a9b8aca5e32bb702ddb7791daddd60a89655729"
+      ],
+      [
+        "roms/3420033a.256",
+        "10767e96cc17bad0970afda3a4146564e6272ba1"
+      ],
+      [
+        "roms/apple2cp.rom",
+        "1a27ae26966bbafd825d08ad1a24742d3e33557c"
+      ],
+      [
+        "roms/apple2_char.rom",
+        "f9d312f128c9557d9d6ac03bfad6c3ddf83e5659"
+      ],
+      [
+        "roms/apple2e_char.rom",
+        "b2b5d87f52693817fc747df087a4aa1ddcdb1f10"
+      ],
+      [
+        "roms/apple2e_char_us_unenh.rom",
+        "58ad0008df72896a18601e090ee0d58155ffa5be"
+      ],
+      {
+        "dest": "roms/apple2e_char_fr.rom",
+        "sha1": "42afb02aab4146f781ac52803a2733adc4da834e",
+        "sha256": "52d8e46b487a617c288caaf12ab7ad6cb81030b6ab92419f9a2e19c43d765566",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_fr.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_frca.rom",
+        "sha1": "4043e0808af8be096660827445e41149d16c5c85",
+        "sha256": "56479cbec4767651c62a4d0f61e6ed103395216f2b86eddba74d85495dd71cc4",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_frca.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_uk.rom",
+        "sha1": "d19c2e2cc12b27d77edc403d5d0701186a4ed988",
+        "sha256": "d55bd5391485cd78c68c71408f09bd088e82a73d179a0a25820067a0c1554acd",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_uk.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_uk_unenh.rom",
+        "sha1": "6ca9767e0f47f642d1caab6ed41b8f58c58bb9eb",
+        "sha256": "f2199fbfb473e98a8c3fb7e7c3312faaf76b4b010b02c655b662e5f87dc997f3",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_uk_unenh.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_de.rom",
+        "sha1": "a7fd75ae8611572b0b4d99ad54562014b879dbbf",
+        "sha256": "b92576b4fa994384501078ff99963b53cfa98eff4bb641eb61649d484a469315",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_de.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_de_improved.rom",
+        "sha1": "12ce44f02bd28c350e2b0723d94ab8d9066f8798",
+        "sha256": "0e32ab131e3932fc61c0a5f0f5509b4c37ab8db6239027f5955d47feba56d39f",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_de_improved.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/342-0274-a.e9",
+        "sha1": "c81c1bbf237e70f8c3e5eef3c8fd5bd9b9f54d1e",
+        "sha256": "d4d29771658372c6ab5d18ff3bdab6b3b2b02b8de30ed6b021efb8a415192432",
+        "size": 8192,
+        "repo_path": "bios/Apple/Apple II/342-0274-a.e9",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_ft_blockascii.rom",
+        "sha1": "f79815457437e50404f4f537d8aabe34bff3a220",
+        "sha256": "c69c8e1eb26923c5df03d3507fdf86c5f768283a924a5fffdd80377cf2339321",
+        "size": 8192,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_ft_blockascii.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_us_mt_iigs.rom",
+        "sha1": "66eca035fd18024fceed4c30c32a4185792cb3ea",
+        "sha256": "097cd3500afe6c15d710d2e96af539a8e5065853986289294aac08ee7a1f070a",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_us_mt_iigs.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_reactive.rom",
+        "sha1": "02075efbfdb99af48360561323404a921b91a676",
+        "sha256": "49716e2804b119810c22ab668ae37cebadf0cd53bc8911b5f17c4a62a3acb514",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_reactive.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/Videx Lower Case Chip ROM.bin",
+        "sha1": "447874fe0850c8add3fd5b13fa98f6648fe6f999",
+        "sha256": "6a516bcd96382597af7a498fb1da7547490c830db0f9d22d541fb065b9cd048b",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/Videx Lower Case Chip ROM.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      [
+        "roms/disk2.rom",
+        "d4181c9f046aafc3fb326b381baac809d9e38d16"
+      ],
+      [
+        "roms/diskii_p6.rom",
+        "bc39fbd5b9a8d2287ac5d0a42e639fc4d3c2f9d4"
+      ],
+      [
+        "roms/disk2_13.rom",
+        "afd060e6f35faf3bb0146fa889fc787adf56330a"
+      ],
+      [
+        "roms/diskii_p6_13.rom",
+        "e3d6d1c30653572b49ecc2dc54ce073978411a04"
+      ],
+      {
+        "dest": "roms/cffa20eec02.bin",
+        "sha1": "080ff88f19de22328e162954ee2b51ee65f9d5cd",
+        "sha256": "a08cb25ad80054649ee5fcb620e01ed56f025acb28c753bc28dd187a1d149cab",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/cffa20eec02.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/cffa20ee02.bin",
+        "sha1": "d600692ed9626668233a22a48236af639410cb7b",
+        "sha256": "3d7f6918f9af3828f5a6299299a817df0d354ee62e547bc0238755de66162a88",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/cffa20ee02.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      [
+        "roms/mouse_341-0270-c.bin",
+        "3a9d881a8a8d30f55b9719aceebbcf717f829d6f"
+      ],
+      [
+        "roms/mouse_341-0269.bin",
+        "3a2baa6648efe4456d3ec3721216e57c64f7acfc"
+      ],
+      {
+        "dest": "roms/grappler_plus.bin",
+        "sha1": "829072cc19a58b24d36c2af972abaad6f9ba35d9",
+        "sha256": "9be4dea7722ad8928aee64c2ae708f365a6d66c50a63bff8a3c1a4e7596d44c6",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/grappler_plus.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ae_transwarp_1.4.bin",
+        "sha1": "7b75534e7895e04859a0b1337801c6eeb0cef52a",
+        "sha256": "bcbb1a3bab083b0c2988b502f5e024ff4346fab5dbf09276b32724693bcbd0e9",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/ae_transwarp_1.4.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ssc_341-0065-a.bin",
+        "sha1": "6dab633470c6bc4cb3e81d09fda46597caf8ee57",
+        "sha256": "4fa1323ba31f4bd562486838397b7744257c126806766e360876720daca6e2aa",
+        "size": 2048,
+        "repo_path": "bios/Other/mariani/SSC.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/grappler_eps-1.bin",
+        "sha1": "791ebae64a7fad8f42bdfaec36b9e2d34f12ded8",
+        "sha256": "4cce25c87ba4dd396919ce82f8567894225519c3d9db76c5667760f77054694f",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/grappler_eps-1.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0057.bin",
+        "sha1": "de8aa285dcac88b1cc80ec9128b092833f5174b6",
+        "sha256": "634e91bae5938820da79183984c03aa06075cbd5701d480debcc4f6d70620001",
+        "size": 512,
+        "repo_path": "bios/Apple/Apple II/341-0057.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_v24_60hz.bin",
+        "sha1": "19f69011ed7d2551c39d5c1cac1f5a2defc8f8fb",
+        "sha256": "420da3867e489824f5fc0377c287c48a125296f19e1306df764e8f63bd23b00a",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_v24_60hz.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_v24_50hz.bin",
+        "sha1": "bb653836e84850ce3197f461d4e19355f738cfbf",
+        "sha256": "616f4d9f81a7a4ea0fa918842a05dfb3b503927776d2bfe97e6950b5431b562e",
+        "size": 1024,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_v24_50hz.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_char_normal.bin",
+        "sha1": "410b54f33d13c82e3857f1be906d93a8c5b8d321",
+        "sha256": "ad873ca47e09def4c942177c84809d853231d4774e8d824e1b834d2033b8199c",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_char_normal.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_char_inverse.bin",
+        "sha1": "50c3df528109c65491a001ec74e50351a652c1fd",
+        "sha256": "4d03bd0934ab39cb18f22444e0361f91d1984131759c07010398ad5cf84397c0",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_char_inverse.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/thunderclock_u9_v1.3.bin",
+        "sha1": "60f434f5325899d7ea257a6e56e6f53eae65146a",
+        "sha256": "ecca793179427fdd193373080bf23e49a95743bd7b5e0b218c747663938b6c03",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/thunderclock_u9_v1.3.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/liron.rom",
+        "sha1": "fa94ecc2aa23f336f7da9e18bc8f4a6cfbb4ea60",
+        "sha256": "42c1ae66c6bec932669239599eb8989a5364752d56fa5c8997bb23d8dfc0b657",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/liron.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0358-A.bin",
+        "sha1": "59c8e8c88bac5c31ada1306b412edfcf5912a720",
+        "sha256": "ce785b913b9fcec6db0fab89b2d94f07fcd07664a822531dcbba3a5ca70ca3bf",
+        "size": 65536,
+        "repo_path": "bios/Apple/Apple II/341-0358-a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/slinky_341-0344a.bin",
+        "sha1": "6e823a1fa40ed37eeddcef23f5df24da2ea1463e",
+        "sha256": "2b9beab16f64cda027ef8f2a048e54f3cb8f8016eafdc98d7be500c6a90ccc9c",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/slinky_341-0344a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0438-a.bin",
+        "sha1": "440c3f84176c7b9f542da0b6ddf4fb13ec326c46",
+        "sha256": "084587835c1d2c92f5708a9745fdd43ba32136fcdb861a12ee7d690de22dc172",
+        "size": 32768,
+        "repo_path": "bios/Apple/Apple II/341-0438-a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/342-0326-a.f12",
+        "sha1": "806a602195c18ffec637c03b6bb3405188b0dc1e",
+        "sha256": "4ae7ff693a486b155a70a8833047b3d4363464dace6760ed64bfb68db233ed4b",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/342-0326-a.f12",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/applicard_v9.bin",
+        "sha1": "71d633be864b6084362e85108a4e600cbe6e44fe",
+        "sha256": "ee9841257e923e1d6be9cd366d2d98d12db9647c9cb1cfe3ce5d631f588cdeca",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/applicard_v9.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_frm_b537.bin",
+        "sha1": "b4acd1775c08ae43996ab4edf6d8e28f4736346b",
+        "sha256": "8c9888dbc0c5dc8d51493e3f192a09415216ccb96d99e9d94ea29c58dec643e0",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_frm_b537.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_chs_7859.bin",
+        "sha1": "3517fa9e7a39573f1cb159b3161d6939dec199ba",
+        "sha256": "d9c3108abb2a21a3807deb992af62c963891f18938f1da945e536f82e4676651",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_chs_7859.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_enh_frm_b5c9.bin",
+        "sha1": "092e3eda4644d4f465809864a7f023ac7d1d1542",
+        "sha256": "cb17d747d3370723df02504f94bcf72aae9ef6d7419dc1e2edeb2cccfedf4024",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_enh_frm_b5c9.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_enh_chs_5604.bin",
+        "sha1": "94ff75199232a9b613585c22f88470f73fb7dd09",
+        "sha256": "cbbfd3d07be729795d2b5a2bcdb1f1daf01af945f2f80430a5666bb7f0fedcd0",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_enh_chs_5604.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ccs7710_03h.u5",
+        "sha1": "6ecfb6b145256d4787a943da8ef267303df562d6",
+        "sha256": "1e303244535c4f00f2c6758ab4c9416414e5228639921a5b1b3277ccea529bf3",
+        "size": 256,
+        "repo_path": "bios/Apple/Apple II/ccs7710_03h.u5",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ccs7710_03l.u6",
+        "sha1": "d0df2aaf0134f8c1b929a4de0036fedc7e7164e2",
+        "sha256": "1af47c6f8c45af30483fd84bae77994583753a0268ca43c2c8f5b45fa4b4a04e",
+        "size": 256,
+        "repo_path": "bios/Apple/Apple II/ccs7710_03l.u6",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/dan2_eprom.bin",
+        "sha1": "5e2737d233f5769df654d2d5aa96d24f2fd85671",
+        "sha256": "c64413319243ecab3e2a93a9f5e93702d372b32dd265fa13d45c38298a3a2130",
+        "size": 512,
+        "repo_path": "bios/Apple/Apple II/dan2_eprom.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ssi263a.bin",
+        "sha1": "b4f7b14b8b12053420b10a44084ceabdb1498a26",
+        "sha256": "9c3bba73319e1ed3652c85dac19874df04cbb72e62fdd63d6cbd7b34ff81f941",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/ssi263a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/unidisk.bin",
+        "sha1": "69f3dee914027eb2fa6eda512f8f5c649ad4c227",
+        "sha256": "9f9f9160938f0b69c6f532f9acf194e3b48de8b195b6b47faad8423d6c1e3cce",
+        "size": 8192,
+        "repo_path": "bios/Apple/Apple II/unidisk.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0437-a.bin",
+        "sha1": "451c85c46b92e6ad2ad930f055ccf0fe3049936d",
+        "sha256": "5e1efe51b2c8be901ab4283c671bd84364a574845b7269f92bdddc4dae9ae5d5",
+        "size": 16384,
+        "repo_path": "bios/Other/Clock Signal/AppleII/scsi.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Disk Rotation.wav",
+        "sha1": "553e664b2f41f1cc74e2525c966e9c71f9e3bd2f",
+        "sha256": "8f46d9304a3ff095c5dd5a7c38eabc831c05a1d0ced37ff18bd3700f03f96319",
+        "size": 18420,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Disk Rotation.wav",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Boot.wav",
+        "sha1": "15c67468555494a9336d8f1981806ecd05a47da4",
+        "sha256": "53f81220953f78e26669adc724f930dbc7849949f598039b7f2ef804b4e5a282",
+        "size": 6806,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Boot.wav",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Move arm.aiff",
+        "sha1": "3e03cfef6a327adf9e2c09dd329a4c5b8e0aac52",
+        "sha256": "c8430057a690dedd23a4555093a7fc4e79ddcd9fb4cbcfa04af44ddffa24a0ac",
+        "size": 36510,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Move arm.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Disk Insertion.aiff",
+        "sha1": "3da6c2e5986c38b6c7200bacc95ef076d0429152",
+        "sha256": "129e266bfb9674c8076a71972ecba014b8e903f15aa840ea6cf959139bb40e97",
+        "size": 69146,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Disk Insertion.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Disk Removal.aiff",
+        "sha1": "9c33c1c1d793c8b9d6ff2e7867ae3c51f2556355",
+        "sha256": "799b031d97e0f489a675ba5778caedcdb9d116ce6a4bf4bec92e030c91c0ee73",
+        "size": 243894,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Disk Removal.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/I-O Error.wav",
+        "sha1": "464e3d8f9b50d21cef706503058cef63a5d73995",
+        "sha256": "74f1dedf5ef80b0d76deae1bad2f3abfcbc1ca0e3dcc8207738f8de7508d2868",
+        "size": 4014,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/I-O Error.wav",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/interface/PopOn2.aiff",
+        "sha1": "7473f2ade668f9155729e6dfc56775f998bb9ac3",
+        "sha256": "208e268efb5c4b3dfbde6aa210a2a5459dda79dcb0de1153fdeba3ec7f19bbda",
+        "size": 172338,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/interface/PopOn2.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/interface/PopOff2.aiff",
+        "sha1": "60b4b8bb589bcc3e4c6876a09d4aa4b391390798",
+        "sha256": "e6cddffd8b5abc6efbe7b4d23f29305f1fa9fd8253b0b25242fc9979c3da9771",
+        "size": 144702,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/interface/PopOff2.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/imprimante/Matrix Printer.wav",
+        "sha1": "0b0363772efc684ea0d21cb79e62a0df63f0c094",
+        "sha256": "10e7fd29346a41a0e2523d518b911ad4e34ea9c96aa71890322bf14b85ee30f1",
+        "size": 1316870,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/imprimante/Matrix Printer.wav",
+        "cores": [
+          "pom2"
+        ]
+      }
     ],
     "ppsspp": [],
     "rb5000": [],
@@ -13819,7 +14285,7 @@
     "smsplus": [
       [
         "bios.sms",
-        "c315672807d8ddb8d91443729405c766dd95cae7"
+        "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2"
       ],
       [
         "BIOS.col",
@@ -13836,6 +14302,7 @@
         ]
       }
     ],
+    "snowfishemu": [],
     "spmp8000emu": [
       [
         "tonelib.bin",
@@ -13986,19 +14453,12 @@
         "psvita/PSVUPDAT.PUP",
         "cc72dfcc964577cc29112ef368c28f55277c237c"
       ],
-      {
-        "dest": "psvita/PSP2UPDAT.PUP",
-        "sha1": "ed3a4cb264fff283209f10ae58c96c6090fed187",
-        "sha256": "c3c03fc7363dd573d90e5157629bf11551f434b283cc898d9ffc71dd716b791c",
-        "size": 56778752,
-        "repo_path": "bios/Sony/PlayStation Vita/PSP2UPDAT.PUP",
-        "cores": [
-          "vita3k"
-        ],
-        "storage": "release",
-        "release_asset": "PSP2UPDAT.PUP"
-      }
+      [
+        "psvita/PSP2UPDAT.PUP",
+        "ed3a4cb264fff283209f10ae58c96c6090fed187"
+      ]
     ],
+    "vxpemu": [],
     "wqxemu": [
       [
         "wqxemu/nc1020/obj_lu.bin",
@@ -14716,6 +15176,12 @@
       [
         "mpr-19367-mx.ic1",
         "56c1b93da6b660bf393fbf48ca47569000ef4047"
+      ]
+    ],
+    "zeebx": [
+      [
+        "aparelho/shared/fonts/tectoy.ttf",
+        "fd8189894bd1e03fe877fe7073d7f34ece91c31b"
       ]
     ]
   }

@@ -897,16 +897,10 @@
         "a1060-bios-2.06.rom",
         "eba74ad1000a5351a5d99179bf75f831ac2d2402"
       ],
-      {
-        "dest": "a1060-bios-2.07.rom",
-        "sha1": "0990ea8c509ead367391741df2d4542ccb9d8fb7",
-        "sha256": "34b61b406c4f72ad02e3c46f4ef042a47a7daec75bf15fc713b27d0ee4fa9e86",
-        "size": 16384,
-        "repo_path": "bios/Commodore/Amiga/expansion/a1060-bios-2.07.rom",
-        "cores": [
-          "amiberry"
-        ]
-      },
+      [
+        "a1060-bios-2.07.rom",
+        "0990ea8c509ead367391741df2d4542ccb9d8fb7"
+      ],
       [
         "a2088-bios-3.4.rom",
         "d1defdee1c0eae4107d81e2674915cd29d352f2e"
@@ -1112,7 +1106,7 @@
         "973b42dcaf8d6cb111484b3c4d3b719b15f6792d"
       ]
     ],
-    "amiberry-7.1.1-332": [
+    "amiberry-8.3.0": [
       [
         "6570-036.rom",
         "83b21d0c8b93fc9b9b3b287fde4ec8f3badac5a2"
@@ -1966,6 +1960,10 @@
         "eba74ad1000a5351a5d99179bf75f831ac2d2402"
       ],
       [
+        "a1060-bios-2.07.rom",
+        "0990ea8c509ead367391741df2d4542ccb9d8fb7"
+      ],
+      [
         "a2088-bios-3.4.rom",
         "d1defdee1c0eae4107d81e2674915cd29d352f2e"
       ],
@@ -2014,7 +2012,7 @@
         "78659be45755f8bd004a101b658ae75df142ddc9"
       ],
       [
-        "kick.rom",
+        "roms/kick.rom",
         "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
       ],
       [
@@ -2036,6 +2034,134 @@
       [
         "mt32-roms/pcm_cm32l.rom",
         "289cc298ad532b702461bfc738009d9ebe8025ea"
+      ]
+    ],
+    "armsx2": [
+      [
+        "bios/ps2-0230a-20080220.bin",
+        "f9229fe159d0353b9f0632f3fdc66819c9030458"
+      ],
+      [
+        "bios/r27v1602f.8g",
+        "bc4fb4e1e53adbd92385f1726bd69663ff870f1e"
+      ],
+      [
+        "bios/r27v1602f.7d",
+        "f0a74bbcaf801f3fd0b7002ebd0118564aae3528"
+      ],
+      [
+        "bios/COH-H31000.BIN",
+        "9a67e2d344b1132a183881c267463078b220ed21"
+      ],
+      [
+        "bios/ps2-0230a-20080220.rom1",
+        "747e36b086aceceb300c72c0d1bbab38e2920e63"
+      ],
+      {
+        "dest": "bios/ps2-0230a-20080220.rom2",
+        "sha1": "b96cf94772f01b8434038285896467884a84b0c2",
+        "sha256": "1b7c68be427e6f571596ef6b444e8b86d1b4e2a226d62f6bfc86717a798f2317",
+        "size": 524288,
+        "repo_path": "bios/Sony/PlayStation 2/SCPH-90006_BIOS_VX_HK _230.ROM1",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      [
+        "bios/ps2-0230a-20080220.nvm",
+        "258ad0f26b0b269462bbd9acbb5506d5dfbcc3d5"
+      ],
+      [
+        "bios/ps2-0230a-20080220.mec",
+        "3f8affbe07024ccd2f5b8374072d0928c583a862"
+      ],
+      [
+        "eeprom.dat",
+        "ffc6261e487efa8c7442069f71acfc4aa826993d"
+      ],
+      {
+        "dest": "resources/fonts/Twemoji.Mozilla.ttf",
+        "sha1": "660c7fe74de23ee604bea47673f84710bd34f075",
+        "sha256": "c4541eefde3f31e4216559ada91f52d1b7ec95b849f7e9afc7a05613a56c8bf2",
+        "size": 1574620,
+        "repo_path": "bios/Other/armsx2/Twemoji.Mozilla.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      {
+        "dest": "resources/fonts/NotoSansJP-Regular.ttf",
+        "sha1": "6030f4e7d59b356d0eaf26f1bca370a999335058",
+        "sha256": "fb3df01b4182734d021d79ec5bac17903bb681e926a059c59ed81a373d612241",
+        "size": 5732824,
+        "repo_path": "bios/Other/armsx2/pcsx2/resources/fonts/NotoSansJP-Regular.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      {
+        "dest": "resources/fonts/NotoSansKR-Regular.ttf",
+        "sha1": "83d3c03dc1fc16f2a5b8bbf929d4cc21a078282c",
+        "sha256": "9db318b65ee9c575a43e7efd273dbdd1afef26e467eea3e1073a50e1a6595f6d",
+        "size": 6192764,
+        "repo_path": "bios/Other/armsx2/pcsx2/resources/fonts/NotoSansKR-Regular.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      {
+        "dest": "resources/fonts/NotoSansSC-Regular.ttf",
+        "sha1": "01299427e4d789295c614752c8398261f006479b",
+        "sha256": "ae82f4e2a55e1316a55bcc1d05e9555ce08d8bda07e893b486896b626fd852ff",
+        "size": 10560380,
+        "repo_path": "bios/Other/armsx2/pcsx2/resources/fonts/NotoSansSC-Regular.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      {
+        "dest": "resources/fonts/NotoSansTC-Regular.ttf",
+        "sha1": "59815234d228a7f390364c6d6380cc518ea63db1",
+        "sha256": "6b137e2eb57a2d1e4cf391c886ab1b783a0e5ddb5c75254748bde00c15cb8ff5",
+        "size": 7110560,
+        "repo_path": "bios/Other/armsx2/pcsx2/resources/fonts/NotoSansTC-Regular.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      {
+        "dest": "resources/fonts/NotoSansArabic-Regular.ttf",
+        "sha1": "456e74b0805d1931a7786d3d04673a3b02dd4dd3",
+        "sha256": "90f50de40af560ad55f2fcf460af8205f842b534b057bd8b8bcf7d3e10d3223a",
+        "size": 177004,
+        "repo_path": "bios/Other/armsx2/pcsx2/resources/fonts/NotoSansArabic-Regular.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      {
+        "dest": "resources/fonts/NotoSansHebrew-Regular.ttf",
+        "sha1": "9dc5783345f258d0c66c17028d39652daa234473",
+        "sha256": "1edcc5695148a632b8a5516ba41a86edf01f06289c5c2e84a1afafe833eb25da",
+        "size": 42704,
+        "repo_path": "bios/Other/armsx2/pcsx2/resources/fonts/NotoSansHebrew-Regular.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      {
+        "dest": "resources/fonts/NotoSansDevanagari-Regular.ttf",
+        "sha1": "69253a2722f999ba4205f2e679d0b75e3b17109f",
+        "sha256": "11fa517464dbd568e855e449650a9004d1072c4a54ac1845aaafc462c0652b64",
+        "size": 204336,
+        "repo_path": "bios/Other/armsx2/pcsx2/resources/fonts/NotoSansDevanagari-Regular.ttf",
+        "cores": [
+          "armsx2"
+        ]
+      },
+      [
+        "arcade/proverb.zip",
+        "65ae93ae9308be0f4a36fb401a82ebab57af531b"
       ]
     ],
     "atari800": [
@@ -2194,6 +2320,50 @@
       ]
     ],
     "bluemsx": [],
+    "boytacean": [
+      [
+        "dmg_boot.bin",
+        "1db57a1e8b6e4096f811587f9eab0c6675fd9755"
+      ],
+      [
+        "sgb_boot.bin",
+        "369e6eb5e0c975eaa52a4a3f6ee07b2a3c3c16de"
+      ],
+      {
+        "dest": "dmg_bootix.bin",
+        "sha1": "ab7dc52b7b3ce3d539a29940dccf824daf958bb5",
+        "sha256": "c313435280dda8ccfae0786c7159aab791a00930605101c647794f64bfa17b5e",
+        "size": 256,
+        "repo_path": "bios/Nintendo/Game Boy/dmg_bootix.bin",
+        "cores": [
+          "boytacean"
+        ]
+      },
+      {
+        "dest": "mgb_bootix.bin",
+        "sha1": "760ec63dbf340ca8b4d8f9055e872e6b68d4d17c",
+        "sha256": "615fe89dad2d6e2ed8828e9a80b05c9cf475ba28f02237988167371239a6af66",
+        "size": 256,
+        "repo_path": "bios/Nintendo/Game Boy/mgb_bootix.bin",
+        "cores": [
+          "boytacean"
+        ]
+      },
+      [
+        "cgb_boot.bin",
+        "80e3ee82416c1a74827a5459fde32f04bf51a1f6"
+      ],
+      {
+        "dest": "cgb_boytacean.bin",
+        "sha1": "43cd0d069cacccc4ad688944df4e3414a09f555e",
+        "sha256": "36cf4cb66bb6122d23f129c06896df940950416ab5a44ce2ab5a3d7ddd29e9d6",
+        "size": 2304,
+        "repo_path": "bios/Nintendo/Game Boy Color/cgb_boytacean.bin",
+        "cores": [
+          "boytacean"
+        ]
+      }
+    ],
     "bstone": [
       [
         "AUDIOHED.BS1",
@@ -5761,6 +5931,20 @@
         "bb2d0441e073da9c584f23c2ad8c7ab8aac293bf"
       ]
     ],
+    "drastic": [
+      [
+        "system/nds_bios_arm9.bin",
+        "bfaac75f101c135e32e2aaf541de6b1be4c8c62d"
+      ],
+      [
+        "system/nds_bios_arm7.bin",
+        "24f67bdea115a2c847c8813a262502ee1607b7df"
+      ],
+      [
+        "system/nds_firmware.bin",
+        "87dae2500e889737af51f4a5b5845770a62482f5"
+      ]
+    ],
     "duckstation": [
       [
         "bios/scph1000.bin",
@@ -5770,16 +5954,10 @@
         "bios/scph1001.bin",
         "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
       ],
-      {
-        "dest": "bios/scph1002a.bin",
-        "sha1": "20b98f3d80f11cbf5a7bfd0779b0e63760ecc62c",
-        "sha256": "0af2be3468d30b6018b3c3b0d98b8b64347e255e16d874d55f0363648973dbf0",
-        "size": 524288,
-        "repo_path": "bios/Sony/PlayStation/scph1002.bin",
-        "cores": [
-          "duckstation"
-        ]
-      },
+      [
+        "bios/scph1002a.bin",
+        "20b98f3d80f11cbf5a7bfd0779b0e63760ecc62c"
+      ],
       [
         "bios/scph1002b.bin",
         "76cf6b1b2a7c571a6ad07f2bac0db6cd8f71e2cc"
@@ -6198,16 +6376,10 @@
         "scph1001.bin",
         "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
       ],
-      {
-        "dest": "scph1002a.bin",
-        "sha1": "20b98f3d80f11cbf5a7bfd0779b0e63760ecc62c",
-        "sha256": "0af2be3468d30b6018b3c3b0d98b8b64347e255e16d874d55f0363648973dbf0",
-        "size": 524288,
-        "repo_path": "bios/Sony/PlayStation/scph1002.bin",
-        "cores": [
-          "duckstation-legacy"
-        ]
-      },
+      [
+        "scph1002a.bin",
+        "20b98f3d80f11cbf5a7bfd0779b0e63760ecc62c"
+      ],
       [
         "scph1002b.bin",
         "76cf6b1b2a7c571a6ad07f2bac0db6cd8f71e2cc"
@@ -10966,6 +11138,22 @@
         "8e8132ce2477e0a6570f14adf80d4164580737f1"
       ]
     ],
+    "eka2l1": [
+      [
+        "data/roms/nem-4/SYM.ROM",
+        "34e5be43effe08435b4535b68b45bb9e61d384e9"
+      ],
+      {
+        "dest": "panic.json",
+        "sha1": "135b51b024575b5c8f6458704e2ea3c0d9c8ddad",
+        "sha256": "c43d94ed236a36a83dd3f150bbd6f75cc5b5616408ba26391fc021bf7876c91a",
+        "size": 11656,
+        "repo_path": "bios/Other/eka2l1/panic.json",
+        "cores": [
+          "eka2l1"
+        ]
+      }
+    ],
     "etlegacy": [
       [
         "etmain/pak0.pk3",
@@ -10989,16 +11177,6 @@
       [
         "fallout2-ce/f2_res.dat",
         "e0b74d138ed2609e5468c1765259fd6cf7215942"
-      ]
-    ],
-    "fba2x": [
-      [
-        "neogeo.zip",
-        "c0df728fb6339edd68da0902292aedbdee614964"
-      ],
-      [
-        "pgm.zip",
-        "6bbbce094422062bd178d6007bed06dcdd0d8b78"
       ]
     ],
     "flycast": [
@@ -11094,6 +11272,7 @@
       ]
     ],
     "fury": [],
+    "gametank-emulator": [],
     "gsplus-legacy": [
       [
         "ROM",
@@ -11126,100 +11305,6 @@
       [
         "ocra.ttf",
         "ba06d81504a4d769dcd4dd9282443d7946fe3fda"
-      ]
-    ],
-    "gzdoom": [
-      [
-        "doom.wad",
-        "7742089b4468a736cadb659a7deca3320fe6dcbd"
-      ],
-      [
-        "doom2.wad",
-        "6d559b7ceece4f5ad457415049711992370d520a"
-      ],
-      [
-        "doom2f.wad",
-        "d510c877031bbd5f3d198581a2c8651e09b9861f"
-      ],
-      [
-        "plutonia.wad",
-        "90361e2a538d2388506657252ae41aceeb1ba360"
-      ],
-      [
-        "tnt.wad",
-        "9fbc66aedef7fe3bae0986cdb9323d2b8db4c9d3"
-      ],
-      [
-        "freedoom1.wad",
-        "97bb88094a51457a8dcad98c58be22a2d0fa9a37"
-      ],
-      [
-        "freedoom2.wad",
-        "975f781e6d801c0a23e3caa33f70493efe68a880"
-      ],
-      [
-        "freedm.wad",
-        "42c36e9d0610bf70c710ca79c7098ef3b1b00059"
-      ],
-      [
-        "heretic.wad",
-        "f489d479371df32f6d280a0cb23b59a35ba2b833"
-      ],
-      [
-        "blasphem.wad",
-        "9d071480b3e882cce13fc9be627fb6ea2ec0c2eb"
-      ],
-      [
-        "hexen.wad",
-        "4b53832f0733c1e29e5f1de2428e5475e891af29"
-      ],
-      [
-        "hexdd.wad",
-        "081f6a2024643b54ef4a436a85508539b6d20a1e"
-      ],
-      [
-        "strife1.wad",
-        "64c13b951a845ca7f8081f68138a6181557458d1"
-      ],
-      [
-        "voices.wad",
-        "ec6883100d807b894a98f426d024d22c77b63e7f"
-      ],
-      [
-        "chex.wad",
-        "eca9cff1014ce5081804e193588d96c6ddb35432"
-      ],
-      [
-        "chex3.wad",
-        "f0581563604543060c1dce2f148fd74412adb8b8"
-      ],
-      [
-        "hacx.wad",
-        "9fd331b9d53006af1884e89eaeb97b17b8572b71"
-      ],
-      [
-        "hacx2.wad",
-        "f9ce49ed020f560cb1963634b529bc450e598a65"
-      ],
-      [
-        "action2.wad",
-        "0da97921963442f2b22959ab941744d815c4f50d"
-      ],
-      [
-        "harm1.wad",
-        "d7c5f9095fd5f1ebfe14ecd97ca31503e2a02964"
-      ],
-      [
-        "square1.pk3",
-        "cf1f2f508766666a88af165968001dcb6680141e"
-      ],
-      [
-        "delaweare.wad",
-        "b1319702b200d95adf8da277fa237c7c0318a1b6"
-      ],
-      [
-        "rotwb.wad",
-        "a9cc79f7383dffb5447da109b0bd9e283424cff2"
       ]
     ],
     "hatari": [
@@ -11772,7 +11857,7 @@
       }
     ],
     "lightspark": [],
-    "lindbergh-loader": [
+    "linuxloader": [
       [
         "segaboot",
         "ab7ee7734f4b27064bd4cca9c7e69914f7c400aa"
@@ -11786,20 +11871,20 @@
         "9a888a49d05ec758760d8ece27010239202e64bf"
       ],
       [
-        "SEGA_KakuGothic-DB-Roman_12.tga",
-        "a1f9a9843c4d02bdcc794c37e5e819e86baa8dc7"
-      ],
-      [
-        "SEGA_KakuGothic-DB-Roman_12.abc",
-        "b285ca5411e301f9d2158774ed2f6fe851e5c305"
-      ],
-      [
         "LucidaConsole_12.tga",
         "6fcc3fff53cdae7a8e035289801ea15cf7c95ffb"
       ],
       [
         "LucidaConsole_12.abc",
         "e0814d3d0cdc92d66cf395ad3ef667a463a09b54"
+      ],
+      [
+        "SEGA_KakuGothic-DB-Roman_12.tga",
+        "a1f9a9843c4d02bdcc794c37e5e819e86baa8dc7"
+      ],
+      [
+        "SEGA_KakuGothic-DB-Roman_12.abc",
+        "b285ca5411e301f9d2158774ed2f6fe851e5c305"
       ],
       [
         "gamecontrollerdb.txt",
@@ -17794,7 +17879,6 @@
         ]
       }
     ],
-    "model2": [],
     "mupen64plus": [
       [
         "64DD_IPL_JP.n64",
@@ -17809,9 +17893,11 @@
         "10c4173c2a7eb09c6579818f72ef18fa0b6d32de"
       ]
     ],
+    "nanoboyadvance": [],
     "native32emu": [],
     "nicaiemu": [],
     "openbor": [],
+    "opengoal": [],
     "openjazz": [
       [
         "PANEL.000",
@@ -18589,6 +18675,40 @@
         "747e36b086aceceb300c72c0d1bbab38e2920e63"
       ]
     ],
+    "pcsx2x6": [
+      [
+        "COH-H31100.rom0",
+        "9a67e2d344b1132a183881c267463078b220ed21"
+      ],
+      [
+        "COH-H31100.nvm",
+        "a3c1e966943acbb70dd3071015e1390a334baf6d"
+      ],
+      [
+        "COH-H31100.mec",
+        "decbccbf862a0f94735ea7b8b31181f0c8b3f01c"
+      ],
+      [
+        "eeprom.dat",
+        "ffc6261e487efa8c7442069f71acfc4aa826993d"
+      ],
+      [
+        "256.BIN",
+        "b0bdc34d953d93d3d154bc34fd854c635a8c5fee"
+      ],
+      [
+        "256.nvm",
+        "ec455aae9ba7bfc7d37440f13cb7265c98fa8c3e"
+      ],
+      [
+        "COH-H31000.BIN",
+        "9a67e2d344b1132a183881c267463078b220ed21"
+      ],
+      [
+        "COH-H31000.nvm",
+        "a3c1e966943acbb70dd3071015e1390a334baf6d"
+      ]
+    ],
     "ppsspp": [],
     "pyxel": [],
     "raze": [
@@ -19070,10 +19190,20 @@
         "cfe072921ee3fb93f688743f8beef89043c3e9ad"
       ]
     ],
+    "sm2-emu": [
+      [
+        "model1io.zip",
+        "1587dcdbe3faf79d4dfa8c7248fc88698cac6ae8"
+      ],
+      [
+        "model1io2.zip",
+        "18666368c9ff86bf06ec9f7ff8641c0779a59244"
+      ]
+    ],
     "smsplus": [
       [
         "bios.sms",
-        "c315672807d8ddb8d91443729405c766dd95cae7"
+        "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2"
       ],
       [
         "BIOS.col",
@@ -19137,7 +19267,12 @@
       ]
     ],
     "supermodel": [],
-    "supermodel-legacy": [],
+    "supermodel-d5b9c6e": [
+      [
+        "Config/Music.xml",
+        "b44ed959fe2948a03d81b98e67ca32f2b4c37e78"
+      ]
+    ],
     "taradino": [
       [
         "REMOTE1.RTS",
@@ -32091,7 +32226,7 @@
         "345dfc43b6fb57aa05053cf1a44d94f607d54c12"
       ]
     ],
-    "tr1x": [
+    "trx": [
       [
         "games/tr1-ub/levels/egypt.phd",
         "41c6651c5d684dbc0712c43b0dea0b792bfa5662"
@@ -32109,7 +32244,6 @@
         "470b4884624e1a4073bf832d12a12d96bb724a59"
       ]
     ],
-    "tr2x": [],
     "tsugaru": [
       [
         "FMT_SYS.ROM",
@@ -32507,70 +32641,62 @@
         "9da5f9ecfb1c9c32efa616f0300d02e8f702244d"
       ]
     ],
+    "xemu-chihiro": [
+      [
+        "chihiro_xbox_bios.bin",
+        "b700b0041af8f84835e45d1d1250247bf7077188"
+      ],
+      [
+        "fpr21042_m29w160et.bin",
+        "a13cf9c5cdfe8605d82150b7573652f419b30197"
+      ],
+      [
+        "fpr-23887_29lv160te.ic4",
+        "77197fba2781ed1d81402c48bd743adb26d3161a"
+      ],
+      [
+        "ic10_g24lc64.bin",
+        "3ababd4334d8d57abb22dd98bd2d347df39648d9"
+      ],
+      [
+        "pc20_g24lc64.bin",
+        "82dad6e2a75bab4a4840dc6939462f1fb9b95101"
+      ],
+      [
+        "ic11_24lc024.bin",
+        "cc03a0650bfac4bf6cb66e414bbef121cba53efe"
+      ],
+      [
+        "ver1305.bin",
+        "45d94d0c39be1cb3db9fab6610a88a550adda4e9"
+      ]
+    ],
     "xenia": [],
     "xenia-edge": [
-      {
-        "dest": "D3D12/dxil.dll",
-        "sha1": "e5b4d84841f54ee9517ae390b9dd6b28892f0387",
-        "sha256": "feb57253eff0a622561e29b44cedbe86b89fc9a5bc8dc00fa2f98fafd712c2d8",
-        "size": 3831600,
-        "repo_path": "bios/Other/xenia-edge/D3D12/dxil.dll",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
-      {
-        "dest": "D3D12/D3D12Core.dll",
-        "sha1": "a5e152373fa6cc91fa6953dee562ebce6868eb94",
-        "sha256": "9e47f236fd3244ad88443a61f7d549eced052b42cb9bd78bbeb35a5918c25bb9",
-        "size": 4533296,
-        "repo_path": "bios/Other/xenia-edge/D3D12/D3D12Core.dll",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
-      {
-        "dest": "D3D12/D3D12SDKLayers.dll",
-        "sha1": "c6efd59349c430969f68fbeb86fa5328e96dc08b",
-        "sha256": "0840ff2fbb677fc0019200d85eaf4bfe401b37b151e38311090f8dda47ea9173",
-        "size": 5093920,
-        "repo_path": "bios/Other/xenia-edge/D3D12/D3D12SDKLayers.dll",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
-      {
-        "dest": "Vulkan/vulkan-1.dll",
-        "sha1": "35c9459a965058e5fa40b07f9a97eb41599cff8d",
-        "sha256": "f8e46f007c29130496c6a8b34e4066c62f771ea86b2318d72b116b7365a995fb",
-        "size": 640107,
-        "repo_path": "bios/Other/xenia-edge/Vulkan/vulkan-1.dll",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
-      {
-        "dest": "vc_redist.x64.exe",
-        "sha1": "21ce0ee54bff57f69fafa741025bf2f15b356405",
-        "sha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
-        "size": 25635768,
-        "repo_path": "bios/Other/xenia-edge/vc_redist.x64.exe",
-        "cores": [
-          "xenia-edge"
-        ]
-      },
-      {
-        "dest": "system/download/SystemUpdate_17559_USB.zip",
-        "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
-        "sha256": "38885a3ab6b9854fb4fa31d5ddf21a4fddfd4cfb25e219060cfb0c2fb31f208f",
-        "size": 115992188,
-        "repo_path": "bios/Microsoft/Xbox 360/SystemUpdate_17559_USB.zip",
-        "cores": [
-          "xenia-edge"
-        ],
-        "storage": "release",
-        "release_asset": "SystemUpdate_17559_USB.zip"
-      },
+      [
+        "D3D12/dxil.dll",
+        "e5b4d84841f54ee9517ae390b9dd6b28892f0387"
+      ],
+      [
+        "D3D12/D3D12Core.dll",
+        "a5e152373fa6cc91fa6953dee562ebce6868eb94"
+      ],
+      [
+        "D3D12/D3D12SDKLayers.dll",
+        "c6efd59349c430969f68fbeb86fa5328e96dc08b"
+      ],
+      [
+        "Vulkan/vulkan-1.dll",
+        "35c9459a965058e5fa40b07f9a97eb41599cff8d"
+      ],
+      [
+        "vc_redist.x64.exe",
+        "21ce0ee54bff57f69fafa741025bf2f15b356405"
+      ],
+      [
+        "system/download/SystemUpdate_17559_USB.zip",
+        "3e3cf2908656adf666ddc771aceefc3496e39195"
+      ],
       [
         "xefu/xbox.xex",
         "1c577b7495d3d119f5a584b328e837901c537a28"

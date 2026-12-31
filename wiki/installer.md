@@ -447,18 +447,18 @@ lists record these files as omitted.
 
 <!-- generated: dry-run -->
 
-A RetroArch dry run into an empty folder, with the list of 2026-11-24, printed this:
+A RetroArch dry run into an empty folder, with the list of 2026-12-31, printed this:
 
 ```
 Fetching file index for retroarch...
-  106 files read from RetroArch's save directory go to a folder per core under /home/me/.config/retroarch/saves
-  15093 files (7.5 GB)
-    3404 BIOS files (4.3 GB), 5108 game data files (3.1 GB) and 6581 data files (135.7 MB).
+  180 files read from RetroArch's save directory go to a folder per core under /home/me/.config/retroarch/saves
+  14389 files (8.4 GB)
+    3874 BIOS files (5.2 GB), 5130 game data files (3.1 GB) and 5385 data files (131.5 MB).
     Game data: files a game or a game engine reads, of no use to the other cores. Data files: the files an emulator reads from a data folder of its own, such as Dolphin's Sys and PPSSPP's assets.
-  Not installable: 346 files, 264 of them required. Why: not found (66), read outside the BIOS folder (280).
+  Not installable: 370 files, 264 of them required. Why: not found (90), read outside the BIOS folder (280).
 
 Checking existing files...
-  0 in place, 15093 missing, 0 wrong copies
+  0 in place, 14389 missing, 0 wrong copies
 ```
 <!-- /generated: dry-run -->
 
@@ -532,7 +532,7 @@ gives a `record` event, see [Machine-readable events](#machine-readable-events).
 <!-- generated: run-date -->
 
 Each line a first install prints, and what it means. The run below is a
-Batocera install into an empty folder, from the list of 2026-11-24.
+Batocera install into an empty folder, from the list of 2026-12-31.
 The figures change with each release.
 <!-- /generated: run-date -->
 
@@ -543,11 +543,11 @@ an emulator needs that is not available is said too.
 <!-- generated: run-default -->
 
 ```
-Installing 20951 files (11.0 GB) for Batocera.
+Installing 17757 files (11.4 GB) for Batocera.
 BIOS folder: /userdata/bios
 
-Done. 20951 files installed.
-254 files an emulator needs are not available here (--verbose names them).
+Done. 17757 files installed.
+327 files an emulator needs are not available here (--verbose names them).
 Next: start Batocera and play.
 ```
 <!-- /generated: run-default -->
@@ -591,14 +591,14 @@ few minutes on a memory card, because every file is hashed:
 
 ```
 Fetching file index for batocera...
-  23 files read from Batocera's save directory go to a folder per system under /userdata/saves
-  20951 files (11.0 GB)
-    5562 BIOS files (6.2 GB), 11561 game data files (4.7 GB) and 3828 data files (88.7 MB).
+  30 files read from Batocera's save directory go to a folder per system under /userdata/saves
+  17757 files (11.4 GB)
+    5780 BIOS files (6.7 GB), 11564 game data files (4.7 GB) and 413 data files (79.4 MB).
     Game data: files a game or a game engine reads, of no use to the other cores. Data files: the files an emulator reads from a data folder of its own, such as Dolphin's Sys and PPSSPP's assets.
-  Not installable: 763 files, 254 of them required. Why: no system runs the core (83), not found (481), read outside the BIOS folder (199).
+  Not installable: 766 files, 327 of them required. Why: no system runs the core (76), not found (491), read outside the BIOS folder (199).
 
 Checking existing files...
-  0 in place, 20951 missing, 0 wrong copies
+  0 in place, 17757 missing, 0 wrong copies
 ```
 <!-- /generated: run-index -->
 
@@ -613,10 +613,10 @@ line per file, as the log of the run below:
 <!-- generated: run-download -->
 
 ```
-Downloading 17123 files (10.9 GB)...
+Downloading 17344 files (11.3 GB)...
   Press Ctrl+C to stop. Running the same command again carries on from here.
-  [1/17123] panafz1.bin ok
-  [2/17123] panafz10.bin ok
+  [1/17344] panafz1.bin ok
+  [2/17344] panafz10.bin ok
 ```
 <!-- /generated: run-download -->
 
@@ -628,11 +628,11 @@ command again picks up where it stopped.
 <!-- generated: run-end -->
 
 ```
-Done. 20951 files installed.
-  Installed: 5562 BIOS files, 11561 game data files and 3828 data files.
+Done. 17757 files installed.
+  Installed: 5780 BIOS files, 11564 game data files and 413 data files.
 BIOS folder: /userdata/bios
-763 files were not installed: the collection does not hold them, or its copy fails their check.
-  Needed to start an emulator (102 files):
+766 files were not installed: the collection does not hold them, or its copy fails their check.
+  Needed to start an emulator (103 files):
     acclaim-zn1 (mame2010, mame2015): acpsx.zip
       https://abdess.github.io/retrobios/emulators/mame2010/
       https://abdess.github.io/retrobios/emulators/mame2015/
@@ -654,9 +654,9 @@ BIOS folder: /userdata/bios
     atari-zn1 (mame2010, mame2015): atpsx.zip
       https://abdess.github.io/retrobios/emulators/mame2010/
       https://abdess.github.io/retrobios/emulators/mame2015/
-    ... and 58 more systems (--check --verbose lists them all)
+    ... and 59 more systems (--check --verbose lists them all)
   Each emulator's page, linked above, says what these files are.
-  Not available here: DARK.GOB, DARKWAR.RTL, DARKWAR.WAD and 76 more, game data their games read. Copy them from an owned copy of the game into /userdata/bios/, /userdata/bios/Source/, /userdata/bios/base/ and 10 more folders.
+  Not available here: DARK.GOB, DARKWAR.RTL, DARKWAR.WAD and 148 more, game data their games read. Copy them from an owned copy of the game into /userdata/bios/, /userdata/bios/Source/, /userdata/bios/base/ and 13 more folders.
   Game data: files a game or a game engine reads, of no use to the other cores.
 To check this later, run the same command with --check.
 ```
@@ -668,10 +668,10 @@ narrowing would save, once that saving is over half.
 
 <!-- generated: bulk-hint -->
 
-RetroArch with `--system sony-playstation`, from the list of 2026-11-24:
+RetroArch with `--system sony-playstation`, from the list of 2026-12-31:
 
 ```
-  duckstation pulls 316.5 MB of this 329.0 MB download for sony-playstation. --core pcsx1 keeps 11.0 MB of it and saves 318.0 MB (96%).
+  duckstation pulls 316.5 MB of this 329.0 MB download for sony-playstation. --core fbneo keeps 11.0 MB of it and saves 318.0 MB (96%).
 ```
 <!-- /generated: bulk-hint -->
 
@@ -703,7 +703,7 @@ The same command with `--check` reads the folder and writes nothing:
 
 ```
 Checking existing files...
-  20951 in place, 0 missing, 0 wrong copies
+  17757 in place, 0 missing, 0 wrong copies
 
   Every file on the list is in place.
 ```
@@ -1063,8 +1063,8 @@ by `scripts/generate_installer_doc.py`):
 <!-- generated: line-menu -->
 
 ```
-RetroArch: 15093 files, 7.5 GB.
-  3404 BIOS files (4.3 GB), 5108 game data files (3.1 GB) and 6581 data files (135.7 MB).
+RetroArch: 14389 files, 8.4 GB.
+  3874 BIOS files (5.2 GB), 5130 game data files (3.1 GB) and 5385 data files (131.5 MB).
   Game data: files a game or a game engine reads, of no use to the other cores. Data files: the files an emulator reads from a data folder of its own, such as Dolphin's Sys and PPSSPP's assets.
   BIOS folder: /home/me/.config/retroarch/system
   Not available here, and needed to start their emulators: 3dobios.zip (Panasonic 3Do), 3dobios.zip (Panasonic 3Do), 3dobios.zip (Panasonic 3Do) and 260 more. An owned copy goes in the BIOS folder.
@@ -1072,14 +1072,14 @@ RetroArch: 15093 files, 7.5 GB.
   Enter) install everything
   c) choose systems, cores and regions
   f) copy from a folder or an old card
-  g) Game data: kept (5108 files, 3.1 GB): leave it out
+  g) Game data: kept (5130 files, 3.1 GB): leave it out
   q) quit
 > g
 
   Counted again for these choices. Nothing is written before Enter.
 
-RetroArch: 9985 files, 4.4 GB.
-  3404 BIOS files (4.3 GB) and 6581 data files (135.7 MB). 5108 game data files left out.
+RetroArch: 9259 files, 5.3 GB.
+  3874 BIOS files (5.2 GB) and 5385 data files (131.5 MB). 5130 game data files left out.
   Game data: files a game or a game engine reads, of no use to the other cores. Data files: the files an emulator reads from a data folder of its own, such as Dolphin's Sys and PPSSPP's assets.
   BIOS folder: /home/me/.config/retroarch/system
   Not available here, and needed to start their emulators: 3dobios.zip (Panasonic 3Do), 3dobios.zip (Panasonic 3Do), 3dobios.zip (Panasonic 3Do) and 260 more. An owned copy goes in the BIOS folder.
@@ -1087,7 +1087,7 @@ RetroArch: 9985 files, 4.4 GB.
   Enter) install everything
   c) choose systems, cores and regions
   f) copy from a folder or an old card
-  g) Game data: left out (5108 files, 3.1 GB): keep it
+  g) Game data: left out (5130 files, 3.1 GB): keep it
   q) quit
 >
 ```

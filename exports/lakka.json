@@ -1,16 +1,16 @@
 {
   "platform": "lakka",
   "originals": {
-    "System.dat": "https://raw.githubusercontent.com/libretro/libretro-database/c4e17d41ec1bb744fb064f7cefeb61b878fc5d64/dat/System.dat"
+    "System.dat": "https://raw.githubusercontent.com/libretro/libretro-database/ebd053693daaf0b355afad39ef9a0d4d0c892f2f/dat/System.dat"
   },
   "files": [
     "System.dat"
   ],
-  "summary": "519 kept, 202 files added, 76 hashes updated to the emulator source, 23 sizes updated to the emulator source, 1 size removed, 2 hashes removed",
+  "summary": "630 kept, 212 files added, 76 hashes updated to the emulator source, 23 sizes updated to the emulator source, 1 size removed, 2 hashes removed",
   "counts": {
-    "kept": 519,
-    "added": 202,
-    "not_added": 1799,
+    "kept": 630,
+    "added": 212,
+    "not_added": 1915,
     "not_kept": 0,
     "hash_updated": 76,
     "required_aligned": 0,
@@ -1156,15 +1156,23 @@
     {
       "kind": "added",
       "system": "DOS",
-      "name": "awe32.raw",
-      "destination": "awe32.raw",
+      "name": "GLIDE2X.OVL",
+      "destination": "geardox/3dfx/GLIDE2X.OVL",
       "field": null,
       "old": null,
       "new": {
-        "sha1": "6ac3c1317c1acb83902397d7767763cca4de357a",
-        "md5": "30b76c45ca0712418239d2b15c65881a",
-        "crc32": "ceb2787e",
-        "size": 1048576
+        "crc32": "b2268e40"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "DOS",
+      "name": "GLIDE2X.OVL",
+      "destination": "geardox/3dfx_voodoo2/GLIDE2X.OVL",
+      "field": null,
+      "old": null,
+      "new": {
+        "crc32": "80ec452a"
       }
     },
     {
@@ -1602,6 +1610,20 @@
       }
     },
     {
+      "kind": "added",
+      "system": "Nintendo - GameCube",
+      "name": "IPL.bin",
+      "destination": "parallel-gx1/Sys/GC/DEV/IPL.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "c3cb7227e4dbc2af861e76d00cb59726105a2e4c",
+        "md5": "d063803adcced52217989bd825d69eb8",
+        "crc32": "d1883221",
+        "size": 2097152
+      }
+    },
+    {
       "kind": "hash_updated",
       "system": "Nintendo - Nintendo DSi",
       "name": "dsi_bios7.bin",
@@ -1796,6 +1818,62 @@
       }
     },
     {
+      "kind": "added",
+      "system": "Nintendo - Super Nintendo Entertainment System",
+      "name": "dsp1b.bin",
+      "destination": "dsp1b.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "78b724811f5f18d8c67669d9390397eb1a47a5e2",
+        "md5": "332273cc0df5775d3803f2fd88e95d18",
+        "crc32": "465c4e1c",
+        "size": 8192
+      }
+    },
+    {
+      "kind": "added",
+      "system": "Philips - CD-i",
+      "name": "cdi220.rom",
+      "destination": "cdi220.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "5d757ab46b8c8fc36361555d978d7af768342d47",
+        "md5": "ac80a92c988ce07fbd6a8f21ded34cf1",
+        "crc32": "584c0af8",
+        "size": 524288
+      }
+    },
+    {
+      "kind": "added",
+      "system": "Philips - CD-i",
+      "name": "cdi490a.rom",
+      "destination": "cdi490a.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "c9bf3c4c7e4fe5cbec3fe3fc993c77a4522ca547",
+        "md5": "0e341073c04879b8dfb690c1b9568275",
+        "crc32": "e2f200f6",
+        "size": 524288
+      }
+    },
+    {
+      "kind": "added",
+      "system": "Philips - CD-i",
+      "name": "impega.rom",
+      "destination": "impega.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "02526482a0851ea2a7b582d8afaa8ef14a8bd914",
+        "md5": "05130da2e9fbb72d6e761534973d09fc",
+        "crc32": "84d6f6aa",
+        "size": 262144
+      }
+    },
+    {
       "kind": "hash_updated",
       "system": "SNK - NeoGeo CD",
       "name": "neocdz.zip",
@@ -1830,20 +1908,6 @@
       "field": "crc32",
       "old": "a034e470",
       "new": null
-    },
-    {
-      "kind": "added",
-      "system": "SNK - NeoGeo CD",
-      "name": "neocd.zip",
-      "destination": "neocd.zip",
-      "field": null,
-      "old": null,
-      "new": {
-        "sha1": "cef6a6e78989a595700337c15b79155523935333",
-        "md5": "006a881532f2caffc3fe9fb5593f2ed5",
-        "crc32": "85e8e171",
-        "size": 429431
-      }
     },
     {
       "kind": "added",
@@ -2790,6 +2854,76 @@
       }
     },
     {
+      "kind": "added",
+      "system": "Sony - PlayStation Portable",
+      "name": "ppge_atlas.meta",
+      "destination": "PPSSPP/ppge_atlas.meta",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "ab398f667d6fd778859307c105fe16388b8fdf63",
+        "md5": "d12355c54e3cce0e9145ac1fa104fb17",
+        "crc32": "73388d81",
+        "size": 50242
+      }
+    },
+    {
+      "kind": "added",
+      "system": "VM Labs - NUON",
+      "name": "nuance.cfg",
+      "destination": "nuance/nuance.cfg",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "dfbac2a22f17cf82c7cd40f3727eecf31b013d15",
+        "md5": "20becfdb932042f8ab47c098e92a12ed",
+        "crc32": "92530606",
+        "size": 3369
+      }
+    },
+    {
+      "kind": "added",
+      "system": "VM Labs - NUON",
+      "name": "video_generic.vs",
+      "destination": "nuance/video_generic.vs",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "92fca43b92298d308e88edada93453a9ef21adbd",
+        "md5": "5944fea1ff20645f10aecdda06235fb7",
+        "crc32": "0a545561",
+        "size": 491
+      }
+    },
+    {
+      "kind": "added",
+      "system": "VM Labs - NUON",
+      "name": "video_m32_o32.fs",
+      "destination": "nuance/video_m32_o32.fs",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "d0477bd73ba524bb74c1faf30fd8f32bd254f924",
+        "md5": "e23f4668fea649cb14feab840fd8377f",
+        "crc32": "2902653e",
+        "size": 6168
+      }
+    },
+    {
+      "kind": "added",
+      "system": "VM Labs - NUON",
+      "name": "video_m32_o32_crt.fs",
+      "destination": "nuance/video_m32_o32_crt.fs",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "e57671f844c3bf96f0bf77ea4d550e13e077b0d2",
+        "md5": "2e1335cd9b14165897eac031504abf8e",
+        "crc32": "2a67f232",
+        "size": 8130
+      }
+    },
+    {
       "kind": "hash_updated",
       "system": "ScummVM",
       "name": "access.dat",
@@ -3731,7 +3865,7 @@
   ],
   "required_aligned": 0,
   "withheld": [],
-  "found_by_content": 393,
+  "found_by_content": 448,
   "unattributed": [],
   "removal_candidates": [
     {
@@ -3774,6 +3908,90 @@
       "verdict": "candidate",
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
+        "mame"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mrom.m36",
+      "destination": "geartowns/fmtmarty/mrom.m36",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mrom.m37",
+      "destination": "geartowns/fmtmarty/mrom.m37",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex0.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex0.rom",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex1.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex1.rom",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex2.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex2.rom",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex3.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex3.rom",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "fmtownsiimxbios.m79",
+      "destination": "geartowns/fmtownsmx/fmtownsiimxbios.m79",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "geartowns",
         "mame"
       ],
       "unresolved_cores": []
@@ -3884,7 +4102,8 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": []
     },
@@ -3896,7 +4115,8 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": []
     },
@@ -3908,7 +4128,8 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": []
     },
@@ -3920,79 +4141,8 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-ntsc-10.bin",
-      "destination": "gc-ntsc-10.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-ntsc-11.bin",
-      "destination": "gc-ntsc-11.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-ntsc-12.bin",
-      "destination": "gc-ntsc-12.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-pal-10.bin",
-      "destination": "gc-pal-10.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-pal-11.bin",
-      "destination": "gc-pal-11.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-pal-12.bin",
-      "destination": "gc-pal-12.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": []
     },
@@ -4054,6 +4204,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_saturn",
+        "brimir",
         "kronos",
         "mednafen_stv",
         "yabasanshiro",

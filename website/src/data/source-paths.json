@@ -39,6 +39,13 @@
  "codeberg.org/iyzsong/uxn-libretro@2037b34ee0bf5f3914c38e0aafd145ece170b0f6": [
   "build.zig.zon"
  ],
+ "codeberg.org/my386/my386@2b5ad8a9cded99ad2bb621e3fca444fbffe4bc31": [
+  "my386_libretro.info",
+  "src/frontend/default_disk.c",
+  "src/frontend/libretro.c",
+  "src/frontend/nvram.c",
+  "tools/getversion/export.sh"
+ ],
  "codeberg.org/schelling/dosbox-pure-unleashed@4a11412248ca4c862751a7d9e6818023795031e9": [
   "Makefile",
   "main.cpp"
@@ -203,6 +210,13 @@
   "src/loader/mainW.cpp",
   "src/loader/redirections/filesystemShared.c"
  ],
+ "git.libretro.com/libretro/my386@2b5ad8a9cded99ad2bb621e3fca444fbffe4bc31": [
+  "my386_libretro.info",
+  "src/frontend/default_disk.c",
+  "src/frontend/libretro.c",
+  "src/frontend/nvram.c",
+  "tools/getversion/export.sh"
+ ],
  "git.libretro.com/libretro/n64emu@c9da0acadaebe9bbfa4cf2b5662f2af7252988a3": [
   "src/device/pif.c",
   "src/libretro.c",
@@ -337,7 +351,7 @@
   "src/verite/mod.rs"
  ],
  "git.libretro.com/libretro/uzdoom@829f29959d01203c1971f75ee784912edc2297e8": [],
- "git.libretro.com/libretro/vita3k-libretro@87666afd9e84e1a59ec07d495bab4dc114f0798a": [
+ "git.libretro.com/libretro/vita3k-libretro@5caefdf36a8315d66b107386aa6f7f5e5ce79988": [
   "vita3k/CMakeLists.txt",
   "vita3k/app/src/app.cpp",
   "vita3k/libretro/embed_system_files.cmake",
@@ -361,7 +375,7 @@
   "crates/wqxemu/src/keypad.rs",
   "crates/wqxemu/src/main.rs"
  ],
- "git.libretro.com/libretro/xemu-libretro@50fc538657f44704e0d1d0906bdc9ef6e435dffe": [],
+ "git.libretro.com/libretro/xemu-libretro@71d893c980eec7db94f38442719c183faf7da805": [],
  "git.libretro.com/libretro/xenia-edge-libretro@9637f45c480c711de0dd8a041d1ba754192ec73b": [
   ".ci/build-windows-cross.sh",
   "libretro/CMakeLists.txt",
@@ -477,7 +491,7 @@
   "psx/psx.c",
   "psxlab/app/src/main/java/dev/psxlab/ArmSxBackend.java"
  ],
- "github.com/ARMSX2/ARMSX2@fc4ab0b8b4f386617773cf1916e9bc6911dba59b": [
+ "github.com/ARMSX2/ARMSX2@378e6bce00345886eb3f42851f8d8c8e7c29a99f": [
   ".github/workflows/build-all.yml",
   ".github/workflows/linux_build_qt.yml",
   "README.md",
@@ -490,10 +504,13 @@
   "pcsx2-qt/Settings/GameSummaryWidget.cpp",
   "pcsx2-qt/SetupWizardDialog.cpp",
   "pcsx2-qt/Translations.cpp",
+  "pcsx2-sdl/Main.cpp",
   "pcsx2/Achievements.cpp",
   "pcsx2/Arcade/ArcadeSetup.cpp",
   "pcsx2/CDVD/CDVD.cpp",
   "pcsx2/CMakeLists.txt",
+  "pcsx2/Catalog/DriverPacks.cpp",
+  "pcsx2/Catalog/DriverPacks.h",
   "pcsx2/Config.h",
   "pcsx2/DEV9/DEV9.cpp",
   "pcsx2/DEV9/DEV9.h",
@@ -505,7 +522,12 @@
   "pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp",
   "pcsx2/GS/Renderers/HW/GSTextureUpscaler.cpp",
   "pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp",
+  "pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.cpp",
+  "pcsx2/GS/Renderers/Vulkan/FrameGen/LosslessDll.h",
   "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp",
+  "pcsx2/GS/Renderers/Vulkan/GSLsfg.cpp",
+  "pcsx2/GS/Renderers/Vulkan/GSRunsVK.cpp",
+  "pcsx2/GS/Renderers/Vulkan/VKLoader.cpp",
   "pcsx2/GameDatabase.cpp",
   "pcsx2/ImGui/FullscreenUI.cpp",
   "pcsx2/ImGui/FullscreenUI_Settings.cpp",
@@ -520,7 +542,10 @@
   "pcsx2/arm64/iR3000A-arm64.cpp",
   "pcsx2/ps2/BiosTools.cpp",
   "platforms/android/app/build.gradle.kts",
+  "platforms/android/app/src/github/java/com/armsx2/ui/common/LsfgSection.kt",
+  "platforms/android/app/src/main/cpp/CMakeLists.txt",
   "platforms/android/app/src/main/cpp/native-lib.cpp",
+  "platforms/android/app/src/main/java/com/armsx2/CustomDriver.kt",
   "platforms/android/app/src/main/java/com/armsx2/arcade/Arcade.kt",
   "platforms/android/app/src/main/java/com/armsx2/arcade/ArcadeLibrary.kt",
   "platforms/android/app/src/main/java/kr/co/iefriends/pcsx2/MainActivity.java",
@@ -630,6 +655,30 @@
   "crates/hyperscanemu-core/src/firmware.rs",
   "crates/hyperscanemu-libretro/src/lib.rs"
  ],
+ "github.com/AloysHF/LavaXEmu@989855618d3067e81763d6838bb3e8113dee3f3a": [
+  "Cargo.toml",
+  "crates/lavaxemu-core/assets/README.md",
+  "crates/lavaxemu-core/src/display.rs",
+  "crates/lavaxemu-core/src/package.rs",
+  "crates/lavaxemu-core/src/system.rs",
+  "crates/lavaxemu-core/src/vm.rs",
+  "crates/lavaxemu-libretro/src/lib.rs",
+  "crates/lavaxemu/src/main.rs",
+  "crates/lavaxemu/src/standalone/content.rs"
+ ],
+ "github.com/AloysHF/MrpEmu@312a3c1015663acb3a1aa3eee16492a25ba48146": [
+  "Cargo.toml",
+  "crates/mrpemu-core/src/audio/player.rs",
+  "crates/mrpemu-core/src/cfunction.rs",
+  "crates/mrpemu-core/src/display.rs",
+  "crates/mrpemu-core/src/emulator.rs",
+  "crates/mrpemu-core/src/lib.rs",
+  "crates/mrpemu-core/src/network.rs",
+  "crates/mrpemu-core/src/resolution_db.rs",
+  "crates/mrpemu-core/src/vfs.rs",
+  "crates/mrpemu-libretro/src/lib.rs",
+  "crates/mrpemu/src/main.rs"
+ ],
  "github.com/AloysHF/Native32Emu@c9111273f97c67471358c8d9507a19c7cceb70f5": [
   "Cargo.toml",
   "crates/native32emu-core/src/archive_loader.rs",
@@ -658,6 +707,26 @@
   "crates/spmp8000emu-core/src/tone_library.rs",
   "crates/spmp8000emu-libretro/src/libretro/api.rs",
   "crates/spmp8000emu-libretro/src/libretro/constants.rs"
+ ],
+ "github.com/AloysHF/SnowFishEmu@c15387731dc041cbd02cfa9e0f38ad4552f566b6": [
+  "Cargo.toml",
+  "crates/snowfishemu-core/src/archive_loader.rs",
+  "crates/snowfishemu-core/src/font.rs",
+  "crates/snowfishemu-core/src/gdi.rs",
+  "crates/snowfishemu-core/src/lib.rs",
+  "crates/snowfishemu-core/src/machine.rs",
+  "crates/snowfishemu-core/src/res.rs",
+  "crates/snowfishemu-libretro/src/libretro/api.rs",
+  "crates/snowfishemu/src/main.rs"
+ ],
+ "github.com/AloysHF/VxpEmu@db7a2abb238120bfcf805835d5d77ead366432d9": [
+  "Cargo.toml",
+  "crates/vxpemu-core/src/display.rs",
+  "crates/vxpemu-core/src/emulator.rs",
+  "crates/vxpemu-core/src/lib.rs",
+  "crates/vxpemu-core/src/vfs.rs",
+  "crates/vxpemu-libretro/src/lib.rs",
+  "crates/vxpemu/src/main.rs"
  ],
  "github.com/AloysHF/WQXEmu@44f492cfac4c47e9e2470144c972264779c5f9bf": [
   "Cargo.toml",
@@ -734,6 +803,14 @@
   "src/Engine/HighScores.cpp",
   "src/System/CatacombGL.cpp",
   "src/System/Finder.cpp"
+ ],
+ "github.com/Arqulation/arqGBA@b1c4a69c99797d93f0f96901b69b9fd7bf7917c3": [
+  "CMakeLists.txt",
+  "libretro/gb-gambatte.cpp",
+  "libretro/libretro.c",
+  "libretro/options.c",
+  "src/gba.c",
+  "src/gba.h"
  ],
  "github.com/AzaharPlus/AzaharPlus@cf9068844820f819a6eabbeeeb6a70d546e3e85a": [
   "CMakeLists.txt",
@@ -894,18 +971,6 @@
   "src/osdep/target.h",
   "src/rommgr.cpp"
  ],
- "github.com/BlitterStudio/amiberry@facaaeb13d996e8fa4e5f391c767a07183ab19e3": [
-  "CMakeLists.txt",
-  "src/kbmcu/keyboard_mcu_6500_1.cpp",
-  "src/kbmcu/keyboard_mcu_6805.cpp",
-  "src/kbmcu/keyboard_mcu_d8039hlc.cpp",
-  "src/memory.cpp",
-  "src/midiemu.cpp",
-  "src/osdep/amiberry.cpp",
-  "src/osdep/amiberry_gui.cpp",
-  "src/osdep/amiberry_whdbooter.cpp",
-  "src/rommgr.cpp"
- ],
  "github.com/Chips-fr/uae4all-rpi@ae7eb74cfbe726a45f5b791484948676dcba1aef": [
   "Makefile.libretro",
   "libretro/core/libretro-core.cpp",
@@ -991,18 +1056,28 @@
   "engine/source/utils.c",
   "engine/version.sh"
  ],
- "github.com/DaedalusX64/daedalus@f17e9ed86f3806fadeb69abd29c9526ab2d4bd1b": [
+ "github.com/DaedalusX64/daedalus@580c0c409358db332149fc2903c610449434f8fc": [
   "Source/CMakeLists.txt",
   "Source/Core/ROM.cpp",
   "Source/Interface/Cheats.cpp",
+  "Source/Interface/Preferences.cpp",
   "Source/RomFile/RomSettings.cpp",
   "Source/SysGL/Graphics/DrawTextSDL.cpp",
+  "Source/SysGL/Graphics/NativeTextureGL.cpp",
   "Source/SysGL/HLEGraphics/RendererGL.cpp",
   "Source/SysGLES/Graphics/DrawTextSDL.cpp",
   "Source/SysGLES/Graphics/GraphicsContextGL.cpp",
   "Source/SysGLES/HLEGraphics/RendererGL.cpp",
   "Source/SysPosix/CMakeLists.txt",
-  "Source/Utility/Paths.cpp"
+  "Source/SysPosix/main.cpp",
+  "Source/System/SystemInit.cpp",
+  "Source/UI/AboutComponent.cpp",
+  "Source/UI/GlobalSettingsComponent.cpp",
+  "Source/UI/Menu.h",
+  "Source/UI/RomSelectorComponent.cpp",
+  "Source/UI/SplashScreen.cpp",
+  "Source/Utility/Paths.cpp",
+  "Source/Utility/Translate.cpp"
  ],
  "github.com/DanAlexMorton/3dsTrident@b97b0befa326105e181838bc6fa11c546de8294d": [],
  "github.com/DanAlexMorton/Panda3DS@69095ee6d68d21eacac8d1517f0b7b4ed27884d3": [
@@ -1286,6 +1361,16 @@
   "Hurrican/src/Tileengine.cpp"
  ],
  "github.com/Hydr8gon/NooDS@4cb1439c330248b26cdf5f8dbcfa4e5ac53dcda0": [],
+ "github.com/Igloo-Garage/Model-3-Vulkan@6df477b6df4ecc400d0cb9cb9cca852fc89a35c6": [
+  "CMakeLists.txt",
+  "Src/GameLoader.cpp",
+  "Src/Graphics/Vulkan3D/Vulkan2D.cpp",
+  "Src/OSD/SDL/Gui.cpp",
+  "Src/OSD/SDL/Main.cpp",
+  "Src/OSD/Windows/FileSystemPath.cpp",
+  "Src/Sound/MPEG/MpegAudio.cpp",
+  "Src/Version.h"
+ ],
  "github.com/JACoders/OpenJK@260c59c2907187af555a676fe0cc798893bf7757": [
   "code/CMakeLists.txt",
   "code/qcommon/files.cpp",
@@ -1302,11 +1387,13 @@
   "CMakeLists.txt"
  ],
  "github.com/JesseTG/melonds-ds@f394adbacb5722ee97c1b37c8064da9a25818310": [
+  "CMakeLists.txt",
   "src/libretro/config/config.cpp",
   "src/libretro/config/config.hpp",
   "src/libretro/config/console.cpp",
   "src/libretro/config/constants.cpp",
-  "src/libretro/config/constants.hpp"
+  "src/libretro/config/constants.hpp",
+  "src/libretro/environment.cpp"
  ],
  "github.com/JesseTG/rom-cleaner@f75e2b58733de180f28a73286c6a82505be7bbb2": [
   "libretro.cpp"
@@ -1341,6 +1428,30 @@
   "src/cap32.h",
   "src/roms/builtin_roms.h"
  ],
+ "github.com/Keisho-Emu/Keisho@64950ba0abb39a94155356b342f4d1ef34007ac0": [
+  "CMakeLists.txt",
+  "data/games.xml",
+  "src/hw/model1.cpp",
+  "src/hw/model2_original.cpp",
+  "src/main.cpp",
+  "src/osd/i18n.cpp",
+  "src/osd/i18n.h",
+  "src/rom/game_db.cpp",
+  "src/rom/rom_loader.cpp"
+ ],
+ "github.com/Keisho-Emu/Keisho@8bb80c157b294c1229bd8c1054d13f87daab52c0": [
+  "CMakeLists.txt",
+  "data/games.xml",
+  "src/CMakeLists.txt",
+  "src/core/config.cpp",
+  "src/hw/model1.cpp",
+  "src/hw/model2_original.cpp",
+  "src/main.cpp",
+  "src/osd/gui.cpp",
+  "src/osd/i18n.cpp",
+  "src/rom/game_db.cpp",
+  "src/rom/rom_loader.cpp"
+ ],
  "github.com/LIJI32/SameBoy@9bf7e0b4dffc20941e4dfadffc6899ae19463844": [
   "Core/gb.c",
   "Core/gb.h",
@@ -1374,6 +1485,15 @@
   "src/core/hw/aes/key.cpp",
   "src/core/hw/rsa/rsa.cpp",
   "src/core/nus_download.cpp"
+ ],
+ "github.com/LoopyMSE/LoopyMSE@ad685455b025d819d275edc84e659950458bd06a": [
+  "src/core/memory.h",
+  "src/core/system.cpp",
+  "src/core/system.h",
+  "src/expansion/msm665x/msm665x.cpp",
+  "src/sdl/main.cpp",
+  "src/sdl/options.cpp",
+  "src/sound/sound.h"
  ],
  "github.com/LostArtefacts/TRX@3d39911a1b839c753b6efad236db67d9fb2b273e": [
   "data/trx/ship/games/tr1-demo-pc/gameflow.json5",
@@ -1415,9 +1535,60 @@
   "tools/installer/TRX_Installer/InstallMappings.cs",
   "tools/shared/docker/game_entrypoint.py"
  ],
+ "github.com/LostArtefacts/TRX@fa7807f2db852773313c9840f44bab33a3314352": [
+  "data/trx/ship/games/tr1-demo-pc/gameflow.json5",
+  "data/trx/ship/games/tr1-ub/gameflow.json5",
+  "data/trx/ship/games/tr1/gameflow.json5",
+  "data/trx/ship/games/tr2-gm/gameflow.json5",
+  "data/trx/ship/games/tr2/gameflow.json5",
+  "data/trx/ship/games/tr3-la/gameflow.json5",
+  "data/trx/ship/games/tr3/gameflow.json5",
+  "data/trx/ship/games/tr3/scripts/_game.lua",
+  "data/trx/ship/games/tr4/catalog_music_files.csv",
+  "data/trx/ship/games/tr4/gameflow.json5",
+  "data/trx/ship/games/tr4/modules/logo.lua",
+  "data/trx/ship/games/tr4/scripts/_game.lua",
+  "data/trx/ship/modules/inv_ring.lua",
+  "data/trx/ship/modules/weapons.lua",
+  "data/trx/ship/scripts/inv_ring.lua",
+  "data/trx/ship/scripts/weapons.lua",
+  "docs/trx/INSTALLING.md",
+  "src/trx/config/presets.c",
+  "src/trx/game/cutseq/pak.c",
+  "src/trx/game/game_flow/reader.c",
+  "src/trx/game/game_strings/manager.c",
+  "src/trx/game/inject/common.c",
+  "src/trx/game/lara/pose.c",
+  "src/trx/game/lara/skin/storage.c",
+  "src/trx/game/level/pipeline.c",
+  "src/trx/game/lua/capi/ui.c",
+  "src/trx/game/lua/common.c",
+  "src/trx/game/lua/startup.c",
+  "src/trx/game/music/backend_files.c",
+  "src/trx/game/music/common.c",
+  "src/trx/game/objects/families.c",
+  "src/trx/game/objects/links.c",
+  "src/trx/game/output/sources/overlay.c",
+  "src/trx/game/paths.c",
+  "src/trx/game/savegame/manager.c",
+  "src/trx/game/shell/args.c",
+  "src/trx/game/shell/common.c",
+  "src/trx/game/shell/flow.c",
+  "src/trx/game/shell/mod.c",
+  "src/trx/game/shell/state.c",
+  "src/trx/game/ui/settings.c",
+  "src/trx/gl/program.c",
+  "tools/download_assets",
+  "tools/installer/TRX_Installer/InstallComponentFactory.cs"
+ ],
  "github.com/NagyD/SDLPoP@3c5add5fb7f83d4ceb542823ab66d00146c4271b": [
   "src/config.h",
   "src/seg009.c"
+ ],
+ "github.com/Ninoh-FOX/gambatte-libretro@79a2079931d369412197bf122b9d06b95f7e95db": [
+  "libgambatte/libretro/dual.cpp",
+  "libgambatte/libretro/libretro.cpp",
+  "libgambatte/src/bootloader.cpp"
  ],
  "github.com/Novum/vkQuake@308ff19d881c2eab7e5e4a21b98847847525eef9": [
   "Quake/bgmusic.c",
@@ -1426,6 +1597,15 @@
   "Quake/quakedef.h",
   "Quake/quakever.h",
   "Quake/wad.c"
+ ],
+ "github.com/ONLYUSEmeFEET/Cub-Spiele.Com@98b9d7b95298c9e77c8e4a6e17bbefe246fc940c": [
+  "src/emulator/bios.ts"
+ ],
+ "github.com/ONLYUSEmeFEET/cubspielecom-libretro@ea2af5b1506df4ffd1fdbb64c74fe70e7fb7b7db": [
+  "src/libretro.c",
+  "src/sm8521.c",
+  "src/sm8521.h",
+  "src/zip_bios.c"
  ],
  "github.com/OpenTTD/OpenTTD@61342620bc4c0971b28b3578379b53d04d2f11f1": [
   "cmake/InstallAndPackage.cmake",
@@ -1516,6 +1696,7 @@
   "pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp",
   "pcsx2/GS/Renderers/OpenGL/GSDeviceOGL.cpp",
   "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp",
+  "pcsx2/GS/Renderers/Vulkan/VKLoader.cpp",
   "pcsx2/GameDatabase.cpp",
   "pcsx2/ImGui/FullscreenUI.cpp",
   "pcsx2/ImGui/FullscreenUI_Settings.cpp",
@@ -1593,7 +1774,7 @@
   "pcsx2/VMManager.cpp",
   "pcsx2/ps2/BiosTools.cpp"
  ],
- "github.com/PS2Homebrew-arcade/pcsx2x6@583f0e90907d69bb2db670f570d0865260fcc71b": [
+ "github.com/PS2Homebrew-arcade/pcsx2x6@64f063a6351549b0de9c97971636b23360dbcdab": [
   ".github/workflows/linux_build_qt.yml",
   "pcsx2-qt/Settings/BIOSSettingsWidget.cpp",
   "pcsx2/Achievements.cpp",
@@ -1611,10 +1792,16 @@
   "pcsx2/VMManager.cpp",
   "pcsx2/ps2/BiosTools.cpp"
  ],
+ "github.com/PSGM-Romhacking/v-bear@67dc79e2afad3b7baeca53a1be6252eb068d3945": [
+  "Cargo.toml",
+  "crates/v-bear-core/src/bios.rs",
+  "crates/v-bear-core/src/core.rs",
+  "crates/v-bear-libretro/src/lib.rs"
+ ],
  "github.com/PandTomB/uae4arm@161ddbaafe90a9747e9fb9c65ee4f38c163f335e": [
   "src/memory.cpp"
  ],
- "github.com/ProRapSuperstarOriginalMaster/Yabadabadoo@4c06da9779c485b532f43b3f18c4b81cb93cf11b": [
+ "github.com/ProRapSuperstarOriginalMaster/Yabadabadoo@953bca61e7d211bdc0428c3cbbebe184a92eb8ea": [
   "yabause/src/cs2.c",
   "yabause/src/libretro/Makefile",
   "yabause/src/libretro/Makefile.common",
@@ -1681,6 +1868,12 @@
   "rpcs3/libretro/libretro_firmware.cpp",
   "rpcs3/libretro/upstream.version",
   "rpcs3/rpcs3_version.cpp"
+ ],
+ "github.com/RPCS3/rpcs3@ab412d5ddb094322c68b6147688dc9ebea0c95b6": [
+  "rpcs3/Emu/System.cpp",
+  "rpcs3/Emu/system_utils.cpp",
+  "rpcs3/Loader/ISO.cpp",
+  "rpcs3/Loader/PUP.cpp"
  ],
  "github.com/RSDKModding/RSDKv3-Decompilation@2a7fd8b70f1b33553e0d6c67491d07e8290b80c1": [
   "CMakeLists.txt",
@@ -2002,8 +2195,7 @@
  ],
  "github.com/RetroPie/RetroPie-Setup@427e76216633591861791cfb28807ac1039c5ea8": [
   "scriptmodules/emulators/advmame-0.94.sh",
-  "scriptmodules/emulators/advmame.sh",
-  "scriptmodules/emulators/amiberry.sh"
+  "scriptmodules/emulators/advmame.sh"
  ],
  "github.com/RetroPie/RetroPie-Setup@46128cd252cdecae852a4d0bafa2aaf9d03ab563": [
   "scriptmodules/emulators/advmame-1.4.sh",
@@ -2011,6 +2203,9 @@
   "scriptmodules/ports/alephone.sh",
   "scriptmodules/ports/love-0.10.2.sh",
   "scriptmodules/ports/lzdoom.sh"
+ ],
+ "github.com/RetroPie/RetroPie-Setup@506a49909ffcf5b10219b6abfd7f279740035785": [
+  "scriptmodules/emulators/amiberry.sh"
  ],
  "github.com/RetroPie/mame4all-pi@c6bfd2aef331b5a5e157c15d8bf8a77393c85689": [
   "readme.txt",
@@ -2133,6 +2328,14 @@
   "UI/Utilities/FirmwareHelper.cs",
   "UI/ViewModels/CheatDatabaseViewModel.cs",
   "Utilities/FolderUtilities.cpp"
+ ],
+ "github.com/Spuds0588/azahar-splitscreen@5136e74369d0b8aed1d081eb85578b1ac77dda20": [
+  ".gitlab-ci.yml",
+  "packaging/pack.sh",
+  "src/citra_libretro_split/CMakeLists.txt",
+  "src/citra_libretro_split/core.cpp",
+  "src/citra_qt/citra_qt.cpp",
+  "src/common/file_util.cpp"
  ],
  "github.com/Spuds0588/mgba-splitscreen@f1d5975d77285f77affbfe64b7050ebd5c4b6a77": [
   "CMakeLists.txt",
@@ -2444,19 +2647,35 @@
   "vice/src/vic20/vic20rom.h",
   "vice/src/video/video-color.c"
  ],
- "github.com/Vita3K/Vita3K@6ec8e6ce31f3d6099b14eb9dd0320c09ef6386b6": [
+ "github.com/Vita3K/Vita3K@5b040dc4a6373ccecfaeeaaf817ba0edb8241edd": [
   "vita3k/CMakeLists.txt",
   "vita3k/app/src/app.cpp",
+  "vita3k/app/src/app_init.cpp",
+  "vita3k/config/src/config.cpp",
+  "vita3k/gui-qt/src/firmware_install_dialog.cpp",
+  "vita3k/gui-qt/src/main_window.cpp",
+  "vita3k/interface.cpp",
+  "vita3k/main.cpp",
   "vita3k/module/src/load_module.cpp",
+  "vita3k/modules/module_parent.cpp",
   "vita3k/packages/src/pup.cpp",
+  "vita3k/regmgr/src/regmgr.cpp",
   "vita3k/renderer/src/renderer.cpp"
  ],
- "github.com/Vita3K/Vita3K@87666afd9e84e1a59ec07d495bab4dc114f0798a": [
+ "github.com/Vita3K/Vita3K@5caefdf36a8315d66b107386aa6f7f5e5ce79988": [
   "vita3k/CMakeLists.txt",
   "vita3k/app/src/app.cpp",
   "vita3k/libretro/embed_system_files.cmake",
   "vita3k/libretro/libretro_installer.cpp",
   "vita3k/libretro/libretro_vita3k.cpp",
+  "vita3k/module/src/load_module.cpp",
+  "vita3k/packages/src/pup.cpp",
+  "vita3k/renderer/src/renderer.cpp"
+ ],
+ "github.com/Vita3K/Vita3K@c804ebf31ddb088818507312dcbf2ff7b6e1727a": [
+  "cmake/version.cmake",
+  "vita3k/CMakeLists.txt",
+  "vita3k/app/src/app.cpp",
   "vita3k/module/src/load_module.cpp",
   "vita3k/packages/src/pup.cpp",
   "vita3k/renderer/src/renderer.cpp"
@@ -2554,6 +2773,10 @@
   "src/patch/vibractrl/group/vibractrl.dll.map",
   "src/scripts/aq_crash_fix.lua"
  ],
+ "github.com/WizzardSK/flashem-libretro@e953bdfd0ddcc8acadb363ac3395c4e656883cc0": [
+  "src/flashem_libretro.c",
+  "src/vflash.c"
+ ],
  "github.com/WizzardSK/nuance-libretro@daf3ca642756a559ecce91e10da0e73cbad180ff": [
   "CMakeLists.txt",
   "src/Bios.h",
@@ -2571,7 +2794,7 @@
   "src/media.cpp",
   "src/video.cpp"
  ],
- "github.com/WizzardSK/pcee2-libretro@2b0edbe67188977c7709b57d6effdc70147eeb0d": [
+ "github.com/WizzardSK/pcee2-libretro@2724c75bbb64f495753d163339048d716c07a8d2": [
   "cmake/EmbedResources.cmake",
   "pcee2-libretro/Libretro.cpp",
   "pcsx2/Achievements.cpp",
@@ -2591,7 +2814,18 @@
   "pcsx2/VMManager.cpp",
   "pcsx2/ps2/BiosTools.cpp"
  ],
- "github.com/WizzardSK/rpcs3-libretro@47599599a4cea37f350eb0936d7c5e4de6f7bf57": [],
+ "github.com/WizzardSK/rpcs3-libretro@47599599a4cea37f350eb0936d7c5e4de6f7bf57": [
+  "rpcs3/Crypto/key_vault.h",
+  "rpcs3/Emu/Cell/Modules/cellFont.cpp",
+  "rpcs3/Emu/Cell/Modules/cellSsl.cpp",
+  "rpcs3/Emu/Cell/PPUModule.cpp",
+  "rpcs3/Emu/Cell/lv2/sys_fs.cpp",
+  "rpcs3/Emu/Cell/lv2/sys_prx.cpp",
+  "rpcs3/Emu/System.cpp",
+  "rpcs3/Loader/PUP.cpp",
+  "rpcs3/rpcs3_version.cpp",
+  "rpcs3/rpcs3qt/main_window.cpp"
+ ],
  "github.com/WizzardSK/rpcs3-libretro@8bafcb27ae9cbb708ed05b89d5b1a62fe87cd0ce": [
   "rpcs3/Crypto/key_vault.h",
   "rpcs3/Emu/Cell/Modules/cellFont.cpp",
@@ -2606,6 +2840,29 @@
   "rpcs3/libretro/libretro_firmware.cpp",
   "rpcs3/libretro/upstream.version",
   "rpcs3/rpcs3_version.cpp"
+ ],
+ "github.com/WizzardSK/shadps4-libretro@2f22d2064dde1a1fbf2f9359e55b852fd2daf3bc": [
+  "CMakeLists.txt",
+  "libretro/host.cpp",
+  "libretro/libretro_core.cpp",
+  "libretro/pkg_reader.cpp",
+  "src/common/key_manager.cpp",
+  "src/common/path_util.cpp",
+  "src/core/emulator_settings.cpp",
+  "src/core/file_format/trp.cpp",
+  "src/core/libraries/font/font_internal.cpp",
+  "src/core/libraries/sysmodule/sysmodule_internal.cpp",
+  "src/core/linker.cpp",
+  "src/emulator.cpp"
+ ],
+ "github.com/WizzardSK/x16emu-libretro@9b492982f078cf3a16583380b485616e953d3ca6": [
+  "src/glue.h",
+  "src/libretro/libretro.c",
+  "src/version.h"
+ ],
+ "github.com/X16Community/x16-emulator@77f2bab332e24c5456f9844a6c7ddd203f6198e6": [
+  "src/glue.h",
+  "src/version.h"
  ],
  "github.com/X16Community/x16-emulator@af1024080ced455ea098b007aed43142c99e93da": [
   "src/glue.h",
@@ -2666,6 +2923,17 @@
   "src/zc/zelda.cpp",
   "src/zconfig.cpp",
   "src/zq/zquest.cpp"
+ ],
+ "github.com/ZeebxTeam/zeebx-emu@2aea72c7dd82f98b6da654cc82416a14db8bebd5": [
+  "frontends/libretro/Cargo.toml",
+  "frontends/libretro/src/lib.rs",
+  "src/audio/soundfont.rs",
+  "src/config.rs",
+  "src/loader/archive.rs",
+  "src/machine/mod.rs",
+  "src/session.rs",
+  "src/storage.rs",
+  "src/ui/running_game.rs"
  ],
  "github.com/Zenfone-5-X00QD-4-19/yuzu@15e6e48bef0216480661444a8d8b348c1cca47bb": [
   "CMakeLists.txt",
@@ -3195,6 +3463,10 @@
   "piemu.c",
   "tools/mkpfi.c"
  ],
+ "github.com/azahar-emu/azahar@11eceda5e0e682a1f44e396bf954a1b9137097ca": [
+  "src/citra_qt/citra_qt.cpp",
+  "src/common/file_util.cpp"
+ ],
  "github.com/azahar-emu/azahar@219d743a1e698101fe1ab8bef43e6563126c3c27": [
   "CMakeLists.txt",
   "src/android/app/src/main/java/org/citra/citra_emu/utils/DirectoryInitialization.kt",
@@ -3262,7 +3534,10 @@
   "hatari/src/tos.c",
   "makefile.libretro"
  ],
- "github.com/beebono/DSperate@ddf2910e6d80220c6b22b4df61f0786ac9879cda": [
+ "github.com/beebono/DSperate@5ad9c21b592a9467a3d5b1a7eafd222befbed268": [
+  "src/core/cheat/analog_db.cpp",
+  "src/core/cheat/database.cpp",
+  "src/core/gpu/vk/vk_shaders.cpp",
   "src/core/io/dsi_font.cpp",
   "src/core/io/dsi_nand_launch.cpp",
   "src/core/io/dsi_nand_synth.cpp",
@@ -3271,7 +3546,9 @@
   "src/core/nds.cpp",
   "src/core/nds_dsi.cpp",
   "src/frontend/headless/main.cpp",
+  "src/frontend/i18n/i18n.cpp",
   "src/frontend/sdl/config.cpp",
+  "src/frontend/sdl/gpu_present.cpp",
   "src/frontend/sdl/main.cpp"
  ],
  "github.com/beudbeud/libretro-stv@e65713478870dd494afd5c0bcd852fc76c383f14": [
@@ -3356,6 +3633,23 @@
  ],
  "github.com/celerizer/tamalibretro@ea8dd612eaab375a04f976149dc693cb5d208b27": [
   "main.c"
+ ],
+ "github.com/cemu-project/Cemu@29f2f1fae4631e2317977debd9eacd55cc28dd7d": [
+  "bin/resources/sharedFonts/CafeCn.ttf",
+  "bin/resources/sharedFonts/CafeKr.ttf",
+  "bin/resources/sharedFonts/CafeStd.ttf",
+  "bin/resources/sharedFonts/CafeTw.ttf",
+  "src/Cafe/CafeSystem.cpp",
+  "src/Cafe/Filesystem/FST/KeyCache.cpp",
+  "src/Cafe/GameProfile/GameProfile.cpp",
+  "src/Cafe/IOSU/legacy/iosu_crypto.cpp",
+  "src/Cafe/OS/RPL/rpl.cpp",
+  "src/Cafe/OS/libs/coreinit/coreinit.cpp",
+  "src/Cafe/OS/libs/nn_olv/nn_olv_InitializeTypes.cpp",
+  "src/Cafe/OS/libs/snd_user/snd_user.cpp",
+  "src/config/ActiveSettings.cpp",
+  "src/config/CemuConfig.cpp",
+  "src/resource/CafeDefaultFont.cpp"
  ],
  "github.com/cemu-project/Cemu@3b1031612eb21302a8032e2f7a6db31549bd269b": [
   "CMakeLists.txt",
@@ -3484,6 +3778,12 @@
   "src/sdl/main.cpp",
   "src/sdl/ti994a-sdl.cpp"
  ],
+ "github.com/clydeshaffer/GameTankEmulator@18e870c6cf0f0abc89ac3a3af2d0ae6c8afc86e0": [
+  "src/emulator_config.cpp",
+  "src/game_config.cpp",
+  "src/gte.cpp",
+  "src/joystick_config.cpp"
+ ],
  "github.com/clydeshaffer/GameTankEmulator@be32deab74b7778647273fa5616d1ea92e3e1267": [],
  "github.com/coelckers/prboom-plus@969515162c5aebea4ad7a125ee178dcad3d576ad": [
   "prboom2/CMakeLists.txt",
@@ -3505,12 +3805,40 @@
   "prboom2/src/r_demo.c",
   "prboom2/src/w_wad.c"
  ],
+ "github.com/coredds/brimir@6c07cc34ad36f3eedc51bfaa0870820832d0a254": [
+  "CMakeLists.txt",
+  "include/brimir/core_wrapper.hpp",
+  "src/bridge/bios_select.cpp",
+  "src/bridge/core_wrapper.cpp",
+  "src/bridge/stv/stv_bios.cpp",
+  "src/bridge/stv/stv_detect.cpp",
+  "src/bridge/stv/stv_game_db.hpp",
+  "src/bridge/stv/stv_game_db_generated.cpp",
+  "src/core/BRIMIR_FORK.md",
+  "src/core/include/ymir/db/rom_cart_db.hpp",
+  "src/core/include/ymir/hw/cart/rom_cart_defs.hpp",
+  "src/core/include/ymir/hw/sh1/sh1_defs.hpp",
+  "src/core/src/ymir/db/ipl_db.cpp",
+  "src/libretro/CMakeLists.txt",
+  "src/libretro/libretro.cpp",
+  "src/libretro/options.cpp"
+ ],
  "github.com/crawl/crawl@a5ed93406571b9682050cfc318b15b9f637d4e7e": [
   "crawl-ref/source/database.cc",
   "crawl-ref/source/files.cc",
   "crawl-ref/source/fontwrapper-ft.cc",
   "crawl-ref/source/maps.cc",
   "crawl-ref/source/tiletex.cc"
+ ],
+ "github.com/crazyriddler/xbased@84c7542b889558071d5d8f29aa98924f2004c7bb": [
+  "native/app/ui/config.c",
+  "native/app/ui/dash.c",
+  "native/app/ui/xemu_import.c",
+  "native/app/win_main.c",
+  "native/cmake/app_win.cmake",
+  "native/core/core.c",
+  "native/kernel/ex.c",
+  "native/kernel/kernel.h"
  ],
  "github.com/cxong/cdogs-sdl@c70d1feaf9d89cf80e23265b256d9a364848e6ea": [
   "CMakeLists.txt",
@@ -3557,6 +3885,13 @@
   "main_libretro.cpp",
   "resource.cpp"
  ],
+ "github.com/d-cglt/color-tv-game-simulator@4720d2ae8f4dc381a2bd4d6ce0402c68873058fc": [
+  "CMakeLists.txt",
+  "src/content.cpp",
+  "src/core.cpp",
+  "src/game_catalog.h",
+  "src/generator.cpp"
+ ],
  "github.com/dabonetn/linapple-pie@c22ba0c3ad6c317b4f13486b7ff06a340c831122": [
   "CHANGELOG",
   "README.md",
@@ -3599,6 +3934,7 @@
   "app/src/main/java/com/dsmile/emulator/ui/MainActivity.kt",
   "docs/iisu-integration.md"
  ],
+ "github.com/devmiyax/yabause@f6f41dd6485c638ab661f3acd2951c9522f34450": [],
  "github.com/dhewm/dhewm3@455b88e8dff2be822f08eb498f51b383e851fa38": [
   "neo/framework/Common.cpp",
   "neo/framework/FileSystem.cpp",
@@ -3648,10 +3984,17 @@
  "github.com/djyt/cannonball@27493ebf62be3498dff93ed6a45e8e2db819bae1": [
   "src/main/roms.cpp"
  ],
- "github.com/dmanlfc/sm2-emu@8bb80c157b294c1229bd8c1054d13f87daab52c0": [
-  "data/games.xml",
-  "src/rom/game_db.cpp",
-  "src/rom/rom_loader.cpp"
+ "github.com/dmanlfc/Supermodel@d5b9c6e3fda83605adf4469c0a4582e8c0199751": [
+  "Makefiles/Rules.inc",
+  "Src/GameLoader.cpp",
+  "Src/Graphics/Shader.cpp",
+  "Src/Graphics/Vulkan/VulkanCrosshair.cpp",
+  "Src/OSD/FileSystemPathConfig.cpp",
+  "Src/OSD/SDL/Crosshair.cpp",
+  "Src/OSD/SDL/Main.cpp",
+  "Src/OSD/Unix/FileSystemPath.cpp",
+  "Src/Sound/MPEG/MpegAudio.cpp",
+  "Src/Version.h"
  ],
  "github.com/dolphin-emu/dolphin@0d93fc035539f25790deca638d06ee3b3b45ee64": [
   "Source/Android/app/build.gradle.kts",
@@ -3811,16 +4154,32 @@
   "wadsrc_extra/static/iwadinfo.txt",
   "wadsrc_lights/CMakeLists.txt"
  ],
- "github.com/drhelius/Gearboy@c2beeea6e202a41f796c4026fa0caaee1b904662": [
+ "github.com/drhelius/Gearboy@cb251628146d40d4c493c61ef8ad21dd9826ddda": [
   "platforms/libretro/libretro.cpp",
   "src/SGB.cpp"
  ],
- "github.com/drhelius/Gearcoleco@be1a3716d2db312c1add1639753258e365f2dfd4": [
+ "github.com/drhelius/Gearcoleco@e78b46a6c077a40cc833f77448f22a10edfd3f65": [
   "platforms/libretro/libretro.cpp",
   "src/Adam.cpp",
   "src/Adam.h",
   "src/GearcolecoCore.cpp",
   "src/Memory.cpp"
+ ],
+ "github.com/drhelius/Geardox@02bb4c377ee1f19ff8d395c5cfd66b4530eb2071": [
+  "platforms/libretro/Makefile",
+  "platforms/libretro/libretro.cpp",
+  "platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp",
+  "src/audio/audio.cpp",
+  "src/audio/emu8000.cpp",
+  "src/audio/emu8000.h",
+  "src/audio/midi_synth.cpp",
+  "src/audio/mt32_engine.cpp",
+  "src/drive/dos_disk.cpp",
+  "src/drive/dos_import.cpp",
+  "src/drive/game_disk.cpp",
+  "src/drive/glide_import.cpp",
+  "src/drive/gus_import.cpp",
+  "src/media/firmware.cpp"
  ],
  "github.com/drhelius/Geargrafx@7c447b0bd46b6085abdf1d685b49480f4a295c17": [
   "platforms/libretro/libretro.cpp",
@@ -3839,9 +4198,13 @@
   "platforms/libretro/libretro.cpp",
   "src/Memory.cpp"
  ],
- "github.com/drhelius/Geartowns@0b3ee180c3d0405cac29f6b2587bc9e458664504": [
+ "github.com/drhelius/Geartowns@320a110f9677dc080d7003a7a03574027069a498": [
   "platforms/libretro/Makefile",
   "platforms/libretro/libretro.cpp",
+  "platforms/shared/dependencies/mt32emu/src/ROMInfo.cpp",
+  "src/audio/midi_synth.cpp",
+  "src/audio/midi_synth_host.cpp",
+  "src/audio/mt32_engine.cpp",
   "src/common/defines.h",
   "src/geartowns_core.cpp",
   "src/media/firmware.cpp",
@@ -3927,6 +4290,13 @@
   "core/loadrom.c",
   "libretro/libretro.c"
  ],
+ "github.com/elripalda/RecompLauncher@7fdecf59b8207f421f89838ba8b72eae070eae3f": [
+  "src-tauri/Cargo.toml",
+  "src-tauri/src/inputs.rs",
+  "src-tauri/src/install.rs",
+  "src-tauri/src/lib.rs",
+  "src-tauri/src/library.rs"
+ ],
  "github.com/emuplace/sudachi.emuplace.app@c7431bd420d66c54df277ba0a0b71de42cf0a5bf": [],
  "github.com/etlegacy/etlegacy@13d8bea7b484f4eec993d2c8723b8756c6300963": [
   "README.md",
@@ -3949,43 +4319,59 @@
   "src/burn/hiscore.cpp",
   "src/burn/version.h"
  ],
- "github.com/finalburnneo/FBNeo@bc813f4664b5412c8353458bfc7174b71c61a221": [
+ "github.com/finalburnneo/FBNeo@a54471e334dd8f6b66f1b4e8667f9ef32ad8baed": [
   "src/burn/burn.cpp",
-  "src/burn/drv/neogeo/d_neogeo.cpp",
-  "src/burn/hiscore.cpp",
-  "src/burn/version.h"
- ],
- "github.com/finalburnneo/FBNeo@c110542721d8674b6ff48e691ac032c040fecbba": [
-  "src/burn/burn.cpp",
+  "src/burn/burn_artwork.cpp",
   "src/burn/drv/atari/d_atarisy1.cpp",
+  "src/burn/drv/capcom/cps_rw.cpp",
+  "src/burn/drv/capcom/d_cps2_custom.cpp",
+  "src/burn/drv/cave/d_donpachi.cpp",
   "src/burn/drv/channelf/d_channelf.cpp",
   "src/burn/drv/coleco/d_coleco.cpp",
   "src/burn/drv/cps3/d_cps3.cpp",
   "src/burn/drv/dataeast/d_decocass.cpp",
   "src/burn/drv/gba/d_gba.cpp",
+  "src/burn/drv/konami/d_konamigx.cpp",
   "src/burn/drv/konami/d_nemesis.cpp",
   "src/burn/drv/megadrive/d_megadrive.cpp",
   "src/burn/drv/msx/d_msx.cpp",
   "src/burn/drv/neogeo/d_neogeo.cpp",
+  "src/burn/drv/neogeo/neo_run.cpp",
   "src/burn/drv/nes/d_nes.cpp",
   "src/burn/drv/pce/d_pce.cpp",
+  "src/burn/drv/pce/pce.cpp",
   "src/burn/drv/pgm/d_pgm.cpp",
   "src/burn/drv/pre90s/d_astrocde.cpp",
   "src/burn/drv/pre90s/d_mcr.cpp",
   "src/burn/drv/pst90s/d_namcona1.cpp",
   "src/burn/drv/pst90s/d_namconb1.cpp",
+  "src/burn/drv/pst90s/d_namcos11.cpp",
+  "src/burn/drv/pst90s/d_namcos22.cpp",
   "src/burn/drv/pst90s/d_ngp.cpp",
   "src/burn/drv/pst90s/d_nmk16.cpp",
   "src/burn/drv/pst90s/d_pipedrm.cpp",
   "src/burn/drv/pst90s/d_suprnova.cpp",
+  "src/burn/drv/pst90s/d_zn.cpp",
+  "src/burn/drv/psx/d_psx.cpp",
+  "src/burn/drv/psx/psx_cdrom.cpp",
+  "src/burn/drv/sega/d_model1.cpp",
   "src/burn/drv/sega/d_sys16b.cpp",
+  "src/burn/drv/sega/d_y2.cpp",
   "src/burn/drv/snes/d_snes.cpp",
   "src/burn/drv/spectrum/d_spectrum.cpp",
   "src/burn/drv/taito/d_taitof2.cpp",
   "src/burn/hiscore.cpp",
+  "src/burn/snd/burn_ost.cpp",
   "src/burn/snd/samples.cpp",
   "src/burn/version.h",
-  "src/burner/conc.cpp"
+  "src/burner/conc.cpp",
+  "src/burner/zipfn.cpp"
+ ],
+ "github.com/finalburnneo/FBNeo@bc813f4664b5412c8353458bfc7174b71c61a221": [
+  "src/burn/burn.cpp",
+  "src/burn/drv/neogeo/d_neogeo.cpp",
+  "src/burn/hiscore.cpp",
+  "src/burn/version.h"
  ],
  "github.com/flyinghead/flycast@e88b0ced2243de137bcccac0072f0c1dd00d41bd": [
   "core/cfg/option.cpp",
@@ -4038,6 +4424,13 @@
   "build_common/version_common.gradle",
   "mupen64plus-core/upstream/src/main/main.c",
   "settings.gradle"
+ ],
+ "github.com/gameblabla/gp32emu@9ca3a72fac79eb57dd16ec21f3756e243e4a579d": [
+  "Makefile.libretro",
+  "src/gp32.c",
+  "src/gp32_zip.c",
+  "src/libretro/libretro.c",
+  "src/s3c2400.c"
  ],
  "github.com/garglk/garglk@f15b43dc9448ac14480310a64301bf859faf999d": [
   "CMakeLists.txt",
@@ -4136,8 +4529,15 @@
   "src/ui/storage.rs",
   "src/ui/video.rs"
  ],
+ "github.com/grgoruzicanin/funacan-libretro@7517ca0727d79dee9bbf2af34749cde40ea89f46": [
+  "Makefile.common",
+  "src/bus/bus.cpp",
+  "src/libretro/libretro.cpp",
+  "src/machine.cpp"
+ ],
  "github.com/habib256/pom2@529484dc0350ebb2bb6a4bec3d5648aa20f41a41": [
   "CMakeLists.txt",
+  "libretro/machine_profile.cpp",
   "libretro/pom2_libretro.cpp",
   "packaging/bundle.manifest",
   "packaging/fujinet/stage.py",
@@ -4171,6 +4571,7 @@
   "src/Mockingboard.cpp",
   "src/MouseCard.cpp",
   "src/MouseCardAppleWin.cpp",
+  "src/Pom2Core.cpp",
   "src/PrinterSoundDevice.cpp",
   "src/ProfileSwitch.cpp",
   "src/ResourcePaths.cpp",
@@ -4228,6 +4629,13 @@
   "src/xenia/ui/vulkan/vulkan_instance.cc",
   "src/xenia/ui/wx_locale.cc",
   "third_party/CMakeLists.txt"
+ ],
+ "github.com/has207/xenia-edge@8dc77b091eb499d42fa0fb3ea9711d3270b54b88": [
+  "src/xenia/cpu/xex_module.cc",
+  "src/xenia/emulator.cc",
+  "src/xenia/kernel/xam/xam_info.cc",
+  "src/xenia/kernel/xconfig.cc",
+  "src/xenia/patcher/patcher.cc"
  ],
  "github.com/has207/xenia-edge@9637f45c480c711de0dd8a041d1ba754192ec73b": [
   ".ci/build-windows-cross.sh",
@@ -4344,6 +4752,12 @@
  "github.com/hex007/freej2me@eb4ac87e9a0b212ba701691eb67ee4892b2b1173": [
   "META-INF/freej2me-build.version",
   "src/libretro/freej2me_libretro.c"
+ ],
+ "github.com/hrydgard/ppsspp@13c1773bc24e97a2ca7bd4362b12b8859a6f71a3": [
+  "assets/ppge_atlas.meta",
+  "assets/ppge_atlas.zim",
+  "libretro/Makefile",
+  "libretro/libretro.cpp"
  ],
  "github.com/hrydgard/ppsspp@4a9fa00e5ab1a63572dfb429149b1d34bba95093": [
   "Core/ConfigValues.h",
@@ -4570,12 +4984,25 @@
  "github.com/jaredmcneill/libretro-v4l2@c608ced893583e0a8a8153890f99453fd1647d53": [
   "Makefile"
  ],
- "github.com/joamag/boytacean@4d806d0770f117cc8e6ac0fe75b95aa9dc39fc4f": [
+ "github.com/jiayeli-hualien/LotusGB@e27f470eb4cdb395f3c12f4b4a3834fd38a58c74": [
+  "src/application/Makefile",
+  "src/core_version.mk",
+  "src/gba/arm7tdmi.cpp",
+  "src/gba/gba_system.cpp",
+  "src/gba_libretro/libretro_gba_core.cpp",
+  "src/lib/boot_rom.cpp",
+  "src/lib/game_boy_system.cpp",
+  "src/libretro/libretro_core.cpp"
+ ],
+ "github.com/joamag/boytacean@75686bda1a9dbee9e8685a9c629bf20f5937e4c9": [
   "frontends/libretro/src/core.rs",
   "frontends/sdl/src/main.rs",
   "setup.py",
   "src/data.rs",
-  "src/gb.rs"
+  "src/gb.rs",
+  "src/gba/bios.rs",
+  "src/gba/bus.rs",
+  "src/system.rs"
  ],
  "github.com/johndoe6345789/azahar_libretro@c8d39853c1ebacc5657e51d601713a09404ca8a7": [
   "CMakeLists.txt",
@@ -4688,6 +5115,33 @@
   "src/libretro.c",
   "src/main.c"
  ],
+ "github.com/kyannon/gba-ds@340da4873f0ede03f943a937a79f63cc8465ac1e": [
+  "Makefile",
+  "Makefile.libretro",
+  "VERSION",
+  "scripts/mgba-options.sh",
+  "src/emu.c",
+  "src/libretro.c",
+  "src/libretro_core_options.h"
+ ],
+ "github.com/lagunaturbia/melonds-ds-splitscreen@8cc67da796d7573c01181aad749813c1b371bad3": [
+  "CMakeLists.txt",
+  "src/libretro/config/config.cpp",
+  "src/libretro/config/config.hpp",
+  "src/libretro/config/console.cpp",
+  "src/libretro/config/constants.cpp",
+  "src/libretro/config/constants.hpp",
+  "src/libretro/core/splitscreen.cpp",
+  "src/libretro/environment.cpp",
+  "vendor/melonds/src/MemConstants.h"
+ ],
+ "github.com/laurentlasalle/video-capture-libretro@ff029ffb33c4252c168123141a03c15f73681989": [
+  "CMakeLists.txt",
+  "src/capture.h",
+  "src/capture_mf.cpp",
+  "src/font.c",
+  "src/video_capture_libretro.c"
+ ],
  "github.com/lemon32767/ccleste@261d96f15af430b8111abc7a5250229246654f52": [
   "README.md",
   "sdl12main.c"
@@ -4706,6 +5160,77 @@
   "src/main.cpp",
   "src/ui/apogee_logo.cpp",
   "src/ui/intro_movie.cpp"
+ ],
+ "github.com/libretro-fork/parallel-ps3@bd9e2be16533eef78f48bf98a550cf0ac7101e99": [
+  "Makefile",
+  "rpcs3/Emu/System.cpp",
+  "rpcs3/Emu/system_utils.cpp",
+  "rpcs3/Loader/ISO.cpp",
+  "rpcs3/Loader/PUP.cpp",
+  "rpcs3/libretro/libretro_core.cpp",
+  "rpcs3/libretro/libretro_firmware.cpp",
+  "rpcs3/libretro/upstream.version"
+ ],
+ "github.com/libretro-fork/parallel-ps4@1d1645e5fefa33f715649fe77030e3650367805e": [
+  "Makefile",
+  "Makefile.common",
+  "libretro/host.cpp",
+  "libretro/libretro_core.cpp",
+  "libretro/pkg_reader.cpp",
+  "libretro/user_folder.c",
+  "libretro/user_folder.h",
+  "src/common/key_manager.c",
+  "src/common/memory_patcher.cpp",
+  "src/common/path_util.cpp",
+  "src/core/file_format/trp.cpp",
+  "src/core/libraries/font/font_internal.cpp",
+  "src/core/libraries/libs.cpp",
+  "src/core/libraries/sysmodule/sysmodule_internal.c",
+  "src/core/libraries/sysmodule/sysmodule_internal.cpp",
+  "src/core/linker.cpp",
+  "src/emulator.cpp"
+ ],
+ "github.com/libretro-fork/parallel-psp@cb182bd428e45d4da8ad7027e798d5d1d7947140": [
+  "Common/Data/Format/ZIMLoad.c",
+  "Common/Data/Text/Translate.c",
+  "Common/File/VFS/Asset.c",
+  "Core/CompatFlags.c",
+  "Core/HLE/AdhocServer.c",
+  "Core/HLE/HLE.c",
+  "Core/HLE/InfraDNS.c",
+  "Core/HLE/sceFont.c",
+  "Core/System.c",
+  "Core/Util/PPGeDraw.c",
+  "Core/Util/Path.c",
+  "Core/Util/Updater.c",
+  "GPU/Common/TextureShaderInfo.c",
+  "assets/ppge_atlas.meta",
+  "assets/ppge_atlas.zim",
+  "libretro/Makefile",
+  "libretro/libretro.cpp"
+ ],
+ "github.com/libretro-fork/parallel-xbox360@53673afabd4d4a00c7d0223964a17a377e718e25": [
+  "Makefile",
+  "libretro/libretro.cpp",
+  "libretro/libretro_gamedb.cc",
+  "src/xenia/cpu/xex_module.cc",
+  "src/xenia/emulator.cc",
+  "src/xenia/kernel/xam/xam_info.cc",
+  "src/xenia/kernel/xconfig.cc",
+  "src/xenia/patcher/patcher.cc",
+  "upstream.version"
+ ],
+ "github.com/libretro-fork/parallel-xbox@8d3e737b05f63d8d4064197342273fb3bae0eb6d": [
+  "Makefile",
+  "hw/xbox/chihiro/chihiro.c",
+  "hw/xbox/eeprom_generation.c",
+  "hw/xbox/mcpx_boot.c",
+  "hw/xbox/nv2a/pgraph/seed.c",
+  "hw/xbox/smbus_storage.c",
+  "hw/xbox/xbox.c",
+  "system/vl.c",
+  "ui/libretro.c",
+  "upstream.version"
  ],
  "github.com/libretro/81-libretro@fa7094910d040baa5fd8b11dbf6a1a618330ecd9": [
   "81/zx81/snap.c",
@@ -4730,38 +5255,54 @@
   "src/burn/version.h",
   "src/burner/libretro/libretro.cpp"
  ],
- "github.com/libretro/FBNeo@da14132bab6683980b1ad7e4d0d6fd47bf06dce7": [
+ "github.com/libretro/FBNeo@94455a616aa6e3100cd8cad1da88d169c33bad49": [
   "src/burn/burn.cpp",
+  "src/burn/burn_artwork.cpp",
   "src/burn/drv/atari/d_atarisy1.cpp",
+  "src/burn/drv/capcom/cps_rw.cpp",
+  "src/burn/drv/capcom/d_cps2_custom.cpp",
+  "src/burn/drv/cave/d_donpachi.cpp",
   "src/burn/drv/channelf/d_channelf.cpp",
   "src/burn/drv/coleco/d_coleco.cpp",
   "src/burn/drv/cps3/d_cps3.cpp",
   "src/burn/drv/dataeast/d_decocass.cpp",
   "src/burn/drv/gba/d_gba.cpp",
+  "src/burn/drv/konami/d_konamigx.cpp",
   "src/burn/drv/konami/d_nemesis.cpp",
   "src/burn/drv/megadrive/d_megadrive.cpp",
   "src/burn/drv/msx/d_msx.cpp",
   "src/burn/drv/neogeo/d_neogeo.cpp",
+  "src/burn/drv/neogeo/neo_run.cpp",
   "src/burn/drv/nes/d_nes.cpp",
   "src/burn/drv/pce/d_pce.cpp",
+  "src/burn/drv/pce/pce.cpp",
   "src/burn/drv/pgm/d_pgm.cpp",
   "src/burn/drv/pre90s/d_astrocde.cpp",
   "src/burn/drv/pre90s/d_mcr.cpp",
   "src/burn/drv/pst90s/d_namcona1.cpp",
   "src/burn/drv/pst90s/d_namconb1.cpp",
+  "src/burn/drv/pst90s/d_namcos11.cpp",
+  "src/burn/drv/pst90s/d_namcos22.cpp",
   "src/burn/drv/pst90s/d_ngp.cpp",
   "src/burn/drv/pst90s/d_nmk16.cpp",
   "src/burn/drv/pst90s/d_pipedrm.cpp",
   "src/burn/drv/pst90s/d_suprnova.cpp",
+  "src/burn/drv/pst90s/d_zn.cpp",
+  "src/burn/drv/psx/d_psx.cpp",
+  "src/burn/drv/psx/psx_cdrom.cpp",
+  "src/burn/drv/sega/d_model1.cpp",
   "src/burn/drv/sega/d_sys16b.cpp",
+  "src/burn/drv/sega/d_y2.cpp",
   "src/burn/drv/snes/d_snes.cpp",
   "src/burn/drv/spectrum/d_spectrum.cpp",
   "src/burn/drv/taito/d_taitof2.cpp",
   "src/burn/hiscore.cpp",
+  "src/burn/snd/burn_ost.cpp",
   "src/burn/snd/samples.cpp",
   "src/burn/version.h",
   "src/burner/conc.cpp",
-  "src/burner/libretro/libretro.cpp"
+  "src/burner/libretro/libretro.cpp",
+  "src/burner/zipfn.cpp"
  ],
  "github.com/libretro/FFmpeg@4920879d2f09a78cdf855403c349457cee1c31da": [
   "RELEASE"
@@ -4913,10 +5454,14 @@
  "github.com/libretro/RetroArch@69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576": [
   "config.def.h",
   "configuration.c",
+  "core_info.c",
   "libretro-common/file/config_file.c",
   "libretro-common/file/file_path.c",
+  "menu/cbs/menu_cbs_ok.c",
   "retroarch.c",
-  "runloop.c"
+  "runloop.c",
+  "tasks/task_cloudsync.c",
+  "tasks/task_content.c"
  ],
  "github.com/libretro/SameBoy@aa158a889a48b538a0302873704a34577c8eb67d": [
   "Core/gb.c",
@@ -5058,10 +5603,12 @@
   "nes/interface/interface.cpp",
   "nes/system/system.cpp"
  ],
- "github.com/libretro/boom3@efe140ce8fdf8793f5a6fbba062fb34df7f55a81": [
+ "github.com/libretro/boom3@ba3fedd8a766f1fef8637c22066b7d42279172cd": [
   ".gitlab-ci.yml",
+  "neo/Makefile.common",
   "neo/framework/FileSystem.cpp",
   "neo/framework/Licensee.h",
+  "neo/sys/libretro/disc_games.h",
   "neo/sys/libretro/libretro.cpp"
  ],
  "github.com/libretro/bsnes-jg@4aef191fef72be539ccc07ada21c6e0a65360eb7": [
@@ -7130,21 +7677,57 @@
   "core/reios/reios.cpp",
   "core/stdclass.cpp"
  ],
+ "github.com/libretro/parallel-gx1@7247550a4307f6dfca026d232bb2d48a16efb293": [
+  "Makefile",
+  "Makefile.common",
+  "Source/Core/Core/Boot/Boot.c",
+  "Source/Core/Core/BootManager.c",
+  "Source/Core/Core/Config/MainSettings.c",
+  "Source/Core/Core/ConfigLoaders/GameConfigLoader.c",
+  "Source/Core/Core/DSP/DSPCore.c",
+  "Source/Core/Core/GeckoCodeHandler.h",
+  "Source/Core/Core/HW/DSPHLE/UCodes/AX.c",
+  "Source/Core/Core/HW/DSPLLE/DSPHost.c",
+  "Source/Core/Core/HW/DVD/AMMediaboard.c",
+  "Source/Core/Core/HW/EXI/EXI_DeviceIPL.c",
+  "Source/Core/Core/HW/GBACore.c",
+  "Source/Core/Core/HW/Triforce/IOPorts.c",
+  "Source/Core/Core/IOS/IOSC.c",
+  "Source/Core/Core/IOS/Network/SslDevice.c",
+  "Source/Core/Core/IOS/SDIO/SdioDevice.c",
+  "Source/Core/Core/IOS/USB/Bluetooth/RealtekFirmware.c",
+  "Source/Core/Core/WiiRoot.c",
+  "Source/Core/DiscIO/Enums.c",
+  "Source/Core/DolphinLibretro/Boot.c",
+  "Source/Core/DolphinLibretro/GBPlayerHLE.c",
+  "Source/Core/DolphinLibretro/Main.c",
+  "Source/Core/DolphinLibretro/Settings.c"
+ ],
+ "github.com/libretro/parallel-gx2@69365c2e17651416f67135fc7d5555b7e86dac77": [
+  "Makefile",
+  "Makefile.common",
+  "bin/resources/sharedFonts/CafeCn.ttf",
+  "bin/resources/sharedFonts/CafeKr.ttf",
+  "bin/resources/sharedFonts/CafeStd.ttf",
+  "bin/resources/sharedFonts/CafeTw.ttf",
+  "src/Cafe/CafeSystem.cpp",
+  "src/Cafe/Filesystem/FST/KeyCache.cpp",
+  "src/Cafe/Filesystem/FST/key_cache.c",
+  "src/Cafe/GameProfile/GameProfile.cpp",
+  "src/Cafe/IOSU/legacy/iosu_crypto.cpp",
+  "src/Cafe/OS/RPL/rpl.cpp",
+  "src/Cafe/OS/libs/coreinit/coreinit.cpp",
+  "src/Cafe/OS/libs/nn_olv/nn_olv_InitializeTypes.cpp",
+  "src/Cafe/OS/libs/snd_user/snd_user.cpp",
+  "src/config/ActiveSettings.cpp",
+  "src/config/CemuConfig.cpp",
+  "src/libretro/CemuLibretro.cpp",
+  "src/libretro/LibretroGraphicPacks.cpp",
+  "src/resource/CafeDefaultFont.cpp"
+ ],
  "github.com/libretro/parallel-n64@f87550d9ad70cb320870e2b5fd960235287abb89": [
   "libretro/libretro.c",
   "mupen64plus-core/src/device/pif/bootrom_hle.c"
- ],
- "github.com/libretro/parallel-ps2@416291ad7dc3caf5df4501c9249cbbe30cbef811": [
-  "cmake/BuildParameters.cmake",
-  "libretro/main.cpp",
-  "pcsx2/CDVD/CDVD.cpp",
-  "pcsx2/DEV9/DEV9.cpp",
-  "pcsx2/DEV9/flash.cpp",
-  "pcsx2/GameDatabase.cpp",
-  "pcsx2/MemoryTypes.h",
-  "pcsx2/Pcsx2Config.cpp",
-  "pcsx2/VMManager.cpp",
-  "pcsx2/ps2/BiosTools.cpp"
  ],
  "github.com/libretro/parallel-ps2@87bcc96bbc3b4da7318fd1c2a7450f0c78bdc09e": [
   "libretro/libretro_core_options.h",
@@ -7164,6 +7747,19 @@
   "cmake/BuildParameters.cmake",
   "libretro/main.cpp",
   "pcsx2/CDVD/CDVD.cpp",
+  "pcsx2/DEV9/DEV9.cpp",
+  "pcsx2/DEV9/flash.cpp",
+  "pcsx2/GameDatabase.cpp",
+  "pcsx2/MemoryTypes.h",
+  "pcsx2/Pcsx2Config.cpp",
+  "pcsx2/VMManager.cpp",
+  "pcsx2/ps2/BiosTools.cpp"
+ ],
+ "github.com/libretro/parallel-ps2@e2a31f0048c9b35b45c757d367393b57aed91ff9": [
+  "cmake/BuildParameters.cmake",
+  "libretro/main.cpp",
+  "pcsx2/CDVD/CDVD.cpp",
+  "pcsx2/CMakeLists.txt",
   "pcsx2/DEV9/DEV9.cpp",
   "pcsx2/DEV9/flash.cpp",
   "pcsx2/GameDatabase.cpp",
@@ -9017,6 +9613,11 @@
   "core/nullDC.cpp",
   "core/reios/reios.cpp"
  ],
+ "github.com/mgba-emu/mgba@143adf5aa2a60c6036810b0cd72445e13d74b0e6": [
+  "include/mgba/internal/gba/bios.h",
+  "src/gba/gba.c",
+  "src/gba/memory.c"
+ ],
  "github.com/mgba-emu/mgba@669817d03e4858e65d0b992bcd96d3009236cc1e": [
   "src/gb/core.c",
   "src/gb/gb.c",
@@ -9029,6 +9630,7 @@
   "CMakeLists.txt",
   "src/gba/gba.c"
  ],
+ "github.com/microsoft/pxt-common-packages@f5af667c23fdee5609b69d9b0a9c71b64d6b1af1": [],
  "github.com/minivmac/minivmac@6860a9a7f372c461b25dc42974b191a453ebcfb2": [
   "setup/GNBLDOPT.i",
   "setup/SPBASDEF.i",
@@ -9236,6 +9838,21 @@
   "VulkanShim2/hook_impl.cpp",
   "VulkanShim2/main_hook.c",
   "VulkanShim2/vulkan_shim.cpp"
+ ],
+ "github.com/nckstwrt/Vita3K-Plus@5581fb1151451fbedc64265d01742483908b87b4": [
+  "vita3k/CMakeLists.txt",
+  "vita3k/app/src/app.cpp",
+  "vita3k/app/src/app_init.cpp",
+  "vita3k/config/src/config.cpp",
+  "vita3k/gui-qt/src/firmware_install_dialog.cpp",
+  "vita3k/gui-qt/src/main_window.cpp",
+  "vita3k/interface.cpp",
+  "vita3k/main.cpp",
+  "vita3k/module/src/load_module.cpp",
+  "vita3k/modules/module_parent.cpp",
+  "vita3k/packages/src/pup.cpp",
+  "vita3k/regmgr/src/regmgr.cpp",
+  "vita3k/renderer/src/renderer.cpp"
  ],
  "github.com/nesbox/TIC-80@ae1195a9d0fbda243bf0ebd861d6876d072a979e": [
   ".gitmodules",
@@ -9449,6 +10066,28 @@
   "src/host/sokol/cli/cli.c",
   "src/host/sokol/cli/main.c",
   "version.cmake"
+ ],
+ "github.com/pirrypirrypirry/yabasanshiro-pirry@b50948b36ebe3f89e938a4bc05e2e9ff27a11565": [
+  "yabause/CMakeLists.txt",
+  "yabause/src/cheat.c",
+  "yabause/src/config.h.in",
+  "yabause/src/memory.c",
+  "yabause/src/memory.h",
+  "yabause/src/retro_arena/main.cpp",
+  "yabause/src/yabause.c"
+ ],
+ "github.com/portare-ch/hakuX-lr@a5f67a2121a5985901efa8960fbc3ae272aac6f1": [
+  "CHANGELOG.md",
+  "native/CMakeLists.txt",
+  "native/cmake/libretro.cmake",
+  "native/core/core.c",
+  "native/core/dash.c",
+  "native/core/dash_blob.c",
+  "native/kernel/ex.c",
+  "native/kernel/kernel.c",
+  "native/libretro/core.c",
+  "native/libretro/net.c",
+  "tools/native/linux-build.sh"
  ],
  "github.com/project64/project64@24376e868350792a181d2121fec20d37354559d6": [
   "Source/Common/IniFile.cpp",
@@ -9763,6 +10402,13 @@
   "emulator-core/src/main/java/xendroid/compose/Application.java",
   "emulator-core/src/main/java/xendroid/compose/Utils.java"
  ],
+ "github.com/rfandango/hakuX@a90f01ee4629977b36a76175cbd781d383056293": [
+  "CHANGELOG.md",
+  "native/CMakeLists.txt",
+  "native/core/core.c",
+  "native/kernel/ex.c",
+  "native/kernel/kernel.c"
+ ],
  "github.com/rfandango/hakuX@e64e336d27dc8a56b67f441ec36bfddc1379cb6e": [
   "android/README.md",
   "android/app/build.gradle.kts",
@@ -9813,6 +10459,11 @@
   "video/external/src/backend.rs",
   "video/external/src/decoder/openh264.rs",
   "web/Cargo.toml"
+ ],
+ "github.com/ryanmsartor/superwhizkid@4b53359a1cc921e73ccb06223c8f449be0bebd80": [
+  "CMakeLists.txt",
+  "libretro/gamate.c",
+  "src/gamate/gamate.h"
  ],
  "github.com/rz5/nes@68dfadea5889da5da7c7e171823c9b3ab24fc892": [
   "nes.c"
@@ -10205,6 +10856,14 @@
   "src/osd/droid-ios/osdmain.c",
   "src/version.c"
  ],
+ "github.com/seriamaugenlicher/gloopy@a87f853d219d96f2b19374a8793df5c0d9e03af3": [
+  "libretro.cpp",
+  "src/core/memory.h",
+  "src/core/system.cpp",
+  "src/core/system.h",
+  "src/expansion/msm665x/msm665x.cpp",
+  "src/sound/sound.h"
+ ],
  "github.com/sh95014/AppleWin@51893cab7e8a3d1298734848f4fd616f2e1831fb": [
   "Mariani.xcodeproj/project.pbxproj",
   "resource/resource.h",
@@ -10246,14 +10905,49 @@
   "src/core/linker.cpp",
   "src/emulator.cpp"
  ],
- "github.com/shanytc/snes9x@691e47b40fb38fa522a5471462344a2f0206b7a8": [
+ "github.com/shadps4-emu/shadPS4@8a48cd014406986c7bbf49e83e96c4ec8fa8938a": [
+  "src/common/memory_patcher.cpp",
+  "src/common/path_util.cpp",
+  "src/core/file_format/trp.cpp",
+  "src/core/libraries/font/font_internal.cpp",
+  "src/core/libraries/libs.cpp",
+  "src/core/libraries/sysmodule/sysmodule_internal.cpp",
+  "src/core/linker.cpp",
+  "src/emulator.cpp"
+ ],
+ "github.com/shadps4-emu/shadPS4@e771049b94e75517dbb8504ed159b0dce81f33b6": [
+  "CMakeLists.txt",
+  "src/common/key_manager.cpp",
+  "src/common/path_util.cpp",
+  "src/core/emulator_settings.cpp",
+  "src/core/file_format/trp.cpp",
+  "src/core/libraries/font/font_internal.cpp",
+  "src/core/libraries/sysmodule/sysmodule_internal.cpp",
+  "src/core/linker.cpp",
+  "src/emulator.cpp"
+ ],
+ "github.com/shanytc/snes9x@9877b533d1ce6eb22c99e7074e9963cd0ef117a3": [
+  "biosmanager.cpp",
+  "biosmanager.h",
   "bsx.cpp",
+  "gfx.cpp",
+  "hg51b.cpp",
   "libretro/Makefile.common",
   "libretro/libretro.cpp",
+  "libretro/libretro_core_options.h",
   "memmap.cpp",
+  "msu1.cpp",
+  "nss.cpp",
+  "nss.h",
+  "rp2040cart.cpp",
   "sfcbox.cpp",
   "sfcbox.h",
-  "snes9x.h"
+  "sgb/sgb.cpp",
+  "sgb/sgbc_patches.cpp",
+  "snes9x.h",
+  "superdisc.cpp",
+  "superdisc.h",
+  "upd7725.cpp"
  ],
  "github.com/shiiion/dolphin@53f53e0f5bad27ad62a807cb93b136d84f68777f": [
   "Source/Core/Common/CommonPaths.h",
@@ -10300,6 +10994,12 @@
   "src/Main/jkRes.c",
   "src/engine_config.h",
   "src/main.c"
+ ],
+ "github.com/sigsantilio/opencdi@48f4b74eb68417b203fef7582097a727e84445b1": [
+  "crates/opencdi-libretro/Cargo.toml",
+  "crates/opencdi-libretro/src/lib.rs",
+  "src/bios.rs",
+  "src/machine.rs"
  ],
  "github.com/simias/rustation@1daf4faaade3c0fd1e9deace8e309e91303f1b46": [
   "Cargo.toml",
@@ -10435,6 +11135,13 @@
   "src/core/bios.h",
   "src/core/system.cpp"
  ],
+ "github.com/stenzek/duckstation@b2577ef8bdaae99840874b6dae8146f0316357b4": [
+  "src/core/bios.cpp",
+  "src/core/bios.h",
+  "src/core/settings.cpp",
+  "src/core/system.cpp",
+  "src/scmversion/gen_scmversion.sh"
+ ],
  "github.com/stenzek/duckstation@c9dc225498e901908b2f3822a3875d1c508e2ccd": [
   "src/core/bios.cpp",
   "src/core/bios.h",
@@ -10474,6 +11181,17 @@
   "TeknoParrotUi.Common/TeknoNaomiCatalog.cs",
   "TeknoParrotUi.Common/TeknoNaomiLaunch.cs",
   "TeknoParrotUi/MainWindow.xaml.cs"
+ ],
+ "github.com/thenotoriousfox/riverhorse@509067a7ebaf7041a022b00514249dd8bade4ea1": [
+  "NOTICE.md",
+  "src/core/bios.cpp",
+  "src/core/bios.h",
+  "src/core/settings.cpp",
+  "src/core/system.cpp",
+  "src/riverhorse-libretro/CMakeLists.txt",
+  "src/riverhorse-libretro/libretro_core_options.cpp",
+  "src/riverhorse-libretro/libretro_host.cpp",
+  "src/scmversion/gen_scmversion.sh"
  ],
  "github.com/tiberiusbrown/ardens@e811cc6be72c8a802bd3265a84daf4165c177b93": [
   "src/absim.hpp",
@@ -10539,6 +11257,24 @@
   "Src/Graphics/Shader.cpp",
   "Src/OSD/SDL/Main.cpp",
   "Src/Util/ConfigBuilders.cpp",
+  "Src/Version.h"
+ ],
+ "github.com/trzy/Supermodel@24d2ffcfc7f14229337f05f4920fe26b56633d9d": [
+  "Makefiles/Rules.inc",
+  "Src/GameLoader.cpp",
+  "Src/Graphics/Shader.cpp",
+  "Src/OSD/SDL/Crosshair.cpp",
+  "Src/OSD/SDL/Main.cpp",
+  "Src/OSD/Unix/FileSystemPath.cpp",
+  "Src/Sound/MPEG/MpegAudio.cpp",
+  "Src/Version.h"
+ ],
+ "github.com/trzy/Supermodel@8b4de239bf3e0fd921f4383edcd3c21c2e62067b": [
+  "Src/GameLoader.cpp",
+  "Src/OSD/SDL/Gui.cpp",
+  "Src/OSD/SDL/Main.cpp",
+  "Src/OSD/Windows/FileSystemPath.cpp",
+  "Src/Sound/MPEG/MpegAudio.cpp",
   "Src/Version.h"
  ],
  "github.com/trzy/Supermodel@98fcbff223e23b1530c8f899aca2fc4fd5663ab4": [
@@ -10741,6 +11477,17 @@
   "src/core.cpp",
   "src/display/font.cpp"
  ],
+ "github.com/whmzsu/makecode-arcade-libretro@8255b18bd7cb283a42ad7d5f3f7860d318285870": [
+  "core/Makefile",
+  "core/sources.mk",
+  "core/src/libretro_core.cpp",
+  "core/src/nx_diag.cpp",
+  "core/src/vm_host.cpp",
+  "runtime/pxtapp/core---vm/scheduler.cpp",
+  "runtime/pxtapp/core---vm/vmcache.cpp",
+  "runtime/pxtapp/core---vm/vmload.cpp",
+  "runtime/pxtapp/settings---files/settings.cpp"
+ ],
  "github.com/winterheart/quasi88@0d4e171415cad7ac19ae4ff0dcf8cdcfd825947b": [
   "CMakeLists.txt",
   "src/file-op.cpp",
@@ -10805,23 +11552,21 @@
  ],
  "github.com/xemu-project/xemu@25e1ee2fd59a451f2ab57e825b4f8a5414220c8b": [
   "config_spec.yml",
-  "hw/xbox/eeprom_generation.c",
-  "hw/xbox/smbus_storage.c",
-  "hw/xbox/xbox.c",
-  "system/vl.c",
-  "ui/xemu-net.c",
-  "ui/xemu-settings.cc",
-  "ui/xemu-snapshots.c",
-  "ui/xemu.c",
-  "ui/xui/main-menu.cc",
-  "winpcap-loader/loader.c"
+  "system/vl.c"
  ],
  "github.com/xemu-project/xemu@26fcbe54f17e496bdf530dad9f237e74e2f943fc": [
   "hw/xbox/chihiro.c",
   "hw/xbox/xbox.c",
   "system/vl.c"
  ],
- "github.com/xemu-project/xemu@50fc538657f44704e0d1d0906bdc9ef6e435dffe": [
+ "github.com/xemu-project/xemu@478b4f496102379c7eaa7f3ec10e714a703c4300": [
+  "Makefile",
+  "hw/xbox/eeprom_generation.c",
+  "hw/xbox/smbus_storage.c",
+  "hw/xbox/xbox.c",
+  "system/vl.c"
+ ],
+ "github.com/xemu-project/xemu@71d893c980eec7db94f38442719c183faf7da805": [
   "config_spec.yml",
   "hw/xbox/chihiro/chihiro.c",
   "hw/xbox/eeprom_generation.c",
@@ -10831,6 +11576,19 @@
   "ui/libretro.c",
   "ui/xemu-net.c",
   "upstream.version",
+  "winpcap-loader/loader.c"
+ ],
+ "github.com/xemu-project/xemu@aebf21894f2b7260e736827943f7e1d8d9b041bd": [
+  "config_spec.yml",
+  "hw/xbox/eeprom_generation.c",
+  "hw/xbox/smbus_storage.c",
+  "hw/xbox/xbox.c",
+  "system/vl.c",
+  "ui/xemu-net.c",
+  "ui/xemu-settings.cc",
+  "ui/xemu-snapshots.c",
+  "ui/xemu.c",
+  "ui/xui/main-menu.cc",
   "winpcap-loader/loader.c"
  ],
  "github.com/xenia-canary/xenia-canary@2372a54105d9d598ab5bc7ba94a72ef1bea4b271": [],
@@ -10928,6 +11686,9 @@
   "gngeo/src/roms.c",
   "gngeo/src/roms.h",
   "gngeo/src/unzip.c"
+ ],
+ "github.com/ymir-emu/Ymir@0159aa261db3922ef5a583f9f7ef29d25a7c975b": [
+  "CMakeLists.txt"
  ],
  "github.com/ymir-emu/Ymir@8174cbbeea4070654841cdd4604361b3eee8fdd1": [
   ".github/workflows/build.yaml",
@@ -11149,7 +11910,7 @@
   "pcsx2/gui/AppGameDatabase.cpp",
   "pcsx2/ps2/BiosTools.cpp"
  ],
- "gitlab.com/recalbox/packages/recalbox-cores/libretro-eightyone@39ea0cc26453f4026458cfff62f10223a6bb1724": [
+ "gitlab.com/recalbox/packages/recalbox-cores/libretro-eightyone@6f7d48079b3c15f0806868c0ea6dcdb43986940b": [
   "81/Source/Spectrum/spec48.cpp",
   "81/Source/zx81/snap.cpp",
   "81/Source/zx81config.cpp",

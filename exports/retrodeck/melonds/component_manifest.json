@@ -54,12 +54,6 @@
         "system": "nds",
         "description": "Nintendo DSi firmware",
         "required": "Required"
-      },
-      {
-        "filename": "firmware.bin",
-        "system": "nds",
-        "description": "NDS firmware image",
-        "paths": "$bios_path/SkyEmu"
       }
     ]
   }

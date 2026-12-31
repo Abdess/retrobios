@@ -1,16 +1,16 @@
 {
   "platform": "romm",
   "originals": {
-    "known_bios_files.json": "https://raw.githubusercontent.com/rommapp/romm/5.4.1/backend/models/fixtures/known_bios_files.json"
+    "known_bios_files.json": "https://raw.githubusercontent.com/rommapp/romm/5.5.2/backend/models/fixtures/known_bios_files.json"
   },
   "files": [
     "known_bios_files.json"
   ],
-  "summary": "374 kept, 94 files added, 1 hash updated to the emulator source",
+  "summary": "377 kept, 95 files added, 1 hash updated to the emulator source",
   "counts": {
-    "kept": 374,
-    "added": 94,
-    "not_added": 342,
+    "kept": 377,
+    "added": 95,
+    "not_added": 356,
     "not_kept": 0,
     "hash_updated": 1,
     "required_aligned": 0,
@@ -466,6 +466,20 @@
         "md5": "81bbe60ba7a3d1cea1d48c14cbcc647b",
         "crc32": "2f53b852",
         "size": 524288
+      }
+    },
+    {
+      "kind": "added",
+      "system": "psp",
+      "name": "ppge_atlas.meta",
+      "destination": "PPSSPP/ppge_atlas.meta",
+      "field": null,
+      "old": null,
+      "new": {
+        "sha1": "ab398f667d6fd778859307c105fe16388b8fdf63",
+        "md5": "d12355c54e3cce0e9145ac1fa104fb17",
+        "crc32": "73388d81",
+        "size": 50242
       }
     },
     {
@@ -1355,7 +1369,7 @@
   "hashes_cleared": [],
   "required_aligned": 0,
   "withheld": [],
-  "found_by_content": 4,
+  "found_by_content": 2,
   "unattributed": [
     "microsoft-msx/msx.zip"
   ],
@@ -1668,17 +1682,6 @@
       "cores_examined": [
         "clk",
         "fbneo"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "tg16",
-      "name": "gecard.pce",
-      "destination": "tg16/gecard.pce",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "beetle_pce"
       ],
       "unresolved_cores": []
     },
@@ -2446,6 +2449,17 @@
     },
     {
       "system": "neo-geo-cd",
+      "name": "000-lo.lo",
+      "destination": "neo-geo-cd/000-lo.lo",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "fbneo"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "neo-geo-cd",
       "name": "front-sp1.bin",
       "destination": "neo-geo-cd/front-sp1.bin",
       "verdict": "candidate",
@@ -2529,6 +2543,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2541,6 +2556,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2553,6 +2569,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2565,6 +2582,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2577,6 +2595,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2589,6 +2608,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2601,6 +2621,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2613,6 +2634,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2625,6 +2647,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2637,6 +2660,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2649,6 +2673,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -2661,6 +2686,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_psx",
+        "fbneo",
         "pcsx_rearmed"
       ],
       "unresolved_cores": []
@@ -3261,6 +3287,19 @@
       "system": "ps2",
       "name": "ps2-0190a-20040329.bin",
       "destination": "ps2/ps2-0190a-20040329.bin",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "lrps2",
+        "pcsx2",
+        "play"
+      ],
+      "unresolved_cores": []
+    },
+    {
+      "system": "ps2",
+      "name": "ps2-0200a-20040614.bin",
+      "destination": "ps2/ps2-0200a-20040614.bin",
       "verdict": "candidate",
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [

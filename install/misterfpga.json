@@ -6,8 +6,8 @@
   "slot_fields": true,
   "platform": "misterfpga",
   "display_name": "MiSTer FPGA",
-  "version": "2026-11-04",
-  "generated": "2026-11-24T09:06:59Z",
+  "version": "2026-12-30",
+  "generated": "2026-12-31T03:39:19Z",
   "base_destination": "games",
   "detect": [
     {
@@ -18,29 +18,116 @@
     }
   ],
   "standalone_copies": [],
-  "total_files": 88,
-  "total_size": 30545097,
-  "pack_files": 90,
-  "pack_size": 30545097,
+  "total_files": 207,
+  "total_size": 91181580,
+  "pack_files": 209,
+  "pack_size": 91181580,
   "total_omitted": 0,
   "omitted_files": [],
   "core_names": {},
   "system_cores": {},
   "system_names": {
+    "apple-macintosh": [
+      "MACPLUS"
+    ],
+    "apple-macintosh-ii": [
+      "MACII"
+    ],
+    "apple-macintosh-iici": [
+      "MACIICI"
+    ],
+    "apple-macintosh-iicx": [
+      "MACIICX"
+    ],
+    "apple-macintosh-iisi": [
+      "MACIISI"
+    ],
+    "apple-macintosh-iivx": [
+      "MacIIvx"
+    ],
+    "apple-macintosh-lc": [
+      "MacLC"
+    ],
+    "apple-macintosh-lc-475": [
+      "MacLC475"
+    ],
+    "apple-macintosh-portable": [
+      "MacPortable"
+    ],
+    "apple-macintosh-quadra-800": [
+      "MacQuadra800"
+    ],
+    "apple-macintosh-se-30": [
+      "MACSE30"
+    ],
+    "apple-macintosh-twiggy": [
+      "MacTwiggy"
+    ],
+    "apple-pippin": [
+      "Pippin"
+    ],
+    "apple-power-macintosh": [
+      "MacPPC7300"
+    ],
     "atari-jaguar": [
       "Jaguar"
     ],
     "bally-astrocade": [
       "Astrocade"
     ],
+    "be-bebox": [
+      "BeBox"
+    ],
+    "coco": [
+      "CoCo2"
+    ],
+    "dynalogic-hyperion": [
+      "Hyperion"
+    ],
     "epoch-scv": [
       "SCV"
+    ],
+    "exelvision-exl100": [
+      "EXL100"
+    ],
+    "fmtowns": [
+      "Marty"
+    ],
+    "hitachi-basic-master-level-3": [
+      "BasicMasterL3"
+    ],
+    "hp-9000-385": [
+      "HP9K385"
+    ],
+    "hp-9000-425": [
+      "HP9K425"
+    ],
+    "hp-9000-715": [
+      "HP9K715"
+    ],
+    "ibm-pc": [
+      "Pentium-PC"
+    ],
+    "ibm-rs-6000-7248": [
+      "IBMRS6K7248"
     ],
     "mattel-intellivision": [
       "Intellivision"
     ],
+    "memotech-mtx512": [
+      "MTX512"
+    ],
+    "micronique-hector": [
+      "Hector"
+    ],
     "microsoft-msx": [
       "MSX1"
+    ],
+    "myarc-geneve-9640": [
+      "Geneve"
+    ],
+    "mz2500": [
+      "SharpMZ2500"
     ],
     "nec-pc-88": [
       "PC8801"
@@ -69,14 +156,38 @@
     "nintendo-snes": [
       "SNES"
     ],
+    "osborne-1": [
+      "Osborne"
+    ],
+    "pc60": [
+      "PC6001"
+    ],
+    "pc80": [
+      "PC8001"
+    ],
     "philips-cdi": [
       "CD-i"
+    ],
+    "philips-vg5k": [
+      "VG5000"
+    ],
+    "rca-cosmac-vip": [
+      "COSMAC-VIP"
+    ],
+    "rca-studio-ii": [
+      "Studio-II"
     ],
     "sega-mega-cd": [
       "MegaCD"
     ],
     "sega-saturn": [
       "Saturn"
+    ],
+    "silicon-graphics-indy": [
+      "SGIIndy"
+    ],
+    "silicon-graphics-iris-4d": [
+      "IRIS4D"
     ],
     "snk-neogeo": [
       "NEOGEO"
@@ -87,33 +198,83 @@
     "sony-playstation": [
       "PSX"
     ],
+    "spectravideo": [
+      "SVI328"
+    ],
+    "supracan": [
+      "SuperAcan"
+    ],
     "ti99": [
       "TI-99_4A"
     ],
     "tiger-game-com": [
       "GameCom"
+    ],
+    "toshiba-pasopia-7": [
+      "Pasopia7"
+    ],
+    "vm-labs-nuon": [
+      "NUON"
+    ],
+    "vtech-laser-500": [
+      "Laser500"
+    ],
+    "yamaha-dx7": [
+      "DX7"
     ]
   },
   "system_titles": {
     "3do": "3DO",
     "apple-iigs": "Apple IIGS",
+    "apple-macintosh": "Apple Macintosh",
+    "apple-macintosh-ii": "Apple Macintosh II",
+    "apple-macintosh-iici": "Apple Macintosh IIci",
+    "apple-macintosh-iicx": "Apple Macintosh IIcx",
+    "apple-macintosh-iisi": "Apple Macintosh IIsi",
+    "apple-macintosh-iivx": "Apple Macintosh IIvx",
+    "apple-macintosh-lc": "Apple Macintosh LC",
+    "apple-macintosh-lc-475": "Apple Macintosh LC 475",
+    "apple-macintosh-portable": "Apple Macintosh Portable",
+    "apple-macintosh-quadra-800": "Apple Macintosh Quadra 800",
+    "apple-macintosh-se-30": "Apple Macintosh SE/30",
+    "apple-macintosh-twiggy": "Apple Macintosh Twiggy prototype",
+    "apple-pippin": "Apple Pippin",
+    "apple-power-macintosh": "Apple Power Macintosh",
     "atari-jaguar": "Atari Jaguar",
     "atari-lynx": "Atari Lynx",
     "bally-astrocade": "Bally Astrocade",
+    "be-bebox": "BeBox",
     "casio-pv2000": "Casio PV-2000",
+    "coco": "Tandy CoCo",
     "coco3": "Tandy Color Computer 3",
     "creativision": "VTech CreatiVision",
+    "dec-alphastation-200": "DEC AlphaStation 200",
+    "dynalogic-hyperion": "Dynalogic Hyperion",
     "epoch-scv": "Epoch Super Cassette Vision",
+    "exelvision-exl100": "Exelvision EXL 100",
     "fm-7": "Fujitsu FM-7",
+    "fmtowns": "Fujitsu FM Towns",
     "gamate": "Bit Corporation Gamate",
     "gameking": "TimeTop GameKing",
+    "hitachi-basic-master-level-3": "Hitachi Basic Master Level 3",
+    "hp-9000-385": "Hewlett-Packard HP 9000 385",
+    "hp-9000-425": "Hewlett-Packard HP 9000 425",
+    "hp-9000-715": "Hewlett-Packard HP 9000 715",
+    "ibm-pc": "IBM PC",
+    "ibm-rs-6000-7248": "IBM RS-6000 7248",
     "interact": "Interact Home Computer",
     "loopy": "Casio Loopy",
-    "marty": "Fujitsu FM Towns Marty",
     "mattel-intellivision": "Mattel Intellivision",
+    "memotech-mtx512": "Memotech MTX512",
+    "micronique-hector": "Micronique Hector",
     "microsoft-msx": "Microsoft MSX",
+    "myarc-geneve-9640": "Myarc Geneve 9640",
+    "mz2500": "Sharp MZ-2500",
     "nec-pc-88": "NEC PC-88",
     "nec-pc-engine-cd": "NEC PC Engine CD",
+    "next": "NeXT Computer",
+    "next-color": "NeXT Color",
+    "ngage": "Nokia N-Gage",
     "ngpc": "SNK Neo Geo Pocket Color",
     "nintendo-64": "Nintendo 64",
     "nintendo-gb": "Nintendo Game Boy",
@@ -122,21 +283,40 @@
     "nintendo-pokemon-mini": "Nintendo Pokemon Mini",
     "nintendo-sgb": "Nintendo Super Game Boy",
     "nintendo-snes": "Nintendo SNES",
+    "osborne-1": "Osborne 1",
+    "p2000t": "Philips P2000T",
+    "pc60": "NEC PC-6001",
+    "pc80": "NEC PC-8001",
+    "pcfx": "NEC PC-FX",
     "philips-cdi": "Philips CD-i",
+    "philips-vg5k": "Philips VG 5000",
     "pocket-challenge-v2": "Benesse Pocket Challenge V2",
+    "rca-cosmac-vip": "RCA COSMAC VIP",
+    "rca-studio-ii": "RCA Studio II",
+    "sc3000": "Sega SC-3000",
     "sega-mega-cd": "Sega Mega CD",
     "sega-saturn": "Sega Saturn",
     "sharp-x1": "Sharp X1",
+    "silicon-graphics-indy": "Silicon Graphics Indy",
+    "silicon-graphics-iris-4d": "Silicon Graphics IRIS 4D",
     "snk-neogeo": "SNK Neo Geo",
     "snk-neogeo-cd": "SNK Neo Geo CD",
     "sony-playstation": "Sony PlayStation",
-    "studio-ii": "RCA Studio II",
-    "superacan": "Funtech Super A'Can",
+    "sony-smc-777": "Sony SMC-777",
+    "spectravideo": "Spectravideo",
+    "sun-2": "Sun-2",
+    "sun-3": "Sun-3",
+    "sun-sparcstation": "Sun SPARCstation",
+    "supracan": "Funtech Super A'Can",
     "ti99": "Texas Instruments TI-99",
     "tiger-game-com": "Tiger Game.com",
+    "toshiba-pasopia-7": "Toshiba Pasopia 7",
     "videobrain": "Umtech VideoBrain",
+    "vm-labs-nuon": "VM Labs NUON",
+    "vtech-laser-500": "VTech Laser 500",
     "wonderswan": "Bandai WonderSwan",
-    "wonderswan-color": "Bandai WonderSwan Color"
+    "wonderswan-color": "Bandai WonderSwan Color",
+    "yamaha-dx7": "Yamaha DX7"
   },
   "files": [
     {
@@ -184,6 +364,378 @@
       "cores": null,
       "systems": [
         "apple-iigs"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACPLUS/boot0.rom",
+      "sha1": "7d2f808a045aa3a1b242764f0e2c7d13e288bf1f",
+      "sha256": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "size": 131072,
+      "repo_path": "bios/Apple/Macintosh/macplus.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACPLUS/boot1.rom",
+      "sha1": "58532b7d0d49659fd5228ac334a1b094f0241968",
+      "sha256": "0dea05180e66fddb5f5577c89418de31b97e2d9dc6affe84871b031df8245487",
+      "size": 262144,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MACPLUS/boot1.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACPLUS/boot2.rom",
+      "sha1": "5b1ced181b74cecd3834c49c2a4aa1d7ffe944d7",
+      "sha256": "fe6a1ceff5b3eefe32f20efea967cdf8cd4cada291ede040600e7f6c9e2dfc0e",
+      "size": 65536,
+      "repo_path": "bios/Apple/Macintosh/mac512k.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACPLUS/boot3.rom",
+      "sha1": "d3670a90273d12e53d86d1228c068cb660b8c9d1",
+      "sha256": "bb0cb4786e2e004b701dda9bec475598bc82a4f27eb7b11e6b78dfcee1434f71",
+      "size": 262144,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MACPLUS/boot3.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACII/boot0.rom",
+      "sha1": "753b94351d94c369616c2c87b19d568dc5e2764e",
+      "sha256": "79fae48e2d5cfde68520e46616503963f8c16430903f410514b62c1379af20cb",
+      "size": 262144,
+      "repo_path": "bios/Apple/Macintosh II/MacIIx.ROM",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACII/boot2.rom",
+      "sha1": "4a35a44605073ae6076a0292e2056ee4d938d1bd",
+      "sha256": "22466ae8e4c11509dcc862e85c65239efcc780d23eda9fd4c69bb8041cb1318e",
+      "size": 1024,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACII/boot2.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACII/boot3.rom",
+      "sha1": "abe85d8a882bb2b8187a28bd6707fc2f5d77eedd",
+      "sha256": "02261d5b8739352ead945de0fdccd3a364890fb67d75eb5449e4bd19e18c06fc",
+      "size": 4096,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACII/boot3.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIICI/boot0.rom",
+      "sha1": "b54f9d2ed16b63c49ed55adbe4685ebe73eb6e80",
+      "sha256": "0419966cfd7445680c0dd6ca78e8b1f4bc212e75caf56f4a5f523afa576ad3f2",
+      "size": 524288,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACIICI/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iici"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIICI/boot2.rom",
+      "sha1": "4a35a44605073ae6076a0292e2056ee4d938d1bd",
+      "sha256": "22466ae8e4c11509dcc862e85c65239efcc780d23eda9fd4c69bb8041cb1318e",
+      "size": 1024,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACII/boot2.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iici"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIICX/boot0.rom",
+      "sha1": "753b94351d94c369616c2c87b19d568dc5e2764e",
+      "sha256": "79fae48e2d5cfde68520e46616503963f8c16430903f410514b62c1379af20cb",
+      "size": 262144,
+      "repo_path": "bios/Apple/Macintosh II/MacIIx.ROM",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iicx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIICX/boot1.rom",
+      "sha1": "584201cc67d9452b2488f7aaaf91619ed8ce8f03",
+      "sha256": "8af892fd7fff89c2151bb3027f3dc61e531f24e4adb0e3face95c90daece4409",
+      "size": 8192,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACIICX/boot1.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iicx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIICX/boot2.rom",
+      "sha1": "4a35a44605073ae6076a0292e2056ee4d938d1bd",
+      "sha256": "22466ae8e4c11509dcc862e85c65239efcc780d23eda9fd4c69bb8041cb1318e",
+      "size": 1024,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACII/boot2.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iicx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIICX/boot3.rom",
+      "sha1": "abe85d8a882bb2b8187a28bd6707fc2f5d77eedd",
+      "sha256": "02261d5b8739352ead945de0fdccd3a364890fb67d75eb5449e4bd19e18c06fc",
+      "size": 4096,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACII/boot3.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iicx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIISI/boot0.rom",
+      "sha1": "f923de4125aae810796527ff6e25364cf1d54eec",
+      "sha256": "b8b04d1478a609de89dd62e51165cc7ca5757f6f881e9770621d09af82890feb",
+      "size": 524288,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACIISI/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iisi"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACIISI/boot2.rom",
+      "sha1": "540e752b7da521f1bdb16e0ad7c5f46ddc92d4e9",
+      "sha256": "e02ae917464691e62b957785f534af9cf57d8fead1dcd3106a5393241aad6463",
+      "size": 4352,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACIISI/boot2.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iisi"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacIIvx/boot0.rom",
+      "sha1": "560ce203d65178657ad09d03f532f86fa512bb40",
+      "sha256": "4ca9c4a7c782ae50ae09ca95b6af1e7c08ce3f8ddfea1a006d3c4ccb45ac51af",
+      "size": 1048576,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MacIIvx/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iivx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacIIvx/boot1.rom",
+      "sha1": "4d3c0632711b7b31c8e0c5cfdd7ec1904f178336",
+      "sha256": "e2e763a6b432c9196f619a9f90107726ab1a84a1d54242fe5f5182bf3c97b238",
+      "size": 32768,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MacIIvx/boot1.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iivx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacIIvx/boot2.rom",
+      "sha1": "8b0dae3ec66cdddbf71567365d2c462688aeb571",
+      "sha256": "77f5fb2baaca55a5921423b041e60257a864d79d734872991fa607fa33784d88",
+      "size": 4352,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MacIIvx/boot2.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-iivx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacLC/boot0.rom",
+      "sha1": "67c70e03563ed8880ffd067d8c385e19efde2cc6",
+      "sha256": "4d22259f393559c45e4dc447e708b5488b8f701ca59c76fb635951cc495f0850",
+      "size": 524288,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MacLC/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-lc"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacLC475/boot0.rom",
+      "sha1": "1d833125adf553a50f5994746c2c01aa5a1dbbf2",
+      "sha256": "9c758473a523ffe40ed0d20d27ff37216ed2df064335d7da815a89cff5607b34",
+      "size": 1048576,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MacLC475/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-lc-475"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacPortable/boot0.rom",
+      "sha1": "79b468b33fc53f11e87e2e4b195aac981bf0c0a6",
+      "sha256": "3de29198fc61859ed6146dae0b84cec6c980045f4e3efd64a683aab4db8e04a4",
+      "size": 262144,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MacPortable/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-portable"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacPortable/boot1.rom",
+      "sha1": "7f3acf40b1f63612de2314a2e9fcfeafca0711fc",
+      "sha256": "62558d5faae58e1d6642a8b046f5ec432fe99073e018ac46597ec024b773b6a8",
+      "size": 262144,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MacPortable/boot1.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-portable"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacPortable/boot2.rom",
+      "sha1": "29d2fca7426c31f2b9334832ed3d257974a61bb1",
+      "sha256": "0f9911ab33a62a2831d683d9648059bd7ad59c455b59dcd214c610ce16eebd57",
+      "size": 6144,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MacPortable/boot2.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-portable"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacQuadra800/boot0.rom",
+      "sha1": "031f13bfd726a70cfe4c73c5967861bc77297a79",
+      "sha256": "7d9cb8c3bae0e26171adf9f24bedf10bf6371ae3c9bdbcdfd3b94e5350099fb6",
+      "size": 1048576,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MacQuadra800/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-quadra-800"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACSE30/boot0.rom",
+      "sha1": "753b94351d94c369616c2c87b19d568dc5e2764e",
+      "sha256": "79fae48e2d5cfde68520e46616503963f8c16430903f410514b62c1379af20cb",
+      "size": 262144,
+      "repo_path": "bios/Apple/Macintosh II/MacIIx.ROM",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-se-30"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACSE30/boot1.rom",
+      "sha1": "584201cc67d9452b2488f7aaaf91619ed8ce8f03",
+      "sha256": "8af892fd7fff89c2151bb3027f3dc61e531f24e4adb0e3face95c90daece4409",
+      "size": 8192,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACIICX/boot1.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-se-30"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACSE30/boot2.rom",
+      "sha1": "4a35a44605073ae6076a0292e2056ee4d938d1bd",
+      "sha256": "22466ae8e4c11509dcc862e85c65239efcc780d23eda9fd4c69bb8041cb1318e",
+      "size": 1024,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACII/boot2.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-se-30"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MACSE30/boot3.rom",
+      "sha1": "abe85d8a882bb2b8187a28bd6707fc2f5d77eedd",
+      "sha256": "02261d5b8739352ead945de0fdccd3a364890fb67d75eb5449e4bd19e18c06fc",
+      "size": 4096,
+      "repo_path": "bios/Apple/Macintosh II/MiSTer/MACII/boot3.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-se-30"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacTwiggy/boot0.rom",
+      "sha1": "f868c09ca70383a69751c37a5a3110a9597462a4",
+      "sha256": "c1ac5eff09c83156ba6cbf498e1d940db17854f75ad43e63a9f4d536654421a2",
+      "size": 65536,
+      "repo_path": "bios/Apple/Macintosh/MiSTer/MacTwiggy/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-macintosh-twiggy"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Pippin/boot.rom",
+      "sha1": "8e512af6e34dd823f3defec77d43ecbff1ecad54",
+      "sha256": "4e13dbbc5d9cc3e2169e52257a876bc60788fba262b7462347b3e7340b527365",
+      "size": 4194304,
+      "repo_path": "bios/Apple/Pippin/boot.rom",
+      "cores": null,
+      "systems": [
+        "apple-pippin"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MacPPC7300/boot0.rom",
+      "sha1": "135532da4beaf1f9cdae202ec146660d9bcb0eba",
+      "sha256": "6cedf1c52666f1f040ec7a78b68c3022d297d253fd488ca08b9688fd529c3aa0",
+      "size": 4194304,
+      "repo_path": "bios/Apple/Power Macintosh/MiSTer/MacPPC7300/boot0.rom",
+      "cores": null,
+      "systems": [
+        "apple-power-macintosh"
       ],
       "truth": false
     },
@@ -248,6 +800,18 @@
       "truth": false
     },
     {
+      "dest": "BeBox/boot.rom",
+      "sha1": "0c8a728184b60e9abb5f9344d184054446b3b001",
+      "sha256": "5939c456fec941bddd246e961cd9e61a80bdf4dae29b4340764401aebcfffd7c",
+      "size": 393557,
+      "repo_path": "bios/Be/BeBox/boot.rom",
+      "cores": null,
+      "systems": [
+        "be-bebox"
+      ],
+      "truth": false
+    },
+    {
       "dest": "Casio_PV-2000/boot0.rom",
       "sha1": "94b5f54dd7bce321e377fdaaf592acd3870cf621",
       "sha256": "2587d206eb63917848ea30e14232448ed4f873c6796a22e2bf6543b01f46308e",
@@ -256,6 +820,54 @@
       "cores": null,
       "systems": [
         "casio-pv2000"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "CoCo2/boot0.rom",
+      "sha1": "91815752594d7169c0d2d6504cfa214027a57ffd",
+      "sha256": "afae43f3dd5650f656f5a0dfeccc5bf3278b923560eab8ab6fe51284d83496a7",
+      "size": 16384,
+      "repo_path": "bios/Tandy/CoCo/boot0.rom",
+      "cores": null,
+      "systems": [
+        "coco"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "CoCo2/boot1.rom",
+      "sha1": "f2dab125673e653995a83bf6b793e3390ec7f65a",
+      "sha256": "fc0e900bfec6b52f0f80ba1e65a4712808d2a411b5b00496639ef1a2152351f1",
+      "size": 16384,
+      "repo_path": "bios/Dragon/Dragon/d32.rom",
+      "cores": null,
+      "systems": [
+        "coco"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "CoCo2/boot2.rom",
+      "sha1": "d7785bd971172501bac87273e91a91b202d4dcbb",
+      "sha256": "5286bf548c88f8d6aeec5d352874e4edb62e445f2d6c4a5fbd3dc61b171544c2",
+      "size": 32768,
+      "repo_path": "bios/Tandy/CoCo/boot2.rom",
+      "cores": null,
+      "systems": [
+        "coco"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "CoCo2/boot3.rom",
+      "sha1": "8e066f14b433688d6205c6a666d5d7fcfb11d77d",
+      "sha256": "3bc24b71b0a3b691761dbd6d91d2bdf79f259941c24d9ef3456bfdb5f1586821",
+      "size": 24576,
+      "repo_path": "bios/Tandy/CoCo/boot3.rom",
+      "cores": null,
+      "systems": [
+        "coco"
       ],
       "truth": false
     },
@@ -308,6 +920,42 @@
       "truth": false
     },
     {
+      "dest": "DECAlphaStation200/boot0.rom",
+      "sha1": "a64e7164081246e3666df2bf72169c30ef86a51d",
+      "sha256": "0713b8149511c2cf06df679d6413e9b1b148dd4077ab2eeb1e6c84cbedc9db73",
+      "size": 1048576,
+      "repo_path": "bios/DEC/AlphaStation 200/boot0.rom",
+      "cores": null,
+      "systems": [
+        "dec-alphastation-200"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "DECAlphaStation200/boot1.rom",
+      "sha1": "a44b57d619f0af745155b08960c21f151630604a",
+      "sha256": "c8ae6dbf055484742a95c46bddb0d5e962fcff051fd9b963217ce903b0aa7003",
+      "size": 65536,
+      "repo_path": "bios/DEC/AlphaStation 200/boot1.rom",
+      "cores": null,
+      "systems": [
+        "dec-alphastation-200"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Hyperion/boot.rom",
+      "sha1": "872e3710bba8692ebdb03d3b7894d488c053a6ca",
+      "sha256": "3140b0d7de2a8eda6bc622b945f73a801b34ca2bf05f4c108ef131796ccb5d68",
+      "size": 20480,
+      "repo_path": "bios/Dynalogic/Hyperion/boot.rom",
+      "cores": null,
+      "systems": [
+        "dynalogic-hyperion"
+      ],
+      "truth": false
+    },
+    {
       "dest": "SCV/boot.rom",
       "sha1": "e5808cb1f96b39a0d52d67de79a626072f80ef12",
       "sha256": "25c7ff2d735d1ae895af9262f31e083c5c1bd99a8f31b5b378dfbc0f166ec97f",
@@ -316,6 +964,30 @@
       "cores": null,
       "systems": [
         "epoch-scv"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "EXL100/boot.rom",
+      "sha1": "44f6b248eabea2e13a940ac798e0dc82ec6033c0",
+      "sha256": "01448f1201c4f334a6026746a353c66bc9bf7dcdfdfb96dc9e2e16758373035f",
+      "size": 144896,
+      "repo_path": "bios/Exelvision/EXL 100/boot.rom",
+      "cores": null,
+      "systems": [
+        "exelvision-exl100"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "EXL100/boot2.vhd",
+      "sha1": "897256b6709e1a4da9daba92b6bde39ccfccd8c1",
+      "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+      "size": 16384,
+      "repo_path": "bios/Exelvision/EXL 100/boot2.vhd",
+      "cores": null,
+      "systems": [
+        "exelvision-exl100"
       ],
       "truth": false
     },
@@ -333,13 +1005,37 @@
     },
     {
       "dest": "FM-7/boot1.rom",
-      "sha1": "9b88c30fb518f96821e47ac1d4d2b5af3bdfa19a",
-      "sha256": "0a8ee964ac43d80805e4c6081d742bf63f0731691f82b885f9b9cd64eb8f4616",
-      "size": 131072,
+      "sha1": "4b83eee68a785290eaa9f6ba05a9c403d01a4479",
+      "sha256": "a351611afb14c22207a0eafc633252a9e89d4f15d33e21c251fc95bebbadd80c",
+      "size": 196608,
       "repo_path": "bios/Fujitsu/FM-7/boot1.rom",
       "cores": null,
       "systems": [
         "fm-7"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Marty/mrom.m36",
+      "sha1": "ee44bb11ce65086e9a982a375d23b3a50e9c4517",
+      "sha256": "2cd7466183ba965259df35ff078b7b057a99086feea0050ddf87aebc6932f429",
+      "size": 2097152,
+      "repo_path": "bios/Fujitsu/FM Towns/mrom.m36",
+      "cores": null,
+      "systems": [
+        "fmtowns"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Marty/mrom.m37",
+      "sha1": "0f2ccf38a5e1b8d96251d66b61a953a3617546b4",
+      "sha256": "10fc6d984d0a440c3410d805f4bea247fb5dd5a509befff481164923f883797d",
+      "size": 2097152,
+      "repo_path": "bios/Fujitsu/FM Towns/mrom.m37",
+      "cores": null,
+      "systems": [
+        "fmtowns"
       ],
       "truth": false
     },
@@ -364,6 +1060,186 @@
       "cores": null,
       "systems": [
         "gameking"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "BasicMasterL3/boot0.rom",
+      "sha1": "49fbfae9f4f459bb79d01d6063df0f8f799f63d0",
+      "sha256": "e7f8ca13e5aa71dc167105be937a529f90e3d0f149bf4ce8288cf4cc260ef53f",
+      "size": 163840,
+      "repo_path": "bios/Hitachi/Basic Master Level 3/boot0.rom",
+      "cores": null,
+      "systems": [
+        "hitachi-basic-master-level-3"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K385/boot0.rom",
+      "sha1": "4c0a3929e45202a2689e353657e5c4b58ff9a1fd",
+      "sha256": "96c21ca63bc60f65d2ab0057b5f39cc12a36bfe74d23ede532a31ccf5f8d746b",
+      "size": 131072,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 385/boot0.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-385"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K385/boot1.rom",
+      "sha1": "d6b23a34850f24525ca5fb36de3deb91196d2dc5",
+      "sha256": "da1739c2f646c06792ad7d32219e2c39544d2cf9f67f5cb82b8f6041aa17ba87",
+      "size": 32768,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 385/boot1.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-385"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K385/boot2.rom",
+      "sha1": "90849a10bdb8c6e38e73ce027c9c0ad8b3956b1b",
+      "sha256": "79235a1d1d50cac81d14b44ac99302b3cb3e28b6a12b8cc54c24a04150fdec81",
+      "size": 2048,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 385/boot2.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-385"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K425/boot0.rom",
+      "sha1": "5cc408cbba95113358ad2750d226c0d5dc351e17",
+      "sha256": "df567dd46d722a52daa4fe9777bc5a1f2378033af14a273a5f2f4c0badc7bb5a",
+      "size": 262144,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 425/boot0.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-425"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K425/boot1.rom",
+      "sha1": "d601deaefaba422a7e309ba08b2e3f882c79db12",
+      "sha256": "63862bd95ef99ae3875dc4ffbc71c8b91f15d1ee15b09d709ca97df6f725b630",
+      "size": 32768,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 425/boot1.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-425"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K425/boot2.rom",
+      "sha1": "90849a10bdb8c6e38e73ce027c9c0ad8b3956b1b",
+      "sha256": "79235a1d1d50cac81d14b44ac99302b3cb3e28b6a12b8cc54c24a04150fdec81",
+      "size": 2048,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 385/boot2.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-425"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K425/boot3.rom",
+      "sha1": "30cc4cd014488b0e9942e6ac77eb3e9a892cf1d9",
+      "sha256": "841c379d682bb4d7f1acffa75947fbf270fcbe8a79d697a8b566bf5623086fb3",
+      "size": 2048,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 425/boot3.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-425"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "HP9K715/boot.rom",
+      "sha1": "bb2407584be1893ca81aa3ec46819b29cf59ce4a",
+      "sha256": "9f3b45fa74e81016cfc93b64ecd08929d55b7e3456797b1830b501b7003ecac7",
+      "size": 258728,
+      "repo_path": "bios/Hewlett-Packard/HP 9000 715/boot.rom",
+      "cores": null,
+      "systems": [
+        "hp-9000-715"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Pentium-PC/boot0.rom",
+      "sha1": "0aedd4fec22fe5a3167c3011fc4b28422c7dbe42",
+      "sha256": "edc4ee3ef668ebaea50bfa37ea104a3133b6d5b506a35e9d4d726acede28e52b",
+      "size": 262144,
+      "repo_path": "bios/IBM/PC Compatible/MiSTer/Pentium-PC/boot0.rom",
+      "cores": null,
+      "systems": [
+        "ibm-pc"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Pentium-PC/boot1.rom",
+      "sha1": "00c97e1f6c7960363714ea5ca37a7f03e2983ade",
+      "sha256": "7f2e948b4ada1f1d9d0293efb475fa571f9e56499031a8f94892533f5674f853",
+      "size": 65536,
+      "repo_path": "bios/IBM/PC Compatible/MiSTer/Pentium-PC/boot1.rom",
+      "cores": null,
+      "systems": [
+        "ibm-pc"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Pentium-PC/boot2.rom",
+      "sha1": "6ac3c1317c1acb83902397d7767763cca4de357a",
+      "sha256": "4e143b94f758734f594ded78f4e5115635975c16fa37fabeae0baa4938ca710e",
+      "size": 1048576,
+      "repo_path": "bios/IBM/PC/awe32.raw",
+      "cores": null,
+      "systems": [
+        "ibm-pc"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "IBMRS6K7248/7248_ARC_v2.11EC.img",
+      "sha1": "56be119ce7a0020bf4caabd099d2eae8e249305c",
+      "sha256": "f4fc3b0e16de9072daecc9c556f804ccd1ff95d75dce3f8e5f9c44a94640af09",
+      "size": 1474560,
+      "repo_path": "bios/IBM/RS-6000 7248/7248_ARC_v2.11EC.img",
+      "cores": null,
+      "systems": [
+        "ibm-rs-6000-7248"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "IBMRS6K7248/7248_SMS_v1.07.img",
+      "sha1": "e3413042fc35c3a6a7530d86f8dbb6dce6b6bd2f",
+      "sha256": "1d9d9bc8abc7593d801ed2e21daffab839d3e23376ddc18b329493897a17d549",
+      "size": 1474560,
+      "repo_path": "bios/IBM/RS-6000 7248/7248_SMS_v1.07.img",
+      "cores": null,
+      "systems": [
+        "ibm-rs-6000-7248"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "IBMRS6K7248/boot.rom",
+      "sha1": "cf1a78240402730ccf681415ed6ca69d6d75443f",
+      "sha256": "484f93d6a15978d86aaa05ca7fdeea31ddf30cda0b35063b8caefd7bed5ea51b",
+      "size": 524288,
+      "repo_path": "bios/IBM/RS-6000 7248/boot.rom",
+      "cores": null,
+      "systems": [
+        "ibm-rs-6000-7248"
       ],
       "truth": false
     },
@@ -400,30 +1276,6 @@
       "cores": null,
       "systems": [
         "loopy"
-      ],
-      "truth": false
-    },
-    {
-      "dest": "Marty/mrom.m36",
-      "sha1": "ee44bb11ce65086e9a982a375d23b3a50e9c4517",
-      "sha256": "2cd7466183ba965259df35ff078b7b057a99086feea0050ddf87aebc6932f429",
-      "size": 2097152,
-      "repo_path": "bios/Fujitsu/FM Towns/mrom.m36",
-      "cores": null,
-      "systems": [
-        "marty"
-      ],
-      "truth": false
-    },
-    {
-      "dest": "Marty/mrom.m37",
-      "sha1": "0f2ccf38a5e1b8d96251d66b61a953a3617546b4",
-      "sha256": "10fc6d984d0a440c3410d805f4bea247fb5dd5a509befff481164923f883797d",
-      "size": 2097152,
-      "repo_path": "bios/Fujitsu/FM Towns/mrom.m37",
-      "cores": null,
-      "systems": [
-        "marty"
       ],
       "truth": false
     },
@@ -476,6 +1328,66 @@
       "truth": false
     },
     {
+      "dest": "MTX512/boot.rom",
+      "sha1": "3804503a58f0bcdea96bb6488833782ebd03976d",
+      "sha256": "729b452f486822ec3bbc6bf1c59ef36f33c136680ece4b7ec7020aecfd8d9fab",
+      "size": 8192,
+      "repo_path": "bios/Memotech/MTX512/boot.rom",
+      "cores": null,
+      "systems": [
+        "memotech-mtx512"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MTX512/boot1.rom",
+      "sha1": "c49782a82a7f068c1195cd967882ba9edd546eaf",
+      "sha256": "9a7858409be64d21068800e6dd4971a30f09b96ccd68671c5eda6b5a201c3ec9",
+      "size": 8192,
+      "repo_path": "bios/Memotech/MTX512/boot1.rom",
+      "cores": null,
+      "systems": [
+        "memotech-mtx512"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MTX512/boot2.rom",
+      "sha1": "d1882c4ea61a68b1715bd634ded5603e18a99c5f",
+      "sha256": "08dbeab46d824d7439bafa85b70fbb06024d733b51017ced0b2841fe030aa49d",
+      "size": 8192,
+      "repo_path": "bios/Memotech/MTX512/boot2.rom",
+      "cores": null,
+      "systems": [
+        "memotech-mtx512"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "MTX512/boot3.rom",
+      "sha1": "e2419e5e87619ef61b1d4725e1c6a021a19c4157",
+      "sha256": "53e83a1085424dc33618bbb19bf11c198ed88f7c7b12d5bb9ed0e1483d36b3d1",
+      "size": 24576,
+      "repo_path": "bios/Memotech/MTX512/boot3.rom",
+      "cores": null,
+      "systems": [
+        "memotech-mtx512"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Hector/boot.rom",
+      "sha1": "c3946fcf233ddee936d5d8ac3531bca4c845ca8b",
+      "sha256": "701c215ac374dda192d3da0acf6f17123d503bc8e66a4c3ace210d827be4ff52",
+      "size": 163840,
+      "repo_path": "bios/Micronique/Hector/boot.rom",
+      "cores": null,
+      "systems": [
+        "micronique-hector"
+      ],
+      "truth": false
+    },
+    {
       "dest": "MSX1/boot.rom",
       "sha1": "829c00c3114f25b3dae5157c0a238b52a3ac37db",
       "sha256": "04fd77f02f652770cbb3cc6b4a594cc736d56486a106c1068965f1fe090746a5",
@@ -484,6 +1396,30 @@
       "cores": null,
       "systems": [
         "microsoft-msx"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Geneve/boot.rom",
+      "sha1": "19204dc09fbc41302e8bb92f55d9fe939a576511",
+      "sha256": "5498e75e5346f5d4c2c6c90669a73faf2899853cf3d186e49988cc2b42c0bcb3",
+      "size": 655360,
+      "repo_path": "bios/Myarc/Geneve 9640/boot.rom",
+      "cores": null,
+      "systems": [
+        "myarc-geneve-9640"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "SharpMZ2500/boot.rom",
+      "sha1": "ee91a3d45bef85af8fcc7a2a368c5fcb6454f3d9",
+      "sha256": "f1101a0cbc64ab3a9d50bf7890b35c9944fdbe4b3b2519c696eb3fdd8649b255",
+      "size": 753664,
+      "repo_path": "bios/Sharp/MZ/MiSTer/SharpMZ2500/boot.rom",
+      "cores": null,
+      "systems": [
+        "mz2500"
       ],
       "truth": false
     },
@@ -508,6 +1444,78 @@
       "cores": null,
       "systems": [
         "nec-pc-engine-cd"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "NeXT/boot1.rom",
+      "sha1": "b3534796abae238a0111299fc406a9349f7fee24",
+      "sha256": "1b753890b67095b73e104c939ddf62eca9e7d0aedde5108e3893b0ed9d8000a4",
+      "size": 131072,
+      "repo_path": "bios/NeXT/NeXT/boot1.rom",
+      "cores": null,
+      "systems": [
+        "next"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "NeXT-Color/boot0.rom",
+      "sha1": "a9bef655f26f97562de366e4a33bb462e764c929",
+      "sha256": "d6d1bb6ec22eb7e8b5ce847012e46d026fea8088bade3a997f59076b86ae4ba2",
+      "size": 131072,
+      "repo_path": "bios/NeXT/NeXT Color/boot0.rom",
+      "cores": null,
+      "systems": [
+        "next-color"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "ngage/boot0.rom",
+      "sha1": "78879c4f6c83a6fbd9c5bc30d8de6ae50db8d898",
+      "sha256": "8ae1f84ae5893a6e5d04649e684ae600b093efb432cd052458294d1db5c2ef2e",
+      "size": 16777216,
+      "repo_path": "bios/Nokia/N-Gage/MiSTer/ngage/boot0.rom",
+      "cores": null,
+      "systems": [
+        "ngage"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "ngage/boot0.vhd",
+      "sha1": "3884df98c9f85e4aea8e4f1d459f8987c156fc79",
+      "sha256": "044c4366e62ca0e83e65e2eae3426a0ee3fab5d7f9ea3423d6a7c2510563c63f",
+      "size": 4194304,
+      "repo_path": "bios/Nokia/N-Gage/MiSTer/ngage/boot0.vhd",
+      "cores": null,
+      "systems": [
+        "ngage"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "ngage/boot1.rom",
+      "sha1": "9fd6364bff02167db339e1d89ec0cade5de4e48e",
+      "sha256": "1058c15e99e363e42362282c4264db8e68776def8fdcc6e4e72ad9b0fcf4a8d1",
+      "size": 8388608,
+      "repo_path": "bios/Nokia/N-Gage/MiSTer/ngage/boot1.rom",
+      "cores": null,
+      "systems": [
+        "ngage"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "ngage/boot1.vhd",
+      "sha1": "7b078eec0b8889a6aaae60b82944f6c870ca822f",
+      "sha256": "8a836235a53a76a6e5428c41020d8133e4743b6a6b940f2fd413fcd9caabfbe7",
+      "size": 65536,
+      "repo_path": "bios/Nokia/N-Gage/MiSTer/ngage/boot1.vhd",
+      "cores": null,
+      "systems": [
+        "ngage"
       ],
       "truth": false
     },
@@ -553,6 +1561,18 @@
       "sha256": "79c81fffae934b6df251da6c3a394f52c6a0eaa07115a3b9677743e3c1335f4a",
       "size": 1984,
       "repo_path": "bios/Nintendo/Nintendo 64/boot1.rom",
+      "cores": null,
+      "systems": [
+        "nintendo-64"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "N64/boot2.rom",
+      "sha1": "a749c815e858a2487f4105022d23e7001ee6f0ec",
+      "sha256": "3a1d7f917ab310f583c1ce95b615e1497868c8e1650f11bb2b62b13ae45d2e8e",
+      "size": 1984,
+      "repo_path": "bios/Nintendo/Nintendo 64/boot2.rom",
       "cores": null,
       "systems": [
         "nintendo-64"
@@ -680,6 +1700,162 @@
       "truth": false
     },
     {
+      "dest": "Osborne/boot0.rom",
+      "sha1": "ee6a9cc9be3ddc5949d3379351c1d58a175ce9ac",
+      "sha256": "eed1ec3fe30f7fd53c206e8be0be72f69adfef1255007e7b74488f27b7904cf6",
+      "size": 4096,
+      "repo_path": "bios/Osborne/Osborne 1/boot0.rom",
+      "cores": null,
+      "systems": [
+        "osborne-1"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Osborne/boot1.rom",
+      "sha1": "b04459d377a70abc9155a5486003cb795342c801",
+      "sha256": "7c1a32f12926092efceab5541685d6345a53a8970f2f76de2f38ebf2a59fa96e",
+      "size": 2048,
+      "repo_path": "bios/Osborne/Osborne 1/boot1.rom",
+      "cores": null,
+      "systems": [
+        "osborne-1"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "P2000T/boot0.rom",
+      "sha1": "4dbb28adad30587f2ea536ba116898d459faccac",
+      "sha256": "351e0d3dcb9e39e0ed375bb0cb7debf7a6e8afcc93a3aa1f147dfdf68392dac8",
+      "size": 4096,
+      "repo_path": "bios/Philips/P2000T/boot0.rom",
+      "cores": null,
+      "systems": [
+        "p2000t"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "P2000T/boot1.rom",
+      "sha1": "fb5100436c99634a2592a10dff867f85bcff7aec",
+      "sha256": "3d3af81fda0a62341eb63378e520c71a1db8ddba6430797ff7ace047df6c9ae6",
+      "size": 16384,
+      "repo_path": "bios/Philips/P2000T/boot1.rom",
+      "cores": null,
+      "systems": [
+        "p2000t"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "P2000T/boot2.rom",
+      "sha1": "ddcc6d731066899ef725ea8620f7195e57114539",
+      "sha256": "c4e9e758628dc50deae83943fb572cd99cc665158039a9fd8d49c6c77ef4d716",
+      "size": 3072,
+      "repo_path": "bios/Philips/P2000T/boot2.rom",
+      "cores": null,
+      "systems": [
+        "p2000t"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PC6001/boot.rom",
+      "sha1": "fe60816ec62d0762e525cefe1b51bbc435800a4b",
+      "sha256": "8dac616dee2e238ff8092d010e105cad841d931901aac96790fd220de1009035",
+      "size": 22528,
+      "repo_path": "bios/NEC/PC-6001/boot.rom",
+      "cores": null,
+      "systems": [
+        "pc60"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PC6001/boot1.rom",
+      "sha1": "3b7d1b2ad71159d758de764a55a219a7d8e53742",
+      "sha256": "d4769b5a31ec51586e4451bca21d0b6b301bae626c5b73040f54b63f94ba662b",
+      "size": 98304,
+      "repo_path": "bios/NEC/PC-6001/boot1.rom",
+      "cores": null,
+      "systems": [
+        "pc60"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PC6001/boot2.rom",
+      "sha1": "dc545ce829edc75ef442ce825400a93ff1439a3d",
+      "sha256": "6cd0ddb48c966b8565c7013b820f974541ecd5c9c93704cf57ac2404894ef264",
+      "size": 98304,
+      "repo_path": "bios/NEC/PC-6001/boot2.rom",
+      "cores": null,
+      "systems": [
+        "pc60"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PC6001/boot3.rom",
+      "sha1": "ed62d2b05199585fbc0014f994dca9ee81b4dd72",
+      "sha256": "192c772775937e6523b7cb6e1a7062ef4accb2f70e94bd7871006732be087fdf",
+      "size": 147456,
+      "repo_path": "bios/NEC/PC-6001/boot3.rom",
+      "cores": null,
+      "systems": [
+        "pc60"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PC8001/boot.rom",
+      "sha1": "5898575288a32b3974586141007582d85becca4e",
+      "sha256": "8579adec30ddbdecfdaaf2a246269c8eefe10d0b655e251c8d2502e5c1045447",
+      "size": 28672,
+      "repo_path": "bios/NEC/PC-8001/boot.rom",
+      "cores": null,
+      "systems": [
+        "pc80"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PC8001/boot1.rom",
+      "sha1": "bcf1128d00dff811d1c0a374e46530031054b323",
+      "sha256": "d0db8c0502016d81522c647c57e0c5919f5e30877d3157d16c3f43b2b41f6d0a",
+      "size": 163840,
+      "repo_path": "bios/NEC/PC-8001/boot1.rom",
+      "cores": null,
+      "systems": [
+        "pc80"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PC8001/boot2.rom",
+      "sha1": "5784de46137af796cdb40d5776969f26ae64e93a",
+      "sha256": "66684e6a8dc3c18658edfca84317ad345e33c9a4fe52af7234af64a4ecf15a49",
+      "size": 262144,
+      "repo_path": "bios/NEC/PC-8001/boot2.rom",
+      "cores": null,
+      "systems": [
+        "pc80"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "PCFX/boot.rom",
+      "sha1": "915749d3908fd877f18cec22730494300c3e0203",
+      "sha256": "34496f336582cf91771a5ae3f00562448ba8cbebc30faf3405bf3718f1d601c6",
+      "size": 1048576,
+      "repo_path": "bios/NEC/PC-FX/boot.rom",
+      "cores": null,
+      "systems": [
+        "pcfx"
+      ],
+      "truth": false
+    },
+    {
       "dest": "CD-i/boot0.rom",
       "sha1": "53360a1f21ddac952e95306ced64186a3fc0b93e",
       "sha256": "fd123e66beadaf844cb220a44166ea33f9fd0d64bafb9e6399febff445429db2",
@@ -716,6 +1892,18 @@
       "truth": false
     },
     {
+      "dest": "VG5000/boot.rom",
+      "sha1": "58eccce33cc21fc17bc83921018f531b8001eda3",
+      "sha256": "15f404ae1f20ee219492d5717e4e6cbd52f8c11c449272179c77c863364927f4",
+      "size": 16384,
+      "repo_path": "bios/Philips/VG5000/boot.rom",
+      "cores": null,
+      "systems": [
+        "philips-vg5k"
+      ],
+      "truth": false
+    },
+    {
       "dest": "PocketChallengeV2/boot.rom",
       "sha1": "4015bcacea76bb0b5bbdb13c5358f7e1abb986a1",
       "sha256": "bf4480dbea1c47c8b54ce7be9382bc1006148f431fbe4277e136351fa74f635e",
@@ -736,6 +1924,150 @@
       "cores": null,
       "systems": [
         "pocket-challenge-v2"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "COSMAC-VIP/boot0.rom",
+      "sha1": "20c9bf689766c09611547db4b3c7a6911c3eb381",
+      "sha256": "9df7ea9e055b5e4c5a1429bf24c1cb318ef4052977453285424e11ca76b40987",
+      "size": 512,
+      "repo_path": "bios/RCA/COSMAC VIP/boot0.rom",
+      "cores": null,
+      "systems": [
+        "rca-cosmac-vip"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "COSMAC-VIP/boot1.rom",
+      "sha1": "8aa634c239004ff041c9adbf9144bd315ab5fc77",
+      "sha256": "699ad707fd9756c10a31c7abbd03b95e28ae04112bd097ab72a62493d358271b",
+      "size": 512,
+      "repo_path": "bios/RCA/COSMAC VIP/boot1.rom",
+      "cores": null,
+      "systems": [
+        "rca-cosmac-vip"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "COSMAC-VIP/boot2.rom",
+      "sha1": "91f126c0bedea2aa5760b15f4dc67f3eeb384f89",
+      "sha256": "a4849f62f45d604fc8b9ceac9a050358d5ca80eec1c0b2c3c55ff9d0b9013357",
+      "size": 768,
+      "repo_path": "bios/RCA/COSMAC VIP/boot2.rom",
+      "cores": null,
+      "systems": [
+        "rca-cosmac-vip"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "COSMAC-VIP/boot3.rom",
+      "sha1": "443f8706adbda72082dd756b330798491dd38152",
+      "sha256": "349cbd234d15df92101f05627d6d03f72c4039b089998c7c6c10c6644afa88c6",
+      "size": 2048,
+      "repo_path": "bios/RCA/COSMAC VIP/boot3.rom",
+      "cores": null,
+      "systems": [
+        "rca-cosmac-vip"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Studio-II/boot0.rom",
+      "sha1": "f2650dacc9daab06b9fdf0e7748e977b2907010c",
+      "sha256": "1e7ae3cd972eb39681e6c6df5f1ac6f7d86c9e59788e40d6b4c948375e9ca5f7",
+      "size": 2048,
+      "repo_path": "bios/RCA/Studio II/boot0.rom",
+      "cores": null,
+      "systems": [
+        "rca-studio-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Studio-II/boot1.rom",
+      "sha1": "18b3849dacef6f6fb498d5d6d1f4329bdb08b833",
+      "sha256": "e90cb0c5be993689a2d4fa03e664f5943967160153520d435391aaefff06da35",
+      "size": 4096,
+      "repo_path": "bios/RCA/Studio II/boot1.rom",
+      "cores": null,
+      "systems": [
+        "rca-studio-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Studio-II/boot2.rom",
+      "sha1": "4d5552345dc5d0c51769b36d20895c3bfcebeed5",
+      "sha256": "a0d6c1852fb407f86d25c802441ff15ec7fd041683c6a9ae0d23db0ca0df8c0b",
+      "size": 4096,
+      "repo_path": "bios/RCA/Studio II/boot2.rom",
+      "cores": null,
+      "systems": [
+        "rca-studio-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Studio-II/boot3.rom",
+      "sha1": "a0a8be23f70621a2bd8010b1134e8a0019075bf1",
+      "sha256": "7a95530b9be7fe487e027a5ea7ffe4a7561762cc3fc8cdc535d6f36e5f23c8a0",
+      "size": 2048,
+      "repo_path": "bios/RCA/Studio II/boot3.rom",
+      "cores": null,
+      "systems": [
+        "rca-studio-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Studio-II/chip8.bin",
+      "sha1": "64e51bd50d7016665feb97866d66dee0af1613b5",
+      "sha256": "8764ba7e02fe00489997b45ac1f15f188f726cbcd5311e252225e62eb58d6d04",
+      "size": 768,
+      "repo_path": "bios/RCA/Studio II/boot4.rom",
+      "cores": null,
+      "systems": [
+        "rca-studio-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Studio-II/openstudio2.bin",
+      "sha1": "1491a958d184d3090d109b0f03f9f84f301e440b",
+      "sha256": "36ddd9ffa17a194bd8103efb807e104a529134685502839a4f14ea4d5de648ad",
+      "size": 2048,
+      "repo_path": "bios/RCA/Studio II/openstudio2.bin",
+      "cores": null,
+      "systems": [
+        "rca-studio-ii"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "SC3000/boot0.rom",
+      "sha1": "77339a6db2593aadc638bed77b8e9bed5d9d87e3",
+      "sha256": "fac1a4367c7fc67bdfab2ecfb2c59e37283b564e04bffcdb6717478a6c613afa",
+      "size": 8192,
+      "repo_path": "bios/Sega/SF-7000/sf7000.rom",
+      "cores": null,
+      "systems": [
+        "sc3000"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "SC3000/boot1.rom",
+      "sha1": "6d7c64dd60dee4a33061d3d3a7c2ed190d895cdb",
+      "sha256": "ab259b6b9be3a422aed5424af388f41f546cb9485210bdeea697a71916ce3d14",
+      "size": 16384,
+      "repo_path": "bios/Sega/SC-3000/boot1.rom",
+      "cores": null,
+      "systems": [
+        "sc3000"
       ],
       "truth": false
     },
@@ -844,6 +2176,42 @@
       "cores": null,
       "systems": [
         "sharp-x1"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "SGIIndy/boot.rom",
+      "sha1": "ac663a4db68528e400487e98cbf901f620fb30ce",
+      "sha256": "333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae",
+      "size": 524288,
+      "repo_path": "bios/Silicon Graphics/Indy/boot.rom",
+      "cores": null,
+      "systems": [
+        "silicon-graphics-indy"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "IRIS4D/boot.rom",
+      "sha1": "fb2f1525b69ef0cf6c6197984c6bbb6fe99509d0",
+      "sha256": "1074f41692979c3b1ccd26b948ff64033a41eb5125b804af7ac7827c5db58db0",
+      "size": 524288,
+      "repo_path": "bios/Silicon Graphics/IRIS 4D/boot.rom",
+      "cores": null,
+      "systems": [
+        "silicon-graphics-iris-4d"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "IRIS4D/boot1.rom",
+      "sha1": "73b080ad5e919ef0133d4e79cda1f4d8b3744383",
+      "sha256": "1003a559e02db7afd60b134829b0be31071157e7ef209ff1dcee9780b018e079",
+      "size": 330,
+      "repo_path": "bios/Silicon Graphics/IRIS 4D/boot1.rom",
+      "cores": null,
+      "systems": [
+        "silicon-graphics-iris-4d"
       ],
       "truth": false
     },
@@ -992,74 +2360,74 @@
       "truth": false
     },
     {
-      "dest": "Studio-II/boot0.rom",
-      "sha1": "f2650dacc9daab06b9fdf0e7748e977b2907010c",
-      "sha256": "1e7ae3cd972eb39681e6c6df5f1ac6f7d86c9e59788e40d6b4c948375e9ca5f7",
-      "size": 2048,
-      "repo_path": "bios/RCA/Studio II/boot0.rom",
+      "dest": "SonySMC777/boot.rom",
+      "sha1": "f4cd7f8797458e117620f89a75c6e57909cd98ec",
+      "sha256": "d174d3465b4ebc497bc1f59343c17d151bd861ec67801e194b698f2b88ec99bd",
+      "size": 160768,
+      "repo_path": "bios/Sony/SMC-777/boot.rom",
       "cores": null,
       "systems": [
-        "studio-ii"
+        "sony-smc-777"
       ],
       "truth": false
     },
     {
-      "dest": "Studio-II/boot1.rom",
-      "sha1": "18b3849dacef6f6fb498d5d6d1f4329bdb08b833",
-      "sha256": "e90cb0c5be993689a2d4fa03e664f5943967160153520d435391aaefff06da35",
+      "dest": "SVI328/boot.rom",
+      "sha1": "10349ce675f6d6d47f0976e39cb7188eba858d89",
+      "sha256": "407b47ff8c1ed31d8050600233ef8b70c495f5176d86f98511c4a0cee438f559",
+      "size": 32768,
+      "repo_path": "bios/Microsoft/MSX/openmsx/svi-3x8_v111.rom",
+      "cores": null,
+      "systems": [
+        "spectravideo"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "SVI328/boot1.rom",
+      "sha1": "ed45cb0e9bd18a9d7bd74f87e620f016a7ae840f",
+      "sha256": "55ce22eba820e6b6abebebf1a37b43d82d175e7dd6e8e6bd4d362671ed40be4e",
       "size": 4096,
-      "repo_path": "bios/RCA/Studio II/boot1.rom",
+      "repo_path": "bios/Microsoft/MSX/SVI - Spectravideo SVI-328 80 Column/svi806.rom",
       "cores": null,
       "systems": [
-        "studio-ii"
+        "spectravideo"
       ],
       "truth": false
     },
     {
-      "dest": "Studio-II/boot2.rom",
-      "sha1": "4d5552345dc5d0c51769b36d20895c3bfcebeed5",
-      "sha256": "a0d6c1852fb407f86d25c802441ff15ec7fd041683c6a9ae0d23db0ca0df8c0b",
-      "size": 4096,
-      "repo_path": "bios/RCA/Studio II/boot2.rom",
+      "dest": "Sun-2/boot0.rom",
+      "sha1": "5d9cfb14f96d609c5d5fbca3e4dc7c8d7b8f6aa0",
+      "sha256": "8560ef6848f63e347f5de1f2253a80a9175300c7dae6627c013d7616b4f84a3f",
+      "size": 32768,
+      "repo_path": "bios/Sun/Sun-2/boot0.rom",
       "cores": null,
       "systems": [
-        "studio-ii"
+        "sun-2"
       ],
       "truth": false
     },
     {
-      "dest": "Studio-II/boot3.rom",
-      "sha1": "a0a8be23f70621a2bd8010b1134e8a0019075bf1",
-      "sha256": "7a95530b9be7fe487e027a5ea7ffe4a7561762cc3fc8cdc535d6f36e5f23c8a0",
-      "size": 2048,
-      "repo_path": "bios/RCA/Studio II/boot3.rom",
+      "dest": "Sun-3/boot0.rom",
+      "sha1": "7bb6b95584a12d86bbb7bb1157e22583e0cda476",
+      "sha256": "9162b1353b7d87e2da42fd3562f52f9d187bb17c9925323eead2eb88926d2e21",
+      "size": 65536,
+      "repo_path": "bios/Sun/Sun-3/boot0.rom",
       "cores": null,
       "systems": [
-        "studio-ii"
+        "sun-3"
       ],
       "truth": false
     },
     {
-      "dest": "Studio-II/chip8.bin",
-      "sha1": "64e51bd50d7016665feb97866d66dee0af1613b5",
-      "sha256": "8764ba7e02fe00489997b45ac1f15f188f726cbcd5311e252225e62eb58d6d04",
-      "size": 768,
-      "repo_path": "bios/RCA/Studio II/boot4.rom",
+      "dest": "SunSparcStation/SunOBP.rom",
+      "sha1": "ee78312069522094950884d5bcb21f691eb6f31e",
+      "sha256": "7a0ab6f299dcc6d72a33d119a7d7737ac0910c328ad6ffc68bd2605add1bcb43",
+      "size": 524288,
+      "repo_path": "bios/Sun/SPARCstation/SunOBP.rom",
       "cores": null,
       "systems": [
-        "studio-ii"
-      ],
-      "truth": false
-    },
-    {
-      "dest": "Studio-II/openstudio2.bin",
-      "sha1": "1491a958d184d3090d109b0f03f9f84f301e440b",
-      "sha256": "36ddd9ffa17a194bd8103efb807e104a529134685502839a4f14ea4d5de648ad",
-      "size": 2048,
-      "repo_path": "bios/RCA/Studio II/openstudio2.bin",
-      "cores": null,
-      "systems": [
-        "studio-ii"
+        "sun-sparcstation"
       ],
       "truth": false
     },
@@ -1071,7 +2439,7 @@
       "repo_path": "bios/Funtech/Super A'Can/boot0.rom",
       "cores": null,
       "systems": [
-        "superacan"
+        "supracan"
       ],
       "truth": false
     },
@@ -1083,7 +2451,7 @@
       "repo_path": "bios/Funtech/Super A'Can/boot1.rom",
       "cores": null,
       "systems": [
-        "superacan"
+        "supracan"
       ],
       "truth": false
     },
@@ -1095,7 +2463,151 @@
       "repo_path": "bios/Funtech/Super A'Can/boot2.rom",
       "cores": null,
       "systems": [
-        "superacan"
+        "supracan"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "SuperAcan/boot3.rom",
+      "sha1": "f94805457976d60b91e8df18f9f49cccec77be78",
+      "sha256": "f158d83be6e73389967c6dadfd5160bb742e09212a1b218fb829bae3b4961b28",
+      "size": 16,
+      "repo_path": "bios/Funtech/Super A'Can/umc6650.bin",
+      "cores": null,
+      "systems": [
+        "supracan"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/994AGROM.Bin",
+      "sha1": "0c5eaad0093ed89e9562a2c0ee6a370bdc9df439",
+      "sha256": "fc7768cce3803c6f74b20b26c1ca029aa752c049fd82fcb9c9c17abbb5d126ce",
+      "size": 24576,
+      "repo_path": "bios/Texas Instruments/TI-99/994AGROM.Bin",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/994aROM.Bin",
+      "sha1": "6541705116598ab462ea9403c00656d6353ceb85",
+      "sha256": "599da51e9e1968a806871d681f17b5acbb617accf07191891265aee44ebec2b6",
+      "size": 8192,
+      "repo_path": "bios/Texas Instruments/TI-99/994aROM.Bin",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/Disk.Bin",
+      "sha1": "ed91d48c1eaa8ca37d5055bcf67127ea51c4cad5",
+      "sha256": "b0e62e9cfcb8e6667c200a159f4a4987f532ebeda2bc227f05b2352dc15f44bf",
+      "size": 8192,
+      "repo_path": "bios/Texas Instruments/TI-99/Disk.Bin",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/Editor Assembler.m99",
+      "sha1": "16f5c8f5222408f79c3f4c1380812ce97d886074",
+      "sha256": "44c46192f3f7235c727feb73b412174881ae8d67fc2b25028c21a004fbcbd124",
+      "size": 8292,
+      "repo_path": "bios/Texas Instruments/TI-99/Editor Assembler.m99",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/Extended BASIC.m99",
+      "sha1": "4f691a0d660267fdacf1bed0e32029cb7c24745b",
+      "sha256": "6bf720efae8fe9f04f82303fc005d5a4808ecc018a0db0e9cdc924bd58031332",
+      "size": 49252,
+      "repo_path": "bios/Texas Instruments/TI-99/Extended BASIC.m99",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/Mini Memory.m99",
+      "sha1": "be119987d270e7a8446189cbc503184a88924eb7",
+      "sha256": "07e8815d6a5e7ea0e5b0f852fdcd56a9d909067261af03ca5fd2ad845113888a",
+      "size": 14436,
+      "repo_path": "bios/Texas Instruments/TI-99/Mini Memory.m99",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/Myarc.BIN",
+      "sha1": "17af3130d3631b1bc1aa4d7e32a1b1feb66bbfb6",
+      "sha256": "125f84a721c270c7c068a32e1d372070461df0a80e2336a886bd9bd0ae725613",
+      "size": 8192,
+      "repo_path": "bios/Texas Instruments/TI-99/Myarc.BIN",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/Myarc80.BIN",
+      "sha1": "d383562a77c0b3932c2afb4b9b283aaf5455574d",
+      "sha256": "2d2093f9fa4023b132bf546526be7bbf6285ca058f7568371634362d32d615fa",
+      "size": 8192,
+      "repo_path": "bios/Texas Instruments/TI-99/Myarc80.BIN",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/NVRAM.dat",
+      "sha1": "1ceaf73df40e531df3bfb26b4fb7cd95fb7bff1d",
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "size": 4096,
+      "repo_path": "bios/Texas Instruments/TI-99/NVRAM.dat",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/PCode.BIN",
+      "sha1": "5d92158d03d6ca8b476e773c346a1a8f2430c1b7",
+      "sha256": "77ca2bf0708d1ccce84021f9e752b56031645a5903857b5570ed12a539ad2656",
+      "size": 77824,
+      "repo_path": "bios/Texas Instruments/TI-99/PCode.BIN",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "TI-99_4A/SpchROM.Bin",
+      "sha1": "382292295c00dff348d7e17c5ce4da12a1d87763",
+      "sha256": "1a7481f3e7e2d464772b540f9b9e4d529dc61df372f181adf7432f0df9876c16",
+      "size": 32768,
+      "repo_path": "bios/Texas Instruments/TI-99/spchrom.bin",
+      "cores": null,
+      "systems": [
+        "ti99"
       ],
       "truth": false
     },
@@ -1112,6 +2624,18 @@
       "truth": false
     },
     {
+      "dest": "TI-99_4A/tipi.bin",
+      "sha1": "99986d6ef89ab3eeba08eb6593193e99292458fb",
+      "sha256": "e4db5213db3e3f6467124d89dc846ce88bb368521a43f0b4ee763aa9cf24576f",
+      "size": 32768,
+      "repo_path": "bios/Texas Instruments/TI-99/tipi.bin",
+      "cores": null,
+      "systems": [
+        "ti99"
+      ],
+      "truth": false
+    },
+    {
       "dest": "GameCom/boot.rom",
       "sha1": "f5d72c3c5d12c8973982f926aaa425c653b7e232",
       "sha256": "64cbaa1a5e8bae8fae90a7affd6743df5d23edfc4e1e23002ca77c8b7ec1bb64",
@@ -1120,6 +2644,42 @@
       "cores": null,
       "systems": [
         "tiger-game-com"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Pasopia7/boot.rom",
+      "sha1": "b1e021374d61628bc4e24e5c672871778a722ac1",
+      "sha256": "9fe091946cf97f8563c457ea0375309d50f7875b32803aa0dc50224a7d099da9",
+      "size": 53248,
+      "repo_path": "bios/Toshiba/Pasopia 7/boot.rom",
+      "cores": null,
+      "systems": [
+        "toshiba-pasopia-7"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Pasopia7/boot1.rom",
+      "sha1": "575961edbb5356df076308f58b6f247aae658fbb",
+      "sha256": "46b201623de8bd4600e150a816bdc471b5773f5efcc514f3f58ed9e6ef727e58",
+      "size": 34816,
+      "repo_path": "bios/Toshiba/Pasopia 7/boot1.rom",
+      "cores": null,
+      "systems": [
+        "toshiba-pasopia-7"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Pasopia7/boot2.rom",
+      "sha1": "5c21cf1f241ef1fa0b41009ea41e81771729785f",
+      "sha256": "0eca2271143732e6989b7c8572cd7cdd5b175a33f3138fa8a75c0d32f1b89bd5",
+      "size": 131072,
+      "repo_path": "bios/Toshiba/Pasopia 7/boot2.rom",
+      "cores": null,
+      "systems": [
+        "toshiba-pasopia-7"
       ],
       "truth": false
     },
@@ -1144,6 +2704,30 @@
       "cores": null,
       "systems": [
         "videobrain"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "NUON/boot.rom",
+      "sha1": "00731db5cb662a21d0e8b7d6e61ab96e2bd4c2bb",
+      "sha256": "5b67735377edb5fce0387897ec1aebd7dbc3bbd196369525a4fc50673f67d045",
+      "size": 2097152,
+      "repo_path": "bios/VM Labs/NUON/boot.rom",
+      "cores": null,
+      "systems": [
+        "vm-labs-nuon"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "Laser500/boot.rom",
+      "sha1": "3210fddfab2f4c7855fa902fb8e2fc18d10d48f1",
+      "sha256": "5783863820ac22fb1bd99c71f3de75bb14131cedf7a0b27dcc71805db79b5a0a",
+      "size": 32768,
+      "repo_path": "bios/VTech/Laser 500/boot.rom",
+      "cores": null,
+      "systems": [
+        "vtech-laser-500"
       ],
       "truth": false
     },
@@ -1192,6 +2776,30 @@
       "cores": null,
       "systems": [
         "wonderswan-color"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "DX7/boot0.rom",
+      "sha1": "715dbb8e96a4df2a7f096b368334a7654860bb26",
+      "sha256": "6e7aa7b3605131c124914abbc74078acf7bd78354379d6b3ad78373ab7bfd383",
+      "size": 16384,
+      "repo_path": "bios/Yamaha/DX7/boot0.rom",
+      "cores": null,
+      "systems": [
+        "yamaha-dx7"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "DX7/boot1.rom",
+      "sha1": "ee0ebb118dd0d282d7c195d3b246a0094b2cb6ad",
+      "sha256": "06f773562d9d955a8e66358029b1dde60ec0f1485f0ce807befe1d7ba91f0638",
+      "size": 2048,
+      "repo_path": "bios/Yamaha/DX7/boot1.rom",
+      "cores": null,
+      "systems": [
+        "yamaha-dx7"
       ],
       "truth": false
     }

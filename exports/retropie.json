@@ -1,14 +1,14 @@
 {
   "platform": "retropie",
   "originals": {
-    "RetroPie-Setup.tar.gz": "https://codeload.github.com/RetroPie/RetroPie-Setup/tar.gz/427e76216633591861791cfb28807ac1039c5ea8"
+    "RetroPie-Setup.tar.gz": "https://codeload.github.com/RetroPie/RetroPie-Setup/tar.gz/506a49909ffcf5b10219b6abfd7f279740035785"
   },
   "files": [
     "scriptmodules/emulators/flycast.sh",
     "scriptmodules/emulators/quasi88.sh",
     "scriptmodules/libretrocores/lr-flycast.sh"
   ],
-  "summary": "3 packages updated. Left as is: dgen, gpsp, lr-freechaf, openmsx and 1 more, which no profiled core matches. Left as is: lr-fbneo, lr-flycast-dev, lr-fmsx, pifba, whose help text lists no files of that system to add to. Left as is: xm7, whose help text names a file no profile documents yet (dicrom.rom, extsub.rom, fbasic30.rom, fddseek.wav, initiate.rom, relay_on.wav, relayoff.wav, subsys_a.rom, subsys_b.rom, subsys_c.rom, subsyscg.rom). Left as is: sdltrs, whose help text names a file no profile documents yet (level3.rom, level4.rom, level4p.rom). Left as is: lr-opera, whose help text names a file no profile documents yet (panazf10.bin)",
+  "summary": "3 packages updated. Left as is: dgen, gpsp, lr-freechaf, openmsx and 1 more, which no profiled core matches. Left as is: lr-fbneo, lr-flycast-dev, lr-fmsx, lr-geargrafx and 1 more, whose help text lists no files of that system to add to. Left as is: xm7, whose help text names a file no profile documents yet (dicrom.rom, extsub.rom, fbasic30.rom, fddseek.wav, initiate.rom, relay_on.wav, relayoff.wav, subsys_a.rom, subsys_b.rom, subsys_c.rom, subsyscg.rom). Left as is: sdltrs, whose help text names a file no profile documents yet (level3.rom, level4.rom, level4p.rom). Left as is: lr-opera, whose help text names a file no profile documents yet (panazf10.bin)",
   "counts": null,
   "changes": [
     {
@@ -46,7 +46,7 @@
   "hashes_cleared": [],
   "required_aligned": 0,
   "withheld": [],
-  "found_by_content": 494,
+  "found_by_content": 522,
   "unattributed": [],
   "removal_candidates": [
     {
@@ -122,6 +122,167 @@
       "verdict": "undetermined",
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
+        "mame"
+      ],
+      "unresolved_cores": [
+        "giana",
+        "kodi",
+        "lincity-ng",
+        "micropolis",
+        "minecraft",
+        "mysticmine",
+        "openblok",
+        "openpht",
+        "steamlink",
+        "superflappybirds"
+      ]
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mrom.m36",
+      "destination": "geartowns/fmtmarty/mrom.m36",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": [
+        "giana",
+        "kodi",
+        "lincity-ng",
+        "micropolis",
+        "minecraft",
+        "mysticmine",
+        "openblok",
+        "openpht",
+        "steamlink",
+        "superflappybirds"
+      ]
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mrom.m37",
+      "destination": "geartowns/fmtmarty/mrom.m37",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": [
+        "giana",
+        "kodi",
+        "lincity-ng",
+        "micropolis",
+        "minecraft",
+        "mysticmine",
+        "openblok",
+        "openpht",
+        "steamlink",
+        "superflappybirds"
+      ]
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex0.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex0.rom",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": [
+        "giana",
+        "kodi",
+        "lincity-ng",
+        "micropolis",
+        "minecraft",
+        "mysticmine",
+        "openblok",
+        "openpht",
+        "steamlink",
+        "superflappybirds"
+      ]
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex1.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex1.rom",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": [
+        "giana",
+        "kodi",
+        "lincity-ng",
+        "micropolis",
+        "minecraft",
+        "mysticmine",
+        "openblok",
+        "openpht",
+        "steamlink",
+        "superflappybirds"
+      ]
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex2.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex2.rom",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": [
+        "giana",
+        "kodi",
+        "lincity-ng",
+        "micropolis",
+        "minecraft",
+        "mysticmine",
+        "openblok",
+        "openpht",
+        "steamlink",
+        "superflappybirds"
+      ]
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "mar_ex3.rom",
+      "destination": "geartowns/fmtmarty2/mar_ex3.rom",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "geartowns",
+        "mame"
+      ],
+      "unresolved_cores": [
+        "giana",
+        "kodi",
+        "lincity-ng",
+        "micropolis",
+        "minecraft",
+        "mysticmine",
+        "openblok",
+        "openpht",
+        "steamlink",
+        "superflappybirds"
+      ]
+    },
+    {
+      "system": "Fujitsu - FM Towns",
+      "name": "fmtownsiimxbios.m79",
+      "destination": "geartowns/fmtownsmx/fmtownsiimxbios.m79",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "geartowns",
         "mame"
       ],
       "unresolved_cores": [
@@ -337,7 +498,8 @@
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": [
         "giana",
@@ -360,7 +522,8 @@
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": [
         "giana",
@@ -383,7 +546,8 @@
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": [
         "giana",
@@ -406,145 +570,8 @@
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
         "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": [
-        "giana",
-        "kodi",
-        "lincity-ng",
-        "micropolis",
-        "minecraft",
-        "mysticmine",
-        "openblok",
-        "openpht",
-        "steamlink",
-        "superflappybirds"
-      ]
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-ntsc-10.bin",
-      "destination": "gc-ntsc-10.bin",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": [
-        "giana",
-        "kodi",
-        "lincity-ng",
-        "micropolis",
-        "minecraft",
-        "mysticmine",
-        "openblok",
-        "openpht",
-        "steamlink",
-        "superflappybirds"
-      ]
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-ntsc-11.bin",
-      "destination": "gc-ntsc-11.bin",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": [
-        "giana",
-        "kodi",
-        "lincity-ng",
-        "micropolis",
-        "minecraft",
-        "mysticmine",
-        "openblok",
-        "openpht",
-        "steamlink",
-        "superflappybirds"
-      ]
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-ntsc-12.bin",
-      "destination": "gc-ntsc-12.bin",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": [
-        "giana",
-        "kodi",
-        "lincity-ng",
-        "micropolis",
-        "minecraft",
-        "mysticmine",
-        "openblok",
-        "openpht",
-        "steamlink",
-        "superflappybirds"
-      ]
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-pal-10.bin",
-      "destination": "gc-pal-10.bin",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": [
-        "giana",
-        "kodi",
-        "lincity-ng",
-        "micropolis",
-        "minecraft",
-        "mysticmine",
-        "openblok",
-        "openpht",
-        "steamlink",
-        "superflappybirds"
-      ]
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-pal-11.bin",
-      "destination": "gc-pal-11.bin",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
-      ],
-      "unresolved_cores": [
-        "giana",
-        "kodi",
-        "lincity-ng",
-        "micropolis",
-        "minecraft",
-        "mysticmine",
-        "openblok",
-        "openpht",
-        "steamlink",
-        "superflappybirds"
-      ]
-    },
-    {
-      "system": "Nintendo - GameCube",
-      "name": "gc-pal-12.bin",
-      "destination": "gc-pal-12.bin",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "dolphin",
-        "ishiiruka"
+        "ishiiruka",
+        "parallel_gx1"
       ],
       "unresolved_cores": [
         "giana",
@@ -639,6 +666,7 @@
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
         "beetle_saturn",
+        "brimir",
         "kronos",
         "mednafen_stv",
         "yabasanshiro",

@@ -2438,6 +2438,10 @@
         "78659be45755f8bd004a101b658ae75df142ddc9"
       ],
       [
+        "roms/kick.rom",
+        "891e9a547772fe0c6c19b610baf8bc4ea7fcb785"
+      ],
+      [
         "rom.key",
         "801bbab32e3d37386dd1636d4f1d6fa7e21d5874"
       ],
@@ -2781,6 +2785,32 @@
       [
         "nand/rw/sys/LocalFriendCodeSeed_B",
         "3011ae55c3dc70203fd62aad98bf485e55d018ff"
+      ]
+    ],
+    "azaharplus": [
+      [
+        "sysdata/keys.txt",
+        "5288772be438b86978a801e6dcb14228ad3a20af"
+      ],
+      [
+        "sysdata/aes_keys.txt",
+        "29556640b022cbfaf427874695838b43a5e8aff4"
+      ],
+      [
+        "sysdata/boot9.bin",
+        "5a3d3d6df4743e6b50afe0fc717fa8a12bc888e6"
+      ],
+      [
+        "sysdata/shared_font.bin",
+        "60022d6d026c8df950722478aab25702a0dfa067"
+      ],
+      [
+        "sysdata/seeddb.bin",
+        "9e2c006997761082be87cf316e57c4da5cddbc62"
+      ],
+      [
+        "sysdata/otp.bin",
+        "49489245b400f62c62faf1736b7f0a70714d3c49"
       ]
     ],
     "b2": [],
@@ -14673,7 +14703,7 @@
       ],
       [
         "bios.sms",
-        "c315672807d8ddb8d91443729405c766dd95cae7"
+        "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2"
       ],
       [
         "bios.gg",
@@ -14780,6 +14810,16 @@
       [
         "SF7000.ROM",
         "77339a6db2593aadc638bed77b8e9bed5d9d87e3"
+      ]
+    ],
+    "keisho": [
+      [
+        "model1io.zip",
+        "1587dcdbe3faf79d4dfa8c7248fc88698cac6ae8"
+      ],
+      [
+        "model1io2.zip",
+        "18666368c9ff86bf06ec9f7ff8641c0779a59244"
       ]
     ],
     "lexaloffle": [
@@ -20862,6 +20902,7 @@
       ]
     ],
     "model2": [],
+    "model3-vulkan": [],
     "nosgba": [
       [
         "BIOSGBA.ROM",
@@ -22075,6 +22116,272 @@
       [
         "[BIOS] Atari Jaguar (World).j64",
         "f8991b0c385f4e5002fa2a7e2f5e61e8c5213356"
+      ]
+    ],
+    "pom2": [
+      [
+        "roms/apple2o.rom",
+        "78008be557f643e956a106121bcc182c0fb9ea6d"
+      ],
+      [
+        "roms/apple2.rom",
+        "33a24f5489ba9195b44be77d9afb2252594cb5c7"
+      ],
+      [
+        "roms/apple2p.rom",
+        "57892a4a92982928d24077c1c400fbee94d06dda"
+      ],
+      [
+        "roms/apple2e.rom",
+        "d756eba578a6c5a4807510dfee30ee585c63755e"
+      ],
+      [
+        "roms/apple2e_unenh.rom",
+        "61fa9254628e5bb7236fb474006116d67684d747"
+      ],
+      [
+        "roms/apple2c-32Kv0.rom",
+        "fb0d644aafaff1352d0816bc8494f6c9913809d5"
+      ],
+      [
+        "roms/apple2c-16K.rom",
+        "1a9b8aca5e32bb702ddb7791daddd60a89655729"
+      ],
+      [
+        "roms/3420033a.256",
+        "10767e96cc17bad0970afda3a4146564e6272ba1"
+      ],
+      [
+        "roms/apple2cp.rom",
+        "1a27ae26966bbafd825d08ad1a24742d3e33557c"
+      ],
+      [
+        "roms/apple2_char.rom",
+        "f9d312f128c9557d9d6ac03bfad6c3ddf83e5659"
+      ],
+      [
+        "roms/apple2e_char.rom",
+        "b2b5d87f52693817fc747df087a4aa1ddcdb1f10"
+      ],
+      [
+        "roms/apple2e_char_us_unenh.rom",
+        "58ad0008df72896a18601e090ee0d58155ffa5be"
+      ],
+      [
+        "roms/apple2e_char_fr.rom",
+        "42afb02aab4146f781ac52803a2733adc4da834e"
+      ],
+      [
+        "roms/apple2e_char_frca.rom",
+        "4043e0808af8be096660827445e41149d16c5c85"
+      ],
+      [
+        "roms/apple2e_char_uk.rom",
+        "d19c2e2cc12b27d77edc403d5d0701186a4ed988"
+      ],
+      [
+        "roms/apple2e_char_uk_unenh.rom",
+        "6ca9767e0f47f642d1caab6ed41b8f58c58bb9eb"
+      ],
+      [
+        "roms/apple2e_char_de.rom",
+        "a7fd75ae8611572b0b4d99ad54562014b879dbbf"
+      ],
+      [
+        "roms/apple2e_char_de_improved.rom",
+        "12ce44f02bd28c350e2b0723d94ab8d9066f8798"
+      ],
+      [
+        "roms/342-0274-a.e9",
+        "c81c1bbf237e70f8c3e5eef3c8fd5bd9b9f54d1e"
+      ],
+      [
+        "roms/apple2e_char_ft_blockascii.rom",
+        "f79815457437e50404f4f537d8aabe34bff3a220"
+      ],
+      [
+        "roms/apple2e_char_us_mt_iigs.rom",
+        "66eca035fd18024fceed4c30c32a4185792cb3ea"
+      ],
+      [
+        "roms/apple2e_char_reactive.rom",
+        "02075efbfdb99af48360561323404a921b91a676"
+      ],
+      [
+        "roms/Videx Lower Case Chip ROM.bin",
+        "447874fe0850c8add3fd5b13fa98f6648fe6f999"
+      ],
+      [
+        "roms/disk2.rom",
+        "d4181c9f046aafc3fb326b381baac809d9e38d16"
+      ],
+      [
+        "roms/diskii_p6.rom",
+        "bc39fbd5b9a8d2287ac5d0a42e639fc4d3c2f9d4"
+      ],
+      [
+        "roms/disk2_13.rom",
+        "afd060e6f35faf3bb0146fa889fc787adf56330a"
+      ],
+      [
+        "roms/diskii_p6_13.rom",
+        "e3d6d1c30653572b49ecc2dc54ce073978411a04"
+      ],
+      [
+        "roms/cffa20eec02.bin",
+        "080ff88f19de22328e162954ee2b51ee65f9d5cd"
+      ],
+      [
+        "roms/cffa20ee02.bin",
+        "d600692ed9626668233a22a48236af639410cb7b"
+      ],
+      [
+        "roms/mouse_341-0270-c.bin",
+        "3a9d881a8a8d30f55b9719aceebbcf717f829d6f"
+      ],
+      [
+        "roms/mouse_341-0269.bin",
+        "3a2baa6648efe4456d3ec3721216e57c64f7acfc"
+      ],
+      [
+        "roms/grappler_plus.bin",
+        "829072cc19a58b24d36c2af972abaad6f9ba35d9"
+      ],
+      [
+        "roms/ae_transwarp_1.4.bin",
+        "7b75534e7895e04859a0b1337801c6eeb0cef52a"
+      ],
+      [
+        "roms/ssc_341-0065-a.bin",
+        "6dab633470c6bc4cb3e81d09fda46597caf8ee57"
+      ],
+      [
+        "roms/grappler_eps-1.bin",
+        "791ebae64a7fad8f42bdfaec36b9e2d34f12ded8"
+      ],
+      [
+        "roms/341-0057.bin",
+        "de8aa285dcac88b1cc80ec9128b092833f5174b6"
+      ],
+      [
+        "roms/videx_videoterm_v24_60hz.bin",
+        "19f69011ed7d2551c39d5c1cac1f5a2defc8f8fb"
+      ],
+      [
+        "roms/videx_videoterm_v24_50hz.bin",
+        "bb653836e84850ce3197f461d4e19355f738cfbf"
+      ],
+      [
+        "roms/videx_videoterm_char_normal.bin",
+        "410b54f33d13c82e3857f1be906d93a8c5b8d321"
+      ],
+      [
+        "roms/videx_videoterm_char_inverse.bin",
+        "50c3df528109c65491a001ec74e50351a652c1fd"
+      ],
+      [
+        "roms/thunderclock_u9_v1.3.bin",
+        "60f434f5325899d7ea257a6e56e6f53eae65146a"
+      ],
+      [
+        "roms/liron.rom",
+        "fa94ecc2aa23f336f7da9e18bc8f4a6cfbb4ea60"
+      ],
+      [
+        "roms/341-0358-A.bin",
+        "59c8e8c88bac5c31ada1306b412edfcf5912a720"
+      ],
+      [
+        "roms/slinky_341-0344a.bin",
+        "6e823a1fa40ed37eeddcef23f5df24da2ea1463e"
+      ],
+      [
+        "roms/341-0438-a.bin",
+        "440c3f84176c7b9f542da0b6ddf4fb13ec326c46"
+      ],
+      [
+        "roms/342-0326-a.f12",
+        "806a602195c18ffec637c03b6bb3405188b0dc1e"
+      ],
+      [
+        "roms/applicard_v9.bin",
+        "71d633be864b6084362e85108a4e600cbe6e44fe"
+      ],
+      [
+        "roms/videx_ultraterm_frm_b537.bin",
+        "b4acd1775c08ae43996ab4edf6d8e28f4736346b"
+      ],
+      [
+        "roms/videx_ultraterm_chs_7859.bin",
+        "3517fa9e7a39573f1cb159b3161d6939dec199ba"
+      ],
+      [
+        "roms/videx_ultraterm_enh_frm_b5c9.bin",
+        "092e3eda4644d4f465809864a7f023ac7d1d1542"
+      ],
+      [
+        "roms/videx_ultraterm_enh_chs_5604.bin",
+        "94ff75199232a9b613585c22f88470f73fb7dd09"
+      ],
+      [
+        "roms/ccs7710_03h.u5",
+        "6ecfb6b145256d4787a943da8ef267303df562d6"
+      ],
+      [
+        "roms/ccs7710_03l.u6",
+        "d0df2aaf0134f8c1b929a4de0036fedc7e7164e2"
+      ],
+      [
+        "roms/dan2_eprom.bin",
+        "5e2737d233f5769df654d2d5aa96d24f2fd85671"
+      ],
+      [
+        "roms/ssi263a.bin",
+        "b4f7b14b8b12053420b10a44084ceabdb1498a26"
+      ],
+      [
+        "roms/unidisk.bin",
+        "69f3dee914027eb2fa6eda512f8f5c649ad4c227"
+      ],
+      [
+        "roms/341-0437-a.bin",
+        "451c85c46b92e6ad2ad930f055ccf0fe3049936d"
+      ],
+      [
+        "roms/virtual_ii_sons/lecteur/Disk Rotation.wav",
+        "553e664b2f41f1cc74e2525c966e9c71f9e3bd2f"
+      ],
+      [
+        "roms/virtual_ii_sons/lecteur/Boot.wav",
+        "15c67468555494a9336d8f1981806ecd05a47da4"
+      ],
+      [
+        "roms/virtual_ii_sons/lecteur/Move arm.aiff",
+        "3e03cfef6a327adf9e2c09dd329a4c5b8e0aac52"
+      ],
+      [
+        "roms/virtual_ii_sons/lecteur/Disk Insertion.aiff",
+        "3da6c2e5986c38b6c7200bacc95ef076d0429152"
+      ],
+      [
+        "roms/virtual_ii_sons/lecteur/Disk Removal.aiff",
+        "9c33c1c1d793c8b9d6ff2e7867ae3c51f2556355"
+      ],
+      [
+        "roms/virtual_ii_sons/lecteur/I-O Error.wav",
+        "464e3d8f9b50d21cef706503058cef63a5d73995"
+      ],
+      [
+        "roms/virtual_ii_sons/interface/PopOn2.aiff",
+        "7473f2ade668f9155729e6dfc56775f998bb9ac3"
+      ],
+      [
+        "roms/virtual_ii_sons/interface/PopOff2.aiff",
+        "60b4b8bb589bcc3e4c6876a09d4aa4b391390798"
+      ],
+      [
+        "roms/virtual_ii_sons/imprimante/Matrix Printer.wav",
+        "0b0363772efc684ea0d21cb79e62a0df63f0c094"
       ]
     ],
     "ppsspp": [],
@@ -24023,6 +24330,16 @@
         "133105d529addf742fd3be05f598ea89d58cd88a"
       ]
     ],
+    "xbased": [
+      [
+        "hdd/Partition2/xboxdash.xbe",
+        "8b6e63f86dfd31821df210f5da73f8428b4fff15"
+      ],
+      [
+        "hdd/eeprom.bin",
+        "ff3e7eaf715fe5612e46fc984d686ed3b115baef"
+      ]
+    ],
     "xemu": [
       [
         "mcpx_1.0.bin",
@@ -24032,16 +24349,10 @@
         "Complex_4627.bin",
         "3944392c954cfb176d4210544e88353b3c5d36b1"
       ],
-      {
-        "dest": "eeprom.bin",
-        "sha1": "ff3e7eaf715fe5612e46fc984d686ed3b115baef",
-        "sha256": "e652203e6d91140729c29588b18ff8838896cdeb9a3100fbf8d20763af27c9d2",
-        "size": 256,
-        "repo_path": "bios/Microsoft/Xbox/xbox_eeprom.bin",
-        "cores": [
-          "xemu"
-        ]
-      },
+      [
+        "eeprom.bin",
+        "ff3e7eaf715fe5612e46fc984d686ed3b115baef"
+      ],
       {
         "dest": "xbox_hdd.qcow2",
         "sha1": "9da5f9ecfb1c9c32efa616f0300d02e8f702244d",

@@ -1,8 +1,8 @@
 {
   "platform": "rocknix",
   "originals": {
-    "rocknix-systems": "https://raw.githubusercontent.com/ROCKNIX/distribution/20261101/projects/ROCKNIX/packages/rocknix/sources/scripts/rocknix-systems",
-    "emulators/package.mk": "https://raw.githubusercontent.com/ROCKNIX/distribution/20261101/projects/ROCKNIX/packages/virtual/emulators/package.mk"
+    "rocknix-systems": "https://raw.githubusercontent.com/ROCKNIX/distribution/20261202/projects/ROCKNIX/packages/rocknix/sources/scripts/rocknix-systems",
+    "emulators/package.mk": "https://raw.githubusercontent.com/ROCKNIX/distribution/20261202/projects/ROCKNIX/packages/virtual/emulators/package.mk"
   },
   "files": [
     "rocknix-systems"
@@ -11,7 +11,7 @@
   "counts": {
     "kept": 38,
     "added": 6,
-    "not_added": 1853,
+    "not_added": 1879,
     "not_kept": 0,
     "hash_updated": 2,
     "required_aligned": 0,
@@ -117,7 +117,7 @@
   "hashes_cleared": [],
   "required_aligned": 0,
   "withheld": [],
-  "found_by_content": 373,
+  "found_by_content": 376,
   "unattributed": [],
   "removal_candidates": [
     {

@@ -69,7 +69,7 @@ systems = {
                                            { "md5": "81bbe60ba7a3d1cea1d48c14cbcc647b", "file": "bios/ps1_rom.bin", "emulator": "retroarch", "core": "swanstation" } ] },
 
     "ps2": { "name": "PS2", "biosFiles": [ { "md5": "21038400dc633070a78ad53090c53017", "file": "bios/pcsx2/bios/ps2-0230a-20080220.bin" },
-                                           { "md5": "21038400dc633070a78ad53090c53017", "file": "bios/armsx2/ps2-0230a-20080220.bin" } ] },
+                                           { "md5": "21038400dc633070a78ad53090c53017", "file": "bios/aethersx2/bios/ps2-0230a-20080220.bin" } ] },
 
     "ps3": { "name": "PS3", "biosFiles": [ { "md5": "a2b60b6ac1d2e49e230144345616927c", "file": "bios/PS3UPDAT.PUP" } ] }, #4.93
 

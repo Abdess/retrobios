@@ -1802,7 +1802,8 @@
         {
           "filename": "cdimono1.zip",
           "system": "cdimono1",
-          "description": "Philips CDi"
+          "description": "Philips CDi",
+          "required": "Required"
         },
         {
           "filename": "cdimono2.zip",
@@ -1827,19 +1828,22 @@
           "md5": "2969341396aa61e0143dc2351aaa6ef6",
           "system": "cdimono1",
           "description": "Philips CDi",
+          "sha256": "24e388c72df21237a89d8d775d41a90208af24c4112c61429b8e47f190ac18c6",
           "required": "Required"
         },
         {
           "filename": "cdi220.rom",
           "md5": "ac80a92c988ce07fbd6a8f21ded34cf1",
           "system": "cdimono1",
-          "description": "Philips CDi"
+          "description": "Philips CDi",
+          "sha256": "5987947cb6b9330459ffba59bee44bd843134fe91baccb39d11cf9bf99fb4613"
         },
         {
           "filename": "cdi220b.rom",
           "md5": "ac0d468be366779c9df633be98da250a",
           "system": "cdimono1",
-          "description": "Philips CDi"
+          "description": "Philips CDi",
+          "sha256": "fd123e66beadaf844cb220a44166ea33f9fd0d64bafb9e6399febff445429db2"
         },
         {
           "filename": "zx405037p__cdi_servo_2.1__b43t__llek9215.mc68hc705c8a_withtestrom.7201",
@@ -1892,7 +1896,8 @@
         {
           "filename": "gamecom.zip",
           "system": "gamecom",
-          "description": "Game.com - BIOS"
+          "description": "Game.com - BIOS",
+          "required": "Required"
         },
         {
           "filename": "external.bin",
@@ -2533,21 +2538,27 @@
           "system": "pico8",
           "description": "PICO-8 executable",
           "required": "Required",
-          "paths": "$bios_path/pico-8"
+          "paths": "$bios_path/pico-8",
+          "md5": "0d127838e79459da4ae36bb8b2e576ca",
+          "sha256": "b07e76cd6a0336508200be75d67cd893ef90a0a00408163fd33af43ba006eab0"
         },
         {
           "filename": "pico8.dat",
           "system": "pico8",
           "description": "PICO-8 system data file",
           "required": "Required",
-          "paths": "$bios_path/pico-8"
+          "paths": "$bios_path/pico-8",
+          "md5": "10b397305093c80109096319a538ba56",
+          "sha256": "91212d55b540ef2abf9d5df7bb46fb87f41c35f3e9d108ebd8680debab020be2"
         },
         {
           "filename": "pico8_dyn",
           "system": "pico8",
           "description": "Dynamic library for PICO-8",
-          "required": "Required",
-          "paths": "$bios_path/pico-8"
+          "required": "Optional",
+          "paths": "$bios_path/pico-8",
+          "md5": "724435a9e6f3ef8a55c648fc88651826",
+          "sha256": "ca4e55eda8933a83315d9012de268c4d7dc3d204ba65d19905dccdb882b7a416"
         },
         {
           "filename": "aes_keys.txt",
@@ -2560,14 +2571,14 @@
           "md5": "df692a80a5b1bc90728bc3dfc76cd948",
           "system": "nds",
           "description": "Nintendo DS ARM7 BIOS",
-          "required": "Required"
+          "required": "Optional"
         },
         {
           "filename": "bios9.bin",
           "md5": "a392174eb3e572fed6447e956bde4b25",
           "system": "nds",
           "description": "Nintendo DS ARM9 BIOS",
-          "required": "Required"
+          "required": "Optional"
         },
         {
           "filename": "firmware.bin",
@@ -2996,7 +3007,8 @@
           "md5": "82a21c1890cae844b3df741f2762d48d",
           "system": "amiga",
           "description": "Kickstart 3.4 ROM for Amiga 500",
-          "required": "Required"
+          "required": "Required",
+          "sha256": "ee05862d8102a08436ac4056da7d549db31625c7d47b24dfb7b3c9a5c113ca53"
         },
         {
           "filename": "AmigaVision.rom",
@@ -3017,8 +3029,7 @@
           "md5": "646773759326fbac3b2311fd8c8793ee",
           "system": "amiga",
           "description": "Kickstart 4.0 ROM for Amiga 1200",
-          "required": "Required",
-          "sha256": "6d43840d4099a74170ea0f0425b6257c3891ebcaa39c4d1840075a9ab22b5707"
+          "required": "Required"
         },
         {
           "filename": "sl31253.bin",
@@ -4085,7 +4096,8 @@
           "md5": "acf53887c2d2783dc059a9b442c86b90",
           "system": "msx",
           "description": "Kanji font ROM for MSX",
-          "required": "Required for some Japanese games."
+          "required": "Required for some Japanese games.",
+          "sha256": "d87ce758a7171870a2a3e7893e09cbba2bd68ee70b4d0f0e49dd2ecd60aafdd1"
         },
         {
           "filename": "MICROSOLDISK.ROM",
@@ -4129,7 +4141,8 @@
           "filename": "MSX2EXT.rom",
           "md5": "2183c2aff17cf4297bdb496de78c2e8a",
           "system": "msx",
-          "description": "MSX2 Extended ROM"
+          "description": "MSX2 Extended ROM",
+          "sha256": "6c6f421a10c428d960b7ecc990f99af1c638147f747bddca7b0bf0e2ab738300"
         },
         {
           "filename": "MSX2FREXT.rom",
@@ -4196,7 +4209,8 @@
           "filename": "MSX2PEXT.rom",
           "md5": "7c8243c71d8f143b2531f01afa6a05dc",
           "system": "msx",
-          "description": "MSX2+ Extended ROM"
+          "description": "MSX2+ Extended ROM",
+          "sha256": "36000685128f95ff515a128973f8d439116c1a1a8e38c1777293a428894434a2"
         },
         {
           "filename": "MSX2PMUS.rom",
@@ -4226,7 +4240,8 @@
           "filename": "MSX2.rom",
           "md5": "ec3a01c91f24fbddcbcab0ad301bc9ef",
           "system": "msx",
-          "description": "MSX2 BIOS"
+          "description": "MSX2 BIOS",
+          "sha256": "4bc4ae85ca5f28246cd3e7b7e017d298ddd375603657f84ef2c7954bc2d9b919"
         },
         {
           "filename": "MSX2R.rom",
@@ -4432,15 +4447,13 @@
           "filename": "nms8250_basic-bios2.rom",
           "md5": "ec3a01c91f24fbddcbcab0ad301bc9ef",
           "system": "msx",
-          "description": "BASIC BIOS v2 for NMS8250",
-          "sha256": "4bc4ae85ca5f28246cd3e7b7e017d298ddd375603657f84ef2c7954bc2d9b919"
+          "description": "BASIC BIOS v2 for NMS8250"
         },
         {
           "filename": "nms8250_msx2sub.rom",
           "md5": "2183c2aff17cf4297bdb496de78c2e8a",
           "system": "msx",
-          "description": "MSX2 Sub BIOS for NMS8250",
-          "sha256": "6c6f421a10c428d960b7ecc990f99af1c638147f747bddca7b0bf0e2ab738300"
+          "description": "MSX2 Sub BIOS for NMS8250"
         },
         {
           "filename": "fmpac.rom",
@@ -4465,8 +4478,7 @@
           "md5": "acf53887c2d2783dc059a9b442c86b90",
           "system": "msx",
           "description": "Kanji font ROM for FS-A1WSX MSX2+",
-          "required": "Required for some Japanese games.",
-          "sha256": "d87ce758a7171870a2a3e7893e09cbba2bd68ee70b4d0f0e49dd2ecd60aafdd1"
+          "required": "Required for some Japanese games."
         },
         {
           "filename": "fs-a1wsx_basic-bios2p.rom",
@@ -4486,8 +4498,7 @@
           "filename": "fs-a1wsx_msx2psub.rom",
           "md5": "7c8243c71d8f143b2531f01afa6a05dc",
           "system": "msx",
-          "description": "MSX2+ Sub BIOS for FS-A1WSX",
-          "sha256": "36000685128f95ff515a128973f8d439116c1a1a8e38c1777293a428894434a2"
+          "description": "MSX2+ Sub BIOS for FS-A1WSX"
         },
         {
           "filename": "fs-a1wsx_kanjibasic.rom",
@@ -4717,7 +4728,8 @@
           "md5": "acf4730ceb38ac9d8c7d8e21f2614600",
           "system": "ps2",
           "description": "PlayStation 2 BIOS - Japan",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "c4dad3b5c6ad58bce70a47fc332602880f041c0338ac6be89061c928f6919ab1"
         },
         {
           "filename": "ps2-0101j-20000217.bin",
@@ -4766,7 +4778,8 @@
           "md5": "0eee5d1c779aa50e94edd168b4ebf42e",
           "system": "ps2",
           "description": "PlayStation 2 BIOS - Japan",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "3b377ce5f7bb8d880260851867a5452b59149aeb8bb189c5df41e3bace7b8e09"
         },
         {
           "filename": "ps2-0210j-20040917.bin",
@@ -4822,7 +4835,8 @@
           "md5": "d5ce2c7d119f563ce04bc04dbc3a323e",
           "system": "ps2",
           "description": "PlayStation 2 BIOS - USA",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d"
         },
         {
           "filename": "ps2-0170a-20030325.bin",
@@ -4906,7 +4920,8 @@
           "md5": "0d2228e6fd4fb639c9c39d077a9ec10c",
           "system": "ps2",
           "description": "PlayStation 2 BIOS - EUROPE",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "5b7cfc4dfdcf556d70ea975b754da6ec26542f6a0e3dfa43a6fcef2902e8f60d"
         },
         {
           "filename": "ps2-0170e-20030227.bin",
@@ -4927,7 +4942,8 @@
           "md5": "dc752f160044f2ed5fc1f4964db2a095",
           "system": "ps2",
           "description": "PlayStation 2 BIOS - EUROPE",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "d6653f4e93be2f6f9e9d690a934f26cf0f6ad4e348b69f41ef736732c3a6685b"
         },
         {
           "filename": "ps2-0220e-20050620.bin",
@@ -5018,28 +5034,32 @@
           "md5": "c53ca5908936d412331790f4426c6c33",
           "system": "psx",
           "description": "PlayStation BIOS extracted from PSP - Japan",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "cbe758e1c8ece593c8e14ce1e8b3436428a01c608032a02613b3a4b442b4d712"
         },
         {
           "filename": "scph5500.bin",
           "md5": "8dd7d5296a650fac7319bce665a6a53c",
           "system": "psx",
           "description": "PlayStation BIOS - SCPH-5500 - Japan",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "9c0421858e217805f4abe18698afea8d5aa36ff0727eb8484944e00eb5e7eadb"
         },
         {
           "filename": "scph5501.bin",
           "md5": "490f666e1afb15b7362b406ed1cea246",
           "system": "psx",
           "description": "PlayStation BIOS - SCPH-5501  - USA",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef"
         },
         {
           "filename": "scph5502.bin",
           "md5": "32736f17079d0b2b7024407c39bd3050",
           "system": "psx",
           "description": "PlayStation BIOS - SCPH-5502 - Europe)",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09"
         },
         {
           "filename": "scph7001.bin",
@@ -5053,7 +5073,8 @@
           "md5": "b9d9a0286c33dc6b7237bb13cd46fdee",
           "system": "psx",
           "description": "PlayStation BIOS - SCPH-7002 - USA)",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "5e84a94818cf5282f4217591fefd88be36b9b174b3cc7cb0bcd75199beb450f1"
         },
         {
           "filename": "scph7003.bin",
@@ -5081,14 +5102,16 @@
           "md5": "81bbe60ba7a3d1cea1d48c14cbcc647b",
           "system": "psx",
           "description": "Generic PlayStation BIOS from the Playstation 3",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "ab05d7bed4980fe1ddde6828b10b4968ab63d3f75dee3ef1deda16391ec29fb5"
         },
         {
           "filename": "scph1000.bin",
           "md5": "239665b1a3dade1b5a52c06338011044",
           "system": "psx",
           "description": "PlayStation 1 BIOS - USA",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "cfc1fc38eb442f6f80781452119e931bcae28100c1c97e7e6c5f2725bbb0f8bb"
         },
         {
           "filename": "scph1001.bin",
@@ -5102,14 +5125,16 @@
           "md5": "54847e693405ffeb0359c6287434cbef",
           "system": "psx",
           "description": "PlayStation 1 BIOS - JAPAN",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "0af2be3468d30b6018b3c3b0d98b8b64347e255e16d874d55f0363648973dbf0"
         },
         {
           "filename": "scph100.bin",
           "md5": "8abc1b549a4a80954addc48ef02c4521",
           "system": "psx",
           "description": "PlayStation 1 BIOS",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "b29b4b5fcddef369bd6640acacda0865e0366fcf7ea54e40b2f1a8178004f89a"
         },
         {
           "filename": "scph101.bin",
@@ -5123,14 +5148,16 @@
           "md5": "b10f5e0e3d9eb60e5159690680b1e774",
           "system": "psx",
           "description": "PlayStation 1 BIOS - EUROPE",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "5c0166da24e27deaa82246de8ff0108267fe4bb59f6df0fdec50e05e62448ca4"
         },
         {
           "filename": "scph102B.bin",
           "md5": "de93caec13d1a141a40a79f5c86168d6",
           "system": "psx",
           "description": "PlayStation 1 BIOS - JAPAN",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "42244b0c650821519751b7e77ad1d3222a0125e75586df2b4e84ba693b9809dc"
         },
         {
           "filename": "scph102C.bin",
@@ -5144,14 +5171,16 @@
           "md5": "849515939161e62f6b866f6853006780",
           "system": "psx",
           "description": "PlayStation 1 BIOS",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "5eb3aee495937558312b83b54323d76a4a015190decd4051214f1b6df06ac34b"
         },
         {
           "filename": "scph3500.bin",
           "md5": "cba733ceeff5aef5c32254f1d617fa62",
           "system": "psx",
           "description": "PlayStation 1 BIOS",
-          "required": "At least one BIOS file required"
+          "required": "At least one BIOS file required",
+          "sha256": "6f71ca1e716da761dc53187bd39e00c213f566e55090708fd3e2b4b425c8c989"
         },
         {
           "filename": "scph5000.bin",
@@ -5280,6 +5309,98 @@
           "paths": "$bios_path/mame/bios"
         },
         {
+          "filename": "coh1000c.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh3002c.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1002m.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1002v.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1000t.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1002e.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1000a.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1001l.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1000w.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh3002t.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "coh1002t.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "namcoc76.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "model1io.zip",
+          "system": "fbneo",
+          "description": "Sega Model 1 I/O board device set",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "model1io2.zip",
+          "system": "fbneo",
+          "description": "Sega Model 1 advanced I/O board device set",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
+          "filename": "konamigx.zip",
+          "system": "fbneo",
+          "required": "Required",
+          "paths": "$bios_path/mame/bios"
+        },
+        {
           "filename": "3do.xml",
           "system": "3do",
           "paths": "$bios_path/mame/hash"
@@ -5341,6 +5462,7 @@
         {
           "filename": "cdibios.zip",
           "system": "cdimono1",
+          "description": "CD-i ROM archive",
           "required": "Required",
           "paths": "$bios_path/mame/bios"
         },
@@ -5363,12 +5485,6 @@
           "filename": "ep64_flop.xml",
           "system": "enterprise",
           "paths": "$bios_path/mame/hash"
-        },
-        {
-          "filename": "gamecom.zip",
-          "system": "gamecom",
-          "required": "Required",
-          "paths": "$bios_path/mame/bios"
         },
         {
           "filename": "gamecom.zip",

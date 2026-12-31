@@ -24,15 +24,15 @@
     "xemu/component_manifest.json",
     "xroar/component_manifest.json"
   ],
-  "summary": "2021 kept, 77 files added, 41 required flags aligned with the code, 118 hashes added to an existing entry",
+  "summary": "2068 kept, 86 files added, 43 required flags aligned with the code, 122 hashes added to an existing entry",
   "counts": {
-    "kept": 2021,
-    "added": 77,
-    "not_added": 1269,
+    "kept": 2068,
+    "added": 86,
+    "not_added": 1451,
     "not_kept": 0,
     "hash_updated": 0,
-    "required_aligned": 41,
-    "hash_filled": 118,
+    "required_aligned": 43,
+    "hash_filled": 122,
     "size_updated": 0,
     "size_removed": 0,
     "hash_cleared": 0,
@@ -311,6 +311,171 @@
       }
     },
     {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1000c.zip",
+      "destination": "mame/bios/coh1000c.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh3002c.zip",
+      "destination": "mame/bios/coh3002c.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1002m.zip",
+      "destination": "mame/bios/coh1002m.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1002v.zip",
+      "destination": "mame/bios/coh1002v.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1000t.zip",
+      "destination": "mame/bios/coh1000t.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1002e.zip",
+      "destination": "mame/bios/coh1002e.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1000a.zip",
+      "destination": "mame/bios/coh1000a.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1001l.zip",
+      "destination": "mame/bios/coh1001l.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1000w.zip",
+      "destination": "mame/bios/coh1000w.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh3002t.zip",
+      "destination": "mame/bios/coh3002t.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "coh1002t.zip",
+      "destination": "mame/bios/coh1002t.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "namcoc76.zip",
+      "destination": "mame/bios/namcoc76.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "model1io.zip",
+      "destination": "mame/bios/model1io.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "model1io2.zip",
+      "destination": "mame/bios/model1io2.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
+      "kind": "added",
+      "system": "fbneo",
+      "name": "konamigx.zip",
+      "destination": "mame/bios/konamigx.zip",
+      "field": null,
+      "old": null,
+      "new": {
+        "required": true
+      }
+    },
+    {
       "kind": "required_aligned",
       "system": "nds",
       "name": "bios7.bin",
@@ -327,17 +492,6 @@
       "field": "required",
       "old": true,
       "new": false
-    },
-    {
-      "kind": "added",
-      "system": "nds",
-      "name": "firmware.bin",
-      "destination": "SkyEmu/firmware.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "required": false
-      }
     },
     {
       "kind": "hash_filled",
@@ -383,50 +537,6 @@
       "field": "sha256",
       "old": null,
       "new": "d6653f4e93be2f6f9e9d690a934f26cf0f6ad4e348b69f41ef736732c3a6685b"
-    },
-    {
-      "kind": "added",
-      "system": "ps2",
-      "name": "ps2-0230a-20080220.rom1",
-      "destination": "pcsx2/bios/ps2-0230a-20080220.rom1",
-      "field": null,
-      "old": null,
-      "new": {
-        "required": false
-      }
-    },
-    {
-      "kind": "added",
-      "system": "ps2",
-      "name": "ps2-0230a-20080220.rom2",
-      "destination": "pcsx2/bios/ps2-0230a-20080220.rom2",
-      "field": null,
-      "old": null,
-      "new": {
-        "required": false
-      }
-    },
-    {
-      "kind": "added",
-      "system": "ps2",
-      "name": "ps2-0230a-20080220.nvm",
-      "destination": "pcsx2/bios/ps2-0230a-20080220.nvm",
-      "field": null,
-      "old": null,
-      "new": {
-        "required": false
-      }
-    },
-    {
-      "kind": "added",
-      "system": "ps2",
-      "name": "ps2-0230a-20080220.mec",
-      "destination": "pcsx2/bios/ps2-0230a-20080220.mec",
-      "field": null,
-      "old": null,
-      "new": {
-        "required": false
-      }
     },
     {
       "kind": "hash_filled",
@@ -693,6 +803,15 @@
     },
     {
       "kind": "hash_filled",
+      "system": "amiga",
+      "name": "kick34005.A500",
+      "destination": "bios/kick34005.A500",
+      "field": "sha256",
+      "old": null,
+      "new": "ee05862d8102a08436ac4056da7d549db31625c7d47b24dfb7b3c9a5c113ca53"
+    },
+    {
+      "kind": "hash_filled",
       "system": "atari800",
       "name": "ROM_OS_BB02R3V4",
       "destination": "bios/ROM_OS_BB02R3V4",
@@ -876,11 +995,47 @@
     {
       "kind": "required_aligned",
       "system": "cdimono1",
+      "name": "cdimono1.zip",
+      "destination": "bios/cdimono1.zip",
+      "field": "required",
+      "old": false,
+      "new": true
+    },
+    {
+      "kind": "required_aligned",
+      "system": "cdimono1",
       "name": "cdi200.rom",
       "destination": "bios/cdi200.rom",
       "field": "required",
       "old": false,
       "new": true
+    },
+    {
+      "kind": "hash_filled",
+      "system": "cdimono1",
+      "name": "cdi200.rom",
+      "destination": "bios/cdi200.rom",
+      "field": "sha256",
+      "old": null,
+      "new": "24e388c72df21237a89d8d775d41a90208af24c4112c61429b8e47f190ac18c6"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "cdimono1",
+      "name": "cdi220.rom",
+      "destination": "bios/cdi220.rom",
+      "field": "sha256",
+      "old": null,
+      "new": "5987947cb6b9330459ffba59bee44bd843134fe91baccb39d11cf9bf99fb4613"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "cdimono1",
+      "name": "cdi220b.rom",
+      "destination": "bios/cdi220b.rom",
+      "field": "sha256",
+      "old": null,
+      "new": "fd123e66beadaf844cb220a44166ea33f9fd0d64bafb9e6399febff445429db2"
     },
     {
       "kind": "added",
@@ -1082,15 +1237,13 @@
       }
     },
     {
-      "kind": "added",
+      "kind": "required_aligned",
       "system": "gamecom",
       "name": "gamecom.zip",
-      "destination": "mame/bios/gamecom.zip",
-      "field": null,
-      "old": null,
-      "new": {
-        "required": true
-      }
+      "destination": "bios/gamecom.zip",
+      "field": "required",
+      "old": false,
+      "new": true
     },
     {
       "kind": "added",
@@ -1361,6 +1514,15 @@
     {
       "kind": "hash_filled",
       "system": "msx",
+      "name": "KANJI.rom",
+      "destination": "bios/KANJI.rom",
+      "field": "sha256",
+      "old": null,
+      "new": "d87ce758a7171870a2a3e7893e09cbba2bd68ee70b4d0f0e49dd2ecd60aafdd1"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "msx",
       "name": "MOONSOUND.rom",
       "destination": "bios/MOONSOUND.rom",
       "field": "sha256",
@@ -1370,11 +1532,38 @@
     {
       "kind": "hash_filled",
       "system": "msx",
+      "name": "MSX2EXT.rom",
+      "destination": "bios/MSX2EXT.rom",
+      "field": "sha256",
+      "old": null,
+      "new": "6c6f421a10c428d960b7ecc990f99af1c638147f747bddca7b0bf0e2ab738300"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "msx",
       "name": "MSX2JEXT.rom",
       "destination": "bios/MSX2JEXT.rom",
       "field": "sha256",
       "old": null,
       "new": "fb6daa38e31431b81971eb5618241685447e23b1450051008a1deb5023513ce9"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "msx",
+      "name": "MSX2PEXT.rom",
+      "destination": "bios/MSX2PEXT.rom",
+      "field": "sha256",
+      "old": null,
+      "new": "36000685128f95ff515a128973f8d439116c1a1a8e38c1777293a428894434a2"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "msx",
+      "name": "MSX2.rom",
+      "destination": "bios/MSX2.rom",
+      "field": "sha256",
+      "old": null,
+      "new": "4bc4ae85ca5f28246cd3e7b7e017d298ddd375603657f84ef2c7954bc2d9b919"
     },
     {
       "kind": "hash_filled",
@@ -1406,33 +1595,6 @@
     {
       "kind": "hash_filled",
       "system": "msx",
-      "name": "nms8250_basic-bios2.rom",
-      "destination": "bios/nms8250_basic-bios2.rom",
-      "field": "sha256",
-      "old": null,
-      "new": "4bc4ae85ca5f28246cd3e7b7e017d298ddd375603657f84ef2c7954bc2d9b919"
-    },
-    {
-      "kind": "hash_filled",
-      "system": "msx",
-      "name": "nms8250_msx2sub.rom",
-      "destination": "bios/nms8250_msx2sub.rom",
-      "field": "sha256",
-      "old": null,
-      "new": "6c6f421a10c428d960b7ecc990f99af1c638147f747bddca7b0bf0e2ab738300"
-    },
-    {
-      "kind": "hash_filled",
-      "system": "msx",
-      "name": "fs-a1wsx_kanjifont.rom",
-      "destination": "bios/fs-a1wsx_kanjifont.rom",
-      "field": "sha256",
-      "old": null,
-      "new": "d87ce758a7171870a2a3e7893e09cbba2bd68ee70b4d0f0e49dd2ecd60aafdd1"
-    },
-    {
-      "kind": "hash_filled",
-      "system": "msx",
       "name": "fs-a1wsx_basic-bios2p.rom",
       "destination": "bios/fs-a1wsx_basic-bios2p.rom",
       "field": "sha256",
@@ -1447,15 +1609,6 @@
       "field": "sha256",
       "old": null,
       "new": "29325437196ec7fc7b39b25a87f6981805bd8cb302acf4708f504fb1fb89108b"
-    },
-    {
-      "kind": "hash_filled",
-      "system": "msx",
-      "name": "fs-a1wsx_msx2psub.rom",
-      "destination": "bios/fs-a1wsx_msx2psub.rom",
-      "field": "sha256",
-      "old": null,
-      "new": "36000685128f95ff515a128973f8d439116c1a1a8e38c1777293a428894434a2"
     },
     {
       "kind": "hash_filled",
@@ -1822,7 +1975,7 @@
       "kind": "added",
       "system": "xbox",
       "name": "xbox_eeprom.bin",
-      "destination": "xemu/xbox_eeprom.bin",
+      "destination": "parallel-xbox/xbox_eeprom.bin",
       "field": null,
       "old": null,
       "new": {
@@ -2378,10 +2531,14 @@
     "3do/panafz1j-kanji.bin sha256",
     "amiga/kick40068.A1200 sha256",
     "amiga/kick40068.A4000 sha256",
+    "amiga/kick34005.A500 sha256",
     "atari800/ROM_OS_BB02R3V4 sha256",
     "atari800/ROM_OS_CC01R4 sha256",
     "atari800/ROM_OS_BB01R59 sha256",
     "atari800/ROM_OS_BB01R59A sha256",
+    "cdimono1/cdi200.rom sha256",
+    "cdimono1/cdi220.rom sha256",
+    "cdimono1/cdi220b.rom sha256",
     "enterprise/tvc22_ext.rom sha256",
     "enterprise/tvc22_sys.rom sha256",
     "enterprise/tvc_dos12d.rom sha256",
@@ -2412,17 +2569,17 @@
     "msx/ITALIC.FNT sha256",
     "msx/JAPANESE.FNT sha256",
     "msx/KOREAN.FNT sha256",
+    "msx/KANJI.rom sha256",
     "msx/MOONSOUND.rom sha256",
+    "msx/MSX2EXT.rom sha256",
     "msx/MSX2JEXT.rom sha256",
+    "msx/MSX2PEXT.rom sha256",
+    "msx/MSX2.rom sha256",
     "msx/MSXKANJI.rom sha256",
     "msx/NOVAXIS.rom sha256",
     "msx/PANASONICDISK.rom sha256",
-    "msx/nms8250_basic-bios2.rom sha256",
-    "msx/nms8250_msx2sub.rom sha256",
-    "msx/fs-a1wsx_kanjifont.rom sha256",
     "msx/fs-a1wsx_basic-bios2p.rom sha256",
     "msx/fs-a1wsx_fmbasic.rom sha256",
-    "msx/fs-a1wsx_msx2psub.rom sha256",
     "msx/fs-a1wsx_firmware.rom sha256",
     "gamegear/bios.gg sha256",
     "saturn/sega_101.bin sha256",
@@ -2460,9 +2617,9 @@
   "sizes_updated": [],
   "sizes_removed": [],
   "hashes_cleared": [],
-  "required_aligned": 41,
+  "required_aligned": 43,
   "withheld": [],
-  "found_by_content": 384,
+  "found_by_content": 439,
   "unattributed": [
     "apple-macintosh-ii/mac128k.zip",
     "apple-macintosh-ii/mac512k.zip",
@@ -2503,24 +2660,12 @@
     "arcade/cubo.zip",
     "arcade/sys246.zip",
     "arcade/sys256.zip",
-    "arcade/konamigx.zip",
     "arcade/konamigv.zip",
     "arcade/kviper.zip",
     "arcade/gq863.zip",
     "arcade/konendev.zip",
     "arcade/kpython.zip",
     "arcade/kpython2.zip",
-    "arcade/coh1000c.zip",
-    "arcade/coh3002c.zip",
-    "arcade/coh1000t.zip",
-    "arcade/coh1000a.zip",
-    "arcade/coh1000w.zip",
-    "arcade/coh1001l.zip",
-    "arcade/coh1002v.zip",
-    "arcade/coh1002e.zip",
-    "arcade/coh1002m.zip",
-    "arcade/coh3002t.zip",
-    "arcade/coh1002t.zip",
     "arcade/taitotz.zip",
     "arcade/macsbios.zip",
     "arcade/3dobios.zip",
@@ -3253,8 +3398,6 @@
     "arcade/mm1kb.zip",
     "arcade/mm5740.zip",
     "arcade/mockingboardd.zip",
-    "arcade/model1io.zip",
-    "arcade/model1io2.zip",
     "arcade/mpcb828.zip",
     "arcade/mpcb896.zip",
     "arcade/mpcb963.zip",
@@ -3336,7 +3479,6 @@
     "arcade/namcoc68.zip",
     "arcade/namcoc71.zip",
     "arcade/namcoc74.zip",
-    "arcade/namcoc76.zip",
     "arcade/nanoreseau_mo.zip",
     "arcade/nanoreseau_to.zip",
     "arcade/nb_aenet.zip",
@@ -3989,7 +4131,30 @@
     "nec-pc-88/n88jisho.rom",
     "nec-pc-88/font.rom",
     "nec-pc-88/font2.rom",
-    "nec-pc-88/font3.rom"
+    "nec-pc-88/font3.rom",
+    "nec-pc-98/bios.rom",
+    "nec-pc-98/bios9821.rom",
+    "nec-pc-98/font.bmp",
+    "nec-pc-98/FONT.ROM",
+    "nec-pc-98/sound.rom",
+    "nec-pc-98/2608_bd.wav",
+    "nec-pc-98/2608_sd.wav",
+    "nec-pc-98/2608_top.wav",
+    "nec-pc-98/2608_hh.wav",
+    "nec-pc-98/2608_tom.wav",
+    "nec-pc-98/2608_rim.wav",
+    "nec-pc-98/scsi.rom",
+    "nec-pc-98/sasi.rom",
+    "nec-pc-98/2608_BD.WAV",
+    "nec-pc-98/2608_SD.WAV",
+    "nec-pc-98/2608_TOP.WAV",
+    "nec-pc-98/2608_HH.WAV",
+    "nec-pc-98/2608_TOM.WAV",
+    "nec-pc-98/2608_RIM.WAV",
+    "nec-pc-98/ide.rom",
+    "nec-pc-98/pci.rom",
+    "nec-pc-98/gpib.rom",
+    "nec-pc-98/key.txt"
   ],
   "removal_candidates": [
     {
@@ -10881,25 +11046,6 @@
     },
     {
       "system": "cdimono1",
-      "name": "cdi220.rom",
-      "destination": "bios/cdi220.rom",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "cdi2015",
-        "mame",
-        "mame2010",
-        "mame2015",
-        "mame2016",
-        "mamearcade",
-        "same_cdi",
-        "ume2015",
-        "zcdi"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "cdimono1",
       "name": "zx405037p__cdi_servo_2.1__b43t__llek9215.mc68hc705c8a_withtestrom.7201",
       "destination": "bios/zx405037p__cdi_servo_2.1__b43t__llek9215.mc68hc705c8a_withtestrom.7201",
       "verdict": "candidate",
@@ -10911,6 +11057,7 @@
         "mame2015",
         "mame2016",
         "mamearcade",
+        "opencdi",
         "same_cdi",
         "ume2015",
         "zcdi"
@@ -10930,6 +11077,7 @@
         "mame2015",
         "mame2016",
         "mamearcade",
+        "opencdi",
         "same_cdi",
         "ume2015",
         "zcdi"
@@ -10949,6 +11097,7 @@
         "mame2015",
         "mame2016",
         "mamearcade",
+        "opencdi",
         "same_cdi",
         "ume2015",
         "zcdi"
@@ -10968,6 +11117,7 @@
         "mame2015",
         "mame2016",
         "mamearcade",
+        "opencdi",
         "same_cdi",
         "ume2015",
         "zcdi"
@@ -10987,6 +11137,7 @@
         "mame2015",
         "mame2016",
         "mamearcade",
+        "opencdi",
         "same_cdi",
         "ume2015",
         "zcdi"
@@ -11012,30 +11163,6 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "mame"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "gamecom",
-      "name": "external.bin",
-      "destination": "bios/external.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "mame",
-        "mamemess"
-      ],
-      "unresolved_cores": []
-    },
-    {
-      "system": "gamecom",
-      "name": "internal.bin",
-      "destination": "bios/internal.bin",
-      "verdict": "candidate",
-      "reason": "no profile of a core the platform runs names it",
-      "cores_examined": [
-        "mame",
-        "mamemess"
       ],
       "unresolved_cores": []
     },
@@ -11091,6 +11218,18 @@
       "unresolved_cores": []
     },
     {
+      "system": "pc9800",
+      "name": "ITF.ROM",
+      "destination": "bios/ITF.ROM",
+      "verdict": "candidate",
+      "reason": "no profile of a core the platform runs names it",
+      "cores_examined": [
+        "nekop2",
+        "np2kai"
+      ],
+      "unresolved_cores": []
+    },
+    {
       "system": "dreamcast",
       "name": "naomi_boot.bin",
       "destination": "bios/dc/naomi_boot.bin",
@@ -11113,6 +11252,7 @@
       "reason": "no profile of a core the platform runs names it",
       "cores_examined": [
         "beetle_saturn",
+        "brimir",
         "kronos",
         "mednafen_stv",
         "yabasanshiro",
@@ -12065,79 +12205,173 @@
   ],
   "doubled": [
     {
-      "destination": "bios/cdibios.zip",
+      "destination": "bios/64DD_IPL.bin",
       "declarations": [
         {
-          "system": "mame",
-          "component": "mame",
-          "name": "cdibios.zip",
+          "system": "n64dd",
+          "component": "retroarch",
+          "name": "64DD_IPL.bin",
           "hashes": {
             "md5": [
-              "849f709632ad9bdfb9af1b5a2acf8308"
+              "8d3d9f294b6e174bc7b1d2fd1c727530"
             ]
           },
-          "file": "bios/Philips/CD-i/.variants/cdibios.zip.849f7096",
+          "file": "bios/Nintendo/Nintendo 64DD/64DD_IPL.bin",
           "readers": [
             {
-              "emulator": "MAME 2015",
-              "profile": "mame2015",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/drivers/cdi.c:611"
+              "emulator": "n64emu",
+              "profile": "n64emu",
+              "entry": "IPL.n64",
+              "source_ref": "src/libretro.c:259-271, 314-331"
             },
             {
-              "emulator": "MAME 2016",
-              "profile": "mame2016",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/drivers/cdi.cpp:1294"
-            },
-            {
-              "emulator": "UME 2015",
-              "profile": "ume2015",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/drivers/cdi.c:611"
+              "emulator": "ParaLLEl N64",
+              "profile": "parallel_n64",
+              "entry": "64DD_IPL.bin",
+              "source_ref": "source libretro/libretro.c:952"
             }
           ]
         },
         {
-          "system": "cdimono1",
+          "system": "n64dd",
           "component": "retroarch",
-          "name": "cdibios.zip",
+          "name": "64DD_IPL.bin",
           "hashes": {
             "md5": [
-              "709acce6e9c4043b851ea7429b8e7eff"
+              "aad37b1492886b892f1821f37fd3ae34"
             ]
           },
-          "file": "bios/Philips/CD-i/cdibios.zip",
+          "file": "bios/Nintendo/Nintendo 64DD/64DD_IPL_DEV.bin",
           "readers": [
             {
-              "emulator": "MAME",
-              "profile": "mame",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/philips/cdi.cpp:922"
+              "emulator": "n64emu",
+              "profile": "n64emu",
+              "entry": "IPL.n64",
+              "source_ref": "src/libretro.c:259-271, 314-331"
             },
             {
-              "emulator": "MAME 2015",
-              "profile": "mame2015",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/drivers/cdi.c:611"
+              "emulator": "ParaLLEl N64",
+              "profile": "parallel_n64",
+              "entry": "64DD_IPL.bin",
+              "source_ref": "source libretro/libretro.c:952"
+            }
+          ]
+        },
+        {
+          "system": "n64dd",
+          "component": "retroarch",
+          "name": "64DD_IPL.bin",
+          "hashes": {
+            "md5": [
+              "37c36e4286d36892a9fc70eafe4104be"
+            ]
+          },
+          "file": "bios/Nintendo/Nintendo 64DD/64DD_IPL_US.n64",
+          "readers": [
+            {
+              "emulator": "n64emu",
+              "profile": "n64emu",
+              "entry": "IPL.n64",
+              "source_ref": "src/libretro.c:259-271, 314-331"
             },
             {
-              "emulator": "MAME 2016",
-              "profile": "mame2016",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/drivers/cdi.cpp:1294"
+              "emulator": "ParaLLEl N64",
+              "profile": "parallel_n64",
+              "entry": "64DD_IPL.bin",
+              "source_ref": "source libretro/libretro.c:952"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "destination": "bios/DISK.ROM",
+      "declarations": [
+        {
+          "system": "msx",
+          "component": "retroarch",
+          "name": "DISK.ROM",
+          "hashes": {
+            "md5": [
+              "80dcd1ad1a4cf65d64b7ba10504e8190",
+              "254bfa82fa9b34c82d7b9766b193c303"
+            ]
+          },
+          "file": "bios/Microsoft/MSX/DISK.ROM",
+          "readers": [
+            {
+              "emulator": "fMSX",
+              "profile": "fmsx",
+              "entry": "DISK.ROM",
+              "source_ref": "libretro.c:1186, fMSX/MSX.c:523, 784, 2810-2831"
+            }
+          ]
+        },
+        {
+          "system": "pc8800",
+          "component": "retroarch",
+          "name": "DISK.ROM",
+          "hashes": {
+            "md5": [
+              "793f86784e5608352a5d7f03f03e0858"
+            ]
+          },
+          "file": "bios/NEC/PC-88/N88SUB.ROM",
+          "readers": [
+            {
+              "emulator": "QUASI88",
+              "profile": "quasi88",
+              "entry": "n88sub.rom",
+              "source_ref": "src/LIBRETRO/libretro.c:120, 1085-1086"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "destination": "bios/RS232.ROM",
+      "declarations": [
+        {
+          "system": "msx",
+          "component": "retroarch",
+          "name": "RS232.ROM",
+          "hashes": {
+            "md5": [
+              "279efd1eae0d358eecd4edc7d9adedf3"
+            ]
+          },
+          "file": "bios/Microsoft/MSX/RS232.ROM",
+          "readers": [
+            {
+              "emulator": "fMSX",
+              "profile": "fmsx",
+              "entry": "RS232.ROM",
+              "source_ref": "libretro.c:1186, fMSX/MSX.c:523, 537, 2810-2831"
+            }
+          ]
+        },
+        {
+          "system": "msx",
+          "component": "retroarch",
+          "name": "RS232.ROM",
+          "hashes": {
+            "md5": [
+              "55cca200bbbdd0a1ec5c9d70966c05c0"
+            ]
+          },
+          "file": "bios/Other/msx-emu/Machines/Shared Roms/RS232.ROM",
+          "readers": [
+            {
+              "emulator": "blueMSX",
+              "profile": "bluemsx",
+              "entry": "RS232.ROM",
+              "source_ref": ""
             },
             {
-              "emulator": "MAME Arcade",
-              "profile": "mamearcade",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/philips/cdi.cpp:922"
-            },
-            {
-              "emulator": "UME 2015",
-              "profile": "ume2015",
-              "entry": "cdibios.zip",
-              "source_ref": "upstream src/mame/drivers/cdi.c:611"
+              "emulator": "openMSX (libretro)",
+              "profile": "openmsx-libretro",
+              "entry": "rs232.rom",
+              "source_ref": "share/extensions/rs232.xml:18-22, build/libretro_share.py:17-23, src/libretro/LibretroCore.cc:146-160, src/config/HardwareConfig.cc:35-45, 249-277, src/memory/Rom.cc:135-136, 165-218"
             }
           ]
         }
@@ -12176,6 +12410,218 @@
           },
           "file": "bios/Tandy/CoCo/disk.rom",
           "readers": []
+        }
+      ]
+    },
+    {
+      "destination": "bios/pgm.zip",
+      "declarations": [
+        {
+          "system": "mame",
+          "component": "mame",
+          "name": "pgm.zip",
+          "hashes": {
+            "md5": [
+              "68ef99a1f2847d08ff9242a90561d31b"
+            ]
+          },
+          "file": "bios/Arcade/Arcade/.variants/pgm.zip.68ef99a1",
+          "readers": [
+            {
+              "emulator": "MAME",
+              "profile": "mame",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/igs/pgm.cpp:5545"
+            },
+            {
+              "emulator": "MAME 2003-Plus",
+              "profile": "mame2003_plus",
+              "entry": "pgm.zip",
+              "source_ref": "src/drivers/pgm.c:4305-4314"
+            },
+            {
+              "emulator": "MAME 2009",
+              "profile": "mame2009",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:4375"
+            },
+            {
+              "emulator": "MAME 2010",
+              "profile": "mame2010",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:1525-1533"
+            },
+            {
+              "emulator": "MAME 2015",
+              "profile": "mame2015",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:4147"
+            },
+            {
+              "emulator": "MAME 2016",
+              "profile": "mame2016",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.cpp:4518"
+            },
+            {
+              "emulator": "MAME Arcade",
+              "profile": "mamearcade",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/igs/pgm.cpp:5545"
+            },
+            {
+              "emulator": "UME 2015",
+              "profile": "ume2015",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:4147"
+            }
+          ]
+        },
+        {
+          "system": "fbneo",
+          "component": "retroarch",
+          "name": "pgm.zip",
+          "hashes": {
+            "md5": [
+              "87cc944eef4c671aa2629a8ba48a08e0"
+            ]
+          },
+          "file": "bios/Arcade/MAME/pgm.zip",
+          "readers": [
+            {
+              "emulator": "MAME",
+              "profile": "mame",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/igs/pgm.cpp:5545"
+            },
+            {
+              "emulator": "MAME 2003-Plus",
+              "profile": "mame2003_plus",
+              "entry": "pgm.zip",
+              "source_ref": "src/drivers/pgm.c:4305-4314"
+            },
+            {
+              "emulator": "MAME 2009",
+              "profile": "mame2009",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:4375"
+            },
+            {
+              "emulator": "MAME 2010",
+              "profile": "mame2010",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:1525-1533"
+            },
+            {
+              "emulator": "MAME 2015",
+              "profile": "mame2015",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:4147"
+            },
+            {
+              "emulator": "MAME 2016",
+              "profile": "mame2016",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.cpp:4518"
+            },
+            {
+              "emulator": "MAME Arcade",
+              "profile": "mamearcade",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/igs/pgm.cpp:5545"
+            },
+            {
+              "emulator": "UME 2015",
+              "profile": "ume2015",
+              "entry": "pgm.zip",
+              "source_ref": "upstream src/mame/drivers/pgm.c:4147"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "destination": "bios/sgb_bios.bin",
+      "declarations": [
+        {
+          "system": "snes",
+          "component": "retroarch",
+          "name": "sgb_bios.bin",
+          "hashes": {
+            "md5": [
+              "d574d4f9c12f305074798f54c091a8b4"
+            ]
+          },
+          "file": "bios/Nintendo/Game Boy/GB_sgb.bin",
+          "readers": [
+            {
+              "emulator": "Mesen-S",
+              "profile": "mesen-s",
+              "entry": "sgb_boot.bin",
+              "source_ref": "source Core/FirmwareHelper.h:150, source Core/Gameboy.cpp:108-127, source Core/GbBootRom.h:32"
+            },
+            {
+              "emulator": "Mesen-S",
+              "profile": "mesen-s",
+              "entry": "sgb2_boot.bin",
+              "source_ref": "source Core/FirmwareHelper.h:151, source Core/Gameboy.cpp:108-127, source Core/GbBootRom.h:57"
+            },
+            {
+              "emulator": "mGBA",
+              "profile": "mgba",
+              "entry": "sgb_bios.bin",
+              "source_ref": "source src/platform/libretro/libretro.c:2100, source src/platform/libretro/libretro.c:2111-2116, source src/gb/gb.c:50-63, source src/gb/gb.c:605-628, source src/gb/gb.c:661-665"
+            },
+            {
+              "emulator": "SuperSnes9x",
+              "profile": "supersnes9x",
+              "entry": "sgb.boot.rom",
+              "source_ref": "source biosmanager.cpp:43-46, source memmap.cpp:1168-1210, source memmap.cpp:2515-2539, source sgb/sgb.cpp:4177-4181"
+            }
+          ]
+        },
+        {
+          "system": "snes",
+          "component": "retroarch",
+          "name": "sgb_bios.bin",
+          "hashes": {
+            "md5": [
+              "e0430bca9925fb9882148fd2dc2418c1"
+            ]
+          },
+          "file": "bios/Nintendo/Game Boy/GB_sgb2.bin",
+          "readers": [
+            {
+              "emulator": "Mesen-S",
+              "profile": "mesen-s",
+              "entry": "sgb_boot.bin",
+              "source_ref": "source Core/FirmwareHelper.h:150, source Core/Gameboy.cpp:108-127, source Core/GbBootRom.h:32"
+            },
+            {
+              "emulator": "Mesen-S",
+              "profile": "mesen-s",
+              "entry": "sgb2_boot.bin",
+              "source_ref": "source Core/FirmwareHelper.h:151, source Core/Gameboy.cpp:108-127, source Core/GbBootRom.h:57"
+            },
+            {
+              "emulator": "MesenCE",
+              "profile": "mesence",
+              "entry": "sgb2_boot.bin",
+              "source_ref": "source Core/Shared/FirmwareHelper.h:229-271, source Core/Gameboy/Gameboy.cpp:94-97, source Core/Gameboy/GbBootRom.h:49, source UI/Interop/FirmwareTypeExtensions.cs:38"
+            },
+            {
+              "emulator": "mGBA",
+              "profile": "mgba",
+              "entry": "sgb_bios.bin",
+              "source_ref": "source src/platform/libretro/libretro.c:2100, source src/platform/libretro/libretro.c:2111-2116, source src/gb/gb.c:50-63, source src/gb/gb.c:605-628, source src/gb/gb.c:661-665"
+            },
+            {
+              "emulator": "SuperSnes9x",
+              "profile": "supersnes9x",
+              "entry": "sgb.boot.rom",
+              "source_ref": "source biosmanager.cpp:43-46, source memmap.cpp:1168-1210, source memmap.cpp:2515-2539, source sgb/sgb.cpp:4177-4181"
+            }
+          ]
         }
       ]
     }

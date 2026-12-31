@@ -6,8 +6,8 @@
   "slot_fields": true,
   "platform": "romm",
   "display_name": "RomM",
-  "version": "5.4.1",
-  "generated": "2026-11-24T09:06:59Z",
+  "version": "5.5.2",
+  "generated": "2026-12-31T03:39:19Z",
   "base_destination": "bios",
   "detect": [
     {
@@ -23,11 +23,11 @@
     }
   ],
   "standalone_copies": [],
-  "total_files": 466,
-  "total_size": 870610603,
-  "pack_files": 468,
-  "pack_size": 870610603,
-  "total_omitted": 782,
+  "total_files": 496,
+  "total_size": 899214912,
+  "pack_files": 498,
+  "pack_size": 899214912,
+  "total_omitted": 786,
   "omitted_files": [
     {
       "dest": "32X_G_BIOS.BIN",
@@ -1963,6 +1963,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -1973,6 +1974,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -1983,6 +1985,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -1993,6 +1996,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2003,6 +2007,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2013,6 +2018,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2023,6 +2029,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2033,6 +2040,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2043,6 +2051,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2053,6 +2062,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2063,6 +2073,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -2391,6 +2402,17 @@
       "cores": [
         "fbalpha2012_cps1"
       ]
+    },
+    {
+      "dest": "fbneo/cheats/cheat.7z",
+      "name": "cheat.7z",
+      "system": "arcade",
+      "required": false,
+      "reason": "below_platform_folder",
+      "cores": [
+        "fbneo"
+      ],
+      "category": "game_data"
     },
     {
       "dest": "fbneo/hiscore.dat",
@@ -3014,6 +3036,7 @@
       "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003"
       ]
     },
@@ -3217,9 +3240,10 @@
       "dest": "model1io.zip",
       "name": "model1io.zip",
       "system": "sega-model2",
-      "required": false,
+      "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -3227,9 +3251,10 @@
       "dest": "model1io2.zip",
       "name": "model1io2.zip",
       "system": "sega-model2",
-      "required": false,
+      "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003_plus"
       ]
     },
@@ -3277,9 +3302,10 @@
       "dest": "namcoc76.zip",
       "name": "namcoc76.zip",
       "system": "namco-system11",
-      "required": false,
+      "required": true,
       "reason": "no_platform_slug",
       "cores": [
+        "fbneo",
         "mame2003"
       ]
     },
@@ -5011,6 +5037,36 @@
       "reason": "no_platform_slug",
       "cores": [
         "mame2003"
+      ]
+    },
+    {
+      "dest": "svgpcb.zip",
+      "name": "svgpcb.zip",
+      "system": "igs-pgm",
+      "required": false,
+      "reason": "no_platform_slug",
+      "cores": [
+        "fbneo"
+      ]
+    },
+    {
+      "dest": "system22.zip",
+      "name": "system22.zip",
+      "system": "namco-system22",
+      "required": true,
+      "reason": "no_platform_slug",
+      "cores": [
+        "fbneo"
+      ]
+    },
+    {
+      "dest": "systemy2.zip",
+      "name": "systemy2.zip",
+      "system": "sielectronics-y2",
+      "required": true,
+      "reason": "no_platform_slug",
+      "cores": [
+        "fbneo"
       ]
     },
     {
@@ -8124,7 +8180,7 @@
       ]
     },
     {
-      "dest": "xemu/Chihiro/chihiro_xbox_bios.bin",
+      "dest": "xemu/chihiro/bios/chihiro_xbox_bios.bin",
       "name": "chihiro_xbox_bios.bin",
       "system": "sega-chihiro",
       "required": true,
@@ -8134,7 +8190,7 @@
       ]
     },
     {
-      "dest": "xemu/Chihiro/fpr21042_m29w160et.bin",
+      "dest": "xemu/chihiro/bios/fpr21042_m29w160et.bin",
       "name": "fpr21042_m29w160et.bin",
       "system": "sega-chihiro",
       "required": true,
@@ -8144,7 +8200,7 @@
       ]
     },
     {
-      "dest": "xemu/Chihiro/ic10_g24lc64.bin",
+      "dest": "xemu/chihiro/bios/ic10_g24lc64.bin",
       "name": "ic10_g24lc64.bin",
       "system": "sega-chihiro",
       "required": true,
@@ -8154,7 +8210,7 @@
       ]
     },
     {
-      "dest": "xemu/Chihiro/ic11_24lc024.bin",
+      "dest": "xemu/chihiro/bios/ic11_24lc024.bin",
       "name": "ic11_24lc024.bin",
       "system": "sega-chihiro",
       "required": true,
@@ -8164,7 +8220,7 @@
       ]
     },
     {
-      "dest": "xemu/Chihiro/pc20_g24lc64.bin",
+      "dest": "xemu/chihiro/bios/pc20_g24lc64.bin",
       "name": "pc20_g24lc64.bin",
       "system": "sega-chihiro",
       "required": true,
@@ -8174,7 +8230,7 @@
       ]
     },
     {
-      "dest": "xemu/Chihiro/ver1305.bin",
+      "dest": "xemu/chihiro/bios/ver1305.bin",
       "name": "ver1305.bin",
       "system": "sega-chihiro",
       "required": false,
@@ -8288,10 +8344,6 @@
       "amiberry"
     ],
     "amiberry-7.1.1": [
-      "AMIBERRY",
-      "amiberry"
-    ],
-    "amiberry-7.1.1-332": [
       "AMIBERRY",
       "amiberry"
     ],
@@ -8529,11 +8581,11 @@
       "pcsx2",
       "ps2"
     ],
-    "lrps2-416291a": [
-      "pcsx2"
-    ],
     "lrps2-9485a53": [
       "ps2"
+    ],
+    "lrps2-e2a31f0": [
+      "pcsx2"
     ],
     "lynx-emu": [
       "LYNX-EMU",
@@ -8873,6 +8925,9 @@
       "yabasanshiroSA",
       "yabasanshiroSA1_5"
     ],
+    "yabasanshiro-pirry": [
+      "yabasanshiro-pirry-sa"
+    ],
     "yabause": []
   },
   "system_cores": {
@@ -8994,7 +9049,6 @@
       "amiberry-5.7.2",
       "amiberry-6.3.3",
       "amiberry-7.1.1",
-      "amiberry-7.1.1-332",
       "amiberry-8.0.0",
       "amiberry-8.2.2",
       "amiberry-8.3.0",
@@ -9069,7 +9123,11 @@
       "cxbx-reloaded-2023",
       "directxbox",
       "hakux",
+      "hakux-lr",
+      "parallel_xbox",
+      "parallel_xbox360",
       "x1-box",
+      "xbased",
       "xemu",
       "xenia-edge"
     ],
@@ -9088,6 +9146,17 @@
       "mednafen",
       "mednafen_pce_fast",
       "mednafen_supergrafx",
+      "mesence",
+      "pce-emu"
+    ],
+    "nec-pc-engine-cd": [
+      "ares",
+      "bizhawk",
+      "fbneo",
+      "geargrafx",
+      "jgenesis",
+      "magicengine",
+      "mednafen",
       "mesence",
       "pce-emu"
     ],
@@ -9120,6 +9189,7 @@
       "melonds",
       "melonds-nightly",
       "melonds_ds",
+      "melondsds_splitscreen",
       "noods",
       "nosgba",
       "skyemu"
@@ -9146,26 +9216,32 @@
       "dolphin-mmjr2",
       "dolphin_launcher",
       "ishiiruka",
+      "parallel_gx1",
       "primehack",
       "triforce"
     ],
     "nintendo-gb": [
       "ares",
+      "armgba",
       "bizhawk",
       "boytacean",
       "doublecherrygb",
       "emux_gb",
       "gambatte",
+      "gambatte_plus",
+      "gba_ds",
       "gbc-emu",
       "gearboy",
       "irogb",
       "jgenesis",
       "linkboy",
+      "lotusgb",
       "mednafen",
       "mesen-s",
       "mesence",
       "mgba",
       "my-oldboy",
+      "parallel_gx1",
       "pizza-boy-gbc",
       "sameboy",
       "skyemu",
@@ -9175,14 +9251,18 @@
     ],
     "nintendo-gba": [
       "ares",
+      "armgba",
       "beetle_gba",
       "bizhawk",
+      "boytacean",
       "dolphin",
       "fbneo",
       "gba-emu",
+      "gba_ds",
       "gpsp",
       "jgenesis",
       "linkboy",
+      "lotusgba",
       "mednafen",
       "mesence",
       "meteor",
@@ -9192,6 +9272,7 @@
       "nanoboyadvance",
       "noods",
       "nosgba",
+      "parallel_gx1",
       "pizza-boy-gba",
       "primehack",
       "skyemu",
@@ -9202,21 +9283,26 @@
     ],
     "nintendo-gbc": [
       "ares",
+      "armgba",
       "bizhawk",
       "boytacean",
       "doublecherrygb",
       "fixgb",
       "gambatte",
+      "gambatte_plus",
+      "gba_ds",
       "gbc-emu",
       "gearboy",
       "irogb",
       "jgenesis",
       "linkboy",
+      "lotusgb",
       "mednafen",
       "mesen-s",
       "mesence",
       "mgba",
       "my-oldboy",
+      "parallel_gx1",
       "pizza-boy-gbc",
       "sameboy",
       "skyemu",
@@ -9386,6 +9472,7 @@
       "ares",
       "blastem",
       "clownmdemu",
+      "fbneo",
       "genesis_plus_gx",
       "genesis_plus_gx_expanded",
       "genesis_plus_gx_wide",
@@ -9416,6 +9503,7 @@
       "ares",
       "beetle_saturn",
       "bizhawk",
+      "brimir",
       "kronos",
       "mednafen",
       "mednafen_stv",
@@ -9423,6 +9511,7 @@
       "ssf",
       "yabadabadoo",
       "yabasanshiro",
+      "yabasanshiro-pirry",
       "yabause",
       "ymir"
     ],
@@ -9521,12 +9610,14 @@
       "duckstation",
       "duckstation-legacy",
       "epsxe",
+      "fbneo",
       "fpse",
       "fpse-ng",
       "mednafen",
       "pcsx1",
       "pcsx_rearmed",
       "pcsx_rearmed_standalone",
+      "riverhorse",
       "rustation",
       "swanstation"
     ],
@@ -9535,8 +9626,8 @@
       "armsx2",
       "emucorex",
       "lrps2",
-      "lrps2-416291a",
       "lrps2-9485a53",
+      "lrps2-e2a31f0",
       "nethersx2",
       "nethersx2-turnip",
       "nethersx2-turnip-classic",
@@ -9548,6 +9639,7 @@
       "yaps2"
     ],
     "sony-psp": [
+      "parallel_psp",
       "ppsspp",
       "ppsspp-1.5.4"
     ],
@@ -9987,6 +10079,30 @@
       "truth": false
     },
     {
+      "dest": "fbneo/bubsys.zip",
+      "sha1": "1c0ffcd308b0c8c6dbb74ad8b811a0767200d366",
+      "sha256": "e58949d3fdd329b5d9a4ec4287e50abcf7d9e0aaae0b3668303539c7ba22e144",
+      "size": 7950,
+      "repo_path": "bios/Arcade/Arcade/bubsys.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/bubsys.zip",
+      "sha1": "1c0ffcd308b0c8c6dbb74ad8b811a0767200d366",
+      "sha256": "e58949d3fdd329b5d9a4ec4287e50abcf7d9e0aaae0b3668303539c7ba22e144",
+      "size": 7950,
+      "repo_path": "bios/Arcade/Arcade/bubsys.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
       "dest": "arcade/cchip.zip",
       "sha1": "364f2302a145a0fd6de767d7f8484badde1d1a6e",
       "sha256": "b484ae2af37aba4d3da1cc7d78d3ac2f8981463f209d837534e412fcf58063a2",
@@ -9999,7 +10115,67 @@
       "truth": false
     },
     {
+      "dest": "fbneo/cchip.zip",
+      "sha1": "364f2302a145a0fd6de767d7f8484badde1d1a6e",
+      "sha256": "b484ae2af37aba4d3da1cc7d78d3ac2f8981463f209d837534e412fcf58063a2",
+      "size": 2700,
+      "repo_path": "bios/Arcade/Arcade/cchip.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/cchip.zip",
+      "sha1": "364f2302a145a0fd6de767d7f8484badde1d1a6e",
+      "sha256": "b484ae2af37aba4d3da1cc7d78d3ac2f8981463f209d837534e412fcf58063a2",
+      "size": 2700,
+      "repo_path": "bios/Arcade/Arcade/cchip.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
       "dest": "arcade/decocass.zip",
+      "sha1": "30b97b2670b79d0de41cba190324c504846c6fa1",
+      "sha256": "ff29929e3e094459f6358a5a3ca4d2dabe64f64e2cade0faa407969d83e096bf",
+      "size": 16107,
+      "repo_path": "bios/Arcade/Arcade/.variants/decocass.zip.b7e1189b",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fbneo/decocass.zip",
+      "sha1": "30b97b2670b79d0de41cba190324c504846c6fa1",
+      "sha256": "ff29929e3e094459f6358a5a3ca4d2dabe64f64e2cade0faa407969d83e096bf",
+      "size": 16107,
+      "repo_path": "bios/Arcade/Arcade/.variants/decocass.zip.b7e1189b",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/decocass.zip",
+      "sha1": "30b97b2670b79d0de41cba190324c504846c6fa1",
+      "sha256": "ff29929e3e094459f6358a5a3ca4d2dabe64f64e2cade0faa407969d83e096bf",
+      "size": 16107,
+      "repo_path": "bios/Arcade/Arcade/.variants/decocass.zip.b7e1189b",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "mame/decocass.zip",
       "sha1": "30b97b2670b79d0de41cba190324c504846c6fa1",
       "sha256": "ff29929e3e094459f6358a5a3ca4d2dabe64f64e2cade0faa407969d83e096bf",
       "size": 16107,
@@ -10059,7 +10235,55 @@
       "truth": false
     },
     {
+      "dest": "fbneo/isgsm.zip",
+      "sha1": "f590ccf688b4c05fa1da5c5dd92c224545170c3b",
+      "sha256": "c481bfde0ae68e5fbe70a406af1698fcba5b76d7e23c860c2715cacf019efad4",
+      "size": 10207,
+      "repo_path": "bios/Arcade/Arcade/isgsm.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/isgsm.zip",
+      "sha1": "f590ccf688b4c05fa1da5c5dd92c224545170c3b",
+      "sha256": "c481bfde0ae68e5fbe70a406af1698fcba5b76d7e23c860c2715cacf019efad4",
+      "size": 10207,
+      "repo_path": "bios/Arcade/Arcade/isgsm.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
       "dest": "arcade/midssio.zip",
+      "sha1": "54275c9833e497f71f76ab239030cc386c863991",
+      "sha256": "7514fa7c4bf6045fec1a573a8a2e4d0d73984b4f6c73e76ea67e69f38a43cf9b",
+      "size": 163,
+      "repo_path": "bios/Arcade/Arcade/midssio.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fbneo/midssio.zip",
+      "sha1": "54275c9833e497f71f76ab239030cc386c863991",
+      "sha256": "7514fa7c4bf6045fec1a573a8a2e4d0d73984b4f6c73e76ea67e69f38a43cf9b",
+      "size": 163,
+      "repo_path": "bios/Arcade/Arcade/midssio.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/midssio.zip",
       "sha1": "54275c9833e497f71f76ab239030cc386c863991",
       "sha256": "7514fa7c4bf6045fec1a573a8a2e4d0d73984b4f6c73e76ea67e69f38a43cf9b",
       "size": 163,
@@ -10095,7 +10319,67 @@
       "truth": false
     },
     {
+      "dest": "fbneo/neogeo.zip",
+      "sha1": "deb62b0074b8cae4f162c257662136733cfc76ad",
+      "sha256": "bf05cc848e403f8ae457bfe26faa8135cf4725cfff956fa030f5c0a00a26adcc",
+      "size": 1859335,
+      "repo_path": "bios/Arcade/Arcade/neogeo.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/neogeo.zip",
+      "sha1": "deb62b0074b8cae4f162c257662136733cfc76ad",
+      "sha256": "bf05cc848e403f8ae457bfe26faa8135cf4725cfff956fa030f5c0a00a26adcc",
+      "size": 1859335,
+      "repo_path": "bios/Arcade/Arcade/neogeo.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "mame/neogeo.zip",
+      "sha1": "deb62b0074b8cae4f162c257662136733cfc76ad",
+      "sha256": "bf05cc848e403f8ae457bfe26faa8135cf4725cfff956fa030f5c0a00a26adcc",
+      "size": 1859335,
+      "repo_path": "bios/Arcade/Arcade/neogeo.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
       "dest": "arcade/nmk004.zip",
+      "sha1": "489256f5e2001070d2ad94c90d255282c71ed274",
+      "sha256": "6ca3142ebe127f5d2cb755c53740a92d9bf1574bde8daa32642de2991af89aaa",
+      "size": 3556,
+      "repo_path": "bios/Arcade/Arcade/nmk004.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fbneo/nmk004.zip",
+      "sha1": "489256f5e2001070d2ad94c90d255282c71ed274",
+      "sha256": "6ca3142ebe127f5d2cb755c53740a92d9bf1574bde8daa32642de2991af89aaa",
+      "size": 3556,
+      "repo_path": "bios/Arcade/Arcade/nmk004.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/nmk004.zip",
       "sha1": "489256f5e2001070d2ad94c90d255282c71ed274",
       "sha256": "6ca3142ebe127f5d2cb755c53740a92d9bf1574bde8daa32642de2991af89aaa",
       "size": 3556,
@@ -10119,6 +10403,42 @@
       "truth": false
     },
     {
+      "dest": "fbneo/pgm.zip",
+      "sha1": "c0c001ec80fa860857000f4cfc9844a28498a355",
+      "sha256": "b8603d9021cf9508152fe8ce23c411bb631b24b61d24a26fdd41e273ab925fe5",
+      "size": 2094636,
+      "repo_path": "bios/Arcade/MAME/pgm.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/pgm.zip",
+      "sha1": "c0c001ec80fa860857000f4cfc9844a28498a355",
+      "sha256": "b8603d9021cf9508152fe8ce23c411bb631b24b61d24a26fdd41e273ab925fe5",
+      "size": 2094636,
+      "repo_path": "bios/Arcade/MAME/pgm.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "mame/pgm.zip",
+      "sha1": "c0c001ec80fa860857000f4cfc9844a28498a355",
+      "sha256": "b8603d9021cf9508152fe8ce23c411bb631b24b61d24a26fdd41e273ab925fe5",
+      "size": 2094636,
+      "repo_path": "bios/Arcade/MAME/pgm.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
       "dest": "arcade/skns.zip",
       "sha1": "4257bd14b541fafbd555cb98ba079a3416a45934",
       "sha256": "6edf22c68e70be06c9b32741e0d1df1aa38cf6fc162c1027c15d6c1d882f621b",
@@ -10131,7 +10451,67 @@
       "truth": false
     },
     {
+      "dest": "fbneo/skns.zip",
+      "sha1": "4257bd14b541fafbd555cb98ba079a3416a45934",
+      "sha256": "6edf22c68e70be06c9b32741e0d1df1aa38cf6fc162c1027c15d6c1d882f621b",
+      "size": 924762,
+      "repo_path": "bios/Arcade/Arcade/skns.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/skns.zip",
+      "sha1": "4257bd14b541fafbd555cb98ba079a3416a45934",
+      "sha256": "6edf22c68e70be06c9b32741e0d1df1aa38cf6fc162c1027c15d6c1d882f621b",
+      "size": 924762,
+      "repo_path": "bios/Arcade/Arcade/skns.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "mame/skns.zip",
+      "sha1": "4257bd14b541fafbd555cb98ba079a3416a45934",
+      "sha256": "6edf22c68e70be06c9b32741e0d1df1aa38cf6fc162c1027c15d6c1d882f621b",
+      "size": 924762,
+      "repo_path": "bios/Arcade/Arcade/skns.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
       "dest": "arcade/ym2608.zip",
+      "sha1": "06fc753d015b43ca1787f4cfd9331b1674202e64",
+      "sha256": "187ede0f57d1439092a7ac50ea923533871ab7ee65e29baabc4dcdfa7ad4823f",
+      "size": 7609,
+      "repo_path": "bios/Arcade/Arcade/ym2608.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fbneo/ym2608.zip",
+      "sha1": "06fc753d015b43ca1787f4cfd9331b1674202e64",
+      "sha256": "187ede0f57d1439092a7ac50ea923533871ab7ee65e29baabc4dcdfa7ad4823f",
+      "size": 7609,
+      "repo_path": "bios/Arcade/Arcade/ym2608.zip",
+      "cores": null,
+      "systems": [
+        "arcade"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "fba/ym2608.zip",
       "sha1": "06fc753d015b43ca1787f4cfd9331b1674202e64",
       "sha256": "187ede0f57d1439092a7ac50ea923533871ab7ee65e29baabc4dcdfa7ad4823f",
       "size": 7609,
@@ -12021,7 +12401,8 @@
       "cores": null,
       "systems": [
         "sega-master-system"
-      ]
+      ],
+      "truth": false
     },
     {
       "dest": "sms/bios_E.sms",
@@ -13419,13 +13800,6 @@
       "cores": null,
       "systems": [
         "sony-playstation"
-      ],
-      "regions": [
-        "latin-america",
-        "north-america"
-      ],
-      "region_system_groups": [
-        "sony-playstation"
       ]
     },
     {
@@ -13585,13 +13959,6 @@
       "repo_path": "bios/Sony/PlayStation/scph5502.bin",
       "cores": null,
       "systems": [
-        "sony-playstation"
-      ],
-      "regions": [
-        "europe",
-        "oceania"
-      ],
-      "region_system_groups": [
         "sony-playstation"
       ]
     },
@@ -14245,6 +14612,42 @@
       "sha256": "e6fe40f5add81143af683e767c0e9694b651bded2fbd25c6676321dd82fb0108",
       "size": 4194304,
       "repo_path": "bios/Sony/PlayStation 2/ps2-0190a-20040329.bin",
+      "cores": null,
+      "systems": [
+        "sony-playstation-2"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "ps2/ps2-0200j-20040614.bin",
+      "sha1": "224ab5704ab719edeb05ca1d835812252c97c1b3",
+      "sha256": "3b377ce5f7bb8d880260851867a5452b59149aeb8bb189c5df41e3bace7b8e09",
+      "size": 4194304,
+      "repo_path": "bios/Sony/PlayStation 2/ps2-0200j-20040614.bin",
+      "cores": null,
+      "systems": [
+        "sony-playstation-2"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "ps2/ps2-0200a-20040614.bin",
+      "sha1": "7a62e5f48603582707e9898eb055ea3eaee50d4c",
+      "sha256": "6d23d001daf2a0fa8b381a5d49f51753c36e3622d0f04be46af1a0c548be4744",
+      "size": 4194304,
+      "repo_path": "bios/Sony/PlayStation 2/ps2-0200a-20040614.bin",
+      "cores": null,
+      "systems": [
+        "sony-playstation-2"
+      ],
+      "truth": false
+    },
+    {
+      "dest": "ps2/ps2-0200e-20040614.bin",
+      "sha1": "434bc0b4eb4827da0773ec0795aadc5162569a07",
+      "sha256": "d6653f4e93be2f6f9e9d690a934f26cf0f6ad4e348b69f41ef736732c3a6685b",
+      "size": 4194304,
+      "repo_path": "bios/Sony/PlayStation 2/SCPH-70004.BIN",
       "cores": null,
       "systems": [
         "sony-playstation-2"
@@ -15885,6 +16288,45 @@
       ]
     },
     {
+      "dest": "psx/psx.zip",
+      "sha1": "7dd0f51e77e07d8e1fe932ae8195286d6ff922ca",
+      "sha256": "41c11658375c954330e90da4b41e46d9a2b0beb7d6fbf5d604f2e3f8206d9318",
+      "size": 690298,
+      "repo_path": "bios/Arcade/Arcade/psx.zip",
+      "cores": [
+        "fbneo"
+      ],
+      "systems": [
+        "sony-playstation"
+      ]
+    },
+    {
+      "dest": "turbografx-cd/scdsys.zip",
+      "sha1": "a01a6bd558e4433828d2d2167aecc736daf134ef",
+      "sha256": "7133b4ff43ed705479d47ac0ad8039fbd899057d2b07e6d1c2fc9380a9683cb1",
+      "size": 312883,
+      "repo_path": "bios/Arcade/Arcade/scdsys.zip",
+      "cores": [
+        "fbneo"
+      ],
+      "systems": [
+        "nec-pc-engine-cd"
+      ]
+    },
+    {
+      "dest": "segacd/segacd.zip",
+      "sha1": "9bab7faf864a69688962e9eecc84260cbe6e0ffa",
+      "sha256": "5cdb19451b168186c775bfc3e00cb7e3566d930c3350e7404e11b4d45ed40eef",
+      "size": 269326,
+      "repo_path": "bios/Arcade/Arcade/segacd.zip",
+      "cores": [
+        "fbneo"
+      ],
+      "systems": [
+        "sega-mega-cd"
+      ]
+    },
+    {
       "dest": "zxs/spec128.zip",
       "sha1": "e56f7be80abcf2c298310e8d2af66b9f29a6db31",
       "sha256": "0bcee9273982e6f4d1ef9708c3cdabde8a1f14e1c9acad7317e1834c33b6af47",
@@ -16039,6 +16481,19 @@
       ]
     },
     {
+      "dest": "sms/bios.sms",
+      "sha1": "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2",
+      "sha256": "67846e26764bd862f19179294347f7353a4166b62ac4198a5ec32933b7da486e",
+      "size": 8192,
+      "repo_path": "bios/Sega/Master System/MasterSystem/japanese-bios.sms",
+      "cores": [
+        "smsplus"
+      ],
+      "systems": [
+        "sega-master-system"
+      ]
+    },
+    {
       "dest": "gba/gba.zip",
       "sha1": "ddb271d497462a6443bb88ca6520e0a6af693f18",
       "sha256": "afe59ce12a3ec5182c3cd771ef667c9958587d66d0bcbd5d18483ceb18aebba0",
@@ -16053,10 +16508,10 @@
     },
     {
       "dest": "neo-geo-cd/neocdz.zip",
-      "sha1": "985d935c06fe278ce39d7690aa6c53df88954cd6",
-      "sha256": "4919ba2a7650b24d1bf2c9107c89a80d93b50703a0a371fa5113c791bd03e114",
-      "size": 1184219,
-      "repo_path": "bios/Arcade/Arcade/.variants/neocdz.zip.ba20a7be",
+      "sha1": "9cab31cfe7eacb6871d36cee105d87b90fd85b64",
+      "sha256": "d828241905d390c5de4867646296f615c95bca2f5d8f7e81d50e08717373a821",
+      "size": 1181333,
+      "repo_path": "bios/Arcade/Arcade/neocdz.zip",
       "cores": [
         "fbneo"
       ],

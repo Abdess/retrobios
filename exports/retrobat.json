@@ -1,125 +1,26 @@
 {
   "platform": "retrobat",
   "originals": {
-    "batocera-systems.json": "https://raw.githubusercontent.com/RetroBat-Official/emulatorlauncher/ca486005f598551600d04a33b3156a5d764368d6/batocera-systems/Resources/batocera-systems.json"
+    "batocera-systems.json": "https://raw.githubusercontent.com/RetroBat-Official/emulatorlauncher/e50f0757b661ceaf494328fab30e071d5c3d5ed1/batocera-systems/Resources/batocera-systems.json"
   },
   "files": [
     "batocera-systems.json"
   ],
-  "summary": "362 kept, 50 files added, 1 hash updated to the emulator source, 9 hashes added to an existing entry",
+  "summary": "560 kept, 124 files added, 1 hash updated to the emulator source, 15 hashes added to an existing entry",
   "counts": {
-    "kept": 362,
-    "added": 50,
-    "not_added": 1931,
+    "kept": 560,
+    "added": 124,
+    "not_added": 1114,
     "not_kept": 0,
     "hash_updated": 1,
     "required_aligned": 0,
-    "hash_filled": 9,
+    "hash_filled": 15,
     "size_updated": 0,
     "size_removed": 0,
     "hash_cleared": 0,
     "md5_lists": 0
   },
   "changes": [
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz1j.bin",
-      "destination": "panafz1j.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "a496cfdded3da562759be3561317b605"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz10-norsa.bin",
-      "destination": "panafz10-norsa.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "1477bda80dc33731a65468c1f5bcbee9"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz10e-anvil.bin",
-      "destination": "panafz10e-anvil.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "a48e6746bd7edec0f40cff078f0bb19f"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz10e-anvil-norsa.bin",
-      "destination": "panafz10e-anvil-norsa.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "cf11bbb5a16d7af9875cca9de9a15e09"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "sanyotry.bin",
-      "destination": "sanyotry.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "35fa1a1ebaaeea286dc5cd15487c13ea"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "3do_arcade_saot.bin",
-      "destination": "3do_arcade_saot.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "8970fc987ab89a7f64da9f8a8c4333ff"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz1-kanji.bin",
-      "destination": "panafz1-kanji.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "b8dc97f778a6245c58e064b0312e8281"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz1j-kanji.bin",
-      "destination": "panafz1j-kanji.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "c23fb5d5e6bb1c240d02cf968972be37"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz10ja-anvil-kanji.bin",
-      "destination": "panafz10ja-anvil-kanji.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "428577250f43edc902ea239c50d2240d"
-      }
-    },
     {
       "kind": "added",
       "system": "3do",
@@ -132,37 +33,40 @@
       }
     },
     {
-      "kind": "added",
-      "system": "3do",
-      "name": "panafz1j-norsa.bin",
-      "destination": "panafz1j-norsa.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "f6c71de7470d16abe4f71b1444883dc8"
-      }
-    },
-    {
-      "kind": "added",
+      "kind": "hash_filled",
       "system": "adam",
       "name": "eos.rom",
       "destination": "eos.rom",
-      "field": null,
+      "field": "md5",
       "old": null,
-      "new": {
-        "md5": "01df3140909f09aa9aac4f88890f676c"
-      }
+      "new": "01df3140909f09aa9aac4f88890f676c"
     },
     {
-      "kind": "added",
+      "kind": "hash_filled",
       "system": "adam",
       "name": "writer.rom",
       "destination": "writer.rom",
-      "field": null,
+      "field": "md5",
       "old": null,
-      "new": {
-        "md5": "4fe4f6800076ea3d897d4285653447bd"
-      }
+      "new": "4fe4f6800076ea3d897d4285653447bd"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "apple2",
+      "name": "disk2-16boot.rom",
+      "destination": "disk2-16boot.rom",
+      "field": "md5",
+      "old": null,
+      "new": "2020aa1413ff77fe29353f3ee72dc295"
+    },
+    {
+      "kind": "hash_filled",
+      "system": "apple2",
+      "name": "disk2-16seq.rom",
+      "destination": "disk2-16seq.rom",
+      "field": "md5",
+      "old": null,
+      "new": "5f1be0c1cdff26f5956eef9643911886"
     },
     {
       "kind": "hash_filled",
@@ -183,22 +87,950 @@
       "new": "008568a8a28a79f795ad73a4b064de1e"
     },
     {
-      "kind": "hash_filled",
+      "kind": "added",
       "system": "apple2",
-      "name": "disk2-16boot.rom",
-      "destination": "disk2-16boot.rom",
-      "field": "md5",
+      "name": "525_seek_2ms.wav",
+      "destination": "pom2/floppy_samples/525_seek_2ms.wav",
+      "field": null,
       "old": null,
-      "new": "2020aa1413ff77fe29353f3ee72dc295"
+      "new": {
+        "md5": "201b1a70efbbe22990de8d1f32e06754"
+      }
     },
     {
-      "kind": "hash_filled",
+      "kind": "added",
       "system": "apple2",
-      "name": "disk2-16seq.rom",
-      "destination": "disk2-16seq.rom",
-      "field": "md5",
+      "name": "525_seek_6ms.wav",
+      "destination": "pom2/floppy_samples/525_seek_6ms.wav",
+      "field": null,
       "old": null,
-      "new": "5f1be0c1cdff26f5956eef9643911886"
+      "new": {
+        "md5": "e54ff7988c2c8a89a7cdf3f8db9bada7"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_seek_12ms.wav",
+      "destination": "pom2/floppy_samples/525_seek_12ms.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "bebcaa730102d09091f903efeba1de3b"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_seek_20ms.wav",
+      "destination": "pom2/floppy_samples/525_seek_20ms.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "ef949610b4b5be40d7eb125973a626ec"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_spin_empty.wav",
+      "destination": "pom2/floppy_samples/525_spin_empty.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "e7faacbafd450f435fdbd9cf34451b48"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_spin_loaded.wav",
+      "destination": "pom2/floppy_samples/525_spin_loaded.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "76452ca73fb17ddd6cb04ac85ba318f1"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_spin_start_empty.wav",
+      "destination": "pom2/floppy_samples/525_spin_start_empty.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "9174c33dcdf90278de73bb181968ec71"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_spin_start_loaded.wav",
+      "destination": "pom2/floppy_samples/525_spin_start_loaded.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "dc339bb490c6636068ea5dfe37066a35"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_spin_end.wav",
+      "destination": "pom2/floppy_samples/525_spin_end.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "f8399a06c8e34f05a35f5c6f25bc5adf"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "525_step_1_1.wav",
+      "destination": "pom2/floppy_samples/525_step_1_1.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "1840cb146a17022e1e60d63667793700"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_seek_2ms.wav",
+      "destination": "pom2/floppy_samples/35_seek_2ms.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "a8b357d6d5a7ad8e908efe075629de1c"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_seek_6ms.wav",
+      "destination": "pom2/floppy_samples/35_seek_6ms.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "07ffab62a3e15bb725834d4e7ecf773f"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_seek_12ms.wav",
+      "destination": "pom2/floppy_samples/35_seek_12ms.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "ed17d90d1b8667ad1e8f0e774ce42b24"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_seek_20ms.wav",
+      "destination": "pom2/floppy_samples/35_seek_20ms.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "ffa59cb209831d8b8277b9c1079bba26"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_spin_empty.wav",
+      "destination": "pom2/floppy_samples/35_spin_empty.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "08cafd2255c7a0bf07050f16cc4a0960"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_spin_loaded.wav",
+      "destination": "pom2/floppy_samples/35_spin_loaded.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "53270dd078877e0a3931da4b1eacd0b6"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_spin_start_empty.wav",
+      "destination": "pom2/floppy_samples/35_spin_start_empty.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "803b6cdf5baeca233588424c62919213"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_spin_start_loaded.wav",
+      "destination": "pom2/floppy_samples/35_spin_start_loaded.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "53cf5b1f444f8ba9f775520ad0b84613"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_spin_end.wav",
+      "destination": "pom2/floppy_samples/35_spin_end.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "1d31fb23cb53a73dbc4e661c373c25f8"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "35_step_1_1.wav",
+      "destination": "pom2/floppy_samples/35_step_1_1.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "19801aca9dafe86e0625d80cd54d5041"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2o.rom",
+      "destination": "roms/apple2o.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "2a68f049d44e326574b95c0ec638c1ca"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2.rom",
+      "destination": "roms/apple2.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "572b3005a4fa49bc54917b069b82c1ab"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2p.rom",
+      "destination": "roms/apple2p.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "2deb4f578f1f0f1fa95399df15989842"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e.rom",
+      "destination": "roms/apple2e.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "003a780b461c96ae3e72861ed0f4d3d9"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_unenh.rom",
+      "destination": "roms/apple2e_unenh.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "346bc782c6a08a531c460e33bc03daf4"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2c-32Kv0.rom",
+      "destination": "roms/apple2c-32Kv0.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "88434c2f87c5c180ae06b83de51c3c0a"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2c-16K.rom",
+      "destination": "roms/apple2c-16K.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "6b2cf9588da87954de396ccb0286ecb4"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "3420033a.256",
+      "destination": "roms/3420033a.256",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "e0d67bb1aabe2030547b4cbdf3905b60"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2cp.rom",
+      "destination": "roms/apple2cp.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "c8c2c4009a4a059460ed7426a9d67705"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2_char.rom",
+      "destination": "roms/apple2_char.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "9ac0dc8c4d0002eb45b0b84be0bde5ec"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char.rom",
+      "destination": "roms/apple2e_char.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "9123fff3442c0e688cc6816be88dd4ab"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_us_unenh.rom",
+      "destination": "roms/apple2e_char_us_unenh.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "2fbc2be2a84ea742de37be9925c7d7cd"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_fr.rom",
+      "destination": "roms/apple2e_char_fr.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "d32405bbaf5829b0a67f3815c974d315"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_frca.rom",
+      "destination": "roms/apple2e_char_frca.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "fe30e74d503043aef963788d391a8d0f"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_uk.rom",
+      "destination": "roms/apple2e_char_uk.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "adedf4e4c2791323470ab40503fd6ae2"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_uk_unenh.rom",
+      "destination": "roms/apple2e_char_uk_unenh.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "26e43521d6d4a40e2d41c87a2c70fadf"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_de.rom",
+      "destination": "roms/apple2e_char_de.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "18e59d094996d5ada1d35e7f9c15a383"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_de_improved.rom",
+      "destination": "roms/apple2e_char_de_improved.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "09523893e96d49ac7ba3f86a8b516176"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "342-0274-a.e9",
+      "destination": "roms/342-0274-a.e9",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "a7d723b93d09f776a433fee4d31e1d0d"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_ft_blockascii.rom",
+      "destination": "roms/apple2e_char_ft_blockascii.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "c8cee6ce29c59af9038984650b3e3184"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_us_mt_iigs.rom",
+      "destination": "roms/apple2e_char_us_mt_iigs.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "72448cc183c20551e6d76680c8053972"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "apple2e_char_reactive.rom",
+      "destination": "roms/apple2e_char_reactive.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "55efa555965d02fb855284310d7d7fad"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "Videx Lower Case Chip ROM.bin",
+      "destination": "roms/Videx Lower Case Chip ROM.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "6c00e492bb322dc6cb278f4ffdac8905"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "disk2.rom",
+      "destination": "roms/disk2.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "2020aa1413ff77fe29353f3ee72dc295"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "diskii_p6.rom",
+      "destination": "roms/diskii_p6.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "5f1be0c1cdff26f5956eef9643911886"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "disk2_13.rom",
+      "destination": "roms/disk2_13.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "4f80448507cf43ab40c17ac08d89e278"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "diskii_p6_13.rom",
+      "destination": "roms/diskii_p6_13.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "897b0edef70b440133c99f65a507ebb6"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "cffa20eec02.bin",
+      "destination": "roms/cffa20eec02.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "199fff7bd52216f5871a062c9c7744c7"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "cffa20ee02.bin",
+      "destination": "roms/cffa20ee02.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "80adbc2d79f347ec63f4b771ea32984d"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "mouse_341-0270-c.bin",
+      "destination": "roms/mouse_341-0270-c.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "22563ab338024dac7b03510371d49c57"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "mouse_341-0269.bin",
+      "destination": "roms/mouse_341-0269.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "1518752ba8444b950b76f14163cbb6a1"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "grappler_plus.bin",
+      "destination": "roms/grappler_plus.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "266255809c2fca4ea9aac658197e6c38"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "ae_transwarp_1.4.bin",
+      "destination": "roms/ae_transwarp_1.4.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "a0167b5db5a5a393c66af37142647106"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "ssc_341-0065-a.bin",
+      "destination": "roms/ssc_341-0065-a.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "67c0d61ab0911183faf05270f881a97e"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "grappler_eps-1.bin",
+      "destination": "roms/grappler_eps-1.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "ff7b3145bf41ae75a9cef33307ffee87"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "341-0057.bin",
+      "destination": "roms/341-0057.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "fe7d1ac0d56f37d52dcd6057a960cb3f"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_videoterm_v24_60hz.bin",
+      "destination": "roms/videx_videoterm_v24_60hz.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "1c34d21c9fdbf71d9dd8ae263d792982"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_videoterm_v24_50hz.bin",
+      "destination": "roms/videx_videoterm_v24_50hz.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "acdb3732b38ddaee5ad357e08eea7676"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_videoterm_char_normal.bin",
+      "destination": "roms/videx_videoterm_char_normal.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "4a86ea38cfa898829f92fc0866e8305c"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_videoterm_char_inverse.bin",
+      "destination": "roms/videx_videoterm_char_inverse.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "b36b632aa1ee83433c00fae5bb3522f4"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "thunderclock_u9_v1.3.bin",
+      "destination": "roms/thunderclock_u9_v1.3.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "138b1f7e30953fcaa58fcbf562c15001"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "liron.rom",
+      "destination": "roms/liron.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "6e3eb8c47b60948a2e069af0dbeb8224"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "341-0358-A.bin",
+      "destination": "roms/341-0358-A.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "5e3aa2e0e5d70d762f1d92f11a4347ac"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "slinky_341-0344a.bin",
+      "destination": "roms/slinky_341-0344a.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "a434738170b38589261bf93f3027a528"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "341-0438-a.bin",
+      "destination": "roms/341-0438-a.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "309a21f2ed932d43e35f53edf3cddcc3"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "342-0326-a.f12",
+      "destination": "roms/342-0326-a.f12",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "439e1f651011f96838cb61b802362d29"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "applicard_v9.bin",
+      "destination": "roms/applicard_v9.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "1ef37813af1840d5e21170ecefa882e6"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_ultraterm_frm_b537.bin",
+      "destination": "roms/videx_ultraterm_frm_b537.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "72972c464ecd229db27e03da1c92c332"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_ultraterm_chs_7859.bin",
+      "destination": "roms/videx_ultraterm_chs_7859.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "1d77cc5edd8ea1330745efbb9bb4c902"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_ultraterm_enh_frm_b5c9.bin",
+      "destination": "roms/videx_ultraterm_enh_frm_b5c9.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "77af6fccb42d2b19e03bdc054dacd763"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "videx_ultraterm_enh_chs_5604.bin",
+      "destination": "roms/videx_ultraterm_enh_chs_5604.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "62d0d85ac6102b2a1c656dea0f8017b6"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "ccs7710_03h.u5",
+      "destination": "roms/ccs7710_03h.u5",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "c8d302ee593b57f4407e5f63751c01ab"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "ccs7710_03l.u6",
+      "destination": "roms/ccs7710_03l.u6",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "3878bab5f3068c5918f3ce54a8dd29e4"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "dan2_eprom.bin",
+      "destination": "roms/dan2_eprom.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "d2cf1b181b1934f9533c6d8b9d02f44c"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "ssi263a.bin",
+      "destination": "roms/ssi263a.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "e2ef288d2071d18bbd3778c6a91302d7"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "unidisk.bin",
+      "destination": "roms/unidisk.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "d2e2425861915ae94ab2a80993f9961f"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "341-0437-a.bin",
+      "destination": "roms/341-0437-a.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "d260e5ea815f73c8b15155fa2ffb97c3"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "Disk Rotation.wav",
+      "destination": "roms/virtual_ii_sons/lecteur/Disk Rotation.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "0d27ba31f933325396ccad4035d9988b"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "Boot.wav",
+      "destination": "roms/virtual_ii_sons/lecteur/Boot.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "963e7a28f1d64201feb1bf50e3bc7749"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "Move arm.aiff",
+      "destination": "roms/virtual_ii_sons/lecteur/Move arm.aiff",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "8ff4782990d49e54aebaedeb072621d6"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "Disk Insertion.aiff",
+      "destination": "roms/virtual_ii_sons/lecteur/Disk Insertion.aiff",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "3bbbb3ef8efec39483e70b396c52e822"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "Disk Removal.aiff",
+      "destination": "roms/virtual_ii_sons/lecteur/Disk Removal.aiff",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "625e2caa4957c4ec048da1e138cbf061"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "I-O Error.wav",
+      "destination": "roms/virtual_ii_sons/lecteur/I-O Error.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "469fa371d6a64847c7b1919fd17210bd"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "PopOn2.aiff",
+      "destination": "roms/virtual_ii_sons/interface/PopOn2.aiff",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "2f8bfcf2157c64115393646f206d6d7f"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "PopOff2.aiff",
+      "destination": "roms/virtual_ii_sons/interface/PopOff2.aiff",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "d6777f15d04db0b99caad574f8aab725"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "apple2",
+      "name": "Matrix Printer.wav",
+      "destination": "roms/virtual_ii_sons/imprimante/Matrix Printer.wav",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "034a3ed136b6f17cabb6e21256bc2f08"
+      }
     },
     {
       "kind": "added",
@@ -231,6 +1063,26 @@
       "old": null,
       "new": {
         "md5": "796f62574413bc59ca767063b3184f90"
+      }
+    },
+    {
+      "kind": "hash_filled",
+      "system": "cdi",
+      "name": "cdi490a.rom",
+      "destination": "cdi490a.rom",
+      "field": "md5",
+      "old": null,
+      "new": "0e341073c04879b8dfb690c1b9568275"
+    },
+    {
+      "kind": "added",
+      "system": "cdi",
+      "name": "cdi220.rom",
+      "destination": "cdi220.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "ac80a92c988ce07fbd6a8f21ded34cf1"
       }
     },
     {
@@ -397,6 +1249,83 @@
       }
     },
     {
+      "kind": "added",
+      "system": "dos",
+      "name": "MT32_CONTROL.ROM",
+      "destination": "system/MT32_CONTROL.ROM",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "c5233e4594f9b7bc4f773ae6ba5aa87d"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "dos",
+      "name": "CM32L_CONTROL.ROM",
+      "destination": "system/CM32L_CONTROL.ROM",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "099552dcbc6a94bb0d2abf1281873fa1"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "dos",
+      "name": "CM32L_PCM.ROM",
+      "destination": "system/CM32L_PCM.ROM",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "08cdcfa0ed93e9cb16afa76e6ac5f0a4"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "dos",
+      "name": "CM32LN_CONTROL.ROM",
+      "destination": "system/CM32LN_CONTROL.ROM",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "88f459121acf32923b1d85742c67e9c9"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "dos",
+      "name": "system.rom",
+      "destination": "system.rom",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "c66b49cd7082d1b81442fb2704542401"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "dos",
+      "name": "IBM PC Cassette BASIC ROM",
+      "destination": "IBM PC Cassette BASIC ROM",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "eb28f0e8d3f641f2b58a3677b3b998cc"
+      }
+    },
+    {
+      "kind": "added",
+      "system": "dos",
+      "name": "ibm-vga.bin",
+      "destination": "ibm-vga.bin",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "95ba6f4b418b2a5f34a4ed13d90dd04f"
+      }
+    },
+    {
       "kind": "hash_updated",
       "system": "dragon32",
       "name": "d64_1.rom",
@@ -414,39 +1343,6 @@
       "old": null,
       "new": {
         "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "jaguar",
-      "name": "[BIOS] Atari Jaguar CD (World).j64",
-      "destination": "[BIOS] Atari Jaguar CD (World).j64",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "77cd95c7ad06a39f4c59995094aa10f9"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "jaguar",
-      "name": "[BIOS] Atari Jaguar Developer CD (World).j64",
-      "destination": "[BIOS] Atari Jaguar Developer CD (World).j64",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "578de34498cb9a40c5368b6f5ca80484"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "jaguar",
-      "name": "jagboot_m.rom",
-      "destination": "jagboot_m.rom",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "6e844759720226e58d55ecaf33608a13"
       }
     },
     {
@@ -499,15 +1395,22 @@
       "new": "00dad01abdbf8ea9e79ad2fe11bdb182"
     },
     {
-      "kind": "added",
+      "kind": "hash_filled",
+      "system": "neogeo",
+      "name": "aes.zip",
+      "destination": "aes.zip",
+      "field": "md5",
+      "old": null,
+      "new": "ad9585c72130c56f04ae26aae87c289d"
+    },
+    {
+      "kind": "hash_filled",
       "system": "neogeo",
       "name": "irrmaze.zip",
       "destination": "irrmaze.zip",
-      "field": null,
+      "field": "md5",
       "old": null,
-      "new": {
-        "md5": "0e369df30a70e45547cef9e4078dc511"
-      }
+      "new": "0e369df30a70e45547cef9e4078dc511"
     },
     {
       "kind": "hash_filled",
@@ -519,48 +1422,13 @@
       "new": "b31a246b69493c35194fe0bac120dc37"
     },
     {
-      "kind": "added",
+      "kind": "hash_filled",
       "system": "neogeocd",
       "name": "neocd.zip",
       "destination": "neocd.zip",
-      "field": null,
+      "field": "md5",
       "old": null,
-      "new": {
-        "md5": "006a881532f2caffc3fe9fb5593f2ed5"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "psx",
-      "name": "scph5501.bin",
-      "destination": "scph5501.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "490f666e1afb15b7362b406ed1cea246"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "psx",
-      "name": "scph5500.bin",
-      "destination": "scph5500.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "8dd7d5296a650fac7319bce665a6a53c"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "psx",
-      "name": "scph5502.bin",
-      "destination": "scph5502.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "32736f17079d0b2b7024407c39bd3050"
-      }
+      "new": "006a881532f2caffc3fe9fb5593f2ed5"
     },
     {
       "kind": "added",
@@ -571,17 +1439,6 @@
       "old": null,
       "new": {
         "md5": "81328b966e6dcf7ea1e32e55e1c104bb"
-      }
-    },
-    {
-      "kind": "added",
-      "system": "psx",
-      "name": "ps1_rom.bin",
-      "destination": "ps1_rom.bin",
-      "field": null,
-      "old": null,
-      "new": {
-        "md5": "81bbe60ba7a3d1cea1d48c14cbcc647b"
       }
     },
     {
@@ -619,13 +1476,13 @@
     },
     {
       "kind": "added",
-      "system": "scummvm",
-      "name": "MT32_CONTROL.ROM",
-      "destination": "system/MT32_CONTROL.ROM",
+      "system": "snes",
+      "name": "cx4.data.rom",
+      "destination": "cx4.data.rom",
       "field": null,
       "old": null,
       "new": {
-        "md5": "c5233e4594f9b7bc4f773ae6ba5aa87d"
+        "md5": "037ac4296b6b6a5c47c440188d3c72e3"
       }
     },
     {
@@ -660,36 +1517,790 @@
       "new": {
         "md5": "d063803adcced52217989bd825d69eb8"
       }
+    },
+    {
+      "kind": "added",
+      "system": "wiiu",
+      "name": "keys.txt",
+      "destination": "sysdata/keys.txt",
+      "field": null,
+      "old": null,
+      "new": {
+        "md5": "4812e96097b7fc1bdd7b40366208b7a7"
+      }
     }
   ],
   "hashes_updated": [
     "dragon32/d64_1.rom md5"
   ],
   "hashes_filled": [
-    "apple2/disk2-13boot.rom md5",
-    "apple2/disk2-13seq.rom md5",
+    "adam/eos.rom md5",
+    "adam/writer.rom md5",
     "apple2/disk2-16boot.rom md5",
     "apple2/disk2-16seq.rom md5",
+    "apple2/disk2-13boot.rom md5",
+    "apple2/disk2-13seq.rom md5",
+    "cdi/cdi490a.rom md5",
     "chihiro/chihiro_xbox_bios.bin md5",
     "nds/dsi_bios9.bin md5",
     "nds/dsi_bios7.bin md5",
     "neogeo/neogeo.zip md5",
-    "neogeocd/neocdz.zip md5"
+    "neogeo/aes.zip md5",
+    "neogeo/irrmaze.zip md5",
+    "neogeocd/neocdz.zip md5",
+    "neogeocd/neocd.zip md5"
   ],
   "sizes_updated": [],
   "sizes_removed": [],
   "hashes_cleared": [],
   "required_aligned": 0,
   "withheld": [],
-  "found_by_content": 615,
+  "found_by_content": 677,
   "unattributed": [
-    "commodore-amiga/kick13.rom",
+    "arcade/dkong.zip",
+    "arcade/dkongjr.zip",
+    "arcade/galaga.zip",
+    "arcade/rallyx.zip",
+    "arcade/ghox.zip",
+    "arcade/fireshrk.zip",
+    "arcade/tekipaki.zip",
+    "arcade/vimana.zip",
+    "arcade/cheat.7z",
+    "arcade/artwork.zip",
+    "arcade/donpachi.zip",
+    "arcade/sfz3mix.zip",
+    "arcade/channelf.xml",
+    "arcade/neocd.xml",
+    "arcade/ngp.xml",
+    "arcade/ngpc.xml",
+    "arcade/pentagon_cass.xml",
+    "arcade/spectrum_betadisc_flop.xml",
+    "arcade/spectrum_cart.xml",
+    "arcade/spectrum_cass.xml",
+    "arcade/spectrum_flop_opus.xml",
+    "arcade/spectrum_mgt_flop.xml",
+    "arcade/spectrum_microdrive.xml",
+    "arcade/spectrum_wafadrive.xml",
+    "arcade/timex_cass.xml",
+    "arcade/timex_dock.xml",
+    "arcade/22vp931.zip",
+    "arcade/a1000kbd_de.zip",
+    "arcade/a1000kbd_dk.zip",
+    "arcade/a1000kbd_fr.zip",
+    "arcade/a1000kbd_gb.zip",
+    "arcade/a1000kbd_it.zip",
+    "arcade/a1000kbd_se.zip",
+    "arcade/a1000kbd_us.zip",
+    "arcade/a1200kbd_rb.zip",
+    "arcade/a1cass.zip",
+    "arcade/a2000kbd_ch.zip",
+    "arcade/a2000kbd_de.zip",
+    "arcade/a2000kbd_dk.zip",
+    "arcade/a2000kbd_es.zip",
+    "arcade/a2000kbd_fr.zip",
+    "arcade/a2000kbd_g80_de.zip",
+    "arcade/a2000kbd_g80_dk.zip",
+    "arcade/a2000kbd_g80_gb.zip",
+    "arcade/a2000kbd_g80_se.zip",
+    "arcade/a2000kbd_g80_us.zip",
+    "arcade/a2000kbd_gb.zip",
+    "arcade/a2000kbd_it.zip",
+    "arcade/a2000kbd_no.zip",
+    "arcade/a2000kbd_se.zip",
+    "arcade/a2000kbd_us.zip",
+    "arcade/a2autokbd.zip",
+    "arcade/a2excel9.zip",
+    "arcade/a2iwm.zip",
+    "arcade/a2kb200.zip",
+    "arcade/a2romfp.zip",
+    "arcade/a2romint.zip",
+    "arcade/a2sd.zip",
+    "arcade/a2sic.zip",
+    "arcade/a2suprterm.zip",
+    "arcade/a2surance.zip",
+    "arcade/a2swyft.zip",
+    "arcade/a2tk10.zip",
+    "arcade/a2twarp.zip",
+    "arcade/a2vistaa800.zip",
+    "arcade/a2vuliie.zip",
+    "arcade/a3fdc.zip",
+    "arcade/a500kbd_ch.zip",
+    "arcade/a500kbd_de.zip",
+    "arcade/a500kbd_dk.zip",
+    "arcade/a500kbd_es.zip",
+    "arcade/a500kbd_fr.zip",
+    "arcade/a500kbd_gb.zip",
+    "arcade/a500kbd_it.zip",
+    "arcade/a500kbd_no.zip",
+    "arcade/a500kbd_se.zip",
+    "arcade/a500kbd_us.zip",
+    "arcade/a600kbd_ch.zip",
+    "arcade/a600kbd_de.zip",
+    "arcade/a600kbd_dk.zip",
+    "arcade/a600kbd_es.zip",
+    "arcade/a600kbd_fr.zip",
+    "arcade/a600kbd_gb.zip",
+    "arcade/a600kbd_it.zip",
+    "arcade/a600kbd_no.zip",
+    "arcade/a600kbd_se.zip",
+    "arcade/a600kbd_us.zip",
+    "arcade/abc1600mac.zip",
+    "arcade/abc1600mover.zip",
+    "arcade/abc55.zip",
+    "arcade/abc77.zip",
+    "arcade/abc800kb.zip",
+    "arcade/abc80kb.zip",
+    "arcade/abc830.zip",
+    "arcade/abc832.zip",
+    "arcade/abc834.zip",
+    "arcade/abc838.zip",
+    "arcade/abc99.zip",
+    "arcade/abc_db4106.zip",
+    "arcade/abc_db4107.zip",
+    "arcade/abc_db4112.zip",
+    "arcade/abc_fd2.zip",
+    "arcade/abc_slutprov.zip",
+    "arcade/abc_ssa.zip",
+    "arcade/abc_uni800.zip",
+    "arcade/abc_unidisk.zip",
+    "arcade/abcsio.zip",
+    "arcade/ace_sp_reelctrl.zip",
+    "arcade/ace_sp_reelctrl_pcp.zip",
+    "arcade/acorn_vdu80.zip",
+    "arcade/acs8600_ics.zip",
+    "arcade/agat7_flop.zip",
+    "arcade/agat840k_hle.zip",
+    "arcade/agat9_flop.zip",
+    "arcade/agat_fdc.zip",
+    "arcade/alto2_cpu.zip",
+    "arcade/altos2_kbd.zip",
+    "arcade/am100kbd.zip",
+    "arcade/amiga_a2091.zip",
+    "arcade/amiga_a570.zip",
+    "arcade/amiga_a590.zip",
+    "arcade/amiga_ar1.zip",
+    "arcade/amiga_ar2.zip",
+    "arcade/amiga_ar3.zip",
+    "arcade/amiga_buddha.zip",
+    "arcade/amiga_oktagon2008.zip",
+    "arcade/amiga_ripple.zip",
+    "arcade/ampex230_kbd.zip",
+    "arcade/ascsasi.zip",
+    "arcade/atom_discpack.zip",
+    "arcade/atom_gdos.zip",
+    "arcade/atom_gdos2015.zip",
+    "arcade/atom_speech.zip",
+    "arcade/atom_vdu80.zip",
+    "arcade/ax208.zip",
+    "arcade/basf7100_kbd.zip",
+    "arcade/betadisk.zip",
+    "arcade/bingoct.zip",
+    "arcade/bluechip.zip",
+    "arcade/bml3kanji.zip",
+    "arcade/bml3mp1802.zip",
+    "arcade/bml3mp1805.zip",
+    "arcade/bsmt2000.zip",
+    "arcade/bw2_ramcard.zip",
+    "arcade/bwtwo.zip",
+    "arcade/c1526.zip",
+    "arcade/c1540.zip",
+    "arcade/c1541.zip",
+    "arcade/c1541c.zip",
+    "arcade/c1541dd.zip",
+    "arcade/c1541ii.zip",
+    "arcade/c1541pd.zip",
+    "arcade/c1541pdc.zip",
+    "arcade/c1551.zip",
+    "arcade/c1563.zip",
+    "arcade/c1570.zip",
+    "arcade/c1571.zip",
+    "arcade/c1581.zip",
+    "arcade/c64_buscard.zip",
+    "arcade/c64_buscard2.zip",
+    "arcade/c64_nl10.zip",
+    "arcade/c64_supercpu.zip",
+    "arcade/c8250lp.zip",
+    "arcade/cadabc.zip",
+    "arcade/cbm2_hrga.zip",
+    "arcade/cbm2_hrgb.zip",
+    "arcade/cbm8000_hsg_a.zip",
+    "arcade/cbm8000_hsg_b.zip",
+    "arcade/cbm_interpod.zip",
+    "arcade/cbm_serbox.zip",
+    "arcade/cd90_015.zip",
+    "arcade/cd90_351.zip",
+    "arcade/cd90_640.zip",
+    "arcade/centennial_sl01m_15_11194.zip",
+    "arcade/centennial_sl02m_15_11194.zip",
+    "arcade/centennial_sl04m_15_11194.zip",
+    "arcade/cffa1.zip",
+    "arcade/cga_iskr1030m.zip",
+    "arcade/cga_iskr1031.zip",
+    "arcade/cgenie_fdc.zip",
+    "arcade/cgthree.zip",
+    "arcade/cit101_kbd.zip",
+    "arcade/cit101e_kbd.zip",
+    "arcade/cit220p_kbd.zip",
+    "arcade/clgd5465_laguna.zip",
+    "arcade/cmdhd.zip",
+    "arcade/cmdrc2.zip",
+    "arcade/cmi_ankbd.zip",
+    "arcade/cmi_mkbd.zip",
+    "arcade/compiskb.zip",
+    "arcade/comx_clm.zip",
+    "arcade/comx_eb.zip",
+    "arcade/comx_epr.zip",
+    "arcade/comx_fd.zip",
+    "arcade/comx_prn.zip",
+    "arcade/comx_thm.zip",
+    "arcade/concept_kbd.zip",
+    "arcade/cp31.zip",
+    "arcade/cpc_brunword4.zip",
+    "arcade/cpc_ddi1.zip",
+    "arcade/cpc_dkspeech.zip",
+    "arcade/cpc_hd20.zip",
+    "arcade/cpc_mface2.zip",
+    "arcade/cpc_ser.zip",
+    "arcade/cpc_serams.zip",
+    "arcade/cpc_smartwatch.zip",
+    "arcade/cpc_ssa1.zip",
+    "arcade/cpc_transtape.zip",
+    "arcade/cpuap.zip",
+    "arcade/cq90_028.zip",
+    "arcade/crvfdc01.zip",
+    "arcade/crvfdc02.zip",
+    "arcade/csd1.zip",
+    "arcade/cuda.zip",
+    "arcade/cv8lc.zip",
+    "arcade/db50xg.zip",
+    "arcade/db60xg.zip",
+    "arcade/dg640.zip",
+    "arcade/digilog_kbd.zip",
+    "arcade/dim68k_kbd.zip",
+    "arcade/dio98550.zip",
+    "arcade/dio98628.zip",
+    "arcade/dio98629.zip",
+    "arcade/diskii13.zip",
+    "arcade/dmv_k220.zip",
+    "arcade/dmv_k230.zip",
+    "arcade/dmv_k231.zip",
+    "arcade/dmv_k235.zip",
+    "arcade/dmv_k806.zip",
+    "arcade/dmv_keyboard.zip",
+    "arcade/dsd5217.zip",
+    "arcade/dsp56303.zip",
+    "arcade/dsp56311.zip",
+    "arcade/duodock.zip",
+    "arcade/dw_kbd.zip",
+    "arcade/ecb_grip21.zip",
+    "arcade/ef9340_1.zip",
+    "arcade/einstein_sd.zip",
+    "arcade/einstein_speech.zip",
+    "arcade/eispc_kb.zip",
+    "arcade/enh2000.zip",
+    "arcade/enp10.zip",
+    "arcade/epson_pf10.zip",
+    "arcade/epson_qx_option_multifont.zip",
+    "arcade/epson_tf20.zip",
+    "arcade/ergoline_kbd.zip",
+    "arcade/esq2x40_vfx.zip",
+    "arcade/et532_board.zip",
+    "arcade/ethudock.zip",
+    "arcade/europc_kbd.zip",
+    "arcade/everdrive_md.zip",
+    "arcade/executive10_102_kbd.zip",
+    "arcade/exorterm155_device.zip",
+    "arcade/exos201.zip",
+    "arcade/f4431_kbd.zip",
+    "arcade/fc_disksys.zip",
+    "arcade/fd148.zip",
+    "arcade/fd2000.zip",
+    "arcade/fd4000.zip",
+    "arcade/filetto_cga.zip",
+    "arcade/freedom220_kbd.zip",
+    "arcade/fsd1.zip",
+    "arcade/fsd2.zip",
+    "arcade/g80_1500.zip",
+    "arcade/gamtor_vga.zip",
+    "arcade/geforce256.zip",
+    "arcade/geforce256ddr.zip",
+    "arcade/gic.zip",
+    "arcade/gpl16250va.zip",
+    "arcade/gpl951xx.zip",
+    "arcade/h89bus_io_decoder_444_43.zip",
+    "arcade/h89bus_io_decoder_444_61.zip",
+    "arcade/h89bus_io_decoder_cdr86.zip",
+    "arcade/h89bus_io_decoder_mms_61c.zip",
+    "arcade/h8_cpu_8080.zip",
+    "arcade/h8_ha_8_6.zip",
+    "arcade/hcpu30.zip",
+    "arcade/hd44780u.zip",
+    "arcade/hd61830.zip",
+    "arcade/hdae5000.zip",
+    "arcade/he191_3425.zip",
+    "arcade/heath_igc_super19_tlb_device.zip",
+    "arcade/heath_igc_tlb_device.zip",
+    "arcade/heath_igc_ultra_tlb_device.zip",
+    "arcade/heath_igc_watz_tlb_device.zip",
+    "arcade/hk68v10.zip",
+    "arcade/hp82900.zip",
+    "arcade/hp82937.zip",
+    "arcade/hp82939.zip",
+    "arcade/hp98034.zip",
+    "arcade/hp98035.zip",
+    "arcade/hp98046.zip",
+    "arcade/hp9845_prt.zip",
+    "arcade/i8244.zip",
+    "arcade/i8245.zip",
+    "arcade/idpart_video.zip",
+    "arcade/imds2ioc.zip",
+    "arcade/imi5000h.zip",
+    "arcade/in207100kbd.zip",
+    "arcade/in213kbd.zip",
+    "arcade/indusgt.zip",
+    "arcade/intv_ecs.zip",
+    "arcade/intv_voice.zip",
+    "arcade/iq151_disc2.zip",
+    "arcade/iq151_minigraf.zip",
+    "arcade/iq151_ms15a.zip",
+    "arcade/iq151_video32.zip",
+    "arcade/iq151_video64.zip",
+    "arcade/iris_kbd.zip",
+    "arcade/isbc202.zip",
+    "arcade/isbc8024.zip",
+    "arcade/isbc_215g.zip",
+    "arcade/ivelultrkb.zip",
+    "arcade/jaleco_vj_pc.zip",
+    "arcade/k7659_keyboard.zip",
+    "arcade/kaypro10kbd.zip",
+    "arcade/kayproiikbd.zip",
+    "arcade/kb_3270pc.zip",
+    "arcade/kb_ec1841.zip",
+    "arcade/kb_iskr1030.zip",
+    "arcade/kb_ms_natural.zip",
+    "arcade/kb_pcat101.zip",
+    "arcade/kb_pcat84.zip",
+    "arcade/kb_pcxt83.zip",
+    "arcade/kbd_lle_en_us.zip",
+    "arcade/kc_d004.zip",
+    "arcade/kc_d004_gide.zip",
+    "arcade/keytronic_l2207.zip",
+    "arcade/keytronic_pc3270.zip",
+    "arcade/keytronic_pc3270_at.zip",
+    "arcade/km035.zip",
+    "arcade/ks0066.zip",
+    "arcade/labtam_3232.zip",
+    "arcade/labtam_8086cpu.zip",
+    "arcade/labtam_vducom.zip",
+    "arcade/labtam_z80sbc.zip",
+    "arcade/lc7985.zip",
+    "arcade/ldv1000.zip",
+    "arcade/lha201.zip",
+    "arcade/lisa2fdc.zip",
+    "arcade/lisafdc.zip",
+    "arcade/lisavideo.zip",
+    "arcade/lk201.zip",
+    "arcade/lm24014h.zip",
+    "arcade/luna_68k_cmc.zip",
+    "arcade/luna_68k_gpu.zip",
+    "arcade/luna_68k_ioc.zip",
+    "arcade/lux10828.zip",
+    "arcade/lux21056.zip",
+    "arcade/m1comm.zip",
+    "arcade/m20_8086.zip",
+    "arcade/m24_kbd.zip",
+    "arcade/m24_z8000.zip",
+    "arcade/m50dass.zip",
+    "arcade/m68705p5.zip",
+    "arcade/m68705r3.zip",
+    "arcade/m68705u3.zip",
+    "arcade/m68hc05pge.zip",
+    "arcade/macxlfdc.zip",
+    "arcade/macxlvideo.zip",
+    "arcade/mc1502_rom.zip",
+    "arcade/mc_mk4_hopper.zip",
+    "arcade/md_kbd.zip",
+    "arcade/mdisplay3.zip",
+    "arcade/mg1_kbd_device.zip",
+    "arcade/microtan_kbd_mt009.zip",
+    "arcade/midcsd.zip",
+    "arcade/mindset_sound_module.zip",
+    "arcade/minichif.zip",
+    "arcade/mks3.zip",
+    "arcade/mm1kb.zip",
+    "arcade/mpcb828.zip",
+    "arcade/mpcb896.zip",
+    "arcade/mpcb963.zip",
+    "arcade/mpcba79.zip",
+    "arcade/mpcbb68.zip",
+    "arcade/mpcbb92.zip",
+    "arcade/mpf1_epb.zip",
+    "arcade/mpf1_epb_ibp.zip",
+    "arcade/mpf1_iom_ip.zip",
+    "arcade/mpf1_prt.zip",
+    "arcade/mpf1_prt_ip.zip",
+    "arcade/mpf1_sgb.zip",
+    "arcade/mpf1_ssb.zip",
+    "arcade/mpf1_ssb_ip.zip",
+    "arcade/mpf1_tva_ip.zip",
+    "arcade/mpf1_vid.zip",
+    "arcade/mps1200.zip",
+    "arcade/mps1250.zip",
+    "arcade/mr9735_002.zip",
+    "arcade/ms7004.zip",
+    "arcade/msdsd1.zip",
+    "arcade/msdsd2.zip",
+    "arcade/msm6222b01.zip",
+    "arcade/msmt070.zip",
+    "arcade/msmt071.zip",
+    "arcade/msmt081.zip",
+    "arcade/msmt094.zip",
+    "arcade/msx_cart_bm_012.zip",
+    "arcade/msx_cart_sfg01.zip",
+    "arcade/msx_cart_sfg05.zip",
+    "arcade/msx_cart_skw01.zip",
+    "arcade/msx_cart_sunrise_ataide.zip",
+    "arcade/msx_moonsound.zip",
+    "arcade/mtx_cfx.zip",
+    "arcade/mtx_sdxbas.zip",
+    "arcade/mtx_sdxcpm.zip",
+    "arcade/mu5lcd.zip",
+    "arcade/mulcd.zip",
+    "arcade/mvme120.zip",
+    "arcade/mvme121.zip",
+    "arcade/mvme122.zip",
+    "arcade/mvme123.zip",
+    "arcade/mvme147.zip",
+    "arcade/mvme180.zip",
+    "arcade/mvme181.zip",
+    "arcade/mvme187.zip",
+    "arcade/mvme327a.zip",
+    "arcade/mvme328.zip",
+    "arcade/mvme350.zip",
+    "arcade/mz1e30.zip",
+    "arcade/mzr8105.zip",
+    "arcade/nabupc_keyboard.zip",
+    "arcade/namco50.zip",
+    "arcade/namco51.zip",
+    "arcade/namco52.zip",
+    "arcade/namco53.zip",
+    "arcade/namco54.zip",
+    "arcade/namco62.zip",
+    "arcade/namco_amc.zip",
+    "arcade/namco_asca1.zip",
+    "arcade/namco_asca3.zip",
+    "arcade/namco_asca3a.zip",
+    "arcade/namco_asca5.zip",
+    "arcade/namco_csz1.zip",
+    "arcade/namco_cyberlead.zip",
+    "arcade/namco_cyberlead_led.zip",
+    "arcade/namco_cyberleada.zip",
+    "arcade/namco_emio102.zip",
+    "arcade/namco_fca10.zip",
+    "arcade/namco_fca11.zip",
+    "arcade/namco_fcb.zip",
+    "arcade/namco_tssio.zip",
+    "arcade/namco_xmiu1.zip",
+    "arcade/namcoc65.zip",
+    "arcade/namcoc67.zip",
+    "arcade/namcoc68.zip",
+    "arcade/namcoc71.zip",
+    "arcade/namcoc74.zip",
+    "arcade/namcoc76.zip",
+    "arcade/nanoreseau_mo.zip",
+    "arcade/nanoreseau_to.zip",
+    "arcade/neon250.zip",
+    "arcade/nes_rob.zip",
+    "arcade/newbrain_eim.zip",
+    "arcade/newbrain_fdc.zip",
+    "arcade/nokia_crtc186.zip",
+    "arcade/omniwave.zip",
+    "arcade/oric_jasmin.zip",
+    "arcade/oric_microdisc.zip",
+    "arcade/osa_analyst.zip",
+    "arcade/osa_bforce.zip",
+    "arcade/osa_maestro.zip",
+    "arcade/osa_maestroa.zip",
+    "arcade/osa_sparc.zip",
+    "arcade/p1_fdc.zip",
+    "arcade/p1_hdc.zip",
+    "arcade/p1_rom.zip",
+    "arcade/pa7246.zip",
+    "arcade/partner_gdp.zip",
+    "arcade/pc1512kb.zip",
+    "arcade/pc1640_iga.zip",
+    "arcade/pc80s31k.zip",
+    "arcade/pc9801_14.zip",
+    "arcade/pc9801_26.zip",
+    "arcade/pc9801_27.zip",
+    "arcade/pc9801_55l.zip",
+    "arcade/pc9801_55u.zip",
+    "arcade/pc9801_86.zip",
+    "arcade/pc98_fdd_2dd.zip",
+    "arcade/pc98_fdd_2hd.zip",
+    "arcade/pc98_otomichan_kai.zip",
+    "arcade/pcd_kbd.zip",
+    "arcade/pcd_video.zip",
+    "arcade/pcx_video.zip",
+    "arcade/pencil2_coleco.zip",
+    "arcade/permedia2.zip",
+    "arcade/pet_superpet.zip",
+    "arcade/pg200.zip",
+    "arcade/plg100_vl.zip",
+    "arcade/plg150_ap.zip",
+    "arcade/polyvti.zip",
+    "arcade/pr8210.zip",
+    "arcade/prav8ckb.zip",
+    "arcade/profighterq.zip",
+    "arcade/profighterqa.zip",
+    "arcade/profighterqb.zip",
+    "arcade/profighterx.zip",
+    "arcade/ps2_keybc.zip",
+    "arcade/psion_3fax.zip",
+    "arcade/psion_3link_ser.zip",
+    "arcade/psx_cd.zip",
+    "arcade/psxgboost.zip",
+    "arcade/ql_cumanafdi.zip",
+    "arcade/ql_gold.zip",
+    "arcade/ql_kdi.zip",
+    "arcade/ql_mhd.zip",
+    "arcade/ql_mpfdi.zip",
+    "arcade/ql_opdbm.zip",
+    "arcade/ql_pcmlqdi.zip",
+    "arcade/ql_qldisc.zip",
+    "arcade/ql_qplus4.zip",
+    "arcade/ql_qubide.zip",
+    "arcade/ql_sdisk.zip",
+    "arcade/ql_sqboard256.zip",
+    "arcade/ql_sqboard512.zip",
+    "arcade/ql_sqmouse.zip",
+    "arcade/ql_sqmouse512.zip",
+    "arcade/ql_trump.zip",
+    "arcade/ql_trump256.zip",
+    "arcade/ql_trump512.zip",
+    "arcade/ql_trump768.zip",
+    "arcade/quadro.zip",
+    "arcade/qvision_wavestar.zip",
+    "arcade/qx10_keyboard_ascii.zip",
+    "arcade/qx10_keyboard_hasci.zip",
+    "arcade/rageiidvd.zip",
+    "arcade/rc2014_micro.zip",
+    "arcade/rc2014_mini_cpm.zip",
+    "arcade/rc2014_pagable_rom.zip",
+    "arcade/rc2014_rom_ram_512k.zip",
+    "arcade/rc2014_switchable_rom.zip",
+    "arcade/riva128.zip",
+    "arcade/riva128zx.zip",
+    "arcade/rivatnt.zip",
+    "arcade/rivatnt2.zip",
+    "arcade/rivatnt2_m64.zip",
+    "arcade/rivatnt2_ultra.zip",
+    "arcade/rm_mq2.zip",
+    "arcade/robotron_k7070.zip",
+    "arcade/robotron_k7071.zip",
+    "arcade/rolm_pdc.zip",
+    "arcade/rolm_smioc.zip",
+    "arcade/rtpc_kbd.zip",
+    "arcade/rtpc_kls.zip",
+    "arcade/rx01.zip",
+    "arcade/s100_am310.zip",
+    "arcade/s100_djdma.zip",
+    "arcade/s100_nsmdsa.zip",
+    "arcade/s100_nsmdsad.zip",
+    "arcade/s100_sj2db.zip",
+    "arcade/s1410.zip",
+    "arcade/s8k_cpu.zip",
+    "arcade/s8k_cpu10.zip",
+    "arcade/s8k_hpcpu.zip",
+    "arcade/s97269pb.zip",
+    "arcade/saa5052.zip",
+    "arcade/saa5055.zip",
+    "arcade/saa5240a.zip",
+    "arcade/saa5240b.zip",
+    "arcade/satcdb.zip",
+    "arcade/sb300p.zip",
+    "arcade/sbus_hme.zip",
+    "arcade/sbus_sunpc.zip",
+    "arcade/sc119.zip",
+    "arcade/sed1200da.zip",
+    "arcade/sed1200db.zip",
+    "arcade/sed1278.zip",
+    "arcade/sega_sp400.zip",
+    "arcade/sente6vb.zip",
+    "arcade/serad.zip",
+    "arcade/sgi_gm1.zip",
+    "arcade/sgi_ip2.zip",
+    "arcade/sgi_ip4.zip",
+    "arcade/sgi_kbd.zip",
+    "arcade/sgi_pm2.zip",
+    "arcade/simutrek.zip",
+    "arcade/sis630_gui.zip",
+    "arcade/sis6326_agp.zip",
+    "arcade/sis6326_dvd.zip",
+    "arcade/sis900_eth.zip",
+    "arcade/smvme2000.zip",
+    "arcade/sn74s262.zip",
+    "arcade/sn74s263.zip",
+    "arcade/softcard3.zip",
+    "arcade/sound_orchestra.zip",
+    "arcade/spc1000_fdd_exp.zip",
+    "arcade/speakboard.zip",
+    "arcade/spectred_kbd.zip",
+    "arcade/spectrum_beta128.zip",
+    "arcade/spectrum_betacbi.zip",
+    "arcade/spectrum_betaclone.zip",
+    "arcade/spectrum_betaplus.zip",
+    "arcade/spectrum_betav2.zip",
+    "arcade/spectrum_betav3.zip",
+    "arcade/spectrum_d40.zip",
+    "arcade/spectrum_d80.zip",
+    "arcade/spectrum_d80v2.zip",
+    "arcade/spectrum_disciple.zip",
+    "arcade/spectrum_flpone.zip",
+    "arcade/spectrum_gamma.zip",
+    "arcade/spectrum_intf1.zip",
+    "arcade/spectrum_kempcentref.zip",
+    "arcade/spectrum_kempcentreu.zip",
+    "arcade/spectrum_kempdisc.zip",
+    "arcade/spectrum_lprint.zip",
+    "arcade/spectrum_lprint3.zip",
+    "arcade/spectrum_mface1.zip",
+    "arcade/spectrum_mface128.zip",
+    "arcade/spectrum_mface128v1.zip",
+    "arcade/spectrum_mface1v1.zip",
+    "arcade/spectrum_mface1v2.zip",
+    "arcade/spectrum_mface1v3.zip",
+    "arcade/spectrum_mface3.zip",
+    "arcade/spectrum_mikroplus.zip",
+    "arcade/spectrum_mpoker.zip",
+    "arcade/spectrum_mprint.zip",
+    "arcade/spectrum_opus.zip",
+    "arcade/spectrum_plus2test.zip",
+    "arcade/spectrum_plusd.zip",
+    "arcade/spectrum_proceed.zip",
+    "arcade/spectrum_sdi.zip",
+    "arcade/spectrum_spdos.zip",
+    "arcade/spectrum_speccydos.zip",
+    "arcade/spectrum_specmate.zip",
+    "arcade/spectrum_swiftdisc.zip",
+    "arcade/spectrum_swiftdisc2.zip",
+    "arcade/spectrum_usource.zip",
+    "arcade/spectrum_uspeech.zip",
+    "arcade/spectrum_vtx5000.zip",
+    "arcade/spectrum_wafa.zip",
+    "arcade/st_kbd.zip",
+    "arcade/stic.zip",
+    "arcade/sun1_cpu.zip",
+    "arcade/sun_gem.zip",
+    "arcade/sv603.zip",
+    "arcade/sv806.zip",
+    "arcade/sx1541.zip",
+    "arcade/sys68k_cpu1.zip",
+    "arcade/sys68k_cpu20.zip",
+    "arcade/sys68k_cpu21.zip",
+    "arcade/sys68k_cpu21a.zip",
+    "arcade/sys68k_cpu21b.zip",
+    "arcade/sys68k_cpu21s.zip",
+    "arcade/sys68k_cpu21ya.zip",
+    "arcade/sys68k_cpu21yb.zip",
+    "arcade/sys68k_cpu30.zip",
+    "arcade/sys68k_cpu30be.zip",
+    "arcade/sys68k_cpu30x.zip",
+    "arcade/sys68k_cpu30xa.zip",
+    "arcade/sys68k_cpu30za.zip",
+    "arcade/sys68k_cpu33.zip",
+    "arcade/sys68k_iscsi1.zip",
+    "arcade/sys68k_isio1.zip",
+    "arcade/t5182.zip",
+    "arcade/tanbus_ra32krom.zip",
+    "arcade/tanbus_tandos.zip",
+    "arcade/tanbus_tanex.zip",
+    "arcade/tanbus_vid8082.zip",
+    "arcade/tandberg_tdv2100_disp_logic.zip",
+    "arcade/tandberg_tdv2100_keyboard.zip",
+    "arcade/tandy_1000_graphics.zip",
+    "arcade/tandy_1000x_graphics.zip",
+    "arcade/technica.zip",
+    "arcade/tek410x_kbd.zip",
+    "arcade/tek_msu_fdc.zip",
+    "arcade/teletex800.zip",
+    "arcade/tetriskr_cga.zip",
+    "arcade/tgui9680.zip",
+    "arcade/ti_hx5102.zip",
+    "arcade/tiki100_8088.zip",
+    "arcade/tim011_kbd.zip",
+    "arcade/tk02.zip",
+    "arcade/tms320c30.zip",
+    "arcade/tms320c32.zip",
+    "arcade/tp880v.zip",
+    "arcade/tp881v.zip",
+    "arcade/trs80m2kb.zip",
+    "arcade/tsvme104.zip",
+    "arcade/turbogx.zip",
+    "arcade/turbogxp.zip",
+    "arcade/tv950kb.zip",
+    "arcade/tv955kb.zip",
+    "arcade/tvc_hbf.zip",
+    "arcade/uniap2ti.zip",
+    "arcade/uts_400kbd.zip",
+    "arcade/uts_extw.zip",
+    "arcade/v102_kbd.zip",
+    "arcade/v50_kbd.zip",
+    "arcade/v550_kbd.zip",
+    "arcade/vanta.zip",
+    "arcade/vector4_kbd.zip",
+    "arcade/vic1515.zip",
+    "arcade/vic1520.zip",
+    "arcade/vic20_fe3.zip",
+    "arcade/vic20_videopak.zip",
+    "arcade/victor9k_fdc.zip",
+    "arcade/victor9k_kb.zip",
+    "arcade/videnh2.zip",
+    "arcade/voicebox.zip",
+    "arcade/votrsc01.zip",
+    "arcade/vp700.zip",
+    "arcade/wangpc_lic.zip",
+    "arcade/wangpc_rtc.zip",
+    "arcade/wangpc_wdc.zip",
+    "arcade/wangpckb.zip",
+    "arcade/wg130.zip",
+    "arcade/x68k_cz6bs1.zip",
+    "arcade/x820iikb.zip",
+    "arcade/x820kb.zip",
+    "arcade/xerox820_16_8.zip",
+    "arcade/xerox820_emii_flpy5.zip",
+    "arcade/xerox820_emii_rgd5.zip",
+    "arcade/xetec_c5181.zip",
+    "arcade/xt446.zip",
+    "arcade/z8671.zip",
+    "arcade/z8682.zip",
+    "arcade/zorba_kbd.zip",
+    "arcade/cheat.dat",
+    "arcade/history.dat",
+    "arcade/mameinfo.dat",
+    "arcade/blueshrk.zip",
+    "arcade/dotron.zip",
+    "arcade/frogs.zip",
+    "arcade/invaders.zip",
+    "arcade/omegrace.zip",
+    "arcade/skydiver.zip",
+    "arcade/solarq.zip",
+    "arcade/warrior.zip",
+    "arcade/dkongm.dx2",
+    "arcade/dkongg.dx2",
+    "arcade/froggerm.dx2",
+    "arcade/froggerg.dx2",
+    "arcade/galdxm.dx2",
+    "arcade/galdxg.dx2",
+    "arcade/pacmang.dx2",
+    "arcade/mspacmang.dx2",
+    "atari-jaguar/[BIOS] Atari Jaguar Developer CD (World).j64",
+    "atari-jaguar/jagboot_m.rom",
     "commodore-amiga/kick12.rom",
     "commodore-amiga/kick20.rom",
     "commodore-amiga/kick205.rom",
     "commodore-amiga/kick31.rom",
     "commodore-amiga/menu500.aca",
-    "commodore-amiga/rom.key",
     "commodore-amiga/xpkmaster.library",
     "commodore-amiga/Compressors/xpkCBR0.library",
     "commodore-amiga/Compressors/xpkDLTA.library",
@@ -729,7 +2340,6 @@
     "commodore-amiga/kick31034.A1000",
     "commodore-amiga/kick32034.A1000",
     "commodore-amiga/kick37350.A600",
-    "commodore-amiga/kick40063.A600",
     "commodore-amiga/kick39106.A1200",
     "commodore-amiga/kick39106.A4000",
     "commodore-amiga/drive_click_A500.wav",
@@ -742,23 +2352,27 @@
     "commodore-amiga/drive_spinnd_LOUD.wav",
     "commodore-amiga/drive_startup_LOUD.wav",
     "commodore-amiga/drive_snatch_LOUD.wav",
-    "microsoft-msx/msx.zip",
     "sega-dreamcast-arcade/naomi.zip",
     "sega-dreamcast-arcade/naomi2.zip",
-    "sega-dreamcast-arcade/awbios.zip"
+    "sega-dreamcast-arcade/awbios.zip",
+    "sega-dreamcast-arcade/hod2bios.zip",
+    "sega-dreamcast-arcade/f355dlx.zip",
+    "sega-dreamcast-arcade/f355bios.zip",
+    "sega-dreamcast-arcade/airlbios.zip"
   ],
   "removal_candidates": [
     {
       "system": "apple2",
-      "name": "apple2.zip",
-      "destination": "apple2.zip",
+      "name": "apple2ee.zip",
+      "destination": "apple2ee.zip",
       "verdict": "undetermined",
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
         "applewin",
         "bizhawk",
         "mame",
-        "mednafen"
+        "mednafen",
+        "pom2"
       ],
       "unresolved_cores": [
         "amigaforever",
@@ -773,15 +2387,16 @@
     },
     {
       "system": "apple2",
-      "name": "apple2ee.zip",
-      "destination": "apple2ee.zip",
+      "name": "apple2.zip",
+      "destination": "apple2.zip",
       "verdict": "undetermined",
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
         "applewin",
         "bizhawk",
         "mame",
-        "mednafen"
+        "mednafen",
+        "pom2"
       ],
       "unresolved_cores": [
         "amigaforever",
@@ -804,7 +2419,8 @@
         "applewin",
         "bizhawk",
         "mame",
-        "mednafen"
+        "mednafen",
+        "pom2"
       ],
       "unresolved_cores": [
         "amigaforever",
@@ -821,24 +2437,6 @@
       "system": "aquarius",
       "name": "aquarius.zip",
       "destination": "aquarius.zip",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [],
-      "unresolved_cores": [
-        "amigaforever",
-        "exodos",
-        "mugen",
-        "pinballfx",
-        "powerbomberman",
-        "quiverlauncher",
-        "windows",
-        "zaccariapinball"
-      ]
-    },
-    {
-      "system": "aquarius",
-      "name": "aquariusp.zip",
-      "destination": "aquariusp.zip",
       "verdict": "undetermined",
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [],
@@ -890,15 +2488,33 @@
       ]
     },
     {
-      "system": "atari7800",
-      "name": "ProSystem.dat",
-      "destination": "ProSystem.dat",
+      "system": "archimedes",
+      "name": "aa5000.zip",
+      "destination": "aa5000.zip",
       "verdict": "undetermined",
       "reason": "a core the platform names has no profile yet",
       "cores_examined": [
-        "bizhawk",
-        "mame",
-        "prosystem"
+        "mame"
+      ],
+      "unresolved_cores": [
+        "amigaforever",
+        "exodos",
+        "mugen",
+        "pinballfx",
+        "powerbomberman",
+        "quiverlauncher",
+        "windows",
+        "zaccariapinball"
+      ]
+    },
+    {
+      "system": "archimedes",
+      "name": "aa3010.zip",
+      "destination": "aa3010.zip",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "mame"
       ],
       "unresolved_cores": [
         "amigaforever",
@@ -993,6 +2609,70 @@
       ]
     },
     {
+      "system": "gaelco",
+      "name": "tms32031.zip",
+      "destination": "tms32031.zip",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "ares",
+        "fbalpha2012",
+        "fbneo",
+        "hbmame",
+        "mame",
+        "mame2000",
+        "mame2003",
+        "mame2003_midway",
+        "mame2003_plus",
+        "mame2010",
+        "mame2014",
+        "psxmame",
+        "raine"
+      ],
+      "unresolved_cores": [
+        "amigaforever",
+        "exodos",
+        "mugen",
+        "pinballfx",
+        "powerbomberman",
+        "quiverlauncher",
+        "windows",
+        "zaccariapinball"
+      ]
+    },
+    {
+      "system": "gaelco",
+      "name": "tms32031.zip",
+      "destination": "roms/gaelco/tms32031.zip",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "ares",
+        "fbalpha2012",
+        "fbneo",
+        "hbmame",
+        "mame",
+        "mame2000",
+        "mame2003",
+        "mame2003_midway",
+        "mame2003_plus",
+        "mame2010",
+        "mame2014",
+        "psxmame",
+        "raine"
+      ],
+      "unresolved_cores": [
+        "amigaforever",
+        "exodos",
+        "mugen",
+        "pinballfx",
+        "powerbomberman",
+        "quiverlauncher",
+        "windows",
+        "zaccariapinball"
+      ]
+    },
+    {
       "system": "laseractive",
       "name": "[BIOS] LaserActive PAC-N1 (Japan) (v1.02).bin",
       "destination": "laseractive/[BIOS] LaserActive PAC-N1 (Japan) (v1.02).bin",
@@ -1056,165 +2736,6 @@
       ]
     },
     {
-      "system": "mastersystem",
-      "name": "[BIOS] Sega Master System (USA, Europe) (v1.3).sms",
-      "destination": "[BIOS] Sega Master System (USA, Europe) (v1.3).sms",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "ares",
-        "bizhawk",
-        "blastem",
-        "gearsystem",
-        "genesis_plus_gx",
-        "genesis_plus_gx_expanded",
-        "genesis_plus_gx_wide",
-        "jgenesis",
-        "kega-fusion",
-        "mednafen",
-        "picodrive",
-        "zesarux"
-      ],
-      "unresolved_cores": [
-        "amigaforever",
-        "exodos",
-        "mugen",
-        "pinballfx",
-        "powerbomberman",
-        "quiverlauncher",
-        "windows",
-        "zaccariapinball"
-      ]
-    },
-    {
-      "system": "mastersystem",
-      "name": "[BIOS] Sega Master System (Japan) (v2.1).sms",
-      "destination": "[BIOS] Sega Master System (Japan) (v2.1).sms",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "ares",
-        "bizhawk",
-        "blastem",
-        "gearsystem",
-        "genesis_plus_gx",
-        "genesis_plus_gx_expanded",
-        "genesis_plus_gx_wide",
-        "jgenesis",
-        "kega-fusion",
-        "mednafen",
-        "picodrive",
-        "zesarux"
-      ],
-      "unresolved_cores": [
-        "amigaforever",
-        "exodos",
-        "mugen",
-        "pinballfx",
-        "powerbomberman",
-        "quiverlauncher",
-        "windows",
-        "zaccariapinball"
-      ]
-    },
-    {
-      "system": "msx",
-      "name": "MSXDOS2.ROM",
-      "destination": "MSXDOS2.ROM",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "ares",
-        "bizhawk",
-        "bluemsx",
-        "fbneo",
-        "openmsx",
-        "zesarux"
-      ],
-      "unresolved_cores": [
-        "amigaforever",
-        "exodos",
-        "mugen",
-        "pinballfx",
-        "powerbomberman",
-        "quiverlauncher",
-        "windows",
-        "zaccariapinball"
-      ]
-    },
-    {
-      "system": "msx",
-      "name": "PAINTER.ROM",
-      "destination": "PAINTER.ROM",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "ares",
-        "bizhawk",
-        "bluemsx",
-        "fbneo",
-        "openmsx",
-        "zesarux"
-      ],
-      "unresolved_cores": [
-        "amigaforever",
-        "exodos",
-        "mugen",
-        "pinballfx",
-        "powerbomberman",
-        "quiverlauncher",
-        "windows",
-        "zaccariapinball"
-      ]
-    },
-    {
-      "system": "ngp",
-      "name": "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp",
-      "destination": "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "ares",
-        "beetle_ngp",
-        "fbneo",
-        "mednafen",
-        "race"
-      ],
-      "unresolved_cores": [
-        "amigaforever",
-        "exodos",
-        "mugen",
-        "pinballfx",
-        "powerbomberman",
-        "quiverlauncher",
-        "windows",
-        "zaccariapinball"
-      ]
-    },
-    {
-      "system": "ngpc",
-      "name": "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp",
-      "destination": "[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp",
-      "verdict": "undetermined",
-      "reason": "a core the platform names has no profile yet",
-      "cores_examined": [
-        "ares",
-        "beetle_ngp",
-        "mednafen",
-        "race"
-      ],
-      "unresolved_cores": [
-        "amigaforever",
-        "exodos",
-        "mugen",
-        "pinballfx",
-        "powerbomberman",
-        "quiverlauncher",
-        "windows",
-        "zaccariapinball"
-      ]
-    },
-    {
       "system": "pc98",
       "name": "ITF.ROM",
       "destination": "np2kai/ITF.ROM",
@@ -1236,12 +2757,59 @@
       ]
     },
     {
+      "system": "pcenginecd",
+      "name": "pce_scdsys.zip",
+      "destination": "pce_scdsys.zip",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [
+        "ares",
+        "beetle_pce",
+        "geargrafx",
+        "jgenesis",
+        "magicengine",
+        "mednafen",
+        "mednafen_pce_fast",
+        "mednafen_supergrafx"
+      ],
+      "unresolved_cores": [
+        "amigaforever",
+        "exodos",
+        "mugen",
+        "pinballfx",
+        "powerbomberman",
+        "quiverlauncher",
+        "windows",
+        "zaccariapinball"
+      ]
+    },
+    {
+      "system": "studio2",
+      "name": "studio2.zip",
+      "destination": "studio2.zip",
+      "verdict": "undetermined",
+      "reason": "a core the platform names has no profile yet",
+      "cores_examined": [],
+      "unresolved_cores": [
+        "amigaforever",
+        "exodos",
+        "mugen",
+        "pinballfx",
+        "powerbomberman",
+        "quiverlauncher",
+        "windows",
+        "zaccariapinball"
+      ]
+    },
+    {
       "system": "supracan",
       "name": "supracan.zip",
       "destination": "supracan.zip",
       "verdict": "undetermined",
       "reason": "a core the platform names has no profile yet",
-      "cores_examined": [],
+      "cores_examined": [
+        "v_bear"
+      ],
       "unresolved_cores": [
         "amigaforever",
         "exodos",

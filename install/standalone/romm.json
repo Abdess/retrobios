@@ -2031,26 +2031,14 @@
         "SCPH-39004_BIOS_V7_EUR_160.BIN",
         "bff2902bd0ce9729a060581132541e9fd1a9fab6"
       ],
-      {
-        "dest": "SCPH-70000_BIOS_V12_JAP_200.BIN",
-        "sha1": "224ab5704ab719edeb05ca1d835812252c97c1b3",
-        "sha256": "3b377ce5f7bb8d880260851867a5452b59149aeb8bb189c5df41e3bace7b8e09",
-        "size": 4194304,
-        "repo_path": "bios/Sony/PlayStation 2/ps2-0200j-20040614.bin",
-        "cores": [
-          "pcsx2"
-        ]
-      },
-      {
-        "dest": "SCPH-70004_BIOS_V12_EUR_200.BIN",
-        "sha1": "434bc0b4eb4827da0773ec0795aadc5162569a07",
-        "sha256": "d6653f4e93be2f6f9e9d690a934f26cf0f6ad4e348b69f41ef736732c3a6685b",
-        "size": 4194304,
-        "repo_path": "bios/Sony/PlayStation 2/SCPH-70004.BIN",
-        "cores": [
-          "pcsx2"
-        ]
-      },
+      [
+        "SCPH-70000_BIOS_V12_JAP_200.BIN",
+        "224ab5704ab719edeb05ca1d835812252c97c1b3"
+      ],
+      [
+        "SCPH-70004_BIOS_V12_EUR_200.BIN",
+        "434bc0b4eb4827da0773ec0795aadc5162569a07"
+      ],
       {
         "dest": "ps2-0230a-20080220.rom1",
         "sha1": "747e36b086aceceb300c72c0d1bbab38e2920e63",
@@ -2169,16 +2157,10 @@
           "pcsx2"
         ]
       },
-      {
-        "dest": "SCPH-70004.BIN",
-        "sha1": "434bc0b4eb4827da0773ec0795aadc5162569a07",
-        "sha256": "d6653f4e93be2f6f9e9d690a934f26cf0f6ad4e348b69f41ef736732c3a6685b",
-        "size": 4194304,
-        "repo_path": "bios/Sony/PlayStation 2/SCPH-70004.BIN",
-        "cores": [
-          "pcsx2"
-        ]
-      },
+      [
+        "SCPH-70004.BIN",
+        "434bc0b4eb4827da0773ec0795aadc5162569a07"
+      ],
       {
         "dest": "SCPH-70004.rom1",
         "sha1": "cc44355ded232a2ba5309bb24d4cd55af08696b2",
@@ -2461,16 +2443,10 @@
           "pcsx2"
         ]
       },
-      {
-        "dest": "ps2-0200a-20040614.bin",
-        "sha1": "7a62e5f48603582707e9898eb055ea3eaee50d4c",
-        "sha256": "6d23d001daf2a0fa8b381a5d49f51753c36e3622d0f04be46af1a0c548be4744",
-        "size": 4194304,
-        "repo_path": "bios/Sony/PlayStation 2/ps2-0200a-20040614.bin",
-        "cores": [
-          "pcsx2"
-        ]
-      },
+      [
+        "ps2-0200a-20040614.bin",
+        "7a62e5f48603582707e9898eb055ea3eaee50d4c"
+      ],
       {
         "dest": "ps2-0200ad-20040614.bin",
         "sha1": "6b42b59c772027c48ef0df89ad165e6c17f2886e",
@@ -2489,16 +2465,10 @@
         "ps2-0200h-20040614.bin",
         "7f8e812cab7c7393c85eac6c42661e1fd0a642df"
       ],
-      {
-        "dest": "ps2-0200j-20040614.bin",
-        "sha1": "224ab5704ab719edeb05ca1d835812252c97c1b3",
-        "sha256": "3b377ce5f7bb8d880260851867a5452b59149aeb8bb189c5df41e3bace7b8e09",
-        "size": 4194304,
-        "repo_path": "bios/Sony/PlayStation 2/ps2-0200j-20040614.bin",
-        "cores": [
-          "pcsx2"
-        ]
-      },
+      [
+        "ps2-0200j-20040614.bin",
+        "224ab5704ab719edeb05ca1d835812252c97c1b3"
+      ],
       [
         "ps2-0210j-20040917.bin",
         "bbb1af3085e77599691ec430d147810157da934f"
@@ -2954,7 +2924,7 @@
     "smsplus": [
       [
         "bios.sms",
-        "c315672807d8ddb8d91443729405c766dd95cae7"
+        "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2"
       ],
       [
         "BIOS.col",

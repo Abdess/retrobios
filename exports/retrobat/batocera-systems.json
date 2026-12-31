@@ -4,59 +4,88 @@
     "biosFiles": [
       {
         "md5": "f47264dd47fe30f73ab3c010015c155b",
-        "file": "bios/panafz1.bin"
-      },
-      {
-        "md5": "51f2f43ae2f3508a14d9f56597e2d3ce",
-        "file": "bios/panafz10.bin"
-      },
-      {
-        "md5": "8639fd5e549bd6238cfee79e3e749114",
-        "file": "bios/goldstar.bin"
+        "file": "bios/panafz1.bin",
+        "optional": true
       },
       {
         "md5": "a496cfdded3da562759be3561317b605",
-        "file": "bios/panafz1j.bin"
+        "file": "bios/panafz1j.bin",
+        "optional": true
+      },
+      {
+        "md5": "f6c71de7470d16abe4f71b1444883dc8",
+        "file": "bios/panafz1j-norsa.bin",
+        "optional": true
+      },
+      {
+        "md5": "51f2f43ae2f3508a14d9f56597e2d3ce",
+        "file": "bios/panafz10.bin",
+        "optional": true
       },
       {
         "md5": "1477bda80dc33731a65468c1f5bcbee9",
-        "file": "bios/panafz10-norsa.bin"
+        "file": "bios/panafz10-norsa.bin",
+        "optional": true
       },
       {
         "md5": "a48e6746bd7edec0f40cff078f0bb19f",
-        "file": "bios/panafz10e-anvil.bin"
+        "file": "bios/panafz10e-anvil.bin",
+        "optional": true
       },
       {
         "md5": "cf11bbb5a16d7af9875cca9de9a15e09",
-        "file": "bios/panafz10e-anvil-norsa.bin"
+        "file": "bios/panafz10e-anvil-norsa.bin",
+        "optional": true
+      },
+      {
+        "md5": "8639fd5e549bd6238cfee79e3e749114",
+        "file": "bios/goldstar.bin",
+        "optional": true
       },
       {
         "md5": "35fa1a1ebaaeea286dc5cd15487c13ea",
-        "file": "bios/sanyotry.bin"
+        "file": "bios/sanyotry.bin",
+        "optional": true
       },
       {
         "md5": "8970fc987ab89a7f64da9f8a8c4333ff",
-        "file": "bios/3do_arcade_saot.bin"
+        "file": "bios/3do_arcade_saot.bin",
+        "optional": true
       },
       {
         "md5": "b8dc97f778a6245c58e064b0312e8281",
-        "file": "bios/panafz1-kanji.bin"
+        "file": "bios/panafz1-kanji.bin",
+        "optional": true
       },
       {
         "md5": "c23fb5d5e6bb1c240d02cf968972be37",
-        "file": "bios/panafz1j-kanji.bin"
+        "file": "bios/panafz1j-kanji.bin",
+        "optional": true
       },
       {
         "md5": "428577250f43edc902ea239c50d2240d",
-        "file": "bios/panafz10ja-anvil-kanji.bin"
+        "file": "bios/panafz10ja-anvil-kanji.bin",
+        "optional": true
       },
       {
         "md5": "ad43f7905ba53da48c0b8d9643fb8cec",
         "file": "bios/opera-boot.bin"
+      }
+    ]
+  },
+
+  "3ds": {
+    "name": "Nintendo 3DS",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/aes_keys.txt",
+        "optional": true
       },
       {
-        "md5": "f6c71de7470d16abe4f71b1444883dc8",
-        "file": "bios/panafz1j-norsa.bin"
+        "md5": "",
+        "file": "bios/seeddb.bin",
+        "optional": true
       }
     ]
   },
@@ -97,12 +126,19 @@
         "file": "bios/mame/hash/adam_flop.xml"
       },
       {
+        "md5": "2c66f5911e5b42b8ebe113403548eee7",
+        "file": "bios/colecovision.rom",
+        "optional": true
+      },
+      {
         "md5": "01df3140909f09aa9aac4f88890f676c",
-        "file": "bios/eos.rom"
+        "file": "bios/eos.rom",
+        "optional": true
       },
       {
         "md5": "4fe4f6800076ea3d897d4285653447bd",
-        "file": "bios/writer.rom"
+        "file": "bios/writer.rom",
+        "optional": true
       }
     ]
   },
@@ -125,16 +161,67 @@
     "name": "Amiga 500",
     "biosFiles": [
       {
-        "md5": "85ad74194e87c08904327de1a9443b7a",
-        "file": "bios/kick33180.A500"
+        "md5": "82a21c1890cae844b3df741f2762d48d",
+        "file": "bios/kick34005.A500",
+        "group": "ks13"
       },
       {
-        "md5": "82a21c1890cae844b3df741f2762d48d",
-        "file": "bios/kick34005.A500"
+        "md5": "",
+        "file": "bios/amiga-os-130.rom",
+        "group": "ks13"
+      },
+      {
+        "md5": "85ad74194e87c08904327de1a9443b7a",
+        "file": "bios/kick33180.A500",
+        "group": "ks12",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-120.rom",
+        "group": "ks12",
+        "optional": true
       },
       {
         "md5": "dc10d7bdd1b6f450773dfb558477c230",
-        "file": "bios/kick37175.A500"
+        "file": "bios/kick37175.A500",
+        "group": "ks204",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-204.rom",
+        "group": "ks204",
+        "optional": true
+      },
+      {
+        "md5": "e40a5dfb3d017ba8779faba30cbd1c8e",
+        "file": "bios/kick40063.A600",
+        "group": "ks31a600",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-a600.rom",
+        "group": "ks31a600",
+        "optional": true
+      },
+      {
+        "md5": "646773759326fbac3b2311fd8c8793ee",
+        "file": "bios/kick40068.A1200",
+        "group": "ks31a1200",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-a1200.rom",
+        "group": "ks31a1200",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/rom.key",
+        "optional": true
       }
     ]
   },
@@ -144,7 +231,42 @@
     "biosFiles": [
       {
         "md5": "646773759326fbac3b2311fd8c8793ee",
-        "file": "bios/kick40068.A1200"
+        "file": "bios/kick40068.A1200",
+        "group": "ks31a1200"
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-a1200.rom",
+        "group": "ks31a1200"
+      },
+      {
+        "md5": "82a21c1890cae844b3df741f2762d48d",
+        "file": "bios/kick34005.A500",
+        "group": "ks13",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-130.rom",
+        "group": "ks13",
+        "optional": true
+      },
+      {
+        "md5": "e40a5dfb3d017ba8779faba30cbd1c8e",
+        "file": "bios/kick40063.A600",
+        "group": "ks31a600",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-a600.rom",
+        "group": "ks31a600",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/rom.key",
+        "optional": true
       }
     ]
   },
@@ -154,7 +276,42 @@
     "biosFiles": [
       {
         "md5": "9bdedde6a4f33555b4a270c8ca53297d",
-        "file": "bios/kick40068.A4000"
+        "file": "bios/kick40068.A4000",
+        "group": "ks31a4000"
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-a4000.rom",
+        "group": "ks31a4000"
+      },
+      {
+        "md5": "82a21c1890cae844b3df741f2762d48d",
+        "file": "bios/kick34005.A500",
+        "group": "ks13",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-130.rom",
+        "group": "ks13",
+        "optional": true
+      },
+      {
+        "md5": "646773759326fbac3b2311fd8c8793ee",
+        "file": "bios/kick40068.A1200",
+        "group": "ks31a1200",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-a1200.rom",
+        "group": "ks31a1200",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/rom.key",
+        "optional": true
       }
     ]
   },
@@ -163,12 +320,29 @@
     "name": "Amiga CDTV",
     "biosFiles": [
       {
-        "md5": "bb72565701b1b6faece07d68ea5da639",
-        "file": "bios/kick40060.CD32.ext"
+        "md5": "82a21c1890cae844b3df741f2762d48d",
+        "file": "bios/kick34005.A500",
+        "group": "ks13"
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-130.rom",
+        "group": "ks13"
       },
       {
         "md5": "89da1838a24460e4b93f4f0c5d92d48d",
-        "file": "bios/kick34005.CDTV"
+        "file": "bios/kick34005.CDTV",
+        "group": "cdtvext"
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-130-cdtv-ext.rom",
+        "group": "cdtvext"
+      },
+      {
+        "md5": "",
+        "file": "bios/rom.key",
+        "optional": true
       }
     ]
   },
@@ -177,12 +351,41 @@
     "name": "Amiga CD32",
     "biosFiles": [
       {
-        "md5": "bb72565701b1b6faece07d68ea5da639",
-        "file": "bios/kick40060.CD32.ext"
+        "md5": "5f8924d013dd57a89cf349f4cdedc6b1",
+        "file": "bios/kick40060.CD32",
+        "group": "cd32"
       },
       {
-        "md5": "5f8924d013dd57a89cf349f4cdedc6b1",
-        "file": "bios/kick40060.CD32"
+        "md5": "",
+        "file": "bios/amiga-os-310-cd32.rom",
+        "group": "cd32"
+      },
+      {
+        "md5": "bb72565701b1b6faece07d68ea5da639",
+        "file": "bios/kick40060.CD32.ext",
+        "group": "cd32ext"
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-cd32-ext.rom",
+        "group": "cd32ext"
+      },
+      {
+        "md5": "646773759326fbac3b2311fd8c8793ee",
+        "file": "bios/kick40068.A1200",
+        "group": "ks31a1200",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/amiga-os-310-a1200.rom",
+        "group": "ks31a1200",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/rom.key",
+        "optional": true
       }
     ]
   },
@@ -206,83 +409,552 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/apple2.zip"
+        "file": "bios/apple2e.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/apple2e.zip"
+        "file": "bios/apple2ee.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/apple2ee.zip"
+        "file": "bios/apple2.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/apple2p.zip"
+        "file": "bios/apple2p.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/a2diskiing.zip"
+        "file": "bios/a2diskiing.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/votrsc01a.zip"
+        "file": "bios/d2fdc.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/votrsc01.zip"
+        "file": "bios/votrsc01a.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/d2fdc.zip"
+        "file": "bios/a2cffa2.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/AppleIIe_DiskII.rom"
+        "file": "bios/apple2-asoft-auto.rom",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/AppleIIe.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/apple2-int-auto.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/apple2-asoft-auto.rom"
-      },
-      {
-        "md5": "4f80448507cf43ab40c17ac08d89e278",
-        "file": "bios/disk2-13boot.rom"
-      },
-      {
-        "md5": "008568a8a28a79f795ad73a4b064de1e",
-        "file": "bios/disk2-13seq.rom"
+        "file": "bios/apple2-int-auto.rom",
+        "optional": true
       },
       {
         "md5": "2020aa1413ff77fe29353f3ee72dc295",
-        "file": "bios/disk2-16boot.rom"
+        "file": "bios/disk2-16boot.rom",
+        "optional": true
       },
       {
         "md5": "5f1be0c1cdff26f5956eef9643911886",
-        "file": "bios/disk2-16seq.rom"
+        "file": "bios/disk2-16seq.rom",
+        "optional": true
+      },
+      {
+        "md5": "4f80448507cf43ab40c17ac08d89e278",
+        "file": "bios/disk2-13boot.rom",
+        "optional": true
+      },
+      {
+        "md5": "008568a8a28a79f795ad73a4b064de1e",
+        "file": "bios/disk2-13seq.rom",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/apple2_cass.xml"
+        "file": "bios/AppleIIe.rom",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/apple2_flop_clcracked.xml"
+        "file": "bios/AppleIIe_DiskII.rom",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/apple2_flop_misc.xml"
+        "file": "bios/pom2/apple2e.rom",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/apple2_flop_orig.xml"
+        "file": "bios/pom2/apple2e_char.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/disk2.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/diskii_p6.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2o.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2p.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2_char.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2e_unenh.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/342-0135-b.64.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2e_char_2k.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/342-0133-a.chr.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2c-32Kv0.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2c-16K.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/3420033a.256",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2cp.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/apple2c-plus.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/disk2_13.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/diskii_p6_13.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/mouse_341-0270-c.bin",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pom2/mouse_341-0269.bin",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/apple2_cass.xml",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/apple2_flop_clcracked.xml",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/apple2_flop_misc.xml",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/apple2_flop_orig.xml",
+        "optional": true
+      },
+      {
+        "md5": "201b1a70efbbe22990de8d1f32e06754",
+        "file": "bios/pom2/floppy_samples/525_seek_2ms.wav"
+      },
+      {
+        "md5": "e54ff7988c2c8a89a7cdf3f8db9bada7",
+        "file": "bios/pom2/floppy_samples/525_seek_6ms.wav"
+      },
+      {
+        "md5": "bebcaa730102d09091f903efeba1de3b",
+        "file": "bios/pom2/floppy_samples/525_seek_12ms.wav"
+      },
+      {
+        "md5": "ef949610b4b5be40d7eb125973a626ec",
+        "file": "bios/pom2/floppy_samples/525_seek_20ms.wav"
+      },
+      {
+        "md5": "e7faacbafd450f435fdbd9cf34451b48",
+        "file": "bios/pom2/floppy_samples/525_spin_empty.wav"
+      },
+      {
+        "md5": "76452ca73fb17ddd6cb04ac85ba318f1",
+        "file": "bios/pom2/floppy_samples/525_spin_loaded.wav"
+      },
+      {
+        "md5": "9174c33dcdf90278de73bb181968ec71",
+        "file": "bios/pom2/floppy_samples/525_spin_start_empty.wav"
+      },
+      {
+        "md5": "dc339bb490c6636068ea5dfe37066a35",
+        "file": "bios/pom2/floppy_samples/525_spin_start_loaded.wav"
+      },
+      {
+        "md5": "f8399a06c8e34f05a35f5c6f25bc5adf",
+        "file": "bios/pom2/floppy_samples/525_spin_end.wav"
+      },
+      {
+        "md5": "1840cb146a17022e1e60d63667793700",
+        "file": "bios/pom2/floppy_samples/525_step_1_1.wav"
+      },
+      {
+        "md5": "a8b357d6d5a7ad8e908efe075629de1c",
+        "file": "bios/pom2/floppy_samples/35_seek_2ms.wav"
+      },
+      {
+        "md5": "07ffab62a3e15bb725834d4e7ecf773f",
+        "file": "bios/pom2/floppy_samples/35_seek_6ms.wav"
+      },
+      {
+        "md5": "ed17d90d1b8667ad1e8f0e774ce42b24",
+        "file": "bios/pom2/floppy_samples/35_seek_12ms.wav"
+      },
+      {
+        "md5": "ffa59cb209831d8b8277b9c1079bba26",
+        "file": "bios/pom2/floppy_samples/35_seek_20ms.wav"
+      },
+      {
+        "md5": "08cafd2255c7a0bf07050f16cc4a0960",
+        "file": "bios/pom2/floppy_samples/35_spin_empty.wav"
+      },
+      {
+        "md5": "53270dd078877e0a3931da4b1eacd0b6",
+        "file": "bios/pom2/floppy_samples/35_spin_loaded.wav"
+      },
+      {
+        "md5": "803b6cdf5baeca233588424c62919213",
+        "file": "bios/pom2/floppy_samples/35_spin_start_empty.wav"
+      },
+      {
+        "md5": "53cf5b1f444f8ba9f775520ad0b84613",
+        "file": "bios/pom2/floppy_samples/35_spin_start_loaded.wav"
+      },
+      {
+        "md5": "1d31fb23cb53a73dbc4e661c373c25f8",
+        "file": "bios/pom2/floppy_samples/35_spin_end.wav"
+      },
+      {
+        "md5": "19801aca9dafe86e0625d80cd54d5041",
+        "file": "bios/pom2/floppy_samples/35_step_1_1.wav"
+      },
+      {
+        "md5": "2a68f049d44e326574b95c0ec638c1ca",
+        "file": "bios/roms/apple2o.rom"
+      },
+      {
+        "md5": "572b3005a4fa49bc54917b069b82c1ab",
+        "file": "bios/roms/apple2.rom"
+      },
+      {
+        "md5": "2deb4f578f1f0f1fa95399df15989842",
+        "file": "bios/roms/apple2p.rom"
+      },
+      {
+        "md5": "003a780b461c96ae3e72861ed0f4d3d9",
+        "file": "bios/roms/apple2e.rom"
+      },
+      {
+        "md5": "346bc782c6a08a531c460e33bc03daf4",
+        "file": "bios/roms/apple2e_unenh.rom"
+      },
+      {
+        "md5": "88434c2f87c5c180ae06b83de51c3c0a",
+        "file": "bios/roms/apple2c-32Kv0.rom"
+      },
+      {
+        "md5": "6b2cf9588da87954de396ccb0286ecb4",
+        "file": "bios/roms/apple2c-16K.rom"
+      },
+      {
+        "md5": "e0d67bb1aabe2030547b4cbdf3905b60",
+        "file": "bios/roms/3420033a.256"
+      },
+      {
+        "md5": "c8c2c4009a4a059460ed7426a9d67705",
+        "file": "bios/roms/apple2cp.rom"
+      },
+      {
+        "md5": "9ac0dc8c4d0002eb45b0b84be0bde5ec",
+        "file": "bios/roms/apple2_char.rom"
+      },
+      {
+        "md5": "9123fff3442c0e688cc6816be88dd4ab",
+        "file": "bios/roms/apple2e_char.rom"
+      },
+      {
+        "md5": "2fbc2be2a84ea742de37be9925c7d7cd",
+        "file": "bios/roms/apple2e_char_us_unenh.rom"
+      },
+      {
+        "md5": "d32405bbaf5829b0a67f3815c974d315",
+        "file": "bios/roms/apple2e_char_fr.rom"
+      },
+      {
+        "md5": "fe30e74d503043aef963788d391a8d0f",
+        "file": "bios/roms/apple2e_char_frca.rom"
+      },
+      {
+        "md5": "adedf4e4c2791323470ab40503fd6ae2",
+        "file": "bios/roms/apple2e_char_uk.rom"
+      },
+      {
+        "md5": "26e43521d6d4a40e2d41c87a2c70fadf",
+        "file": "bios/roms/apple2e_char_uk_unenh.rom"
+      },
+      {
+        "md5": "18e59d094996d5ada1d35e7f9c15a383",
+        "file": "bios/roms/apple2e_char_de.rom"
+      },
+      {
+        "md5": "09523893e96d49ac7ba3f86a8b516176",
+        "file": "bios/roms/apple2e_char_de_improved.rom"
+      },
+      {
+        "md5": "a7d723b93d09f776a433fee4d31e1d0d",
+        "file": "bios/roms/342-0274-a.e9"
+      },
+      {
+        "md5": "c8cee6ce29c59af9038984650b3e3184",
+        "file": "bios/roms/apple2e_char_ft_blockascii.rom"
+      },
+      {
+        "md5": "72448cc183c20551e6d76680c8053972",
+        "file": "bios/roms/apple2e_char_us_mt_iigs.rom"
+      },
+      {
+        "md5": "55efa555965d02fb855284310d7d7fad",
+        "file": "bios/roms/apple2e_char_reactive.rom"
+      },
+      {
+        "md5": "6c00e492bb322dc6cb278f4ffdac8905",
+        "file": "bios/roms/Videx Lower Case Chip ROM.bin"
+      },
+      {
+        "md5": "2020aa1413ff77fe29353f3ee72dc295",
+        "file": "bios/roms/disk2.rom"
+      },
+      {
+        "md5": "5f1be0c1cdff26f5956eef9643911886",
+        "file": "bios/roms/diskii_p6.rom"
+      },
+      {
+        "md5": "4f80448507cf43ab40c17ac08d89e278",
+        "file": "bios/roms/disk2_13.rom"
+      },
+      {
+        "md5": "897b0edef70b440133c99f65a507ebb6",
+        "file": "bios/roms/diskii_p6_13.rom"
+      },
+      {
+        "md5": "199fff7bd52216f5871a062c9c7744c7",
+        "file": "bios/roms/cffa20eec02.bin"
+      },
+      {
+        "md5": "80adbc2d79f347ec63f4b771ea32984d",
+        "file": "bios/roms/cffa20ee02.bin"
+      },
+      {
+        "md5": "22563ab338024dac7b03510371d49c57",
+        "file": "bios/roms/mouse_341-0270-c.bin"
+      },
+      {
+        "md5": "1518752ba8444b950b76f14163cbb6a1",
+        "file": "bios/roms/mouse_341-0269.bin"
+      },
+      {
+        "md5": "266255809c2fca4ea9aac658197e6c38",
+        "file": "bios/roms/grappler_plus.bin"
+      },
+      {
+        "md5": "a0167b5db5a5a393c66af37142647106",
+        "file": "bios/roms/ae_transwarp_1.4.bin"
+      },
+      {
+        "md5": "67c0d61ab0911183faf05270f881a97e",
+        "file": "bios/roms/ssc_341-0065-a.bin"
+      },
+      {
+        "md5": "ff7b3145bf41ae75a9cef33307ffee87",
+        "file": "bios/roms/grappler_eps-1.bin"
+      },
+      {
+        "md5": "fe7d1ac0d56f37d52dcd6057a960cb3f",
+        "file": "bios/roms/341-0057.bin"
+      },
+      {
+        "md5": "1c34d21c9fdbf71d9dd8ae263d792982",
+        "file": "bios/roms/videx_videoterm_v24_60hz.bin"
+      },
+      {
+        "md5": "acdb3732b38ddaee5ad357e08eea7676",
+        "file": "bios/roms/videx_videoterm_v24_50hz.bin"
+      },
+      {
+        "md5": "4a86ea38cfa898829f92fc0866e8305c",
+        "file": "bios/roms/videx_videoterm_char_normal.bin"
+      },
+      {
+        "md5": "b36b632aa1ee83433c00fae5bb3522f4",
+        "file": "bios/roms/videx_videoterm_char_inverse.bin"
+      },
+      {
+        "md5": "138b1f7e30953fcaa58fcbf562c15001",
+        "file": "bios/roms/thunderclock_u9_v1.3.bin"
+      },
+      {
+        "md5": "6e3eb8c47b60948a2e069af0dbeb8224",
+        "file": "bios/roms/liron.rom"
+      },
+      {
+        "md5": "5e3aa2e0e5d70d762f1d92f11a4347ac",
+        "file": "bios/roms/341-0358-A.bin"
+      },
+      {
+        "md5": "a434738170b38589261bf93f3027a528",
+        "file": "bios/roms/slinky_341-0344a.bin"
+      },
+      {
+        "md5": "309a21f2ed932d43e35f53edf3cddcc3",
+        "file": "bios/roms/341-0438-a.bin"
+      },
+      {
+        "md5": "439e1f651011f96838cb61b802362d29",
+        "file": "bios/roms/342-0326-a.f12"
+      },
+      {
+        "md5": "1ef37813af1840d5e21170ecefa882e6",
+        "file": "bios/roms/applicard_v9.bin"
+      },
+      {
+        "md5": "72972c464ecd229db27e03da1c92c332",
+        "file": "bios/roms/videx_ultraterm_frm_b537.bin"
+      },
+      {
+        "md5": "1d77cc5edd8ea1330745efbb9bb4c902",
+        "file": "bios/roms/videx_ultraterm_chs_7859.bin"
+      },
+      {
+        "md5": "77af6fccb42d2b19e03bdc054dacd763",
+        "file": "bios/roms/videx_ultraterm_enh_frm_b5c9.bin"
+      },
+      {
+        "md5": "62d0d85ac6102b2a1c656dea0f8017b6",
+        "file": "bios/roms/videx_ultraterm_enh_chs_5604.bin"
+      },
+      {
+        "md5": "c8d302ee593b57f4407e5f63751c01ab",
+        "file": "bios/roms/ccs7710_03h.u5"
+      },
+      {
+        "md5": "3878bab5f3068c5918f3ce54a8dd29e4",
+        "file": "bios/roms/ccs7710_03l.u6"
+      },
+      {
+        "md5": "d2cf1b181b1934f9533c6d8b9d02f44c",
+        "file": "bios/roms/dan2_eprom.bin"
+      },
+      {
+        "md5": "e2ef288d2071d18bbd3778c6a91302d7",
+        "file": "bios/roms/ssi263a.bin"
+      },
+      {
+        "md5": "d2e2425861915ae94ab2a80993f9961f",
+        "file": "bios/roms/unidisk.bin"
+      },
+      {
+        "md5": "d260e5ea815f73c8b15155fa2ffb97c3",
+        "file": "bios/roms/341-0437-a.bin"
+      },
+      {
+        "md5": "0d27ba31f933325396ccad4035d9988b",
+        "file": "bios/roms/virtual_ii_sons/lecteur/Disk Rotation.wav"
+      },
+      {
+        "md5": "963e7a28f1d64201feb1bf50e3bc7749",
+        "file": "bios/roms/virtual_ii_sons/lecteur/Boot.wav"
+      },
+      {
+        "md5": "8ff4782990d49e54aebaedeb072621d6",
+        "file": "bios/roms/virtual_ii_sons/lecteur/Move arm.aiff"
+      },
+      {
+        "md5": "3bbbb3ef8efec39483e70b396c52e822",
+        "file": "bios/roms/virtual_ii_sons/lecteur/Disk Insertion.aiff"
+      },
+      {
+        "md5": "625e2caa4957c4ec048da1e138cbf061",
+        "file": "bios/roms/virtual_ii_sons/lecteur/Disk Removal.aiff"
+      },
+      {
+        "md5": "469fa371d6a64847c7b1919fd17210bd",
+        "file": "bios/roms/virtual_ii_sons/lecteur/I-O Error.wav"
+      },
+      {
+        "md5": "2f8bfcf2157c64115393646f206d6d7f",
+        "file": "bios/roms/virtual_ii_sons/interface/PopOn2.aiff"
+      },
+      {
+        "md5": "d6777f15d04db0b99caad574f8aab725",
+        "file": "bios/roms/virtual_ii_sons/interface/PopOff2.aiff"
+      },
+      {
+        "md5": "034a3ed136b6f17cabb6e21256bc2f08",
+        "file": "bios/roms/virtual_ii_sons/imprimante/Matrix Printer.wav"
       }
     ]
   },
@@ -292,23 +964,48 @@
     "biosFiles": [
       {
         "md5": "20a0334c447cb069a040ae5be1d938df",
-        "file": "bios/APPLE2GS.ROM"
+        "file": "bios/APPLE2GS.ROM",
+        "group": "gsplus"
       },
       {
         "md5": "",
-        "file": "bios/apple2gs.zip"
+        "file": "bios/ROM",
+        "group": "gsplus"
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/apple2gs_flop_clcracked.xml"
+        "file": "bios/ROM.01",
+        "group": "gsplus"
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/apple2gs_flop_misc.xml"
+        "file": "bios/ROM.03",
+        "group": "gsplus"
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/apple2gs_flop_orig.xml"
+        "file": "bios/apple2gs.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/votrsc01a.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/apple2gs_flop_clcracked.xml",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/apple2gs_flop_misc.xml",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/apple2gs_flop_orig.xml",
+        "optional": true
       }
     ]
   },
@@ -322,15 +1019,13 @@
       },
       {
         "md5": "",
-        "file": "bios/aquariusp.zip"
+        "file": "bios/aquarius2.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/aquarius2.zip"
-      },
-      {
-        "md5": "",
-        "file": "bios/aquarius_ar.zip"
+        "file": "bios/aquarius_ar.zip",
+        "optional": true
       },
       {
         "md5": "",
@@ -346,10 +1041,6 @@
   "arcadia": {
     "name": "Arcadia 2001",
     "biosFiles": [
-      {
-        "md5": "",
-        "file": "bios/ar_bios.zip"
-      },
       {
         "md5": "",
         "file": "bios/mame/hash/arcadia.xml"
@@ -371,6 +1062,16 @@
       {
         "md5": "",
         "file": "bios/mame/hash/archimedes.xml"
+      },
+      {
+        "md5": "",
+        "file": "bios/aa5000.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/aa3010.zip",
+        "optional": true
       }
     ]
   },
@@ -394,19 +1095,23 @@
     "biosFiles": [
       {
         "md5": "06daac977823773a3eea3422fd26a703",
-        "file": "bios/ATARIXL.ROM"
+        "file": "bios/ATARIXL.ROM",
+        "optional": true
       },
       {
         "md5": "0bac0c6a50104045d902df4503a4c30b",
-        "file": "bios/ATARIBAS.ROM"
+        "file": "bios/ATARIBAS.ROM",
+        "optional": true
       },
       {
         "md5": "eb1f32f5d9f382db1bbfb8d7f9cb343a",
-        "file": "bios/ATARIOSA.ROM"
+        "file": "bios/ATARIOSA.ROM",
+        "optional": true
       },
       {
         "md5": "a3e8d617c95d08031fe1b20d541434b2",
-        "file": "bios/ATARIOSB.ROM"
+        "file": "bios/ATARIOSB.ROM",
+        "optional": true
       }
     ]
   },
@@ -416,7 +1121,8 @@
     "biosFiles": [
       {
         "md5": "281f20ea4320404ec820fb7ec0693b38",
-        "file": "bios/5200.rom"
+        "file": "bios/5200.rom",
+        "optional": true
       }
     ]
   },
@@ -426,19 +1132,18 @@
     "biosFiles": [
       {
         "md5": "397bb566584be7b9764e7a68974c4263",
-        "file": "bios/7800 BIOS (E).rom"
+        "file": "bios/7800 BIOS (E).rom",
+        "optional": true
       },
       {
         "md5": "0763f1ffb006ddbe32e52d497ee848ae",
-        "file": "bios/7800 BIOS (U).rom"
-      },
-      {
-        "md5": "ce6a86574d0c9de9075705f14e99d090",
-        "file": "bios/ProSystem.dat"
+        "file": "bios/7800 BIOS (U).rom",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/A78_highscore.bin"
+        "file": "bios/A78_highscore.bin",
+        "optional": true
       }
     ]
   },
@@ -448,47 +1153,33 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/tos.img"
+        "file": "bios/tos.img",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/hatari/tos/emutos.img"
+        "file": "bios/hatari/tos/emutos.img",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/hatari/tos/tos102.img"
+        "file": "bios/hatari/tos/tos102.img",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/hatari/tos/tos106.img"
+        "file": "bios/hatari/tos/tos106.img",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/hatari/tos/tos104.img"
+        "file": "bios/hatari/tos/tos104.img",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/hatari/tos/tos206.img"
-      },
-      {
-        "md5": "",
-        "file": "bios/hatarib/emutos.img"
-      },
-      {
-        "md5": "",
-        "file": "bios/hatarib/tos102.img"
-      },
-      {
-        "md5": "",
-        "file": "bios/hatarib/tos106.img"
-      },
-      {
-        "md5": "",
-        "file": "bios/hatarib/tos104.img"
-      },
-      {
-        "md5": "",
-        "file": "bios/hatarib/tos206.img"
+        "file": "bios/hatari/tos/tos206.img",
+        "optional": true
       },
       {
         "md5": "1cb3775c4775bad75d24447a90a2890b",
@@ -554,27 +1245,33 @@
       },
       {
         "md5": "",
-        "file": "bios/bbc_tube_80186.zip"
+        "file": "bios/bbc_tube_80186.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbcm.zip"
+        "file": "bios/bbcm.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbcmc.zip"
+        "file": "bios/bbcmc.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbc_bitstik1.zip"
+        "file": "bios/bbc_bitstik1.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/bbc_bitstik2.zip"
+        "file": "bios/bbc_bitstik2.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/samples/bbc.zip"
+        "file": "bios/mame/samples/bbc.zip",
+        "optional": true
       },
       {
         "md5": "",
@@ -615,36 +1312,42 @@
     "name": "Elektronika BK",
     "biosFiles": [
       {
-        "md5": "fe4627d1e3a1535874085050733263e7",
-        "file": "bios/bk/B11M_BOS.ROM"
-      },
-      {
-        "md5": "dc52f365d56fa1951f5d35b1101b9e3f",
-        "file": "bios/bk/B11M_EXT.ROM"
-      },
-      {
-        "md5": "946f6f23ded03c0e26187f0b3ca75993",
-        "file": "bios/bk/BAS11M_0.ROM"
-      },
-      {
-        "md5": "1e6637f32aa7d1de03510030cac40bcf",
-        "file": "bios/bk/BAS11M_1.ROM"
-      },
-      {
-        "md5": "5015228eeeb238e65da8edcd1b6dfac7",
-        "file": "bios/bk/DISK_327.ROM"
-      },
-      {
-        "md5": "3fa774326d75410a065659aea80252f0",
-        "file": "bios/bk/BASIC10.ROM"
+        "md5": "95f8c41c6abf7640e35a6a03cecebd01",
+        "file": "bios/bk/MONIT10.ROM"
       },
       {
         "md5": "5737f972e8638831ab71e9139abae052",
         "file": "bios/bk/FOCAL10.ROM"
       },
       {
-        "md5": "95f8c41c6abf7640e35a6a03cecebd01",
-        "file": "bios/bk/MONIT10.ROM"
+        "md5": "3fa774326d75410a065659aea80252f0",
+        "file": "bios/bk/BASIC10.ROM",
+        "optional": true
+      },
+      {
+        "md5": "5015228eeeb238e65da8edcd1b6dfac7",
+        "file": "bios/bk/DISK_327.ROM",
+        "optional": true
+      },
+      {
+        "md5": "fe4627d1e3a1535874085050733263e7",
+        "file": "bios/bk/B11M_BOS.ROM",
+        "optional": true
+      },
+      {
+        "md5": "dc52f365d56fa1951f5d35b1101b9e3f",
+        "file": "bios/bk/B11M_EXT.ROM",
+        "optional": true
+      },
+      {
+        "md5": "946f6f23ded03c0e26187f0b3ca75993",
+        "file": "bios/bk/BAS11M_0.ROM",
+        "optional": true
+      },
+      {
+        "md5": "1e6637f32aa7d1de03510030cac40bcf",
+        "file": "bios/bk/BAS11M_1.ROM",
+        "optional": true
       }
     ]
   },
@@ -663,36 +1366,109 @@
     ]
   },
 
+  "c64": {
+    "name": "Commodore 64",
+    "biosFiles": [
+      {
+        "md5": "be09394f0576cf81fa8bacf634daf9a2",
+        "file": "bios/vice/JiffyDOS_C64.bin",
+        "optional": true
+      },
+      {
+        "md5": "1b1e985ea5325a1f46eb7fd9681707bf",
+        "file": "bios/vice/JiffyDOS_1541-II.bin",
+        "optional": true
+      },
+      {
+        "md5": "41c6cc528e9515ffd0ed9b180f8467c0",
+        "file": "bios/vice/JiffyDOS_1571_repl310654.bin",
+        "optional": true
+      },
+      {
+        "md5": "20b6885c6dc2d42c38754a365b043d71",
+        "file": "bios/vice/JiffyDOS_1581.bin",
+        "optional": true
+      }
+    ]
+  },
+
+  "c128": {
+    "name": "Commodore 128",
+    "biosFiles": [
+      {
+        "md5": "cbbd1bbcb5e4fd8046b6030ab71fc021",
+        "file": "bios/vice/JiffyDOS_C128.bin",
+        "optional": true
+      },
+      {
+        "md5": "be09394f0576cf81fa8bacf634daf9a2",
+        "file": "bios/vice/JiffyDOS_C64.bin",
+        "optional": true
+      },
+      {
+        "md5": "1b1e985ea5325a1f46eb7fd9681707bf",
+        "file": "bios/vice/JiffyDOS_1541-II.bin",
+        "optional": true
+      },
+      {
+        "md5": "41c6cc528e9515ffd0ed9b180f8467c0",
+        "file": "bios/vice/JiffyDOS_1571_repl310654.bin",
+        "optional": true
+      },
+      {
+        "md5": "20b6885c6dc2d42c38754a365b043d71",
+        "file": "bios/vice/JiffyDOS_1581.bin",
+        "optional": true
+      }
+    ]
+  },
+
   "cdi": {
     "name": "Philips CD-I",
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/cdibios.zip"
+        "file": "bios/cdimono1.zip",
+        "group": "cdi"
       },
       {
         "md5": "",
-        "file": "bios/cdimono1.zip"
+        "file": "bios/same_cdi/bios/cdimono1.zip",
+        "group": "cdi"
       },
       {
         "md5": "",
-        "file": "bios/cdimono2.zip"
+        "file": "bios/mame/hash/cdi.xml",
+        "optional": true
       },
       {
-        "md5": "",
-        "file": "bios/mame/hash/cdi.xml"
+        "md5": "2969341396aa61e0143dc2351aaa6ef6",
+        "file": "bios/cdi200.rom",
+        "optional": true
       },
       {
-        "md5": "",
-        "file": "bios/same_cdi/bios/cdibios.zip"
+        "md5": "ac0d468be366779c9df633be98da250a",
+        "file": "bios/cdi220b.rom",
+        "optional": true
       },
       {
-        "md5": "",
-        "file": "bios/same_cdi/bios/cdimono1.zip"
+        "md5": "53ba3bf7443187a657baa272d01d3771",
+        "file": "bios/vmpega.rom",
+        "optional": true
       },
       {
-        "md5": "",
-        "file": "bios/same_cdi/bios/cdimono2.zip"
+        "md5": "0e341073c04879b8dfb690c1b9568275",
+        "file": "bios/cdi490a.rom",
+        "optional": true
+      },
+      {
+        "md5": "05130da2e9fbb72d6e761534973d09fc",
+        "file": "bios/impega.rom",
+        "optional": true
+      },
+      {
+        "md5": "ac80a92c988ce07fbd6a8f21ded34cf1",
+        "file": "bios/cdi220.rom"
       }
     ]
   },
@@ -702,15 +1478,17 @@
     "biosFiles": [
       {
         "md5": "ac9804d4c0e9d07e33472e3726ed15c3",
-        "file": "bios/sl31253.bin"
+        "file": "bios/sl31253.bin",
+        "group": "psu1"
+      },
+      {
+        "md5": "95d339631d867c8f1d15a5f2ec26069d",
+        "file": "bios/sl90025.bin",
+        "group": "psu1"
       },
       {
         "md5": "da98f4bb3242ab80d76629021bb27585",
         "file": "bios/sl31254.bin"
-      },
-      {
-        "md5": "95d339631d867c8f1d15a5f2ec26069d",
-        "file": "bios/sl90025.bin"
       }
     ]
   },
@@ -724,7 +1502,18 @@
       },
       {
         "md5": "",
-        "file": "bios/chihiro/fpr21042_m29w160et.bin"
+        "file": "bios/chihiro/fpr21042_m29w160et.bin",
+        "group": "chihiromediaboard"
+      },
+      {
+        "md5": "",
+        "file": "bios/chihiro/fpr-23887_29lv160te.ic4",
+        "group": "chihiromediaboard"
+      },
+      {
+        "md5": "",
+        "file": "bios/chihiro/fpr-23887.bin",
+        "group": "chihiromediaboard"
       },
       {
         "md5": "",
@@ -836,15 +1625,35 @@
     "biosFiles": [
       {
         "md5": "2c66f5911e5b42b8ebe113403548eee7",
-        "file": "bios/coleco.rom"
-      },
-      {
-        "md5": "2c66f5911e5b42b8ebe113403548eee7",
         "file": "bios/colecovision.rom"
       },
       {
         "md5": "2c66f5911e5b42b8ebe113403548eee7",
-        "file": "bios/openMSX/share/systemroms/coleco.rom"
+        "file": "bios/coleco.rom",
+        "optional": true
+      },
+      {
+        "md5": "2c66f5911e5b42b8ebe113403548eee7",
+        "file": "bios/openMSX/share/systemroms/coleco.rom",
+        "optional": true
+      }
+    ]
+  },
+
+  "cps2": {
+    "name": "CPS-2",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/qsound.zip",
+        "group": "qsound",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "roms/cps2/qsound.zip",
+        "group": "qsound",
+        "optional": true
       }
     ]
   },
@@ -858,11 +1667,57 @@
       },
       {
         "md5": "",
-        "file": "bios/crvision.zip"
+        "file": "bios/crvision.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/crvision.xml"
+        "file": "bios/mame/hash/crvision.xml",
+        "optional": true
+      }
+    ]
+  },
+
+  "dos": {
+    "name": "DOS",
+    "biosFiles": [
+      {
+        "md5": "5626206284b22c2734f3e9efefcd2675",
+        "file": "bios/scummvm/extra/MT32_CONTROL.ROM",
+        "optional": true
+      },
+      {
+        "md5": "89e42e386e82e0cacb4a2704a03706ca",
+        "file": "bios/scummvm/extra/MT32_PCM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "c5233e4594f9b7bc4f773ae6ba5aa87d",
+        "file": "bios/system/MT32_CONTROL.ROM"
+      },
+      {
+        "md5": "099552dcbc6a94bb0d2abf1281873fa1",
+        "file": "bios/system/CM32L_CONTROL.ROM"
+      },
+      {
+        "md5": "08cdcfa0ed93e9cb16afa76e6ac5f0a4",
+        "file": "bios/system/CM32L_PCM.ROM"
+      },
+      {
+        "md5": "88f459121acf32923b1d85742c67e9c9",
+        "file": "bios/system/CM32LN_CONTROL.ROM"
+      },
+      {
+        "md5": "c66b49cd7082d1b81442fb2704542401",
+        "file": "bios/system.rom"
+      },
+      {
+        "md5": "eb28f0e8d3f641f2b58a3677b3b998cc",
+        "file": "bios/IBM PC Cassette BASIC ROM"
+      },
+      {
+        "md5": "95ba6f4b418b2a5f34a4ed13d90dd04f",
+        "file": "bios/ibm-vga.bin"
       }
     ]
   },
@@ -871,16 +1726,19 @@
     "name": "Dragon",
     "biosFiles": [
       {
-        "md5": "3420b96031078a4ef408cad7bf21a33f",
-        "file": "bios/dragon/d32.rom"
+        "md5": "be9bc86ee5eb401d0a40d0377f65fefa",
+        "file": "bios/dragon/d64_1.rom",
+        "group": "dragon"
       },
       {
-        "md5": "be9bc86ee5eb401d0a40d0377f65fefa",
-        "file": "bios/dragon/d64_1.rom"
+        "md5": "3420b96031078a4ef408cad7bf21a33f",
+        "file": "bios/dragon/d32.rom",
+        "group": "dragon"
       },
       {
         "md5": "fd91edce7be5e7c2d88e46b76956a8aa",
-        "file": "bios/dragon/d64_2.rom"
+        "file": "bios/dragon/d64_2.rom",
+        "optional": true
       }
     ]
   },
@@ -898,7 +1756,8 @@
       },
       {
         "md5": "",
-        "file": "bios/dc/dc.zip"
+        "file": "bios/dc/dc.zip",
+        "optional": true
       }
     ]
   },
@@ -937,6 +1796,82 @@
     ]
   },
 
+  "fbneo": {
+    "name": "FinalBurn Neo",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/neogeo.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pgm.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/skns.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/decocass.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/isgsm.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/atarisy1.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/bubsys.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/cchip.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/midssio.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/namcoc69.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/namcoc70.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/namcoc75.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/nmk004.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/ym2608.zip",
+        "optional": true
+      }
+    ]
+  },
+
   "fds": {
     "name": "Nintendo Family Computer Disk System",
     "biosFiles": [
@@ -947,12 +1882,13 @@
     ]
   },
 
-  "ecwolf": {
-    "name": "ECWolf",
+  "nes": {
+    "name": "Nintendo Entertainment System",
     "biosFiles": [
       {
-        "md5": "dbaa5c4e20a11000d1c4db3a2a28f374",
-        "file": "bios/ecwolf.pk3"
+        "md5": "ca30b50f880eb660a320674ed365ef7a",
+        "file": "bios/disksys.rom",
+        "optional": true
       }
     ]
   },
@@ -966,41 +1902,134 @@
       },
       {
         "md5": "",
-        "file": "bios/fm77av.zip"
+        "file": "bios/fm77av.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/fm7_cass.xml"
+        "file": "bios/mame/hash/fm7_cass.xml",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/fm7_disk.xml"
+        "file": "bios/mame/hash/fm7_disk.xml",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/fm77av.xml"
+        "file": "bios/mame/hash/fm77av.xml",
+        "optional": true
       }
     ]
   },
 
   "fmtowns": {
-    "name": "FMTowns",
+    "name": "FM Towns",
     "biosFiles": [
       {
-        "md5": "34847786d7de94b5d1133c956ab1d75d",
-        "file": "bios/fmtowns/FMT_DIC.ROM"
-      },
-      {
-        "md5": "0585b19930d4a7f4c71bcc8a33746588",
-        "file": "bios/fmtowns/FMT_DOS.ROM"
-      },
-      {
-        "md5": "eb44f2093f51eb7159f03e170b13af76",
-        "file": "bios/fmtowns/FMT_FNT.ROM"
+        "md5": "feaf8c5675151e00cfe3ad27673bff29",
+        "file": "bios/geartowns/FMT_SYS.ROM",
+        "group": "fmt_sys"
       },
       {
         "md5": "feaf8c5675151e00cfe3ad27673bff29",
-        "file": "bios/fmtowns/FMT_SYS.ROM"
+        "file": "bios/fmtowns/FMT_SYS.ROM",
+        "group": "fmt_sys"
+      },
+      {
+        "md5": "",
+        "file": "bios/fmtowns.zip",
+        "group": "fmt_sys"
+      },
+      {
+        "md5": "0585b19930d4a7f4c71bcc8a33746588",
+        "file": "bios/geartowns/FMT_DOS.ROM",
+        "group": "fmt_dos"
+      },
+      {
+        "md5": "0585b19930d4a7f4c71bcc8a33746588",
+        "file": "bios/fmtowns/FMT_DOS.ROM",
+        "group": "fmt_dos"
+      },
+      {
+        "md5": "",
+        "file": "bios/fmtowns.zip",
+        "group": "fmt_dos"
+      },
+      {
+        "md5": "eb44f2093f51eb7159f03e170b13af76",
+        "file": "bios/geartowns/FMT_FNT.ROM",
+        "group": "fmt_fnt"
+      },
+      {
+        "md5": "eb44f2093f51eb7159f03e170b13af76",
+        "file": "bios/fmtowns/FMT_FNT.ROM",
+        "group": "fmt_fnt"
+      },
+      {
+        "md5": "",
+        "file": "bios/fmtowns.zip",
+        "group": "fmt_fnt"
+      },
+      {
+        "md5": "34847786d7de94b5d1133c956ab1d75d",
+        "file": "bios/geartowns/FMT_DIC.ROM",
+        "group": "fmt_dic"
+      },
+      {
+        "md5": "34847786d7de94b5d1133c956ab1d75d",
+        "file": "bios/fmtowns/FMT_DIC.ROM",
+        "group": "fmt_dic"
+      },
+      {
+        "md5": "",
+        "file": "bios/fmtowns.zip",
+        "group": "fmt_dic"
+      },
+      {
+        "md5": "",
+        "file": "bios/fmtownsux.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/fmtownshr.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/fmtmarty.zip",
+        "optional": true
+      }
+    ]
+  },
+
+  "gaelco": {
+    "name": "Gaelco",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/tms32031.zip",
+        "group": "tms32031",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/tms320c31.zip",
+        "group": "tms32031",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "roms/gaelco/tms32031.zip",
+        "group": "tms32031",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "roms/gaelco/tms320c31.zip",
+        "group": "tms32031",
+        "optional": true
       }
     ]
   },
@@ -1033,6 +2062,38 @@
     ]
   },
 
+  "gamecube": {
+    "name": "GameCube",
+    "biosFiles": [
+      {
+        "md5": "0cdda509e2da83c85bfe423dd87346cc",
+        "file": "emulators/dolphin-emu/User/GC/EUR/IPL.bin",
+        "optional": true
+      },
+      {
+        "md5": "019e39822a9ca3029124f74dd4d55ac4",
+        "file": "emulators/dolphin-emu/User/GC/USA/IPL.bin",
+        "optional": true
+      },
+      {
+        "md5": "fc924a7c879b661abc37cec4f018fdf3",
+        "file": "emulators/dolphin-emu/User/GC/JAP/IPL.bin",
+        "optional": true
+      }
+    ]
+  },
+
+  "gamegear": {
+    "name": "Game Gear",
+    "biosFiles": [
+      {
+        "md5": "672e104c3be3a238301aceffc3b23fd6",
+        "file": "bios/bios.gg",
+        "optional": true
+      }
+    ]
+  },
+
   "gamepock": {
     "name": "Game Pocket",
     "biosFiles": [
@@ -1052,7 +2113,8 @@
     "biosFiles": [
       {
         "md5": "32fbbd84168d3482956eb3c5051637f5",
-        "file": "bios/gb_bios.bin"
+        "file": "bios/gb_bios.bin",
+        "optional": true
       }
     ]
   },
@@ -1062,7 +2124,8 @@
     "biosFiles": [
       {
         "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6",
-        "file": "bios/gba_bios.bin"
+        "file": "bios/gba_bios.bin",
+        "optional": true
       },
       {
         "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6",
@@ -1076,7 +2139,8 @@
     "biosFiles": [
       {
         "md5": "dbfce9db9deaa2567f6a84fde55f9680",
-        "file": "bios/gbc_bios.bin"
+        "file": "bios/gbc_bios.bin",
+        "optional": true
       }
     ]
   },
@@ -1114,11 +2178,38 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/hikaru.zip"
+        "file": "bios/hikaru.zip",
+        "group": "hikaru"
       },
       {
         "md5": "",
-        "file": "bios/mie.zip"
+        "file": "roms/hikaru/hikaru.zip",
+        "group": "hikaru"
+      },
+      {
+        "md5": "",
+        "file": "bios/mie.zip",
+        "group": "mie"
+      },
+      {
+        "md5": "",
+        "file": "roms/hikaru/mie.zip",
+        "group": "mie"
+      },
+      {
+        "md5": "",
+        "file": "bios/jvs13551.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/18wheelr.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/srally2.zip",
+        "optional": true
       }
     ]
   },
@@ -1133,6 +2224,11 @@
       {
         "md5": "0cd5946c6473e42e8e4c2137785e427f",
         "file": "bios/grom.bin"
+      },
+      {
+        "md5": "",
+        "file": "bios/ecs.bin",
+        "optional": true
       }
     ]
   },
@@ -1152,45 +2248,75 @@
     "biosFiles": [
       {
         "md5": "bcfe348c565d9dedb173822ee6850dea",
-        "file": "bios/[BIOS] Atari Jaguar (World).j64"
-      },
+        "file": "bios/[BIOS] Atari Jaguar (World).j64",
+        "optional": true
+      }
+    ]
+  },
+
+  "jaguarcd": {
+    "name": "Jaguar CD",
+    "biosFiles": [
       {
         "md5": "77cd95c7ad06a39f4c59995094aa10f9",
-        "file": "bios/[BIOS] Atari Jaguar CD (World).j64"
-      },
-      {
-        "md5": "578de34498cb9a40c5368b6f5ca80484",
-        "file": "bios/[BIOS] Atari Jaguar Developer CD (World).j64"
-      },
-      {
-        "md5": "6e844759720226e58d55ecaf33608a13",
-        "file": "bios/jagboot_m.rom"
+        "file": "bios/[BIOS] Atari Jaguar CD (World).j64",
+        "optional": true
       }
     ]
   },
 
   "laseractive": {
-    "name": "Pioneer Laseractive",
+    "name": "Pioneer LaserActive",
     "biosFiles": [
       {
         "md5": "f69f173b251d8bf7649b10a9167a10bf",
-        "file": "bios/laseractive/[BIOS] LaserActive PAC-N1 (Japan) (v1.02).bin"
+        "file": "bios/laseractive/[BIOS] LaserActive PAC-N1 (Japan) (v1.02).bin",
+        "group": "laseractive"
       },
       {
         "md5": "f0fb8a4605ac7eefbafd4f2d5a793cc8",
-        "file": "bios/laseractive/[BIOS] LaserActive PAC-N10 (US) (v1.02).bin"
+        "file": "bios/laseractive/[BIOS] LaserActive PAC-N10 (US) (v1.02).bin",
+        "group": "laseractive"
       },
       {
         "md5": "761fea207d0eafd4cfd78da7c44cac88",
-        "file": "bios/laseractive/[BIOS] LaserActive PCE-LP1 (Japan) (v1.02).bin"
+        "file": "bios/laseractive/[BIOS] LaserActive PCE-LP1 (Japan) (v1.02).bin",
+        "group": "laseractive"
       },
       {
         "md5": "",
-        "file": "bios/laseractive/[BIOS] LaserActive PAC-S10 (US) (v1.04).bin"
+        "file": "bios/laseractive/[BIOS] LaserActive PAC-S10 (US) (v1.04).bin",
+        "group": "laseractive"
       },
       {
         "md5": "",
-        "file": "bios/laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.05).bin"
+        "file": "bios/laseractive/[BIOS] LaserActive PAC-S10 (US) (v1.02).bin",
+        "group": "laseractive"
+      },
+      {
+        "md5": "",
+        "file": "bios/laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.05).bin",
+        "group": "laseractive"
+      },
+      {
+        "md5": "",
+        "file": "bios/laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.02).bin",
+        "group": "laseractive"
+      },
+      {
+        "md5": "",
+        "file": "bios/laseractive/[BIOS] LaserActive PAC-S1 (Japan) (v1.01).bin",
+        "group": "laseractive"
+      },
+      {
+        "md5": "",
+        "file": "bios/syscard1.pce",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/gexpress.pce",
+        "optional": true
       }
     ]
   },
@@ -1210,15 +2336,18 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/lynx48k.zip"
+        "file": "bios/lynx48k.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/lynx96k.zip"
+        "file": "bios/lynx96k.zip",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/lynx128k.zip"
+        "file": "bios/lynx128k.zip",
+        "optional": true
       },
       {
         "md5": "",
@@ -1259,70 +2388,117 @@
     "name": "Master System",
     "biosFiles": [
       {
-        "md5": "",
-        "file": "bios/[BIOS] Sega Master System (USA, Europe) (v1.3).sms"
+        "md5": "840481177270d5642a14ca71ee72844c",
+        "file": "bios/[BIOS] Sega Master System (USA, Europe) (v1.3).sms",
+        "optional": true
       },
       {
-        "md5": "",
-        "file": "bios/[BIOS] Sega Master System (Japan) (v2.1).sms"
+        "md5": "24a519c53f67b00640d0048ef7089105",
+        "file": "bios/[BIOS] Sega Master System (Japan) (v2.1).sms",
+        "optional": true
+      },
+      {
+        "md5": "840481177270d5642a14ca71ee72844c",
+        "file": "bios/bios_E.sms",
+        "optional": true
+      },
+      {
+        "md5": "840481177270d5642a14ca71ee72844c",
+        "file": "bios/bios_U.sms",
+        "optional": true
+      },
+      {
+        "md5": "24a519c53f67b00640d0048ef7089105",
+        "file": "bios/bios_J.sms",
+        "optional": true
+      },
+      {
+        "md5": "840481177270d5642a14ca71ee72844c",
+        "file": "bios/bios.sms",
+        "optional": true
       }
     ]
   },
 
-  "msx": {
+  "model1": {
+    "name": "Sega Model 1",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "roms/model1/model1io.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "roms/model1/model1io2.zip",
+        "optional": true
+      }
+    ]
+  },
+
+  "model2": {
+    "name": "Sega Model 2",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/sm2-emu/games.xml",
+        "optional": true
+      }
+    ]
+  },
+
+  "msx1": {
     "name": "MSX",
     "biosFiles": [
       {
-        "md5": "364a1a579fe5cb8dba54519bcfcdac0d",
-        "file": "bios/MSX.ROM"
-      },
-      {
-        "md5": "80dcd1ad1a4cf65d64b7ba10504e8190",
-        "file": "bios/DISK.ROM"
-      },
-      {
-        "md5": "6f69cc8b5ed761b03afd78000dfb0e19",
-        "file": "bios/FMPAC.ROM"
-      },
-      {
-        "md5": "6418d091cd6907bbcf940324339e43bb",
-        "file": "bios/MSXDOS2.ROM"
-      },
-      {
-        "md5": "403cdea1cbd2bb24fae506941f8f655e",
-        "file": "bios/PAINTER.ROM"
-      },
-      {
-        "md5": "febe8782b466d7c3b16de6d104826b34",
-        "file": "bios/KANJI.ROM"
-      },
-      {
-        "md5": "f873f1260b14f1468fa118778ae1c3d2",
-        "file": "bios/openMSX/share/systemroms/cf-3300_basic-bios1.rom"
-      },
-      {
-        "md5": "318b6aa76da71c54ccad7734356e1902",
-        "file": "bios/openMSX/share/systemroms/cf-3300_disk.rom"
-      },
-      {
         "md5": "a0452dbf5ace7d2e49d0a8029efed09a",
-        "file": "bios/openMSX/share/systemroms/vg8020_basic-bios1.rom"
+        "file": "bios/openMSX/share/systemroms/vg8020_basic-bios1.rom",
+        "optional": true
+      },
+      {
+        "md5": "af17a344bcc177b97a4888c4c559f3ae",
+        "file": "bios/openMSX/share/systemroms/fs-a1gt_firmware.rom",
+        "optional": true
+      },
+      {
+        "md5": "acf53887c2d2783dc059a9b442c86b90",
+        "file": "bios/openMSX/share/systemroms/fs-a1gt_kanjifont.rom",
+        "optional": true
       },
       {
         "md5": "9218f6dd89f7ba01e3090d44721b4260",
-        "file": "bios/openMSX/share/systemroms/px-7_basic-bios1.rom"
+        "file": "bios/openMSX/share/systemroms/px-7_basic-bios1.rom",
+        "optional": true
       },
       {
         "md5": "281809cafe63437fc4bffb3033fbd0db",
-        "file": "bios/openMSX/share/systemroms/px-7_pbasic.rom"
+        "file": "bios/openMSX/share/systemroms/px-7_pbasic.rom",
+        "optional": true
+      },
+      {
+        "md5": "f873f1260b14f1468fa118778ae1c3d2",
+        "file": "bios/openMSX/share/systemroms/cf-3300_basic-bios1.rom",
+        "optional": true
+      },
+      {
+        "md5": "318b6aa76da71c54ccad7734356e1902",
+        "file": "bios/openMSX/share/systemroms/cf-3300_disk.rom",
+        "optional": true
       },
       {
         "md5": "6f69cc8b5ed761b03afd78000dfb0e19",
-        "file": "bios/openMSX/share/systemroms/fmpac.rom"
+        "file": "bios/openMSX/share/systemroms/fmpac.rom",
+        "optional": true
       },
       {
         "md5": "42af93619160ef2116416f74a6cb12f2",
-        "file": "bios/openMSX/share/systemroms/yrw801.rom"
+        "file": "bios/openMSX/share/systemroms/yrw801.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/fbneo/msx.zip",
+        "optional": true
       }
     ]
   },
@@ -1332,59 +2508,63 @@
     "biosFiles": [
       {
         "md5": "ec3a01c91f24fbddcbcab0ad301bc9ef",
-        "file": "bios/MSX2.ROM"
-      },
-      {
-        "md5": "2183c2aff17cf4297bdb496de78c2e8a",
-        "file": "bios/MSX2EXT.ROM"
-      },
-      {
-        "md5": "5bf4fdfd3c3ffea3e573b386550cb3fa",
-        "file": "bios/openMSX/share/systemroms/fs-5500_basic-bios2.rom"
-      },
-      {
-        "md5": "86269da485e852d9f581ac27f4ba32ff",
-        "file": "bios/openMSX/share/systemroms/fs-5500_disk.rom"
-      },
-      {
-        "md5": "afbe6ba903453902540ae988cc89dc7b",
-        "file": "bios/openMSX/share/systemroms/fs-5500_kanjibasic.rom"
-      },
-      {
-        "md5": "090539674630c1338a90a1df943a93e2",
-        "file": "bios/openMSX/share/systemroms/fs-5500_kanjifont.rom"
-      },
-      {
-        "md5": "dcd5e2388115172f2fb48875b2089dbf",
-        "file": "bios/openMSX/share/systemroms/fs-5500_msx2sub.rom"
-      },
-      {
-        "md5": "7eb6ae0fbe9736b20dda8dcbd5064f67",
-        "file": "bios/openMSX/share/systemroms/fs-5500_superimp.rom"
-      },
-      {
-        "md5": "ec3a01c91f24fbddcbcab0ad301bc9ef",
-        "file": "bios/openMSX/share/systemroms/nms8245_basic-bios2.rom"
+        "file": "bios/openMSX/share/systemroms/nms8245_basic-bios2.rom",
+        "optional": true
       },
       {
         "md5": "3525ea046ddedc66991790eeae32acfd",
-        "file": "bios/openMSX/share/systemroms/nms8245_disk.rom"
+        "file": "bios/openMSX/share/systemroms/nms8245_disk.rom",
+        "optional": true
       },
       {
         "md5": "57509815f93e2817d3eb57e20286c7fb",
-        "file": "bios/openMSX/share/systemroms/nms8245_disk_1.06.rom"
+        "file": "bios/openMSX/share/systemroms/nms8245_disk_1.06.rom",
+        "optional": true
       },
       {
         "md5": "248514aba82a0ec7fe2a9106862b05cd",
-        "file": "bios/openMSX/share/systemroms/nms8245_msx2sub.rom"
+        "file": "bios/openMSX/share/systemroms/nms8245_msx2sub.rom",
+        "optional": true
+      },
+      {
+        "md5": "5bf4fdfd3c3ffea3e573b386550cb3fa",
+        "file": "bios/openMSX/share/systemroms/fs-5500_basic-bios2.rom",
+        "optional": true
+      },
+      {
+        "md5": "86269da485e852d9f581ac27f4ba32ff",
+        "file": "bios/openMSX/share/systemroms/fs-5500_disk.rom",
+        "optional": true
+      },
+      {
+        "md5": "afbe6ba903453902540ae988cc89dc7b",
+        "file": "bios/openMSX/share/systemroms/fs-5500_kanjibasic.rom",
+        "optional": true
+      },
+      {
+        "md5": "090539674630c1338a90a1df943a93e2",
+        "file": "bios/openMSX/share/systemroms/fs-5500_kanjifont.rom",
+        "optional": true
+      },
+      {
+        "md5": "dcd5e2388115172f2fb48875b2089dbf",
+        "file": "bios/openMSX/share/systemroms/fs-5500_msx2sub.rom",
+        "optional": true
+      },
+      {
+        "md5": "7eb6ae0fbe9736b20dda8dcbd5064f67",
+        "file": "bios/openMSX/share/systemroms/fs-5500_superimp.rom",
+        "optional": true
       },
       {
         "md5": "6f69cc8b5ed761b03afd78000dfb0e19",
-        "file": "bios/openMSX/share/systemroms/fmpac.rom"
+        "file": "bios/openMSX/share/systemroms/fmpac.rom",
+        "optional": true
       },
       {
         "md5": "42af93619160ef2116416f74a6cb12f2",
-        "file": "bios/openMSX/share/systemroms/yrw801.rom"
+        "file": "bios/openMSX/share/systemroms/yrw801.rom",
+        "optional": true
       }
     ]
   },
@@ -1393,48 +2573,49 @@
     "name": "MSX2+",
     "biosFiles": [
       {
-        "md5": "847cc025ffae665487940ff2639540e5",
-        "file": "bios/MSX2P.ROM"
-      },
-      {
-        "md5": "7c8243c71d8f143b2531f01afa6a05dc",
-        "file": "bios/MSX2PEXT.ROM"
-      },
-      {
         "md5": "c5c26c3e8bc6c485424818057f0507b9",
-        "file": "bios/openMSX/share/systemroms/fs-a1wsx_basic-bios2p.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_basic-bios2p.rom",
+        "optional": true
       },
       {
         "md5": "00aa02b6077de40a0b51d71a3c3e1d5f",
-        "file": "bios/openMSX/share/systemroms/fs-a1wsx_disk.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_disk.rom",
+        "optional": true
       },
       {
         "md5": "fa8e7d4b999af058fe2864a5f2e014ec",
-        "file": "bios/openMSX/share/systemroms/fs-a1wsx_firmware.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_firmware.rom",
+        "optional": true
       },
       {
         "md5": "0c40e7db1c1fcc2405e4d0cdd215adb4",
-        "file": "bios/openMSX/share/systemroms/fs-a1wsx_fmbasic.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_fmbasic.rom",
+        "optional": true
       },
       {
         "md5": "9dfdebfaa6b547222a40aab8bb2e29f8",
-        "file": "bios/openMSX/share/systemroms/fs-a1wsx_kanjibasic.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_kanjibasic.rom",
+        "optional": true
       },
       {
         "md5": "acf53887c2d2783dc059a9b442c86b90",
-        "file": "bios/openMSX/share/systemroms/fs-a1wsx_kanjifont.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_kanjifont.rom",
+        "optional": true
       },
       {
         "md5": "7c8243c71d8f143b2531f01afa6a05dc",
-        "file": "bios/openMSX/share/systemroms/fs-a1wsx_msx2psub.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_msx2psub.rom",
+        "optional": true
       },
       {
         "md5": "6f69cc8b5ed761b03afd78000dfb0e19",
-        "file": "bios/openMSX/share/systemroms/fmpac.rom"
+        "file": "bios/openMSX/share/systemroms/fmpac.rom",
+        "optional": true
       },
       {
         "md5": "42af93619160ef2116416f74a6cb12f2",
-        "file": "bios/openMSX/share/systemroms/yrw801.rom"
+        "file": "bios/openMSX/share/systemroms/yrw801.rom",
+        "optional": true
       }
     ]
   },
@@ -1444,19 +2625,58 @@
     "biosFiles": [
       {
         "md5": "af17a344bcc177b97a4888c4c559f3ae",
-        "file": "bios/openMSX/share/systemroms/fs-a1gt_firmware.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1gt_firmware.rom",
+        "optional": true
       },
       {
         "md5": "acf53887c2d2783dc059a9b442c86b90",
-        "file": "bios/openMSX/share/systemroms/fs-a1gt_kanjifont.rom"
+        "file": "bios/openMSX/share/systemroms/fs-a1gt_kanjifont.rom",
+        "optional": true
+      },
+      {
+        "md5": "c5c26c3e8bc6c485424818057f0507b9",
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_basic-bios2p.rom",
+        "optional": true
+      },
+      {
+        "md5": "00aa02b6077de40a0b51d71a3c3e1d5f",
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_disk.rom",
+        "optional": true
+      },
+      {
+        "md5": "fa8e7d4b999af058fe2864a5f2e014ec",
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_firmware.rom",
+        "optional": true
+      },
+      {
+        "md5": "0c40e7db1c1fcc2405e4d0cdd215adb4",
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_fmbasic.rom",
+        "optional": true
+      },
+      {
+        "md5": "9dfdebfaa6b547222a40aab8bb2e29f8",
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_kanjibasic.rom",
+        "optional": true
+      },
+      {
+        "md5": "acf53887c2d2783dc059a9b442c86b90",
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_kanjifont.rom",
+        "optional": true
+      },
+      {
+        "md5": "7c8243c71d8f143b2531f01afa6a05dc",
+        "file": "bios/openMSX/share/systemroms/fs-a1wsx_msx2psub.rom",
+        "optional": true
       },
       {
         "md5": "6f69cc8b5ed761b03afd78000dfb0e19",
-        "file": "bios/openMSX/share/systemroms/fmpac.rom"
+        "file": "bios/openMSX/share/systemroms/fmpac.rom",
+        "optional": true
       },
       {
         "md5": "42af93619160ef2116416f74a6cb12f2",
-        "file": "bios/openMSX/share/systemroms/yrw801.rom"
+        "file": "bios/openMSX/share/systemroms/yrw801.rom",
+        "optional": true
       }
     ]
   },
@@ -1470,11 +2690,13 @@
       },
       {
         "md5": "37c36e4286d36892a9fc70eafe4104be",
-        "file": "bios/Mupen64plus/IPL_USA.n64"
+        "file": "bios/Mupen64plus/IPL_USA.n64",
+        "optional": true
       },
       {
         "md5": "aad37b1492886b892f1821f37fd3ae34",
-        "file": "bios/Mupen64plus/IPL_DEV.n64"
+        "file": "bios/Mupen64plus/IPL_DEV.n64",
+        "optional": true
       }
     ]
   },
@@ -1484,11 +2706,24 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/pcsx2/bios/r27v1602f.7d"
+        "file": "bios/pcsx2/bios/r27v1602f.8g",
+        "group": "namco2x6"
       },
       {
         "md5": "",
-        "file": "bios/pcsx2/bios/r27v1602f.8g"
+        "file": "bios/pcsx2/bios/r27v1602f.7d",
+        "group": "namco2x6"
+      }
+    ]
+  },
+
+  "namco3xx": {
+    "name": "Namco 357/369",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/PS3UPDAT.PUP",
+        "optional": true
       }
     ]
   },
@@ -1499,6 +2734,26 @@
       {
         "md5": "",
         "file": "bios/dc/naomi.zip"
+      },
+      {
+        "md5": "",
+        "file": "bios/dc/airlbios.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dc/f355bios.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dc/f355dlx.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dc/hod2bios.zip",
+        "optional": true
       }
     ]
   },
@@ -1518,27 +2773,38 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/firmware.bin"
+        "file": "bios/firmware.bin",
+        "optional": true
       },
       {
         "md5": "df692a80a5b1bc90728bc3dfc76cd948",
-        "file": "bios/bios7.bin"
+        "file": "bios/bios7.bin",
+        "optional": true
       },
       {
         "md5": "a392174eb3e572fed6447e956bde4b25",
-        "file": "bios/bios9.bin"
+        "file": "bios/bios9.bin",
+        "optional": true
       },
       {
         "md5": "23031f25602a52c2df32c39554b0c55e",
-        "file": "bios/dsi_bios9.bin"
+        "file": "bios/dsi_bios9.bin",
+        "optional": true
       },
       {
         "md5": "322ceeafb77b0cc96a1fcc6271e0e0ae",
-        "file": "bios/dsi_bios7.bin"
+        "file": "bios/dsi_bios7.bin",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/dsi_firmware.bin"
+        "file": "bios/dsi_firmware.bin",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dsi_nand.bin",
+        "optional": true
       },
       {
         "md5": "df692a80a5b1bc90728bc3dfc76cd948",
@@ -1551,16 +2817,49 @@
     ]
   },
 
+  "ndsmultiplayer": {
+    "name": "Nintendo DS Multiplayer",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/firmware.bin",
+        "optional": true
+      },
+      {
+        "md5": "df692a80a5b1bc90728bc3dfc76cd948",
+        "file": "bios/bios7.bin",
+        "optional": true
+      },
+      {
+        "md5": "a392174eb3e572fed6447e956bde4b25",
+        "file": "bios/bios9.bin",
+        "optional": true
+      }
+    ]
+  },
+
   "neogeo": {
     "name": "NeoGeo",
     "biosFiles": [
       {
         "md5": "00dad01abdbf8ea9e79ad2fe11bdb182",
-        "file": "bios/neogeo.zip"
+        "file": "bios/neogeo.zip",
+        "group": "neogeo"
+      },
+      {
+        "md5": "",
+        "file": "roms/neogeo/neogeo.zip",
+        "group": "neogeo"
+      },
+      {
+        "md5": "ad9585c72130c56f04ae26aae87c289d",
+        "file": "bios/aes.zip",
+        "optional": true
       },
       {
         "md5": "0e369df30a70e45547cef9e4078dc511",
-        "file": "bios/irrmaze.zip"
+        "file": "bios/irrmaze.zip",
+        "optional": true
       }
     ]
   },
@@ -1570,7 +2869,7 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/neogeo.zip"
+        "file": "bios/hng64.zip"
       }
     ]
   },
@@ -1580,55 +2879,68 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/neogeo.zip"
+        "file": "bios/neocd/neocd_f.rom",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/neocd_sf.rom",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/neocd_t.rom",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/neocd_st.rom",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/neocd_z.rom",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/neocd_sz.rom",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/front-sp1.bin",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/top-sp1.bin",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/neocd.bin",
+        "group": "neocd"
+      },
+      {
+        "md5": "",
+        "file": "bios/neocd/uni-bioscd.rom",
+        "group": "neocd"
       },
       {
         "md5": "b31a246b69493c35194fe0bac120dc37",
-        "file": "bios/neocdz.zip"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/neocd_f.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/neocd_sf.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/neocd_t.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/neocd_st.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/neocd_z.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/neocd_sz.rom"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/front-sp1.bin"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/top-sp1.bin"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/neocd.bin"
-      },
-      {
-        "md5": "",
-        "file": "bios/neocd/uni-bioscd.rom"
+        "file": "bios/neocdz.zip",
+        "optional": true
       },
       {
         "md5": "006a881532f2caffc3fe9fb5593f2ed5",
-        "file": "bios/neocd.zip"
+        "file": "bios/neocd.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/neogeo.zip",
+        "optional": true
       }
     ]
   },
@@ -1639,6 +2951,41 @@
       {
         "md5": "64a95a4a884cf4cc15a566b856603193",
         "file": "bios/eka2l1/data/roms/NEM-4/SYM.ROM"
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RH-29/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-84/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-320/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-409/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-588/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RAE-6/SYM.ROM",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/eka2l1/data/roms/RM-707/SYM.ROM",
+        "optional": true
       }
     ]
   },
@@ -1647,8 +2994,9 @@
     "name": "Neo Geo Pocket",
     "biosFiles": [
       {
-        "md5": "",
-        "file": "bios/[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
+        "md5": "d87d876c4391935c9d48ef352a3ff02d",
+        "file": "bios/[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp",
+        "optional": true
       }
     ]
   },
@@ -1657,8 +3005,9 @@
     "name": "Neo Geo Pocket Color",
     "biosFiles": [
       {
-        "md5": "",
-        "file": "bios/[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp"
+        "md5": "3655aacebb43a963607d4cf821fc1301",
+        "file": "bios/[BIOS] SNK Neo Geo Pocket Color (Japan, Europe) (En,Ja).ngp",
+        "optional": true
       }
     ]
   },
@@ -1745,22 +3094,32 @@
     ]
   },
 
-  "pcengine": {
-    "name": "PC Engine",
-    "biosFiles": [
-      {
-        "md5": "38179df8f4ac870017db21ebcbf53114",
-        "file": "bios/syscard3.pce"
-      }
-    ]
-  },
-
   "pcenginecd": {
     "name": "PC Engine CD",
     "biosFiles": [
       {
         "md5": "38179df8f4ac870017db21ebcbf53114",
         "file": "bios/syscard3.pce"
+      },
+      {
+        "md5": "",
+        "file": "bios/syscard1.pce",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/syscard2.pce",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/pce_scdsys.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/gexpress.pce",
+        "optional": true
       }
     ]
   },
@@ -1774,7 +3133,8 @@
       },
       {
         "md5": "",
-        "file": "bios/fx-scsi.rom"
+        "file": "bios/fx-scsi.rom",
+        "optional": true
       }
     ]
   },
@@ -1798,7 +3158,8 @@
     "biosFiles": [
       {
         "md5": "1e4fb124a3a886865acb574f388c803d",
-        "file": "bios/bios.min"
+        "file": "bios/bios.min",
+        "optional": true
       }
     ]
   },
@@ -1859,32 +3220,135 @@
     ]
   },
 
+  "ps3": {
+    "name": "Playstation 3",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/PS3UPDAT.PUP",
+        "optional": true
+      }
+    ]
+  },
+
+  "psvita": {
+    "name": "PlayStation Vita",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/vita3k/PSP2UPDAT.PUP",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/vita3k/PSP2UPDAT_FONT.PUP",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/vita3k/PSP2UPDAT_PREINST.PUP",
+        "optional": true
+      }
+    ]
+  },
+
   "psx": {
-    "name": "PSX",
+    "name": "Playstation",
     "biosFiles": [
       {
         "md5": "c53ca5908936d412331790f4426c6c33",
-        "file": "bios/psxonpsp660.bin"
+        "file": "bios/psxonpsp660.bin",
+        "group": "psx"
       },
       {
-        "md5": "490f666e1afb15b7362b406ed1cea246",
-        "file": "bios/scph5501.bin"
+        "md5": "81bbe60ba7a3d1cea1d48c14cbcc647b",
+        "file": "bios/ps1_rom.bin",
+        "group": "psx"
       },
       {
         "md5": "8dd7d5296a650fac7319bce665a6a53c",
-        "file": "bios/scph5500.bin"
+        "file": "bios/scph5500.bin",
+        "group": "psx"
+      },
+      {
+        "md5": "490f666e1afb15b7362b406ed1cea246",
+        "file": "bios/scph5501.bin",
+        "group": "psx"
       },
       {
         "md5": "32736f17079d0b2b7024407c39bd3050",
-        "file": "bios/scph5502.bin"
+        "file": "bios/scph5502.bin",
+        "group": "psx"
       },
       {
         "md5": "81328b966e6dcf7ea1e32e55e1c104bb",
         "file": "bios/scph5903.bin"
+      }
+    ]
+  },
+
+  "psxarcade": {
+    "name": "PSX Arcade",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/coh1000c.zip",
+        "optional": true
       },
       {
-        "md5": "81bbe60ba7a3d1cea1d48c14cbcc647b",
-        "file": "bios/ps1_rom.bin"
+        "md5": "",
+        "file": "bios/coh3002c.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh1000t.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh1002m.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh1001l.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh1002e.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh1002v.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh1000a.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh1000w.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/coh3002t.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/konamigv.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/sys573.zip",
+        "optional": true
       }
     ]
   },
@@ -1914,27 +3378,33 @@
     "biosFiles": [
       {
         "md5": "85ec9ca47d8f6807718151cbcca8b964",
-        "file": "bios/sega_101.bin"
+        "file": "bios/sega_101.bin",
+        "group": "saturn"
       },
       {
         "md5": "3240872c70984b6cbfda1586cab68dbe",
-        "file": "bios/mpr-17933.bin"
+        "file": "bios/mpr-17933.bin",
+        "group": "saturn"
+      },
+      {
+        "md5": "af5828fdff51384f99b3c4926be27762",
+        "file": "bios/saturn_bios.bin",
+        "group": "saturn"
       },
       {
         "md5": "255113ba943c92a54facd25a10fd780c",
-        "file": "bios/mpr-18811-mx.ic1"
+        "file": "bios/mpr-18811-mx.ic1",
+        "optional": true
       },
       {
         "md5": "1cd19988d1d72a3e7caa0b73234c96b4",
-        "file": "bios/mpr-19367-mx.ic1"
+        "file": "bios/mpr-19367-mx.ic1",
+        "optional": true
       },
       {
-        "md5": "af5828fdff51384f99b3c4926be27762",
-        "file": "bios/saturn_bios.bin"
-      },
-      {
-        "md5": "af5828fdff51384f99b3c4926be27762",
-        "file": "bios/kronos/saturn_bios.bin"
+        "md5": "",
+        "file": "bios/mpeg_card.bin",
+        "optional": true
       },
       {
         "md5": "74570fed4d44b2682b560c8cd44b8b6a",
@@ -1956,15 +3426,13 @@
     "biosFiles": [
       {
         "md5": "5626206284b22c2734f3e9efefcd2675",
-        "file": "bios/scummvm/extra/MT32_CONTROL.ROM"
+        "file": "bios/scummvm/extra/MT32_CONTROL.ROM",
+        "optional": true
       },
       {
         "md5": "89e42e386e82e0cacb4a2704a03706ca",
-        "file": "bios/scummvm/extra/MT32_PCM.ROM"
-      },
-      {
-        "md5": "c5233e4594f9b7bc4f773ae6ba5aa87d",
-        "file": "bios/system/MT32_CONTROL.ROM"
+        "file": "bios/scummvm/extra/MT32_PCM.ROM",
+        "optional": true
       }
     ]
   },
@@ -1973,16 +3441,18 @@
     "name": "Super Cassette Vision",
     "biosFiles": [
       {
-        "md5": "",
-        "file": "bios/scv.zip"
-      },
-      {
         "md5": "635a978fd40db9a18ee44eff449fc126",
         "file": "bios/upd7801g.s01"
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/scv.xml"
+        "file": "bios/scv.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/scv.xml",
+        "optional": true
       }
     ]
   },
@@ -1991,34 +3461,92 @@
     "name": "Sega 32X",
     "biosFiles": [
       {
-        "md5": "",
-        "file": "bios/32X_G_BIOS.BIN"
+        "md5": "6a5433f6a132a2b683635819a6dcf085",
+        "file": "bios/32X_G_BIOS.BIN",
+        "optional": true
       },
       {
-        "md5": "",
-        "file": "bios/32X_M_BIOS.BIN"
+        "md5": "f88354ec482be09aeccd76a97bb75868",
+        "file": "bios/32X_M_BIOS.BIN",
+        "optional": true
       },
       {
-        "md5": "",
-        "file": "bios/32X_S_BIOS.BIN"
+        "md5": "7f041b6a55cd7423a6c08a219335269e",
+        "file": "bios/32X_S_BIOS.BIN",
+        "optional": true
       }
     ]
   },
 
   "megacd": {
-    "name": "Sega CD",
+    "name": "Mega-CD",
     "biosFiles": [
       {
         "md5": "e66fa1dc5820d254611fdcdba0662372",
-        "file": "bios/bios_CD_E.bin"
+        "file": "bios/bios_CD_E.bin",
+        "group": "megacdbios"
       },
       {
         "md5": "854b9150240a198070150e4566ae1290",
-        "file": "bios/bios_CD_U.bin"
+        "file": "bios/bios_CD_U.bin",
+        "group": "megacdbios"
       },
       {
         "md5": "278a9397d192149e84e820ac621a8edd",
-        "file": "bios/bios_CD_J.bin"
+        "file": "bios/bios_CD_J.bin",
+        "group": "megacdbios"
+      }
+    ]
+  },
+
+  "megadrive": {
+    "name": "MegaDrive",
+    "biosFiles": [
+      {
+        "md5": "45e298905a08f9cfb38fd504cd6dbc84",
+        "file": "bios/bios_MD.bin",
+        "optional": true
+      },
+      {
+        "md5": "4ea493ea4e9f6c9ebfccbdb15110367e",
+        "file": "bios/sk.bin",
+        "optional": true
+      },
+      {
+        "md5": "b4e76e416b887f4e7413ba76fa735f16",
+        "file": "bios/sk2chip.bin",
+        "optional": true
+      },
+      {
+        "md5": "a0028b3043f9d59ceeb03da5b073b30d",
+        "file": "bios/areplay.bin",
+        "optional": true
+      },
+      {
+        "md5": "e8af7fe115a75c849f6aab3701e7799b",
+        "file": "bios/ggenie.bin",
+        "optional": true
+      }
+    ]
+  },
+
+  "megadrive-msu": {
+    "name": "MSU-MD",
+    "biosFiles": [
+      {
+        "md5": "854b9150240a198070150e4566ae1290",
+        "file": "bios/bios_CD_U.bin",
+        "group": "megacdbios"
+      },
+      {
+        "md5": "e66fa1dc5820d254611fdcdba0662372",
+        "file": "bios/bios_CD_E.bin",
+        "group": "megacdbios"
+      },
+      {
+        "md5": "278a9397d192149e84e820ac621a8edd",
+        "file": "bios/bios_CD_J.bin",
+        "group": "megacdbios"
       }
     ]
   },
@@ -2028,7 +3556,22 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/kronos/stvbios.zip"
+        "file": "bios/stvbios.zip"
+      },
+      {
+        "md5": "",
+        "file": "bios/epr-20091.ic8",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/epr-17952a.ic8",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/epr-17954a.ic8",
+        "optional": true
       }
     ]
   },
@@ -2038,19 +3581,87 @@
     "biosFiles": [
       {
         "md5": "d574d4f9c12f305074798f54c091a8b4",
-        "file": "bios/sgb_boot.bin"
+        "file": "bios/sgb_boot.bin",
+        "optional": true
       },
       {
         "md5": "e0430bca9925fb9882148fd2dc2418c1",
-        "file": "bios/sgb2_boot.bin"
+        "file": "bios/sgb2_boot.bin",
+        "optional": true
       },
       {
         "md5": "b15ddb15721c657d82c5bab6db982ee9",
-        "file": "bios/SGB1.sfc"
+        "file": "bios/SGB1.sfc",
+        "optional": true
       },
       {
         "md5": "8ecd73eb4edf7ed7e81aef1be80031d5",
-        "file": "bios/SGB2.sfc"
+        "file": "bios/SGB2.sfc",
+        "optional": true
+      }
+    ]
+  },
+
+  "snes": {
+    "name": "Super Nintendo",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/dsp1.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dsp1b.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dsp2.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dsp3.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/dsp4.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/st010.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/st011.rom",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/st018.rom",
+        "optional": true
+      },
+      {
+        "md5": "037ac4296b6b6a5c47c440188d3c72e3",
+        "file": "bios/cx4.data.rom"
+      }
+    ]
+  },
+
+  "studio2": {
+    "name": "Studio II",
+    "biosFiles": [
+      {
+        "md5": "",
+        "file": "bios/studio2.zip"
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/studio2.xml"
       }
     ]
   },
@@ -2061,16 +3672,6 @@
       {
         "md5": "d3a44ba7d42a74d3ac58cb9c14c6a5ca",
         "file": "bios/STBIOS.bin"
-      }
-    ]
-  },
-
-  "supergrafx": {
-    "name": "Supergrafx",
-    "biosFiles": [
-      {
-        "md5": "38179df8f4ac870017db21ebcbf53114",
-        "file": "bios/syscard3.pce"
       }
     ]
   },
@@ -2116,7 +3717,8 @@
     "biosFiles": [
       {
         "md5": "",
-        "file": "bios/triforce/segaboot.gcm"
+        "file": "bios/triforce/segaboot.gcm",
+        "optional": true
       },
       {
         "md5": "d063803adcced52217989bd825d69eb8",
@@ -2199,10 +3801,21 @@
       {
         "md5": "",
         "file": "bios/mame/hash/vsmilem_cart.xml"
-      },
+      }
+    ]
+  },
+
+  "wiiu": {
+    "name": "Wii U",
+    "biosFiles": [
       {
         "md5": "",
-        "file": "bios/mame/hash/vsmileb_cart.xml"
+        "file": "bios/cemu/keys.txt",
+        "optional": true
+      },
+      {
+        "md5": "4812e96097b7fc1bdd7b40366208b7a7",
+        "file": "bios/sysdata/keys.txt"
       }
     ]
   },
@@ -2216,7 +3829,8 @@
       },
       {
         "md5": "56c28adcf1f3a2f87cf3d57c378013f5",
-        "file": "bios/xmil/iplrom.x1t"
+        "file": "bios/xmil/IPLROM.X1T",
+        "optional": true
       }
     ]
   },
@@ -2245,6 +3859,16 @@
       {
         "md5": "39cee882148a87f93cb440b99dde3ceb",
         "file": "bios/Complex_4627.bin"
+      },
+      {
+        "md5": "",
+        "file": "bios/Cerbios.bin",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/Complex_4627v1.03.bin",
+        "optional": true
       }
     ]
   },
@@ -2253,12 +3877,29 @@
     "name": "Atari XEGS",
     "biosFiles": [
       {
-        "md5": "",
-        "file": "bios/xegs.zip"
+        "md5": "06daac977823773a3eea3422fd26a703",
+        "file": "bios/ATARIXL.ROM",
+        "optional": true
+      },
+      {
+        "md5": "b7a2a04677d34f069eeb643d5238bf86",
+        "file": "bios/BB01R4_OS.ROM",
+        "optional": true
+      },
+      {
+        "md5": "d7eb37aec6960cba36bc500e0e5d00bc",
+        "file": "bios/XEGAME.ROM",
+        "optional": true
       },
       {
         "md5": "",
-        "file": "bios/mame/hash/xegs.xml"
+        "file": "bios/xegs.zip",
+        "optional": true
+      },
+      {
+        "md5": "",
+        "file": "bios/mame/hash/xegs.xml",
+        "optional": true
       }
     ]
   }

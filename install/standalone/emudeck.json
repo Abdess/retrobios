@@ -1867,46 +1867,22 @@
         "seeprom.bin",
         "d08ffcf19945b63c7baf35d9965a9cd6bf61332b"
       ],
-      {
-        "dest": "mlc01/sys/title/0005001b/10042400/content/CafeCn.ttf",
-        "sha1": "23abcb52bc8bd580e9f58556d220f541dccafd15",
-        "sha256": "cd04bff116e410be438da7621bff1de9e8644aa46c254bd2656b42258bac67df",
-        "size": 13110604,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10042400/content/CafeCn.ttf",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10042400/content/CafeKr.ttf",
-        "sha1": "3fcb923bec89c240c7d1bc206cc8bca0f8661222",
-        "sha256": "cb7c685444154b8c90ae832f1bce144d01b2c0462d29eb51b8bff291ffdd6c81",
-        "size": 2260660,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10042400/content/CafeKr.ttf",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10042400/content/CafeStd.ttf",
-        "sha1": "607a826ebb99f279243a09219b1b8fc3495bf7e4",
-        "sha256": "39590968f7386d0b4541f3cee978c7c359cbbdc6a28f4dc60a2d2e0a8bfc1c42",
-        "size": 2442464,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10042400/content/CafeStd.ttf",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10042400/content/CafeTw.ttf",
-        "sha1": "365dde080f9db06326ab3ec982131deeedd6d44f",
-        "sha256": "8c1b825c12b535434226e4939f4b9a37f02f8a4c2ccf78f564dee2697ed7fd55",
-        "size": 8229724,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10042400/content/CafeTw.ttf",
-        "cores": [
-          "cemu"
-        ]
-      },
+      [
+        "mlc01/sys/title/0005001b/10042400/content/CafeCn.ttf",
+        "23abcb52bc8bd580e9f58556d220f541dccafd15"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10042400/content/CafeKr.ttf",
+        "3fcb923bec89c240c7d1bc206cc8bca0f8661222"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10042400/content/CafeStd.ttf",
+        "607a826ebb99f279243a09219b1b8fc3495bf7e4"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10042400/content/CafeTw.ttf",
+        "365dde080f9db06326ab3ec982131deeedd6d44f"
+      ],
       [
         "shareddata.bin",
         "cd34a0ee9b7a8cbb9c9eae34739704a9dd4dd413"
@@ -1927,510 +1903,210 @@
         "cafeLibs/erreula.rpl",
         "8c04ae8fea6e6d7431d9be8599377eca2dd690da"
       ],
-      {
-        "dest": "mlc01/sys/title/0005001b/1004f000/content/00/swkbd/swkbd.pack",
-        "sha1": "2cbbd11f0472e861a57465b6fff8cf354aa53594",
-        "sha256": "8cae762c18b9d9b78aee2d53bd21a9203fdf0f931275209c7772ba25a64bc73b",
-        "size": 1907900,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/1004f000/content/00/swkbd/swkbd.pack",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10051000/content/00/erreula/erreula.pack",
-        "sha1": "ad8dd4132adee5d29ea8ea54867bcaf2cecb805f",
-        "sha256": "a6ef51b567abe7b680fd6c14b69e8f41612a7071f16692e7a70f66e49987c2fe",
-        "size": 1252759,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10051000/content/00/erreula/erreula.pack",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_CERT.der",
-        "sha1": "b5cb90503a555c55d59374829b4202bd44d8839b",
-        "sha256": "d0aa8c90d74c0aaa611c214f7d5b222d5655bac9683e74a3d363b57359636234",
-        "size": 1224,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_CERT.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_RSA_KEY.aes",
-        "sha1": "016ccf923cfa5f4c57b06be749e3cc67d9435372",
-        "sha256": "ff43574255c91a3e5963f181a328575747e9a8c30265d05fefbfe6301acdfe00",
-        "size": 1200,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_RSA_KEY.aes",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_CERT.der",
-        "sha1": "7e6b6092d4142418a80c1066f54f56e891a8dce8",
-        "sha256": "ec86e29a9323d153b65bbb3e381e36d544368f767e908ead8ab806c1aea2b8a2",
-        "size": 1226,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_CERT.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_RSA_KEY.aes",
-        "sha1": "47f5231553e47ce1bf2714c19e2e46ea80466770",
-        "sha256": "80453f5bd7d5ddcb06fe4c9541e9bd72712d555dee7d1b5aaf6c73583e101099",
-        "size": 1200,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_RSA_KEY.aes",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_CERT.der",
-        "sha1": "00b319fd37195e15f481c1880f0648e2ea5d3e21",
-        "sha256": "0691f15f8e272f0a42660710c55f1156497f7db4347ef1b3e2335053ba444c9e",
-        "size": 1224,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_CERT.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_RSA_KEY.aes",
-        "sha1": "f7d2f8daef1f5d1428cbb1e88dc8a006585fa1ce",
-        "sha256": "186183469ff5ee055c27dab6173f213b2b85617835de0f64849c26691ebd112b",
-        "size": 1200,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_RSA_KEY.aes",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_CERT.der",
-        "sha1": "dbfb19775297b8051bab2b8e18440a41345840bf",
-        "sha256": "85355cceccacfdd68d50b82e6be179678c3c1600875b82c9590bdcddf9307a81",
-        "size": 1223,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_CERT.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_RSA_KEY.aes",
-        "sha1": "b7de80b42ba2bed6272e9e73279c9972868cdaa8",
-        "sha256": "1a18db63be5008a1ab6457a255618f4e4052961fec233e3b56a883eb999692ed",
-        "size": 1200,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_RSA_KEY.aes",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_CERT.der",
-        "sha1": "fedcda522b1b5aae79fe6942997fe313648f6a8b",
-        "sha256": "f61ab592635b195e2b77f4d99a17b6c5ee3590dbb4b5721ede9b8c5a1851c2bd",
-        "size": 1223,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_CERT.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_RSA_KEY.aes",
-        "sha1": "2f2371527a6ec3d517f17320a77f0fbe349b70d0",
-        "sha256": "5982eb573663b7e631d347860767b0e45af845dd75eb5f05f5d5b0240aaa1276",
-        "size": 1200,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_RSA_KEY.aes",
-        "cores": [
-          "cemu"
-        ]
-      },
+      [
+        "mlc01/sys/title/0005001b/1004f000/content/00/swkbd/swkbd.pack",
+        "2cbbd11f0472e861a57465b6fff8cf354aa53594"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10051000/content/00/erreula/erreula.pack",
+        "ad8dd4132adee5d29ea8ea54867bcaf2cecb805f"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_CERT.der",
+        "b5cb90503a555c55d59374829b4202bd44d8839b"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_COMMON_1_RSA_KEY.aes",
+        "016ccf923cfa5f4c57b06be749e3cc67d9435372"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_CERT.der",
+        "7e6b6092d4142418a80c1066f54f56e891a8dce8"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_ACCOUNT_1_RSA_KEY.aes",
+        "47f5231553e47ce1bf2714c19e2e46ea80466770"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_CERT.der",
+        "00b319fd37195e15f481c1880f0648e2ea5d3e21"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_OLIVE_1_RSA_KEY.aes",
+        "f7d2f8daef1f5d1428cbb1e88dc8a006585fa1ce"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_CERT.der",
+        "dbfb19775297b8051bab2b8e18440a41345840bf"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_VINO_1_RSA_KEY.aes",
+        "b7de80b42ba2bed6272e9e73279c9972868cdaa8"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_CERT.der",
+        "fedcda522b1b5aae79fe6942997fe313648f6a8b"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/ccerts/WIIU_WOOD_1_RSA_KEY.aes",
+        "2f2371527a6ec3d517f17320a77f0fbe349b70d0"
+      ],
       [
         "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA.der",
         "b5229455dd26c1f53c73060e9089b391389e1f75"
       ],
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G2.der",
-        "sha1": "c60b2a5cc90f0630cca33040df6b3378239f3bfa",
-        "sha256": "f9dcd0e7f77d21ce249b2e5170ab9da22797a7030cc5601eefaac8819f9e824a",
-        "size": 1173,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G2.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G3.der",
-        "sha1": "68a07705ccc7a408416e0ed7ad65f2ec3fea9862",
-        "sha256": "220a4fba273a033c0edd7ae0993b3737215fc05ff972fcb5472aab6dbece6409",
-        "size": 1060,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G3.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA.der",
-        "sha1": "aa8ef66ae0f807edb841c889ee3666a259a28ccc",
-        "sha256": "2e36d30b961c0c520b5e2aface40a18083225207323cd6759a8bb70cac5eb5d3",
-        "size": 924,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G2.der",
-        "sha1": "039de5373ac65e1aee898d54e7563576ebbe549b",
-        "sha256": "c3c94083c1bb9d4f008812902f2029a13185b13f2345a75fe339cd34f5f6d72c",
-        "size": 1200,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G2.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G3.der",
-        "sha1": "fab56c4cc7cff5071d40b6b0073861d290ca2a1a",
-        "sha256": "58054caa85da74b2b9f3407b17bb8428040e46a9159a1afb9f58cadac27642c0",
-        "size": 1200,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G3.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/BALTIMORE_CYBERTRUST_ROOT_CA.der",
-        "sha1": "d4de20d05e66fc53fe1a50882c78db2852cae474",
-        "sha256": "16af57a9f676b0ab126095aa5ebadef22ab31119d644ac95cd4b93dbf3f26aeb",
-        "size": 891,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/BALTIMORE_CYBERTRUST_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/CYBERTRUST_GLOBAL_ROOT_CA.der",
-        "sha1": "5f43e5b1bff8788cac1cc7ca4a9ac6222bcc34c6",
-        "sha256": "960adf0063e96356750c2965dd0a0867da0b9cbd6e77714aeafb2349ab393da3",
-        "size": 933,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/CYBERTRUST_GLOBAL_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/VERIZON_GLOBAL_ROOT_CA.der",
-        "sha1": "912198eef23dcac40939312fee97dd560bae49b1",
-        "sha256": "68ad50909b04363c605ef13581a939ff2c96372e3f12325b0a6861e1d59f6603",
-        "size": 889,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/VERIZON_GLOBAL_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA.der",
-        "sha1": "b1bc968bd4f49d622aa89a81f2150152a41d829c",
-        "sha256": "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99",
-        "size": 889,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R2.der",
-        "sha1": "75e0abb6138512271c04f85fddde38e4b7242efe",
-        "sha256": "ca42dd41745fd0b81eb902362cf9d8bf719da1bd1b1efc946f5b4c99f42c1b9e",
-        "size": 958,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R2.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R3.der",
-        "sha1": "d69b561148f01c77c54578c10926df5b856976ad",
-        "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
-        "size": 867,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R3.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G3.der",
-        "sha1": "132d0d45534b6997cdb2d5c339e25576609b5cc6",
-        "sha256": "eb04cf5eb1f39afa762f2bb120f296cba520c1b97db1589565b81cb9a17b7244",
-        "size": 1054,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G3.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_UNIVERSAL_ROOT_CA.der",
-        "sha1": "3679ca35668772304d30a5fb873b0fa77bb70d54",
-        "sha256": "2399561127a57125de8cefea610ddf2fa078b5c8067f4e828290bfb860e84b3c",
-        "size": 1213,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_UNIVERSAL_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G5.der",
-        "sha1": "4eb6d578499b1ccf5f581ead56be3d9b6744a5e5",
-        "sha256": "9acfab7e43c8d880d06b262a94deeee4b4659989c3d0caf19baf6405e41ab7df",
-        "size": 1239,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G5.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA_G3.der",
-        "sha1": "f18b538d1be903b6a6f056435b171589caf36bf2",
-        "sha256": "4b03f45807ad70f21bfc2cae71c9fde4604c064cf5ffb686bae5dbaad7fdd34c",
-        "size": 1070,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA_G3.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA.der",
-        "sha1": "91c6d6ee3e8ac86384e548c299295c756c817b81",
-        "sha256": "8d722f81a9c113c0791df136a2966db26c950a971db46b4199f4ea54b78bfb9f",
-        "size": 1060,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA.der",
-        "sha1": "de28f4a4ffe5b92fa3c503d1a349a7f9962a8212",
-        "sha256": "ff856a2d251dcd88d36656f450126798cfabaade40799c722de4d2b5db36a73a",
-        "size": 856,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA2.der",
-        "sha1": "a9e9780814375888f20519b06d2b0d2b6016907d",
-        "sha256": "ca2d82a08677072f8ab6764ff035676cfe3e5e325e012172df3f92096db79b85",
-        "size": 874,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA2.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA.der",
-        "sha1": "323c118e1bf7b8b65254e2e2100dd6029037f096",
-        "sha256": "37d51006c512eaab626421f1ec8c92013fc5f82ae98ee533eb4619b8deb4d06c",
-        "size": 896,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA_G3.der",
-        "sha1": "039eedb80be7a03c6953893b20d2d9323a4c2afd",
-        "sha256": "b478b812250df878635c2aa7ec7d155eaa625ee82916e2cd294361886cd1fbd4",
-        "size": 1026,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA_G3.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/ADDTRUST_EXT_CA_ROOT.der",
-        "sha1": "02faf3e291435468607857694df5e45b68851868",
-        "sha256": "687fa451382278fff0c8b11f8d43d576671c6eb2bceab413fb83d965d06d2ff2",
-        "size": 1082,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/ADDTRUST_EXT_CA_ROOT.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/COMODO_CA.der",
-        "sha1": "ee869387fffd8349ab5ad14322588789a457b012",
-        "sha256": "1a0d20445de5ba1862d19ef880858cbce50102b36e8f0a040c3c69e74522fe6e",
-        "size": 980,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/COMODO_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/UTN_DATACORP_SGC_CA.der",
-        "sha1": "58119f0e128287ea50fdd987456f4f78dcfad6d4",
-        "sha256": "85fb2f91dd12275a0145b636534f84024ad68b69b8ee88684ff711375805b348",
-        "size": 1122,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/UTN_DATACORP_SGC_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/UTN_USERFIRST_HARDWARE_CA.der",
-        "sha1": "0483ed3399ac3608058722edbc5e4600e3bef9d7",
-        "sha256": "6ea54741d004667eed1b4816634aa3a79e6e4b96950f8279dafc8d9bd8812137",
-        "size": 1144,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/UTN_USERFIRST_HARDWARE_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_HIGH_ASSURANCE_EV_ROOT_CA.der",
-        "sha1": "5fb7ee0633e259dbad0c4c9ae6d38f1a61c7dc25",
-        "sha256": "7431e5f4c3c1ce4690774f0b61e05440883ba9a01ed00ba6abd7806ed3b118cf",
-        "size": 969,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_HIGH_ASSURANCE_EV_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA.der",
-        "sha1": "0563b8630d62d75abbc8ab1e4bdfb5a899b24d43",
-        "sha256": "3e9099b5015e8f486c00bcea9d111ee721faba355a89bcf1df69561e3dc6325c",
-        "size": 955,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA.der",
-        "sha1": "a8985d3a65e5e5c4b2d7d66d40c6dd2fb19c5436",
-        "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
-        "size": 947,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/GTE_CYBERTRUST_GLOBAL_ROOT.der",
-        "sha1": "97817950d81c9670cc34d809cf794431367ef474",
-        "sha256": "a53125188d2110aa964b02c7b7c6da3203170894e5fb71fffb6667d5e6810a36",
-        "size": 606,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/GTE_CYBERTRUST_GLOBAL_ROOT.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA.der",
-        "sha1": "a1db6393916f17e4185509400415c70240b0ae6b",
-        "sha256": "a4b6b3996fc2f306b3fd8681bd63413d8c5009cc4fa329c2ccf0e2fa1b140305",
-        "size": 576,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PREMIUM_SERVER_CA.der",
-        "sha1": "627f8d7827656399d27d7f9044c9feb3f33efa9a",
-        "sha256": "ab7036365c7154aa29c2c29f5d4191163b162a2225011357d56d07ffa7bc1f72",
-        "size": 811,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PREMIUM_SERVER_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/EQUIFAX_SECURE_CA.der",
-        "sha1": "d23209ad23d314232174e40d7f9d62139786633a",
-        "sha256": "08297a4047dba23680c731db6e317653ca7848e1bebd3a0b0179a707f92cf178",
-        "size": 804,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/EQUIFAX_SECURE_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_SECURE_SERVER_CA.der",
-        "sha1": "99a69be61afe886b4d2b82007cb854fc317e1539",
-        "sha256": "62f240278c564c4dd8bf7d9d4f6f366ea894d22f5f34d989a983acec2fffed50",
-        "size": 1244,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_SECURE_SERVER_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G2.der",
-        "sha1": "85371ca6e550143dce2803471bde3a09e8f8770f",
-        "sha256": "83ce3c1229688a593d485f81973c0f9195431eda37cc5e36430e79c7a888638b",
-        "size": 774,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G2.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_CA_2048.der",
-        "sha1": "503006091d97d4f5ae39f7cbe7927d7d652d3431",
-        "sha256": "6dc47172e01cbcb0bf62580d895fe2b8ac9ad4f873801e0c10b9c837d21eb177",
-        "size": 1070,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_CA_2048.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA.der",
-        "sha1": "b31eb1b740e36c8402dadc37d44df5d4674952f9",
-        "sha256": "73c176434f1bc6d5adf45b0e76e727287c8de57616c1e6e6141a2b2cbc7d8e4c",
-        "size": 1173,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA_G2.der",
-        "sha1": "8cf427fd790c3ad166068de81e57efbb932272d4",
-        "sha256": "43df5774b03e7fef5fe40d931a7bedf1bb2e6b42738c4e6d3841103d3aa7f339",
-        "size": 1090,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA_G2.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA_G2.der",
-        "sha1": "a14b48d943ee0a0e40904f3ce0a4c09193515d3f",
-        "sha256": "7d05ebb682339f8c9451ee094eebfefa7953a114edb2f44949452fab7d2fc185",
-        "size": 922,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA_G2.der",
-        "cores": [
-          "cemu"
-        ]
-      },
-      {
-        "dest": "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA_G2.der",
-        "sha1": "df3c24f9bfd666761b268073fe06d1cc8d4f82a4",
-        "sha256": "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f",
-        "size": 914,
-        "repo_path": "bios/Nintendo/Wii U/mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA_G2.der",
-        "cores": [
-          "cemu"
-        ]
-      }
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G2.der",
+        "c60b2a5cc90f0630cca33040df6b3378239f3bfa"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CA_G3.der",
+        "68a07705ccc7a408416e0ed7ad65f2ec3fea9862"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA.der",
+        "aa8ef66ae0f807edb841c889ee3666a259a28ccc"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G2.der",
+        "039de5373ac65e1aee898d54e7563576ebbe549b"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/CACERT_NINTENDO_CLASS2_CA_G3.der",
+        "fab56c4cc7cff5071d40b6b0073861d290ca2a1a"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/BALTIMORE_CYBERTRUST_ROOT_CA.der",
+        "d4de20d05e66fc53fe1a50882c78db2852cae474"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/CYBERTRUST_GLOBAL_ROOT_CA.der",
+        "5f43e5b1bff8788cac1cc7ca4a9ac6222bcc34c6"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/VERIZON_GLOBAL_ROOT_CA.der",
+        "912198eef23dcac40939312fee97dd560bae49b1"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA.der",
+        "b1bc968bd4f49d622aa89a81f2150152a41d829c"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R2.der",
+        "75e0abb6138512271c04f85fddde38e4b7242efe"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GLOBALSIGN_ROOT_CA_R3.der",
+        "d69b561148f01c77c54578c10926df5b856976ad"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G3.der",
+        "132d0d45534b6997cdb2d5c339e25576609b5cc6"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_UNIVERSAL_ROOT_CA.der",
+        "3679ca35668772304d30a5fb873b0fa77bb70d54"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G5.der",
+        "4eb6d578499b1ccf5f581ead56be3d9b6744a5e5"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA_G3.der",
+        "f18b538d1be903b6a6f056435b171589caf36bf2"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PRIMARY_ROOT_CA.der",
+        "91c6d6ee3e8ac86384e548c299295c756c817b81"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA.der",
+        "de28f4a4ffe5b92fa3c503d1a349a7f9962a8212"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_GLOBAL_CA2.der",
+        "a9e9780814375888f20519b06d2b0d2b6016907d"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA.der",
+        "323c118e1bf7b8b65254e2e2100dd6029037f096"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GEOTRUST_PRIMARY_CA_G3.der",
+        "039eedb80be7a03c6953893b20d2d9323a4c2afd"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/ADDTRUST_EXT_CA_ROOT.der",
+        "02faf3e291435468607857694df5e45b68851868"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/COMODO_CA.der",
+        "ee869387fffd8349ab5ad14322588789a457b012"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/UTN_DATACORP_SGC_CA.der",
+        "58119f0e128287ea50fdd987456f4f78dcfad6d4"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/UTN_USERFIRST_HARDWARE_CA.der",
+        "0483ed3399ac3608058722edbc5e4600e3bef9d7"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_HIGH_ASSURANCE_EV_ROOT_CA.der",
+        "5fb7ee0633e259dbad0c4c9ae6d38f1a61c7dc25"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA.der",
+        "0563b8630d62d75abbc8ab1e4bdfb5a899b24d43"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA.der",
+        "a8985d3a65e5e5c4b2d7d66d40c6dd2fb19c5436"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/GTE_CYBERTRUST_GLOBAL_ROOT.der",
+        "97817950d81c9670cc34d809cf794431367ef474"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA.der",
+        "a1db6393916f17e4185509400415c70240b0ae6b"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/THAWTE_PREMIUM_SERVER_CA.der",
+        "627f8d7827656399d27d7f9044c9feb3f33efa9a"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/EQUIFAX_SECURE_CA.der",
+        "d23209ad23d314232174e40d7f9d62139786633a"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_SECURE_SERVER_CA.der",
+        "99a69be61afe886b4d2b82007cb854fc317e1539"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/VERISIGN_CLASS3_PUBLIC_PRIMARY_CA_G2.der",
+        "85371ca6e550143dce2803471bde3a09e8f8770f"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_CA_2048.der",
+        "503006091d97d4f5ae39f7cbe7927d7d652d3431"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA.der",
+        "b31eb1b740e36c8402dadc37d44df5d4674952f9"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/ENTRUST_ROOT_CA_G2.der",
+        "8cf427fd790c3ad166068de81e57efbb932272d4"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_ASSURED_ID_ROOT_CA_G2.der",
+        "a14b48d943ee0a0e40904f3ce0a4c09193515d3f"
+      ],
+      [
+        "mlc01/sys/title/0005001b/10054000/content/scerts/DIGICERT_GLOBAL_ROOT_CA_G2.der",
+        "df3c24f9bfd666761b268073fe06d1cc8d4f82a4"
+      ]
     ],
     "citra": [
       [
@@ -9944,7 +9620,7 @@
       ],
       [
         "bios.sms",
-        "c315672807d8ddb8d91443729405c766dd95cae7"
+        "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2"
       ],
       [
         "bios.gg",
@@ -9963,6 +9639,7 @@
         "37027d92e1015b82a7dc5c43e9f1649a961577ab"
       ]
     ],
+    "lavaxemu": [],
     "mame": [
       [
         "neogeo.zip",
@@ -15952,6 +15629,7 @@
       }
     ],
     "model2": [],
+    "mrpemu": [],
     "native32emu": [],
     "nicaiemu": [],
     "panda3ds": [
@@ -16406,6 +16084,560 @@
         "747e36b086aceceb300c72c0d1bbab38e2920e63"
       ]
     ],
+    "pom2": [
+      [
+        "roms/apple2o.rom",
+        "78008be557f643e956a106121bcc182c0fb9ea6d"
+      ],
+      [
+        "roms/apple2.rom",
+        "33a24f5489ba9195b44be77d9afb2252594cb5c7"
+      ],
+      [
+        "roms/apple2p.rom",
+        "57892a4a92982928d24077c1c400fbee94d06dda"
+      ],
+      [
+        "roms/apple2e.rom",
+        "d756eba578a6c5a4807510dfee30ee585c63755e"
+      ],
+      [
+        "roms/apple2e_unenh.rom",
+        "61fa9254628e5bb7236fb474006116d67684d747"
+      ],
+      [
+        "roms/apple2c-32Kv0.rom",
+        "fb0d644aafaff1352d0816bc8494f6c9913809d5"
+      ],
+      [
+        "roms/apple2c-16K.rom",
+        "1a9b8aca5e32bb702ddb7791daddd60a89655729"
+      ],
+      [
+        "roms/3420033a.256",
+        "10767e96cc17bad0970afda3a4146564e6272ba1"
+      ],
+      [
+        "roms/apple2cp.rom",
+        "1a27ae26966bbafd825d08ad1a24742d3e33557c"
+      ],
+      [
+        "roms/apple2_char.rom",
+        "f9d312f128c9557d9d6ac03bfad6c3ddf83e5659"
+      ],
+      [
+        "roms/apple2e_char.rom",
+        "b2b5d87f52693817fc747df087a4aa1ddcdb1f10"
+      ],
+      [
+        "roms/apple2e_char_us_unenh.rom",
+        "58ad0008df72896a18601e090ee0d58155ffa5be"
+      ],
+      {
+        "dest": "roms/apple2e_char_fr.rom",
+        "sha1": "42afb02aab4146f781ac52803a2733adc4da834e",
+        "sha256": "52d8e46b487a617c288caaf12ab7ad6cb81030b6ab92419f9a2e19c43d765566",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_fr.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_frca.rom",
+        "sha1": "4043e0808af8be096660827445e41149d16c5c85",
+        "sha256": "56479cbec4767651c62a4d0f61e6ed103395216f2b86eddba74d85495dd71cc4",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_frca.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_uk.rom",
+        "sha1": "d19c2e2cc12b27d77edc403d5d0701186a4ed988",
+        "sha256": "d55bd5391485cd78c68c71408f09bd088e82a73d179a0a25820067a0c1554acd",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_uk.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_uk_unenh.rom",
+        "sha1": "6ca9767e0f47f642d1caab6ed41b8f58c58bb9eb",
+        "sha256": "f2199fbfb473e98a8c3fb7e7c3312faaf76b4b010b02c655b662e5f87dc997f3",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_uk_unenh.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_de.rom",
+        "sha1": "a7fd75ae8611572b0b4d99ad54562014b879dbbf",
+        "sha256": "b92576b4fa994384501078ff99963b53cfa98eff4bb641eb61649d484a469315",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_de.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_de_improved.rom",
+        "sha1": "12ce44f02bd28c350e2b0723d94ab8d9066f8798",
+        "sha256": "0e32ab131e3932fc61c0a5f0f5509b4c37ab8db6239027f5955d47feba56d39f",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_de_improved.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/342-0274-a.e9",
+        "sha1": "c81c1bbf237e70f8c3e5eef3c8fd5bd9b9f54d1e",
+        "sha256": "d4d29771658372c6ab5d18ff3bdab6b3b2b02b8de30ed6b021efb8a415192432",
+        "size": 8192,
+        "repo_path": "bios/Apple/Apple II/342-0274-a.e9",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_ft_blockascii.rom",
+        "sha1": "f79815457437e50404f4f537d8aabe34bff3a220",
+        "sha256": "c69c8e1eb26923c5df03d3507fdf86c5f768283a924a5fffdd80377cf2339321",
+        "size": 8192,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_ft_blockascii.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_us_mt_iigs.rom",
+        "sha1": "66eca035fd18024fceed4c30c32a4185792cb3ea",
+        "sha256": "097cd3500afe6c15d710d2e96af539a8e5065853986289294aac08ee7a1f070a",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_us_mt_iigs.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/apple2e_char_reactive.rom",
+        "sha1": "02075efbfdb99af48360561323404a921b91a676",
+        "sha256": "49716e2804b119810c22ab668ae37cebadf0cd53bc8911b5f17c4a62a3acb514",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/apple2e_char_reactive.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/Videx Lower Case Chip ROM.bin",
+        "sha1": "447874fe0850c8add3fd5b13fa98f6648fe6f999",
+        "sha256": "6a516bcd96382597af7a498fb1da7547490c830db0f9d22d541fb065b9cd048b",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/Videx Lower Case Chip ROM.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      [
+        "roms/disk2.rom",
+        "d4181c9f046aafc3fb326b381baac809d9e38d16"
+      ],
+      [
+        "roms/diskii_p6.rom",
+        "bc39fbd5b9a8d2287ac5d0a42e639fc4d3c2f9d4"
+      ],
+      [
+        "roms/disk2_13.rom",
+        "afd060e6f35faf3bb0146fa889fc787adf56330a"
+      ],
+      [
+        "roms/diskii_p6_13.rom",
+        "e3d6d1c30653572b49ecc2dc54ce073978411a04"
+      ],
+      {
+        "dest": "roms/cffa20eec02.bin",
+        "sha1": "080ff88f19de22328e162954ee2b51ee65f9d5cd",
+        "sha256": "a08cb25ad80054649ee5fcb620e01ed56f025acb28c753bc28dd187a1d149cab",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/cffa20eec02.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/cffa20ee02.bin",
+        "sha1": "d600692ed9626668233a22a48236af639410cb7b",
+        "sha256": "3d7f6918f9af3828f5a6299299a817df0d354ee62e547bc0238755de66162a88",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/cffa20ee02.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      [
+        "roms/mouse_341-0270-c.bin",
+        "3a9d881a8a8d30f55b9719aceebbcf717f829d6f"
+      ],
+      [
+        "roms/mouse_341-0269.bin",
+        "3a2baa6648efe4456d3ec3721216e57c64f7acfc"
+      ],
+      {
+        "dest": "roms/grappler_plus.bin",
+        "sha1": "829072cc19a58b24d36c2af972abaad6f9ba35d9",
+        "sha256": "9be4dea7722ad8928aee64c2ae708f365a6d66c50a63bff8a3c1a4e7596d44c6",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/grappler_plus.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ae_transwarp_1.4.bin",
+        "sha1": "7b75534e7895e04859a0b1337801c6eeb0cef52a",
+        "sha256": "bcbb1a3bab083b0c2988b502f5e024ff4346fab5dbf09276b32724693bcbd0e9",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/ae_transwarp_1.4.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ssc_341-0065-a.bin",
+        "sha1": "6dab633470c6bc4cb3e81d09fda46597caf8ee57",
+        "sha256": "4fa1323ba31f4bd562486838397b7744257c126806766e360876720daca6e2aa",
+        "size": 2048,
+        "repo_path": "bios/Other/mariani/SSC.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/grappler_eps-1.bin",
+        "sha1": "791ebae64a7fad8f42bdfaec36b9e2d34f12ded8",
+        "sha256": "4cce25c87ba4dd396919ce82f8567894225519c3d9db76c5667760f77054694f",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/grappler_eps-1.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0057.bin",
+        "sha1": "de8aa285dcac88b1cc80ec9128b092833f5174b6",
+        "sha256": "634e91bae5938820da79183984c03aa06075cbd5701d480debcc4f6d70620001",
+        "size": 512,
+        "repo_path": "bios/Apple/Apple II/341-0057.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_v24_60hz.bin",
+        "sha1": "19f69011ed7d2551c39d5c1cac1f5a2defc8f8fb",
+        "sha256": "420da3867e489824f5fc0377c287c48a125296f19e1306df764e8f63bd23b00a",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_v24_60hz.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_v24_50hz.bin",
+        "sha1": "bb653836e84850ce3197f461d4e19355f738cfbf",
+        "sha256": "616f4d9f81a7a4ea0fa918842a05dfb3b503927776d2bfe97e6950b5431b562e",
+        "size": 1024,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_v24_50hz.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_char_normal.bin",
+        "sha1": "410b54f33d13c82e3857f1be906d93a8c5b8d321",
+        "sha256": "ad873ca47e09def4c942177c84809d853231d4774e8d824e1b834d2033b8199c",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_char_normal.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_videoterm_char_inverse.bin",
+        "sha1": "50c3df528109c65491a001ec74e50351a652c1fd",
+        "sha256": "4d03bd0934ab39cb18f22444e0361f91d1984131759c07010398ad5cf84397c0",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/videx_videoterm_char_inverse.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/thunderclock_u9_v1.3.bin",
+        "sha1": "60f434f5325899d7ea257a6e56e6f53eae65146a",
+        "sha256": "ecca793179427fdd193373080bf23e49a95743bd7b5e0b218c747663938b6c03",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/thunderclock_u9_v1.3.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/liron.rom",
+        "sha1": "fa94ecc2aa23f336f7da9e18bc8f4a6cfbb4ea60",
+        "sha256": "42c1ae66c6bec932669239599eb8989a5364752d56fa5c8997bb23d8dfc0b657",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/liron.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0358-A.bin",
+        "sha1": "59c8e8c88bac5c31ada1306b412edfcf5912a720",
+        "sha256": "ce785b913b9fcec6db0fab89b2d94f07fcd07664a822531dcbba3a5ca70ca3bf",
+        "size": 65536,
+        "repo_path": "bios/Apple/Apple II/341-0358-a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/slinky_341-0344a.bin",
+        "sha1": "6e823a1fa40ed37eeddcef23f5df24da2ea1463e",
+        "sha256": "2b9beab16f64cda027ef8f2a048e54f3cb8f8016eafdc98d7be500c6a90ccc9c",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/slinky_341-0344a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0438-a.bin",
+        "sha1": "440c3f84176c7b9f542da0b6ddf4fb13ec326c46",
+        "sha256": "084587835c1d2c92f5708a9745fdd43ba32136fcdb861a12ee7d690de22dc172",
+        "size": 32768,
+        "repo_path": "bios/Apple/Apple II/341-0438-a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/342-0326-a.f12",
+        "sha1": "806a602195c18ffec637c03b6bb3405188b0dc1e",
+        "sha256": "4ae7ff693a486b155a70a8833047b3d4363464dace6760ed64bfb68db233ed4b",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/342-0326-a.f12",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/applicard_v9.bin",
+        "sha1": "71d633be864b6084362e85108a4e600cbe6e44fe",
+        "sha256": "ee9841257e923e1d6be9cd366d2d98d12db9647c9cb1cfe3ce5d631f588cdeca",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/applicard_v9.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_frm_b537.bin",
+        "sha1": "b4acd1775c08ae43996ab4edf6d8e28f4736346b",
+        "sha256": "8c9888dbc0c5dc8d51493e3f192a09415216ccb96d99e9d94ea29c58dec643e0",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_frm_b537.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_chs_7859.bin",
+        "sha1": "3517fa9e7a39573f1cb159b3161d6939dec199ba",
+        "sha256": "d9c3108abb2a21a3807deb992af62c963891f18938f1da945e536f82e4676651",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_chs_7859.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_enh_frm_b5c9.bin",
+        "sha1": "092e3eda4644d4f465809864a7f023ac7d1d1542",
+        "sha256": "cb17d747d3370723df02504f94bcf72aae9ef6d7419dc1e2edeb2cccfedf4024",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_enh_frm_b5c9.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/videx_ultraterm_enh_chs_5604.bin",
+        "sha1": "94ff75199232a9b613585c22f88470f73fb7dd09",
+        "sha256": "cbbfd3d07be729795d2b5a2bcdb1f1daf01af945f2f80430a5666bb7f0fedcd0",
+        "size": 4096,
+        "repo_path": "bios/Apple/Apple II/videx_ultraterm_enh_chs_5604.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ccs7710_03h.u5",
+        "sha1": "6ecfb6b145256d4787a943da8ef267303df562d6",
+        "sha256": "1e303244535c4f00f2c6758ab4c9416414e5228639921a5b1b3277ccea529bf3",
+        "size": 256,
+        "repo_path": "bios/Apple/Apple II/ccs7710_03h.u5",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ccs7710_03l.u6",
+        "sha1": "d0df2aaf0134f8c1b929a4de0036fedc7e7164e2",
+        "sha256": "1af47c6f8c45af30483fd84bae77994583753a0268ca43c2c8f5b45fa4b4a04e",
+        "size": 256,
+        "repo_path": "bios/Apple/Apple II/ccs7710_03l.u6",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/dan2_eprom.bin",
+        "sha1": "5e2737d233f5769df654d2d5aa96d24f2fd85671",
+        "sha256": "c64413319243ecab3e2a93a9f5e93702d372b32dd265fa13d45c38298a3a2130",
+        "size": 512,
+        "repo_path": "bios/Apple/Apple II/dan2_eprom.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/ssi263a.bin",
+        "sha1": "b4f7b14b8b12053420b10a44084ceabdb1498a26",
+        "sha256": "9c3bba73319e1ed3652c85dac19874df04cbb72e62fdd63d6cbd7b34ff81f941",
+        "size": 2048,
+        "repo_path": "bios/Apple/Apple II/ssi263a.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/unidisk.bin",
+        "sha1": "69f3dee914027eb2fa6eda512f8f5c649ad4c227",
+        "sha256": "9f9f9160938f0b69c6f532f9acf194e3b48de8b195b6b47faad8423d6c1e3cce",
+        "size": 8192,
+        "repo_path": "bios/Apple/Apple II/unidisk.bin",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/341-0437-a.bin",
+        "sha1": "451c85c46b92e6ad2ad930f055ccf0fe3049936d",
+        "sha256": "5e1efe51b2c8be901ab4283c671bd84364a574845b7269f92bdddc4dae9ae5d5",
+        "size": 16384,
+        "repo_path": "bios/Other/Clock Signal/AppleII/scsi.rom",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Disk Rotation.wav",
+        "sha1": "553e664b2f41f1cc74e2525c966e9c71f9e3bd2f",
+        "sha256": "8f46d9304a3ff095c5dd5a7c38eabc831c05a1d0ced37ff18bd3700f03f96319",
+        "size": 18420,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Disk Rotation.wav",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Boot.wav",
+        "sha1": "15c67468555494a9336d8f1981806ecd05a47da4",
+        "sha256": "53f81220953f78e26669adc724f930dbc7849949f598039b7f2ef804b4e5a282",
+        "size": 6806,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Boot.wav",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Move arm.aiff",
+        "sha1": "3e03cfef6a327adf9e2c09dd329a4c5b8e0aac52",
+        "sha256": "c8430057a690dedd23a4555093a7fc4e79ddcd9fb4cbcfa04af44ddffa24a0ac",
+        "size": 36510,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Move arm.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Disk Insertion.aiff",
+        "sha1": "3da6c2e5986c38b6c7200bacc95ef076d0429152",
+        "sha256": "129e266bfb9674c8076a71972ecba014b8e903f15aa840ea6cf959139bb40e97",
+        "size": 69146,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Disk Insertion.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/Disk Removal.aiff",
+        "sha1": "9c33c1c1d793c8b9d6ff2e7867ae3c51f2556355",
+        "sha256": "799b031d97e0f489a675ba5778caedcdb9d116ce6a4bf4bec92e030c91c0ee73",
+        "size": 243894,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/Disk Removal.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/lecteur/I-O Error.wav",
+        "sha1": "464e3d8f9b50d21cef706503058cef63a5d73995",
+        "sha256": "74f1dedf5ef80b0d76deae1bad2f3abfcbc1ca0e3dcc8207738f8de7508d2868",
+        "size": 4014,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/lecteur/I-O Error.wav",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/interface/PopOn2.aiff",
+        "sha1": "7473f2ade668f9155729e6dfc56775f998bb9ac3",
+        "sha256": "208e268efb5c4b3dfbde6aa210a2a5459dda79dcb0de1153fdeba3ec7f19bbda",
+        "size": 172338,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/interface/PopOn2.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/interface/PopOff2.aiff",
+        "sha1": "60b4b8bb589bcc3e4c6876a09d4aa4b391390798",
+        "sha256": "e6cddffd8b5abc6efbe7b4d23f29305f1fa9fd8253b0b25242fc9979c3da9771",
+        "size": 144702,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/interface/PopOff2.aiff",
+        "cores": [
+          "pom2"
+        ]
+      },
+      {
+        "dest": "roms/virtual_ii_sons/imprimante/Matrix Printer.wav",
+        "sha1": "0b0363772efc684ea0d21cb79e62a0df63f0c094",
+        "sha256": "10e7fd29346a41a0e2523d518b911ad4e34ea9c96aa71890322bf14b85ee30f1",
+        "size": 1316870,
+        "repo_path": "bios/Other/pom2/roms/virtual_ii_sons/imprimante/Matrix Printer.wav",
+        "cores": [
+          "pom2"
+        ]
+      }
+    ],
     "ppsspp": [],
     "primehack": [
       [
@@ -16780,456 +17012,186 @@
         "sys_modules/libSceXml.sprx",
         "c86a4a54d8d06190d937d3906703067e93d24482"
       ],
-      {
-        "dest": "fonts/font/SST-Light.otf",
-        "sha1": "516ff1971a69a57cb6182a36d58aff96b32a2b18",
-        "sha256": "73df24073c6cf1afe3f78cb0cf934322a24508c2d2c16bdafda96f042625316a",
-        "size": 87960,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-Light.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SST-Roman.otf",
-        "sha1": "a39539723c844afba87efdfffa749be51ca5589f",
-        "sha256": "0be4eae51aac3329b433669c5b0ce241d58d6667332ea144466eddb3e0cc6833",
-        "size": 87272,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-Roman.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SST-Medium.otf",
-        "sha1": "83717a0e058edb428c77d0c1e9e9118e1ff0bc3b",
-        "sha256": "ac27f7917ae86baeb88fe61e96e572f1984bbf730b380eec7d109d7726d20be9",
-        "size": 88388,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-Medium.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SST-Italic.otf",
-        "sha1": "d019381ea242d29a11ae416fedb0fd509a38aa13",
-        "sha256": "24464282bfafaa31271195af6c9334cf444d011fce1dbd05d96b1ced824c0010",
-        "size": 91164,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-Italic.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SST-Bold.otf",
-        "sha1": "83bb155f0615ada0777ec527eaab219d544e681f",
-        "sha256": "6687316d7be5b27a49f0e9922d9a1c0244be04e7ae23268421f3db074dcfd797",
-        "size": 89308,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-Bold.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SST-BoldItalic.otf",
-        "sha1": "ca869774181a057c937ec04618fe6075a334e238",
-        "sha256": "44ca81124f401208d6b21ef8c35f97598ceda71185dae4bb66ad18cd3f132946",
-        "size": 85880,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-BoldItalic.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SST-LightItalic.otf",
-        "sha1": "ff4178c0669568521903c52cbdf39f3ae7c081e7",
-        "sha256": "7e9fd4de66be0b1a9c89a7e19520ff2d636f7c60b70c5fd2851f82c54b9e02f8",
-        "size": 82380,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-LightItalic.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SST-MediumItalic.otf",
-        "sha1": "28e9dbd9fcd4dfe101a11e65942e5b2ecb1a2d31",
-        "sha256": "96e4dca61e45b9313f48d8e31e296d77c523d6155cc251484e15ec4eae5b07f7",
-        "size": 84096,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SST-MediumItalic.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTTypewriter-Roman.otf",
-        "sha1": "77af9c00e0e42577a9fe189d8aa9ec5b83996b68",
-        "sha256": "1e65afdd761cfe7fd9dc6190735d4146cd5ba478929047a22f63cfc7580c6d30",
-        "size": 52564,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTTypewriter-Roman.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTTypewriter-Bd.otf",
-        "sha1": "18ec7e582624be631ace9f1d71e5b03e938366d3",
-        "sha256": "5c374cc4d006edaf2094005c71c261a6c5331a5201c8104b1d09a578aa7db585",
-        "size": 53692,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTTypewriter-Bd.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTJpPro-Regular.otf",
-        "sha1": "4ac205857854243c2b7f51b3d08bd3032f2a241e",
-        "sha256": "bd399b0584049a97b1023caf8f2ca00c0141d165cf74df383b5a9c9cf383a3ee",
-        "size": 2965828,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTJpPro-Regular.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTJpPro-Bold.otf",
-        "sha1": "9d71cae0145f3a8b322fb8b1b45e6454d965f4c0",
-        "sha256": "2c9bff98d18115171775f99cc9d7bd9b8430b4f0fc55bdf780bad9d5409b4a65",
-        "size": 3028860,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTJpPro-Bold.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/DFHEI5-SONY.ttf",
-        "sha1": "df3a557224a6cdce9a44e7c8b242efacee04a249",
-        "sha256": "1704c55ac4a3ad725e55f03c02cb15c3217b736cfb188cbe83535f0330ab1375",
-        "size": 8312744,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/DFHEI5-SONY.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTAribStdB24-Regular.ttf",
-        "sha1": "7c08182ad36c09134456f3e01ec9a3e675e45283",
-        "sha256": "42365c3e7621ec294ece8730226a3e697f6448ba84217fb977e9f470930759b5",
-        "size": 2271400,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTAribStdB24-Regular.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTArabic-Roman.otf",
-        "sha1": "5ba0825158a616f58037441f4d58adfcc9ebce41",
-        "sha256": "636045085065889fea0607ec69c7c6ccae9778c8c7898537b9d9a99914096f74",
-        "size": 83632,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTArabic-Roman.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTArabic-Light.otf",
-        "sha1": "39f758c12c1f116a8cd7648a2394f10411b48140",
-        "sha256": "785f49c5011287ce9cd88cae94f4355eed3d2c013fda50c7bad64cabedfb0a64",
-        "size": 77412,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTArabic-Light.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTArabic-Medium.otf",
-        "sha1": "1c82837cc81fb01b3655a598405c6096fcf4140c",
-        "sha256": "da8a958c86a47f5b2895aed79713f538b46b1cdb82b7113745a5d0140bcbb8bc",
-        "size": 73636,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTArabic-Medium.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SSTArabic-Bold.otf",
-        "sha1": "af1ce9534a5361d7b4f58947a22a6d696d8bc643",
-        "sha256": "a8a2981a55da86813a24462605c243688af68b7a206efa90949204cf5c9ced63",
-        "size": 74164,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SSTArabic-Bold.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SCEPS4Yoongd-Light.otf",
-        "sha1": "f3ac0ce6895196b5ce2bdb34b737c53d4e9b2cf3",
-        "sha256": "ed9df6ba11adf91fe3f02cfb0bcaec5af749e097634b1d4f639d8267862578f7",
-        "size": 430488,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SCEPS4Yoongd-Light.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SCEPS4Yoongd-Medium.otf",
-        "sha1": "035c2114ac4b821281381447e3b5c1b10a1785b6",
-        "sha256": "0c42db4d8c6a6111fc1b2ec51f5dc8b2ebc109a9b86405461c9f73181601c949",
-        "size": 421688,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SCEPS4Yoongd-Medium.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/SCEPS4Yoongd-Bold.otf",
-        "sha1": "2e9cb2acb40d29d18b466216320881dd37b7cff9",
-        "sha256": "ab3e9e444d84f098d739c1c98803d402061ad15da7faa5b3903f3ffd903472c8",
-        "size": 422216,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/SCEPS4Yoongd-Bold.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/e046323ms.ttf",
-        "sha1": "1440480fada8e7a3421c477b25e4aaca20c82108",
-        "sha256": "58505eba145686e0d37c272bb7427a484a8dee2ce38517d4a0ec6789337374ac",
-        "size": 49756,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/e046323ms.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/e046323ts.ttf",
-        "sha1": "3ae5c607ca7280d9e98e6667ae34bfb7a218058a",
-        "sha256": "ef5e3faf19735aeafadfb2d83fe6538b09d9ed4b7dde558194be4b510004cac8",
-        "size": 55648,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/e046323ts.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/n023055ms.ttf",
-        "sha1": "fa24fe15e2b3e02d330e09d8b2c7f550aa36c7b1",
-        "sha256": "ca18cb2e4bbcb1d7377310e4826cd4841b3b012fdfe50f304df95177a4640a4c",
-        "size": 45964,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/n023055ms.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/n023055ts.ttf",
-        "sha1": "2007541e939aab509630d2416fd0a6e0512c7b14",
-        "sha256": "73b99002b7a2600f398a89ba2d1247c6c75139b325f1557776bda91de9b93b56",
-        "size": 51648,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/n023055ts.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/d013013ds.ttf",
-        "sha1": "4533160640c573ed81b1daee175e73de06deb5be",
-        "sha256": "cea11495168bdce44c37cfd2c070f407917eeab2807f4e4c3d9c5943a719305e",
-        "size": 70004,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/d013013ds.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/k006004ds.ttf",
-        "sha1": "346ec919bf9d245d300d5c7d527772d0617762ef",
-        "sha256": "144f4aa93cf6613472c54548565de7ec7a701da7a384077376a7aa43b51e4575",
-        "size": 60308,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/k006004ds.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font/c041056ts.ttf",
-        "sha1": "3f5de4b41db669a7e98d7dfe2386632f8a821547",
-        "sha256": "b7bce0cd6f1b0654604970b898cfde0fdff2cd5302ff6db05235ffc2a8b1a5b2",
-        "size": 71388,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font/c041056ts.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SCE-RDC-R-JPN.otf",
-        "sha1": "e095b99425daf50964d8d0f89cdf679f450a9435",
-        "sha256": "2a0c977f65d334a858b7f2e86109276395227d57da2236a2229e89be7415ff43",
-        "size": 2480768,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SCE-RDC-R-JPN.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SCE-RDC-B-JPN.otf",
-        "sha1": "e4b132f2e65989b7d52eda9d7da09768b9ea2cae",
-        "sha256": "e1e7ed3e6d03e22e599b66b76fbfab71846e7fd662e70d967f2e9935ed45bfa3",
-        "size": 2620448,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SCE-RDC-B-JPN.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTThai-Light.otf",
-        "sha1": "20b8835c01b7d945f97ebf8d8bec416f8d349682",
-        "sha256": "9378631c2d28724baea0b98bffd99a5f7001310feac6728c090b8f302d70b1ed",
-        "size": 52116,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTThai-Light.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTThai-Roman.otf",
-        "sha1": "8aa73aeed260dd1dde648484bf4730c226f484ad",
-        "sha256": "3504ed3e6a9d8bb7805ab2fe816af9c4eb58e7c60dc3ffb05da79bfe403dafff",
-        "size": 49860,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTThai-Roman.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTThai-Medium.otf",
-        "sha1": "a9581aac7636fa5ed897eb6acf418358eecb2573",
-        "sha256": "60fbe5cea550fa0f6300c29f1d2b4b67f79f5be344b0b0ac36a0579095d58f0c",
-        "size": 48644,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTThai-Medium.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTThai-Bold.otf",
-        "sha1": "b13f80883c747dc82137d5264908f6b37aee995e",
-        "sha256": "01658a24cc0effeb734efb58519d4c5189275d1a94999c1be83464b4e72b58ac",
-        "size": 52404,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTThai-Bold.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTVietnamese-Light.otf",
-        "sha1": "7fbdfdcef135d443a28da9a72e9a5214d6998b34",
-        "sha256": "a7a606ef73fed8cfc254b74535b3b6c1bbfdb01c7d6334e9f84705edeff41a4c",
-        "size": 102052,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTVietnamese-Light.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTVietnamese-Roman.otf",
-        "sha1": "faeb999ee9a6fa576bd9e2f86bb6e4f83753fc0e",
-        "sha256": "640d059ded74a02127fe4ae5ca6f3bda557d667a2c23980cedd7e8dbfcd8aa18",
-        "size": 99860,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTVietnamese-Roman.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTVietnamese-Medium.otf",
-        "sha1": "cdf05dba87aa6bba9c632b393a6fdd9ab0b743d0",
-        "sha256": "5ca0ea10a95fa308dc6f29ab23878ded637d4b8f58ba6df9aa1712d162554146",
-        "size": 102776,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTVietnamese-Medium.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTVietnamese-Bold.otf",
-        "sha1": "5595c7a549d4bdc69bb33afb4d3ef9efd88aaccb",
-        "sha256": "29e20542371db8d173fea5be2ebc0b0d7d6f942384743b14337fa58042af9845",
-        "size": 103992,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTVietnamese-Bold.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTArabic-Roman.otf",
-        "sha1": "9dbbb1ba15e0812c564aafb1bdb9d7e3e029b179",
-        "sha256": "e25a56bf042ae3febc78fbe9812d8f94ccc6a2911a0b250f81fd5db580990883",
-        "size": 81496,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTArabic-Roman.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTArabic-Light.otf",
-        "sha1": "12185b56389a935c2632143addf907bbc48224b9",
-        "sha256": "53ce1c6be66a86cc06525d80d272f0f170a8bff49d38842e94d2fc17c2811adc",
-        "size": 65044,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTArabic-Light.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTArabic-Medium.otf",
-        "sha1": "be3e8e0228cd3236f62f399e92ed117616ed6146",
-        "sha256": "32ae258dea2e09341e2c304ce7e280269ac149bf59130cf3f536d7fe519a591f",
-        "size": 60184,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTArabic-Medium.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SSTArabic-Bold.otf",
-        "sha1": "2eca83eaa3a9fb540686868d5131c101792c81fd",
-        "sha256": "f77d6a56d9daf08a4f1e4d90fcb53aa174125fbb3348dd81f4cae5b137f8977a",
-        "size": 61352,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SSTArabic-Bold.otf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/DFHEI5-SONY2022.ttf",
-        "sha1": "1c68dcfcfaec2be52c4ea72df19b8e0d11aee23f",
-        "sha256": "3f6631e092dfaf223a25cd3ac2f92902b4d6b7caaea04740c426088b2629edaf",
-        "size": 8393676,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/DFHEI5-SONY2022.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/PS4Icon.ttf",
-        "sha1": "f02dd8c5347fa33bf8a1a8ef61f052d4a3866948",
-        "sha256": "5f1c58b12602efb6552ad40a0044ce21a357e9a99c0993388f0ade1bc8a04a23",
-        "size": 24012,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/PS4Icon.ttf",
-        "cores": [
-          "shadps4"
-        ]
-      },
-      {
-        "dest": "fonts/font2/SceWebKitSupplemental.otf",
-        "sha1": "aa540ff5f10857fcafdd130c2223cc4a0d20b4e2",
-        "sha256": "67ec529abb58b726faa02b1bc7685448d26b210997379f3dad33ef9b70926746",
-        "size": 3088,
-        "repo_path": "bios/Sony/PlayStation 4/shadps4/fonts/font2/SceWebKitSupplemental.otf",
-        "cores": [
-          "shadps4"
-        ]
-      }
+      [
+        "fonts/font/SST-Light.otf",
+        "516ff1971a69a57cb6182a36d58aff96b32a2b18"
+      ],
+      [
+        "fonts/font/SST-Roman.otf",
+        "a39539723c844afba87efdfffa749be51ca5589f"
+      ],
+      [
+        "fonts/font/SST-Medium.otf",
+        "83717a0e058edb428c77d0c1e9e9118e1ff0bc3b"
+      ],
+      [
+        "fonts/font/SST-Italic.otf",
+        "d019381ea242d29a11ae416fedb0fd509a38aa13"
+      ],
+      [
+        "fonts/font/SST-Bold.otf",
+        "83bb155f0615ada0777ec527eaab219d544e681f"
+      ],
+      [
+        "fonts/font/SST-BoldItalic.otf",
+        "ca869774181a057c937ec04618fe6075a334e238"
+      ],
+      [
+        "fonts/font/SST-LightItalic.otf",
+        "ff4178c0669568521903c52cbdf39f3ae7c081e7"
+      ],
+      [
+        "fonts/font/SST-MediumItalic.otf",
+        "28e9dbd9fcd4dfe101a11e65942e5b2ecb1a2d31"
+      ],
+      [
+        "fonts/font/SSTTypewriter-Roman.otf",
+        "77af9c00e0e42577a9fe189d8aa9ec5b83996b68"
+      ],
+      [
+        "fonts/font/SSTTypewriter-Bd.otf",
+        "18ec7e582624be631ace9f1d71e5b03e938366d3"
+      ],
+      [
+        "fonts/font/SSTJpPro-Regular.otf",
+        "4ac205857854243c2b7f51b3d08bd3032f2a241e"
+      ],
+      [
+        "fonts/font/SSTJpPro-Bold.otf",
+        "9d71cae0145f3a8b322fb8b1b45e6454d965f4c0"
+      ],
+      [
+        "fonts/font/DFHEI5-SONY.ttf",
+        "df3a557224a6cdce9a44e7c8b242efacee04a249"
+      ],
+      [
+        "fonts/font/SSTAribStdB24-Regular.ttf",
+        "7c08182ad36c09134456f3e01ec9a3e675e45283"
+      ],
+      [
+        "fonts/font/SSTArabic-Roman.otf",
+        "5ba0825158a616f58037441f4d58adfcc9ebce41"
+      ],
+      [
+        "fonts/font/SSTArabic-Light.otf",
+        "39f758c12c1f116a8cd7648a2394f10411b48140"
+      ],
+      [
+        "fonts/font/SSTArabic-Medium.otf",
+        "1c82837cc81fb01b3655a598405c6096fcf4140c"
+      ],
+      [
+        "fonts/font/SSTArabic-Bold.otf",
+        "af1ce9534a5361d7b4f58947a22a6d696d8bc643"
+      ],
+      [
+        "fonts/font/SCEPS4Yoongd-Light.otf",
+        "f3ac0ce6895196b5ce2bdb34b737c53d4e9b2cf3"
+      ],
+      [
+        "fonts/font/SCEPS4Yoongd-Medium.otf",
+        "035c2114ac4b821281381447e3b5c1b10a1785b6"
+      ],
+      [
+        "fonts/font/SCEPS4Yoongd-Bold.otf",
+        "2e9cb2acb40d29d18b466216320881dd37b7cff9"
+      ],
+      [
+        "fonts/font/e046323ms.ttf",
+        "1440480fada8e7a3421c477b25e4aaca20c82108"
+      ],
+      [
+        "fonts/font/e046323ts.ttf",
+        "3ae5c607ca7280d9e98e6667ae34bfb7a218058a"
+      ],
+      [
+        "fonts/font/n023055ms.ttf",
+        "fa24fe15e2b3e02d330e09d8b2c7f550aa36c7b1"
+      ],
+      [
+        "fonts/font/n023055ts.ttf",
+        "2007541e939aab509630d2416fd0a6e0512c7b14"
+      ],
+      [
+        "fonts/font/d013013ds.ttf",
+        "4533160640c573ed81b1daee175e73de06deb5be"
+      ],
+      [
+        "fonts/font/k006004ds.ttf",
+        "346ec919bf9d245d300d5c7d527772d0617762ef"
+      ],
+      [
+        "fonts/font/c041056ts.ttf",
+        "3f5de4b41db669a7e98d7dfe2386632f8a821547"
+      ],
+      [
+        "fonts/font2/SCE-RDC-R-JPN.otf",
+        "e095b99425daf50964d8d0f89cdf679f450a9435"
+      ],
+      [
+        "fonts/font2/SCE-RDC-B-JPN.otf",
+        "e4b132f2e65989b7d52eda9d7da09768b9ea2cae"
+      ],
+      [
+        "fonts/font2/SSTThai-Light.otf",
+        "20b8835c01b7d945f97ebf8d8bec416f8d349682"
+      ],
+      [
+        "fonts/font2/SSTThai-Roman.otf",
+        "8aa73aeed260dd1dde648484bf4730c226f484ad"
+      ],
+      [
+        "fonts/font2/SSTThai-Medium.otf",
+        "a9581aac7636fa5ed897eb6acf418358eecb2573"
+      ],
+      [
+        "fonts/font2/SSTThai-Bold.otf",
+        "b13f80883c747dc82137d5264908f6b37aee995e"
+      ],
+      [
+        "fonts/font2/SSTVietnamese-Light.otf",
+        "7fbdfdcef135d443a28da9a72e9a5214d6998b34"
+      ],
+      [
+        "fonts/font2/SSTVietnamese-Roman.otf",
+        "faeb999ee9a6fa576bd9e2f86bb6e4f83753fc0e"
+      ],
+      [
+        "fonts/font2/SSTVietnamese-Medium.otf",
+        "cdf05dba87aa6bba9c632b393a6fdd9ab0b743d0"
+      ],
+      [
+        "fonts/font2/SSTVietnamese-Bold.otf",
+        "5595c7a549d4bdc69bb33afb4d3ef9efd88aaccb"
+      ],
+      [
+        "fonts/font2/SSTArabic-Roman.otf",
+        "9dbbb1ba15e0812c564aafb1bdb9d7e3e029b179"
+      ],
+      [
+        "fonts/font2/SSTArabic-Light.otf",
+        "12185b56389a935c2632143addf907bbc48224b9"
+      ],
+      [
+        "fonts/font2/SSTArabic-Medium.otf",
+        "be3e8e0228cd3236f62f399e92ed117616ed6146"
+      ],
+      [
+        "fonts/font2/SSTArabic-Bold.otf",
+        "2eca83eaa3a9fb540686868d5131c101792c81fd"
+      ],
+      [
+        "fonts/font2/DFHEI5-SONY2022.ttf",
+        "1c68dcfcfaec2be52c4ea72df19b8e0d11aee23f"
+      ],
+      [
+        "fonts/font2/PS4Icon.ttf",
+        "f02dd8c5347fa33bf8a1a8ef61f052d4a3866948"
+      ],
+      [
+        "fonts/font2/SceWebKitSupplemental.otf",
+        "aa540ff5f10857fcafdd130c2223cc4a0d20b4e2"
+      ]
     ],
     "skyemu": [
       [
@@ -17260,7 +17222,7 @@
     "smsplus": [
       [
         "bios.sms",
-        "c315672807d8ddb8d91443729405c766dd95cae7"
+        "a8c1b39a2e41137835eda6a5de6d46dd9fadbaf2"
       ],
       [
         "BIOS.col",
@@ -17277,6 +17239,7 @@
         ]
       }
     ],
+    "snowfishemu": [],
     "spmp8000emu": [
       [
         "tonelib.bin",
@@ -18366,6 +18329,7 @@
         "ed3a4cb264fff283209f10ae58c96c6090fed187"
       ]
     ],
+    "vxpemu": [],
     "wqxemu": [
       [
         "wqxemu/nc1020/obj_lu.bin",
@@ -18429,16 +18393,10 @@
         "eeprom.bin",
         "ff3e7eaf715fe5612e46fc984d686ed3b115baef"
       ],
-      {
-        "dest": "xbox_hdd.qcow2",
-        "sha1": "9da5f9ecfb1c9c32efa616f0300d02e8f702244d",
-        "sha256": "c5ec3e0fbc4f31d36c13211ded7f070f3b5f04e99a367fbe5d8c2d8c6e4f925d",
-        "size": 1638400,
-        "repo_path": "bios/Microsoft/Xbox/xbox_hdd.qcow2",
-        "cores": [
-          "xemu"
-        ]
-      }
+      [
+        "xbox_hdd.qcow2",
+        "9da5f9ecfb1c9c32efa616f0300d02e8f702244d"
+      ]
     ],
     "xenia": [],
     "xenia-edge": [
@@ -20048,6 +20006,12 @@
       [
         "nand/system/Contents/registered/ffbe410898f399334c3cabaaaa609e0e.nca",
         "3921b4a1ed71200fc1cb36228f891f6cbabd8232"
+      ]
+    ],
+    "zeebx": [
+      [
+        "aparelho/shared/fonts/tectoy.ttf",
+        "fd8189894bd1e03fe877fe7073d7f34ece91c31b"
       ]
     ]
   }
