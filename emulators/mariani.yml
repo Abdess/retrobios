@@ -3,9 +3,10 @@ type: standalone
 core_classification: community_fork
 source: "https://github.com/sh95014/AppleWin"
 upstream: "https://github.com/AppleWin/AppleWin"
-profiled_date: "2026-08-12"
-source_commit: "51893cab7e8a3d1298734848f4fd616f2e1831fb"
-upstream_commit: "3e8054b4627624398e4589f7f27b3d40a6b9718e"
+profiled_date: "2026-12-31"
+source_commit: "0b6302ebc1aaf714665a5fd48a10721954c2fa42"
+prose_written_at: "0b6302ebc1aaf714665a5fd48a10721954c2fa42"
+upstream_commit: "d3c98baeca3d1b79651080fcc0fb8a4528bf0b78"
 core_version: "1.7"
 version_basis:
   kind: file
@@ -21,21 +22,21 @@ mode: standalone
 data_root:
   macos:
     path: "~/Library/Application Support/com.applewin.marianipro"
-    source_ref: "source/frontends/mariani/AppDelegate.mm:1471-1485, Mariani.xcodeproj/project.pbxproj:3623"
+    source_ref: "source/frontends/mariani/AppDelegate.mm:1478-1492, Mariani.xcodeproj/project.pbxproj:3635"
     note: "Holds the debugger symbol tables, scripts and printer output. ROMs are read from Mariani.app/Contents/Resources only."
 
 notes: |
   Cocoa frontend for AppleWin, macOS only, shipped as Mariani.app and carrying
-  AppleWin 1.31.0.5 (resource/version.h). ES-DE launches it with --d1 for the
+  AppleWin 1.32.1.0 (resource/version.h). ES-DE launches it with --d1 for the
   floppy in slot 6 drive 1.
 
   Resources are files inside the application bundle instead of Win32 resources
   linked into the binary. MarianiFrame::GetResourceData maps each AppleWin
   resource id to a file name, NSBundle resolves it against Contents/Resources,
   and the file is read with open() then kept in a map for later requests
-  (source/frontends/mariani/MarianiFrame.cpp:156-232, source/frontends/mariani/AppDelegate.mm:1465-1469). LinuxFrame::GetResource
+  (source/frontends/mariani/MarianiFrame.cpp:156-232, source/frontends/mariani/AppDelegate.mm:1472-1476). LinuxFrame::GetResource
   throws when the file it gets back does not have the size the call site asked
-  for (source/linux/linuxframe.cpp:133-145), so each entry below carries the size the code
+  for (source/linux/linuxframe.cpp:129-141), so each entry below carries the size the code
   demands. A name that resolves to nothing raises a "Resource not found" alert
   and returns a null pointer.
 
@@ -44,31 +45,34 @@ notes: |
   (source/frontends/mariani/preferences/PreferencesViewController.mm:191-193, 741-751). MemInitializeROM picks the
   system ROM from that setting (source/Memory.cpp:2052-2069). Default slots are the
   printer card in 1, Super Serial Card in 2, Mockingboard in 4 and Disk II in 6
-  (source/CardManager.cpp:325-334), while the hard disk and mouse cards are chosen by the
+  (source/CardManager.cpp:338-347), while the hard disk and mouse cards are chosen by the
   user.
 
   Two names in the resource map have no file in the bundle: the Resources build
   phase lists 49 items and neither appears (Mariani.xcodeproj/project.pbxproj).
   Hddrvr-v2.bin is requested when a save state written with hard disk card
-  version 4 is loaded (source/Harddisk.cpp:228, 1439-1443), and
+  version 4 is loaded (source/Harddisk.cpp:228, 1455-1459), and
   Freezes_Non-autostart_F8_Rom.rom when the configuration value "The Freeze's
-  F8 Rom" is set on an Apple II (source/Memory.cpp:2163-2168, source/Utilities.cpp:188-189,
-  source/Common.h:94). Contents/Resources is the only directory searched, so that is
+  F8 Rom" is set on an Apple II (source/Memory.cpp:2163-2168, source/Utilities.cpp:188,
+  source/Common.h:99). Contents/Resources is the only directory searched, so that is
   where the two belong.
 
   The debugger comes up with the emulator, not with its window
   (source/linux/context.cpp:116). CmdDebugStartup preloads four symbol tables
-  (source/Debugger/Debug.cpp:9488-9516), each read first from
+  (source/Debugger/Debug.cpp:9487-9515), each read first from
   ~/Library/Application Support/<bundle id>/ and then from the bundle
   (source/Debugger/Debugger_Symbols.cpp:774, 814-817, source/frontends/mariani/MarianiFrame.cpp:36-37,
-  source/frontends/mariani/AppDelegate.mm:1471-1491).
+  source/frontends/mariani/AppDelegate.mm:1478-1498).
 
   --rom and --f8rom install a 12k/16k and a 2k image from any path over the ROM
-  already loaded (source/frontends/common2/argparser.cpp:205-206, source/frontends/common2/programoptions.cpp:82-102,
-  source/Memory.cpp:2120-2213). AppleWin's -videorom and its hard disk firmware
-  switches are unreachable here: ParseCmdLine has no caller in this tree, and
-  UseHdcFirmwareV1/V2 are called only from source/Windows/AppleWin.cpp:783-785, which
-  the Xcode project does not compile.
+  already loaded (source/frontends/common2/argparser.cpp:205-206, source/frontends/common2/programoptions.cpp:63-83,
+  source/Memory.cpp:2120-2213). --videorom reads a character generator image of
+  2, 4, 8 or 16 KB from any path (source/frontends/common2/argparser.cpp:207,
+  source/frontends/common2/programoptions.cpp:85-97, source/Video.cpp:624-650). A 2 KB image replaces the
+  Apple II and II Plus set, a larger one the //e sets (source/NTSC_CharSet.cpp:158-177, 237-245).
+  AppleWin's hard disk firmware switches are unreachable here: ProcessCmdLine and
+  UseHdcFirmwareV1/V2 are called only from source/Windows/AppleWin.cpp:519, 760-762,
+  which the Xcode project does not compile.
 
 files:
   - name: Apple2.rom
@@ -190,7 +194,7 @@ files:
     md5: d0a61e95ed1e1dc37c8e4801326aa79e
     sha1: 3180be6b555ee9ef1f59c4fc3f25c5aab8c39c81
     validation: [size]
-    source_ref: "source source/Memory.cpp:2163-2168, source source/Utilities.cpp:188-189, source source/Common.h:94, source source/frontends/mariani/MarianiFrame.cpp:187"
+    source_ref: "source source/Memory.cpp:2163-2168, source source/Utilities.cpp:188-189, source source/Common.h:99, source source/frontends/mariani/MarianiFrame.cpp:187"
     note: >
       MemInitializeCustomF8ROM copies it over $F800 to $FFFF when the
       configuration value "The Freeze's F8 Rom" is set and the machine is an
@@ -309,7 +313,7 @@ files:
     md5: 67c0d61ab0911183faf05270f881a97e
     sha1: 6dab633470c6bc4cb3e81d09fda46597caf8ee57
     validation: [size]
-    source_ref: "source source/SerialComms.cpp:957-970, source source/frontends/mariani/MarianiFrame.cpp:167"
+    source_ref: "source source/SerialComms.cpp:955-968, source source/frontends/mariani/MarianiFrame.cpp:167"
     note: >
       Read when the card initialises, slot 2 by default. The 256 bytes at
       offset 0x700 go to the slot ROM and the whole 2 KB stays as expansion ROM.
@@ -457,7 +461,7 @@ files:
     size: 13444
     md5: 034527d42a96d0f39977cb85c6a8f2d8
     sha1: fcfbbb25e06f58d13e762b02bfd468c834d98fc8
-    source_ref: "source source/Debugger/Debugger_Symbols.cpp:46, 774, 814-817, source source/Debugger/Debug.cpp:9495-9496"
+    source_ref: "source source/Debugger/Debugger_Symbols.cpp:46, 774, 814-817, source source/Debugger/Debug.cpp:9494-9495"
     note: >
       Preloaded into the Main table when the emulator starts. Read from the
       support directory first, then from the bundle. Parsed as lines of address
@@ -470,7 +474,7 @@ files:
     size: 15378
     md5: 7253a9ba7d7ca807016f5adc0207dd7b
     sha1: 496a0bd1af463fce81b362da9e4757a993e355d5
-    source_ref: "source source/Debugger/Debugger_Symbols.cpp:47, 774, 814-817, source source/Debugger/Debug.cpp:9498-9499"
+    source_ref: "source source/Debugger/Debugger_Symbols.cpp:47, 774, 814-817, source source/Debugger/Debug.cpp:9497-9498"
     note: "Preloaded into the Basic table when the emulator starts."
 
   - name: A2_DOS33.SYM2
@@ -480,7 +484,7 @@ files:
     size: 2380
     md5: 88bd69906b4b3109b3f31472fb4b47f4
     sha1: 51cc84e2cbd9bd61d50a0931cdae0a2ef0a57d6c
-    source_ref: "source source/Debugger/Debugger_Symbols.cpp:53, 774-806, source source/Debugger/Debug.cpp:9502-9503"
+    source_ref: "source source/Debugger/Debugger_Symbols.cpp:53, 774-806, source source/Debugger/Debug.cpp:9501-9502"
     note: >
       Preloaded into the DOS33 table when the emulator starts. The .SYM2
       extension routes it through the debugger script reader instead of the
@@ -507,12 +511,12 @@ analysis:
     reader: "open() and read(), cached per resource id in MarianiFrame::roms"
     size_check: "LinuxFrame::GetResource throws when the size differs from the one the call site expects"
     missing_file: "modal alert titled Resource not found, then a null pointer"
-    source_ref: "source/frontends/mariani/MarianiFrame.cpp:156-232, source/frontends/mariani/AppDelegate.mm:1465-1469, source/linux/linuxframe.cpp:133-145"
+    source_ref: "source/frontends/mariani/MarianiFrame.cpp:156-232, source/frontends/mariani/AppDelegate.mm:1472-1476, source/linux/linuxframe.cpp:129-141"
 
   support_directory:
     path: "~/Library/Application Support/com.applewin.marianipro/"
     holds: "debugger symbol tables, debugger scripts, printer output, g_sProgramDir"
-    source_ref: "source/frontends/mariani/AppDelegate.mm:1471-1485, source/frontends/mariani/MarianiFrame.cpp:36"
+    source_ref: "source/frontends/mariani/AppDelegate.mm:1478-1492, source/frontends/mariani/MarianiFrame.cpp:36"
 
   unreachable_resources:
     - filename: Mockingboard-D.rom
@@ -536,7 +540,7 @@ analysis:
 
   symbol_tables:
     lookup: "g_sProgramDir then g_sBuiltinSymbolsDir, which is the folder holding the bundled .SYM files"
-    source_ref: "source/Debugger/Debugger_Symbols.cpp:45-55, 774, 814-817, source/frontends/mariani/AppDelegate.mm:1487-1491"
+    source_ref: "source/Debugger/Debugger_Symbols.cpp:45-55, 774, 814-817, source/frontends/mariani/AppDelegate.mm:1494-1498"
     preloaded_at_init:
       - APPLE2E.SYM
       - A2_BASIC.SYM
@@ -557,7 +561,7 @@ analysis:
 
   debugger_scripts:
     - filename: DebuggerAutoRun.txt
-      source_ref: "source/Debugger/Debug.cpp:365, source/Debugger/Debug.cpp:9436-9469"
+      source_ref: "source/Debugger/Debug.cpp:365, 9436-9469"
       note: >
         Run once at the first DebugInitialize, from the current directory and
         then from the support directory. Holds debugger commands written by the
@@ -567,14 +571,16 @@ analysis:
     options:
       - option: "--rom"
         accepts: "12 KB image at $D000 or 16 KB image at $C000, any path"
-        source_ref: "source/frontends/common2/argparser.cpp:205, source/frontends/common2/programoptions.cpp:82-92, source/Memory.cpp:2173-2213"
+        source_ref: "source/frontends/common2/argparser.cpp:205, source/frontends/common2/programoptions.cpp:63-72, source/Memory.cpp:2173-2213"
       - option: "--f8rom"
         accepts: "2 KB image at $F800, any path"
-        source_ref: "source/frontends/common2/argparser.cpp:206, source/frontends/common2/programoptions.cpp:93-102, source/Memory.cpp:2139-2161"
+        source_ref: "source/frontends/common2/argparser.cpp:206, source/frontends/common2/programoptions.cpp:74-83, source/Memory.cpp:2139-2161"
+      - option: "--videorom"
+        accepts: "2, 4, 8 or 16 KB character generator image, any path. The upper 8 KB of a 16 KB image is used"
+        source_ref: "source/frontends/common2/argparser.cpp:207, source/frontends/common2/programoptions.cpp:85-97, source/Video.cpp:624-650, source/NTSC_CharSet.cpp:158-177, 237-245"
     note: >
-      Both are installed over the ROM already loaded from the bundle and neither
-      has a fixed name. AppleWin's -videorom has no equivalent: ParseCmdLine is
-      never called in this tree.
+      All three are installed over what was already loaded from the bundle and
+      none has a fixed name.
 
   generated_files:
     written_only:

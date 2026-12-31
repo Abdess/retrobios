@@ -3,9 +3,9 @@ type: standalone + libretro
 core_classification: community_fork
 source: "https://github.com/zoltanvb/b2-libretro"
 upstream: "https://github.com/tom-seddon/b2"
-profiled_date: "2026-03-23"
-source_commit: "9793f6a8040c416d147003cada29363b955b54e7"
-upstream_commit: "e1c9b84a9460909d4dc2030ad1d4e050012b1910"
+profiled_date: "2026-12-31"
+source_commit: "13a9eb9d3c1edf84c0af79f009050a3a9a3a0a09"
+upstream_commit: "2cd8e53a8ab3c366f8b0c015770f724fe49d8533"
 core_version: "v0.4"
 version_basis:
   kind: file
@@ -24,35 +24,42 @@ notes: |
   is_experimental=true in .info.
   ref: zoltanvb/b2-libretro, tom-seddon/b2
 
-  Standalone loads ROMs through BeebROM::GetAssetPath(), which resolves
-  roms/<path> under the assets folder: assets/ beside the executable on
-  Windows and Linux, ../Resources/assets on macOS. Linux then tries
-  ../share/b2 when the executable sits in bin/, XDG_DATA_HOME/b2 and each
-  XDG_DATA_DIRS entry. The build copies etc/roms into that folder, flattening
-  acorn/, watford/ and opus/ and lowercasing M128/ and MCompact/.
-  ref: src/b2/roms.cpp:9-10
-  ref: src/b2/load_save.cpp:171-179, src/b2/load_save.cpp:200-284
-  ref: src/b2/CMakeLists.txt:285-325
+  Standalone reads every asset through GetAssetPath(), which resolves
+  roms/, discs/, samples/ and fonts/ under the assets folder: assets/ beside
+  the executable on Windows and Linux, ../Resources/assets on macOS. Linux then
+  tries ../share/b2 when the executable sits in bin/, XDG_DATA_HOME/b2 and the
+  b2 folder of each XDG_DATA_DIRS entry. The build copies etc/roms into the
+  assets folder, flattening acorn/, watford/ and opus/ and lowercasing M128/
+  and MCompact/.
+  ref: upstream src/b2/roms.cpp:9-10
+  ref: upstream src/b2/load_save.cpp:96-109, upstream src/b2/load_save.cpp:182-190, upstream src/b2/load_save.cpp:212-299
+  ref: upstream src/b2/CMakeLists.txt:343-446
 
   Each configuration names one OS ROM, up to 16 sideways ROMs and an optional
   second processor OS. Default configurations: six Model B disc interfaces,
   B+, B+128, Master 128 and Master Turbo on MOS 3.20 and 3.50, B with 6502
   second processor, Master Compact on MOS 5.00, 5.10 and 5.11i, and the
-  Olivetti PC 128 S on MOS I5.10C.
-  ref: src/b2/BeebConfig.cpp:212-462
+  Olivetti PC 128 S on MOS I5.10C. A configuration can also name an image of
+  the user's for any slot, from any path.
+  ref: upstream src/b2/BeebConfig.cpp:212-462
+  ref: upstream src/b2/BeebConfig.cpp:35-57
+
+  The build also copies 40.ssd and 40.dsd, which no code opens: their entries
+  in the disc table are commented out.
+  ref: upstream src/b2/discs.cpp:37-46
 
   Libretro port embeds all ROMs as hex arrays in src/libretro/roms.hpp.
   create_core() loads OS and sideways ROMs from static machine_types[] arrays.
   GetAssetPath() and LoadFile() are stubbed: no file I/O at runtime.
   ref: zoltanvb/b2-libretro/src/libretro/roms.hpp
-  ref: src/libretro/core.cpp:275-305
-  ref: src/libretro/adapters.cpp:74-78
+  ref: src/libretro/core.cpp:275-306
+  ref: src/libretro/adapters.cpp:5-16, src/libretro/adapters.cpp:75-79
 
   9 machine types: B/Acorn 1770, B/Watford DDB2, B/Watford DDB3,
   B/Opus 1770, B/Opus Challenger 256K, B/Opus Challenger 512K,
   B+, B+128, Master 128 (MOS 3.20).
   Master 3.50, Master Turbo, Master Compact not yet implemented.
-  ref: src/libretro/core.h:117
+  ref: src/libretro/core.h:117-118
 
 files:
   - name: "OS12.ROM"
@@ -67,7 +74,7 @@ files:
     crc32: "3c14fc70"
     description: "OS 1.20"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window. The B/Acorn 1770 configuration is the one b2 falls back to when no saved configuration loads, so a missing file stops startup."
-    source_ref: "upstream src/b2/roms.cpp:16, upstream src/b2/BeebConfig.cpp:220, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57, source src/b2/b2.cpp:1599-1607"
+    source_ref: "upstream src/b2/roms.cpp:16, upstream src/b2/BeebConfig.cpp:220, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57, upstream src/b2/b2.cpp:1825-1834"
 
   - name: "B+MOS.rom"
     standalone_path: "assets/roms/B+MOS.rom"
@@ -81,7 +88,7 @@ files:
     crc32: "66c8d893"
     description: "B+ MOS"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window."
-    source_ref: "upstream src/b2/roms.cpp:17, source src/b2/BeebConfig.cpp:243, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:17, upstream src/b2/BeebConfig.cpp:243, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "BASIC2.ROM"
     standalone_path: "assets/roms/BASIC2.ROM"
@@ -95,7 +102,7 @@ files:
     crc32: "79434781"
     description: "BASIC II"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:19, upstream src/b2/BeebConfig.cpp:221, upstream src/b2/BeebConfig.cpp:244, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:19, upstream src/b2/BeebConfig.cpp:221, upstream src/b2/BeebConfig.cpp:244, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "DFS-2.26.rom"
     standalone_path: "assets/roms/DFS-2.26.rom"
@@ -109,7 +116,7 @@ files:
     crc32: "5ae33e94"
     description: "Acorn 1770 DFS"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:20, source src/b2/BeebConfig.cpp:222, source src/b2/BeebConfig.cpp:245, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:20, upstream src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:245, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "DDFS-1.53.rom"
     standalone_path: "assets/roms/DDFS-1.53.rom"
@@ -123,7 +130,7 @@ files:
     crc32: "e1be4ee4"
     description: "Watford DDFS (DDB2)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:21, source src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:21, upstream src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "DDFS-1.54T.rom"
     standalone_path: "assets/roms/DDFS-1.54T.rom"
@@ -137,7 +144,7 @@ files:
     crc32: "6504c1ed"
     description: "Watford DDFS (DDB3)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:22, source src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:22, upstream src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "OPUS-DDOS-3.45.rom"
     standalone_path: "assets/roms/OPUS-DDOS-3.45.rom"
@@ -151,7 +158,7 @@ files:
     crc32: "c0163b95"
     description: "Opus DDOS"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:23, source src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:23, upstream src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "challenger-1.01.rom"
     standalone_path: "assets/roms/challenger-1.01.rom"
@@ -165,7 +172,7 @@ files:
     crc32: "2f64503d"
     description: "Opus Challenger"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:24, source src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:24, upstream src/b2/BeebConfig.cpp:222, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "MasterTurboParasite.rom"
     standalone_path: "assets/roms/MasterTurboParasite.rom"
@@ -179,7 +186,7 @@ files:
     crc32: "da634682"
     description: "65C102 TUBE 1.20 (Master Turbo)"
     note: "Second processor OS ROM, read only by configurations with that parasite. A failed load, or an image over 4 KiB, aborts loading the configuration."
-    source_ref: "upstream src/b2/roms.cpp:26, upstream src/b2/BeebConfig.cpp:460, upstream src/b2/BeebConfig.cpp:613-619"
+    source_ref: "upstream src/b2/roms.cpp:26, upstream src/b2/BeebConfig.cpp:460, upstream src/b2/BeebConfig.cpp:626-632"
 
   - name: "TUBE110.rom"
     standalone_path: "assets/roms/TUBE110.rom"
@@ -193,7 +200,7 @@ files:
     crc32: "9ec2dbd0"
     description: "6502 TUBE 1.10 (6502 Second Processor)"
     note: "Second processor OS ROM, read only by configurations with that parasite. A failed load, or an image over 4 KiB, aborts loading the configuration."
-    source_ref: "upstream src/b2/roms.cpp:27, upstream src/b2/BeebConfig.cpp:459, upstream src/b2/BeebConfig.cpp:613-619"
+    source_ref: "upstream src/b2/roms.cpp:27, upstream src/b2/BeebConfig.cpp:459, upstream src/b2/BeebConfig.cpp:626-632"
 
   - name: "dfs.rom"
     standalone_path: "assets/roms/m128/3.20/dfs.rom"
@@ -207,7 +214,7 @@ files:
     crc32: "5e5d82ca"
     description: "MOS 3.20 DFS (9)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:32, upstream src/b2/BeebConfig.cpp:273, upstream src/b2/BeebConfig.cpp:321, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:32, upstream src/b2/BeebConfig.cpp:273, upstream src/b2/BeebConfig.cpp:321, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "viewsht.rom"
     standalone_path: "assets/roms/m128/3.20/viewsht.rom"
@@ -221,7 +228,7 @@ files:
     crc32: "1a831564"
     description: "MOS 3.20 Viewsheet (a)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:33, source src/b2/BeebConfig.cpp:272, source src/b2/BeebConfig.cpp:320, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:33, upstream src/b2/BeebConfig.cpp:272, upstream src/b2/BeebConfig.cpp:320, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "edit.rom"
     standalone_path: "assets/roms/m128/3.20/edit.rom"
@@ -235,7 +242,7 @@ files:
     crc32: "1a4a1113"
     description: "MOS 3.20 Edit (b)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:34, upstream src/b2/BeebConfig.cpp:271, upstream src/b2/BeebConfig.cpp:319, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:34, upstream src/b2/BeebConfig.cpp:271, upstream src/b2/BeebConfig.cpp:319, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "basic4.rom"
     standalone_path: "assets/roms/m128/3.20/basic4.rom"
@@ -249,7 +256,7 @@ files:
     crc32: "805529c7"
     description: "MOS 3.20 BASIC (c)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:35, upstream src/b2/BeebConfig.cpp:270, upstream src/b2/BeebConfig.cpp:318, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:35, upstream src/b2/BeebConfig.cpp:270, upstream src/b2/BeebConfig.cpp:318, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "adfs.rom"
     standalone_path: "assets/roms/m128/3.20/adfs.rom"
@@ -263,7 +270,7 @@ files:
     crc32: "10583dfe"
     description: "MOS 3.20 ADFS (d)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:36, upstream src/b2/BeebConfig.cpp:269, upstream src/b2/BeebConfig.cpp:317, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:36, upstream src/b2/BeebConfig.cpp:269, upstream src/b2/BeebConfig.cpp:317, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "view.rom"
     standalone_path: "assets/roms/m128/3.20/view.rom"
@@ -277,7 +284,7 @@ files:
     crc32: "bdc9b5df"
     description: "MOS 3.20 View (e)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:37, upstream src/b2/BeebConfig.cpp:268, upstream src/b2/BeebConfig.cpp:316, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:37, upstream src/b2/BeebConfig.cpp:268, upstream src/b2/BeebConfig.cpp:316, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "terminal.rom"
     standalone_path: "assets/roms/m128/3.20/terminal.rom"
@@ -291,7 +298,7 @@ files:
     crc32: "353b46b0"
     description: "MOS 3.20 Terminal (f)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:38, upstream src/b2/BeebConfig.cpp:267, upstream src/b2/BeebConfig.cpp:315, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:38, upstream src/b2/BeebConfig.cpp:267, upstream src/b2/BeebConfig.cpp:315, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "mos.rom"
     standalone_path: "assets/roms/m128/3.20/mos.rom"
@@ -305,7 +312,7 @@ files:
     crc32: "aa317ef5"
     description: "MOS 3.20 MOS (OS)"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window."
-    source_ref: "upstream src/b2/roms.cpp:39, source src/b2/BeebConfig.cpp:266, source src/b2/BeebConfig.cpp:314, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:39, upstream src/b2/BeebConfig.cpp:266, upstream src/b2/BeebConfig.cpp:314, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "dfs.rom"
     standalone_path: "assets/roms/m128/3.50/dfs.rom"
@@ -319,7 +326,7 @@ files:
     crc32: "3537cd95"
     description: "MOS 3.50 DFS (9)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:44, upstream src/b2/BeebConfig.cpp:297, source src/b2/BeebConfig.cpp:347, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:44, upstream src/b2/BeebConfig.cpp:297, upstream src/b2/BeebConfig.cpp:347, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "viewsht.rom"
     standalone_path: "assets/roms/m128/3.50/viewsht.rom"
@@ -333,7 +340,7 @@ files:
     crc32: "976f7beb"
     description: "MOS 3.50 Viewsheet (a)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:45, source src/b2/BeebConfig.cpp:296, source src/b2/BeebConfig.cpp:346, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:45, upstream src/b2/BeebConfig.cpp:296, upstream src/b2/BeebConfig.cpp:346, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "edit.rom"
     standalone_path: "assets/roms/m128/3.50/edit.rom"
@@ -347,7 +354,7 @@ files:
     crc32: "5ba2edce"
     description: "MOS 3.50 Edit (b)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:46, upstream src/b2/BeebConfig.cpp:295, source src/b2/BeebConfig.cpp:345, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:46, upstream src/b2/BeebConfig.cpp:295, upstream src/b2/BeebConfig.cpp:345, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "basic4.rom"
     standalone_path: "assets/roms/m128/3.50/basic4.rom"
@@ -361,7 +368,7 @@ files:
     crc32: "6c6f5cd8"
     description: "MOS 3.50 BASIC (c)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:47, upstream src/b2/BeebConfig.cpp:294, source src/b2/BeebConfig.cpp:344, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:47, upstream src/b2/BeebConfig.cpp:294, upstream src/b2/BeebConfig.cpp:344, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "adfs.rom"
     standalone_path: "assets/roms/m128/3.50/adfs.rom"
@@ -375,7 +382,7 @@ files:
     crc32: "55c22377"
     description: "MOS 3.50 ADFS (d)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:48, upstream src/b2/BeebConfig.cpp:293, source src/b2/BeebConfig.cpp:343, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:48, upstream src/b2/BeebConfig.cpp:293, upstream src/b2/BeebConfig.cpp:343, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "view.rom"
     standalone_path: "assets/roms/m128/3.50/view.rom"
@@ -389,7 +396,7 @@ files:
     crc32: "55846c15"
     description: "MOS 3.50 View (e)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:49, upstream src/b2/BeebConfig.cpp:292, source src/b2/BeebConfig.cpp:342, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:49, upstream src/b2/BeebConfig.cpp:292, upstream src/b2/BeebConfig.cpp:342, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "terminal.rom"
     standalone_path: "assets/roms/m128/3.50/terminal.rom"
@@ -403,7 +410,7 @@ files:
     crc32: "9f375368"
     description: "MOS 3.50 Terminal (f)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:50, upstream src/b2/BeebConfig.cpp:291, source src/b2/BeebConfig.cpp:341, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:50, upstream src/b2/BeebConfig.cpp:291, upstream src/b2/BeebConfig.cpp:341, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "mos.rom"
     standalone_path: "assets/roms/m128/3.50/mos.rom"
@@ -417,7 +424,7 @@ files:
     crc32: "f8b84874"
     description: "MOS 3.50 MOS (OS)"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window."
-    source_ref: "upstream src/b2/roms.cpp:51, source src/b2/BeebConfig.cpp:290, source src/b2/BeebConfig.cpp:340, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:51, upstream src/b2/BeebConfig.cpp:290, upstream src/b2/BeebConfig.cpp:340, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "adfs.rom"
     standalone_path: "assets/roms/mcompact/5.00/adfs.rom"
@@ -431,7 +438,7 @@ files:
     crc32: "a3ca7f75"
     description: "MOS 5.00 ADFS (d)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:56, source src/b2/BeebConfig.cpp:380, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:56, upstream src/b2/BeebConfig.cpp:380, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "basic4.rom"
     standalone_path: "assets/roms/mcompact/5.00/basic4.rom"
@@ -445,7 +452,7 @@ files:
     crc32: "c0ddabc4"
     description: "MOS 5.00 BASIC (e)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:57, source src/b2/BeebConfig.cpp:379, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:57, upstream src/b2/BeebConfig.cpp:379, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "utils.rom"
     standalone_path: "assets/roms/mcompact/5.00/utils.rom"
@@ -459,7 +466,7 @@ files:
     crc32: "3fb619a5"
     description: "MOS 5.00 UTILS (f)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:58, source src/b2/BeebConfig.cpp:378, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:58, upstream src/b2/BeebConfig.cpp:378, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "mos.rom"
     standalone_path: "assets/roms/mcompact/5.00/mos.rom"
@@ -473,7 +480,7 @@ files:
     crc32: "12c5f709"
     description: "MOS 5.00 MOS (OS)"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window."
-    source_ref: "upstream src/b2/roms.cpp:59, upstream src/b2/BeebConfig.cpp:377, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:59, upstream src/b2/BeebConfig.cpp:377, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "adfs.rom"
     standalone_path: "assets/roms/mcompact/5.10/adfs.rom"
@@ -487,7 +494,7 @@ files:
     crc32: "45408fbb"
     description: "MOS 5.10 ADFS (d)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:64, source src/b2/BeebConfig.cpp:401, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:64, upstream src/b2/BeebConfig.cpp:401, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "basic4.rom"
     standalone_path: "assets/roms/mcompact/5.10/basic4.rom"
@@ -501,7 +508,7 @@ files:
     crc32: "c0ddabc4"
     description: "MOS 5.10 BASIC (e)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:65, source src/b2/BeebConfig.cpp:400, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:65, upstream src/b2/BeebConfig.cpp:400, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "utils.rom"
     standalone_path: "assets/roms/mcompact/5.10/utils.rom"
@@ -515,7 +522,7 @@ files:
     crc32: "9a742d06"
     description: "MOS 5.10 UTILS (f)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:66, source src/b2/BeebConfig.cpp:399, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:66, upstream src/b2/BeebConfig.cpp:399, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "mos.rom"
     standalone_path: "assets/roms/mcompact/5.10/mos.rom"
@@ -529,7 +536,7 @@ files:
     crc32: "56c83755"
     description: "MOS 5.10 MOS (OS)"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window."
-    source_ref: "upstream src/b2/roms.cpp:67, upstream src/b2/BeebConfig.cpp:398, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:67, upstream src/b2/BeebConfig.cpp:398, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "adfs.rom"
     standalone_path: "assets/roms/mcompact/I5.10C/adfs.rom"
@@ -543,7 +550,7 @@ files:
     crc32: "e87dde0c"
     description: "MOS I5.10C ADFS (d)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:72, source src/b2/BeebConfig.cpp:445, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:72, upstream src/b2/BeebConfig.cpp:445, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "basic4.rom"
     standalone_path: "assets/roms/mcompact/I5.10C/basic4.rom"
@@ -557,7 +564,7 @@ files:
     crc32: "7890765a"
     description: "MOS I5.10C BASIC (e)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:73, source src/b2/BeebConfig.cpp:444, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:73, upstream src/b2/BeebConfig.cpp:444, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "utils.rom"
     standalone_path: "assets/roms/mcompact/I5.10C/utils.rom"
@@ -571,7 +578,7 @@ files:
     crc32: "ad58045f"
     description: "MOS I5.10C UTILS (f)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:74, source src/b2/BeebConfig.cpp:443, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:74, upstream src/b2/BeebConfig.cpp:443, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "mos.rom"
     standalone_path: "assets/roms/mcompact/I5.10C/mos.rom"
@@ -585,7 +592,7 @@ files:
     crc32: "440f411f"
     description: "MOS I5.10C MOS (OS)"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window."
-    source_ref: "upstream src/b2/roms.cpp:75, upstream src/b2/BeebConfig.cpp:442, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:75, upstream src/b2/BeebConfig.cpp:442, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "adfs.rom"
     standalone_path: "assets/roms/mcompact/5.11i/adfs.rom"
@@ -599,7 +606,7 @@ files:
     crc32: "1a9f470e"
     description: "MOS 5.11i ADFS (d)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:80, source src/b2/BeebConfig.cpp:422, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:80, upstream src/b2/BeebConfig.cpp:422, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "basic4.rom"
     standalone_path: "assets/roms/mcompact/5.11i/basic4.rom"
@@ -613,7 +620,7 @@ files:
     crc32: "45d76a23"
     description: "MOS 5.11i BASIC (e)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:81, source src/b2/BeebConfig.cpp:421, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:81, upstream src/b2/BeebConfig.cpp:421, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "utils.rom"
     standalone_path: "assets/roms/mcompact/5.11i/utils.rom"
@@ -627,7 +634,7 @@ files:
     crc32: "c30fc8cd"
     description: "MOS 5.11i UTILS (f)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:82, source src/b2/BeebConfig.cpp:420, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:82, upstream src/b2/BeebConfig.cpp:420, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "mos.rom"
     standalone_path: "assets/roms/mcompact/5.11i/mos.rom"
@@ -641,7 +648,7 @@ files:
     crc32: "3f81574e"
     description: "MOS 5.11i MOS (OS)"
     note: "OS ROM of the configurations that select it. A failed load, or an image over 16 KiB, aborts loading the configuration, while a shorter image is placed at the top of the 16 KiB window."
-    source_ref: "upstream src/b2/roms.cpp:83, upstream src/b2/BeebConfig.cpp:419, source src/b2/BeebConfig.cpp:542-546, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:83, upstream src/b2/BeebConfig.cpp:419, upstream src/b2/BeebConfig.cpp:544-548, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "arabic.rom"
     standalone_path: "assets/roms/mcompact/5.11i/arabic.rom"
@@ -655,7 +662,7 @@ files:
     crc32: "4f3aadff"
     description: "MOS 5.11i ARABIC (usually 8)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:84, upstream src/b2/BeebConfig.cpp:423, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:84, upstream src/b2/BeebConfig.cpp:423, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
 
   - name: "international.rom"
     standalone_path: "assets/roms/mcompact/5.11i/international.rom"
@@ -669,4 +676,450 @@ files:
     crc32: "0ef527b1"
     description: "MOS 5.11i INTERNATIONAL (usually 2)"
     note: "Sideways ROM bank of the configurations that select it. A failed load is reported and the configuration loads with the bank empty."
-    source_ref: "upstream src/b2/roms.cpp:85, upstream src/b2/BeebConfig.cpp:428, upstream src/b2/BeebConfig.cpp:584-593, source src/b2/BeebConfig.cpp:35-57"
+    source_ref: "upstream src/b2/roms.cpp:85, upstream src/b2/BeebConfig.cpp:428, upstream src/b2/BeebConfig.cpp:597-606, upstream src/b2/BeebConfig.cpp:35-57"
+
+  - name: "80.ssd"
+    standalone_path: "assets/discs/80.ssd"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 204800
+    sha1: "6abd3203ecd91ea03128741f7f0ea0f342bb5943"
+    md5: "749f87ecfcb661723e3a5a4642bad377"
+    crc32: "34adf763"
+    description: "Blank DFS 80T SSD"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:34, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "80.dsd"
+    standalone_path: "assets/discs/80.dsd"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 409600
+    sha1: "f765c1c607dd57af1633d6770ec70ac6a547d124"
+    md5: "97b922ff03d3546ad30e9e4c47674c1c"
+    crc32: "8790be51"
+    description: "Blank DFS 80T DSD"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:35, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "adl.adl"
+    standalone_path: "assets/discs/adl.adl"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 655360
+    sha1: "f1d15b0b06abcdd9f758511a52aad072c11fa19e"
+    md5: "9775fff21f8b0b490d1c229a168db13a"
+    crc32: "a919b647"
+    description: "Blank ADFS L"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:50, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "adm.adm"
+    standalone_path: "assets/discs/adm.adm"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 327680
+    sha1: "fca60b93b978eed1743e907a4d5056eb8bc24e73"
+    md5: "9509cdc9634366abd8703b4db7fee829"
+    crc32: "d78608bb"
+    description: "Blank ADFS M"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:51, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "ads.ads"
+    standalone_path: "assets/discs/ads.ads"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 163840
+    sha1: "a30c0ddda7bc1c4b476d0c7c19630ca5a340abbb"
+    md5: "69b4d92e3f64830448b615c73f64e9b4"
+    crc32: "8c29a1cb"
+    description: "Blank ADFS S"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:52, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "Welcome.ssd"
+    standalone_path: "assets/discs/Welcome.ssd"
+    mode: standalone
+    system: bbc-micro-b
+    required: false
+    bundled: true
+    size: 78336
+    sha1: "d212aa33a14b30dc2ff64920f834fe8c4e6715cc"
+    md5: "37367ea8f4c3acf07199657cebacaf55"
+    crc32: "03728f14"
+    description: "BBC B Welcome Disc"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:61, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "MasterWelcome.adl"
+    standalone_path: "assets/discs/MasterWelcome.adl"
+    mode: standalone
+    system: bbc-master-128
+    required: false
+    bundled: true
+    size: 655360
+    sha1: "13cb8944fc6905bc601a94b5c271d1df2b0a4644"
+    md5: "901689db572f2bc74d080e660d060686"
+    crc32: "606598eb"
+    description: "Master 128 Welcome Disc"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:62, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "CompactWelcome.adl"
+    standalone_path: "assets/discs/CompactWelcome.adl"
+    mode: standalone
+    system: bbc-master-compact
+    required: false
+    bundled: true
+    size: 655360
+    sha1: "04cfd6d1e08e8f695befb2948e27d63fd7842b8f"
+    md5: "96d54a27b237886fd76bcc5ad2574e33"
+    crc32: "9d747205"
+    description: "Master Compact Welcome Disc"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:63, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "PC128SWelcome.adl"
+    standalone_path: "assets/discs/PC128SWelcome.adl"
+    mode: standalone
+    system: bbc-master-compact
+    required: false
+    bundled: true
+    size: 655360
+    sha1: "10b8755accad28197e4c62145ab22aab6f07ea50"
+    md5: "c5502f0e9582adda347049b2fc01b7ac"
+    crc32: "b1273596"
+    description: "Olivetti PC 128 S Welcome Disc"
+    note: "Copied to a path the user picks from the new disk image menu. A failed load is reported and no image is written."
+    source_ref: "upstream src/b2/discs.cpp:64, upstream src/b2/BeebWindow.cpp:2249-2254"
+
+  - name: "10MB.dat"
+    standalone_path: "assets/discs/10MB.dat"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 24064
+    sha1: "fdb2009af780a569c6e2396c63698442063ddc35"
+    md5: "da162676cb5c80d5bc8ebb96611269a6"
+    crc32: "9c0f2c0a"
+    description: "Blank 10 MB ADFS hard disk image"
+    note: "Copied to a path the user picks when a hard disk is created from the configuration window. A failed copy is reported and the hard disk is not added."
+    source_ref: "upstream src/b2/discs.cpp:72, upstream src/b2/ConfigsUI.cpp:1013-1015"
+
+  - name: "10MB.dsc"
+    standalone_path: "assets/discs/10MB.dsc"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 22
+    sha1: "2041e5f85167531c7123263d9b8f3f8d1b9a1f42"
+    md5: "c7681f35b5c6d17ad4735fd0908fbadc"
+    crc32: "d6e774e0"
+    description: "Geometry of the blank 10 MB ADFS hard disk"
+    note: "Copied to a path the user picks when a hard disk is created from the configuration window. A failed copy is reported and the hard disk is not added."
+    source_ref: "upstream src/b2/discs.cpp:72, upstream src/b2/ConfigsUI.cpp:1017-1019"
+
+  - name: "35_seek_2ms.wav"
+    standalone_path: "assets/samples/35_seek_2ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 7450
+    sha1: "55caafbd19486b8d517e4b33a6fa65250df55e25"
+    md5: "a8b357d6d5a7ad8e908efe075629de1c"
+    crc32: "ec02d2d2"
+    description: "3.5 inch drive sound, seek, 2 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1286, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_seek_6ms.wav"
+    standalone_path: "assets/samples/35_seek_6ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 22230
+    sha1: "87e5dec269e67497681c15849777ebfc301131c1"
+    md5: "07ffab62a3e15bb725834d4e7ecf773f"
+    crc32: "5f8ee82d"
+    description: "3.5 inch drive sound, seek, 6 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1287, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_seek_12ms.wav"
+    standalone_path: "assets/samples/35_seek_12ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 26540
+    sha1: "c6b34fc61496943134ac45cc836a24e743caf794"
+    md5: "ed17d90d1b8667ad1e8f0e774ce42b24"
+    crc32: "a6729355"
+    description: "3.5 inch drive sound, seek, 12 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1288, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_seek_20ms.wav"
+    standalone_path: "assets/samples/35_seek_20ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 44144
+    sha1: "b2fe4c3a4185146a7d11483d92d4412dd79dbc78"
+    md5: "ffa59cb209831d8b8277b9c1079bba26"
+    crc32: "ad3e1616"
+    description: "3.5 inch drive sound, seek, 20 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1289, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_spin_empty.wav"
+    standalone_path: "assets/samples/35_spin_empty.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 17708
+    sha1: "db04fc097bdd0411cff232f57525ded491b48c6c"
+    md5: "08cafd2255c7a0bf07050f16cc4a0960"
+    crc32: "0f784d6d"
+    description: "3.5 inch drive sound, spinning, empty"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1290, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_spin_end.wav"
+    standalone_path: "assets/samples/35_spin_end.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 17684
+    sha1: "a8901b692de15eb7a9052f61283f0e7a2b63d67d"
+    md5: "1d31fb23cb53a73dbc4e661c373c25f8"
+    crc32: "cc1bb32b"
+    description: "3.5 inch drive sound, spin down"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1291, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_spin_loaded.wav"
+    standalone_path: "assets/samples/35_spin_loaded.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 17708
+    sha1: "96ce04a5b02af0da6d311f06fc4906a3cf71c78f"
+    md5: "53270dd078877e0a3931da4b1eacd0b6"
+    crc32: "b1397924"
+    description: "3.5 inch drive sound, spinning, loaded"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1292, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_spin_start_empty.wav"
+    standalone_path: "assets/samples/35_spin_start_empty.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 17708
+    sha1: "af770fd9261a8efee23d66cd39b27be7b2ab7853"
+    md5: "803b6cdf5baeca233588424c62919213"
+    crc32: "a6c21e9c"
+    description: "3.5 inch drive sound, spin up, empty"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1293, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_spin_start_loaded.wav"
+    standalone_path: "assets/samples/35_spin_start_loaded.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 35308
+    sha1: "c82b1714378bf2507ed86dea1e9fe743c380abab"
+    md5: "53cf5b1f444f8ba9f775520ad0b84613"
+    crc32: "41c95787"
+    description: "3.5 inch drive sound, spin up, loaded"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1294, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "35_step_1_1.wav"
+    standalone_path: "assets/samples/35_step_1_1.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 6878
+    sha1: "40d756d0cb5f7998ca26ac1de142a96a83fa2b97"
+    md5: "19801aca9dafe86e0625d80cd54d5041"
+    crc32: "36f1bce1"
+    description: "3.5 inch drive sound, single step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1295, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_seek_2ms.wav"
+    standalone_path: "assets/samples/525_seek_2ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 5336
+    sha1: "2d046a880476218685ed738fe8c8381962afd74a"
+    md5: "201b1a70efbbe22990de8d1f32e06754"
+    crc32: "921cecd2"
+    description: "5.25 inch drive sound, seek, 2 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1297, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_seek_6ms.wav"
+    standalone_path: "assets/samples/525_seek_6ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 14860
+    sha1: "6f698055fa6e9da6c5ae3fd6fb05de76b92a45a9"
+    md5: "e54ff7988c2c8a89a7cdf3f8db9bada7"
+    crc32: "d20d6121"
+    description: "5.25 inch drive sound, seek, 6 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1298, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_seek_12ms.wav"
+    standalone_path: "assets/samples/525_seek_12ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 22764
+    sha1: "fbbbb5e8724c076d194e66a4443d299d54a8efd6"
+    md5: "bebcaa730102d09091f903efeba1de3b"
+    crc32: "c3ce223f"
+    description: "5.25 inch drive sound, seek, 12 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1299, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_seek_20ms.wav"
+    standalone_path: "assets/samples/525_seek_20ms.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 30060
+    sha1: "b6cd14944454c743861196edb4fcab1cc9b586d4"
+    md5: "ef949610b4b5be40d7eb125973a626ec"
+    crc32: "f28ec3c1"
+    description: "5.25 inch drive sound, seek, 20 ms step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1300, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_spin_empty.wav"
+    standalone_path: "assets/samples/525_spin_empty.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 8864
+    sha1: "4b13701d9a7f8ab0f0827f17ba80b5c32b4e0fa7"
+    md5: "e7faacbafd450f435fdbd9cf34451b48"
+    crc32: "4ed889ce"
+    description: "5.25 inch drive sound, spinning, empty"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1301, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_spin_end.wav"
+    standalone_path: "assets/samples/525_spin_end.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 8864
+    sha1: "f8d9b94c4d92d35d9ffb1117b693fc74a93f613f"
+    md5: "f8399a06c8e34f05a35f5c6f25bc5adf"
+    crc32: "146f3608"
+    description: "5.25 inch drive sound, spin down"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1302, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_spin_loaded.wav"
+    standalone_path: "assets/samples/525_spin_loaded.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 17708
+    sha1: "875f90538a3ff5db863ad4c384e1808841ddea9b"
+    md5: "76452ca73fb17ddd6cb04ac85ba318f1"
+    crc32: "a11309d4"
+    description: "5.25 inch drive sound, spinning, loaded"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1303, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_spin_start_empty.wav"
+    standalone_path: "assets/samples/525_spin_start_empty.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 11180
+    sha1: "b87d89c4b46c36dd78dec3dc5170ca61501e7cd9"
+    md5: "9174c33dcdf90278de73bb181968ec71"
+    crc32: "9038fbf4"
+    description: "5.25 inch drive sound, spin up, empty"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1304, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_spin_start_loaded.wav"
+    standalone_path: "assets/samples/525_spin_start_loaded.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 17708
+    sha1: "510476098848e2b5cdfe9f1608f8dfa3207fe9b4"
+    md5: "dc339bb490c6636068ea5dfe37066a35"
+    crc32: "f7988a18"
+    description: "5.25 inch drive sound, spin up, loaded"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1305, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "525_step_1_1.wav"
+    standalone_path: "assets/samples/525_step_1_1.wav"
+    mode: standalone
+    required: true
+    bundled: true
+    size: 6628
+    sha1: "669ee98fb9fac4371c72ed0b60be1bc8470bc7f8"
+    md5: "1840cb146a17022e1e60d63667793700"
+    crc32: "6ede125f"
+    description: "5.25 inch drive sound, single step"
+    note: "Loaded at startup through SDL_LoadWAV. Any sample that fails to load or convert stops startup."
+    source_ref: "upstream src/b2/b2.cpp:1306, upstream src/b2/b2.cpp:1221-1281, upstream src/b2/b2.cpp:1763-1766"
+
+  - name: "fa-solid-900.ttf"
+    standalone_path: "assets/fonts/fa-solid-900.ttf"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 114928
+    sha1: "6f6f295e81c876ac873201841195767ed4b30d17"
+    md5: "8ba6a0dd5fb321c02a3026ba74a20ea8"
+    crc32: "46485953"
+    description: "Font Awesome 5 solid icon font"
+    note: "Merged into the interface font for the icon glyphs."
+    source_ref: "upstream src/b2/dear_imgui.cpp:53, upstream src/b2/dear_imgui.cpp:1098-1101"
+
+  - name: "LiberationMono-Regular.ttf"
+    standalone_path: "assets/fonts/LiberationMono-Regular.ttf"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 319508
+    sha1: "6d137827a5b3b5b4ca2378642cdee0f65497ad0b"
+    md5: "e59b87dce1497a1ba08d472667722916"
+    crc32: "a17a14e8"
+    description: "Outline font of the interface"
+    note: "Read when the Pixel font setting is off. The setting is on by default and uses the font built into Dear ImGui."
+    source_ref: "upstream src/b2/dear_imgui.cpp:54, upstream src/b2/dear_imgui.cpp:1092-1096, upstream src/b2/dear_imgui.h:181"
+
+  - name: "gamecontrollerdb.txt"
+    standalone_path: "assets/gamecontrollerdb.txt"
+    mode: standalone
+    required: false
+    bundled: true
+    size: 546457
+    sha1: "69f5bb0b881fcdfc92564e6bb601f85455e7120c"
+    md5: "7991aa56e36c4692c718cd18da44b294"
+    crc32: "98306953"
+    description: "SDL game controller mapping database"
+    note: "Named to SDL through SDL_HINT_GAMECONTROLLERCONFIG_FILE. Hash of the copy in the Windows release, which has CRLF line ends."
+    source_ref: "upstream src/b2/b2.cpp:100, upstream src/b2/b2.cpp:1061"
