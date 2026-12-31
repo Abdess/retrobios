@@ -451,12 +451,14 @@ REMOVAL_PLAN = {"event": "removal_plan", "platform": "retroarch", "folder": str(
                 "backup": False, "message": ""}
 
 
+# Of this year: a list names the year of any other one.
+_YEAR = time.strftime("%Y")
 BACKUPS = [{"event": "backup", "folder": str(HOME / ".config" / "retroarch" / "retrobios-backup"
                                              / name), "date": date, "files": files,
             "bytes": size, "source": source, "status": "listed", "message": ""}
            for name, date, files, size, source in (
-               ("20261103-120000", "2026-11-03 12:00:00", 2, 524292, "remove"),
-               ("20261020-093000", "2026-10-20 09:30:00", 1, 16384, "install"))]
+               ("20261103-120000", f"{_YEAR}-11-03 12:00:00", 2, 524292, "remove"),
+               ("20261020-093000", f"{_YEAR}-10-20 09:30:00", 1, 16384, "install"))]
 
 
 def more_state(*screens: str) -> install.TuiState:
