@@ -27,8 +27,8 @@
         {
           "dest": "roms/ports/retrobios/install.py",
           "repo_path": "install.py",
-          "size": 1503705,
-          "sha256": "e809807282331cc3324774f38a8c0e413d5ec6c0fe6b2f849364d2088c097912",
+          "size": 1505721,
+          "sha256": "ab1a93cdb18c50b0073074f7cffae1d2f349e7a9ae897956c358379b1593028b",
           "executable": false
         },
         {
@@ -71,8 +71,8 @@
     "muos": {
       "archive": {
         "dest": "ARCHIVE/RetroBIOS.muxapp",
-        "size": 1557330,
-        "sha256": "8529800d21c013bec10936c4d10f12366950048f4b77c2212e9dd4c46d8c3225"
+        "size": 1559346,
+        "sha256": "e9b2901b8a19c815389b75e1b696233cf6e4ea3a00d5ae35cad80b00182d723c"
       },
       "members": [
         {
@@ -92,8 +92,8 @@
         {
           "name": "RetroBIOS/install.py",
           "repo_path": "install.py",
-          "size": 1503705,
-          "sha256": "e809807282331cc3324774f38a8c0e413d5ec6c0fe6b2f849364d2088c097912",
+          "size": 1505721,
+          "sha256": "ab1a93cdb18c50b0073074f7cffae1d2f349e7a9ae897956c358379b1593028b",
           "executable": false
         },
         {
@@ -166,8 +166,8 @@
         {
           "dest": ".config/modules/retrobios/install.py",
           "repo_path": "install.py",
-          "size": 1503705,
-          "sha256": "e809807282331cc3324774f38a8c0e413d5ec6c0fe6b2f849364d2088c097912",
+          "size": 1505721,
+          "sha256": "ab1a93cdb18c50b0073074f7cffae1d2f349e7a9ae897956c358379b1593028b",
           "executable": false
         },
         {

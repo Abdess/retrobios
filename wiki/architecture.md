@@ -531,7 +531,7 @@ those it imports:
 |---------|---------|
 | Shared words and limits | `remote`, `regions`, `platforms`, `manifest`, `embedded`, `text`, `events`, `refusal`, `invocation`, `combinations` |
 | Terminal and line output | `terminal`, `console` |
-| Files and folders | `host_fs`, `paths`, `filesystems`, `config_values`, `local_check`, `safe_replace` |
+| Files and folders | `host_fs`, `paths`, `filesystems`, `config_values`, `local_check`, `safe_replace`, `renamed_folders` |
 | This machine | `detection_notes`, `detect_os`, `detect_android`, `detect_launchbox`, `detect_frontends`, `cards`, `device`, `cores`, `frontend_folders`, `setups` |
 | Sources of files | `offline`, `network`, `lists`, `pack_source`, `folder_index`, `local_copies`, `from_folders`, `diagnosis`, `download`, `datadirs`, `standalone` |
 | What a run keeps | `narrowing`, `choices`, `romm`, `install_record`, `restore`, `game_files`, `games_index`, `game_regions`, `game_folders`, `games`, `tally`, `space`, `fetch_plan` |

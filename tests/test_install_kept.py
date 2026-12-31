@@ -349,5 +349,40 @@ class KeptFilesEndToEnd(unittest.TestCase, _SyntheticTree):
                               if path.is_dir()]), 2)
 
 
+class AFolderTheCoreRenames(unittest.TestCase):
+    """ParaLLEl Xbox360 renames Xenia-Edge/, saves included, while no
+    parallel-xbox360/ exists. A run that created the new folder first would
+    leave the saves behind."""
+
+    FILES = [
+        {"dest": "parallel-xbox360/xefu/xefu.xex", "sha1": "1" * 40},
+        {"dest": "parallel-xbox360/xefu/xbox.xex", "sha1": "2" * 40},
+        {"dest": "Xenia-Edge/xefu/xbox.xex", "sha1": "2" * 40},
+        {"dest": "scph5501.bin", "sha1": "3" * 40},
+    ]
+
+    def setUp(self):
+        self.bios = scratch_dir(self) / "system"
+        self.bios.mkdir()
+
+    def _placed(self) -> tuple[list[str], list[str]]:
+        files, kept = install.keep_former_folders(self.FILES, self.bios)
+        return [entry["dest"] for entry in files], kept
+
+    def test_the_former_folder_takes_the_files_once(self):
+        (self.bios / "Xenia-Edge").mkdir()
+        self.assertEqual(self._placed(), (
+            ["Xenia-Edge/xefu/xefu.xex", "Xenia-Edge/xefu/xbox.xex", "scph5501.bin"],
+            ["Xenia-Edge"]))
+
+    def test_a_new_card_gets_the_folder_the_core_reads(self):
+        self.assertEqual(self._placed(), ([entry["dest"] for entry in self.FILES], []))
+
+    def test_a_folder_already_renamed_is_filled(self):
+        (self.bios / "Xenia-Edge").mkdir()
+        (self.bios / "parallel-xbox360").mkdir()
+        self.assertEqual(self._placed(), ([entry["dest"] for entry in self.FILES], []))
+
+
 if __name__ == "__main__":
     unittest.main()
