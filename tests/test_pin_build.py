@@ -144,7 +144,9 @@ def _names_the_pin(value: str, profile: dict, source: str, pins: set, versions: 
         # clones, at no revision: RetroPie's advmame.
         return value.split()[-1].rstrip("/").removesuffix(".git") == source
     token = value.split()[-1].rsplit("/", 1)[-1].removesuffix(".tar.gz")
-    return value in pins or any(token in v or v in value for v in versions)
+    # openMSX tags its release 19.1 as RELEASE_19_1.
+    spelled = (value, value.replace("_", "."))
+    return value in pins or any(token in v or v in s for v in versions for s in spelled)
 
 
 class EveryBuildReferenceNamesThePin(unittest.TestCase):

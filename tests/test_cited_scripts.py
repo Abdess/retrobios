@@ -28,6 +28,9 @@ CITING = ("scripts", "tests", "wiki", ".github", "website/src", "installer", "in
 CHECKER_TESTS = frozenset({"tests/test_cited_scripts.py", "tests/test_doc_pages_tools.py",
                            "tests/test_autorun.py"})
 
+# The paths of the emulators' own repositories: FEX has a scripts/ folder too.
+UPSTREAM_PATHS = "website/src/data/source-paths.json"
+
 # A module a guide asks the reader to write (`myplatform_scraper`).
 PLACEHOLDERS = ("myplatform",)
 
@@ -52,7 +55,7 @@ def exists(path: str) -> bool:
 def citing_files() -> list[str]:
     listed = subprocess.run(["git", "ls-files", "--", *CITING], cwd=ROOT, capture_output=True,
                             text=True, check=True).stdout.split()
-    return sorted(set(listed) - CHECKER_TESTS)
+    return sorted(set(listed) - CHECKER_TESTS - {UPSTREAM_PATHS})
 
 
 class CitedScripts(unittest.TestCase):

@@ -352,7 +352,7 @@ class AHeldRevisionLinksItsBuildFile(unittest.TestCase):
     def test_a_build_read_at_a_recorded_commit_links(self):
         from scripts.sitegen.emulatorcards import build_rows
 
-        pin = "46128cd252cdecae852a4d0bafa2aaf9d03ab563"
+        pin = "506a49909ffcf5b10219b6abfd7f279740035785"
         rows = build_rows({"pin_build": [{
             "platform": "retropie", "repo": "https://github.com/RetroPie/RetroPie-Setup",
             "revision": pin, "path": "scriptmodules/emulators/advmame-1.4.sh",

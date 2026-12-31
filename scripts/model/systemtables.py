@@ -250,6 +250,7 @@ SYSTEM_NAMES: dict[str, str] = {
     "nintendo-nss": "Nintendo Super System",
     "nintendo-playch10": "Nintendo PlayChoice-10",
     "nintendo-sfcbox": "Nintendo Super Famicom Box",
+    "nintendo-super-disc": "Nintendo Super Disc",
     "nintendo-virtualboy": "Nintendo Virtual Boy",
     "nintendo-wii-arcade": "Nintendo Wii arcade boards",
     "nmk16": "NMK16",

@@ -29,7 +29,7 @@ GLYPHS = re.compile(
 CLAUSE_SEMICOLON = re.compile(r"[A-Za-z0-9)\]\"']; [A-Za-z(]")
 BACKTICKS = re.compile(r"`[^`\n]*`")
 # "1 files", a count the generator printed without its singular.
-ONE_PLURAL = re.compile(r"(?<![\w,./])1 (files|issues|entries|emulators|platforms|systems|cores)\b")
+ONE_PLURAL = re.compile(r"(?<![\w,./-])1 (files|issues|entries|emulators|platforms|systems|cores)\b")
 FENCED = re.compile(r"^```.*?^```", re.S | re.M)
 
 SKIPPED_TREES = ("bios/", "data/", "recipes/", "provenance/", "install/")

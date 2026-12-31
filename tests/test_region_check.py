@@ -304,7 +304,7 @@ class RequiredFromTheRegionRuns(unittest.TestCase):
         for entry in regional:
             with self.subTest(entry=entry["name"]):
                 self.assertIs(entry["required"], False)
-                self.assertIn("3425-3511", entry["source_ref"])
+                self.assertIn("4580-4675", entry["source_ref"])
                 ids = entry["evidence"]["required"]
                 self.assertTrue(ids)
                 for rid in ids:

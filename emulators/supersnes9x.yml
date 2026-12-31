@@ -26,6 +26,7 @@ systems:
   - nintendo-snes
   - nintendo-satellaview
   - nintendo-sufami-turbo
+  - nintendo-super-disc
   - nintendo-sfcbox
   - nintendo-nss
   - nintendo-sgb
@@ -444,7 +445,7 @@ files:
   - name: "SDBR_v0.95.sfc"
     path: "SDBR_v0.95.sfc"
     aliases: ["SDBR_v0.95_unheadered.sfc"]
-    system: nintendo-snes
+    system: nintendo-super-disc
     description: "Super Disc BIOS cartridge ROM"
     required: true
     size: [131072, 131584]

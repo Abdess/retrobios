@@ -338,6 +338,8 @@ class ShownOutputIsPrintedOutput(unittest.TestCase):
          '"  Ground truth: {gt_cov[\'with_validation\']}/{gt_cov[\'total\']} files have emulator validation'),
         (r"^    \d+ platform-only \(no emulator profile\)$", '"    {no_profile} platform-only (no emulator profile)"'),
         (r"^    \S", None),
+        # Under a missing file, the checks the emulator makes on it.
+        (r"^      validates [a-z0-9]+(\+[a-z0-9]+)*$", "      validates {'+'.join(checks)}"),
     )
 
     def test_the_shapes_are_verify_output(self):

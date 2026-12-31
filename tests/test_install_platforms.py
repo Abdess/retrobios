@@ -436,15 +436,25 @@ class CaseVariants(unittest.TestCase):
         lakka = json.loads((REPO_ROOT / "install" / "lakka.json").read_text())
         folded = {e["dest"] for e in manifest["files"]}
         # A case-keeping RetroArch install is the Lakka list, less what
-        # Lakka's own core packages install (installed_on: lakka).
+        # Lakka's own core packages install (installed_on: lakka) and what
+        # only a core reads that Lakka builds at another revision (its Stella
+        # opens no KidVidAudio.zip).
         from model.profiles import load_emulator_profiles
 
+        profiles = load_emulator_profiles(str(REPO_ROOT / "emulators"))
         installed = {
             entry.get("path") or entry.get("name")
-            for profile in load_emulator_profiles(str(REPO_ROOT / "emulators")).values()
+            for profile in profiles.values()
             for entry in profile.get("files") or []
             if isinstance(entry, dict) and "lakka" in (entry.get("installed_on") or [])
         }
+        replaced = {
+            name for profile in profiles.values()
+            if "lakka" in (profile.get("built_by") or [])
+            for name in profile.get("cores") or []
+        }
+        installed |= {e["dest"] for e in manifest["files"]
+                      if e.get("cores") and replaced.issuperset(e["cores"])}
         lakka_dests = {e["dest"] for e in lakka["files"]}
         self.assertEqual(lakka_dests - (folded | variants), set())
         self.assertEqual((folded | variants) - lakka_dests - installed, set(),
