@@ -1,12 +1,13 @@
 emulator: "HyperScanEmu"
-type: libretro
+type: standalone + libretro
 core_classification: official_port
 source: "https://git.libretro.com/libretro/HyperScanEmu"
 upstream: "https://github.com/AloysHF/HyperScanEmu"
-profiled_date: "2026-11-09"
-source_commit: "44509de141c7b9adf947b3130500e552cfa98f56"
-upstream_commit: "44509de141c7b9adf947b3130500e552cfa98f56"
-core_version: "0.1.0"
+profiled_date: "2026-12-31"
+source_commit: "a9e138673b94999f2946516ed2f5bd12bb42a388"
+upstream_commit: "a9e138673b94999f2946516ed2f5bd12bb42a388"
+prose_written_at: "a9e138673b94999f2946516ed2f5bd12bb42a388"
+core_version: "0.2.0"
 version_basis:
   kind: file
   path: "Cargo.toml"
@@ -17,41 +18,53 @@ cores:
 systems:
   - mattel-hyperscan
 
+exclusion_note: "The core-info declares spg290.bin and hyperscan.bin as required. The libretro core boots a built-in replacement of both and opens neither."
+
 notes: |
   Mattel HyperScan (Sunplus SPG290) emulator written in Rust. The libretro
-  core and the standalone frontend share the same firmware loader.
-  ref: crates/hyperscanemu-core/src/firmware.rs:88-115
+  core boots through built-in code that replaces the internal ROM and the
+  BIOS, and never asks the frontend for its system directory.
+  ref: crates/hyperscanemu-libretro/src/lib.rs:679-683
 
-  Both firmware files are read from <system>/hyperscanemu/. The folder and
-  file names are compared byte for byte against the directory listing, so a
-  name differing only in case is not found, Windows included. A missing
-  folder or file fails retro_load_game.
-  ref: crates/hyperscanemu-core/src/firmware.rs:10-14,
-       crates/hyperscanemu-core/src/firmware.rs:71-86,
-       crates/hyperscanemu-libretro/src/lib.rs:559-566
+  The standalone program boots the same way. With --lle-boot or --trace it
+  runs the original firmware, read from the hyperscanemu folder below the
+  directory --system-dir names, system by default.
+  ref: crates/hyperscanemu/src/standalone.rs:16-24,
+       crates/hyperscanemu/src/main.rs:344-347,
+       crates/hyperscanemu/src/cli.rs:19-25
 
+  The folder and file names are compared byte for byte against the directory
+  listing, so a name differing only in case is not found, Windows included.
   Each file must have its exact size and must not be filled with a single
   byte value. No hash is checked.
-  ref: crates/hyperscanemu-core/src/firmware.rs:7-8,
-       crates/hyperscanemu-core/src/firmware.rs:160-178
+  ref: crates/hyperscanemu-core/src/firmware.rs:80-97,
+       crates/hyperscanemu-core/src/firmware.rs:105-125,
+       crates/hyperscanemu-core/src/firmware.rs:177-195
+
+  The save RAM of the libretro core is the 120-byte image of the RFID card.
+  ref: crates/hyperscanemu-libretro/src/lib.rs:718-735
 
 files:
   - name: "spg290.bin"
     path: "hyperscanemu/spg290.bin"
     system: mattel-hyperscan
-    required: true
+    required: false
+    mode: standalone
+    hle_fallback: true
     size: 32768
     validation: [size]
     description: "SPG290 internal ROM"
-    note: "Rejected unless exactly 32768 bytes and not blank."
-    source_ref: "crates/hyperscanemu-core/src/firmware.rs:7, crates/hyperscanemu-core/src/firmware.rs:13, crates/hyperscanemu-core/src/firmware.rs:103-114, crates/hyperscanemu-core/src/firmware.rs:133"
+    note: "Read with --lle-boot or --trace only, which stop without it. Rejected unless exactly 32768 bytes and not blank."
+    source_ref: "crates/hyperscanemu/src/standalone.rs:16-24, crates/hyperscanemu-core/src/firmware.rs:8, crates/hyperscanemu-core/src/firmware.rs:14, crates/hyperscanemu-core/src/firmware.rs:105-125, crates/hyperscanemu-core/src/firmware.rs:150"
 
   - name: "hyperscan.bin"
     path: "hyperscanemu/hyperscan.bin"
     system: mattel-hyperscan
-    required: true
+    required: false
+    mode: standalone
+    hle_fallback: true
     size: 1048576
     validation: [size]
     description: "HyperScan BIOS"
-    note: "Rejected unless exactly 1048576 bytes and not blank."
-    source_ref: "crates/hyperscanemu-core/src/firmware.rs:8, crates/hyperscanemu-core/src/firmware.rs:14, crates/hyperscanemu-core/src/firmware.rs:104-114, crates/hyperscanemu-core/src/firmware.rs:134"
+    note: "Read with --lle-boot or --trace only, which stop without it. Rejected unless exactly 1048576 bytes and not blank."
+    source_ref: "crates/hyperscanemu/src/standalone.rs:16-24, crates/hyperscanemu-core/src/firmware.rs:9, crates/hyperscanemu-core/src/firmware.rs:15, crates/hyperscanemu-core/src/firmware.rs:105-125, crates/hyperscanemu-core/src/firmware.rs:151"

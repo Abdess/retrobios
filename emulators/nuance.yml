@@ -3,9 +3,10 @@ type: libretro
 core_classification: official_port
 source: "https://github.com/WizzardSK/nuance-libretro"
 upstream: "https://github.com/andkrau/NuanceResurrection"
-profiled_date: "2026-09-03"
-source_commit: "daf3ca642756a559ecce91e10da0e73cbad180ff"
-upstream_commit: "daf3ca642756a559ecce91e10da0e73cbad180ff"
+profiled_date: "2026-12-31"
+source_commit: "188b177777842dd04014712ebbaf536bb5810742"
+upstream_commit: "2a754eb3e68f267ad7f162a993be6d0e37dbd6bf"
+prose_written_at: "188b177777842dd04014712ebbaf536bb5810742"
 core_version: "0.6.7"
 version_basis:
   kind: file
@@ -19,8 +20,9 @@ notes: |
   NUON emulator written by Mike Perry (2002-2007) and continued as
   NuanceResurrection by Carsten Waechter from the source archive released
   after the author's death. The Linux and libretro ports were merged into the
-  upstream tree in 2026 (pull request 75), and the port's last commit is part
-  of the upstream history.
+  upstream tree in 2026 (pull request 75). The libretro tree merges that
+  history and adds commits of its own, the Switch 2 build and content read
+  through the frontend's VFS.
 
   The three BIOS files are not firmware dumps. bios.cof, minibios.cof and
   minibiosX.cof are Aries assembly implementations of BIOS routines,
@@ -31,11 +33,12 @@ notes: |
 
   retro_load_game looks for <system>/nuance/bios.cof and changes the working
   directory to <system>/nuance when it exists, else to the directory of the
-  core library when bios.cof sits beside it (src/libretro.cpp:332-371). Every
+  core library when bios.cof sits beside it (src/libretro.cpp:377-417). When
+  bios.cof, minibios.cof or minibiosX.cof is absent there, the core shows a
+  message naming the file and the load fails (src/libretro.cpp:419-432). Every
   data file is then opened by bare name from the working directory. InitBios
   loads bios.cof into MPE3 and MediaInitMPE loads minibios.cof into MPE0
-  (minibiosX.cof on MPEs 1 to 3). A failed load prints "Missing File!" and
-  emulation continues without the routines. LoadCoffFile checks the COFF magic
+  (minibiosX.cof on MPEs 1 to 3). LoadCoffFile checks the COFF magic
   0x0120 and copies the sections to their physical addresses. No size or hash
   is checked (src/coff.cpp:47-176).
 
@@ -47,10 +50,10 @@ notes: |
   neither extra section.
 
   nuance.cfg is read from the working directory, then from the directory of
-  the running executable (src/NuonEnvironment.cpp:547-563). Without it the
+  the running executable (src/NuonEnvironment.cpp:549-565). Without it the
   values set in NuonEnvironment::Init apply. The GLSL shaders are opened from
   the working directory and fall back to the copies compiled into the binary
-  (src/ShaderProgram.cpp:94-144, src/embedded_shaders.h). FlashEEPROM.bin is
+  (src/ShaderProgram.cpp:103-161, src/embedded_shaders.h:31-52). FlashEEPROM.bin is
   read by the FlashEEPROM constructor and written by the destructor, both
   relative to the process working directory at load and unload of the core
   (src/FlashEEPROM.h:36-51). Game data (nuon.run, nuon.dat) is read from the
@@ -64,7 +67,7 @@ files:
     sha1: "515a3d9a9e43b7902d161ba27bf67aecee922e41"
     md5: "23bf80c259f182f582beeb368aba98f5"
     required: true
-    source_ref: "source src/libretro.cpp:332-371, source src/NuonEnvironment.cpp:595, source src/NuonEnvironment.cpp:617-619, source src/bios.cpp:566-582"
+    source_ref: "source src/libretro.cpp:377-432, source src/NuonEnvironment.cpp:597, source src/NuonEnvironment.cpp:619-622, source src/bios.cpp:566-582"
     note: >
       Loaded into MPE3 by InitBios through LoadCoffFile, which rejects a file
       whose magic is not 0x0120 (src/coff.cpp:47-71). The 2007 build shipped in the release
@@ -78,7 +81,7 @@ files:
     sha1: "5265dbc871ada59dbd384104c578d807438af4c7"
     md5: "1abc7f6265b82742154be881cff2cd3f"
     required: true
-    source_ref: "source src/media.cpp:243-321, source src/bios.cpp:661, source src/Bios.h:29-33"
+    source_ref: "source src/libretro.cpp:419-432, source src/media.cpp:244-322, source src/bios.cpp:661, source src/Bios.h:29-33"
     note: >
       Loaded by MediaInitMPE when the media MPE is MPE0, which InitBios does at
       every BIOS initialisation. Entry point and interrupt vectors come from
@@ -91,7 +94,7 @@ files:
     sha1: "e45a96ce18486573c4d30efbc01658ce1ff8cd55"
     md5: "ceb37f4e78c1f396b49bb6372c83fd7c"
     required: true
-    source_ref: "source src/media.cpp:277-296, source src/Bios.h:35-38"
+    source_ref: "source src/libretro.cpp:419-432, source src/media.cpp:278-297, source src/Bios.h:35-38"
     note: >
       Loaded by MediaInitMPE when a program installs the minibios on an MPE
       other than MPE0.
@@ -99,11 +102,11 @@ files:
   - name: "nuance.cfg"
     path: "nuance/nuance.cfg"
     description: "Emulator configuration (compiler options, audio interrupts, controller mappings)"
-    size: 3369
-    sha1: "dfbac2a22f17cf82c7cd40f3727eecf31b013d15"
-    md5: "20becfdb932042f8ab47c098e92a12ed"
+    size: 3495
+    sha1: "96b04b4f7d8504be1b001c3d3fae34723dee5b14"
+    md5: "923a873ce1b245fd21fd41dc52d7b4cd"
     required: false
-    source_ref: "source src/NuonEnvironment.cpp:547-563, source src/NuonEnvironment.cpp:931-1070"
+    source_ref: "source src/NuonEnvironment.cpp:549-565, source src/NuonEnvironment.cpp:936-1081"
     note: >
       Read from the working directory, then beside the running executable.
       Absent file leaves the defaults of NuonEnvironment::Init in place.
@@ -111,12 +114,12 @@ files:
   - name: "video_generic.vs"
     path: "nuance/video_generic.vs"
     description: "GLSL vertex shader"
-    size: 491
-    sha1: "92fca43b92298d308e88edada93453a9ef21adbd"
-    md5: "5944fea1ff20645f10aecdda06235fb7"
+    size: 1006
+    sha1: "b19e9132b1ea814b524479dde3c30a36325496b8"
+    md5: "b88cb5fec978826531de6c0a0eee8bbd"
     required: false
     has_builtin: true
-    source_ref: "source src/video.cpp:129, source src/ShaderProgram.cpp:94-144, source src/embedded_shaders.h:31-52"
+    source_ref: "source src/video.cpp:155, source src/ShaderProgram.cpp:103-161, source src/embedded_shaders.h:31-52"
     note: >
       Opened from the working directory, and the copy compiled into the binary is
       used when the file is absent. The release archives ship the file without
@@ -125,12 +128,12 @@ files:
   - name: "video_m32_o32.fs"
     path: "nuance/video_m32_o32.fs"
     description: "GLSL fragment shader, YCrCb to RGB conversion"
-    size: 6168
-    sha1: "d0477bd73ba524bb74c1faf30fd8f32bd254f924"
-    md5: "e23f4668fea649cb14feab840fd8377f"
+    size: 6919
+    sha1: "9c734292eb1f8d7ff5fc233776841f8618295f42"
+    md5: "b98dd2456ef4da613ad3053c2d27acb8"
     required: false
     has_builtin: true
-    source_ref: "source src/video.cpp:130, source src/ShaderProgram.cpp:94-144, source src/embedded_shaders.h:31-52"
+    source_ref: "source src/video.cpp:156, source src/ShaderProgram.cpp:103-161, source src/embedded_shaders.h:31-52"
     note: >
       Selected when UseCRTshader is disabled in nuance.cfg. Same lookup and
       fallback as video_generic.vs. The release copy is 6090 bytes.
@@ -138,12 +141,12 @@ files:
   - name: "video_m32_o32_crt.fs"
     path: "nuance/video_m32_o32_crt.fs"
     description: "GLSL fragment shader with CRT post-processing"
-    size: 8130
-    sha1: "e57671f844c3bf96f0bf77ea4d550e13e077b0d2"
-    md5: "2e1335cd9b14165897eac031504abf8e"
+    size: 8875
+    sha1: "805136af50714ace8ad16d7daed961bfc495cab5"
+    md5: "eef692a55257aa69c4f70a85776a9773"
     required: false
     has_builtin: true
-    source_ref: "source src/video.cpp:130, source src/ShaderProgram.cpp:94-144, source src/embedded_shaders.h:31-52"
+    source_ref: "source src/video.cpp:156, source src/ShaderProgram.cpp:103-161, source src/embedded_shaders.h:31-52"
     note: >
       Selected when UseCRTshader is enabled, the shipped default. Same lookup
       and fallback as video_generic.vs. The release copy is 8052 bytes.
@@ -167,4 +170,4 @@ files:
     note: >
       Read from the working directory by the standalone executables only:
       NuanceMain.cpp and NuanceMain_linux.cpp are excluded from the libretro
-      build (CMakeLists.txt:214).
+      build (CMakeLists.txt:215).

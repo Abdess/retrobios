@@ -2,8 +2,10 @@ emulator: "zcdi"
 type: libretro
 core_classification: pure_libretro
 source: "https://github.com/pastisme/zcdi"
-profiled_date: "2026-11-09"
+profiled_date: "2026-12-31"
 source_commit: "b7481411e6939b2c1745067a646bfd43479e2a3c"
+pin_frozen: "RetroBat, the only platform that ships it, distributes a build of this revision: the zcdi_libretro.dll of its win64 stable core repository (21 November 2026) reports b748141. The libretro buildbot publishes no build. Later commits are not part of that package."
+prose_written_at: "b7481411e6939b2c1745067a646bfd43479e2a3c"
 core_version: "0.1.0"
 version_basis:
   kind: file
@@ -19,7 +21,7 @@ notes: |
   A Philips CD-i Mono-I emulator written for libretro: SCC68070 CPU, MCD212
   video, CDIC disc controller and the 22ER9141 Digital Video Cartridge, with
   device code from MAME's cdi driver and CDi_MiSTer. It runs the original BIOS.
-  ref: src/libretro/libretro_core.cpp:113-120
+  ref: src/libretro/libretro_core.cpp:166-173
 
   The Video Standard core option (zcdi_preferred_bios, ntsc by default)
   picks the BIOS: cdi200.rom for NTSC, cdi220b.rom for PAL. The file is read
