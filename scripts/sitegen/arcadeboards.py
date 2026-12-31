@@ -63,6 +63,13 @@ def _board_role(sys_id: str) -> str | None:
         return None
 
 
+def _kept_in_arcade(sys_id: str) -> bool:
+    """Whether a reviewed parent keeps the id's sets in an Arcade folder: a
+    sound chip's set, a toy's. The general section's own id keeps nothing."""
+    parent = SYSTEM_PARENTS.get(sys_id)
+    return parent is not None and parent[0] == "Arcade" and sys_id != "arcade"
+
+
 def _arcade_tails(by_path_suffix: dict) -> frozenset[str]:
     return frozenset(
         sha1s[0]
@@ -127,8 +134,14 @@ class _Ballots:
     votes: dict[str, dict[str, set[str]] | None] = field(default_factory=dict)
     ids_by_name: dict[str, set[str]] = field(default_factory=dict)
     machines: dict[str, set[tuple[str, str] | None]] = field(default_factory=dict)
+    # Archives a reviewed parent keeps in their Arcade folder.
+    kept: set[str] = field(default_factory=set)
 
     def cast(self, key: str, entry: dict, owners: set[str], archives: set[str]) -> None:
+        # ym2608.zip went to the NEC PC-8001 section once MAME named that
+        # machine beside the arcade: the chip's own id keeps it in Arcade.
+        if any(_kept_in_arcade(owner) for owner in owners):
+            self.kept.update(archives)
         for owner in owners:
             role = _board_role(owner)
             if role == _MACHINE:
@@ -157,7 +170,7 @@ class _Ballots:
         archive_boards: dict[str, str] = {}
         board_names: dict[str, str] = {}
         for sha1, ballot in self.votes.items():
-            if not ballot:
+            if not ballot or sha1 in self.kept:
                 continue
             ranked = sorted(ballot.items(), key=lambda item: (-len(item[1]), item[0]))
             # Two boards named as often: a device ROM several boards share.
@@ -171,7 +184,8 @@ class _Ballots:
         # A board none of whose archives sits under Arcade has no section there.
         archive_boards = {sha1: board for sha1, board in archive_boards.items()
                           if system_name(board).casefold() in board_names}
-        machines = {sha1: frozenset(places) for sha1, places in self.machines.items()}
+        machines = {sha1: frozenset(places) for sha1, places in self.machines.items()
+                    if sha1 not in self.kept}
         return ArcadeBoards(archive_boards, board_names, machines)
 
 

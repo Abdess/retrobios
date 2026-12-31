@@ -290,6 +290,22 @@ class BoardRules(unittest.TestCase):
         )
         self.assertIsNone(runlinks.arcade_board("d" * 40))
 
+    def test_a_set_arcade_keeps_is_no_machines(self) -> None:
+        """ym2608.zip, the sound chip's set kept in Arcade, went to the NEC
+        PC-8001 section once MAME named that machine beside the arcade."""
+        named = {"name": "ym2608.zip", "category": "bios_zip",
+                 "systems": ["arcade", "snk-neogeo-mvs"]}
+        files = {"a" * 40: "bios/Arcade/MAME/ym2608.zip"}
+        self._install({"mame": [named]}, files)
+        self.assertEqual(runlinks.archive_machine("a" * 40), ("SNK", "Neo Geo"))
+        self._install(
+            {"mame": [named],
+             "fbalpha": [{"name": "ym2608.zip", "category": "bios_zip", "system": "ym2608"}]},
+            files,
+        )
+        self.assertIsNone(runlinks.archive_machine("a" * 40))
+        self.assertIsNone(runlinks.arcade_board("a" * 40))
+
     def test_contents_reject_a_homonym(self) -> None:
         good = self._zip("good.zip", b"good")
         other = self.root / "other"
