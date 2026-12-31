@@ -3,13 +3,13 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/Eukaryot/sonic3air"
 upstream: "https://github.com/Eukaryot/sonic3air"
-source_commit: "b0063dfb4b3e69d710e131ab83507cdf8c41910f"
+source_commit: "e2891d639a31daaee2381102b18c8c9964ef3f10"
 core_version: "26.08.15.0"
 version_basis:
   kind: file
   path: "Oxygen/sonic3air/source/sonic3air/version.inc"
   pattern: '#define\s+BUILD_STRING\s+"([^"]+)"'
-profiled_date: "2026-10-04"
+profiled_date: "2026-12-31"
 display_name: "Sonic 3 - Angel Island Revisited"
 cores: [sonic3air]
 systems: [sonic3-air]
@@ -60,7 +60,7 @@ notes: |
     3. Size check: must equal 0x400000 (4 MiB).
     4. Content check: Murmur2_64 of the full post-modification ROM must
        equal 0x344983ffcfeff8cb.
-  ref: Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp:152-282,
+  ref: Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp:152-285,
        Oxygen/sonic3air/source/sonic3air/ConfigurationImpl.cpp:33-47,
        Oxygen/sonic3air/oxygenproject.json:9-20
 
@@ -110,7 +110,7 @@ files:
     required: true
     size: 4194304
     validation: [size]
-    source_ref: "Oxygen/sonic3air/source/sonic3air/ConfigurationImpl.cpp:39-46 (fillDefaultGameProfile), Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp:262-277 (checkRomContent)"
+    source_ref: "Oxygen/sonic3air/source/sonic3air/ConfigurationImpl.cpp:39-46 (fillDefaultGameProfile), Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp:265-280 (checkRomContent)"
     note: |
       Sonic 3 & Knuckles combined ROM as shipped on Steam (Sega Mega Drive
       and Genesis Classics / Sonic Origins). Expected size 0x400000 bytes.

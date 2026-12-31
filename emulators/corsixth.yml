@@ -3,13 +3,13 @@ type: standalone
 core_classification: game_engine
 source: "https://github.com/CorsixTH/CorsixTH"
 upstream: ~
-profiled_date: "2026-10-04"
-source_commit: "e5668b9b2a6f59c492b2446821528d67f5d0ee53"
-core_version: "v0.70.1-263-ge5668b9"
+profiled_date: "2026-12-31"
+source_commit: "7fd3a1d8ae1ee405e9a3b36ad006a3639cb661bd"
+core_version: "v0.70.3-741-g7fd3a1d"
 version_basis:
   kind: tag
-  tag: "v0.70.1"
-  distance: 263
+  tag: "v0.70.3"
+  distance: 741
 display_name: "Theme Hospital (CorsixTH)"
 cores: [corsixth]
 systems: [theme-hospital]
@@ -21,42 +21,44 @@ notes: |
   untouched Theme Hospital install (full retail/GOG or the shareware
   demo).
 
-  App:checkInstallFolder() in CorsixTH/Lua/app.lua:1450 drives the
+  App:checkInstallFolder() in CorsixTH/Lua/app.lua:1601 drives the
   install discovery:
     1. config.theme_hospital_install (user override) is tried first
-       (:1453). If unset or wrong, the loader scans a list of common
-       paths (:1473-1491) looking for a folder that passes
+       (:1606). If unset or wrong, the loader scans a list of common
+       paths (:1626-1645) looking for a folder that passes
        App:isThemeHospitalPath, which demands three subdirectories
-       named data, levels and qdata (:1435-1447).
+       named data, levels and qdata (:1586-1598).
     2. Once a candidate is accepted, three sentinel files must exist
-       (:1523-1525):
+       (:1677-1679):
          DATA/VBlk-0.tab
          LEVELS/Level.L1
          QDATA/SPointer.dat
-       Any missing file aborts init with "Invalid Theme Hospital
-       folder specified in config file..." (:1528).
-    3. DataM/Demo.dat (:1537) marks the shareware demo install. Its
+       When one is missing, the "Invalid Theme Hospital folder
+       specified in config file..." message (:1682) is shown and the
+       game asks for another folder.
+    3. DataM/Demo.dat (:1691) marks the shareware demo install. Its
        presence switches a different corruption-size check on
        ANIMS/WINLEVEL.SMK (243188), LEVELS/LEVEL.L1 (163948) and
-       DATA/BUTTON01.DAT (252811) at :1561-1563. Full installs instead
+       DATA/BUTTON01.DAT (252811) at :1715-1717. Full installs instead
        get soft size checks on ANIMS/AREA01V.SMK, WINGAME.SMK,
-       WINLEVEL.SMK, LOSE1.SMK and INTRO/INTRO.SM4 (:1565-1569).
-    4. QData/Font00V.dat is read unconditionally (:1578) and its CRC32
+       WINLEVEL.SMK, LOSE1.SMK and INTRO/INTRO.SM4 (:1719-1723).
+    4. QData/Font00V.dat is read unconditionally (:1732) and its CRC32
        picks the charset (mik vs cp437).
 
   The install root is read as a tree. FileSystem:setRoot() lists the
   root, each subdirectory is listed the first time a path crosses it,
   and every name is matched after normalise() upper-cases it
-  (CorsixTH/Lua/filesystem.lua:59-76, 93-117, 243-272). Graphics,
+  (CorsixTH/Lua/filesystem.lua:60-76, 94-116, 244-274). Graphics,
   sprites, levels, sounds and movies are opened from that tree on
   demand, so the install is declared as one directory. The files the
   loader names at startup keep their own entries, written with the
   upper-case names the DOS release ships and the lookup normalises to.
 
   The sound/music path uses the game's XMI tracks when a SoundFont is
-  available (App:findSoundFont at CorsixTH/Lua/app.lua:1591 probes GeneralUser-GS.sf2,
-  FluidR3_GM.sf2, FluidR3.sf3 and three Linux system paths), and the
-  SoundFont is a user preference, not game data.
+  available (App:findSoundFont at CorsixTH/Lua/app.lua:1746 probes GeneralUser-GS.sf2,
+  FluidR3_GM.sf2 and FluidR3.sf3 in the program folder, then four Linux
+  system paths). The soundfont setting names any other one and is tried
+  first.
 
 files:
   - name: "corsixth/"
@@ -66,7 +68,7 @@ files:
     category: game_data
     required: true
     description: "Theme Hospital install directory (full game or demo)"
-    source_ref: "CorsixTH/Lua/filesystem.lua:64-76, CorsixTH/Lua/app.lua:1435-1447, 1454, 1501"
+    source_ref: "CorsixTH/Lua/filesystem.lua:65-76, CorsixTH/Lua/app.lua:1586-1599, 1607, 1655"
     note: "Accepted as an install when it holds data, levels and qdata subdirectories. The rest of the tree is opened by name on demand."
 
   - name: "VBLK-0.TAB"
@@ -75,7 +77,7 @@ files:
     category: game_data
     required: true
     description: "Theme Hospital core sprite index, sentinel checked at startup"
-    source_ref: "CorsixTH/Lua/app.lua:1523"
+    source_ref: "CorsixTH/Lua/app.lua:1677"
     note: "Looked up as Data/VBlk-0.tab."
 
   - name: "LEVEL.L1"
@@ -84,7 +86,7 @@ files:
     category: game_data
     required: true
     description: "First Theme Hospital level file, sentinel checked at startup"
-    source_ref: "CorsixTH/Lua/app.lua:1524, 1562"
+    source_ref: "CorsixTH/Lua/app.lua:1678, 1716"
     note: "Looked up as Levels/Level.L1. With the demo marker present, a size more than 1024 bytes away from 163948 is reported as corrupt and the game still starts."
 
   - name: "SPOINTER.DAT"
@@ -93,7 +95,7 @@ files:
     category: game_data
     required: true
     description: "Sprite pointer table, sentinel checked at startup"
-    source_ref: "CorsixTH/Lua/app.lua:1525"
+    source_ref: "CorsixTH/Lua/app.lua:1679"
     note: "Looked up as QData/SPointer.dat."
 
   - name: "FONT00V.DAT"
@@ -102,7 +104,7 @@ files:
     category: game_data
     required: true
     description: "Theme Hospital font, its CRC32 selects charset (mik vs cp437)"
-    source_ref: "CorsixTH/Lua/app.lua:1578-1586"
+    source_ref: "CorsixTH/Lua/app.lua:1732-1740"
     note: "Looked up as QData/Font00V.dat."
 
   - name: "DEMO.DAT"
@@ -111,5 +113,34 @@ files:
     category: game_data
     required: false
     description: "Demo marker: its presence selects the demo graphics set and the demo size checks"
-    source_ref: "CorsixTH/Lua/app.lua:1537-1541, 1560-1563"
+    source_ref: "CorsixTH/Lua/app.lua:1691-1695, 1714-1717"
     note: "Looked up as DataM/Demo.dat. Absent from a full install."
+
+  - name: "GeneralUser-GS.sf2"
+    path: "GeneralUser-GS.sf2"
+    system: theme-hospital
+    category: game_data
+    required: false
+    bundled: true
+    size: 32319396
+    sha256: "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
+    sha1: "a00461dbea40093cb9ca1694de9c0ec7ca5650c1"
+    md5: "bfe69fe5b2702ef7c12c44bd0d34f8f1"
+    description: "GeneralUser GS SoundFont, plays the XMI music"
+    source_ref: "CorsixTH/Lua/app.lua:1746-1767, CorsixTH/CMakeLists.txt:351-366, CorsixTH/CMakeLists.txt:497-499"
+    note: "Read from the program folder, beside CorsixTH.lua. Installed there by a build with FETCH_SOUNDFONT, which the Windows and macOS release builds set. Without a SoundFont the XMI music plays only through the MIDI device the midi_api setting names."
+
+  - name: "CorsixTHUnicode.ttf"
+    path: "CorsixTHUnicode.ttf"
+    system: theme-hospital
+    category: game_data
+    required: false
+    bundled: true
+    size: 15515760
+    sha256: "2f2cee5fbb2403df352ca2005247f6c4faa70f3086ebd31b6c62308b5f2f9865"
+    sha1: "a0461ffc4bfb2d483dfdd001d8fe94425a1518a3"
+    md5: "e4e69c90d6f72913a51328f295f96432"
+    aliases: ["GoNotoKurrent-Regular.ttf"]
+    description: "Unicode font for the languages the game fonts do not cover"
+    source_ref: "CorsixTH/Lua/graphics.lua:188-236, CorsixTH/CMakeLists.txt:368-383, CorsixTH/CMakeLists.txt:500-502"
+    note: "Read from the program folder, beside CorsixTH.lua, when neither the unicode_font setting nor the font path set at build time names a file. Installed there by a build with FETCH_UNICODE_FONT."
