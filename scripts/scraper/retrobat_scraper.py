@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from model.sourcerevision import platform_revision, required_revision
+from model.targets import not_cores
 from .base_scraper import (
     BaseScraper,
     BiosRequirement,
@@ -216,7 +217,11 @@ class Scraper(BaseScraper):
         # emulatorLauncher starts a libretro core by its name under
         # <emulator name="libretro">, any other emulator by its own name.
         es_systems = xml_systems(es_text)
-        cores, standalone, dual = es_cores(es_systems, {"libretro": None})
+        # The list also files game launchers and the Windows shell as
+        # emulators: the target overrides name them.
+        cores, standalone, dual = es_cores(
+            es_systems, {"libretro": None}, not_cores=not_cores(PLATFORM_NAME),
+        )
         # emulatorLauncher hands a libretro core saves\\<system> at each launch
         # (LibRetro.Generator.cs Configure: savefile_directory).
         core_systems = libretro_systems(es_systems)

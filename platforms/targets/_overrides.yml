@@ -227,6 +227,7 @@ recalbox:
       remove_cores:
         - glide64mk2 # mupen64plus-video-glide64mk2
         - gliden64 # GLideN64 video plugin
+        - gliden64_20 # GLideN64 2.0 video plugin (systems/n64/system.ini core.1)
         - n64_gles2 # mupen64plus-video-gles2n64
         - rice # mupen64plus-video-rice
         - rice_gles2 # mupen64plus-video-gles2rice

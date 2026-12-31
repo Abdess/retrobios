@@ -13,7 +13,7 @@ from model.declarations import declared_slot
 from model.platforms import config_platforms_dir, load_platform_config
 from model.profiles import preferred_profile, profile_names, upstream_profile_index
 from model.systems import norm_system_id, select_systems
-from model.targets import list_available_targets, load_target_config
+from model.targets import list_available_targets, load_target_config, not_cores
 
 
 @dataclass(frozen=True)
@@ -270,18 +270,30 @@ def unresolved_platform_cores(config: dict, profiles: dict[str, dict]) -> set[st
     resolve_platform_cores drops them without a word: ROCKNIX's `dolphin-sa`
     or Batocera's `wine` designate no profile, so nothing is known of the
     files they open. `retroarch` and `all_libretro` stand for every libretro
-    profile and are never unresolved. A platform without a `cores:` list
-    names no core.
+    profile and are never unresolved. Neither is a name the platform's
+    target overrides file as no emulator (a video plugin, a native game, a
+    store client): it opens nothing a profile could list. A platform without
+    a `cores:` list names no core.
     """
     cores_config = config.get("cores")
     if not isinstance(cores_config, list):
         return set()
     index = upstream_profile_index(profiles)
+    settled = {"retroarch", "all_libretro"} | _not_emulators(config)
     return {
         name
         for name in (str(c) for c in cores_config)
-        if name not in ("retroarch", "all_libretro") and not index.get(name)
+        if name not in settled and not index.get(name)
     }
+
+
+def _not_emulators(config: dict) -> set[str]:
+    """The `_default.remove_cores` names of the platform a config was loaded
+    for, none for a config built by hand."""
+    key = config.get("_key")
+    if not key:
+        return set()
+    return not_cores(str(key), os.path.join(config_platforms_dir(config), "targets"))
 
 
 def designated_profiles(profiles: dict[str, dict], names: set[str]) -> set[str]:

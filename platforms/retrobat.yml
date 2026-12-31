@@ -13,7 +13,6 @@ cores:
 - altirra
 - amiarcadia
 - amiberry
-- amigaforever
 - anybor
 - applewin
 - arcadeduck
@@ -74,7 +73,6 @@ cores:
 - eka2l1
 - emuscv
 - ep128emu_core
-- exodos
 - fake08
 - fbalpha
 - fbalpha2012
@@ -164,7 +162,6 @@ cores:
 - mgba
 - mgba_splitscreen
 - model3-vulkan
-- mugen
 - mupen64
 - mupen64plus_next
 - nekop2
@@ -194,14 +191,12 @@ cores:
 - phoenix
 - pico8
 - picodrive
-- pinballfx
 - play
 - playdiaemu
 - pocketcdg
 - pokemini
 - pom2
 - potator
-- powerbomberman
 - ppsspp
 - prboom
 - project64
@@ -210,7 +205,6 @@ cores:
 - puae
 - px68k
 - quasi88
-- quiverlauncher
 - race
 - raine
 - raze
@@ -276,7 +270,6 @@ cores:
 - vkquake2
 - vpinball
 - wasm4
-- windows
 - winuae
 - x1
 - xash3d
@@ -292,7 +285,6 @@ cores:
 - yabasanshiro
 - ymir
 - yuzu
-- zaccariapinball
 - zc255
 - zcdi
 - zesarpcw
@@ -303,7 +295,6 @@ standalone_cores:
 - 2ship
 - altirra
 - amiberry
-- amigaforever
 - applewin
 - arcadeduck
 - arcadeflashweb
@@ -340,7 +331,6 @@ standalone_cores:
 - eden
 - eduke32
 - eka2l1
-- exodos
 - fbneo
 - flycast
 - fpinball
@@ -371,7 +361,6 @@ standalone_cores:
 - mesen
 - mgba
 - model3-vulkan
-- mugen
 - mupen64
 - nosgba
 - odin
@@ -387,14 +376,11 @@ standalone_cores:
 - pdark
 - phoenix
 - pico8
-- pinballfx
 - play
 - pom2
-- powerbomberman
 - ppsspp
 - project64
 - psxmame
-- quiverlauncher
 - raine
 - raze
 - recomplauncher
@@ -429,7 +415,6 @@ standalone_cores:
 - vkquake
 - vkquake2
 - vpinball
-- windows
 - winuae
 - xash3d
 - xbased
@@ -444,7 +429,6 @@ standalone_cores:
 - yabasanshiro
 - ymir
 - yuzu
-- zaccariapinball
 - zesarux
 - zinc
 - zquestclassic

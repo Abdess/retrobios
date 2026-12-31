@@ -600,6 +600,29 @@ class RemovalCandidatesNeedAReadingNoCoreAnswers(unittest.TestCase):
         self.assertEqual(unresolved_platform_cores(config, self.PROFILES), {"nope"})
         self.assertEqual(unresolved_platform_cores({"cores": "all_libretro"}, {}), set())
 
+    def test_a_name_filed_as_no_emulator_is_not_unresolved(self):
+        """Recalbox's system.ini names mupen64plus video plugins as cores,
+        RetroPie lists native games and ROCKNIX the Steam client. The target
+        overrides file them as no emulator, yet each left every entry of
+        its platform without a verdict."""
+        import tempfile
+
+        from resolve.cores import unresolved_platform_cores
+
+        with tempfile.TemporaryDirectory() as tmp:
+            targets = Path(tmp, "targets")
+            targets.mkdir()
+            (targets / "_overrides.yml").write_text(
+                "demo:\n  targets:\n    _default:\n      remove_cores: [rice]\n",
+                encoding="utf-8",
+            )
+            config = {"cores": ["corea", "rice", "nope"], "_key": "demo", "_platforms_dir": tmp}
+            self.assertEqual(unresolved_platform_cores(config, self.PROFILES), {"nope"})
+        # A config built by hand names no platform: nothing is set aside.
+        self.assertEqual(
+            unresolved_platform_cores({"cores": ["rice"]}, self.PROFILES), {"rice"}
+        )
+
     def test_the_page_gives_the_count_and_each_entry(self):
         report = _report("retroarch", ["System.dat"], removal_candidates=[
             {"system": "Enterprise", "name": "zt18hfnt.rom",
