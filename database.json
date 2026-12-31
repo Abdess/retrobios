@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:06:38Z",
-  "total_files": 23067,
-  "total_size": 17937856401,
+  "generated_at": "2026-12-31T11:08:33Z",
+  "total_files": 23068,
+  "total_size": 17965606658,
   "bios_dir": "bios",
   "files": {
     "738c7f5fd0c8b57ee2e87ae7a97bf8e21a821d07": {
@@ -223736,6 +223736,16 @@
       "crc32": "1184b3e8",
       "adler32": "f728c5ce"
     },
+    "a8cfd8790819c47998141adb97c14d1680cf8738": {
+      "path": "bios/Raven Software/Hexen II/data1/pak0.pak",
+      "name": "pak0.pak",
+      "size": 27750257,
+      "sha1": "a8cfd8790819c47998141adb97c14d1680cf8738",
+      "md5": "8e598d82bf53436ed7a0e133aa4b9f09",
+      "sha256": "0d4aa01a9909771dfa8e5be27db5d6628dc92f1406998c1a89c27d4748aaf151",
+      "crc32": "bb755dbc",
+      "adler32": "ed96172e"
+    },
     "a2e368407c30f437ffb41469c919142be545fdc5": {
       "path": "bios/Real3D/Pro-1000/Assets/.variants/3dlogo.cmem.35f079de",
       "name": "3dlogo.cmem",
@@ -258366,6 +258376,7 @@
       "92f6e9a57545d15cd4b03dcb1d9c367d": "86eb7336a49f22201ef10c71ccf6650d2db453eb",
       "94dd9f75005cdc7236a0b400b71920fd": "2ecc186ac26d73dc3e184febcc64c1735d0b237c",
       "927ed8f4d8394a4eca03cf7791ff3d6b": "b77432504698d3b01ab2034b5fa1d613a77f2fe2",
+      "8e598d82bf53436ed7a0e133aa4b9f09": "a8cfd8790819c47998141adb97c14d1680cf8738",
       "35f079de6aad0cfe5e7151d15fc4eb51": "a2e368407c30f437ffb41469c919142be545fdc5",
       "928e7fdbbb9248f90f53a684ee503996": "8821b3d39cd71e8be2550289cecb86e6f8104ade",
       "e379c3bfe4be8268b7270724e1ed6d12": "09ec1535286e1fcc31f1f1a865ab93607f5323f2",
@@ -291970,6 +291981,7 @@
         "be18095be10b1c45afb0f51cfaa7341fae639d0f",
         "b86e8878a8e8706595ceebe88b3e6b4c1ba5bcab",
         "11b2362521cfe27473d79f72172531d206d07e14",
+        "a8cfd8790819c47998141adb97c14d1680cf8738",
         "133105d529addf742fd3be05f598ea89d58cd88a",
         "2c57b84f7e4c6eb9c9aef4012581f72072a554cc"
       ],
@@ -323378,6 +323390,9 @@
       "Compressors/xpkSQSH.library": [
         "2191b616abd4b2fb34c89ae243c35feea2b71104"
       ],
+      "drive_startup.wav": [
+        "38e63f700ee6a5be71ded6c057267562c00f3e31"
+      ],
       "rp2c33-01.bin": [
         "af5af53f66982e749643fdf8b2acbb7d4d3ed229"
       ],
@@ -346970,6 +346985,7 @@
       "fe7eff14": "86eb7336a49f22201ef10c71ccf6650d2db453eb",
       "888ee3a3": "2ecc186ac26d73dc3e184febcc64c1735d0b237c",
       "1184b3e8": "b77432504698d3b01ab2034b5fa1d613a77f2fe2",
+      "bb755dbc": "a8cfd8790819c47998141adb97c14d1680cf8738",
       "791b513e": "a2e368407c30f437ffb41469c919142be545fdc5",
       "cbb16689": "8821b3d39cd71e8be2550289cecb86e6f8104ade",
       "5c428aa4": "09ec1535286e1fcc31f1f1a865ab93607f5323f2",
@@ -370038,6 +370054,7 @@
       "ff2aed2c9f327fcb46818e3adc8b6f56d0fcbaa228b4d4fc377ba5a648e0c223": "86eb7336a49f22201ef10c71ccf6650d2db453eb",
       "b98598b51add02b0fc6a0bf6cd72545d9c6fa4a33a2404b36549da4103fbee6c": "2ecc186ac26d73dc3e184febcc64c1735d0b237c",
       "0cc333aa339e76f6c5673b1da3334de582443caf3388b457baf785c2ae3040d2": "b77432504698d3b01ab2034b5fa1d613a77f2fe2",
+      "0d4aa01a9909771dfa8e5be27db5d6628dc92f1406998c1a89c27d4748aaf151": "a8cfd8790819c47998141adb97c14d1680cf8738",
       "8c1af9081ed531f67996021406233dea2668025ccb2a4e6995d506e12dd77f58": "a2e368407c30f437ffb41469c919142be545fdc5",
       "495ea3062ad767395f76e466f70dec53fc459328d4b3919e5c68caeeb220b650": "8821b3d39cd71e8be2550289cecb86e6f8104ade",
       "cfa4e111ffa6322942dec17e8643d16ba26dad3126a107c3400724b7b658b248": "09ec1535286e1fcc31f1f1a865ab93607f5323f2",
@@ -652203,6 +652220,15 @@
       ],
       "Windowskins/001-Blue01.png": [
         "b77432504698d3b01ab2034b5fa1d613a77f2fe2"
+      ],
+      "Raven Software/Hexen II/data1/pak0.pak": [
+        "a8cfd8790819c47998141adb97c14d1680cf8738"
+      ],
+      "Hexen II/data1/pak0.pak": [
+        "a8cfd8790819c47998141adb97c14d1680cf8738"
+      ],
+      "data1/pak0.pak": [
+        "a8cfd8790819c47998141adb97c14d1680cf8738"
       ],
       "Real3D/Pro-1000/Assets/.variants/3dlogo.cmem.35f079de": [
         "a2e368407c30f437ffb41469c919142be545fdc5"

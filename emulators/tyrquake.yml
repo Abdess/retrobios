@@ -157,7 +157,6 @@ files:
     path: "data1/pak0.pak"
     source_ref: "common/common.c:2034-2054, common/common.c:2112, common/libretro.c:1385-1386"
     note: "Read for Hexen II and for Portal of Praevus. The three-level demo has its own pak0.pak, accepted the same way."
-    unsourceable: "Hexen II data the collection does not hold, and a same-named file of another game must not stand in"
 
   - name: "pak1.pak"
     category: game_data
